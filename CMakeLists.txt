@@ -49,6 +49,13 @@ add_subdirectory(src/compensation)
 # Ordering module
 add_subdirectory(src/ordering)
 
+# Machine kinematics module
+add_subdirectory(src/machine)
+
+# Post-processor modules
+add_subdirectory(src/postprocessor/api)
+add_subdirectory(src/postprocessor/custom)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()

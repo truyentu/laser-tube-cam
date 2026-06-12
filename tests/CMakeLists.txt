@@ -109,3 +109,29 @@ target_link_libraries(ordering_tests PRIVATE
 )
 
 gtest_discover_tests(ordering_tests)
+
+# Kinematics tests
+add_executable(machine_tests
+    test_kinematics.cpp
+)
+
+target_link_libraries(machine_tests PRIVATE
+    machine
+    geometry_occt
+    GTest::gtest_main
+)
+
+gtest_discover_tests(machine_tests)
+
+# Post-processor tests
+add_executable(postprocessor_tests
+    test_postprocessor.cpp
+)
+
+target_link_libraries(postprocessor_tests PRIVATE
+    postprocessor_custom
+    core
+    GTest::gtest_main
+)
+
+gtest_discover_tests(postprocessor_tests)
