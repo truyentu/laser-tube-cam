@@ -55,3 +55,18 @@ target_link_libraries(recognition_tests PRIVATE
 )
 
 gtest_discover_tests(recognition_tests)
+
+# Unwrap & Wrap tests
+add_executable(unwrap_tests
+    test_unwrap.cpp
+    test_dxf_wrap.cpp
+)
+
+target_link_libraries(unwrap_tests PRIVATE
+    unwrap
+    wrapping
+    geometry_occt
+    GTest::gtest_main
+)
+
+gtest_discover_tests(unwrap_tests)

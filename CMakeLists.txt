@@ -34,6 +34,12 @@ add_subdirectory(src/import)
 # Recognition module
 add_subdirectory(src/recognition)
 
+# Unwrap module
+add_subdirectory(src/unwrap)
+
+# Wrapping module
+add_subdirectory(src/wrapping)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()
