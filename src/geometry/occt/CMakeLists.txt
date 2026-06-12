@@ -1,6 +1,5 @@
 # geometry_occt — implementations of geometry interfaces
-# Currently does NOT require OpenCASCADE (pure C++ math implementations)
-# OCCT dependency will be added when TubeAnalyzer/StepReader get real implementations
+# Links OpenCASCADE when USE_OCCT=ON for STEP import and tube analysis
 
 add_library(geometry_occt STATIC
     OcctSurfaceMapper.cpp
@@ -25,4 +24,37 @@ target_compile_features(geometry_occt PUBLIC cxx_std_20)
 
 if(MSVC)
     target_compile_options(geometry_occt PRIVATE /W4)
+endif()
+
+# OpenCASCADE integration
+if(USE_OCCT)
+    find_package(OpenCASCADE REQUIRED CONFIG)
+
+    target_compile_definitions(geometry_occt PUBLIC LTC_HAS_OCCT=1)
+
+    target_include_directories(geometry_occt PRIVATE
+        ${OpenCASCADE_INCLUDE_DIR}
+    )
+
+    target_link_libraries(geometry_occt PRIVATE
+        # Foundation
+        TKernel
+        TKMath
+
+        # Modeling Data
+        TKG2d
+        TKG3d
+        TKBRep
+        TKGeomBase
+
+        # Modeling Algorithms
+        TKGeomAlgo
+        TKTopAlgo
+        TKShHealing
+
+        # Data Exchange (OCCT 7.9 naming)
+        TKDESTEP
+        TKDE
+        TKXSBase
+    )
 endif()

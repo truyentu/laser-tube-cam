@@ -11,6 +11,7 @@
 #include <fstream>
 #include <geometry/api/GeometryFactory.h>
 #include <import/DxfImportStage.h>
+#include <import/StepImportStage.h>
 
 namespace ltc {
 
@@ -48,6 +49,9 @@ void MainWindow::setupToolbar() {
 
     auto* openAction = toolbar->addAction("Open DXF");
     connect(openAction, &QAction::triggered, this, &MainWindow::onOpenDxf);
+
+    auto* openStepAction = toolbar->addAction("Open STEP");
+    connect(openStepAction, &QAction::triggered, this, &MainWindow::onOpenStep);
 
     auto* genAction = toolbar->addAction("Generate");
     connect(genAction, &QAction::triggered, this, &MainWindow::onGenerate);
@@ -159,6 +163,50 @@ void MainWindow::onOpenDxf() {
         .arg(result.cutContours.size())
         .arg(result.engraveContours.size())
         .arg(result.markContours.size()));
+
+    for (const auto& w : result.warnings) {
+        appendLog("WARN: " + QString::fromStdString(w));
+    }
+
+    updateStatus();
+}
+
+void MainWindow::onOpenStep() {
+    QString path = QFileDialog::getOpenFileName(this, "Open STEP File",
+        QString(), "STEP Files (*.step *.stp);;All Files (*)");
+    if (path.isEmpty()) return;
+
+    appendLog("Opening STEP: " + path);
+
+    auto stepReader = GeometryFactory::createStepReader();
+    auto analyzer = GeometryFactory::createTubeAnalyzer();
+
+    StepImportStage importStage;
+    auto result = importStage.execute(path.toStdString(), *stepReader, *analyzer);
+
+    if (!result.success) {
+        QMessageBox::warning(this, "STEP Import Failed",
+            QString::fromStdString(result.errorMessage));
+        appendLog("ERROR: " + QString::fromStdString(result.errorMessage));
+        return;
+    }
+
+    // Store in document
+    doc_.importedGeom.source = ImportSource::STEP;
+    doc_.importedGeom.originalFile = path.toStdString();
+    doc_.importedGeom.shapeHandle = result.shapeHandle;
+    doc_.profile = result.profile;
+    doc_.pipelineState.invalidateFrom(PipelineStage::Import);
+    doc_.pipelineState.stageValid[0] = true;
+
+    // Update UI params from detected profile
+    tubeRadius_->setValue(doc_.profile.outerRadius);
+    tubeLength_->setValue(doc_.profile.length);
+
+    appendLog(QString("STEP imported: %1 tube, R=%2mm, L=%3mm")
+        .arg(doc_.profile.isRound() ? "Round" : "Rect")
+        .arg(doc_.profile.outerRadius, 0, 'f', 1)
+        .arg(doc_.profile.length, 0, 'f', 1));
 
     for (const auto& w : result.warnings) {
         appendLog("WARN: " + QString::fromStdString(w));

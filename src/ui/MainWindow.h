@@ -19,6 +19,7 @@ public:
 
 private slots:
     void onOpenDxf();
+    void onOpenStep();
     void onGenerate();
     void onExport();
 
