@@ -83,3 +83,29 @@ target_link_libraries(toolpath_tests PRIVATE
 )
 
 gtest_discover_tests(toolpath_tests)
+
+# Compensation tests
+add_executable(compensation_tests
+    test_compensation.cpp
+)
+
+target_link_libraries(compensation_tests PRIVATE
+    compensation
+    geometry_occt
+    GTest::gtest_main
+)
+
+gtest_discover_tests(compensation_tests)
+
+# Ordering tests
+add_executable(ordering_tests
+    test_ordering.cpp
+)
+
+target_link_libraries(ordering_tests PRIVATE
+    ordering
+    core
+    GTest::gtest_main
+)
+
+gtest_discover_tests(ordering_tests)

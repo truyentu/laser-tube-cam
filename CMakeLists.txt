@@ -43,6 +43,12 @@ add_subdirectory(src/wrapping)
 # Toolpath module
 add_subdirectory(src/toolpath)
 
+# Compensation module
+add_subdirectory(src/compensation)
+
+# Ordering module
+add_subdirectory(src/ordering)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()
