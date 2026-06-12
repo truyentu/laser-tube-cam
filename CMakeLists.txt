@@ -59,6 +59,11 @@ add_subdirectory(src/postprocessor/custom)
 # Pipeline orchestrator
 add_subdirectory(src/pipeline)
 
+# Qt UI (optional)
+if(BUILD_UI)
+    add_subdirectory(src/ui)
+endif()
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()

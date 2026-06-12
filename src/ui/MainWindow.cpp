@@ -1,0 +1,276 @@
+#include "MainWindow.h"
+#include <QToolBar>
+#include <QDockWidget>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QFormLayout>
+#include <QGroupBox>
+#include <QStatusBar>
+#include <QVBoxLayout>
+#include <QSplitter>
+#include <fstream>
+#include <geometry/api/GeometryFactory.h>
+#include <import/DxfImportStage.h>
+
+namespace ltc {
+
+MainWindow::MainWindow(QWidget* parent)
+    : QMainWindow(parent) {
+    setWindowTitle("Laser Tube CAM — MVP");
+    resize(1200, 700);
+
+    // Default tube profile
+    doc_.profile.type = ProfileType::Round;
+    doc_.profile.outerRadius = 30.0;
+    doc_.profile.length = 1000.0;
+    doc_.profile.wallThickness = 2.0;
+    doc_.machine.type = MachineType::XA;
+    doc_.machine.xAxis.maxVelocity = 20000.0;
+    doc_.machine.aAxis.maxVelocity = 36000.0;
+    doc_.selectedPostName = "custom";
+
+    setupUi();
+}
+
+void MainWindow::setupUi() {
+    setupToolbar();
+    setupFeatureTree();
+    setupCenterPanel();
+    setupParamsPanel();
+
+    statusLabel_ = new QLabel("Ready");
+    statusBar()->addWidget(statusLabel_, 1);
+}
+
+void MainWindow::setupToolbar() {
+    auto* toolbar = addToolBar("Main");
+    toolbar->setMovable(false);
+
+    auto* openAction = toolbar->addAction("Open DXF");
+    connect(openAction, &QAction::triggered, this, &MainWindow::onOpenDxf);
+
+    auto* genAction = toolbar->addAction("Generate");
+    connect(genAction, &QAction::triggered, this, &MainWindow::onGenerate);
+
+    auto* exportAction = toolbar->addAction("Export G-code");
+    connect(exportAction, &QAction::triggered, this, &MainWindow::onExport);
+}
+
+void MainWindow::setupFeatureTree() {
+    auto* dock = new QDockWidget("Features", this);
+    dock->setAllowedAreas(Qt::LeftDockWidgetArea);
+
+    featureTree_ = new QTreeWidget();
+    featureTree_->setHeaderLabels({"ID", "Type", "X (mm)", "A (°)"});
+    featureTree_->setColumnCount(4);
+
+    dock->setWidget(featureTree_);
+    addDockWidget(Qt::LeftDockWidgetArea, dock);
+}
+
+void MainWindow::setupCenterPanel() {
+    centerTabs_ = new QTabWidget();
+
+    gcodeView_ = new QPlainTextEdit();
+    gcodeView_->setReadOnly(true);
+    gcodeView_->setFont(QFont("Consolas", 9));
+    centerTabs_->addTab(gcodeView_, "G-code");
+
+    logView_ = new QPlainTextEdit();
+    logView_->setReadOnly(true);
+    logView_->setFont(QFont("Consolas", 9));
+    centerTabs_->addTab(logView_, "Log");
+
+    setCentralWidget(centerTabs_);
+}
+
+void MainWindow::setupParamsPanel() {
+    auto* dock = new QDockWidget("Parameters", this);
+    dock->setAllowedAreas(Qt::RightDockWidgetArea);
+
+    auto* container = new QWidget();
+    auto* layout = new QFormLayout(container);
+
+    // Tube params
+    tubeRadius_ = new QDoubleSpinBox();
+    tubeRadius_->setRange(1.0, 500.0);
+    tubeRadius_->setValue(doc_.profile.outerRadius);
+    tubeRadius_->setSuffix(" mm");
+    layout->addRow("Tube Radius:", tubeRadius_);
+
+    tubeLength_ = new QDoubleSpinBox();
+    tubeLength_->setRange(10.0, 12000.0);
+    tubeLength_->setValue(doc_.profile.length);
+    tubeLength_->setSuffix(" mm");
+    layout->addRow("Tube Length:", tubeLength_);
+
+    // Process params
+    kerfWidth_ = new QDoubleSpinBox();
+    kerfWidth_->setRange(0.0, 2.0);
+    kerfWidth_->setValue(doc_.params.kerf.width);
+    kerfWidth_->setSingleStep(0.01);
+    kerfWidth_->setDecimals(3);
+    kerfWidth_->setSuffix(" mm");
+    layout->addRow("Kerf Width:", kerfWidth_);
+
+    feedrate_ = new QDoubleSpinBox();
+    feedrate_->setRange(100.0, 50000.0);
+    feedrate_->setValue(doc_.params.cutting.feedrate);
+    feedrate_->setSuffix(" mm/min");
+    layout->addRow("Feedrate:", feedrate_);
+
+    power_ = new QDoubleSpinBox();
+    power_->setRange(0.0, 10000.0);
+    power_->setValue(doc_.params.cutting.power);
+    power_->setSuffix(" W");
+    layout->addRow("Power:", power_);
+
+    dock->setWidget(container);
+    addDockWidget(Qt::RightDockWidgetArea, dock);
+}
+
+void MainWindow::onOpenDxf() {
+    QString path = QFileDialog::getOpenFileName(this, "Open DXF File",
+        QString(), "DXF Files (*.dxf);;All Files (*)");
+    if (path.isEmpty()) return;
+
+    appendLog("Opening: " + path);
+
+    auto dxfReader = GeometryFactory::createDxfReader();
+    DxfImportStage importStage;
+    auto result = importStage.execute(path.toStdString(), *dxfReader);
+
+    if (!result.success) {
+        QMessageBox::warning(this, "Import Failed", QString::fromStdString(result.errorMessage));
+        appendLog("ERROR: " + QString::fromStdString(result.errorMessage));
+        return;
+    }
+
+    // Store in document
+    doc_.importedGeom.source = ImportSource::DXF;
+    doc_.importedGeom.originalFile = path.toStdString();
+    doc_.importedGeom.dxfCutContours = result.cutContours;
+    doc_.importedGeom.dxfEngraveContours = result.engraveContours;
+    doc_.importedGeom.dxfMarkContours = result.markContours;
+    doc_.pipelineState.invalidateFrom(PipelineStage::Import);
+    doc_.pipelineState.stageValid[0] = true;
+
+    appendLog(QString("Imported: %1 cut contours, %2 engrave, %3 mark")
+        .arg(result.cutContours.size())
+        .arg(result.engraveContours.size())
+        .arg(result.markContours.size()));
+
+    for (const auto& w : result.warnings) {
+        appendLog("WARN: " + QString::fromStdString(w));
+    }
+
+    updateStatus();
+}
+
+void MainWindow::onGenerate() {
+    if (!doc_.importedGeom.hasGeometry()) {
+        QMessageBox::information(this, "No File", "Open a DXF file first.");
+        return;
+    }
+
+    // Sync params from UI
+    doc_.profile.outerRadius = tubeRadius_->value();
+    doc_.profile.length = tubeLength_->value();
+    doc_.params.kerf.width = kerfWidth_->value();
+    doc_.params.cutting.feedrate = feedrate_->value();
+    doc_.params.cutting.power = power_->value();
+
+    appendLog("Generating toolpath...");
+
+    // Invalidate all stages after import
+    doc_.pipelineState.invalidateFrom(PipelineStage::Recognition);
+
+    runner_.rebuildFrom(doc_, PipelineStage::Import);
+
+    // Update UI
+    updateFeatureTree();
+
+    if (!doc_.gcode.isEmpty()) {
+        gcodeView_->setPlainText(QString::fromStdString(doc_.gcode.content));
+        centerTabs_->setCurrentIndex(0);
+        appendLog(QString("G-code generated: %1 lines").arg(doc_.gcode.lineCount));
+    } else {
+        appendLog("WARNING: G-code generation produced empty output");
+    }
+
+    updateStatus();
+}
+
+void MainWindow::onExport() {
+    if (doc_.gcode.isEmpty()) {
+        QMessageBox::information(this, "No G-code", "Generate G-code first.");
+        return;
+    }
+
+    QString path = QFileDialog::getSaveFileName(this, "Export G-code",
+        "output.nc", "NC Files (*.nc);;G-code (*.gcode);;All Files (*)");
+    if (path.isEmpty()) return;
+
+    std::ofstream file(path.toStdString());
+    if (!file.is_open()) {
+        QMessageBox::warning(this, "Export Failed", "Cannot write to: " + path);
+        return;
+    }
+
+    file << doc_.gcode.content;
+    file.close();
+
+    appendLog("Exported: " + path);
+    updateStatus();
+}
+
+void MainWindow::updateFeatureTree() {
+    featureTree_->clear();
+
+    for (const auto& f : doc_.features.features) {
+        auto* item = new QTreeWidgetItem();
+        item->setText(0, QString::number(f.id));
+
+        // Feature type name
+        QString typeName;
+        switch (f.type) {
+            case FeatureType::CircularHole:    typeName = "Hole"; break;
+            case FeatureType::OvalHole:        typeName = "Oval"; break;
+            case FeatureType::RectSlot:        typeName = "Slot"; break;
+            case FeatureType::FreeformCutout:  typeName = "Cutout"; break;
+            case FeatureType::CopeCut:         typeName = "Cope"; break;
+            case FeatureType::StraightEndCut:  typeName = "EndCut"; break;
+            case FeatureType::AngledEndCut:    typeName = "AngledEnd"; break;
+            case FeatureType::Engrave:         typeName = "Engrave"; break;
+            case FeatureType::Mark:            typeName = "Mark"; break;
+            default:                           typeName = "Other"; break;
+        }
+        item->setText(1, typeName);
+        item->setText(2, QString::number(f.axialPosition, 'f', 1));
+        item->setText(3, QString::number(f.angularPosition, 'f', 1));
+
+        featureTree_->addTopLevelItem(item);
+    }
+
+    featureTree_->resizeColumnToContents(0);
+    featureTree_->resizeColumnToContents(1);
+}
+
+void MainWindow::updateStatus() {
+    QString status;
+    if (doc_.importedGeom.hasGeometry()) {
+        status = QString("File: %1 | Features: %2 | G-code: %3 lines")
+            .arg(QString::fromStdString(doc_.importedGeom.originalFile.filename().string()))
+            .arg(doc_.features.features.size())
+            .arg(doc_.gcode.lineCount);
+    } else {
+        status = "No file loaded";
+    }
+    statusLabel_->setText(status);
+}
+
+void MainWindow::appendLog(const QString& msg) {
+    logView_->appendPlainText(msg);
+}
+
+} // namespace ltc
