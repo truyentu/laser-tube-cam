@@ -22,6 +22,12 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 # Core library (always built)
 add_subdirectory(src/core)
 
+# Geometry interfaces (header-only, always available)
+add_subdirectory(src/geometry/api)
+
+# Geometry implementations (pure C++ math — no OCCT dependency yet)
+add_subdirectory(src/geometry/occt)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()

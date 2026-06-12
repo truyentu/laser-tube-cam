@@ -14,3 +14,17 @@ target_link_libraries(core_tests PRIVATE
 
 include(GoogleTest)
 gtest_discover_tests(core_tests)
+
+# Geometry tests
+add_executable(geometry_tests
+    test_surface_mapper.cpp
+    test_curve_operations.cpp
+    test_dxf_reader.cpp
+)
+
+target_link_libraries(geometry_tests PRIVATE
+    geometry_occt
+    GTest::gtest_main
+)
+
+gtest_discover_tests(geometry_tests)
