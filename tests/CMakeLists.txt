@@ -70,3 +70,16 @@ target_link_libraries(unwrap_tests PRIVATE
 )
 
 gtest_discover_tests(unwrap_tests)
+
+# Toolpath tests
+add_executable(toolpath_tests
+    test_toolpath.cpp
+)
+
+target_link_libraries(toolpath_tests PRIVATE
+    toolpath
+    core
+    GTest::gtest_main
+)
+
+gtest_discover_tests(toolpath_tests)

@@ -40,6 +40,9 @@ add_subdirectory(src/unwrap)
 # Wrapping module
 add_subdirectory(src/wrapping)
 
+# Toolpath module
+add_subdirectory(src/toolpath)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()
