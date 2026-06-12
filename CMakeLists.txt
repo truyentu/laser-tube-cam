@@ -31,6 +31,9 @@ add_subdirectory(src/geometry/occt)
 # Import module
 add_subdirectory(src/import)
 
+# Recognition module
+add_subdirectory(src/recognition)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()

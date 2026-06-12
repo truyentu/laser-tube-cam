@@ -42,3 +42,16 @@ target_link_libraries(import_tests PRIVATE
 )
 
 gtest_discover_tests(import_tests)
+
+# Recognition tests
+add_executable(recognition_tests
+    test_recognition.cpp
+)
+
+target_link_libraries(recognition_tests PRIVATE
+    recognition
+    geometry_occt
+    GTest::gtest_main
+)
+
+gtest_discover_tests(recognition_tests)
