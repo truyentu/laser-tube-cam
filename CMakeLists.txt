@@ -28,6 +28,9 @@ add_subdirectory(src/geometry/api)
 # Geometry implementations (pure C++ math — no OCCT dependency yet)
 add_subdirectory(src/geometry/occt)
 
+# Import module
+add_subdirectory(src/import)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()

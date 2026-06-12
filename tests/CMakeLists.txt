@@ -28,3 +28,17 @@ target_link_libraries(geometry_tests PRIVATE
 )
 
 gtest_discover_tests(geometry_tests)
+
+# Import tests
+add_executable(import_tests
+    test_contour_builder.cpp
+    test_dxf_import.cpp
+)
+
+target_link_libraries(import_tests PRIVATE
+    import
+    geometry_occt
+    GTest::gtest_main
+)
+
+gtest_discover_tests(import_tests)
