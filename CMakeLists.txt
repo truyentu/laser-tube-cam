@@ -56,6 +56,9 @@ add_subdirectory(src/machine)
 add_subdirectory(src/postprocessor/api)
 add_subdirectory(src/postprocessor/custom)
 
+# Pipeline orchestrator
+add_subdirectory(src/pipeline)
+
 # Tests
 if(BUILD_TESTS)
     enable_testing()

@@ -135,3 +135,15 @@ target_link_libraries(postprocessor_tests PRIVATE
 )
 
 gtest_discover_tests(postprocessor_tests)
+
+# Pipeline integration tests
+add_executable(pipeline_tests
+    test_pipeline.cpp
+)
+
+target_link_libraries(pipeline_tests PRIVATE
+    pipeline
+    GTest::gtest_main
+)
+
+gtest_discover_tests(pipeline_tests)
