@@ -1,3 +1,10 @@
+# Copy required OCCT DLLs to test output directory (Windows + OCCT)
+if(USE_OCCT AND WIN32)
+    get_filename_component(OCCT_ROOT "${OpenCASCADE_DIR}/.." ABSOLUTE)
+    set(OCCT_BIN_DIR "${OCCT_ROOT}/win64/vc14/bin")
+    set(OCCT_3RD_DIR "${OCCT_ROOT}/../../3rdparty-vc14-64")
+endif()
+
 add_executable(core_tests
     test_math_types.cpp
     test_result.cpp
@@ -27,8 +34,6 @@ target_link_libraries(geometry_tests PRIVATE
     GTest::gtest_main
 )
 
-gtest_discover_tests(geometry_tests)
-
 # Import tests
 add_executable(import_tests
     test_contour_builder.cpp
@@ -41,8 +46,6 @@ target_link_libraries(import_tests PRIVATE
     GTest::gtest_main
 )
 
-gtest_discover_tests(import_tests)
-
 # Recognition tests
 add_executable(recognition_tests
     test_recognition.cpp
@@ -53,8 +56,6 @@ target_link_libraries(recognition_tests PRIVATE
     geometry_occt
     GTest::gtest_main
 )
-
-gtest_discover_tests(recognition_tests)
 
 # Unwrap & Wrap tests
 add_executable(unwrap_tests
@@ -68,8 +69,6 @@ target_link_libraries(unwrap_tests PRIVATE
     geometry_occt
     GTest::gtest_main
 )
-
-gtest_discover_tests(unwrap_tests)
 
 # Toolpath tests
 add_executable(toolpath_tests
@@ -95,8 +94,6 @@ target_link_libraries(compensation_tests PRIVATE
     GTest::gtest_main
 )
 
-gtest_discover_tests(compensation_tests)
-
 # Ordering tests
 add_executable(ordering_tests
     test_ordering.cpp
@@ -121,8 +118,6 @@ target_link_libraries(machine_tests PRIVATE
     GTest::gtest_main
 )
 
-gtest_discover_tests(machine_tests)
-
 # Post-processor tests
 add_executable(postprocessor_tests
     test_postprocessor.cpp
@@ -146,4 +141,37 @@ target_link_libraries(pipeline_tests PRIVATE
     GTest::gtest_main
 )
 
-gtest_discover_tests(pipeline_tests)
+# For tests that link OCCT: use add_test (avoid build-time exe discovery)
+# Set PATH environment so ctest finds DLLs at runtime
+if(USE_OCCT AND WIN32)
+    set(OCCT_PATH_ENV "PATH=${OCCT_BIN_DIR}\;$ENV{PATH}")
+
+    add_test(NAME geometry_tests COMMAND geometry_tests)
+    set_tests_properties(geometry_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    add_test(NAME import_tests COMMAND import_tests)
+    set_tests_properties(import_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    add_test(NAME recognition_tests COMMAND recognition_tests)
+    set_tests_properties(recognition_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    add_test(NAME unwrap_tests COMMAND unwrap_tests)
+    set_tests_properties(unwrap_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    add_test(NAME compensation_tests COMMAND compensation_tests)
+    set_tests_properties(compensation_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    add_test(NAME machine_tests COMMAND machine_tests)
+    set_tests_properties(machine_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    add_test(NAME pipeline_tests COMMAND pipeline_tests)
+    set_tests_properties(pipeline_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+else()
+    gtest_discover_tests(geometry_tests)
+    gtest_discover_tests(import_tests)
+    gtest_discover_tests(recognition_tests)
+    gtest_discover_tests(unwrap_tests)
+    gtest_discover_tests(compensation_tests)
+    gtest_discover_tests(machine_tests)
+    gtest_discover_tests(pipeline_tests)
+endif()
