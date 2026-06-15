@@ -7,6 +7,7 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 add_executable(laser-tube-cam-ui
     main.cpp
     MainWindow.cpp
+    TubeViewerWidget.cpp
 )
 
 target_include_directories(laser-tube-cam-ui PRIVATE
@@ -19,6 +20,18 @@ target_link_libraries(laser-tube-cam-ui PRIVATE
     import
     Qt6::Widgets
 )
+
+# OCCT visualization libs for 3D viewer
+if(USE_OCCT)
+    find_package(OpenCASCADE REQUIRED CONFIG)
+    target_link_libraries(laser-tube-cam-ui PRIVATE
+        TKOpenGl TKV3d TKService TKPrim
+    )
+    target_include_directories(laser-tube-cam-ui PRIVATE
+        ${OpenCASCADE_INCLUDE_DIR}
+    )
+    target_compile_definitions(laser-tube-cam-ui PRIVATE LTC_HAS_OCCT=1)
+endif()
 
 # Windows: deploy DLLs next to exe
 if(WIN32)

@@ -8,6 +8,7 @@
 #include <QLabel>
 #include <core/tube_document.h>
 #include <pipeline/PipelineRunner.h>
+#include "TubeViewerWidget.h"
 
 namespace ltc {
 
@@ -43,6 +44,7 @@ private:
     QPlainTextEdit* logView_ = nullptr;
     QTabWidget* centerTabs_ = nullptr;
     QLabel* statusLabel_ = nullptr;
+    TubeViewerWidget* viewer_ = nullptr;
 
     // Params
     QDoubleSpinBox* kerfWidth_ = nullptr;

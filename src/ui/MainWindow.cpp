@@ -73,6 +73,12 @@ void MainWindow::setupFeatureTree() {
 }
 
 void MainWindow::setupCenterPanel() {
+    // Splitter: 3D viewer (top) + tabs (bottom)
+    auto* splitter = new QSplitter(Qt::Vertical);
+
+    viewer_ = new TubeViewerWidget();
+    splitter->addWidget(viewer_);
+
     centerTabs_ = new QTabWidget();
 
     gcodeView_ = new QPlainTextEdit();
@@ -85,7 +91,11 @@ void MainWindow::setupCenterPanel() {
     logView_->setFont(QFont("Consolas", 9));
     centerTabs_->addTab(logView_, "Log");
 
-    setCentralWidget(centerTabs_);
+    splitter->addWidget(centerTabs_);
+    splitter->setStretchFactor(0, 7);  // viewer 70%
+    splitter->setStretchFactor(1, 3);  // tabs 30%
+
+    setCentralWidget(splitter);
 }
 
 void MainWindow::setupParamsPanel() {
@@ -212,6 +222,9 @@ void MainWindow::onOpenStep() {
         appendLog("WARN: " + QString::fromStdString(w));
     }
 
+    // Show tube in 3D viewer
+    viewer_->displayTube(doc_.profile);
+
     updateStatus();
 }
 
@@ -245,6 +258,10 @@ void MainWindow::onGenerate() {
     } else {
         appendLog("WARNING: G-code generation produced empty output");
     }
+
+    // Display toolpath in 3D viewer
+    viewer_->displayTube(doc_.profile);
+    viewer_->displayToolpath(doc_.toolpaths, doc_.profile);
 
     updateStatus();
 }

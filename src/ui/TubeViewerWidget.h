@@ -1,0 +1,36 @@
+#pragma once
+
+#include <QWidget>
+#include <core/tube_profile.h>
+#include <core/toolpath.h>
+
+namespace ltc {
+
+class TubeViewerWidget : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit TubeViewerWidget(QWidget* parent = nullptr);
+    ~TubeViewerWidget() override;
+
+    void displayTube(const TubeProfile& profile);
+    void displayToolpath(const ToolpathSet& toolpaths, const TubeProfile& profile);
+    void clearAll();
+    void fitAll();
+
+protected:
+    void showEvent(QShowEvent* event) override;
+    void paintEvent(QPaintEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
+    QPaintEngine* paintEngine() const override;
+
+private:
+    class Impl;
+    Impl* impl_;
+};
+
+} // namespace ltc
