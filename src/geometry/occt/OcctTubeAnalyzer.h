@@ -31,8 +31,10 @@ private:
     TopTools_IndexedMapOfShape wireMap_;
     TopTools_IndexedDataMapOfShapeListOfShape edgeFaceMap_;
     bool indexed_ = false;
+    bool normalized_ = false;
 
     void buildIndex();
+    void normalizeOrientation();  // align tube axis to X
 #endif
 };
 

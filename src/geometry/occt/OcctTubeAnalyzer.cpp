@@ -36,6 +36,7 @@ namespace ltc {
 void OcctTubeAnalyzer::setShape(const TopoDS_Shape& shape) {
     shape_ = shape;
     indexed_ = false;
+    normalized_ = false;
     faceMap_.Clear();
     wireMap_.Clear();
 }
@@ -67,6 +68,76 @@ void OcctTubeAnalyzer::buildIndex() {
     TopExp::MapShapesAndAncestors(shape_, TopAbs_EDGE, TopAbs_FACE, edgeFaceMap_);
 
     indexed_ = true;
+}
+
+void OcctTubeAnalyzer::normalizeOrientation() {
+    if (normalized_ || shape_.IsNull()) return;
+
+    // Find largest cylindrical face to determine tube axis
+    TopTools_IndexedMapOfShape tempFaceMap;
+    TopExp::MapShapes(shape_, TopAbs_FACE, tempFaceMap);
+
+    double bestArea = 0;
+    gp_Ax1 tubeAxis;
+    gp_Pnt tubeOrigin;
+    bool found = false;
+
+    for (int i = 1; i <= tempFaceMap.Extent(); i++) {
+        const TopoDS_Face& face = TopoDS::Face(tempFaceMap(i));
+        BRepAdaptor_Surface surf(face);
+        if (surf.GetType() == GeomAbs_Cylinder) {
+            GProp_GProps props;
+            BRepGProp::SurfaceProperties(face, props);
+            double area = props.Mass();
+            if (area > bestArea) {
+                bestArea = area;
+                gp_Cylinder cyl = surf.Cylinder();
+                tubeAxis = cyl.Axis();
+                tubeOrigin = cyl.Axis().Location();
+                found = true;
+            }
+        }
+    }
+
+    if (!found) { normalized_ = true; return; }
+
+    // Check if already aligned to X axis
+    gp_Dir tubeDir = tubeAxis.Direction();
+    if (std::abs(tubeDir.X()) > 0.999) {
+        // Already X-aligned, just translate origin to X=0
+        if (tubeOrigin.Distance(gp_Pnt(0, 0, 0)) > 0.01) {
+            gp_Trsf trsf;
+            trsf.SetTranslation(gp_Vec(tubeOrigin, gp_Pnt(0, 0, 0)));
+            BRepBuilderAPI_Transform xform(shape_, trsf, true);
+            shape_ = xform.Shape();
+            indexed_ = false;
+        }
+        normalized_ = true;
+        return;
+    }
+
+    // Build coordinate system from detected tube axis
+    // Tube axis direction → becomes X
+    gp_Dir xDir = tubeDir;
+    // Find perpendicular direction for Y
+    gp_Dir yDir;
+    if (std::abs(xDir.Z()) < 0.9) {
+        yDir = gp_Dir(0, 0, 1).Crossed(xDir);
+    } else {
+        yDir = gp_Dir(0, 1, 0).Crossed(xDir);
+    }
+
+    gp_Ax3 fromSystem(tubeOrigin, xDir, yDir);
+    gp_Ax3 toSystem(gp_Pnt(0, 0, 0), gp_Dir(1, 0, 0), gp_Dir(0, 1, 0));
+
+    gp_Trsf trsf;
+    trsf.SetDisplacement(fromSystem, toSystem);
+
+    BRepBuilderAPI_Transform xform(shape_, trsf, true);
+    shape_ = xform.Shape();
+
+    indexed_ = false;
+    normalized_ = true;
 }
 
 bool OcctTubeAnalyzer::loadFromFile(const std::filesystem::path& path) {
@@ -335,6 +406,10 @@ bool OcctTubeAnalyzer::healTopology(double tolerance) {
     fixer->Perform();
     shape_ = fixer->Shape();
     indexed_ = false;
+
+    // Normalize tube orientation to X-axis after healing
+    normalizeOrientation();
+
     return true;
 }
 
