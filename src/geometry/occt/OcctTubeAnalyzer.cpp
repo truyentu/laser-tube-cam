@@ -12,10 +12,12 @@
 #include <GCPnts_UniformDeflection.hxx>
 #include <GProp_GProps.hxx>
 #include <GeomAbs_SurfaceType.hxx>
+#include <ShapeAnalysis.hxx>
 #include <ShapeFix_Shape.hxx>
 #include <STEPControl_Reader.hxx>
 #include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
+#include <TopTools_IndexedMapOfShape.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Wire.hxx>
@@ -47,17 +49,17 @@ void OcctTubeAnalyzer::buildIndex() {
     // Index faces
     TopExp::MapShapes(shape_, TopAbs_FACE, faceMap_);
 
-    // Index wires (all inner wires across all faces)
+    // Index inner wires (holes) across all faces using ShapeAnalysis::OuterWire
     for (int i = 1; i <= faceMap_.Extent(); i++) {
         const TopoDS_Face& face = TopoDS::Face(faceMap_(i));
-        TopExp_Explorer wireExp(face, TopAbs_WIRE);
-        // First wire is usually outer, rest are inner
-        bool isFirst = true;
-        for (; wireExp.More(); wireExp.Next()) {
-            if (!isFirst) {
-                wireMap_.Add(wireExp.Current());
+        TopoDS_Wire outerWire = ShapeAnalysis::OuterWire(face);
+
+        TopTools_IndexedMapOfShape localWires;
+        TopExp::MapShapes(face, TopAbs_WIRE, localWires);
+        for (int j = 1; j <= localWires.Extent(); j++) {
+            if (!localWires(j).IsSame(outerWire)) {
+                wireMap_.Add(localWires(j));
             }
-            isFirst = false;
         }
     }
 
@@ -216,16 +218,20 @@ std::vector<WireLoopInfo> OcctTubeAnalyzer::getInnerLoops(int faceId) {
     if (faceId < 1 || faceId > faceMap_.Extent()) return result;
 
     const TopoDS_Face& face = TopoDS::Face(faceMap_(faceId));
-    TopExp_Explorer wireExp(face, TopAbs_WIRE);
 
-    bool isFirst = true;
-    for (; wireExp.More(); wireExp.Next()) {
-        if (isFirst) {
-            isFirst = false;
-            continue;  // skip outer wire
-        }
+    // Use ShapeAnalysis to correctly identify outer wire
+    TopoDS_Wire outerWire = ShapeAnalysis::OuterWire(face);
 
-        const TopoDS_Wire& wire = TopoDS::Wire(wireExp.Current());
+    // Get all wires on this face
+    TopTools_IndexedMapOfShape wireMapLocal;
+    TopExp::MapShapes(face, TopAbs_WIRE, wireMapLocal);
+
+    for (int i = 1; i <= wireMapLocal.Extent(); i++) {
+        const TopoDS_Wire& wire = TopoDS::Wire(wireMapLocal(i));
+
+        // Skip outer wire — only collect inner wires (holes)
+        if (wire.IsSame(outerWire)) continue;
+
         int wireIdx = wireMap_.FindIndex(wire);
         if (wireIdx < 1) {
             wireMap_.Add(wire);

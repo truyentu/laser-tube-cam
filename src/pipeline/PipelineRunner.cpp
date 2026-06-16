@@ -1,8 +1,10 @@
 #include "PipelineRunner.h"
+#include <core/tolerances.h>
 #include <geometry/api/GeometryFactory.h>
 #include <geometry/api/ISurfaceMapper.h>
 #include <geometry/api/ITubeAnalyzer.h>
 #include <geometry/api/ICurveOperations.h>
+#include <geometry/api/IStepReader.h>
 #include <recognition/RecognitionStage.h>
 #include <wrapping/DxfWrapStage.h>
 #include <unwrap/UnwrapStage.h>
@@ -32,6 +34,15 @@ void PipelineRunner::rebuildFrom(TubeDocument& doc, PipelineStage stage) {
     // Stage 1: Recognition / DXF Wrapping
     if (start <= 1 && !doc.pipelineState.isValid(PipelineStage::Recognition)) {
         if (doc.importedGeom.isSTEP()) {
+            // Reload shape from file into analyzer
+            auto stepReader = GeometryFactory::createStepReader();
+            auto stepResult = stepReader->import(doc.importedGeom.originalFile);
+            if (stepResult.success) {
+                int tubeIdx = stepResult.tubeIndices.empty() ? 0 : stepResult.tubeIndices[0];
+                stepReader->transferToAnalyzer(*analyzer, tubeIdx);
+                analyzer->healTopology(tol::healing);
+            }
+
             RecognitionStage recogStage;
             auto result = recogStage.execute(*analyzer, doc.profile);
             if (result.success) {
