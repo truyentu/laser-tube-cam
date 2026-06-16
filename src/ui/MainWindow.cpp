@@ -222,8 +222,12 @@ void MainWindow::onOpenStep() {
         appendLog("WARN: " + QString::fromStdString(w));
     }
 
-    // Show tube in 3D viewer
-    viewer_->displayTube(doc_.profile);
+    // Show tube in 3D viewer (actual STEP shape)
+    if (doc_.importedGeom.isSTEP()) {
+        viewer_->displayStepShape(doc_.importedGeom.originalFile);
+    } else {
+        viewer_->displayTube(doc_.profile);
+    }
 
     updateStatus();
 }
@@ -242,11 +246,22 @@ void MainWindow::onGenerate() {
     doc_.params.cutting.power = power_->value();
 
     appendLog("Generating toolpath...");
+    appendLog(QString("Profile: R=%1 L=%2 type=%3")
+        .arg(doc_.profile.outerRadius).arg(doc_.profile.length)
+        .arg(doc_.profile.isRound() ? "Round" : "Rect"));
 
     // Invalidate all stages after import
     doc_.pipelineState.invalidateFrom(PipelineStage::Recognition);
 
     runner_.rebuildFrom(doc_, PipelineStage::Import);
+
+    // Log recognition results
+    appendLog(QString("Features detected: %1").arg(doc_.features.features.size()));
+    for (const auto& f : doc_.features.features) {
+        appendLog(QString("  Feature %1: type=%2 pts=%3")
+            .arg(f.id).arg(static_cast<int>(f.type))
+            .arg(f.boundary3D.points.size()));
+    }
 
     // Update UI
     updateFeatureTree();

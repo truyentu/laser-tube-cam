@@ -11,6 +11,7 @@
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <OpenGl_GraphicDriver.hxx>
 #include <Quantity_Color.hxx>
+#include <STEPControl_Reader.hxx>
 #include <V3d_View.hxx>
 #include <V3d_Viewer.hxx>
 #include <WNT_Window.hxx>
@@ -195,6 +196,36 @@ void TubeViewerWidget::displayTube(const TubeProfile& profile) {
     fitAll();
 #else
     (void)profile;
+#endif
+}
+
+void TubeViewerWidget::displayStepShape(const std::filesystem::path& stepFile) {
+#ifdef LTC_HAS_OCCT
+    if (!impl_->initialized || impl_->context.IsNull()) return;
+
+    // Remove old tube
+    if (!impl_->tubeShape.IsNull()) {
+        impl_->context->Remove(impl_->tubeShape, Standard_False);
+        impl_->tubeShape.Nullify();
+    }
+
+    // Load actual shape from STEP file
+    STEPControl_Reader reader;
+    auto status = reader.ReadFile(stepFile.string().c_str());
+    if (status != IFSelect_RetDone) return;
+
+    reader.TransferRoots();
+    TopoDS_Shape shape = reader.OneShape();
+    if (shape.IsNull()) return;
+
+    impl_->tubeShape = new AIS_Shape(shape);
+    impl_->tubeShape->SetColor(Quantity_NOC_LIGHTSTEELBLUE);
+    impl_->tubeShape->SetTransparency(0.3);
+    impl_->context->Display(impl_->tubeShape, AIS_Shaded, -1, Standard_False);
+
+    fitAll();
+#else
+    (void)stepFile;
 #endif
 }
 
