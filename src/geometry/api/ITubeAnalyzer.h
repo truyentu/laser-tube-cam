@@ -35,6 +35,12 @@ struct WireLoopInfo {
     BBox3D      bbox;
 };
 
+struct CutLoopInfo {
+    int         loopId = -1;
+    BBox3D      bbox;
+    int         edgeCount = 0;
+};
+
 class ITubeAnalyzer {
 public:
     virtual ~ITubeAnalyzer() = default;
@@ -47,6 +53,9 @@ public:
     virtual SurfaceType getSurfaceType(int faceId) = 0;
     virtual std::pair<int, int> getAdjacentFaces(int edgeId) = 0;
     virtual bool healTopology(double tolerance) = 0;
+
+    // Boundary-edge based cut detection (preferred over getInnerLoops)
+    virtual std::vector<CutLoopInfo> getCutLoops() = 0;
 };
 
 } // namespace ltc
