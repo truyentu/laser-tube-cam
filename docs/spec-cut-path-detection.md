@@ -73,7 +73,8 @@ Input: shape_ (normalized)
 Output: map<int faceId, FaceClass>
 
 enum FaceClass {
-    OUTER_TUBE,    // cylindrical, same axis+radius as main tube
+    OUTER_TUBE,    // cylindrical, same axis+radius as main tube, normal points OUTWARD
+    INNER_TUBE,    // cylindrical, same axis+radius, normal points INWARD (wall thickness)
     HOLE_WALL,     // cylindrical, smaller radius OR different axis
     END_CAP,       // planar, perpendicular to tube axis, at tube ends
     CUT_FACE,      // planar or other, inside tube volume
@@ -85,17 +86,26 @@ enum FaceClass {
 
 | Condition | Class |
 |-----------|-------|
-| Cylindrical + axis ≈ tube axis + radius ≈ tube radius | OUTER_TUBE |
+| Cylindrical + axis ≈ tube axis + radius ≈ tube radius + **normal outward** | OUTER_TUBE |
+| Cylindrical + axis ≈ tube axis + radius ≈ tube radius + **normal inward** | INNER_TUBE |
 | Cylindrical + axis ⊥ tube axis | HOLE_WALL (radial hole) |
 | Cylindrical + axis ≈ tube axis + radius < tube radius | HOLE_WALL (inner surface) |
-| Planar + normal ≈ tube axis + position at X≈0 or X≈length | END_CAP |
+| Planar + normal ≈ tube axis + position at ends (proportional check) | END_CAP |
 | Planar + not end cap | CUT_FACE |
 | Other surface types | OTHER |
 
+**Normal direction check (C-01 fix):**
+```cpp
+// Evaluate face normal at UV midpoint
+// If normal dot (point - tube_axis_line) > 0 → outward → OUTER_TUBE
+// If normal dot (point - tube_axis_line) < 0 → inward → INNER_TUBE
+// This distinguishes outer surface from inner wall thickness surface
+```
+
 **Tolerances:**
 - Axis comparison: `dot(axisA, axisB) > 1 - ltc::tol::parallel`
-- Radius comparison: `|R_face - R_tube| < ltc::tol::coincident`
-- Position end cap: `X < 5mm` or `X > length - 5mm`
+- Radius comparison: `|R_face - R_tube| < ltc::tol::gapClose` (0.01mm, not coincident)
+- Position end cap: proportional `X < min(5mm, length*0.05)` or `X > length - min(5mm, length*0.05)`
 
 ### Step 3: Find Cut Boundary Edges
 
@@ -107,28 +117,42 @@ Algorithm:
   MapShapesAndAncestors(shape, TopAbs_EDGE, TopAbs_FACE, edgeFaceMap)
   
   For each edge E:
-    Get adjacent faces F1, F2 from edgeFaceMap
+    // C-02 fix: Guard for non-manifold edges
+    adjacentFaces = edgeFaceMap.FindFromKey(E)
+    If adjacentFaces.count != 2: skip  // seam, free, or non-manifold edge
     
-    If (classify(F1) == OUTER_TUBE && classify(F2) != OUTER_TUBE)
-    OR (classify(F2) == OUTER_TUBE && classify(F1) != OUTER_TUBE):
-      // Edge lies on boundary between tube surface and cut
+    // W-04 fix: Skip seam edges (cylinder parametric closure)
+    For each adjacent face F:
+      If BRep_Tool::IsClosed(E, F): skip edge entirely
+    
+    Get face F1, F2 from adjacentFaces
+    
+    If (classify(F1) == OUTER_TUBE && classify(F2) != OUTER_TUBE && classify(F2) != INNER_TUBE)
+    OR (classify(F2) == OUTER_TUBE && classify(F1) != OUTER_TUBE && classify(F1) != INNER_TUBE):
+      // Edge lies on boundary between tube outer surface and cut
       
-      // Optional: verify concavity (dihedral angle check)
-      // Normal of OUTER face points outward
-      // Normal of CUT face points into cut volume
-      // → angle between them at edge < 180° = concave = cut boundary ✓
-      
-      cutBoundaryEdges.insert(E)
+      // W-03 fix: Dihedral angle check REQUIRED (not optional)
+      // Excludes fillet/chamfer edges that also border OUTER_TUBE
+      angle = computeDihedralAngle(E, F1, F2)
+      If angle > 90°:  // concave → confirmed cut boundary
+        cutBoundaryEdges.insert(E)
+      Else:
+        // convex → fillet/chamfer/tangent edge → skip
 ```
 
-**Dihedral angle verification (optional but recommended):**
+**Dihedral angle computation (REQUIRED):**
 ```cpp
 // At edge midpoint:
-//   Get normal N1 of face1 (pointing outward from solid)
-//   Get normal N2 of face2
-//   Compute angle = acos(N1 · N2)
-//   If angle > 90° → concave → confirmed cut boundary
-//   If angle < 90° → convex → likely fillet/chamfer, skip
+//   1. Get parameter t at edge midpoint
+//   2. Get UV on face1 at edge point → evaluate normal N1
+//   3. Get UV on face2 at edge point → evaluate normal N2
+//   4. Consider face Orientation() to flip normals correctly
+//   5. angle = acos(N1 · N2)
+//   6. If angle > 90° → concave (cut boundary)
+//   7. If angle ≤ 90° → convex (fillet/chamfer, skip)
+//
+// OCCT: BRepGProp_Face(face).Normal(u, v, point, normal)
+// Or: BRepAdaptor_Surface + evaluating D1() for UV derivatives → cross product
 ```
 
 ### Step 4: Chain Edges Into Closed Loops
@@ -143,32 +167,46 @@ Algorithm:
   While remaining not empty:
     Take first edge E → start new chain
     chain = [E]
-    currentVertex = end_vertex(E)
+    
+    // C-03 fix: Use oriented vertices (respect edge FORWARD/REVERSED)
+    TopoDS_Vertex vFirst, vLast;
+    TopExp::Vertices(E, vFirst, vLast, Standard_True)  // True = consider orientation
+    currentVertex = vLast
+    startVertex = vFirst
     
     Repeat:
       Find edge E' in remaining where:
-        start_vertex(E') == currentVertex OR end_vertex(E') == currentVertex
+        TopExp::Vertices(E', v1, v2, Standard_True)
+        v1 == currentVertex OR v2 == currentVertex
+        (use BRep_Tool::Pnt() distance < tol::coincident for comparison)
       
       If found:
         chain.append(E')
         remaining.remove(E')
-        currentVertex = other_vertex(E', currentVertex)
+        // Update currentVertex to the OTHER end of E'
+        If v1 ≈ currentVertex: currentVertex = v2
+        Else: currentVertex = v1
       Else:
         break  // gap or open chain
     
-    Until currentVertex == start_vertex(chain[0])  // loop closed
+    Until BRep_Tool::Pnt(currentVertex).Distance(BRep_Tool::Pnt(startVertex)) < tol::gapClose
     
     If closed:
-      Build TopoDS_Wire from chain
+      Build TopoDS_Wire from chain using BRepBuilderAPI_MakeWire
       cutLoops.push_back(wire)
     Else:
-      warnings.push_back("Open edge chain detected")
+      // Attempt gap closing: if gap < tol::gapClose, force close
+      If gap < tol::gapClose:
+        close and add to cutLoops
+      Else:
+        warnings.push_back("Open edge chain detected, gap=" + gapSize)
 ```
 
 **Edge cases:**
-- Gaps smaller than tolerance → close
-- Branching (T-junctions) → may need disambiguation
+- Gaps smaller than tolerance → close automatically
+- Branching (T-junctions where 3+ edges meet at vertex) → pick edge that maintains smoothest direction (tangent continuity)
 - Self-intersecting loops → split into sub-loops
+- **W-04: Seam edges already filtered in Step 3** → won't appear here
 
 ### Step 5: Loop → CutFeature
 
@@ -211,22 +249,80 @@ Algorithm:
 
 ---
 
-## 6. Data Structures
+## 6. Coordinate System & Transform (C-04 fix)
+
+### Problem:
+- Viewer hiện shape GỐC (từ STEP file, axis có thể là Z/Y/arbitrary)
+- Analyzer normalize shape về X-axis cho pipeline processing
+- Toolpath generated trên X-axis coords → không khớp với display
+
+### Solution: Lưu transform, apply inverse cho display
 
 ```cpp
-enum class FaceClass {
-    OuterTube,
-    HoleWall,
-    EndCap,
-    CutFace,
-    Other
-};
-
 struct TubeTopology {
     double tubeRadius;
     gp_Dir tubeAxis;           // always (1,0,0) after normalize
     gp_Pnt tubeOrigin;        // always (0,0,0) after normalize
     double tubeLength;
+    
+    gp_Trsf normalizeTransform;   // original → normalized
+    gp_Trsf inverseTransform;     // normalized → original (for display)
+    
+    std::map<int, FaceClass> faceClassification;
+    std::vector<TopoDS_Edge> cutBoundaryEdges;
+    std::vector<TopoDS_Wire> cutLoops;
+};
+```
+
+**Workflow:**
+```
+Import STEP → shape_original
+normalizeOrientation() → shape_normalized + store transform T
+Pipeline runs on shape_normalized → toolpath coords in X-axis system
+
+Display options:
+  Option A (recommended): Viewer shows NORMALIZED shape
+    → toolpath overlays match directly
+    → User sees tube horizontal (X-axis), familiar CAM orientation
+    
+  Option B: Viewer shows original shape
+    → apply T_inverse to toolpath points before display
+    → More complex, user sees original orientation
+```
+
+**Decision: Option A** — hiện normalized shape trong viewer.
+- CAM software convention: tube luôn hiện nằm ngang
+- Toolpath coords match viewer coords 1:1
+- Simpler implementation
+
+```cpp
+// In TubeViewerWidget::displayStepShape():
+// Load STEP → apply same normalizeTransform → display normalized shape
+// OR: analyzer exposes normalized shape for display
+```
+
+---
+
+## 7. Data Structures
+
+```cpp
+enum class FaceClass {
+    OuterTube,     // outer cylindrical surface (normal outward)
+    InnerTube,     // inner cylindrical surface (wall thickness, normal inward)
+    HoleWall,      // hole/slot cylindrical wall
+    EndCap,        // planar end face
+    CutFace,       // planar/other cut surface
+    Other          // unclassified
+};
+
+struct TubeTopology {
+    double tubeRadius;
+    double tubeLength;
+    
+    // Transform: original STEP coords → normalized (tube along X)
+    // Stored so viewer can display normalized shape
+    gp_Trsf normalizeTransform;
+    gp_Trsf inverseTransform;
     
     std::map<int, FaceClass> faceClassification;
     std::vector<TopoDS_Edge> cutBoundaryEdges;
@@ -236,19 +332,62 @@ struct TubeTopology {
 
 ---
 
-## 7. Edge Cases & Handling
+## 8. Fallback Strategy (S-02)
+
+```
+If boundary-edge method detects 0 features:
+  → Fallback to inner-wire method (original approach)
+  → Some STEP files (e.g., from FreeCAD) may keep 1 big face with inner wires
+  → Log: "Boundary edge method: 0 features. Trying inner wire fallback..."
+
+If both methods detect 0:
+  → Log warning: "No cut features detected in STEP file"
+  → Possible causes: plain tube, unsupported topology, or modeling issue
+```
+
+---
+
+## 9. Debug Logging (S-01)
+
+**Every step MUST produce structured log output** cho debugging:
+
+```
+[CutPathDetect] Step 1: normalizeOrientation — axis=(0,0,1)→(1,0,0), translated origin
+[CutPathDetect] Step 2: classifyFaces — 42 faces total:
+  OUTER_TUBE: 8, INNER_TUBE: 0, HOLE_WALL: 14, END_CAP: 2, CUT_FACE: 12, OTHER: 6
+[CutPathDetect] Step 3: findCutBoundaryEdges — 56 boundary edges found (of 180 total)
+  Skipped: 4 seam edges, 2 non-manifold, 8 convex (fillet)
+[CutPathDetect] Step 4: chainEdgesIntoLoops — 7 closed loops formed
+  Loop 1: 12 edges, closed ✓
+  Loop 2: 8 edges, closed ✓
+  ...
+[CutPathDetect] Step 5: loopToFeature — 7 features generated
+  Feature 1: 48 points, bbox 10x10x8mm, type=CircularHole
+  Feature 2: 64 points, bbox 20x5x12mm, type=RectSlot
+  ...
+```
+
+Implementation: dùng callback hoặc string vector cho UI Log tab.
+
+---
+
+## 10. Edge Cases & Handling
 
 | Edge Case | Handling |
 |-----------|----------|
 | Tube axis không song song X/Y/Z | normalizeOrientation() xoay về X |
-| Multiple cylinders cùng radius (split faces) | Group by axis+radius, all = OUTER_TUBE |
+| Multiple cylinders cùng radius (split faces) | Group by axis+radius+normal outward, all = OUTER_TUBE |
+| Inner tube surface (wall thickness) | Normal inward → INNER_TUBE, excluded from boundary detection |
 | Hole wall cũng cylindrical | Different axis OR smaller radius → HOLE_WALL |
-| Fillet/chamfer edges | Dihedral angle = convex → skip (not cut boundary) |
+| Fillet/chamfer edges | Dihedral angle ≤ 90° (convex) → skip (REQUIRED check) |
+| Seam edges on cylinder | BRep_Tool::IsClosed(edge,face) → skip |
+| Non-manifold edges (1 or 3+ faces) | adjacentFaces.count != 2 → skip |
 | Cope cut (tube-on-tube intersection) | Complex curve = OUTER_TUBE ↔ CUT_FACE boundary |
-| End cuts (miter, angled) | Edge at X≈0 or X≈length, face = planar angled |
+| End cuts (miter, angled) | Planar face at tube ends, proportional position check |
 | Open edge chains (tolerance gaps) | Close nếu gap < tol::gapClose |
-| T-junctions (3+ edges meet at vertex) | Split into separate loops |
-| Inner surfaces (tube wall thickness) | Classify as HOLE_WALL, not OUTER_TUBE |
+| T-junctions (3+ edges meet at vertex) | Pick edge with smoothest tangent continuity |
+| Edge orientation inconsistent | TopExp::Vertices with consider_orientation=True |
+| Shell model (no solid, no inner surface) | Skip INNER_TUBE check, works same way |
 
 ---
 
