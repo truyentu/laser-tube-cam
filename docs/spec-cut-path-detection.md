@@ -127,9 +127,11 @@ Algorithm:
     
     Get face F1, F2 from adjacentFaces
     
-    If (classify(F1) == OUTER_TUBE && classify(F2) != OUTER_TUBE && classify(F2) != INNER_TUBE)
-    OR (classify(F2) == OUTER_TUBE && classify(F1) != OUTER_TUBE && classify(F1) != INNER_TUBE):
+    If (classify(F1) == OUTER_TUBE && classify(F2) != OUTER_TUBE && classify(F2) != INNER_TUBE && classify(F2) != END_CAP)
+    OR (classify(F2) == OUTER_TUBE && classify(F1) != OUTER_TUBE && classify(F1) != INNER_TUBE && classify(F1) != END_CAP):
       // Edge lies on boundary between tube outer surface and cut
+      // END_CAP excluded → avoids false positive on normal tube ends
+      // Notched ends: notch surface = CUT_FACE (not END_CAP) → detected correctly
       
       // W-03 fix: Dihedral angle check REQUIRED (not optional)
       // Excludes fillet/chamfer edges that also border OUTER_TUBE
