@@ -11,41 +11,54 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
     RecognitionOutput output;
     nextFeatureId_ = 1;
 
-    // Step 1: Find main tube faces
-    auto mainFaceIds = findMainFaces(analyzer, profile);
-    if (mainFaceIds.empty()) {
-        output.success = false;
-        output.errorMessage = "Cannot identify main tube face(s)";
-        return output;
-    }
-    output.mainFaceCount = static_cast<int>(mainFaceIds.size());
+    // NEW: Use boundary-edge detection (getCutLoops)
+    auto cutLoops = analyzer.getCutLoops();
 
-    // Step 2: Extract inner loops from each main face
-    FeatureClassifier classifier;
-
-    for (int faceId : mainFaceIds) {
-        auto loops = analyzer.getInnerLoops(faceId);
-
-        for (const auto& loop : loops) {
-            auto points = analyzer.discretizeLoop(loop.loopId, tol::chordCut);
-            if (points.size() < 3) continue;
-
-            CutFeature feature;
-            feature.id = nextFeatureId_++;
-            feature.origin = FeatureOrigin::FromSTEP;
-            feature.boundary3D.points = points;
-            feature.boundary3D.isClosed = true;
-            feature.isThrough = true;
-            feature.isClosed = true;
-            feature.parentId = -1;
-
-            feature.type = classifier.classify(loop, analyzer, faceId, profile);
-
-            output.features.features.push_back(feature);
+    if (cutLoops.empty()) {
+        // Fallback: inner wire method on main faces
+        auto mainFaceIds = findMainFaces(analyzer, profile);
+        for (int faceId : mainFaceIds) {
+            auto loops = analyzer.getInnerLoops(faceId);
+            for (const auto& loop : loops) {
+                CutLoopInfo info;
+                info.loopId = loop.loopId;
+                info.bbox = loop.bbox;
+                cutLoops.push_back(info);
+            }
+        }
+        if (!cutLoops.empty()) {
+            output.warnings.push_back("Used inner-wire fallback method");
         }
     }
 
-    // Step 3: Detect end cuts
+    if (cutLoops.empty()) {
+        output.success = false;
+        output.errorMessage = "No cut features detected";
+        return output;
+    }
+
+    output.mainFaceCount = static_cast<int>(cutLoops.size());
+
+    // Discretize each loop → CutFeature
+    FeatureClassifier classifier;
+    for (const auto& loop : cutLoops) {
+        auto points = analyzer.discretizeLoop(loop.loopId, tol::chordCut);
+        if (points.size() < 3) continue;
+
+        CutFeature feature;
+        feature.id = nextFeatureId_++;
+        feature.origin = FeatureOrigin::FromSTEP;
+        feature.boundary3D.points = points;
+        feature.boundary3D.isClosed = true;
+        feature.isThrough = true;
+        feature.isClosed = true;
+        feature.parentId = -1;
+        feature.type = FeatureType::FreeformCutout;  // default, classify later
+
+        output.features.features.push_back(feature);
+    }
+
+    // Detect end cuts by position
     classifier.detectEndCuts(output.features, profile);
 
     // Step 4: Find optimal seam angle
