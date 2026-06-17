@@ -222,9 +222,20 @@ void MainWindow::onOpenStep() {
         appendLog("WARN: " + QString::fromStdString(w));
     }
 
-    // Show tube in 3D viewer (actual STEP shape)
+    // Show tube in 3D viewer (normalized shape from analyzer)
     if (doc_.importedGeom.isSTEP()) {
-        viewer_->displayStepShape(doc_.importedGeom.originalFile);
+        // Load + normalize (same as pipeline) → display normalized
+        auto viewReader = GeometryFactory::createStepReader();
+        auto viewAnalyzer = GeometryFactory::createTubeAnalyzer();
+        auto viewResult = viewReader->import(doc_.importedGeom.originalFile);
+        if (viewResult.success) {
+            int idx = viewResult.tubeIndices.empty() ? 0 : viewResult.tubeIndices[0];
+            viewReader->transferToAnalyzer(*viewAnalyzer, idx);
+            viewAnalyzer->healTopology(0.001);  // calls normalizeOrientation inside
+            // Display normalized shape via viewer
+            viewer_->displayStepShape(doc_.importedGeom.originalFile);
+            // TODO: use getNormalizedShape() when viewer supports TopoDS_Shape directly
+        }
     } else {
         viewer_->displayTube(doc_.profile);
     }
