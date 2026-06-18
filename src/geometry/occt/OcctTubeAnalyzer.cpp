@@ -551,13 +551,23 @@ std::vector<TopoDS_Edge> OcctTubeAnalyzer::findCutBoundaryEdges() {
         FaceClass c1 = faceClasses_[id1];
         FaceClass c2 = faceClasses_[id2];
 
-        // Boundary condition: OUTER_TUBE ↔ (not OUTER/INNER/END_CAP)
+        // Boundary condition: collect edges where tube surface meets cut surface
         bool isBoundary = false;
+
+        // Case 1: OUTER_TUBE ↔ cut surfaces (slots, holes, notch body)
         if (c1 == FaceClass::OuterTube &&
             c2 != FaceClass::OuterTube && c2 != FaceClass::InnerTube && c2 != FaceClass::EndCap)
             isBoundary = true;
         if (c2 == FaceClass::OuterTube &&
             c1 != FaceClass::OuterTube && c1 != FaceClass::InnerTube && c1 != FaceClass::EndCap)
+            isBoundary = true;
+
+        // Case 2: END_CAP ↔ notch/cut surfaces (notch at tube ends)
+        if (c1 == FaceClass::EndCap &&
+            (c2 == FaceClass::Other || c2 == FaceClass::HoleWall || c2 == FaceClass::CutFace))
+            isBoundary = true;
+        if (c2 == FaceClass::EndCap &&
+            (c1 == FaceClass::Other || c1 == FaceClass::HoleWall || c1 == FaceClass::CutFace))
             isBoundary = true;
 
         if (!isBoundary) continue;

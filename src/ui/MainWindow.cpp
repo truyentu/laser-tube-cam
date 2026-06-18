@@ -261,6 +261,81 @@ void MainWindow::onGenerate() {
         .arg(doc_.profile.outerRadius).arg(doc_.profile.length)
         .arg(doc_.profile.isRound() ? "Round" : "Rect"));
 
+    // Debug: run analyzer separately to get classification info
+    if (doc_.importedGeom.isSTEP()) {
+        auto dbgReader = GeometryFactory::createStepReader();
+        auto dbgAnalyzer = GeometryFactory::createTubeAnalyzer();
+        auto dbgResult = dbgReader->import(doc_.importedGeom.originalFile);
+        if (dbgResult.success) {
+            int idx = dbgResult.tubeIndices.empty() ? 0 : dbgResult.tubeIndices[0];
+            dbgReader->transferToAnalyzer(*dbgAnalyzer, idx);
+            dbgAnalyzer->healTopology(0.001);
+
+            // Write debug log to file
+            std::ofstream dbgLog("E:/DEV_CONTEXT_PROJECTs/general_asking/laser_asking/debug_output/debug_log.txt");
+
+            auto faces = dbgAnalyzer->getFaces();
+            int cylCount = 0, planeCount = 0, otherCount = 0;
+            for (const auto& f : faces) {
+                if (f.surfaceType == SurfaceType::Cylindrical) cylCount++;
+                else if (f.surfaceType == SurfaceType::Planar) planeCount++;
+                else otherCount++;
+            }
+            dbgLog << "Faces: " << faces.size() << " total (" << cylCount << " cyl, "
+                   << planeCount << " plane, " << otherCount << " other)\n";
+
+            // Log each face details
+            for (const auto& f : faces) {
+                dbgLog << "  Face " << f.faceId << ": type=";
+                switch (f.surfaceType) {
+                    case SurfaceType::Cylindrical: dbgLog << "Cyl"; break;
+                    case SurfaceType::Planar: dbgLog << "Plane"; break;
+                    default: dbgLog << "Other"; break;
+                }
+                dbgLog << " bbox=[" << f.bbox.min.x << "," << f.bbox.max.x << "] "
+                       << "isMain=" << f.isMainTubeFace << "\n";
+            }
+
+            auto cutLoops = dbgAnalyzer->getCutLoops();
+            dbgLog << "\ngetCutLoops: " << cutLoops.size() << " boundary-edge loops\n";
+            for (const auto& l : cutLoops) {
+                dbgLog << "  Loop " << l.loopId << ": edges=" << l.edgeCount
+                       << " bbox=[" << l.bbox.min.x << ".." << l.bbox.max.x << "]\n";
+            }
+
+            // Inner wire check on ALL cylindrical faces
+            dbgLog << "\nInner wires per cylindrical face:\n";
+            for (const auto& f : faces) {
+                if (f.surfaceType == SurfaceType::Cylindrical) {
+                    auto inner = dbgAnalyzer->getInnerLoops(f.faceId);
+                    if (!inner.empty()) {
+                        dbgLog << "  Face " << f.faceId << " (isMain=" << f.isMainTubeFace
+                               << "): " << inner.size() << " inner loops\n";
+                    }
+                }
+            }
+
+            // Check faces at tube ends (X near 0 or X near length)
+            dbgLog << "\nFaces near tube ends (X<50 or X>950):\n";
+            for (const auto& f : faces) {
+                if (f.bbox.min.x < 50.0 || f.bbox.max.x > 950.0) {
+                    dbgLog << "  Face " << f.faceId << ": type=";
+                    switch (f.surfaceType) {
+                        case SurfaceType::Cylindrical: dbgLog << "Cyl"; break;
+                        case SurfaceType::Planar: dbgLog << "Plane"; break;
+                        default: dbgLog << "Other"; break;
+                    }
+                    dbgLog << " X=[" << f.bbox.min.x << ".." << f.bbox.max.x << "]"
+                           << " Y=[" << f.bbox.min.y << ".." << f.bbox.max.y << "]"
+                           << " Z=[" << f.bbox.min.z << ".." << f.bbox.max.z << "]\n";
+                }
+            }
+
+            dbgLog.close();
+            appendLog("Debug log written to debug_output/debug_log.txt");
+        }
+    }
+
     // Invalidate all stages after import
     doc_.pipelineState.invalidateFrom(PipelineStage::Recognition);
 
