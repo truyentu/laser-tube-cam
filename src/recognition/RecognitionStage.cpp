@@ -14,10 +14,24 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
     // NEW: Use boundary-edge detection (getCutLoops)
     auto cutLoops = analyzer.getCutLoops();
 
+    // ALSO check inner wires on outer faces (catches holes not split into separate faces)
+    auto allFaces = analyzer.getFaces();
+    for (const auto& face : allFaces) {
+        if (face.surfaceType == SurfaceType::Cylindrical && face.isMainTubeFace) {
+            auto innerLoops = analyzer.getInnerLoops(face.faceId);
+            for (const auto& loop : innerLoops) {
+                CutLoopInfo info;
+                info.loopId = loop.loopId;
+                info.bbox = loop.bbox;
+                cutLoops.push_back(info);
+            }
+        }
+    }
+
     if (cutLoops.empty()) {
-        // Fallback: inner wire method on main faces
-        auto mainFaceIds = findMainFaces(analyzer, profile);
-        for (int faceId : mainFaceIds) {
+        // Final fallback: try all cylindrical faces
+        auto mainFaces = findMainFaces(analyzer, profile);
+        for (int faceId : mainFaces) {
             auto loops = analyzer.getInnerLoops(faceId);
             for (const auto& loop : loops) {
                 CutLoopInfo info;
