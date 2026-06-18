@@ -29,7 +29,9 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
     }
 
     // Deduplicate: same hole on multiple faces → keep only one
-    // Compare bbox centers — if overlap within tolerance, skip duplicate
+    // Use larger tolerance — same feature bbox centers may differ by up to 1mm
+    // due to different parametric representations across split faces
+    const double dedupTol = 1.0;  // 1mm — features closer than this are duplicates
     std::vector<CutLoopInfo> uniqueLoops;
     for (const auto& loop : cutLoops) {
         double cx = (loop.bbox.min.x + loop.bbox.max.x) / 2.0;
@@ -42,7 +44,7 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
             double ey = (existing.bbox.min.y + existing.bbox.max.y) / 2.0;
             double ez = (existing.bbox.min.z + existing.bbox.max.z) / 2.0;
             double dist = std::sqrt((cx-ex)*(cx-ex) + (cy-ey)*(cy-ey) + (cz-ez)*(cz-ez));
-            if (dist < tol::gapClose) {
+            if (dist < dedupTol) {
                 isDuplicate = true;
                 break;
             }
