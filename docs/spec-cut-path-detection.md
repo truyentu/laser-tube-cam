@@ -334,17 +334,58 @@ struct TubeTopology {
 
 ---
 
-## 8. Fallback Strategy (S-02)
+## 8. Detection Strategy — Combination (NOT Fallback)
+
+> **CRITICAL LESSON:** Một file STEP có thể chứa CẢ HAI loại topology cùng lúc:
+> - Rectangular slots/notches → split outer face → boundary edges
+> - Circular holes → inner wire loops trên outer face (face KHÔNG bị split)
+>
+> Không thể dùng "if A=0 then try B" — phải chạy CẢ HAI và merge.
+
+### Strategy: Combination
 
 ```
-If boundary-edge method detects 0 features:
-  → Fallback to inner-wire method (original approach)
-  → Some STEP files (e.g., from FreeCAD) may keep 1 big face with inner wires
-  → Log: "Boundary edge method: 0 features. Trying inner wire fallback..."
+results = []
 
-If both methods detect 0:
-  → Log warning: "No cut features detected in STEP file"
-  → Possible causes: plain tube, unsupported topology, or modeling issue
+// Method A: Boundary-edge detection (slots, notches, cope cuts)
+results += getCutLoops()   // finds edges between OUTER_TUBE and cut faces
+
+// Method B: Inner-wire detection (circular holes, blind holes)
+for each face classified as OUTER_TUBE:
+    results += getInnerLoops(face)  // finds wire loops inside outer face
+
+// Deduplicate (if both methods find same loop)
+results = removeDuplicateLoops(results)
+```
+
+### Why combination needed:
+
+| Cut type | STEP topology | Detection method |
+|----------|--------------|-----------------|
+| Rectangular slot | Boolean cut splits outer face into fragments | Boundary edges (Method A) |
+| Cope cut / saddle | Same — face split | Boundary edges (Method A) |
+| Miter / end notch | Same — face split | Boundary edges (Method A) |
+| Circular hole (through) | Inner wire loop on unsplit outer face | Inner wires (Method B) |
+| Oval hole | May be either, depends on CAD software | Both methods |
+| Blind hole | Inner wire loop | Inner wires (Method B) |
+
+### Deduplication:
+
+Nếu cả 2 methods detect cùng 1 feature (edge case):
+```
+// Compare loop bboxes — if overlap > 90% → same feature → keep one
+for each pair (loopA, loopB):
+    if bboxOverlap(loopA, loopB) > 0.9:
+        remove loopB  // prefer boundary-edge result (more accurate)
+```
+
+### Previous approach (WRONG):
+```
+// WRONG: Fallback pattern — misses holes when slots exist
+results = getCutLoops()
+if (results.empty()) {
+    results = getInnerLoops(...)  // NEVER RUNS if slots found
+}
 ```
 
 ---
