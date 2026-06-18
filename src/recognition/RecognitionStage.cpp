@@ -28,6 +28,31 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
         }
     }
 
+    // Deduplicate: same hole on multiple faces → keep only one
+    // Compare bbox centers — if overlap within tolerance, skip duplicate
+    std::vector<CutLoopInfo> uniqueLoops;
+    for (const auto& loop : cutLoops) {
+        double cx = (loop.bbox.min.x + loop.bbox.max.x) / 2.0;
+        double cy = (loop.bbox.min.y + loop.bbox.max.y) / 2.0;
+        double cz = (loop.bbox.min.z + loop.bbox.max.z) / 2.0;
+
+        bool isDuplicate = false;
+        for (const auto& existing : uniqueLoops) {
+            double ex = (existing.bbox.min.x + existing.bbox.max.x) / 2.0;
+            double ey = (existing.bbox.min.y + existing.bbox.max.y) / 2.0;
+            double ez = (existing.bbox.min.z + existing.bbox.max.z) / 2.0;
+            double dist = std::sqrt((cx-ex)*(cx-ex) + (cy-ey)*(cy-ey) + (cz-ez)*(cz-ez));
+            if (dist < tol::gapClose) {
+                isDuplicate = true;
+                break;
+            }
+        }
+        if (!isDuplicate) {
+            uniqueLoops.push_back(loop);
+        }
+    }
+    cutLoops = uniqueLoops;
+
     if (cutLoops.empty()) {
         // Final fallback: try all cylindrical faces
         auto mainFaces = findMainFaces(analyzer, profile);

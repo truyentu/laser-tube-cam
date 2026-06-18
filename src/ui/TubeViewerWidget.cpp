@@ -249,14 +249,24 @@ void TubeViewerWidget::displayToolpath(const ToolpathSet& toolpaths,
     for (const auto& path : toolpaths.paths) {
         if (path.points.size() < 2) continue;
 
-        // Convert CLPoints to 3D points
+        // Skip paths that are only rapid moves
+        bool hasCutPoints = false;
+        for (const auto& cl : path.points) {
+            if (cl.pointType != CLPoint::Rapid) { hasCutPoints = true; break; }
+        }
+        if (!hasCutPoints) continue;
+
+        // Convert CLPoints to 3D points — skip rapid segments
         std::vector<gp_Pnt> pts;
         pts.reserve(path.points.size());
         for (const auto& cl : path.points) {
+            if (cl.pointType == CLPoint::Rapid) continue;  // skip rapids
             Vec2 uv{cl.x, cl.a / 360.0 * perimeter};
             Vec3 p3d = mapper->to3D(uv);
             pts.push_back(gp_Pnt(p3d.x, p3d.y, p3d.z));
         }
+
+        if (pts.size() < 2) continue;
 
         // Build wire
         BRepBuilderAPI_MakeWire wireBuilder;
