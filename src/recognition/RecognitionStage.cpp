@@ -24,8 +24,9 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
             double faceR = std::max({
                 std::abs(face.bbox.min.y), std::abs(face.bbox.max.y),
                 std::abs(face.bbox.min.z), std::abs(face.bbox.max.z)});
-            // Only collect from outer surface (radius ≈ outerR, not outerR - wallThickness)
-            if (std::abs(faceR - outerR) > 1.0) continue;  // skip inner faces
+            // Only collect from outer surface (radius ≈ outerR)
+            // Skip if faceR < outerR (inner wall — even 0.5mm difference means inner)
+            if (faceR < outerR - 0.1) continue;  // 0.1mm tolerance
 
             auto innerLoops = analyzer.getInnerLoops(face.faceId);
             for (const auto& loop : innerLoops) {
