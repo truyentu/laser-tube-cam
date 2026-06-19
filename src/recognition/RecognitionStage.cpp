@@ -14,10 +14,19 @@ RecognitionOutput RecognitionStage::execute(ITubeAnalyzer& analyzer,
     // NEW: Use boundary-edge detection (getCutLoops)
     auto cutLoops = analyzer.getCutLoops();
 
-    // ALSO check inner wires on outer faces (catches holes not split into separate faces)
+    // ALSO check inner wires on OUTER faces only (not inner tube surface)
+    // Filter: only faces at outer radius (skip inner wall with thickness)
     auto allFaces = analyzer.getFaces();
+    double outerR = profile.outerRadius;
     for (const auto& face : allFaces) {
         if (face.surfaceType == SurfaceType::Cylindrical && face.isMainTubeFace) {
+            // Check if face is at outer radius by examining bbox extent in YZ
+            double faceR = std::max({
+                std::abs(face.bbox.min.y), std::abs(face.bbox.max.y),
+                std::abs(face.bbox.min.z), std::abs(face.bbox.max.z)});
+            // Only collect from outer surface (radius ≈ outerR, not outerR - wallThickness)
+            if (std::abs(faceR - outerR) > 1.0) continue;  // skip inner faces
+
             auto innerLoops = analyzer.getInnerLoops(face.faceId);
             for (const auto& loop : innerLoops) {
                 CutLoopInfo info;
