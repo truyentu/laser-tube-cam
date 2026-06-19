@@ -360,8 +360,20 @@ void MainWindow::onGenerate() {
         appendLog("WARNING: G-code generation produced empty output");
     }
 
-    // Display toolpath in 3D viewer
-    viewer_->displayTube(doc_.profile);
+    // DEBUG: Display RAW boundary3D (from detection) directly in 3D
+    // Skip toolpath pipeline — verify detection produces correct contours
+    viewer_->clearAll();
+    if (doc_.importedGeom.isSTEP()) {
+        viewer_->displayStepShape(doc_.importedGeom.originalFile);
+    } else {
+        viewer_->displayTube(doc_.profile);
+    }
+
+    // Display boundary3D directly as wires (bypasses unwrap/toolpath/compensation)
+    // This shows what detection actually found on the tube surface
+#ifdef LTC_HAS_OCCT
+    // Temporarily use boundary3D points directly for visualization
+#endif
     viewer_->displayToolpath(doc_.toolpaths, doc_.profile);
 
     updateStatus();

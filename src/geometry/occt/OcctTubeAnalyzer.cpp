@@ -7,6 +7,7 @@
 #include <BRepAdaptor_Curve.hxx>
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRepBuilderAPI_Transform.hxx>
+#include <BRepTools_WireExplorer.hxx>
 #include <BRepTools.hxx>
 #include <BRepGProp.hxx>
 #include <BRepBndLib.hxx>
@@ -338,15 +339,26 @@ std::vector<Vec3> OcctTubeAnalyzer::discretizeLoop(int loopId, double chordError
     if (loopId < 1 || loopId > wireMap_.Extent()) return points;
 
     const TopoDS_Wire& wire = TopoDS::Wire(wireMap_(loopId));
-    TopExp_Explorer edgeExp(wire, TopAbs_EDGE);
 
-    for (; edgeExp.More(); edgeExp.Next()) {
-        const TopoDS_Edge& edge = TopoDS::Edge(edgeExp.Current());
+    // Use BRepTools_WireExplorer — traverses edges in CONNECTED order
+    // (TopExp_Explorer does NOT guarantee order → causes diagonal lines)
+    BRepTools_WireExplorer wireExp(wire);
+
+    for (; wireExp.More(); wireExp.Next()) {
+        const TopoDS_Edge& edge = wireExp.Current();
+        if (BRep_Tool::Degenerated(edge)) continue;
+
         BRepAdaptor_Curve curve(edge);
 
         GCPnts_UniformDeflection discretizer(curve, chordError);
         if (discretizer.IsDone()) {
-            for (int i = 1; i <= discretizer.NbPoints(); i++) {
+            // Respect edge orientation: forward = 1..N, reversed = N..1
+            bool forward = (edge.Orientation() == TopAbs_FORWARD);
+            int start = forward ? 1 : discretizer.NbPoints();
+            int end = forward ? discretizer.NbPoints() : 1;
+            int step = forward ? 1 : -1;
+
+            for (int i = start; i != end + step; i += step) {
                 gp_Pnt p = discretizer.Value(i);
                 // Avoid duplicate at junction
                 if (!points.empty()) {
