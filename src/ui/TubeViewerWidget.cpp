@@ -256,55 +256,49 @@ void TubeViewerWidget::displayToolpath(const ToolpathSet& toolpaths,
         }
         if (!hasCutPoints) continue;
 
-        // Build wire from cut points ONLY — subdivide long segments
-        // to stay on tube surface (avoid 3D chords through interior)
+        // Build wire from cut points — interpolate in UV space to follow surface
         std::vector<gp_Pnt> pts;
+        std::vector<Vec2> uvs;  // store UV for interpolation
         for (const auto& cl : path.points) {
             if (cl.pointType == CLPoint::Rapid) continue;
             Vec2 uv{cl.x, cl.a / 360.0 * perimeter};
+            uvs.push_back(uv);
             Vec3 p3d = mapper->to3D(uv);
             pts.push_back(gp_Pnt(p3d.x, p3d.y, p3d.z));
         }
 
         if (pts.size() < 2) continue;
 
-        // Build wire — subdivide edges longer than maxSegLen to follow surface
-        const double maxSegLen = 5.0;  // mm — keep segments short to approximate surface curve
+        // Build wire — subdivide in UV space (not 3D) to stay on surface
+        const double maxArcStep = 3.0;  // mm in UV space
         BRepBuilderAPI_MakeWire wireBuilder;
         bool validWire = true;
 
         for (size_t i = 1; i < pts.size() && validWire; i++) {
-            double dist = pts[i].Distance(pts[i-1]);
-            if (dist < 1e-6) continue;
+            double uvDist = std::sqrt(
+                (uvs[i].x - uvs[i-1].x) * (uvs[i].x - uvs[i-1].x) +
+                (uvs[i].y - uvs[i-1].y) * (uvs[i].y - uvs[i-1].y));
 
-            if (dist <= maxSegLen) {
-                // Short segment — direct edge OK
+            if (uvDist < 0.001) continue;  // skip zero-length
+
+            if (uvDist <= maxArcStep) {
+                // Short segment — direct edge
+                if (pts[i].Distance(pts[i-1]) < 1e-6) continue;
                 TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(pts[i-1], pts[i]);
                 wireBuilder.Add(edge);
                 if (!wireBuilder.IsDone()) validWire = false;
             } else {
-                // Long segment — subdivide along surface
-                int numSub = static_cast<int>(std::ceil(dist / maxSegLen));
-                // Get UV coordinates for interpolation
-                // We need to interpolate in 2D (surface parameter space) then project back
-                // For now: find the two CL points and interpolate in (x, a) space
-                // This requires access to the original CLPoints which we skip rapids from
-                // Simplified: just add the edge as-is (it will be slightly off-surface but short enough)
+                // Long segment — subdivide in UV space then project to 3D
+                int numSub = static_cast<int>(std::ceil(uvDist / maxArcStep));
                 gp_Pnt prev = pts[i-1];
                 for (int s = 1; s <= numSub; s++) {
                     double t = static_cast<double>(s) / numSub;
-                    // Interpolate in a straight line (approximate)
-                    gp_Pnt next(
-                        prev.X() + (pts[i].X() - pts[i-1].X()) * (1.0/numSub),
-                        prev.Y() + (pts[i].Y() - pts[i-1].Y()) * (1.0/numSub),
-                        prev.Z() + (pts[i].Z() - pts[i-1].Z()) * (1.0/numSub));
-                    // Actually we need surface interpolation — use mapper
-                    // But we lost the UV info. Just use short straight segments for now.
-                    (void)t;
-                    next = gp_Pnt(
-                        pts[i-1].X() + (pts[i].X() - pts[i-1].X()) * (static_cast<double>(s) / numSub),
-                        pts[i-1].Y() + (pts[i].Y() - pts[i-1].Y()) * (static_cast<double>(s) / numSub),
-                        pts[i-1].Z() + (pts[i].Z() - pts[i-1].Z()) * (static_cast<double>(s) / numSub));
+                    Vec2 interpUV{
+                        uvs[i-1].x + (uvs[i].x - uvs[i-1].x) * t,
+                        uvs[i-1].y + (uvs[i].y - uvs[i-1].y) * t};
+                    Vec3 p3d = mapper->to3D(interpUV);
+                    gp_Pnt next(p3d.x, p3d.y, p3d.z);
+                    if (next.Distance(prev) < 1e-6) continue;
                     TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(prev, next);
                     wireBuilder.Add(edge);
                     if (!wireBuilder.IsDone()) { validWire = false; break; }
