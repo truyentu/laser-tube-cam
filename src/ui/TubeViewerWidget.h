@@ -3,6 +3,7 @@
 #include <QWidget>
 #include <core/tube_profile.h>
 #include <core/toolpath.h>
+#include <core/cut_feature.h>
 #include <filesystem>
 
 namespace ltc {
@@ -17,6 +18,7 @@ public:
     void displayTube(const TubeProfile& profile);
     void displayStepShape(const std::filesystem::path& stepFile);
     void displayToolpath(const ToolpathSet& toolpaths, const TubeProfile& profile);
+    void displayFeatureBoundaries(const FeatureList& features);
     void clearAll();
     void fitAll();
 

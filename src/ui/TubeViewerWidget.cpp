@@ -324,6 +324,60 @@ void TubeViewerWidget::displayToolpath(const ToolpathSet& toolpaths,
 #endif
 }
 
+void TubeViewerWidget::displayFeatureBoundaries(const FeatureList& features) {
+#ifdef LTC_HAS_OCCT
+    if (!impl_->initialized || impl_->context.IsNull()) return;
+
+    // Remove old toolpath shapes
+    for (auto& s : impl_->toolpathShapes) {
+        if (!s.IsNull()) impl_->context->Remove(s, Standard_False);
+    }
+    impl_->toolpathShapes.clear();
+
+    // Display raw boundary3D points directly as wires
+    for (const auto& feature : features.features) {
+        const auto& pts3d = feature.boundary3D.points;
+        if (pts3d.size() < 3) continue;
+
+        BRepBuilderAPI_MakeWire wireBuilder;
+        bool validWire = true;
+
+        for (size_t i = 1; i < pts3d.size() && validWire; i++) {
+            gp_Pnt p1(pts3d[i-1].x, pts3d[i-1].y, pts3d[i-1].z);
+            gp_Pnt p2(pts3d[i].x, pts3d[i].y, pts3d[i].z);
+            if (p1.Distance(p2) < 1e-6) continue;
+            TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(p1, p2);
+            wireBuilder.Add(edge);
+            if (!wireBuilder.IsDone()) validWire = false;
+        }
+
+        // Close the loop
+        if (feature.boundary3D.isClosed && pts3d.size() >= 3) {
+            gp_Pnt pLast(pts3d.back().x, pts3d.back().y, pts3d.back().z);
+            gp_Pnt pFirst(pts3d.front().x, pts3d.front().y, pts3d.front().z);
+            if (pLast.Distance(pFirst) > 1e-6) {
+                TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(pLast, pFirst);
+                wireBuilder.Add(edge);
+                if (!wireBuilder.IsDone()) validWire = false;
+            }
+        }
+
+        if (!validWire || !wireBuilder.IsDone()) continue;
+
+        Handle(AIS_Shape) aisWire = new AIS_Shape(wireBuilder.Wire());
+        aisWire->SetColor(Quantity_NOC_RED);
+        aisWire->SetWidth(2.0);
+        impl_->context->Display(aisWire, AIS_WireFrame, -1, Standard_False);
+        impl_->toolpathShapes.push_back(aisWire);
+    }
+
+    impl_->view->Redraw();
+    update();
+#else
+    (void)features;
+#endif
+}
+
 void TubeViewerWidget::clearAll() {
 #ifdef LTC_HAS_OCCT
     if (impl_->context.IsNull()) return;

@@ -360,21 +360,27 @@ void MainWindow::onGenerate() {
         appendLog("WARNING: G-code generation produced empty output");
     }
 
-    // DEBUG: Display RAW boundary3D (from detection) directly in 3D
-    // Skip toolpath pipeline — verify detection produces correct contours
+    // Display in 3D viewer — show detected boundaries directly on normalized shape
     viewer_->clearAll();
     if (doc_.importedGeom.isSTEP()) {
-        viewer_->displayStepShape(doc_.importedGeom.originalFile);
+        // Load normalized shape (same as pipeline uses)
+        auto viewReader = GeometryFactory::createStepReader();
+        auto viewAnalyzer = GeometryFactory::createTubeAnalyzer();
+        auto viewResult = viewReader->import(doc_.importedGeom.originalFile);
+        if (viewResult.success) {
+            int idx = viewResult.tubeIndices.empty() ? 0 : viewResult.tubeIndices[0];
+            viewReader->transferToAnalyzer(*viewAnalyzer, idx);
+            viewAnalyzer->healTopology(0.001);  // normalizes to X-axis
+            // Display normalized tube shape
+            viewer_->displayTube(doc_.profile);
+        }
     } else {
         viewer_->displayTube(doc_.profile);
     }
 
-    // Display boundary3D directly as wires (bypasses unwrap/toolpath/compensation)
-    // This shows what detection actually found on the tube surface
-#ifdef LTC_HAS_OCCT
-    // Temporarily use boundary3D points directly for visualization
-#endif
-    viewer_->displayToolpath(doc_.toolpaths, doc_.profile);
+    // Display raw boundary3D points directly (NOT toolpath)
+    // These points are already in 3D on the normalized tube surface
+    viewer_->displayFeatureBoundaries(doc_.features);
 
     updateStatus();
 }
