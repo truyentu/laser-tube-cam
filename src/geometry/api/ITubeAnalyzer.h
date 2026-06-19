@@ -25,6 +25,7 @@ struct FaceInfo {
     SurfaceType surfaceType = SurfaceType::Other;
     BBox3D      bbox;
     bool        isMainTubeFace = false;
+    bool        isOuterSurface = false;  // normal points outward from tube axis
 };
 
 struct WireLoopInfo {

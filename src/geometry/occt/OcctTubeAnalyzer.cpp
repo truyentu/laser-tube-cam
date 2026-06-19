@@ -280,6 +280,18 @@ std::vector<FaceInfo> OcctTubeAnalyzer::getFaces() {
             GProp_GProps props;
             BRepGProp::SurfaceProperties(face, props);
             fi.isMainTubeFace = (props.Mass() > 100.0);  // heuristic
+
+            // Determine outer vs inner by normal direction
+            Standard_Real uMid = (surf.FirstUParameter() + surf.LastUParameter()) / 2.0;
+            Standard_Real vMid = (surf.FirstVParameter() + surf.LastVParameter()) / 2.0;
+            gp_Pnt pt;
+            gp_Vec du, dv;
+            surf.D1(uMid, vMid, pt, du, dv);
+            gp_Vec normal = du.Crossed(dv);
+            if (face.Orientation() == TopAbs_REVERSED) normal.Reverse();
+            // Radial vector from X-axis (tube axis after normalize)
+            gp_Vec radial(0, pt.Y(), pt.Z());
+            fi.isOuterSurface = (radial.Magnitude() > 1e-10 && normal.Dot(radial) > 0);
         }
 
         result.push_back(fi);
