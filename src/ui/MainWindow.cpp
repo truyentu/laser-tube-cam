@@ -323,16 +323,6 @@ void MainWindow::onOpenStep() {
         viewer_->displayTube(doc_.profile);
     }
 
-    // Setup animation with generated machine paths
-    if (!doc_.machinePaths.paths.empty()) {
-        animController_->setData(doc_.machinePaths, doc_.profile.outerRadius);
-        viewer_->createLaserMarker(doc_.profile.outerRadius, doc_.machine.defaultStandoff);
-        playBtn_->setEnabled(true);
-        stopBtn_->setEnabled(true);
-        progressSlider_->setRange(0, animController_->totalPoints());
-        appendLog(QString("Animation ready: %1 points").arg(animController_->totalPoints()));
-    }
-
     updateStatus();
 }
 
@@ -474,6 +464,16 @@ void MainWindow::onGenerate() {
     // Display raw boundary3D points directly (NOT toolpath)
     // These points are already in 3D on the normalized tube surface
     viewer_->displayFeatureBoundaries(doc_.features);
+
+    // Setup animation with generated machine paths
+    if (!doc_.machinePaths.paths.empty()) {
+        animController_->setData(doc_.machinePaths, doc_.profile.outerRadius);
+        viewer_->createLaserMarker(doc_.profile.outerRadius, doc_.machine.defaultStandoff);
+        playBtn_->setEnabled(true);
+        stopBtn_->setEnabled(true);
+        progressSlider_->setRange(0, animController_->totalPoints());
+        appendLog(QString("Animation ready: %1 points").arg(animController_->totalPoints()));
+    }
 
     updateStatus();
 }
