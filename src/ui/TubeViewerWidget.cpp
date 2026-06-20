@@ -9,6 +9,7 @@
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRepPrimAPI_MakeCylinder.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
+#include <BRepPrimAPI_MakeSphere.hxx>
 #include <OpenGl_GraphicDriver.hxx>
 #include <Quantity_Color.hxx>
 #include <STEPControl_Reader.hxx>
@@ -42,6 +43,7 @@ public:
     Handle(V3d_View) view;
     Handle(AIS_Shape) tubeShape;
     std::vector<Handle(AIS_Shape)> toolpathShapes;
+    Handle(AIS_Shape) laserMarker;
 #endif
     bool initialized = false;
     QPoint lastMousePos;
@@ -375,6 +377,65 @@ void TubeViewerWidget::displayFeatureBoundaries(const FeatureList& features) {
     update();
 #else
     (void)features;
+#endif
+}
+
+void TubeViewerWidget::updateFrame(double x, double a, bool laserOn) {
+#ifdef LTC_HAS_OCCT
+    if (impl_->tubeShape.IsNull() || impl_->context.IsNull()) return;
+
+    // Compose transform: rotate first (tube spins), then translate (feed)
+    gp_Ax1 xAxis(gp_Pnt(0, 0, 0), gp_Dir(1, 0, 0));
+    gp_Trsf rotTrsf;
+    rotTrsf.SetRotation(xAxis, a * M_PI / 180.0);
+
+    gp_Trsf combined;
+    combined.SetTranslation(gp_Vec(-x, 0, 0));
+    combined.Multiply(rotTrsf);
+
+    // Move tube
+    impl_->context->SetLocation(impl_->tubeShape, TopLoc_Location(combined));
+
+    // Move feature boundary wires with tube
+    for (auto& wire : impl_->toolpathShapes) {
+        if (!wire.IsNull())
+            impl_->context->SetLocation(wire, TopLoc_Location(combined));
+    }
+
+    // Update laser marker color
+    if (!impl_->laserMarker.IsNull()) {
+        Quantity_NameOfColor color = laserOn ? Quantity_NOC_RED : Quantity_NOC_GRAY50;
+        impl_->laserMarker->SetColor(color);
+        impl_->context->Redisplay(impl_->laserMarker, Standard_False);
+    }
+
+    // Single Redraw for entire frame
+    impl_->view->Redraw();
+    update();
+#else
+    (void)x; (void)a; (void)laserOn;
+#endif
+}
+
+void TubeViewerWidget::createLaserMarker(double tubeRadius, double standoff) {
+#ifdef LTC_HAS_OCCT
+    if (!impl_->initialized || impl_->context.IsNull()) return;
+
+    // Remove existing marker
+    if (!impl_->laserMarker.IsNull()) {
+        impl_->context->Remove(impl_->laserMarker, Standard_False);
+        impl_->laserMarker.Nullify();
+    }
+
+    // Create small sphere at laser position (fixed at top of tube)
+    gp_Pnt laserPos(0, tubeRadius + standoff, 0);
+    BRepPrimAPI_MakeSphere sphere(laserPos, 1.5);
+    impl_->laserMarker = new AIS_Shape(sphere.Shape());
+    impl_->laserMarker->SetColor(Quantity_NOC_GRAY50);
+    impl_->context->Display(impl_->laserMarker, AIS_Shaded, -1, Standard_False);
+    impl_->view->Redraw();
+#else
+    (void)tubeRadius; (void)standoff;
 #endif
 }
 

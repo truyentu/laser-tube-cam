@@ -38,6 +38,7 @@ void MainWindow::setupUi() {
     setupFeatureTree();
     setupCenterPanel();
     setupParamsPanel();
+    setupAnimationPanel();
 
     statusLabel_ = new QLabel("Ready");
     statusBar()->addWidget(statusLabel_, 1);
@@ -143,6 +144,88 @@ void MainWindow::setupParamsPanel() {
     addDockWidget(Qt::RightDockWidgetArea, dock);
 }
 
+void MainWindow::setupAnimationPanel() {
+    animController_ = new AnimationController(this);
+
+    auto* animBar = addToolBar("Animation");
+    animBar->setMovable(false);
+
+    playBtn_ = new QPushButton("▶ Play");
+    stopBtn_ = new QPushButton("⏹ Stop");
+    speedSlider_ = new QSlider(Qt::Horizontal);
+    speedSlider_->setRange(1, 100);
+    speedSlider_->setValue(10);
+    speedSlider_->setMaximumWidth(100);
+    progressSlider_ = new QSlider(Qt::Horizontal);
+    progressSlider_->setMinimumWidth(200);
+    animStatus_ = new QLabel("Ready");
+
+    animBar->addWidget(playBtn_);
+    animBar->addWidget(stopBtn_);
+    animBar->addWidget(new QLabel(" Speed:"));
+    animBar->addWidget(speedSlider_);
+    animBar->addWidget(new QLabel(" "));
+    animBar->addWidget(progressSlider_);
+    animBar->addWidget(animStatus_);
+
+    playBtn_->setEnabled(false);
+    stopBtn_->setEnabled(false);
+
+    // Connections
+    connect(playBtn_, &QPushButton::clicked, this, [this]{
+        if (animController_->isPlaying()) {
+            animController_->pause();
+            playBtn_->setText(QString::fromUtf8("▶ Play"));
+        } else {
+            animController_->play();
+            playBtn_->setText(QString::fromUtf8("⏸ Pause"));
+        }
+    });
+
+    connect(stopBtn_, &QPushButton::clicked, this, [this]{
+        animController_->stop();
+        playBtn_->setText(QString::fromUtf8("▶ Play"));
+    });
+
+    connect(speedSlider_, &QSlider::valueChanged, this, [this](int val){
+        animController_->setSpeed(val / 10.0);
+    });
+
+    connect(progressSlider_, &QSlider::sliderMoved, this, [this](int val){
+        animController_->seekTo(val);
+    });
+
+    connect(animController_, &AnimationController::positionChanged,
+        this, [this](double x, double a, bool laserOn){
+            viewer_->updateFrame(x, a, laserOn);
+        });
+
+    connect(animController_, &AnimationController::progressChanged,
+        this, [this](int index, int total){
+            progressSlider_->setRange(0, total);
+            progressSlider_->setValue(index);
+            animStatus_->setText(animController_->statusText());
+        });
+
+    connect(animController_, &AnimationController::animationFinished,
+        this, [this]{
+            playBtn_->setText(QString::fromUtf8("▶ Play"));
+        });
+
+    // Keyboard shortcuts
+    new QShortcut(QKeySequence(Qt::Key_Space), this, [this]{ playBtn_->click(); });
+    new QShortcut(QKeySequence(Qt::Key_Left), this, [this]{
+        animController_->seekTo(animController_->currentIndex() - 1);
+    });
+    new QShortcut(QKeySequence(Qt::Key_Right), this, [this]{
+        animController_->seekTo(animController_->currentIndex() + 1);
+    });
+    new QShortcut(QKeySequence(Qt::Key_Home), this, [this]{ animController_->stop(); });
+    new QShortcut(QKeySequence(Qt::Key_End), this, [this]{
+        animController_->seekTo(animController_->totalPoints() - 1);
+    });
+}
+
 void MainWindow::onOpenDxf() {
     QString path = QFileDialog::getOpenFileName(this, "Open DXF File",
         QString(), "DXF Files (*.dxf);;All Files (*)");
@@ -238,6 +321,16 @@ void MainWindow::onOpenStep() {
         }
     } else {
         viewer_->displayTube(doc_.profile);
+    }
+
+    // Setup animation with generated machine paths
+    if (!doc_.machinePaths.paths.empty()) {
+        animController_->setData(doc_.machinePaths, doc_.profile.outerRadius);
+        viewer_->createLaserMarker(doc_.profile.outerRadius, doc_.machine.defaultStandoff);
+        playBtn_->setEnabled(true);
+        stopBtn_->setEnabled(true);
+        progressSlider_->setRange(0, animController_->totalPoints());
+        appendLog(QString("Animation ready: %1 points").arg(animController_->totalPoints()));
     }
 
     updateStatus();

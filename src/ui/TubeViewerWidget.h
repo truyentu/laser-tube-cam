@@ -19,6 +19,11 @@ public:
     void displayStepShape(const std::filesystem::path& stepFile);
     void displayToolpath(const ToolpathSet& toolpaths, const TubeProfile& profile);
     void displayFeatureBoundaries(const FeatureList& features);
+
+    // Animation support
+    void updateFrame(double x, double a, bool laserOn);
+    void createLaserMarker(double tubeRadius, double standoff);
+
     void clearAll();
     void fitAll();
 

@@ -6,9 +6,13 @@
 #include <QDoubleSpinBox>
 #include <QTabWidget>
 #include <QLabel>
+#include <QPushButton>
+#include <QSlider>
+#include <QShortcut>
 #include <core/tube_document.h>
 #include <pipeline/PipelineRunner.h>
 #include "TubeViewerWidget.h"
+#include "AnimationController.h"
 
 namespace ltc {
 
@@ -30,6 +34,7 @@ private:
     void setupFeatureTree();
     void setupCenterPanel();
     void setupParamsPanel();
+    void setupAnimationPanel();
     void updateFeatureTree();
     void updateStatus();
     void appendLog(const QString& msg);
@@ -45,6 +50,14 @@ private:
     QTabWidget* centerTabs_ = nullptr;
     QLabel* statusLabel_ = nullptr;
     TubeViewerWidget* viewer_ = nullptr;
+
+    // Animation
+    AnimationController* animController_ = nullptr;
+    QPushButton* playBtn_ = nullptr;
+    QPushButton* stopBtn_ = nullptr;
+    QSlider* speedSlider_ = nullptr;
+    QSlider* progressSlider_ = nullptr;
+    QLabel* animStatus_ = nullptr;
 
     // Params
     QDoubleSpinBox* kerfWidth_ = nullptr;

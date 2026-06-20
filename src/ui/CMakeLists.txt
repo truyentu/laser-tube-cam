@@ -8,6 +8,7 @@ add_executable(laser-tube-cam-ui
     main.cpp
     MainWindow.cpp
     TubeViewerWidget.cpp
+    AnimationController.cpp
 )
 
 target_include_directories(laser-tube-cam-ui PRIVATE
