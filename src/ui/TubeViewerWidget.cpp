@@ -10,6 +10,7 @@
 #include <BRepPrimAPI_MakeCylinder.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <BRepPrimAPI_MakeSphere.hxx>
+#include <BRepPrimAPI_MakeCone.hxx>
 #include <OpenGl_GraphicDriver.hxx>
 #include <Quantity_Color.hxx>
 #include <STEPControl_Reader.hxx>
@@ -427,10 +428,17 @@ void TubeViewerWidget::createLaserMarker(double tubeRadius, double standoff) {
         impl_->laserMarker.Nullify();
     }
 
-    // Create small sphere at laser position (fixed at top of tube)
-    gp_Pnt laserPos(0, tubeRadius + standoff, 0);
-    BRepPrimAPI_MakeSphere sphere(laserPos, 1.5);
-    impl_->laserMarker = new AIS_Shape(sphere.Shape());
+    // Create cone (laser nozzle) pointing DOWN toward tube surface
+    // Cone: apex at tube surface, base at standoff+height above
+    double coneHeight = tubeRadius * 0.6;  // visible size relative to tube
+    double coneRadius = tubeRadius * 0.15;
+    gp_Ax2 coneAxis(
+        gp_Pnt(0, tubeRadius + standoff + coneHeight, 0),  // base center (top)
+        gp_Dir(0, -1, 0)  // pointing DOWN toward tube
+    );
+    BRepPrimAPI_MakeCone cone(coneAxis, coneRadius, 0.5, coneHeight);  // tapers to 0.5mm tip
+
+    impl_->laserMarker = new AIS_Shape(cone.Shape());
     impl_->laserMarker->SetColor(Quantity_NOC_GRAY50);
     impl_->context->Display(impl_->laserMarker, AIS_Shaded, -1, Standard_False);
     impl_->view->Redraw();
