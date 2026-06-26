@@ -91,7 +91,9 @@ void PipelineRunner::rebuildFrom(TubeDocument& doc, PipelineStage stage) {
     // Stage 5: Ordering
     if (start <= 5 && !doc.pipelineState.isValid(PipelineStage::Ordering)) {
         OrderingStage orderStage;
-        auto result = orderStage.execute(doc.toolpaths, doc.features, doc.params);
+        double perimeter = doc.profile.perimeter();
+        auto result = orderStage.execute(doc.toolpaths, doc.features, doc.params,
+                                          doc.machine, perimeter);
         if (result.success) {
             doc.toolpaths = std::move(result.orderedPaths);
         }

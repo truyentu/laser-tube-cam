@@ -29,6 +29,8 @@ ToolpathStageOutput ToolpathStage::execute(const FeatureList& features,
     }
 
     for (const auto& feature : features.features) {
+        if (!feature.enabled) continue;  // skip disabled features
+
         if (feature.boundary2D.points.empty()) {
             output.warnings.push_back("Feature " + std::to_string(feature.id) +
                 " has no boundary2D — skipped");
@@ -60,7 +62,8 @@ Toolpath ToolpathStage::generateToolpath(const CutFeature& feature,
 
     // Select start point and rotate
     if (contour.isClosed && contour.points.size() >= 3) {
-        int startIdx = startSelector.selectStartPoint(contour, profile);
+        const Vec2* prevEnd = feature.hasPrevFeatureEnd ? &feature.prevFeatureEndUV : nullptr;
+        int startIdx = startSelector.selectStartPoint(contour, profile, prevEnd, 8.0);
         if (startIdx > 0) {
             std::rotate(contour.points.begin(),
                         contour.points.begin() + startIdx,
@@ -75,10 +78,15 @@ Toolpath ToolpathStage::generateToolpath(const CutFeature& feature,
     auto points = contourToCLPoints(contour, profile, ptType,
                                      cutParams.feedrate, cutParams.power);
 
-    // Close contour
+    // Close contour — A must be continuous with last point
     if (feature.isClosed && !points.empty()) {
-        points.push_back(points.front());
-        points.back().pointType = CLPoint::Cut;
+        CLPoint closePoint = points.front();
+        closePoint.pointType = CLPoint::Cut;
+        double delta = closePoint.a - points.back().a;
+        while (delta >  180.0) delta -= 360.0;
+        while (delta < -180.0) delta += 360.0;
+        closePoint.a = points.back().a + delta;
+        points.push_back(closePoint);
     }
 
     Toolpath path;
@@ -106,11 +114,24 @@ std::vector<CLPoint> ToolpathStage::contourToCLPoints(const Contour2D& contour,
     points.reserve(contour.points.size());
 
     double perimeter = profile.perimeter();
+    double prevA = 0.0;
+    bool first = true;
 
     for (const auto& p : contour.points) {
         CLPoint cl;
         cl.x = p.x;
-        cl.a = p.y / perimeter * 360.0;
+        double rawA = p.y / perimeter * 360.0;
+        if (first) {
+            cl.a = rawA;
+            prevA = rawA;
+            first = false;
+        } else {
+            double delta = rawA - prevA;
+            while (delta >  180.0) delta -= 360.0;
+            while (delta < -180.0) delta += 360.0;
+            cl.a = prevA + delta;
+            prevA = cl.a;
+        }
         cl.feedrate = feedrate;
         cl.power = power;
         cl.pointType = type;

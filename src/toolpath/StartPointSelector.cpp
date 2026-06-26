@@ -11,12 +11,20 @@ namespace ltc {
 
 int StartPointSelector::selectStartPoint(const Contour2D& contour,
                                           const TubeProfile& profile) {
+    return selectStartPoint(contour, profile, nullptr, 8.0);
+}
+
+int StartPointSelector::selectStartPoint(const Contour2D& contour,
+                                          const TubeProfile& profile,
+                                          const Vec2* previousEndPoint,
+                                          double thermalMinDist) {
     int n = static_cast<int>(contour.points.size());
     if (n < 3) return 0;
 
     struct Candidate {
         int index;
         double score;
+        bool eligible;
     };
     std::vector<Candidate> candidates;
     candidates.reserve(n);
@@ -25,6 +33,12 @@ int StartPointSelector::selectStartPoint(const Contour2D& contour,
 
     for (int i = 0; i < n; i++) {
         double score = 0.0;
+        bool eligible = true;
+
+        // Hard constraint: reject if too close to corner
+        if (isNearCorner(contour, i, MIN_CORNER_DIST)) {
+            eligible = false;
+        }
 
         // Criterion 1: Low curvature (straight segment) — max 40 points
         double curv = localCurvature(contour, i);
@@ -48,13 +62,40 @@ int StartPointSelector::selectStartPoint(const Contour2D& contour,
         double segLen = (contour.points[next] - contour.points[prev]).length();
         score += std::min(segLen / 5.0, 1.0) * 30.0;
 
-        candidates.push_back({i, score});
+        // Criterion 5: Thermal — distance from previous feature end — max 25 points
+        if (previousEndPoint) {
+            double dx = contour.points[i].x - previousEndPoint->x;
+            double dy = contour.points[i].y - previousEndPoint->y;
+            double dist = std::sqrt(dx * dx + dy * dy);
+            score += std::min(dist / thermalMinDist, 1.0) * 25.0;
+        } else {
+            score += 25.0;  // no previous → full bonus
+        }
+
+        candidates.push_back({i, score, eligible});
     }
 
-    auto best = std::max_element(candidates.begin(), candidates.end(),
-        [](const Candidate& a, const Candidate& b) { return a.score < b.score; });
+    // First try: pick best among eligible candidates
+    int bestIdx = -1;
+    double bestScore = -1.0;
+    for (const auto& c : candidates) {
+        if (c.eligible && c.score > bestScore) {
+            bestScore = c.score;
+            bestIdx = c.index;
+        }
+    }
 
-    return best->index;
+    // Fallback: if all rejected (tiny contour), pick best score regardless
+    if (bestIdx < 0) {
+        for (const auto& c : candidates) {
+            if (c.score > bestScore) {
+                bestScore = c.score;
+                bestIdx = c.index;
+            }
+        }
+    }
+
+    return (bestIdx >= 0) ? bestIdx : 0;
 }
 
 double StartPointSelector::localCurvature(const Contour2D& contour, int idx) const {
@@ -103,6 +144,51 @@ bool StartPointSelector::isOnFlatFace(double arcY, const TubeProfile& profile) c
     pos += cornerArc;
     if (y < pos + flatH) return true;
 
+    return false;
+}
+
+double StartPointSelector::arcDistance(const Contour2D& contour, int a, int b) const {
+    int n = static_cast<int>(contour.points.size());
+    if (n < 2 || a == b) return 0.0;
+
+    // Clamp to valid range
+    a = std::clamp(a, 0, n - 1);
+    b = std::clamp(b, 0, n - 1);
+
+    double dist = 0.0;
+    int lo = std::min(a, b);
+    int hi = std::max(a, b);
+    for (int i = lo; i < hi && i + 1 < n; i++) {
+        dist += (contour.points[i+1] - contour.points[i]).length();
+    }
+
+    // For closed contours, consider shorter wrap-around path
+    if (contour.isClosed) {
+        double totalLen = 0.0;
+        for (int i = 0; i < n - 1; i++)
+            totalLen += (contour.points[i+1] - contour.points[i]).length();
+        totalLen += (contour.points[0] - contour.points[n-1]).length();
+        double wrapDist = totalLen - dist;
+        dist = std::min(dist, wrapDist);
+    }
+    return dist;
+}
+
+bool StartPointSelector::isNearCorner(const Contour2D& contour, int idx, double minDist) const {
+    int n = static_cast<int>(contour.points.size());
+    if (n < 6) return false;  // too small contour — skip constraint
+
+    // Search nearby points for high curvature (corners)
+    int window = std::min(5, (n - 1) / 2);  // don't exceed half contour
+    for (int offset = -window; offset <= window; offset++) {
+        if (offset == 0) continue;
+        int j = (idx + offset + n) % n;
+        double curv = localCurvature(contour, j);
+        if (curv > CORNER_CURV_THRESHOLD) {
+            double dist = arcDistance(contour, idx, j);
+            if (dist < minDist) return true;
+        }
+    }
     return false;
 }
 

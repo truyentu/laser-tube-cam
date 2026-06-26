@@ -35,7 +35,8 @@ private:
                    const LeadInOutParams& leadParams, const TubeProfile& profile,
                    ICurveOperations& curveOps);
 
-    void addLeadOut(Toolpath& path, const LeadInOutParams& leadParams);
+    void addLeadOut(Toolpath& path, const LeadInOutParams& leadParams,
+                    const TubeProfile& profile);
 };
 
 } // namespace ltc

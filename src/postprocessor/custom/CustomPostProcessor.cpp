@@ -93,7 +93,8 @@ Result<std::string, std::string> CustomPostProcessor::generate(
         ss << "; FEATURE: " << mpath.featureId << "\n";
 
         bool laserIsOn = false;
-        for (const auto& pt : mpath.points) {
+        for (size_t i = 0; i < mpath.points.size(); i++) {
+            const auto& pt = mpath.points[i];
             switch (pt.type) {
             case CLPoint::Rapid:
                 if (laserIsOn) { ss << laserOff(); laserIsOn = false; }
@@ -111,7 +112,51 @@ Result<std::string, std::string> CustomPostProcessor::generate(
             case CLPoint::LeadOut:
             case CLPoint::Engrave:
                 if (!laserIsOn) { ss << laserOn(pt.P); laserIsOn = true; }
+                // Corner slow-down: detect angle change > 45 deg
+                if (i > 0 && i < mpath.points.size() - 1 && pt.type == CLPoint::Cut) {
+                    const auto& prev = mpath.points[i-1];
+                    const auto& next = mpath.points[i+1];
+                    double dx1 = pt.X - prev.X, da1 = pt.A - prev.A;
+                    double dx2 = next.X - pt.X, da2 = next.A - pt.A;
+                    double len1 = std::sqrt(dx1*dx1 + da1*da1);
+                    double len2 = std::sqrt(dx2*dx2 + da2*da2);
+                    if (len1 > 1e-6 && len2 > 1e-6) {
+                        double dot = (dx1*dx2 + da1*da2) / (len1*len2);
+                        if (dot < 0.707) { // angle > 45 deg
+                            // Reduce feed at corner
+                            MachinePoint cornerPt = pt;
+                            cornerPt.F = pt.F * 0.5;
+                            ss << "; CORNER SLOW\n";
+                            ss << linearMove(cornerPt);
+                            break;
+                        }
+                    }
+                }
                 ss << linearMove(pt);
+                break;
+
+            case CLPoint::MicroJointStart:
+                // Laser off, traverse gap
+                if (laserIsOn) { ss << laserOff(); laserIsOn = false; }
+                ss << "; MICRO-JOINT START\n";
+                ss << linearMove(pt);
+                break;
+
+            case CLPoint::MicroJointEnd:
+                // Laser back on after gap
+                ss << "; MICRO-JOINT END\n";
+                ss << laserOn(pt.P);
+                laserIsOn = true;
+                ss << linearMove(pt);
+                break;
+
+            case CLPoint::CoolingPoint:
+                // Dwell for cooling
+                if (laserIsOn) { ss << laserOff(); laserIsOn = false; }
+                ss << "; COOLING POINT\n";
+                ss << "G4 P500\n";  // 500ms dwell
+                ss << laserOn(pt.P);
+                laserIsOn = true;
                 break;
             }
         }
