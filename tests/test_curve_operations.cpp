@@ -95,9 +95,9 @@ TEST_F(CurveOpsTest, GenerateArcLeadIn) {
     auto points = ops->generateArcLeadIn(start, tangent, 3.0, 90.0);
 
     EXPECT_GT(points.size(), 2);
-    // First point should be at start
-    EXPECT_NEAR(points[0].x, start.x, 0.01);
-    EXPECT_NEAR(points[0].y, start.y, 0.01);
+    // Last point should be at start (entry on contour) — arc goes pierce→entry
+    EXPECT_NEAR(points.back().x, start.x, 0.01);
+    EXPECT_NEAR(points.back().y, start.y, 0.01);
 }
 
 TEST_F(CurveOpsTest, GenerateLineLeadIn) {

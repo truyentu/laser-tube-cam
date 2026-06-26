@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>laser_asking — Tube Cutting CAM + Controller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ⓪ Alarm Bar (TubePro yellow warning strip) -->
+<div class="alarm-bar" id="alarm-bar">
+  <span>Warning: Z axis has to return origin</span>
+</div>
+
+<!-- ① Menu Bar -->
+<div class="menu-bar">
+  <span class="menu-item">File</span>
+  <span class="menu-item">Edit</span>
+  <span class="menu-item">View</span>
+  <span class="menu-item">Tools</span>
+  <span class="menu-item">Machine</span>
+  <span class="menu-item">Help</span>
+</div>
+
+<!-- ② Toolbar — CAM Mode (TubePro style: icons with labels) -->
+<div class="toolbar tp-toolbar" id="toolbar-cam">
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Open STEP">
+      <span class="tp-icon">📂</span><span class="tp-label">Open</span>
+    </div>
+    <div class="tp-tool-btn" title="Save Project">
+      <span class="tp-icon">💾</span><span class="tp-label">Save</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Select features">
+      <span class="tp-icon">🖱</span><span class="tp-label">Select</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn" onclick="doGenerate()">
+      <span class="tp-icon">⚙</span><span class="tp-label">Generate</span>
+    </div>
+    <div class="tp-tool-btn" onclick="doSimulate()">
+      <span class="tp-icon">▶</span><span class="tp-label">Simulate</span>
+    </div>
+    <div class="tp-tool-btn" onclick="doExport()">
+      <span class="tp-icon">📤</span><span class="tp-label">Export</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn">
+      <span class="tp-icon">🔧</span><span class="tp-label">Machine<br>Config</span>
+    </div>
+    <div class="tp-tool-btn">
+      <span class="tp-icon">📊</span><span class="tp-label">Global<br>Setting</span>
+    </div>
+  </div>
+  <div class="mode-badge cam" onclick="toggleMode()">📐 CAM</div>
+</div>
+
+<!-- ② Toolbar — Machine Mode (LinuxCNC-adapted) -->
+<div class="toolbar tp-toolbar" id="toolbar-machine" style="display:none">
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Open G-code file">
+      <span class="tp-icon">📂</span><span class="tp-label">Open</span>
+    </div>
+    <div class="tp-tool-btn" title="Save">
+      <span class="tp-icon">💾</span><span class="tp-label">Save</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Select features">
+      <span class="tp-icon">🖱</span><span class="tp-label">Select<br>Graphic</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Home all axes">
+      <span class="tp-icon">🏠</span><span class="tp-label">Home<br>All</span>
+    </div>
+    <div class="tp-tool-btn" title="Set work zero G54">
+      <span class="tp-icon">⊕</span><span class="tp-label">Set Work<br>Zero</span>
+    </div>
+    <div class="tp-tool-btn" title="Touch off / Probe">
+      <span class="tp-icon">📍</span><span class="tp-label">Touch<br>Off</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Manual debug / MDI console">
+      <span class="tp-icon">⌨</span><span class="tp-label">MDI<br>Console</span>
+    </div>
+    <div class="tp-tool-btn" title="Monitor LinuxCNC status">
+      <span class="tp-icon">📊</span><span class="tp-label">Status<br>Monitor</span>
+    </div>
+  </div>
+  <div class="tool-group">
+    <div class="tp-tool-btn" title="Machine configuration">
+      <span class="tp-icon">⚙</span><span class="tp-label">Machine<br>Config</span>
+    </div>
+    <div class="tp-tool-btn" title="Read LinuxCNC INI settings">
+      <span class="tp-icon">📋</span><span class="tp-label">INI<br>Settings</span>
+    </div>
+  </div>
+  <div class="mode-badge machine" onclick="toggleMode()">🔧 MACHINE ●</div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- ③ Left Panel — CAM Mode (Feature Tree) -->
+  <div class="left-panel" id="left-cam">
+    <div class="panel-header">Tube Info</div>
+    <div class="tube-info">
+      <span class="tube-icon">⊙</span> Round Tube<br>
+      <span class="dim">ø60 × L200mm, t=2.0mm</span><br>
+      <span class="dim">Material: Steel</span>
+    </div>
+    <div class="panel-header">Features (9)</div>
+    <div class="feature-list">
+      <div class="feature-group-header">▼ Holes (3)</div>
+      <div class="feature-item selected">
+        <input type="checkbox" checked>
+        <span class="seq-num">1.</span>
+        <span class="feat-name">Circle ø8</span>
+        <span class="feat-pos">X50 A90°</span>
+      </div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">2.</span>
+        <span class="feat-name">Circle ø8</span>
+        <span class="feat-pos">X50 A270°</span>
+      </div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">3.</span>
+        <span class="feat-name">Oval 12×6</span>
+        <span class="feat-pos">X80 A0°</span>
+      </div>
+      <div class="feature-group-header">▼ Slots (2)</div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">4.</span>
+        <span class="feat-name">Rect 20×10</span>
+        <span class="feat-pos">X120 A45°</span>
+      </div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">5.</span>
+        <span class="feat-name">Rect 20×10</span>
+        <span class="feat-pos">X120 A225°</span>
+      </div>
+      <div class="feature-group-header">▼ Cutouts (2)</div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">6.</span>
+        <span class="feat-name">Cope R30</span>
+        <span class="feat-pos">X160 A90°</span>
+      </div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">7.</span>
+        <span class="feat-name">Freeform</span>
+        <span class="feat-pos">X100 A180°</span>
+      </div>
+      <div class="feature-group-header">▼ End Cuts (2)</div>
+      <div class="feature-item">
+        <input type="checkbox" checked>
+        <span class="seq-num">8.</span>
+        <span class="feat-name">Straight</span>
+        <span class="feat-pos">X0</span>
+      </div>
+      <div class="feature-item">
+        <input type="checkbox">
+        <span class="seq-num">9.</span>
+        <span class="feat-name">Angled 45°</span>
+        <span class="feat-pos">X200</span>
+      </div>
+    </div>
+    <div class="panel-summary">
+      Enabled: 8/9 │ Length: 892mm │ Est: 01:24
+    </div>
+  </div>
+
+  <!-- ③ Left Panel — Machine Mode (Vertical Toolbar, like TubePro) -->
+  <div class="left-panel" id="left-machine" style="display:none;width:32px;min-width:32px;padding:4px 2px;align-items:center;gap:2px;background:var(--bg-panel)">
+    <button class="vtool-btn" title="Select">🖱</button>
+    <button class="vtool-btn" title="Drag">✋</button>
+    <button class="vtool-btn" title="3D View">🔄</button>
+    <button class="vtool-btn" title="Zoom">🔍</button>
+    <div class="vtool-sep"></div>
+    <button class="vtool-btn" title="Compensation">⇔</button>
+    <button class="vtool-btn" title="In/Out">↔</button>
+    <button class="vtool-btn" title="Lead-in">↗</button>
+    <button class="vtool-btn" title="Start Point">◉</button>
+    <button class="vtool-btn" title="Micro-joint">╫</button>
+    <button class="vtool-btn" title="Reverse">⇄</button>
+    <button class="vtool-btn" title="Cooling">❄</button>
+    <div class="vtool-sep"></div>
+    <button class="vtool-btn" title="Measure">📏</button>
+    <button class="vtool-btn" title="Nudge">↕</button>
+    <button class="vtool-btn" title="Clear">✖</button>
+    <div class="vtool-sep"></div>
+    <button class="vtool-btn" title="Display">👁</button>
+    <button class="vtool-btn" title="View">📐</button>
+  </div>
+
+  <!-- ④ Viewport + ⑥ Timeline -->
+  <div class="viewport-area">
+    <div class="viewport" id="viewport">
+      <div class="viewport-badge">
+        <span class="vp-icon">⊙</span> Round ø60 × L200
+      </div>
+      <div class="viewport-controls">
+        <button title="Fit All (F3)">⊞</button>
+        <button title="Reset View (F4)">↺</button>
+        <button title="Display ⚙">⚙</button>
+      </div>
+      <div class="viewport-placeholder">
+        <div class="vp-tube">═══════╤═══════</div>
+        <svg width="600" height="200" style="margin-top:20px">
+          <!-- Tube body -->
+          <rect x="50" y="60" width="500" height="80" fill="none" stroke="#334155" stroke-width="1.5" rx="40"/>
+          <!-- Feature 1: Circle hole -->
+          <circle cx="150" cy="100" r="12" fill="none" stroke="#ec4899" stroke-width="1.5"/>
+          <!-- Lead-in for Feature 1 -->
+          <line x1="150" y1="75" x2="150" y2="88" stroke="#22c55e" stroke-width="2"/>
+          <!-- Toolpath for Feature 1 -->
+          <circle cx="150" cy="100" r="14" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- Feature 2: Heart-shaped -->
+          <path d="M290,85 C290,75 305,70 310,80 C315,70 330,75 330,85 C330,100 310,115 310,115 C310,115 290,100 290,85" fill="none" stroke="#ec4899" stroke-width="1.5"/>
+          <line x1="290" y1="72" x2="290" y2="83" stroke="#22c55e" stroke-width="2"/>
+          <path d="M288,85 C288,73 305,68 310,78 C315,68 332,73 332,85 C332,102 310,117 310,117 C310,117 288,102 288,85" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- Feature 3: End cut -->
+          <line x1="480" y1="55" x2="520" y2="145" stroke="#ec4899" stroke-width="1.5"/>
+          <line x1="478" y1="53" x2="518" y2="143" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- Sequence numbers -->
+          <text x="148" y="52" fill="white" font-size="12" text-anchor="middle">1</text>
+          <text x="308" y="52" fill="white" font-size="12" text-anchor="middle">2</text>
+          <text x="498" y="45" fill="white" font-size="12" text-anchor="middle">3</text>
+          <!-- Travel paths -->
+          <line x1="165" y1="100" x2="288" y2="85" stroke="#555" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="332" y1="85" x2="478" y2="55" stroke="#555" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Cone marker -->
+          <polygon points="150,88 145,78 155,78" fill="#ef4444" stroke="#ef4444"/>
+          <!-- Start points -->
+          <circle cx="150" cy="88" r="3" fill="#06b6d4"/>
+          <circle cx="290" cy="85" r="3" fill="#06b6d4"/>
+          <circle cx="480" cy="55" r="3" fill="#06b6d4"/>
+          <!-- Axis labels -->
+          <text x="560" y="105" fill="#64748b" font-size="10">→ X</text>
+          <text x="55" y="55" fill="#64748b" font-size="10">↑ Y(A)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ⑥ Timeline (CAM) / Status Bar (Machine) -->
+    <div class="timeline" id="timeline-cam">
+      <button class="timeline-btn" title="Previous">⏮</button>
+      <button class="timeline-btn play" title="Play" onclick="doSimulate()">▶</button>
+      <button class="timeline-btn" title="Stop">■</button>
+      <select style="height:22px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-secondary);border-radius:3px;font-size:10px">
+        <option>1x</option><option>0.5x</option><option>2x</option><option>4x</option><option>10x</option>
+      </select>
+      <input type="range" class="timeline-slider" min="0" max="100" value="35">
+      <span class="timeline-info">Feature 2/9 │ 0:32 / 1:24</span>
+    </div>
+
+    <!-- Machine Mode: TubePro-style horizontal status bar -->
+    <div class="machine-status-bar" id="status-bar-machine" style="display:none">
+      <div class="msb-group">
+        <div class="msb-title">Current position</div>
+        <div class="msb-row"><span class="msb-label">X</span><span class="msb-val">+0118.624</span><span class="msb-unit">mm</span></div>
+        <div class="msb-row"><span class="msb-label">Y</span><span class="msb-val">+1652.345</span><span class="msb-unit">mm</span></div>
+        <div class="msb-row"><span class="msb-label">Z</span><span class="msb-val">+0000.000</span><span class="msb-unit">mm</span></div>
+        <div class="msb-row"><span class="msb-label">B</span><span class="msb-val">+0012.566</span><span class="msb-unit">rad</span></div>
+      </div>
+      <div class="msb-group">
+        <div class="msb-title">Real-time speed</div>
+        <div class="msb-row"><span class="msb-label">Trace</span><span class="msb-val">+0000.00</span><span class="msb-unit">mm/s</span></div>
+        <div class="msb-row"><span class="msb-label">X</span><span class="msb-val">+0000.00</span><span class="msb-unit">mm/s</span></div>
+        <div class="msb-row"><span class="msb-label">Y</span><span class="msb-val">+0000.00</span><span class="msb-unit">mm/s</span></div>
+        <div class="msb-row"><span class="msb-label">B</span><span class="msb-val">+0000.00</span><span class="msb-unit">rad/s</span></div>
+      </div>
+      <div class="msb-group">
+        <div class="msb-title">Laser</div>
+        <div class="msb-row"><span class="msb-label">Power</span><span class="msb-val">100.0</span><span class="msb-unit">%</span></div>
+        <div class="msb-row"><span class="msb-label">Ratio</span><span class="msb-val">100.0</span><span class="msb-unit">%</span></div>
+        <div class="msb-row"><span class="msb-label">Freq</span><span class="msb-val">1000</span><span class="msb-unit">Hz</span></div>
+        <div class="msb-row"><span class="msb-label">Focus</span><span class="msb-val">None</span><span class="msb-unit">mm</span></div>
+      </div>
+      <div class="msb-group">
+        <div class="msb-title">Schedule</div>
+        <div class="msb-row"><span class="msb-label">Progress</span><span class="msb-val">0/0</span></div>
+        <div class="msb-row"><span class="msb-label">Total time</span><span class="msb-val">0-00:12:24</span></div>
+        <div class="msb-row"><span class="msb-label">Done</span><span class="msb-val">30</span></div>
+        <div class="msb-row"><span class="msb-label">Work Time</span><span class="msb-val">30</span></div>
+      </div>
+      <div class="msb-group">
+        <div class="msb-title">Common Axis Pos1-6</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ Right Panel — CAM Mode (Parameters) -->
+  <div class="right-panel" id="right-cam">
+    <div class="panel-tabs">
+      <div class="panel-tab active">Cutting</div>
+      <div class="panel-tab">Process</div>
+      <div class="panel-tab">Tube</div>
+    </div>
+    <div style="flex:1;overflow-y:auto">
+      <div class="param-section">
+        <div class="param-section-title">Speed & Power</div>
+        <div class="param-row">
+          <span class="param-label">Feedrate</span>
+          <input class="param-input" type="number" value="2000">
+          <span class="param-unit">mm/min</span>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Power</span>
+          <input class="param-input" type="number" value="80">
+          <span class="param-unit">%</span>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Frequency</span>
+          <input class="param-input" type="number" value="1000">
+          <span class="param-unit">Hz</span>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Gas</span>
+          <select class="param-select"><option>O2</option><option>Air</option><option>N2</option></select>
+        </div>
+      </div>
+      <div class="param-section">
+        <div class="param-section-title">Lead-in</div>
+        <div class="param-row">
+          <span class="param-label">Type</span>
+          <select class="param-select"><option>Line</option><option>Arc</option><option>None</option></select>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Side</span>
+          <select class="param-select"><option>Auto</option><option>Inner</option><option>Outer</option></select>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Length</span>
+          <input class="param-input" type="number" value="3.0" step="0.1">
+          <span class="param-unit">mm</span>
+        </div>
+      </div>
+      <div class="param-section">
+        <div class="param-section-title">Lead-out</div>
+        <div class="param-row">
+          <span class="param-label">Overcut</span>
+          <input class="param-input" type="number" value="2.0" step="0.1">
+          <span class="param-unit">mm</span>
+        </div>
+      </div>
+      <div class="param-section">
+        <div class="param-section-title">Kerf Compensation</div>
+        <div class="param-row">
+          <span class="param-label">Width</span>
+          <input class="param-input" type="number" value="0.15" step="0.01">
+          <span class="param-unit">mm</span>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Side</span>
+          <select class="param-select"><option>Auto</option><option>Left</option><option>Right</option><option>None</option></select>
+        </div>
+      </div>
+      <div class="param-section">
+        <div class="param-section-title">Start Point</div>
+        <div class="param-row">
+          <span class="param-label">Mode</span>
+          <select class="param-select"><option>Auto</option><option>Manual</option></select>
+        </div>
+        <div class="param-row">
+          <label class="param-checkbox"><input type="checkbox" checked> Thermal aware</label>
+        </div>
+        <div class="param-row">
+          <span class="param-label">Corner dist</span>
+          <input class="param-input" type="number" value="2.0" step="0.1">
+          <span class="param-unit">mm</span>
+        </div>
+      </div>
+      <div class="param-section">
+        <div class="param-section-title">Ordering</div>
+        <div class="param-row">
+          <span class="param-label">Strategy</span>
+          <select class="param-select"><option>Axial Bins</option><option>Sort by Face</option><option>Y-axis</option></select>
+        </div>
+        <div class="param-row">
+          <label class="param-checkbox"><input type="checkbox" checked> Optimize travel</label>
+        </div>
+        <div class="param-row">
+          <label class="param-checkbox"><input type="checkbox" checked> Thermal aware</label>
+        </div>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <button class="action-btn generate" onclick="doGenerate()">⚙ Generate Pipeline</button>
+      <button class="action-btn export" onclick="doExport()">📤 Export G-code</button>
+    </div>
+  </div>
+
+  <!-- ⑤ Right Panel — Machine Mode (TubePro-style Control) -->
+  <div class="right-panel" id="right-machine" style="display:none">
+    <!-- Laser/Gas manual control (like TubePro top-right) -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border-bottom:1px solid var(--border)">
+      <button class="tp-ctrl-btn">Shutter<div class="tp-indicator"></div></button>
+      <button class="tp-ctrl-btn">Aiming<div class="tp-indicator"></div></button>
+      <button class="tp-ctrl-btn">Laser<div class="tp-indicator"></div></button>
+      <button class="tp-ctrl-btn">Follow<div class="tp-indicator"></div></button>
+      <button class="tp-ctrl-btn">Blow<div class="tp-indicator"></div></button>
+      <button class="tp-ctrl-btn">O2<div class="tp-indicator off"></div></button>
+    </div>
+
+    <!-- Feedrate slider (TubePro has this between laser section and jog) -->
+    <div style="padding:4px 10px;border-bottom:1px solid var(--border);background:var(--bg-toolbar);display:flex;align-items:center;gap:6px">
+      <span style="font-size:10px;color:var(--text-muted)">Feedrate</span>
+      <input type="range" style="flex:1;height:3px" min="50" max="200" value="100">
+      <span style="font-size:10px;font-weight:600;color:var(--text-primary)">100%</span>
+    </div>
+
+    <!-- Jog Pad (TubePro-style: large arrows, rotation separate) -->
+    <div style="padding:8px;border-bottom:1px solid var(--border);background:var(--bg-toolbar)">
+      <div style="display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px 42px;gap:4px;justify-content:center">
+        <button class="tp-jog" style="grid-column:1;grid-row:1;font-size:18px">↻</button>
+        <button class="tp-jog" style="grid-column:2;grid-row:1">▲</button>
+        <button class="tp-jog" style="grid-column:3;grid-row:1;font-size:18px">↺</button>
+        <button class="tp-jog" style="grid-column:1;grid-row:2">◄</button>
+        <div style="grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;border:1px solid var(--border);border-radius:3px;background:var(--bg-secondary)">
+          <span style="color:var(--green);font-weight:700;border:1px solid var(--green);padding:0 4px;font-size:10px">LOW</span>
+          <span style="color:var(--text-muted);font-size:9px;margin-top:1px">HIGH</span>
+        </div>
+        <button class="tp-jog" style="grid-column:3;grid-row:2">►</button>
+        <button class="tp-jog" style="grid-column:1;grid-row:3;font-size:18px">↻</button>
+        <button class="tp-jog" style="grid-column:2;grid-row:3">▼</button>
+        <button class="tp-jog" style="grid-column:3;grid-row:3;font-size:18px">↺</button>
+      </div>
+      <!-- Focus + Step row -->
+      <div style="display:flex;align-items:center;gap:4px;margin-top:6px;justify-content:center">
+        <span style="font-size:10px;color:var(--text-muted)">Focus:</span>
+        <input class="param-input" style="width:55px;height:20px;font-size:10px" value="0.000">
+        <span style="font-size:10px;color:var(--text-muted)">☐ Step</span>
+      </div>
+    </div>
+
+    <!-- Actions grid 3×3 (TubePro style) -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:8px;border-bottom:1px solid var(--border);background:var(--bg-toolbar)">
+      <button class="tp-action">▭<br><span>Frame</span></button>
+      <button class="tp-action">▷<br><span>DryRun*</span></button>
+      <button class="tp-action">⊙<br><span>Return<br>Zero</span></button>
+      <button class="tp-action">⊕<br><span>Pt LOC</span></button>
+      <button class="tp-action">◄◄<br><span>Back</span></button>
+      <button class="tp-action">►►<br><span>Forward</span></button>
+      <button class="tp-action">⊞<br><span>Return<br>Mid</span></button>
+      <button class="tp-action">⊡<br><span>Manual<br>Center</span></button>
+      <button class="tp-action">⊟<br><span>Auto<br>Center</span></button>
+    </div>
+
+    <!-- Start/Pause/Continue/Stop (TubePro 2×2 layout) -->
+    <div style="padding:8px;background:var(--bg-toolbar)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+        <button class="tp-start">▶ Start*</button>
+        <button class="tp-pause">⏸ Pause</button>
+        <button class="tp-continue">▷ Continue</button>
+        <button class="tp-stop">■ Stop</button>
+      </div>
+      <div style="margin-top:6px;display:flex;align-items:center;gap:4px">
+        <input type="checkbox" id="samplecut"><label for="samplecut" style="font-size:11px;color:var(--text-secondary)">SampleCut</label>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-content -->
+
+<!-- ⑦ Log Panel -->
+<div class="log-panel">
+  <div class="log-tabs">
+    <div class="log-tab active">Log</div>
+    <div class="log-tab">Alarm</div>
+    <div class="log-tab">G-code</div>
+    <div class="log-tab">Console</div>
+  </div>
+  <div class="log-content" id="log-content">
+    <div class="log-line"><span class="log-time">14:32:01</span><span class="log-icon info">●</span><span class="log-msg">Loading: model.step (2.3MB)</span></div>
+    <div class="log-line"><span class="log-time">14:32:02</span><span class="log-icon info">●</span><span class="log-msg">Detected: Round tube ø60 × L200, wall 2.0mm</span></div>
+    <div class="log-line"><span class="log-time">14:32:02</span><span class="log-icon success">✓</span><span class="log-msg">Recognition: 9 features (3 holes, 2 slots, 2 cutouts, 2 end cuts)</span></div>
+    <div class="log-line"><span class="log-time">14:32:05</span><span class="log-icon success">✓</span><span class="log-msg">Generated: 9 features, 892mm total, est 01:24</span></div>
+    <div class="log-line"><span class="log-time">14:32:08</span><span class="log-icon success">✓</span><span class="log-msg">Exported: output.ngc (1247 lines, 42KB)</span></div>
+  </div>
+</div>
+
+<script>
+function toggleMode() {
+  const camToolbar = document.getElementById('toolbar-cam');
+  const machToolbar = document.getElementById('toolbar-machine');
+  const leftCam = document.getElementById('left-cam');
+  const leftMach = document.getElementById('left-machine');
+  const rightCam = document.getElementById('right-cam');
+  const rightMach = document.getElementById('right-machine');
+  const timelineCam = document.getElementById('timeline-cam');
+  const statusBar = document.getElementById('status-bar-machine');
+
+  const isCam = camToolbar.style.display !== 'none';
+  if (isCam) {
+    camToolbar.style.display = 'none';
+    machToolbar.style.display = 'flex';
+    leftCam.style.display = 'none';
+    leftMach.style.display = 'flex';
+    rightCam.style.display = 'none';
+    rightMach.style.display = 'flex';
+    timelineCam.style.display = 'none';
+    statusBar.style.display = 'flex';
+    addLog('●', 'info', 'Connected to LinuxCNC v2.9 @ 192.168.1.100:5007');
+  } else {
+    camToolbar.style.display = 'flex';
+    machToolbar.style.display = 'none';
+    leftCam.style.display = 'flex';
+    leftMach.style.display = 'none';
+    rightCam.style.display = 'flex';
+    rightMach.style.display = 'none';
+    timelineCam.style.display = 'flex';
+    statusBar.style.display = 'none';
+    addLog('●', 'info', 'Disconnected — switched to CAM mode');
+  }
+}
+
+function doGenerate() {
+  addLog('⚙', 'info', 'Generating toolpaths...');
+  setTimeout(() => addLog('✓', 'success', 'Generated: 9 features, 892mm total, est 01:24'), 300);
+}
+function doSimulate() {
+  addLog('▶', 'info', 'Simulation started — 1x speed');
+}
+function doExport() {
+  addLog('✓', 'success', 'Exported: output.ngc (1247 lines, 42KB)');
+}
+
+function addLog(icon, type, msg) {
+  const now = new Date();
+  const time = now.toTimeString().slice(0,8);
+  const el = document.getElementById('log-content');
+  el.innerHTML += `<div class="log-line"><span class="log-time">${time}</span><span class="log-icon ${type}">${icon}</span><span class="log-msg">${msg}</span></div>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+// Feature item click
+document.querySelectorAll('.feature-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.feature-item').forEach(i => i.classList.remove('selected'));
+    item.classList.add('selected');
+  });
+});
+
+// Panel tabs
+document.querySelectorAll('.panel-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    tab.parentElement.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Log tabs
+document.querySelectorAll('.log-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    tab.parentElement.querySelectorAll('.log-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Step selector
+document.querySelectorAll('.step-selector .step-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
