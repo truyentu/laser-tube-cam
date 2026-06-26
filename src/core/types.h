@@ -14,6 +14,12 @@ enum class OffsetSide {
     None
 };
 
+enum class CutSide {
+    Auto,       // system decides based on feature type
+    Inner,      // waste = inside contour (pierce inside, keep outside)
+    Outer       // waste = outside contour (pierce outside, keep inside)
+};
+
 enum class SurfaceType {
     Cylindrical,
     Planar,

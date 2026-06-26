@@ -22,6 +22,8 @@ struct LeadInOutParams {
 
     LeadType    leadOutType = None;
     double      overcut = 1.0;          // mm overlap
+
+    CutSide     cutSide = CutSide::Auto;   // lead-in direction control
 };
 
 struct CuttingParams {
@@ -33,17 +35,28 @@ struct CuttingParams {
     double      dutyCycle = 100.0;      // %
 };
 
+struct OrderingParams {
+    bool    insideFirst = true;         // inner contours before outer
+    bool    endCutLast = true;          // end cuts at end of sequence
+    bool    optimizeTravel = true;      // enable NN + 2-opt
+    bool    thermalAware = false;       // enable thermal penalty
+    double  thermalMinDist = 8.0;       // mm — min distance between consecutive cuts
+    double  thermalWeight = 50.0;       // β weight for thermal penalty
+    double  travelWeight = 1.0;         // α weight for travel distance
+    double  axialGroupThreshold = 50.0; // mm — bin size for axial grouping
+    bool    clampZoneDefer = true;      // defer features in chuck clamp zone
+    double  smallHoleThreshold = 20.0;  // mm — diameter below this = small hole
+};
+
 struct ProcessParams {
     KerfParams          kerf;
     LeadInOutParams     leadInOut;
     CuttingParams       cutting;
     CuttingParams       engrave;        // separate params for engrave
+    OrderingParams      ordering;
 
-    // Ordering
-    bool                insideFirst = true;
-    bool                optimizeTravel = true;
-    bool                endCutLast = true;
-    double              thermalMinDist = 0.0;   // mm, 0 = disable
+    // Legacy accessors (backward-compatible)
+    bool optimizeTravel() const { return ordering.optimizeTravel; }
 };
 
 struct FeatureOverride {

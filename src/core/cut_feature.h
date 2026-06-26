@@ -27,7 +27,12 @@ struct CutFeature {
     // Classification
     bool            isThrough = true;
     bool            isClosed = true;
+    bool            enabled = true;       // false = skip in pipeline
     ContourDirection direction = ContourDirection::Unknown;
+
+    // Thermal: end position of previous feature in cutting sequence (set by OrderingStage)
+    Vec2            prevFeatureEndUV = {0.0, 0.0};
+    bool            hasPrevFeatureEnd = false;
 
     // Nesting
     int             parentId = -1;          // -1 if top-level

@@ -18,7 +18,10 @@ struct CLPoint {
         Cut,
         LeadIn,
         LeadOut,
-        Engrave
+        Engrave,
+        MicroJointStart,
+        MicroJointEnd,
+        CoolingPoint
     };
     PointType pointType = Rapid;
 };
