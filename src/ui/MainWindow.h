@@ -1,18 +1,22 @@
 #pragma once
 
 #include <QMainWindow>
-#include <QTreeWidget>
-#include <QPlainTextEdit>
-#include <QDoubleSpinBox>
 #include <QTabWidget>
 #include <QLabel>
 #include <QPushButton>
 #include <QSlider>
 #include <QShortcut>
-#include <core/tube_document.h>
-#include <pipeline/PipelineRunner.h>
+#include <QDockWidget>
 #include "TubeViewerWidget.h"
 #include "AnimationController.h"
+#include "DocumentController.h"
+#include "FeatureTreeWidget.h"
+#include "ParamsPanel.h"
+#include "LogWidget.h"
+#include "LinuxCncComm.h"
+#include "MachineStatusBar.h"
+#include "MachineControlPanel.h"
+#include "AlarmBar.h"
 
 namespace ltc {
 
@@ -27,44 +31,60 @@ private slots:
     void onOpenStep();
     void onGenerate();
     void onExport();
+    void onConnectMachine();
+    void toggleMachineMode();
 
 private:
     void setupUi();
+    void setupMenuBar();
     void setupToolbar();
     void setupFeatureTree();
     void setupCenterPanel();
     void setupParamsPanel();
     void setupAnimationPanel();
+    void setupMachineWidgets();
+    void setupControllerConnections();
     void updateFeatureTree();
     void updateStatus();
     void appendLog(const QString& msg);
+    void refreshViewport();
+    void onPipelineComplete(bool success, const QStringList& warnings);
 
-    // Document
-    TubeDocument doc_;
-    PipelineRunner runner_;
+    // Controller (owns document + pipeline)
+    DocumentController* controller_ = nullptr;
 
-    // Widgets
-    QTreeWidget* featureTree_ = nullptr;
-    QPlainTextEdit* gcodeView_ = nullptr;
-    QPlainTextEdit* logView_ = nullptr;
-    QTabWidget* centerTabs_ = nullptr;
+    // Widgets — CAM mode
+    FeatureTreeWidget* featureTree_ = nullptr;
+    ParamsPanel* paramsPanel_ = nullptr;
+    QDockWidget* featureTreeDock_ = nullptr;
+    QDockWidget* paramsDock_ = nullptr;
+
+    // Widgets — shared
+    LogWidget* logWidget_ = nullptr;
     QLabel* statusLabel_ = nullptr;
     TubeViewerWidget* viewer_ = nullptr;
 
+    // Widgets — Machine mode
+    LinuxCncComm* linuxCnc_ = nullptr;
+    MachineControlPanel* machinePanel_ = nullptr;
+    MachineStatusBar* machineStatusBar_ = nullptr;
+    AlarmBar* alarmBar_ = nullptr;
+    QDockWidget* machinePanelDock_ = nullptr;
+    bool machineMode_ = false;
+
     // Animation
     AnimationController* animController_ = nullptr;
+    QToolBar* animToolbar_ = nullptr;
     QPushButton* playBtn_ = nullptr;
     QPushButton* stopBtn_ = nullptr;
     QSlider* speedSlider_ = nullptr;
     QSlider* progressSlider_ = nullptr;
     QLabel* animStatus_ = nullptr;
 
-    // Params
-    QDoubleSpinBox* kerfWidth_ = nullptr;
-    QDoubleSpinBox* feedrate_ = nullptr;
-    QDoubleSpinBox* power_ = nullptr;
-    QDoubleSpinBox* tubeRadius_ = nullptr;
-    QDoubleSpinBox* tubeLength_ = nullptr;
+    // Actions
+    QAction* generateAction_ = nullptr;
+    QAction* connectAction_ = nullptr;
+    QPushButton* modeBadge_ = nullptr;
 };
 
 } // namespace ltc

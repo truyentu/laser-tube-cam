@@ -2,11 +2,23 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
 
 add_executable(laser-tube-cam-ui
     main.cpp
     MainWindow.cpp
+    DocumentController.cpp
+    FeatureTreeWidget.cpp
+    ParamsPanel.cpp
+    PipelineWorker.cpp
+    LogWidget.cpp
+    LinuxCncComm.cpp
+    MachineStatusBar.cpp
+    MachineControlPanel.cpp
+    AlarmBar.cpp
+    dialogs/MachineConfigDialog.cpp
+    dialogs/PreferencesDialog.cpp
+    dialogs/PostProcessorDialog.cpp
     TubeViewerWidget.cpp
     AnimationController.cpp
 )
@@ -20,6 +32,7 @@ target_link_libraries(laser-tube-cam-ui PRIVATE
     pipeline
     import
     Qt6::Widgets
+    Qt6::Network
 )
 
 # OCCT visualization libs for 3D viewer
@@ -42,6 +55,7 @@ if(WIN32)
             $<TARGET_FILE:Qt6::Core>
             $<TARGET_FILE:Qt6::Gui>
             $<TARGET_FILE:Qt6::Widgets>
+            $<TARGET_FILE:Qt6::Network>
             $<TARGET_FILE_DIR:laser-tube-cam-ui>
     )
 

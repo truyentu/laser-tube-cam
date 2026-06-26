@@ -13,7 +13,20 @@ void AnimationController::setData(const MachineToolpathSet& paths, double tubeRa
     tubeRadius_ = tubeRadius;
     allPoints_.clear();
 
-    for (const auto& mpath : paths.paths) {
+    for (size_t pi = 0; pi < paths.paths.size(); pi++) {
+        const auto& mpath = paths.paths[pi];
+
+        // Insert rapid move between features (air move)
+        if (pi > 0 && !allPoints_.empty() && !mpath.points.empty()) {
+            MachinePoint rapid;
+            rapid.X = mpath.points.front().X;
+            rapid.A = mpath.points.front().A;
+            rapid.F = 0;
+            rapid.P = 0;
+            rapid.type = CLPoint::Rapid;
+            allPoints_.push_back(rapid);
+        }
+
         for (const auto& pt : mpath.points) {
             allPoints_.push_back(pt);
         }
