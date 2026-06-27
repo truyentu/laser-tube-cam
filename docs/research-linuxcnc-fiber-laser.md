@@ -1,0 +1,327 @@
+# Research: LinuxCNC Fiber Laser Control via EtherCAT
+
+**Date:** 2026-06-27
+**Query:** LinuxCNC có cơ chế gì chuyên biệt để điều khiển laser fiber?
+**Sources:** LinuxCNC Forum, LinuxCNC docs, Intel ECI docs, Maker Forums
+
+---
+
+## 1. Kiến trúc tín hiệu điều khiển Fiber Laser
+
+Fiber laser công nghiệp (Raycus, IPG, MAX, nLIGHT...) nhận **3 tín hiệu**:
+
+| Signal | Mô tả | Loại | Hardware output |
+|--------|--------|------|-----------------|
+| **Power** | Mức công suất laser (0-100%) | 0-10V Analog | Mesa DAC / EtherCAT Analog module |
+| **Modulation** | Bật/tắt beam (gate) | 24V Digital | EtherCAT Digital I/O |
+| **Enable** | Arm/ready laser source | 24V Digital | EtherCAT Digital I/O |
+
+**Raycus "AD" mode** (phổ biến): 0-10V analog = power, 24V modulation = gate, 24V enable = arm.
+
+---
+
+## 2. G-code Commands — Motion-Synchronized vs Immediate
+
+### Motion-Synchronized (QUAN TRỌNG cho laser cutting)
+
+Lệnh **queued** — thực thi CHÍNH XÁC tại điểm trong trajectory, đồng bộ với chuyển động:
+
+| M-code | Chức năng | Ứng dụng laser |
+|--------|-----------|----------------|
+| `M62 Pn` | Digital output ON, queued | Laser modulation ON tại điểm pierce |
+| `M63 Pn` | Digital output OFF, queued | Laser OFF tại cuối cut |
+| `M67 En Qv` | Analog output set value, queued | Thay đổi power giữa segments |
+
+### Immediate (không đồng bộ)
+
+| M-code | Chức năng | Ứng dụng |
+|--------|-----------|-----------|
+| `M64 Pn` | Digital output ON, immediate | Laser enable (arm) trước job |
+| `M65 Pn` | Digital output OFF, immediate | Laser disable sau job |
+| `M68 En Qv` | Analog output, immediate | Set power trước motion |
+
+### Spindle-based (alternative, đơn giản hơn)
+
+| M-code | Chức năng | Ứng dụng |
+|--------|-----------|-----------|
+| `M3 Sxxx` | Spindle ON, speed = S | Laser ON, power = S/S_MAX |
+| `M5` | Spindle OFF | Laser OFF |
+
+**Nhược điểm spindle approach:** M3/M5 break blending (dừng motion), không thay đổi power mid-motion.
+
+---
+
+## 3. Phương pháp điều khiển — So sánh
+
+### Phương pháp A: Spindle (hiện tại trong code)
+
+```gcode
+M3 S1000        ; laser on, full power
+G1 X100 F3000   ; cut
+M5              ; laser off
+```
+
+**Pros:** Đơn giản, tương thích nhiều controller
+**Cons:** M3/M5 phá vỡ motion blending, không sync chính xác, không thay đổi power mid-cut
+
+### Phương pháp B: M67 + M62/M63 (production laser cutting)
+
+```gcode
+M67 E0 Q80      ; set power 80% (queued — sync with motion)
+M62 P0          ; modulation ON (queued — sync)
+G1 X100 F3000   ; cut — power changes AT this point
+M63 P0          ; modulation OFF (queued — sync)
+M67 E0 Q0      ; power to 0
+```
+
+**Pros:** 
+- Power thay đổi CHÍNH XÁC tại điểm motion (không delay)
+- Không break blending — motion liên tục
+- Cho phép thay đổi power per-segment (corner, lead-in, different thickness)
+- Gas control cũng sync (M62 P1 cho O2, M62 P2 cho air)
+
+**Cons:** G-code phức tạp hơn, PostProcessor phải handle
+
+### Quyết định: **Phương pháp B** cho production
+
+---
+
+## 4. HAL Pin Mapping (EtherCAT)
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ LinuxCNC G-code                                          │
+│   M67 E0 Q80 → motion.analog-out-00 = 80               │
+│   M62 P0     → motion.digital-out-00 = TRUE             │
+│   M62 P1     → motion.digital-out-01 = TRUE (gas)       │
+└────────────────────────┬────────────────────────────────┘
+                         │ HAL connections
+┌────────────────────────▼────────────────────────────────┐
+│ HAL file (.hal)                                          │
+│   net laser-power motion.analog-out-00 => scale.0.in    │
+│   net laser-power-scaled scale.0.out => lcec.0.5.aout-0 │
+│   net laser-mod motion.digital-out-00 => lcec.0.5.dout-0│
+│   net gas-o2 motion.digital-out-01 => lcec.0.5.dout-1   │
+│   net gas-air motion.digital-out-02 => lcec.0.5.dout-2  │
+└────────────────────────┬────────────────────────────────┘
+                         │ EtherCAT bus
+┌────────────────────────▼────────────────────────────────┐
+│ EtherCAT Slaves                                          │
+│   Slave 0-3: Servo drives (X, Y, Z, A axes)            │
+│   Slave 4:   Digital I/O module (16 DI + 16 DO)         │
+│              → DO0: Laser Modulation (24V)               │
+│              → DO1: Gas O2 valve (24V)                   │
+│              → DO2: Gas Air valve (24V)                  │
+│              → DO3: Laser Enable (24V)                   │
+│   Slave 5:   Analog output module (4ch, 0-10V)          │
+│              → AO0: Laser Power (0-10V = 0-100%)         │
+└─────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 5. G-code Output Pattern cho Tube Laser
+
+### Pierce Sequence
+
+```gcode
+; --- Pierce ---
+M67 E0 Q0        ; power = 0 (safe)
+G0 X50.000 A90.000  ; rapid to pierce position
+M67 E0 Q100      ; pierce power 100%
+M62 P1            ; gas O2 ON (sync)
+M62 P0            ; laser modulation ON (sync)
+G4 P0.2           ; pierce dwell 200ms
+M67 E0 Q80       ; reduce to cutting power
+```
+
+### Cutting
+
+```gcode
+; --- Cut (power stays at 80%, modulation stays ON) ---
+G1 X55.000 A92.000 F3000
+G1 X60.000 A95.000 F3000
+```
+
+### Corner Slow-down
+
+```gcode
+; --- Corner: reduce speed + power ---
+M67 E0 Q50       ; reduce power at corner
+G1 X65.000 A100.000 F1500  ; slow feed
+M67 E0 Q80       ; restore power
+G1 X70.000 A105.000 F3000  ; resume speed
+```
+
+### Micro-Joint
+
+```gcode
+; --- Micro-joint gap: laser OFF, traverse, laser ON ---
+M63 P0            ; modulation OFF (sync)
+G1 X72.000 A107.000 F3000  ; traverse gap (no cutting)
+M62 P0            ; modulation ON (sync)
+G1 X75.000 A110.000 F3000  ; resume cutting
+```
+
+### End of Feature
+
+```gcode
+; --- End cut ---
+M63 P0            ; modulation OFF (sync)
+M63 P1            ; gas O2 OFF (sync)
+M67 E0 Q0        ; power to 0
+```
+
+### Program Structure
+
+```gcode
+%
+O1000 (TUBE-LASER-JOB)
+G21 G90 G94       ; metric, absolute, feed/min
+G0 X0 A0          ; home position
+M64 P3            ; laser ENABLE (immediate, arm source)
+
+; [Feature 1: pierce + cut + end]
+; [Feature 2: pierce + cut + end]
+; ...
+
+M65 P3            ; laser DISABLE (immediate, disarm)
+M65 P0            ; modulation OFF (safety)
+M67 E0 Q0        ; power to 0 (safety)
+G0 X0 A0          ; return home
+M2                ; program end
+%
+```
+
+---
+
+## 6. Velocity-Proportional Power (Advanced)
+
+LinuxCNC **KHÔNG** có built-in "laser mode" như GRBL ($32=1). Workarounds:
+
+### Option A: HAL component (real-time)
+```
+motion.current-vel → mult2.in0
+                     mult2.in1 = scale_factor
+                     mult2.out → lcec.0.5.aout-0
+```
+Power tỉ lệ với velocity — tự động giảm power khi giảm tốc (corner).
+
+### Option B: PostProcessor pre-calculate
+Tính power per segment dựa trên feedrate trong G-code:
+```gcode
+G1 X100 F3000    ; full speed → M67 E0 Q80
+G1 X105 F1500    ; half speed → M67 E0 Q40 (proportional)
+```
+
+### Option C: Adaptive Feed (M52)
+```gcode
+M52 P1           ; enable adaptive feed
+; HAL: analog-out → adaptive-feed → velocity scale
+```
+
+**Cho tube cutting:** Option B (PostProcessor) là practical nhất — tính toán offline, deterministic.
+
+---
+
+## 7. EtherCAT System Architecture
+
+```
+┌───────────────────────────────────────┐
+│ PC (Debian 12 + PREEMPT_RT kernel)    │
+│   LinuxCNC 2.9+                       │
+│   IgH EtherCAT Master                │
+│   lcec (LinuxCNC-EtherCAT HAL driver)│
+└──────────┬────────────────────────────┘
+           │ Ethernet (EtherCAT)
+┌──────────▼────────────────────────────┐
+│ EtherCAT Slave 0: X-axis servo drive  │
+│ EtherCAT Slave 1: A-axis servo drive  │
+│ EtherCAT Slave 2: Z-axis servo drive  │
+│ EtherCAT Slave 3: Y-axis servo drive  │
+│ EtherCAT Slave 4: Digital I/O (Beckhoff EL1809/EL2809) │
+│ EtherCAT Slave 5: Analog Out (Beckhoff EL4004)         │
+│ EtherCAT Slave 6: Analog In (Beckhoff EL3004) [optional]│
+└───────────────────────────────────────┘
+```
+
+### Software stack:
+- **Kernel:** Debian 12 + PREEMPT_RT patch (hoặc xenomai)
+- **EtherCAT Master:** IgH EtherCAT Master (GPLv2)
+- **HAL driver:** `lcec` (LinuxCNC-EtherCAT component)
+- **LinuxCNC:** 2.9+ (master branch cho EtherCAT best support)
+- **Config:** XML file define slave topology + HAL file wire pins
+
+---
+
+## 8. Ảnh hưởng tới Project laser_asking
+
+### PostProcessor cần update
+
+| Hiện tại (M3/M5) | Cần chuyển sang (M62/M63/M67) |
+|-------------------|-------------------------------|
+| `M3 S1000` | `M67 E0 Q100` + `M62 P0` |
+| `M5` | `M63 P0` + `M67 E0 Q0` |
+| `M10` (custom pierce) | `M62 P0` + `G4 Px` |
+| `M11` (custom off) | `M63 P0` |
+
+### HAL pin assignment convention
+
+| Digital Out | Chức năng |
+|------------|-----------|
+| `motion.digital-out-00` | Laser Modulation (gate) |
+| `motion.digital-out-01` | Gas O2 valve |
+| `motion.digital-out-02` | Gas Air valve |
+| `motion.digital-out-03` | Laser Enable (arm) |
+
+| Analog Out | Chức năng |
+|-----------|-----------|
+| `motion.analog-out-00` | Laser Power (0-100 → 0-10V) |
+
+### G-code reference in PostProcessor config
+
+```cpp
+struct PostProcessorConfig {
+    // M-codes (motion-synchronized)
+    std::string laserModOn = "M62 P0";    // queued laser gate ON
+    std::string laserModOff = "M63 P0";   // queued laser gate OFF
+    std::string laserPower = "M67 E0 Q";  // + value (0-100)
+    std::string gasO2On = "M62 P1";
+    std::string gasO2Off = "M63 P1";
+    std::string gasAirOn = "M62 P2";
+    std::string gasAirOff = "M63 P2";
+    
+    // Immediate (program start/end)
+    std::string laserEnableOn = "M64 P3";
+    std::string laserEnableOff = "M65 P3";
+};
+```
+
+---
+
+## 9. Kết luận
+
+| Aspect | Decision |
+|--------|----------|
+| Power control method | **M67 E0 Qxx** (motion-synchronized analog, 0-100%) |
+| Laser ON/OFF | **M62/M63 P0** (motion-synchronized digital, modulation gate) |
+| Gas control | **M62/M63 P1** (O2), **M62/M63 P2** (Air) |
+| Laser arm/disarm | **M64/M65 P3** (immediate, program start/end only) |
+| Hardware | EtherCAT: servo drives + Beckhoff I/O + Analog modules |
+| Corner handling | PostProcessor output M67 giảm power + giảm F |
+| No built-in laser mode | PostProcessor pre-calculate power per segment |
+| linuxcncrsh still works | Cho MDI, jog, program load/run — không ảnh hưởng |
+
+---
+
+## Sources
+
+- [LinuxCNC Forum: Laser Control by Spindle PWM](https://forum.linuxcnc.org/38-general-linuxcnc-questions/30327-laser-control-by-spindle-pwm)
+- [LinuxCNC Forum: laser + pwm in sync with motion](https://www.forum.linuxcnc.org/plasma-laser/36967-laser-pwm-in-sync-with-motion-how)
+- [LinuxCNC Forum: M62-M65 user defined M-codes](https://forum.linuxcnc.org/38-general-linuxcnc-questions/37512-user-defined-m-codes-vs-m62-m65)
+- [LinuxCNC Forum: Changing Digital Outputs without Interrupting Motion](https://forum.linuxcnc.org/38-general-linuxcnc-questions/35636-changing-digital-outputs-without-interrupting-motion)
+- [LinuxCNC Forum: 500W Raycus fiber laser with QtPlasmaC](https://forum.linuxcnc.org/plasma-laser/52597-build-documentation-for-our-500w-raycus-fiber-laser-using-linuxcnc-and-qtplasmac)
+- [LinuxCNC M-code docs](https://linuxcnc.org/docs/html/gcode/m-code.html)
+- [LinuxCNC motion HAL docs](https://linuxcnc.org/docs/html/man/man9/motion.9.html)
+- [Intel ECI: LinuxCNC with EtherCAT](https://eci.intel.com/docs/3.3/development/tutorials/enable-linuxcnc.html)
+- [LinuxCNC Forum: EtherCAT HAL driver](https://forum.linuxcnc.org/ethercat/22346-ethercat-hal-driver)
