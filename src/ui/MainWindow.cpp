@@ -9,6 +9,8 @@
 #include <QMenuBar>
 #include <QVBoxLayout>
 #include <QSplitter>
+#include <QDir>
+#include <QFile>
 #include "dialogs/MachineConfigDialog.h"
 #include "dialogs/PreferencesDialog.h"
 #include "dialogs/PostProcessorDialog.h"
@@ -270,10 +272,99 @@ void MainWindow::setupMachineWidgets() {
             linuxCnc_, &LinuxCncComm::stop);
     connect(machinePanel_, &MachineControlPanel::feedOverrideChanged,
             linuxCnc_, &LinuxCncComm::setFeedOverride);
-    connect(machinePanel_, &MachineControlPanel::o2Toggled,
-            linuxCnc_, &LinuxCncComm::setFlood);
-    connect(machinePanel_, &MachineControlPanel::blowToggled,
-            linuxCnc_, &LinuxCncComm::setMist);
+
+    // Laser/Gas via digital outputs
+    connect(machinePanel_, &MachineControlPanel::shutterToggled, this, [this](bool on) {
+        QMetaObject::invokeMethod(linuxCnc_, "shutter", Qt::QueuedConnection, Q_ARG(bool, on));
+    });
+    connect(machinePanel_, &MachineControlPanel::aimingToggled, this, [this](bool on) {
+        QMetaObject::invokeMethod(linuxCnc_, "aiming", Qt::QueuedConnection, Q_ARG(bool, on));
+    });
+    connect(machinePanel_, &MachineControlPanel::laserToggled, this, [this](bool on) {
+        if (on) QMetaObject::invokeMethod(linuxCnc_, "laserPulse", Qt::QueuedConnection,
+            Q_ARG(int, 50), Q_ARG(int, 100));
+    });
+    connect(machinePanel_, &MachineControlPanel::followToggled, this, [this](bool on) {
+        QMetaObject::invokeMethod(linuxCnc_, "follow", Qt::QueuedConnection, Q_ARG(bool, on));
+    });
+    connect(machinePanel_, &MachineControlPanel::blowToggled, this, [this](bool on) {
+        QMetaObject::invokeMethod(linuxCnc_, "blow", Qt::QueuedConnection, Q_ARG(bool, on));
+    });
+    connect(machinePanel_, &MachineControlPanel::o2Toggled, this, [this](bool on) {
+        QMetaObject::invokeMethod(linuxCnc_, "o2", Qt::QueuedConnection, Q_ARG(bool, on));
+    });
+
+    // Actions
+    connect(machinePanel_, &MachineControlPanel::frameRequested, this, [this]() {
+        const auto& doc = controller_->doc();
+        if (doc.machinePaths.paths.empty()) {
+            logWidget_->appendLog("No machine paths — Generate first", LogWidget::Warning);
+            return;
+        }
+        double xMin = 1e9, xMax = -1e9, aMin = 1e9, aMax = -1e9;
+        for (const auto& mpath : doc.machinePaths.paths) {
+            for (const auto& pt : mpath.points) {
+                xMin = std::min(xMin, pt.X);
+                xMax = std::max(xMax, pt.X);
+                aMin = std::min(aMin, pt.A);
+                aMax = std::max(aMax, pt.A);
+            }
+        }
+        QMetaObject::invokeMethod(linuxCnc_, "frame", Qt::QueuedConnection,
+            Q_ARG(double, xMin), Q_ARG(double, xMax),
+            Q_ARG(double, aMin), Q_ARG(double, aMax));
+        logWidget_->appendLog("Frame: tracing bounding box", LogWidget::Info);
+    });
+
+    connect(machinePanel_, &MachineControlPanel::dryRunRequested, this, [this]() {
+        const auto& doc = controller_->doc();
+        if (doc.gcode.isEmpty()) {
+            logWidget_->appendLog("No G-code — Generate first", LogWidget::Warning);
+            return;
+        }
+        // Strip laser/gas commands
+        QString stripped;
+        QStringList laserCmds = {"M62", "M63", "M64", "M65", "M67", "M68"};
+        for (const auto& line : QString::fromStdString(doc.gcode.content).split('\n')) {
+            QString trimmed = line.trimmed();
+            if (trimmed.isEmpty() || trimmed.startsWith(';')) {
+                stripped += line + "\n";
+                continue;
+            }
+            bool skip = false;
+            for (const auto& cmd : laserCmds) {
+                if (trimmed.startsWith(cmd)) { skip = true; break; }
+            }
+            if (trimmed.startsWith("G4")) skip = true;  // skip dwells (pierce)
+            if (!skip) stripped += line + "\n";
+        }
+        QString dryPath = QDir::tempPath() + "/laser_asking_dryrun.ngc";
+        QFile f(dryPath);
+        if (f.open(QIODevice::WriteOnly | QIODevice::Text)) {
+            f.write(stripped.toUtf8());
+            f.close();
+            QMetaObject::invokeMethod(linuxCnc_, "dryRun", Qt::QueuedConnection,
+                Q_ARG(QString, dryPath));
+            logWidget_->appendLog("DryRun started (no laser/gas)", LogWidget::Info);
+        }
+    });
+
+    connect(machinePanel_, &MachineControlPanel::returnZeroRequested, this, [this]() {
+        QMetaObject::invokeMethod(linuxCnc_, "returnZero", Qt::QueuedConnection);
+    });
+
+    connect(machinePanel_, &MachineControlPanel::returnMidRequested, this, [this]() {
+        double len = controller_->doc().profile.length;
+        QMetaObject::invokeMethod(linuxCnc_, "returnMid", Qt::QueuedConnection, Q_ARG(double, len));
+    });
+
+    connect(machinePanel_, &MachineControlPanel::ptLocRequested, this, [this]() {
+        QMetaObject::invokeMethod(linuxCnc_, "ptLoc", Qt::QueuedConnection);
+    });
+
+    connect(machinePanel_, &MachineControlPanel::forwardRequested, this, [this]() {
+        QMetaObject::invokeMethod(linuxCnc_, "stepForward", Qt::QueuedConnection);
+    });
 }
 
 void MainWindow::onConnectMachine() {

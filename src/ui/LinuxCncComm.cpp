@@ -125,12 +125,14 @@ void LinuxCncComm::pollStatus() {
     else if (status_.programStatus.contains("PAUSE")) status_.state = MachineStatus::Paused;
     else status_.state = MachineStatus::Idle;
 
-    emit statusUpdated(status_);
-
-    // Check program complete
-    if (status_.programStatus.contains("IDLE") && status_.state == MachineStatus::Idle) {
-        // Could emit programComplete if was running before
+    // Auto-save breakpoint on Running → Paused/Idle transition
+    if (prevState_ == MachineStatus::Running &&
+        (status_.state == MachineStatus::Paused || status_.state == MachineStatus::Idle)) {
+        saveBreakpoint();
     }
+    prevState_ = status_.state;
+
+    emit statusUpdated(status_);
 }
 
 void LinuxCncComm::ensureMode(const QString& mode) {
@@ -207,13 +209,132 @@ void LinuxCncComm::setMachineOn(bool on) {
     sendCommand(on ? "set machine on" : "set machine off");
 }
 
-// --- Gas/Coolant ---
+// --- Gas/Coolant (DEPRECATED — use blow()/o2()) ---
 void LinuxCncComm::setFlood(bool on) {
     sendCommand(on ? "set flood on" : "set flood off");
 }
 
 void LinuxCncComm::setMist(bool on) {
     sendCommand(on ? "set mist on" : "set mist off");
+}
+
+// --- Guard ---
+bool LinuxCncComm::canMdi() const {
+    return connected_ && status_.state != MachineStatus::Running;
+}
+
+// --- Laser/Gas control (M64/M65 digital outputs) ---
+void LinuxCncComm::shutter(bool on) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand(on ? "set mdi M64 P3" : "set mdi M65 P3");
+    shutterOn_ = on;
+    emit shutterStateChanged(on);
+}
+
+void LinuxCncComm::aiming(bool on) {
+    if (!canMdi() || !shutterOn_) return;
+    ensureMode("mdi");
+    if (on) {
+        sendCommand("set mdi M68 E0 Q1");
+        sendCommand("set mdi M64 P0");
+    } else {
+        sendCommand("set mdi M65 P0");
+        sendCommand("set mdi M68 E0 Q0");
+    }
+    aimingOn_ = on;
+}
+
+void LinuxCncComm::laserPulse(int powerPercent, int durationMs) {
+    if (!canMdi() || !shutterOn_) return;
+    if (durationMs > 500) durationMs = 500;  // safety cap
+    ensureMode("mdi");
+    sendCommand(QString("set mdi M68 E0 Q%1").arg(powerPercent));
+    sendCommand("set mdi M64 P0");
+    sendCommand(QString("set mdi G4 P%1").arg(durationMs / 1000.0, 0, 'f', 3));
+    sendCommand("set mdi M65 P0");
+    sendCommand("set mdi M68 E0 Q0");
+}
+
+void LinuxCncComm::follow(bool on) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand(on ? "set mdi M68 E1 Q1" : "set mdi M68 E1 Q0");
+    followOn_ = on;
+}
+
+void LinuxCncComm::blow(bool on) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand(on ? "set mdi M64 P2" : "set mdi M65 P2");
+}
+
+void LinuxCncComm::o2(bool on) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand(on ? "set mdi M64 P1" : "set mdi M65 P1");
+}
+
+// --- Actions ---
+void LinuxCncComm::frame(double xMin, double xMax, double aMin, double aMax) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand("set mdi G53 G0 Z20");
+    sendCommand(QString("set mdi G0 X%1 A%2").arg(xMin, 0, 'f', 3).arg(aMin, 0, 'f', 3));
+    sendCommand(QString("set mdi G0 X%1 A%2").arg(xMax, 0, 'f', 3).arg(aMin, 0, 'f', 3));
+    sendCommand(QString("set mdi G0 X%1 A%2").arg(xMax, 0, 'f', 3).arg(aMax, 0, 'f', 3));
+    sendCommand(QString("set mdi G0 X%1 A%2").arg(xMin, 0, 'f', 3).arg(aMax, 0, 'f', 3));
+    sendCommand(QString("set mdi G0 X%1 A%2").arg(xMin, 0, 'f', 3).arg(aMin, 0, 'f', 3));
+}
+
+void LinuxCncComm::dryRun(const QString& strippedFilePath) {
+    ensureMode("auto");
+    sendCommand("set open " + strippedFilePath);
+    sendCommand("set run 0");
+}
+
+void LinuxCncComm::returnZero() {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand("set mdi G53 G0 Z0");
+    sendCommand("set mdi G53 G0 X0 A0");
+}
+
+void LinuxCncComm::ptLoc() {
+    if (!breakpoint_.valid || !canMdi()) return;
+    ensureMode("mdi");
+    sendCommand("set mdi G53 G0 Z20");
+    sendCommand(QString("set mdi G0 X%1 A%2")
+        .arg(breakpoint_.x, 0, 'f', 3).arg(breakpoint_.a, 0, 'f', 3));
+    sendCommand(QString("set mdi G0 Z%1").arg(breakpoint_.z, 0, 'f', 3));
+}
+
+void LinuxCncComm::stepForward() {
+    ensureMode("auto");
+    sendCommand("set step");
+}
+
+void LinuxCncComm::returnMid(double tubeLength) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand("set mdi G53 G0 Z20");
+    sendCommand(QString("set mdi G0 X%1 A0").arg(tubeLength / 2.0, 0, 'f', 3));
+}
+
+void LinuxCncComm::setWorkOffset(double offX, double offZ) {
+    if (!canMdi()) return;
+    ensureMode("mdi");
+    sendCommand(QString("set mdi G10 L2 P1 X%1 Z%2").arg(offX, 0, 'f', 3).arg(offZ, 0, 'f', 3));
+}
+
+// --- Breakpoint ---
+void LinuxCncComm::saveBreakpoint() {
+    breakpoint_.x = status_.posX;
+    breakpoint_.y = status_.posY;
+    breakpoint_.z = status_.posZ;
+    breakpoint_.a = status_.posA;
+    breakpoint_.programLine = status_.programLine;
+    breakpoint_.valid = true;
 }
 
 } // namespace ltc
