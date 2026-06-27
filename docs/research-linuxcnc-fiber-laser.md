@@ -400,6 +400,117 @@ SERVO_PERIOD = 250000    ; 250µs (cần PC mạnh + PREEMPT_RT tuned)
 
 ---
 
+## 11. Cách tăng Feedrate — Phân tích giới hạn thực tế
+
+### Position error chỉ ảnh hưởng tại điểm ON/OFF
+
+Trong lúc **đang cắt liên tục** (laser đã ON), feedrate KHÔNG bị giới hạn bởi servo period — laser vẫn ON, motion chạy bình thường. Error 1ms chỉ xảy ra tại:
+- Điểm pierce (laser ON)
+- Điểm kết thúc cut (laser OFF)
+- Micro-joint boundaries
+- Corner power change (M67)
+
+→ **Trong 95% thời gian cutting, feedrate không bị giới hạn bởi servo timing.**
+
+### Giới hạn thực tế của feedrate
+
+| Yếu tố | Giới hạn bởi | Cách tăng |
+|---------|-------------|-----------|
+| **Servo max velocity** | Drive + motor specs | Chọn servo mạnh hơn |
+| **Công suất laser vs thickness** | F ∝ Power / (thickness × kerf) | Tăng power laser |
+| **Gia tốc (acceleration)** | Profile có nhiều corner → giảm tốc | Tăng accel trong INI |
+| **EtherCAT cycle** | 1ms default | Giảm xuống 250µs |
+| **Servo period** | Chỉ ảnh hưởng ON/OFF points | Giảm xuống 500/250µs |
+| **Trajectory blending** | Dừng giữa segments | Enable arc blend |
+
+### A. Tăng hardware performance (INI config)
+
+```ini
+# Axes — cho phép velocity/accel cao hơn
+[AXIS_X]
+MAX_VELOCITY = 333.33          ; 20000 mm/min
+MAX_ACCELERATION = 5000        ; mm/s² (quan trọng cho corner)
+
+[AXIS_A]
+MAX_VELOCITY = 6000            ; 360000 °/min
+MAX_ACCELERATION = 20000       ; °/s²
+```
+
+### B. Giảm servo period
+
+```ini
+[EMCMOT]
+SERVO_PERIOD = 500000          ; 500µs → ON/OFF precision gấp đôi
+; hoặc
+SERVO_PERIOD = 250000          ; 250µs (cần PC mạnh + PREEMPT_RT tuned)
+```
+
+Yêu cầu:
+- CPU latency <25µs (test với `latency-test`)
+- BIOS: disable C-states, hyperthreading, power saving, turbo boost
+- Dedicated RT core (isolcpus)
+- EtherCAT cycle phải khớp hoặc nhỏ hơn servo period
+
+### C. Trajectory planner blending (quan trọng nhất cho tốc độ thực tế)
+
+```ini
+[TRAJ]
+ARC_BLEND_ENABLE = 1              ; smooth blending between segments
+ARC_BLEND_FALLBACK_ENABLE = 1     ; fallback nếu arc blend fail
+ARC_BLEND_OPTIMIZATION_DEPTH = 50 ; look-ahead 50 segments
+; G64 P0.01 Q0.01 trong G-code → path tolerance 0.01mm
+```
+
+→ Motion KHÔNG giảm tốc đến 0 giữa các segments → feedrate thực tế tăng 30-50%.
+
+### D. G-code offset compensation (advanced PostProcessor)
+
+```gcode
+; Offset M62 TRƯỚC vị trí thực tế để bù servo delay
+; offset = feedrate × servo_period
+; Ví dụ: 6000mm/min × 1ms = 0.1mm offset
+
+G1 X99.900 A...           ; M62 placed 0.1mm before actual ON point
+M62 P0                    ; laser ON — actual activation at ~X=100.000
+G1 X150.000 A... F6000    ; cutting continues
+M63 P0                    ; laser OFF placed 0.1mm before end
+G1 X200.100 A...          ; actual OFF at ~X=200.000
+```
+
+PostProcessor tính: `offset_mm = feedrate_mm_per_s * servo_period_s`
+
+### E. Công suất laser vs vật liệu (giới hạn vật lý)
+
+| Vật liệu | Thickness | Laser Power | Max Feedrate (thực tế) |
+|-----------|-----------|-------------|------------------------|
+| Carbon steel | 1mm | 1000W | 8000-12000 mm/min |
+| Carbon steel | 2mm | 1500W | 4000-6000 mm/min |
+| Carbon steel | 3mm | 2000W | 2500-4000 mm/min |
+| Stainless steel | 1mm | 1000W | 5000-8000 mm/min |
+| Stainless steel | 2mm | 2000W | 3000-5000 mm/min |
+| Aluminum | 1mm | 1500W | 6000-10000 mm/min |
+
+→ **Feedrate thường bị giới hạn bởi laser power vs material, KHÔNG phải controller.**
+
+### Tổng kết cách tăng feedrate
+
+| Approach | Effort | Impact | Khi nào cần |
+|----------|--------|--------|-------------|
+| Arc blending (INI config) | Zero cost | +30-50% actual speed | **Luôn enable** |
+| Chọn servo drive accel cao | Hardware cost | Tốc độ đỉnh + corner speed | Ống nhiều corner |
+| Giảm servo period 500µs | Cần PC tốt | ON/OFF precision ×2 | Speed >10000mm/min |
+| G-code offset compensation | PostProcessor code | Bù chính xác delay | Speed >6000mm/min |
+| Tăng laser power | Hardware cost | Cắt nhanh hơn cùng thickness | Bottleneck = material |
+
+### Khuyến nghị cho laser_asking
+
+1. **Default:** servo 1ms + arc blend ON + G64 P0.01 → đủ cho 95% use cases
+2. **High-speed option:** servo 500µs + offset compensation trong PostProcessor
+3. **PostProcessor nên output `G64 P0.01`** ở header (path blending tolerance 0.01mm)
+4. **Acceleration > velocity** cho tube cutting — ống có nhiều small features, accel quyết định thời gian cycle hơn max velocity
+
+---
+
 ## Sources
 
 - [LinuxCNC Forum: Laser Control by Spindle PWM](https://forum.linuxcnc.org/38-general-linuxcnc-questions/30327-laser-control-by-spindle-pwm)
