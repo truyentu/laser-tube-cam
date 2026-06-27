@@ -7,8 +7,8 @@ namespace ltc {
 
 PostProcessorConfig CustomPostProcessor::config() const {
     return {
-        "Custom Tube Laser",
-        ".nc",
+        "LinuxCNC Fiber Laser",
+        ".ngc",
         3,
         true,
         true,
@@ -25,7 +25,7 @@ std::string CustomPostProcessor::formatCoord(const char* axis, double value) con
 std::string CustomPostProcessor::header(const TubeProfile& tube) {
     std::ostringstream ss;
     ss << "%\n";
-    ss << "O1000 (TUBE-CUT-JOB)\n";
+    ss << "O1000 (TUBE-LASER-JOB)\n";
     ss << "G21 (metric)\n";
     ss << "G90 (absolute)\n";
     ss << "G94 (feed per minute)\n";
@@ -33,6 +33,10 @@ std::string CustomPostProcessor::header(const TubeProfile& tube) {
     ss << " R=" << std::fixed << std::setprecision(3) << tube.outerRadius;
     ss << " L=" << tube.length;
     ss << " WALL=" << tube.wallThickness << "\n";
+    ss << "\n";
+    ss << "M64 P3 (laser enable - arm source)\n";
+    ss << "M67 E0 Q0 (power to 0)\n";
+    ss << "G0 X0 A0 (home position)\n";
     return ss.str();
 }
 
@@ -55,26 +59,53 @@ std::string CustomPostProcessor::linearMove(const MachinePoint& target) {
 
 std::string CustomPostProcessor::pierceSequence(const MachinePoint& pos,
                                                   double pierceTime) {
+    // Fiber laser pierce: power 100%, gas ON, modulation ON, dwell, reduce to cut power
     std::ostringstream ss;
-    ss << "M10\n";
-    ss << "G4 P" << static_cast<int>(pierceTime) << "\n";
-    ss << "M3 S" << static_cast<int>(pos.P) << "\n";
-    ss << "G4 P50\n";
+    ss << "; PIERCE\n";
+    ss << "M67 E0 Q100 (pierce power 100%)\n";
+    ss << "M62 P1 (gas O2 ON - sync)\n";
+    ss << "M62 P0 (laser modulation ON - sync)\n";
+    ss << "G4 P" << std::fixed << std::setprecision(3) << (pierceTime / 1000.0)
+       << " (pierce dwell)\n";
+    // Reduce to cutting power
+    int cutPower = static_cast<int>(std::round(pos.P / 10.0));  // P in W → scale to %
+    if (cutPower <= 0) cutPower = 80;
+    if (cutPower > 100) cutPower = 100;
+    ss << "M67 E0 Q" << cutPower << " (cutting power)\n";
     return ss.str();
 }
 
 std::string CustomPostProcessor::laserOn(double power) {
+    // Motion-synchronized: set power + gate ON
     std::ostringstream ss;
-    ss << "M3 S" << static_cast<int>(power) << "\n";
+    int pct = static_cast<int>(std::round(power / 10.0));  // W → %
+    if (pct <= 0) pct = 80;
+    if (pct > 100) pct = 100;
+    ss << "M67 E0 Q" << pct << " (laser power)\n";
+    ss << "M62 P0 (modulation ON - sync)\n";
     return ss.str();
 }
 
 std::string CustomPostProcessor::laserOff() {
-    return "M5\nM11\n";
+    std::ostringstream ss;
+    ss << "M63 P0 (modulation OFF - sync)\n";
+    ss << "M67 E0 Q0 (power to 0)\n";
+    return ss.str();
 }
 
 std::string CustomPostProcessor::footer() {
-    return "M30\n%\n";
+    std::ostringstream ss;
+    ss << "\n";
+    ss << "; END\n";
+    ss << "M63 P0 (modulation OFF)\n";
+    ss << "M63 P1 (gas O2 OFF)\n";
+    ss << "M63 P2 (gas Air OFF)\n";
+    ss << "M67 E0 Q0 (power to 0)\n";
+    ss << "M65 P3 (laser disable - disarm source)\n";
+    ss << "G0 X0 A0 (return home)\n";
+    ss << "M2\n";
+    ss << "%\n";
+    return ss.str();
 }
 
 Result<std::string, std::string> CustomPostProcessor::generate(
@@ -90,7 +121,7 @@ Result<std::string, std::string> CustomPostProcessor::generate(
     ss << header(tube);
 
     for (const auto& mpath : paths.paths) {
-        ss << "; FEATURE: " << mpath.featureId << "\n";
+        ss << "\n; --- FEATURE " << mpath.featureId << " ---\n";
 
         bool laserIsOn = false;
         for (size_t i = 0; i < mpath.points.size(); i++) {
@@ -123,11 +154,18 @@ Result<std::string, std::string> CustomPostProcessor::generate(
                     if (len1 > 1e-6 && len2 > 1e-6) {
                         double dot = (dx1*dx2 + da1*da2) / (len1*len2);
                         if (dot < 0.707) { // angle > 45 deg
-                            // Reduce feed at corner
+                            // Reduce power + feed at corner
+                            int cornerPower = static_cast<int>(std::round(pt.P / 10.0 * 0.5));
+                            if (cornerPower <= 0) cornerPower = 40;
+                            ss << "; CORNER SLOW\n";
+                            ss << "M67 E0 Q" << cornerPower << " (corner power)\n";
                             MachinePoint cornerPt = pt;
                             cornerPt.F = pt.F * 0.5;
-                            ss << "; CORNER SLOW\n";
                             ss << linearMove(cornerPt);
+                            // Restore power
+                            int cutPower = static_cast<int>(std::round(pt.P / 10.0));
+                            if (cutPower <= 0) cutPower = 80;
+                            ss << "M67 E0 Q" << cutPower << " (restore power)\n";
                             break;
                         }
                     }
@@ -136,32 +174,40 @@ Result<std::string, std::string> CustomPostProcessor::generate(
                 break;
 
             case CLPoint::MicroJointStart:
-                // Laser off, traverse gap
-                if (laserIsOn) { ss << laserOff(); laserIsOn = false; }
-                ss << "; MICRO-JOINT START\n";
+                // Gate OFF, traverse gap (no cutting)
+                if (laserIsOn) {
+                    ss << "; MICRO-JOINT START\n";
+                    ss << "M63 P0 (modulation OFF - gap)\n";
+                    laserIsOn = false;
+                }
                 ss << linearMove(pt);
                 break;
 
             case CLPoint::MicroJointEnd:
-                // Laser back on after gap
+                // Gate ON, resume cutting
                 ss << "; MICRO-JOINT END\n";
-                ss << laserOn(pt.P);
+                ss << "M62 P0 (modulation ON - resume)\n";
                 laserIsOn = true;
                 ss << linearMove(pt);
                 break;
 
             case CLPoint::CoolingPoint:
-                // Dwell for cooling
-                if (laserIsOn) { ss << laserOff(); laserIsOn = false; }
-                ss << "; COOLING POINT\n";
-                ss << "G4 P500\n";  // 500ms dwell
-                ss << laserOn(pt.P);
-                laserIsOn = true;
+                // Gate OFF, dwell for cooling, gate ON
+                if (laserIsOn) {
+                    ss << "; COOLING POINT\n";
+                    ss << "M63 P0 (modulation OFF - cool)\n";
+                    ss << "G4 P0.5 (cooling dwell 500ms)\n";
+                    ss << "M62 P0 (modulation ON - resume)\n";
+                }
                 break;
             }
         }
 
-        if (laserIsOn) { ss << laserOff(); laserIsOn = false; }
+        if (laserIsOn) {
+            ss << laserOff();
+            ss << "M63 P1 (gas OFF after feature)\n";
+            laserIsOn = false;
+        }
     }
 
     ss << footer();
