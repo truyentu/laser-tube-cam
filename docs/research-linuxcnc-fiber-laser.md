@@ -314,6 +314,92 @@ struct PostProcessorConfig {
 
 ---
 
+## 10. Laser Gate Switching Speed — Timing Analysis
+
+### Câu hỏi: LinuxCNC có đủ nhanh để bật/tắt laser cho cutting không?
+
+### Chuỗi timing (từ G-code → laser output)
+
+```
+G-code M62 P0 (laser ON, queued)
+    ↓ trajectory planner (đồng bộ với vị trí motion)
+    ↓
+LinuxCNC servo thread (1ms default, configurable 250µs-1ms)
+    ↓
+EtherCAT bus cycle (250µs - 1ms, configurable)
+    ↓
+Digital output module (Beckhoff EL2808: ~1µs switching)
+    ↓
+Fiber laser modulation response (<10µs cho Raycus/IPG)
+```
+
+### Timing tại từng layer
+
+| Layer | Latency | Configurable? |
+|-------|---------|---------------|
+| Fiber laser hardware | <10 µs | Không (hardware spec) |
+| EtherCAT DO switching | ~1 µs | Không (hardware) |
+| EtherCAT bus cycle | 250µs - 1ms | Có (ethercat.conf) |
+| **LinuxCNC servo thread** | **1ms (default)** | **Có (INI: SERVO_PERIOD)** |
+| Trajectory planner sync | 0 (queued at exact position) | N/A |
+
+**Bottleneck = LinuxCNC servo period (1ms)**
+
+M62/M63 được queued trong trajectory planner — output thay đổi TẠI servo cycle gần nhất với vị trí target. Worst-case delay = 1 servo period.
+
+### Position error do 1ms delay
+
+| Feedrate | Velocity | 1ms error | Chấp nhận? |
+|----------|----------|-----------|------------|
+| 1000 mm/min | 17 mm/s | 0.017 mm | ✓ Excellent |
+| 3000 mm/min | 50 mm/s | **0.05 mm** | ✓ OK (kerf 0.1-0.3mm) |
+| 6000 mm/min | 100 mm/s | **0.1 mm** | ✓ Acceptable |
+| 10000 mm/min | 167 mm/s | **0.17 mm** | ⚠ Borderline |
+| 20000 mm/min | 333 mm/s | **0.33 mm** | ✗ Need faster servo |
+
+### Fiber laser modulation specs
+
+| Laser Source | Modulation Freq | Response Time | Mode |
+|--------------|----------------|---------------|------|
+| Raycus CW | 20-80 kHz | <50 µs | Gate ON/OFF |
+| Raycus QCW | 0-5000 Hz | <10 µs | Pulse mode |
+| IPG YLR | 5-50 kHz | <10 µs | Gate/Analog |
+| MAX | 20-80 kHz | <50 µs | Gate ON/OFF |
+
+→ Laser hardware KHÔNG phải bottleneck. Response <50µs << servo period 1ms.
+
+### Cách giảm servo period (nếu cần tốc độ cao hơn)
+
+```ini
+# INI file
+[EMCMOT]
+SERVO_PERIOD = 500000    ; 500µs (nửa default)
+# hoặc
+SERVO_PERIOD = 250000    ; 250µs (cần PC mạnh + PREEMPT_RT tuned)
+```
+
+**Yêu cầu:** 
+- CPU latency <25µs (test với `latency-test`)
+- BIOS: disable C-states, hyperthreading, power saving, turbo boost
+- Dedicated RT core (isolcpus)
+- EtherCAT cycle phải khớp (hoặc nhỏ hơn) servo period
+
+### Kết luận
+
+| Scenario | Servo Period | Max Feedrate (error ≤0.1mm) | Phù hợp? |
+|----------|-------------|----------------------------|-----------|
+| Default | 1ms | 6000 mm/min | ✓ Tube cutting thường |
+| Tuned | 500µs | 12000 mm/min | ✓ High-speed thin tube |
+| Aggressive | 250µs | 24000 mm/min | ✓ Ultra-fast (cần HW tốt) |
+
+**Cho project laser_asking:**
+- Tube cutting feedrate thường 1000-6000 mm/min → **servo period 1ms (default) đủ tốt**
+- M62/M63 đồng bộ trajectory → laser ON/OFF tại đúng vị trí, error ≤0.05mm @ 3000mm/min
+- **KHÔNG cần** PWM tốc độ cao hay special hardware cho gate signal
+- Fiber laser nhận: analog 0-10V (power, liên tục) + digital gate (ON/OFF, 1ms OK)
+
+---
+
 ## Sources
 
 - [LinuxCNC Forum: Laser Control by Spindle PWM](https://forum.linuxcnc.org/38-general-linuxcnc-questions/30327-laser-control-by-spindle-pwm)
