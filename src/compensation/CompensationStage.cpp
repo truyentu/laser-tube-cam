@@ -1,4 +1,6 @@
 #include "CompensationStage.h"
+#include <core/cut_side.h>
+#include <core/tolerances.h>
 #include <cmath>
 
 #ifndef M_PI
@@ -46,27 +48,26 @@ Toolpath CompensationStage::compensatePath(const Toolpath& raw,
         return result;
     }
 
-    // Apply kerf offset directly to the already-normalized CLPoints from ToolpathStage.
-    // ToolpathStage ensures CW direction → "left of tangent" = inward (waste side).
-    // Offset each point perpendicular to local cutting direction by kerf/2.
+    // Kerf offset. Hướng đến từ MỘT nguồn duy nhất: resolveCutSide() chọn bên
+    // phế, wasteNormal() đổi nó thành hướng. Không tự suy lại ở đây.
+    //
+    // Code cũ giả định "left of tangent = inward cho contour CW" — SAI. Với CW
+    // theo quy ước types.h:6 thì {-t.y, t.x} trỏ RA NGOÀI. Xem ví dụ số tính tay
+    // trong core/cut_side.h. Sai này làm mọi lỗ cắt ra to hơn thiết kế.
+    const CutSide side = resolveCutSide(feature, params.cutSide);
+
     if (feature.isClosed && result.points.size() >= 3) {
-        OffsetSide side = OffsetSide::Left;
-        if (!params.kerf.autoDirection) {
-            side = params.kerf.defaultSide;
-        }
+        const double offsetDist = params.kerf.width / 2.0;
 
-        double offsetDist = params.kerf.width / 2.0;
-        if (side == OffsetSide::Right) offsetDist = -offsetDist;
-        if (side == OffsetSide::None) offsetDist = 0.0;
-
-        if (std::abs(offsetDist) > 1e-9) {
+        if (offsetDist > tol::coincident) {
             double perim = profile.perimeter();
             size_t n = result.points.size();
 
             // Remove closing point if present (last == first) — offset as pure loop
             bool hadClose = false;
-            if (n >= 3 && std::abs(result.points.back().x - result.points.front().x) < 0.001 &&
-                std::abs(result.points.back().a - result.points.front().a) < 0.001) {
+            if (n >= 3 &&
+                std::abs(result.points.back().x - result.points.front().x) < tol::coincident &&
+                std::abs(result.points.back().a - result.points.front().a) < tol::coincident) {
                 result.points.pop_back();
                 n = result.points.size();
                 hadClose = true;
@@ -80,7 +81,15 @@ Toolpath CompensationStage::compensatePath(const Toolpath& raw,
                 uvPts.push_back({cl.x, cl.a / 360.0 * perim});
             }
 
-            // Offset each point along local left normal
+            // ĐO chiều quay từ chính dữ liệu, không giả định. ToolpathStage hiện
+            // force CW, nhưng đo thì đúng cả khi điều đó thay đổi.
+            Contour2D loop;
+            loop.points = uvPts;
+            loop.isClosed = true;
+            const ContourDirection dir = (loop.signedArea() > 0.0)
+                                             ? ContourDirection::CW
+                                             : ContourDirection::CCW;
+
             std::vector<Vec2> offsetPts;
             offsetPts.reserve(n);
             for (size_t i = 0; i < n; i++) {
@@ -89,11 +98,11 @@ Toolpath CompensationStage::compensatePath(const Toolpath& raw,
 
                 Vec2 d1 = (uvPts[i] - uvPts[prev]).normalized();
                 Vec2 d2 = (uvPts[next] - uvPts[i]).normalized();
-                Vec2 n1{-d1.y, d1.x};  // left normal
-                Vec2 n2{-d2.y, d2.x};
+                Vec2 n1 = wasteNormal(d1, dir, side);
+                Vec2 n2 = wasteNormal(d2, dir, side);
                 Vec2 avgN = (n1 + n2).normalized();
                 double dot = n1.dot(avgN);
-                if (std::abs(dot) < 0.1) dot = 1.0;
+                if (std::abs(dot) < 0.1) dot = 1.0;  // góc gãy — bỏ hiệu chỉnh miter
 
                 offsetPts.push_back(uvPts[i] + avgN * (offsetDist / dot));
             }
@@ -117,7 +126,7 @@ Toolpath CompensationStage::compensatePath(const Toolpath& raw,
 
     // Add lead-in/out
     if (feature.isClosed && result.points.size() >= 3) {
-        addLeadIn(result, feature, params.leadInOut, profile, curveOps);
+        addLeadIn(result, feature, params.leadInOut, profile, curveOps, side);
         // Lead-out (overcut) only for holes/cutouts, not end cuts
         if (feature.type != FeatureType::CopeCut &&
             feature.type != FeatureType::StraightEndCut &&
@@ -132,7 +141,8 @@ Toolpath CompensationStage::compensatePath(const Toolpath& raw,
 void CompensationStage::addLeadIn(Toolpath& path, const CutFeature& feature,
                                    const LeadInOutParams& leadParams,
                                    const TubeProfile& profile,
-                                   ICurveOperations& /*curveOps*/) {
+                                   ICurveOperations& /*curveOps*/,
+                                   CutSide resolvedSide) {
     if (leadParams.leadInType == LeadInOutParams::None) return;
     if (path.points.size() < 2) return;
 
@@ -144,25 +154,24 @@ void CompensationStage::addLeadIn(Toolpath& path, const CutFeature& feature,
     Vec2 next{path.points[1].x, path.points[1].a / 360.0 * perim};
     Vec2 tangent = (next - entry).normalized();
 
-    // Lead-in = perpendicular line from pierce point to entry point.
-    // ToolpathStage normalizes all contours to CW → left of tangent = inward.
-    // Determine direction from user setting (cutSide):
-    Vec2 leftNormal{-tangent.y, tangent.x};  // inward for CW contour
-
-    bool pierceInside = true;  // default
-    if (leadParams.cutSide == CutSide::Inner) {
-        pierceInside = true;
-    } else if (leadParams.cutSide == CutSide::Outer) {
-        pierceInside = false;
-    } else {  // Auto — decide based on feature type
-        if (feature.type == FeatureType::CopeCut ||
-            feature.type == FeatureType::StraightEndCut ||
-            feature.type == FeatureType::AngledEndCut) {
-            pierceInside = false;
-        }
+    // Lead-in = đoạn thẳng vuông góc từ điểm mồi tới điểm vào.
+    // Điểm mồi PHẢI nằm trong vùng phế — dùng cùng wasteNormal() như kerf offset
+    // để hai thứ không bao giờ lệch nhau. Mồi vào phần giữ lại sẽ làm hỏng cạnh
+    // thành phẩm: lỗ mồi rộng hơn kerf, xỉ bám, vùng ảnh hưởng nhiệt rộng.
+    //
+    // resolvedSide đã gồm cả override của user và các loại end cut/cope mà khối
+    // if/else cũ liệt kê tay — xem resolveCutSide() trong core/cut_side.h.
+    // Chiều quay đo từ dữ liệu, không giả định (như ở compensatePath).
+    Contour2D loop;
+    loop.points.reserve(path.points.size());
+    for (const auto& cl : path.points) {
+        loop.points.push_back({cl.x, cl.a / 360.0 * perim});
     }
+    loop.isClosed = true;
+    const ContourDirection dir = (loop.signedArea() > 0.0) ? ContourDirection::CW
+                                                           : ContourDirection::CCW;
 
-    Vec2 normal = pierceInside ? leftNormal : Vec2{-leftNormal.x, -leftNormal.y};
+    const Vec2 normal = wasteNormal(tangent, dir, resolvedSide);
 
     double leadLength = leadParams.leadInLength;
     Vec2 piercePoint = entry + normal * leadLength;

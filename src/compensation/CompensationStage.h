@@ -31,9 +31,10 @@ private:
                             ICurveOperations& curveOps,
                             std::vector<std::string>& warnings);
 
+    // resolvedSide phải là kết quả của resolveCutSide() — không nhận CutSide::Auto.
     void addLeadIn(Toolpath& path, const CutFeature& feature,
                    const LeadInOutParams& leadParams, const TubeProfile& profile,
-                   ICurveOperations& curveOps);
+                   ICurveOperations& curveOps, CutSide resolvedSide);
 
     void addLeadOut(Toolpath& path, const LeadInOutParams& leadParams,
                     const TubeProfile& profile);

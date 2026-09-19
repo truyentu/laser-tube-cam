@@ -72,7 +72,7 @@ void ParamsPanel::setupCuttingTab() {
 
     cutSide_ = new QComboBox();
     cutSide_->addItems({"Auto", "Inner (keep outside)", "Outer (keep inside)"});
-    layout->addRow("Lead-in Side:", cutSide_);
+    layout->addRow("Cut Side:", cutSide_);
 
     overcut_ = new QDoubleSpinBox();
     overcut_->setRange(0.0, 10.0);
@@ -231,7 +231,7 @@ void ParamsPanel::setDocument(const TubeDocument& doc) {
     leadInType_->blockSignals(false);
     blockAndSet(leadInLength_, doc.params.leadInOut.leadInLength);
     cutSide_->blockSignals(true);
-    cutSide_->setCurrentIndex(static_cast<int>(doc.params.leadInOut.cutSide));
+    cutSide_->setCurrentIndex(static_cast<int>(doc.params.cutSide));
     cutSide_->blockSignals(false);
     blockAndSet(overcut_, doc.params.leadInOut.overcut);
 
@@ -286,7 +286,7 @@ ProcessParams ParamsPanel::getProcessParams() const {
     params.leadInOut.leadInType = static_cast<LeadInOutParams::LeadType>(leadInType_->currentIndex());
     params.leadInOut.leadInLength = leadInLength_->value();
     params.leadInOut.leadInRadius = leadInLength_->value();
-    params.leadInOut.cutSide = static_cast<CutSide>(cutSide_->currentIndex());
+    params.cutSide = static_cast<CutSide>(cutSide_->currentIndex());
     params.leadInOut.overcut = overcut_->value();
 
     // Ordering

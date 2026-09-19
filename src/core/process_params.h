@@ -7,9 +7,7 @@
 namespace ltc {
 
 struct KerfParams {
-    double      width = 0.2;            // kerf width (mm)
-    bool        autoDirection = true;
-    OffsetSide  defaultSide = OffsetSide::Left;
+    double      width = 0.2;            // kerf width (mm). 0 = không bù kerf.
 };
 
 struct LeadInOutParams {
@@ -22,8 +20,6 @@ struct LeadInOutParams {
 
     LeadType    leadOutType = None;
     double      overcut = 1.0;          // mm overlap
-
-    CutSide     cutSide = CutSide::Auto;   // lead-in direction control
 };
 
 struct CuttingParams {
@@ -54,6 +50,11 @@ struct ProcessParams {
     CuttingParams       cutting;
     CuttingParams       engrave;        // separate params for engrave
     OrderingParams      ordering;
+
+    // Bên nào của contour là vật liệu phế. Điều khiển CẢ hướng bù kerf VÀ vị trí
+    // mồi lead-in — hai thứ này buộc phải nhất quán, nên chỉ có đúng một field.
+    // Auto = suy từ topology, xem resolveCutSide() trong core/cut_side.h.
+    CutSide             cutSide = CutSide::Auto;
 
     // Legacy accessors (backward-compatible)
     bool optimizeTravel() const { return ordering.optimizeTravel; }
