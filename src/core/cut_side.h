@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cut_feature.h"
 #include "math_types.h"
 #include "types.h"
 
@@ -26,5 +27,16 @@ namespace ltc {
 // tangent phải là vector đơn vị. side không được là CutSide::Auto —
 // gọi resolveCutSide() trước.
 Vec2 wasteNormal(const Vec2& tangent, ContourDirection dir, CutSide side);
+
+// Giải CutSide::Auto thành Inner hoặc Outer cụ thể. Không bao giờ trả Auto.
+//
+// Thứ tự ưu tiên:
+//   1. userSetting != Auto  → tôn trọng lựa chọn của user
+//   2. end cut / cope / miter → Outer (phế là remnant; part giữ đúng kích thước)
+//   3. còn lại (lỗ, slot, cutout) → Inner (phế là slug bên trong contour)
+//
+// Engrave/Mark cũng đi qua đây nhưng CompensationStage bỏ qua chúng trước khi
+// bù kerf (CompensationStage.cpp:44-47), nên giá trị trả về không được dùng.
+CutSide resolveCutSide(const CutFeature& feature, CutSide userSetting);
 
 } // namespace ltc

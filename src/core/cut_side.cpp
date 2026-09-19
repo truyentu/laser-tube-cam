@@ -13,4 +13,16 @@ Vec2 wasteNormal(const Vec2& tangent, ContourDirection dir, CutSide side) {
     return Vec2{-leftNormal.x, -leftNormal.y};
 }
 
+CutSide resolveCutSide(const CutFeature& feature, CutSide userSetting) {
+    if (userSetting != CutSide::Auto) return userSetting;
+
+    if (feature.isEndCut()) return CutSide::Outer;
+    if (feature.type == FeatureType::CopeCut ||
+        feature.type == FeatureType::MiterCut) {
+        return CutSide::Outer;
+    }
+
+    return CutSide::Inner;
+}
+
 } // namespace ltc
