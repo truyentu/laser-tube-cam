@@ -3,6 +3,8 @@ add_library(core STATIC
     contour.cpp
     tube_profile.cpp
     cut_feature.cpp
+    cut_side.cpp
+    selection_manager.cpp
 )
 
 target_include_directories(core PUBLIC

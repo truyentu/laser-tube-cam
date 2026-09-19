@@ -12,6 +12,11 @@ add_executable(core_tests
     test_tube_profile.cpp
     test_cut_feature.cpp
     test_pipeline_state.cpp
+    test_part_draw_spec.cpp
+    test_viewport_overlay.cpp
+    test_selection_manager.cpp
+    test_import_options.cpp
+    test_cut_side.cpp
 )
 
 target_link_libraries(core_tests PRIVATE
@@ -27,6 +32,7 @@ add_executable(geometry_tests
     test_surface_mapper.cpp
     test_curve_operations.cpp
     test_dxf_reader.cpp
+    test_part_builder.cpp
 )
 
 target_link_libraries(geometry_tests PRIVATE
