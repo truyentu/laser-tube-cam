@@ -15,18 +15,31 @@
       "name": "windows-core",
       "displayName": "Windows core and tests (no Qt/OpenCASCADE SDK)",
       "inherits": "windows-base",
-      "cacheVariables": { "BUILD_UI": "OFF", "USE_OCCT": "OFF" }
+      "cacheVariables": { "BUILD_UI": "OFF", "BUILD_WORKER": "OFF", "USE_OCCT": "OFF" }
+    },
+    {
+      "name": "windows-worker",
+      "displayName": "Windows headless CAM worker with OpenCASCADE 7.9.0 (zero Qt6)",
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "BUILD_UI": "OFF",
+        "BUILD_WORKER": "ON",
+        "USE_OCCT": "ON",
+        "OpenCASCADE_DIR": "${sourceDir}/out/sdk/occt-vc144-64/cmake"
+      }
     },
     {
       "name": "windows-cam",
       "displayName": "Windows CAM with Qt and OpenCASCADE",
       "inherits": "windows-base",
-      "cacheVariables": { "BUILD_UI": "ON", "USE_OCCT": "ON", "BUILD_MACHINE_MODE": "OFF" }
+      "cacheVariables": { "BUILD_UI": "ON", "BUILD_WORKER": "ON", "USE_OCCT": "ON", "BUILD_MACHINE_MODE": "OFF" }
     }
   ],
   "buildPresets": [
     { "name": "windows-core-debug", "configurePreset": "windows-core", "configuration": "Debug" },
     { "name": "windows-core-release", "configurePreset": "windows-core", "configuration": "Release" },
+    { "name": "windows-worker-debug", "configurePreset": "windows-worker", "configuration": "Debug" },
+    { "name": "windows-worker-release", "configurePreset": "windows-worker", "configuration": "Release" },
     { "name": "windows-cam-debug", "configurePreset": "windows-cam", "configuration": "Debug" },
     { "name": "windows-cam-release", "configurePreset": "windows-cam", "configuration": "Release" }
   ]

@@ -12,7 +12,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Build options
 option(BUILD_TESTS "Build unit tests" ON)
 option(BUILD_UI "Build Qt UI (requires Qt6)" OFF)
+option(BUILD_WORKER "Build headless laser-cam-worker executable (zero Qt6)" OFF)
 option(USE_OCCT "Build geometry engine (requires OpenCascade)" OFF)
+
+if(MSVC)
+    add_compile_options(/MP)
+endif()
 
 # Output directories
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -65,6 +70,11 @@ add_subdirectory(src/postprocessor/custom)
 
 # Pipeline orchestrator
 add_subdirectory(src/pipeline)
+
+# Headless CLI worker (zero Qt6)
+if(BUILD_WORKER)
+    add_subdirectory(src/worker)
+endif()
 
 # Qt UI (optional)
 if(BUILD_UI)

@@ -16,6 +16,7 @@ struct StepImportOutput {
     std::string         errorMessage;
     TubeProfile         profile;
     int                 shapeHandle = -1;
+    double              axialShiftX0Mm = 0.0;
     std::vector<std::string> warnings;
 };
 

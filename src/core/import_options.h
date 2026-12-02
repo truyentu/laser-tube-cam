@@ -34,6 +34,9 @@ struct ImportOptions {
 
     // Preview enabled
     bool previewEnabled = true;
+
+    // Preserve tube azimuth around X after axis alignment (skip heuristic roll recovery)
+    bool preserveRoll = false;
     bool operator==(const ImportOptions &) const = default;
 };
 

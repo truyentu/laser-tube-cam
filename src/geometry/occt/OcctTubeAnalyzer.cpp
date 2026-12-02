@@ -45,7 +45,7 @@ namespace ltc {
 
 void OcctTubeAnalyzer::setProfileSteelMode(bool enabled) {
     if(profileSteelMode_==enabled)return;
-    profileSteelMode_=enabled;recognitionError_.clear();
+    profileSteelMode_=enabled;recognitionError_.clear();lastAxialShiftX0Mm_=0.0;
 #ifdef LTC_HAS_OCCT
     if(!originalShape_.IsNull())shape_=originalShape_;
     normalized_=false;indexed_=false;classified_=false;faceClasses_.clear();
@@ -54,7 +54,16 @@ void OcctTubeAnalyzer::setProfileSteelMode(bool enabled) {
 
 void OcctTubeAnalyzer::setOnlyOuterWall(bool enabled) {
     if(onlyOuterWall_==enabled)return;
-    onlyOuterWall_=enabled;recognitionError_.clear();
+    onlyOuterWall_=enabled;recognitionError_.clear();lastAxialShiftX0Mm_=0.0;
+#ifdef LTC_HAS_OCCT
+    if(!originalShape_.IsNull())shape_=originalShape_;
+    normalized_=false;indexed_=false;classified_=false;faceClasses_.clear();
+#endif
+}
+
+void OcctTubeAnalyzer::setPreserveRoll(bool enabled) {
+    if(preserveRoll_==enabled)return;
+    preserveRoll_=enabled;recognitionError_.clear();lastAxialShiftX0Mm_=0.0;
 #ifdef LTC_HAS_OCCT
     if(!originalShape_.IsNull())shape_=originalShape_;
     normalized_=false;indexed_=false;classified_=false;faceClasses_.clear();
@@ -68,6 +77,8 @@ void OcctTubeAnalyzer::setShape(const TopoDS_Shape& shape) {
     originalShape_=shape;manualAxisIndex_=-1;classified_=false;faceClasses_.clear();
     indexed_ = false;
     normalized_ = false;
+    preserveRoll_ = false;
+    lastAxialShiftX0Mm_ = 0.0;
     axisHint_ = 0;  // Reset hint
     faceMap_.Clear();
     wireMap_.Clear();
@@ -77,6 +88,7 @@ void OcctTubeAnalyzer::setAxisHint(char axis) {
     axisHint_ = axis;  // 'X', 'Y', 'Z', or 0 for Auto
     if(!originalShape_.IsNull())shape_=originalShape_;
     indexed_=false;classified_=false;faceClasses_.clear();manualAxisIndex_=-1;
+    lastAxialShiftX0Mm_ = 0.0;
     normalized_ = false;  // Force re-normalize with new hint
 }
 
@@ -126,34 +138,36 @@ void OcctTubeAnalyzer::normalizeOrientation() {
         shape_=BRepBuilderAPI_Transform(shape_,turn,true).Shape();
     }
     // Axis alignment leaves an arbitrary roll. Recover the transverse frame
-    // from the section itself: widest longitudinal wall normal -> Y, or the
-    // analytic ellipse major axis -> Z. This also handles exchanged Y/Z.
-    double planeArea=0,ellipseRadius=0,rollAngle=0;
-    for(TopExp_Explorer e(shape_,TopAbs_FACE);e.More();e.Next()) {
-        const auto face=TopoDS::Face(e.Current());BRepAdaptor_Surface surface(face);
-        if(surface.GetType()==GeomAbs_SurfaceOfExtrusion && std::abs(surface.Direction().X())>1-tol::parallel) {
-            const auto basis=surface.BasisCurve();
-            if(basis->GetType()==GeomAbs_Ellipse && basis->Ellipse().MajorRadius()>ellipseRadius) {
-                const auto ellipse=basis->Ellipse();ellipseRadius=ellipse.MajorRadius();
-                const auto major=ellipse.XAxis().Direction();rollAngle=std::atan2(major.Y(),major.Z());
+    // from the section itself unless preserveRoll_ is set by caller (e.g., TubeWorks datum sync).
+    if (!preserveRoll_) {
+        double planeArea=0,ellipseRadius=0,rollAngle=0;
+        for(TopExp_Explorer e(shape_,TopAbs_FACE);e.More();e.Next()) {
+            const auto face=TopoDS::Face(e.Current());BRepAdaptor_Surface surface(face);
+            if(surface.GetType()==GeomAbs_SurfaceOfExtrusion && std::abs(surface.Direction().X())>1-tol::parallel) {
+                const auto basis=surface.BasisCurve();
+                if(basis->GetType()==GeomAbs_Ellipse && basis->Ellipse().MajorRadius()>ellipseRadius) {
+                    const auto ellipse=basis->Ellipse();ellipseRadius=ellipse.MajorRadius();
+                    const auto major=ellipse.XAxis().Direction();rollAngle=std::atan2(major.Y(),major.Z());
+                }
+            }
+            if(surface.GetType()==GeomAbs_Plane && ellipseRadius==0) {
+                const auto n=surface.Plane().Axis().Direction();
+                if(std::abs(n.X())>tol::parallel)continue;
+                GProp_GProps area;BRepGProp::SurfaceProperties(face,area);
+                if(area.Mass()>planeArea){planeArea=area.Mass();rollAngle=-std::atan2(n.Z(),n.Y());}
             }
         }
-        if(surface.GetType()==GeomAbs_Plane && ellipseRadius==0) {
-            const auto n=surface.Plane().Axis().Direction();
-            if(std::abs(n.X())>tol::parallel)continue;
-            GProp_GProps area;BRepGProp::SurfaceProperties(face,area);
-            if(area.Mass()>planeArea){planeArea=area.Mass();rollAngle=-std::atan2(n.Z(),n.Y());}
+        rollAngle=std::remainder(rollAngle,std::numbers::pi);
+        if(std::abs(rollAngle)>tol::angleDeg*std::numbers::pi/180) {
+            gp_Trsf roll;roll.SetRotation(gp_Ax1(gp_Pnt(0,0,0),gp_Dir(1,0,0)),rollAngle);
+            shape_=BRepBuilderAPI_Transform(shape_,roll,true).Shape();
         }
-    }
-    rollAngle=std::remainder(rollAngle,std::numbers::pi);
-    if(std::abs(rollAngle)>tol::angleDeg*std::numbers::pi/180) {
-        gp_Trsf roll;roll.SetRotation(gp_Ax1(gp_Pnt(0,0,0),gp_Dir(1,0,0)),rollAngle);
-        shape_=BRepBuilderAPI_Transform(shape_,roll,true).Shape();
     }
     // Cylinder fillet axes are offset from the centerline. Center the whole
     // transverse envelope, never translate a corner's axis to the tube origin.
     Bnd_Box box;box.SetGap(0);BRepBndLib::AddOptimal(shape_,box,false,false);
     double x0,y0,z0,x1,y1,z1;box.Get(x0,y0,z0,x1,y1,z1);
+    lastAxialShiftX0Mm_ = x0;
     gp_Trsf shift;shift.SetTranslation(gp_Vec(-x0,-(y0+y1)/2,-(z0+z1)/2));
     shape_=BRepBuilderAPI_Transform(shape_,shift,true).Shape();
     indexed_=false;classified_=false;faceClasses_.clear();normalized_=true;

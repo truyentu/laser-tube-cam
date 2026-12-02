@@ -13,9 +13,11 @@
 #include "ViewDiagnostics.h"
 #include "ManualMergeDiagnostics.h"
 #include <io/LtcpAuthoring.h>
+#include <io/QtAtomicFileStore.h>
 #include <QApplication>
 #include <QFile>
 #include <QSettings>
+#include <QStringList>
 #include <QTimer>
 #include <postprocessor/PostProcessorRegistry.h>
 #include <postprocessor/custom/CustomPostProcessor.h>
@@ -89,6 +91,70 @@ int main(int argc, char* argv[]) {
         if(!qEnvironmentVariable("LTC_UI_MM_DESKTOP_DIR").isEmpty()||!qEnvironmentVariable("LTC_UI_VIEW_DESKTOP_DIR").isEmpty()||!qEnvironmentVariable("LTC_UI_JOB_DESKTOP_DIR").isEmpty()||!qEnvironmentVariable("LTC_UI_CV_DESKTOP_DIR").isEmpty())
             QTimer::singleShot(300,&window,[&window]{if(!ltc::prepareManualMergeDiagnostic(window)&&!ltc::prepareViewDiagnostic(window)&&!ltc::prepareCraftViewportDiagnostic(window))ltc::prepareJobDiagnostic(window);});
         ltc::scheduleLayoutReport(window);
+    }
+
+    // Optional on-demand CLI hooks for external CAD/CAM host integration (Mach3WPF C183).
+    // Never activates when invoked without flags.
+    QString cliOpenStep;
+    QString cliOpenLtcp;
+    QString cliAxis;
+    QString cliExportLtcpOnSave;
+    bool cliPreserveRoll = false;
+    const QStringList args = app.arguments();
+    for (int i = 1; i < args.size(); ++i) {
+        const QString &arg = args[i];
+        if (arg == QStringLiteral("--open-step") && i + 1 < args.size()) cliOpenStep = args[++i];
+        else if (arg == QStringLiteral("--open-ltcp") && i + 1 < args.size()) cliOpenLtcp = args[++i];
+        else if (arg == QStringLiteral("--axis") && i + 1 < args.size()) cliAxis = args[++i];
+        else if (arg == QStringLiteral("--export-ltcp-on-save") && i + 1 < args.size()) cliExportLtcpOnSave = args[++i];
+        else if (arg == QStringLiteral("--preserve-roll")) cliPreserveRoll = true;
+    }
+
+    if (!cliOpenStep.isEmpty() || !cliOpenLtcp.isEmpty()) {
+        QTimer::singleShot(150, &window, [&window, cliOpenStep, cliOpenLtcp, cliAxis, cliPreserveRoll]() {
+            auto *ctrl = window.findChild<ltc::DocumentController *>();
+            if (!ctrl) return;
+            if (!cliOpenLtcp.isEmpty()) {
+                ltc::io::QtAtomicFileStore store;
+                QString openErr;
+                ctrl->openProject(cliOpenLtcp, store, &openErr);
+            } else if (!cliOpenStep.isEmpty()) {
+                ltc::ImportOptions opts;
+                if (cliAxis.compare(QStringLiteral("X"), Qt::CaseInsensitive) == 0)
+                    opts.extensionDirection = ltc::ImportOptions::ExtensionDirection::X;
+                else if (cliAxis.compare(QStringLiteral("Y"), Qt::CaseInsensitive) == 0)
+                    opts.extensionDirection = ltc::ImportOptions::ExtensionDirection::Y;
+                else if (cliAxis.compare(QStringLiteral("Z"), Qt::CaseInsensitive) == 0)
+                    opts.extensionDirection = ltc::ImportOptions::ExtensionDirection::Z;
+                opts.preserveRoll = cliPreserveRoll;
+                ctrl->importStep(cliOpenStep, opts);
+            }
+        });
+    }
+
+    if (!cliExportLtcpOnSave.isEmpty()) {
+        QObject::connect(&app, &QCoreApplication::aboutToQuit, &window, [&window, cliExportLtcpOnSave]() {
+            auto *ctrl = window.findChild<ltc::DocumentController *>();
+            if (!ctrl || ctrl->layerProject().parts.empty()) return;
+            QString err;
+            if (ctrl->layerProject().results.empty()) {
+                const auto &firstPart = ctrl->layerProject().parts.front();
+                const double lenMm = ctrl->effectivePartLengthMm(firstPart.id);
+                if (ctrl->createManualStock(firstPart.id, std::max(6000.0, lenMm + 100.0), 5.0, 0.0, &err, 1)) {
+                    if (!ctrl->layerProject().results.empty()) {
+                        ctrl->placeManualResult(ctrl->layerProject().results.front().id, firstPart.id, &err);
+                    }
+                }
+            }
+            if (!ctrl->layerProject().results.empty()) {
+                const QString curRes = QString::fromStdString(ctrl->layerProject().results.front().id);
+                auto prepared = ctrl->prepareJobExport(ltc::ResultScope::All, curRes, {}, &err);
+                if (prepared) {
+                    ltc::io::QtAtomicFileStore store;
+                    ctrl->writeJobExport(prepared, cliExportLtcpOnSave, store, &err);
+                }
+            }
+        });
     }
 
     const auto exitCode = app.exec();

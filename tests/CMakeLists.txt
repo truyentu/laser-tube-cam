@@ -1,7 +1,14 @@
 # Copy required OCCT DLLs to test output directory (Windows + OCCT)
-if(USE_OCCT AND WIN32)
-    get_filename_component(OCCT_ROOT "${OpenCASCADE_DIR}/.." ABSOLUTE)
-    set(OCCT_BIN_DIR "${OCCT_ROOT}/win64/vc14/bin")
+if(USE_OCCT)
+    find_package(OpenCASCADE REQUIRED CONFIG)
+    include("${PROJECT_SOURCE_DIR}/cmake/RelocateOcctWindows.cmake")
+    if(WIN32)
+        get_filename_component(OCCT_ROOT "${OpenCASCADE_DIR}/.." ABSOLUTE)
+        set(OCCT_BIN_DIR "${OCCT_ROOT}/win64/vc14/bin")
+        if(NOT DEFINED OCCT_3RD)
+            set(OCCT_3RD "${OCCT_ROOT}/../3rdparty-vc14-64")
+        endif()
+    endif()
 endif()
 
 add_executable(core_tests
@@ -36,6 +43,7 @@ add_executable(core_tests
     test_r5_codec.cpp
     test_project_file.cpp
     test_job_export.cpp
+    test_preserve_roll_and_worker.cpp
 )
 
 target_link_libraries(core_tests PRIVATE
@@ -426,6 +434,31 @@ if(USE_OCCT AND WIN32)
 
     add_test(NAME pipeline_tests COMMAND pipeline_tests)
     set_tests_properties(pipeline_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+
+    if(BUILD_WORKER)
+        add_executable(worker_tests
+            test_preserve_roll_and_worker.cpp
+        )
+        target_compile_definitions(worker_tests PRIVATE LTC_HAS_OCCT=1 LTC_HAS_WORKER=1)
+        target_include_directories(worker_tests PRIVATE ${OpenCASCADE_INCLUDE_DIR})
+        target_link_libraries(worker_tests PRIVATE
+            worker_core
+            pipeline
+            import
+            geometry_occt
+            TKPrim
+            TKBO
+            TKDESTEP
+            TKXSBase
+            TKDE
+            TKBRep
+            TKMath
+            TKernel
+            GTest::gtest_main
+        )
+        add_test(NAME worker_tests COMMAND worker_tests)
+        set_tests_properties(worker_tests PROPERTIES ENVIRONMENT "${OCCT_PATH_ENV}")
+    endif()
 else()
     gtest_discover_tests(geometry_tests)
     gtest_discover_tests(import_tests)
