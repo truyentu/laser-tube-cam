@@ -313,5 +313,45 @@ TEST(WorkerCommands, GenerateSingleAndNestHighsProduceValidCamJob20) {
         EXPECT_TRUE(sawLeadIn) << "Expected real CamPathRole::LeadIn segments when leadInLength > 0";
         EXPECT_TRUE(sawMicrojoint) << "Expected real CamPathRole::MicrojointGap segments when microjoint is requested";
     }
+
+    // 4. UTF-8 / Vietnamese Unicode paths in both STEP input and CLI --request/--response
+    {
+        const auto uniDir = outDir / std::filesystem::path(u8"Thử_Nghiệm_Ống_Đục_Lỗ");
+        std::filesystem::create_directories(uniDir);
+        const auto uniStep = uniDir / std::filesystem::path(u8"ống_mẫu.step");
+        const auto uniLtcp = uniDir / std::filesystem::path(u8"kết_quả.ltcp");
+        const auto uniReq = uniDir / std::filesystem::path(u8"yêu_cầu.json");
+        const auto uniResp = uniDir / std::filesystem::path(u8"phản_hồi.json");
+        std::filesystem::copy_file(step1, uniStep, std::filesystem::copy_options::overwrite_existing);
+
+        auto toUtf8 = [](const std::filesystem::path &p) {
+            const auto u8 = p.u8string();
+            return std::string(reinterpret_cast<const char *>(u8.data()), u8.size());
+        };
+        json req = {
+            {"command", "generate-single"},
+            {"stepPath", toUtf8(uniStep)},
+            {"outputLtcpPath", toUtf8(uniLtcp)},
+            {"axisHint", "Z"},
+            {"preserveRoll", true}
+        };
+        {
+            std::ofstream ofs(uniReq, std::ios::binary | std::ios::trunc);
+            ofs << req.dump(2);
+        }
+        std::string arg0 = "laser-cam-worker";
+        std::string arg1 = "--request";
+        std::string arg2 = toUtf8(uniReq);
+        std::string arg3 = "--response";
+        std::string arg4 = toUtf8(uniResp);
+        char *cliArgv[] = {arg0.data(), arg1.data(), arg2.data(), arg3.data(), arg4.data()};
+        const int rc = ltc::worker::runCli(5, cliArgv);
+        EXPECT_EQ(rc, 0);
+        ASSERT_TRUE(std::filesystem::exists(uniResp));
+        ASSERT_TRUE(std::filesystem::exists(uniLtcp));
+        std::ifstream ifs(uniResp, std::ios::binary);
+        const auto parsedResp = json::parse(ifs);
+        EXPECT_TRUE(parsedResp.value("ok", false)) << parsedResp.dump(2);
+    }
 }
 #endif
