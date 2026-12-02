@@ -114,11 +114,13 @@ int main(int argc, char* argv[]) {
         QTimer::singleShot(150, &window, [&window, cliOpenStep, cliOpenLtcp, cliAxis, cliPreserveRoll]() {
             auto *ctrl = window.findChild<ltc::DocumentController *>();
             if (!ctrl) return;
+            bool openedProject = false;
             if (!cliOpenLtcp.isEmpty()) {
                 ltc::io::QtAtomicFileStore store;
                 QString openErr;
-                ctrl->openProject(cliOpenLtcp, store, &openErr);
-            } else if (!cliOpenStep.isEmpty()) {
+                openedProject = ctrl->openProject(cliOpenLtcp, store, &openErr);
+            }
+            if (!openedProject && !cliOpenStep.isEmpty()) {
                 ltc::ImportOptions opts;
                 if (cliAxis.compare(QStringLiteral("X"), Qt::CaseInsensitive) == 0)
                     opts.extensionDirection = ltc::ImportOptions::ExtensionDirection::X;

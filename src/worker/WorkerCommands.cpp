@@ -389,6 +389,61 @@ ImportedPartBundle importStepPart(
     return bundle;
 }
 
+void applyCraftOverrides(ImportedPartBundle &bundle, const json &request) {
+    const double leadIn = request.value("leadInLength", 0.0);
+    const double leadOut = request.value("leadOutLength", 0.0);
+    const double kerfMm = request.value("kerfWidthMm", 0.0);
+    const bool hasMicro = request.contains("microjoint") && request.at("microjoint").is_object();
+    if (leadIn <= 1e-6 && leadOut <= 1e-6 && kerfMm <= 1e-6 && !hasMicro) return;
+
+    bool anyApplied = false;
+    bundle.camPart.craft.epoch = bundle.camPart.topologyEpoch;
+    for (const auto &c : bundle.camPart.contours) {
+        if (!c.enabled || c.kind == ContourKind::Mark) continue;
+        ContourCraftIntent intent;
+        if (leadIn > 1e-6 || leadOut > 1e-6) {
+            LeadIntent li;
+            li.in.type = leadIn > 1e-6 ? LeadType::Straight : LeadType::None;
+            li.in.length = std::max(0.0, leadIn);
+            li.in.angle = 90.0;
+            li.out.type = leadOut > 1e-6 ? LeadType::Straight : LeadType::None;
+            li.out.length = std::max(0.0, leadOut);
+            li.out.angle = 90.0;
+            intent.lead = li;
+            anyApplied = true;
+        }
+        if (kerfMm > 1e-6) {
+            CompensationIntent comp;
+            comp.distance = kerfMm * 0.5;
+            comp.side = CompensationSide::Automatic;
+            intent.compensation = comp;
+            anyApplied = true;
+        }
+        if (hasMicro && c.closed) {
+            const auto &mj = request.at("microjoint");
+            const double width = mj.contains("widthMm") ? mj.value("widthMm", 1.0) : mj.value("width", 1.0);
+            const double count = mj.value("count", 1.0);
+            if (width > 0.05 && count >= 1.0) {
+                MicrojointIntent mi;
+                mi.method = JointMethod::Count;
+                mi.count = std::max(1.0, count);
+                mi.width = width;
+                mi.batchEnabled = true;
+                intent.microjoint = mi;
+                anyApplied = true;
+            }
+        }
+        if (hasAnyCraftIntent(intent)) {
+            bundle.camPart.craft.contours[c.ref.localId] = std::move(intent);
+        }
+    }
+    if (anyApplied) {
+        bundle.layerPart.craftRevision += 1;
+        bundle.camPart.craftRevision = bundle.layerPart.craftRevision;
+        bundle.source.craft = bundle.camPart.craft;
+    }
+}
+
 void applyLayerOverrides(LayerProject &layerProject, const json &request) {
     if (!request.contains("layers") || !request.at("layers").is_array()) return;
     for (const auto &item : request.at("layers")) {
@@ -542,6 +597,7 @@ json handleGenerateSingle(const json &request) {
 
     auto bundle = importStepPart(stepPath, "part-1", partName, 1, opts,
                                  expectedSha, initialBendRollDeg, axialOriginOffsetMm);
+    applyCraftOverrides(bundle, request);
 
     LayerProject lp;
     applyLayerOverrides(lp, request);
@@ -632,8 +688,11 @@ json handleNestHighs(const json &request) {
     }
     const auto outLtcpPath = utf8ToPath(request.at("outputLtcpPath").get<std::string>());
     const double stockLengthMm = request.value("stockLengthMm", 6000.0);
-    const double gapMm = request.value("gapMm", 5.0);
+    const double gapMm = request.contains("gapMm")
+        ? request.value("gapMm", 5.0)
+        : request.value("partGapMm", 5.0);
     const double reservedTailMm = request.value("reservedTailMm", 150.0);
+    const int maxBarRepeats = request.value("maxBarRepeats", 999);
     const bool allowIdenticalCoEdge = request.value("allowIdenticalCoEdge", true);
     const bool allowIslandCoEdge = request.value("allowIslandCoEdge", false);
     const bool freeCircleRotation = request.value("freeCircleRotation", true);
@@ -673,6 +732,7 @@ json handleNestHighs(const json &request) {
             pj.value("sourceStraightStepSha256", std::string{}),
             pj.value("initialBendRollDeg", 0.0),
             pj.value("axialOriginOffsetMm", 0.0));
+        applyCraftOverrides(bundle, pj.contains("leadInLength") || pj.contains("kerfWidthMm") || pj.contains("microjoint") ? pj : request);
 
         if (expectedSectionKey.empty()) expectedSectionKey = bundle.layerPart.sectionKey;
         else if (bundle.layerPart.sectionKey != expectedSectionKey) {
@@ -688,7 +748,7 @@ json handleNestHighs(const json &request) {
         npi.demand = demand;
         npi.checked = true;
         npi.stockLengthMm = stockLengthMm;
-        npi.stockAvailable = 999;
+        npi.stockAvailable = std::max(1, maxBarRepeats);
         nestReq.parts.push_back(std::move(npi));
         nestReq.profilesByPart[bundle.camPart.id] = bundle.camPart.profile;
         nestReq.sourcePartsByPart[bundle.camPart.id] = bundle.camPart;

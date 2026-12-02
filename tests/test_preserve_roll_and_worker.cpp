@@ -282,5 +282,36 @@ TEST(WorkerCommands, GenerateSingleAndNestHighsProduceValidCamJob20) {
         }
         EXPECT_EQ(totalPlacements, 4);
     }
+
+    // 3. generate-single with optional leadInLength, kerfWidthMm & microjoint -> real LeadIn & MicrojointGap roles
+    {
+        const auto craftedLtcp = outDir / "single_crafted.ltcp";
+        json req = {
+            {"command", "generate-single"},
+            {"stepPath", step1.string()},
+            {"outputLtcpPath", craftedLtcp.string()},
+            {"axisHint", "Z"},
+            {"preserveRoll", true},
+            {"leadInLength", 2.0},
+            {"kerfWidthMm", 0.4},
+            {"microjoint", {{"count", 1}, {"widthMm", 1.5}}}
+        };
+        const auto resp = ltc::worker::executeRequest(req);
+        ASSERT_TRUE(resp.value("ok", false)) << resp.dump(2);
+        std::ifstream ifs(craftedLtcp, std::ios::binary);
+        std::string bytes((std::istreambuf_iterator<char>(ifs)), {});
+        const auto decoded = decodeCamJob(bytes);
+        bool sawLeadIn = false, sawMicrojoint = false;
+        for (const auto &sp : decoded.job.paths) {
+            for (const auto &cp : sp.paths) {
+                for (const auto &seg : cp.segments) {
+                    if (seg.role == CamPathRole::LeadIn) sawLeadIn = true;
+                    if (seg.role == CamPathRole::MicrojointGap) sawMicrojoint = true;
+                }
+            }
+        }
+        EXPECT_TRUE(sawLeadIn) << "Expected real CamPathRole::LeadIn segments when leadInLength > 0";
+        EXPECT_TRUE(sawMicrojoint) << "Expected real CamPathRole::MicrojointGap segments when microjoint is requested";
+    }
 }
 #endif
