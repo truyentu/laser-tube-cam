@@ -147,6 +147,7 @@ if(BUILD_UI)
         test_system_config_and_reports_closure_ui.cpp
         test_full_product_rc_burnin_r64.cpp
         test_rea_upgrade_r65.cpp
+        test_industrial_hmi_r66.cpp
         test_smart_draw_ui.cpp
         test_addpart_7of7_ui.cpp
         test_special_craft_closure_ui.cpp
@@ -182,6 +183,7 @@ if(BUILD_UI)
         ../src/ui/dialogs/SystemConfigDialogs.cpp
         ../src/ui/dialogs/PartCorrectionDialogs.cpp
         ../src/ui/ReportDocumentRenderer.cpp
+        ../src/ui/IndustrialHmiTheme.cpp
         ../src/ui/PartsListWidget.cpp
         ../src/ui/LayerContextWidget.cpp
         ../src/ui/PlacementStripWidget.cpp
@@ -201,8 +203,9 @@ if(BUILD_UI)
         ../src/ui/dialogs/ImportDialog.cpp
         ../src/ui/dialogs/PreferencesDialog.cpp
         ../src/ui/dialogs/PostProcessorDialog.cpp
+        ../src/ui/resources.qrc
     )
-    set_target_properties(layer_ui_tests PROPERTIES AUTOMOC ON)
+    set_target_properties(layer_ui_tests PROPERTIES AUTOMOC ON AUTORCC ON)
     target_include_directories(layer_ui_tests PRIVATE ../src ../src/ui)
     target_link_libraries(layer_ui_tests PRIVATE pipeline import io_qt Qt6::Widgets Qt6::PrintSupport GTest::gtest)
     if(WIN32)
@@ -243,6 +246,7 @@ if(BUILD_UI)
         ../src/ui/AcceptedSourceFile.cpp
         ../src/ui/PipelineWorker.cpp
         ../src/ui/dialogs/ImportDialog.cpp
+        ../src/ui/IndustrialHmiTheme.cpp
         ../src/ui/TubeViewerWidget.cpp
         ../src/ui/SimulationTrajectory.cpp
     )

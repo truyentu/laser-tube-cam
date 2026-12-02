@@ -139,7 +139,7 @@ void LayerContextWidget::setContext(const LayerProject& project, const LayerWork
                                   : "Unavailable until this result is fresh and unlocked");
     place_->setToolTip(placeAllowed ? "Place one checked compatible source part in this stock (lock retained)" : "Unavailable until this stock is fresh and valid");
     auto alias = [review](const std::string& id){return (review?QString("c"):QString()) + QString::fromStdString(id);};
-    auto caption = review?QString("Review identity / Craft"):QString("identity / Craft");
+    auto caption = review?QString("Review identity / Craft"):QString("Part Info & Craft");
     disclosure_->setText(caption);
     identity_->setVisible(disclosure_->isChecked());
     for(auto& row : bindings_) { delete row.swatch; delete row.label; delete row.layer; }

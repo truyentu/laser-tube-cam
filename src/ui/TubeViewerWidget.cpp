@@ -11,6 +11,7 @@
 #include <AIS_Trihedron.hxx>
 #include <Geom_Axis2Placement.hxx>
 #include <Aspect_DisplayConnection.hxx>
+#include <Aspect_GradientFillMethod.hxx>
 #include <Aspect_Handle.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
@@ -79,6 +80,8 @@
 #include <QCheckBox>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QToolButton>
+#include <QActionGroup>
 #include <QLocale>
 #include <QSurfaceFormat>
 #include <QPointer>
@@ -209,8 +212,116 @@ public:
         }
         view->Redraw();
     }
+
+    void applyViewportBackground() {
+        if (!initialized || view.IsNull()) return;
+        if (useCustomSolidBg || !viewportGradientEnabled || bgPreset == ViewportBgPreset::ClassicBlack) {
+            view->SetBgGradientStyle(Aspect_GFM_NONE, Standard_False);
+            const QColor solid = useCustomSolidBg ? backgroundColor : QColor(Qt::black);
+            view->SetBackgroundColor(Quantity_Color(
+                solid.redF(), solid.greenF(), solid.blueF(), Quantity_TOC_sRGB));
+        } else if (bgPreset == ViewportBgPreset::IceSteelLight) {
+            view->SetBgGradientColors(
+                Quantity_Color(0xB8 / 255.0, 0xC7 / 255.0, 0xD9 / 255.0, Quantity_TOC_sRGB),
+                Quantity_Color(0xE2 / 255.0, 0xE8 / 255.0, 0xF0 / 255.0, Quantity_TOC_sRGB),
+                Aspect_GFM_VER, Standard_False);
+        } else if (bgPreset == ViewportBgPreset::SteelHorizon) {
+            view->SetBgGradientColors(
+                Quantity_Color(0x2B / 255.0, 0x3D / 255.0, 0x54 / 255.0, Quantity_TOC_sRGB),
+                Quantity_Color(0x4B / 255.0, 0x62 / 255.0, 0x7E / 255.0, Quantity_TOC_sRGB),
+                Aspect_GFM_VER, Standard_False);
+        } else {
+            view->SetBgGradientColors(
+                Quantity_Color(0x33 / 255.0, 0x41 / 255.0, 0x55 / 255.0, Quantity_TOC_sRGB),
+                Quantity_Color(0x52 / 255.0, 0x63 / 255.0, 0x7A / 255.0, Quantity_TOC_sRGB),
+                Aspect_GFM_VER, Standard_False);
+        }
+        if (isLightViewport()) {
+            view->ZBufferTriedronSetup(
+                Quantity_Color(0.86, 0.15, 0.15, Quantity_TOC_sRGB),
+                Quantity_Color(0.08, 0.50, 0.24, Quantity_TOC_sRGB),
+                Quantity_Color(0.11, 0.31, 0.85, Quantity_TOC_sRGB),
+                0.82, 0.05, 16);
+            view->TriedronDisplay(Aspect_TOTP_LEFT_LOWER, Quantity_NOC_GRAY15, 0.10, V3d_ZBUFFER);
+        } else {
+            view->ZBufferTriedronSetup(
+                Quantity_Color(0.96, 0.25, 0.37, Quantity_TOC_sRGB),
+                Quantity_Color(0.13, 0.80, 0.38, Quantity_TOC_sRGB),
+                Quantity_Color(0.22, 0.74, 0.97, Quantity_TOC_sRGB),
+                0.82, 0.05, 16);
+            view->TriedronDisplay(Aspect_TOTP_LEFT_LOWER, Quantity_NOC_SNOW, 0.10, V3d_ZBUFFER);
+        }
+    }
+
+    Quantity_Color adaptWireColor(const Quantity_Color &raw, bool rawReference = false) const {
+        if (!isLightViewport()) return raw;
+        Standard_Real r = 0.0, g = 0.0, b = 0.0;
+        raw.Values(r, g, b, Quantity_TOC_sRGB);
+        if (rawReference || (r > 0.90 && g > 0.90 && b > 0.90)) {
+            return Quantity_Color(0.200, 0.255, 0.333, Quantity_TOC_sRGB); // #334155 Slate-Charcoal
+        }
+        if (r > 0.82 && g > 0.72 && b < 0.32) {
+            return Quantity_Color(0.706, 0.325, 0.035, Quantity_TOC_sRGB); // #B45309 Deep Industrial Amber
+        }
+        if (r < 0.22 && g > 0.70 && b > 0.78) {
+            return Quantity_Color(0.012, 0.412, 0.631, Quantity_TOC_sRGB); // #0369A1 Deep Cerulean Cyan
+        }
+        if (r < 0.25 && g > 0.78 && b < 0.30) {
+            return Quantity_Color(0.016, 0.471, 0.341, Quantity_TOC_sRGB); // #047857 Crisp Emerald Cut Green
+        }
+        if (r > 0.88 && g < 0.35 && b < 0.35) {
+            return Quantity_Color(0.863, 0.149, 0.149, Quantity_TOC_sRGB); // #DC2626 Rich Crimson Lead
+        }
+        if (r > 0.88 && g >= 0.45 && g <= 0.74 && b < 0.35) {
+            return Quantity_Color(0.761, 0.255, 0.047, Quantity_TOC_sRGB); // #C2410C Burnt Orange Microjoint
+        }
+        const double lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum > 0.70) {
+            return Quantity_Color(r * 0.56, g * 0.56, b * 0.56, Quantity_TOC_sRGB);
+        }
+        return raw;
+    }
+
+    Quantity_Color baseTubeBodyColor() const {
+        return isLightViewport()
+            ? Quantity_Color(0.49, 0.61, 0.76, Quantity_TOC_sRGB)
+            : Quantity_Color(kTubeColor);
+    }
+
+    void applyCadFaceEdges(const Handle(AIS_Shape) &ais, double width = 1.15) const {
+        if (ais.IsNull()) return;
+        ais->Attributes()->SetFaceBoundaryDraw(Standard_True);
+        const Quantity_Color edgeCol = isLightViewport()
+            ? Quantity_Color(0.20, 0.27, 0.36, Quantity_TOC_sRGB)
+            : Quantity_Color(0.10, 0.14, 0.20, Quantity_TOC_sRGB);
+        ais->Attributes()->SetFaceBoundaryAspect(
+            new Prs3d_LineAspect(edgeCol, Aspect_TOL_SOLID, width));
+    }
 #endif
-    QColor backgroundColor = Qt::black;
+    ViewportBgPreset bgPreset = ViewportBgPreset::IceSteelLight;
+    ViewportBgPreset lastGradientPreset = ViewportBgPreset::IceSteelLight;
+    bool viewportGradientEnabled = true;
+    bool useCustomSolidBg = false;
+    bool showChuckDeadZone = true;
+    double activeDeadZoneMm = 0.0;
+    QColor backgroundColor = QColor("#DCE5F0");
+
+    bool isLightViewport() const {
+        if (useCustomSolidBg) return backgroundColor.lightness() > 140;
+        return viewportGradientEnabled && bgPreset == ViewportBgPreset::IceSteelLight;
+    }
+
+    QString badgeBgHex() const {
+        if (useCustomSolidBg) return backgroundColor.name();
+        if (!viewportGradientEnabled || bgPreset == ViewportBgPreset::ClassicBlack) return QStringLiteral("#000000");
+        switch (bgPreset) {
+            case ViewportBgPreset::IceSteelLight: return QStringLiteral("#DCE5F0");
+            case ViewportBgPreset::SteelHorizon:  return QStringLiteral("#364B65");
+            case ViewportBgPreset::SoftSlate:     return QStringLiteral("#3E4F65");
+            case ViewportBgPreset::ClassicBlack:  return QStringLiteral("#000000");
+        }
+        return QStringLiteral("#DCE5F0");
+    }
     ViewInventory viewInventory;
     std::shared_ptr<const CamPathScene> viewScene;
     std::map<QString,bool> viewFlags;
@@ -304,6 +415,8 @@ public:
     Handle(AIS_Shape) simTravelShape;
     Handle(AIS_Shape) simCollisionRingShape;
     Handle(AIS_Trihedron) originAxes;
+    Handle(AIS_Shape) chuckShape;
+    Handle(AIS_Shape) deadZoneShape;
     Handle(AIS_Shape) smartPreviewCutter;
     std::vector<Handle(AIS_Shape)> smartMarkWires;
     Bnd_Box smartFitBounds;
@@ -342,7 +455,15 @@ public:
     // Task 1.1: Tube info overlay
     QLabel* tubeInfoLabel = nullptr;
     QLabel* camStatusLabel = nullptr;
+    QPushButton* staleNestBtn = nullptr;
     QLabel* camLegend = nullptr;
+    QFrame* floatingViewBar = nullptr;
+    QFrame* floatingViewSep1 = nullptr;
+    QFrame* floatingViewSep2 = nullptr;
+    QToolButton* quickRapidBtn = nullptr;
+    QToolButton* quickChuckBtn = nullptr;
+    QToolButton* quickViewBgBtn = nullptr;
+    QAction* bgPresetActions[4]{nullptr, nullptr, nullptr, nullptr};
     bool showTubeInfo = true;
 
     // Rendering mode: shaded tube body overlay. Mặc định BẬT như TubeKit — phải
@@ -373,12 +494,98 @@ public:
     // dùng dạng có selector.
     // OCCT paints this native WGL surface without Qt background clearing; an opaque
     // background matching backgroundColor prevents glyph alpha-overdraw smearing at 30 FPS.
-    static QString styleForSerial(bool selected, bool yellow = false, const QString &bgHex = QStringLiteral("#000000")) {
+    static QString styleForSerial(bool selected, bool yellow = false,
+                                  const QString &bgHex = QStringLiteral("#DCE5F0"),
+                                  bool lightMode = true) {
+        if (lightMode) {
+            if (yellow)
+                return QStringLiteral("QLabel { color: #B45309; background-color: %1; border: 1px solid #94A3B8; padding: 0px 3px; border-radius: 2px; font-weight: bold; }").arg(bgHex);
+            if (selected)
+                return QStringLiteral("QLabel { color: #A21CAF; background-color: #FAE8FF; border: 1px solid #C026D3; padding: 0px 3px; border-radius: 2px; font-weight: bold; }");
+            return QStringLiteral("QLabel { color: #0F172A; background-color: %1; border: 1px solid #94A3B8; padding: 0px 3px; border-radius: 2px; font-weight: 600; }").arg(bgHex);
+        }
         if (yellow)
             return QStringLiteral("QLabel { color: #ffd800; background-color: %1; padding: 0px 2px; border-radius: 2px; font-weight: bold; }").arg(bgHex);
         if (selected)
             return QStringLiteral("QLabel { color: #ff5aff; background-color: %1; padding: 0px 2px; border-radius: 2px; font-weight: bold; }").arg(bgHex);
         return QStringLiteral("QLabel { color: #ffffff; background-color: %1; padding: 0px 2px; border-radius: 2px; }").arg(bgHex);
+    }
+
+    QString serialStyle(bool selected, bool yellow = false) const {
+        return styleForSerial(selected, yellow, badgeBgHex(), isLightViewport());
+    }
+
+    QString pathStartStyle() const {
+        return isLightViewport()
+            ? QStringLiteral("QLabel {background:#FFFFFF;border:1px solid #0F172A;}")
+            : QStringLiteral("QLabel {background:white;border:1px solid #222;}");
+    }
+
+    void applyHudThemeStyles() {
+        const bool light = isLightViewport();
+        if (floatingViewBar) {
+            floatingViewBar->setStyleSheet(light
+                ? QStringLiteral(
+                    "QFrame#floatingViewBar { background:#F8FAFC; border:1px solid #94A3B8; border-radius:0px; }"
+                    "QToolButton { background:transparent; color:#1E293B; border:1px solid transparent; "
+                    "border-radius:4px; padding:2px 7px; font:600 10px 'Segoe UI'; }"
+                    "QToolButton:hover { background:#E2E8F0; border-color:#94A3B8; color:#0F172A; }"
+                    "QToolButton:checked { background:#2563EB; border-color:#1D4ED8; color:#FFFFFF; }"
+                    "QToolButton::menu-indicator { image:none; width:0; height:0; }")
+                : QStringLiteral(
+                    "QFrame#floatingViewBar { background:#0F172A; border:1px solid #334155; border-radius:0px; }"
+                    "QToolButton { background:transparent; color:#E2E8F0; border:1px solid transparent; "
+                    "border-radius:4px; padding:2px 7px; font:600 10px 'Segoe UI'; }"
+                    "QToolButton:hover { background:#1E293B; border-color:#475569; color:#FFFFFF; }"
+                    "QToolButton:checked { background:#1D4ED8; border-color:#3B82F6; color:#FFFFFF; }"
+                    "QToolButton::menu-indicator { image:none; width:0; height:0; }"));
+        }
+        const QString sepCss = light ? QStringLiteral("background:#CBD5E1;border:0;")
+                                     : QStringLiteral("background:#334155;border:0;");
+        if (floatingViewSep1) floatingViewSep1->setStyleSheet(sepCss);
+        if (floatingViewSep2) floatingViewSep2->setStyleSheet(sepCss);
+
+        if (tubeInfoLabel) {
+            tubeInfoLabel->setStyleSheet(light
+                ? QStringLiteral(
+                    "QLabel { color:#0F172A; background-color:#F8FAFC; border:1px solid #94A3B8; "
+                    "padding:5px 9px; font:600 11px 'Segoe UI'; border-radius:0px; }")
+                : QStringLiteral(
+                    "QLabel { color:#F8FAFC; background-color:#0F172A; border:1px solid #334155; "
+                    "padding:5px 9px; font:11px 'Segoe UI'; border-radius:0px; }"));
+        }
+        if (camLegend) {
+            camLegend->setStyleSheet(light
+                ? QStringLiteral("QLabel {color:#1E293B;background:#F8FAFC;border:1px solid #94A3B8;border-radius:0px;padding:2px 8px;font:600 10px 'Segoe UI';}")
+                : QStringLiteral("QLabel {color:#CBD5E1;background:#0F172A;border:1px solid #334155;border-radius:0px;padding:2px 8px;font-size:10px;}"));
+            camLegend->setText(light
+                ? QStringLiteral("<span style='color:#047857'>■</span> Layer &nbsp; "
+                                 "<span style='color:#DC2626'>■</span> Lead &nbsp; "
+                                 "<span style='color:#C2410C'>■</span> Microjoint")
+                : QStringLiteral("<span style='color:#22C55E'>■</span> Layer &nbsp; "
+                                 "<span style='color:#EF4444'>■</span> Lead &nbsp; "
+                                 "<span style='color:#F59E0B'>■</span> Microjoint"));
+        }
+        if (camStatusLabel) {
+            camStatusLabel->setStyleSheet(light
+                ? QStringLiteral("QLabel { color:#78350F; background:#FEF3C7; border:1px solid #D97706; border-radius:4px; "
+                                 "padding:4px 104px 4px 10px; font:600 11px 'Segoe UI'; }")
+                : QStringLiteral("QLabel { color:#FDE68A; background:#451A03; border:1px solid #D97706; border-radius:4px; "
+                                 "padding:4px 104px 4px 10px; font:600 11px 'Segoe UI'; }"));
+        }
+        if (layoutInfo) {
+            layoutInfo->setStyleSheet(light
+                ? QStringLiteral("QLabel{color:#0F172A;background:#F8FAFC;border:1px solid #94A3B8;border-radius:4px;padding:4px 8px;font:600 10px 'Segoe UI';}")
+                : QStringLiteral("QLabel{color:white;background:#202020;padding:4px;}"));
+        }
+#ifdef LTC_HAS_OCCT
+        for (auto &sl : serialLabels) {
+            if (sl.widget) sl.widget->setStyleSheet(serialStyle(sl.selected, sl.yellowSublabel));
+        }
+        for (auto &st : pathStarts) {
+            if (st.widget) st.widget->setStyleSheet(pathStartStyle());
+        }
+#endif
     }
 
     void clearWrapPreview() {
@@ -491,6 +698,12 @@ public:
         if (simCollisionBanner && simCollisionBanner->isVisible()) {
             simCollisionBanner->raise();
         }
+        if (floatingViewBar && floatingViewBar->isVisible()) {
+            floatingViewBar->raise();
+        }
+        if (staleNestBtn && staleNestBtn->isVisible()) {
+            staleNestBtn->raise();
+        }
         // Scene labels are reprojected and raised on every repaint. Keep the
         // measurement instructions and values above them, including after picks
         // and camera repaint; raising only when the tooltip opens is insufficient.
@@ -555,9 +768,12 @@ public:
                 if (idx < 0 || idx >= (int)toolpathShapes.size()) continue;
                 auto& shape = toolpathShapes[idx];
                 if (shape.IsNull()) continue;
-                const Quantity_Color col = (idx < (int)toolpathBaseColors.size())
+                const Quantity_Color baseCol = (idx < (int)toolpathBaseColors.size())
                     ? toolpathBaseColors[idx]
                     : Quantity_Color(Quantity_NOC_GREEN);
+                const auto cwIt = camWires.find(idx);
+                const bool rawRef = (cwIt != camWires.end() && cwIt->second.rawReference);
+                const Quantity_Color col = adaptWireColor(baseCol, rawRef);
                 Handle(Prs3d_LineAspect) aspect = new Prs3d_LineAspect(
                     col, selected ? Aspect_TOL_DASH : Aspect_TOL_SOLID, shape->Width());
                 shape->Attributes()->SetWireAspect(aspect);
@@ -568,7 +784,7 @@ public:
         for (auto& sl : serialLabels) {
             if (sl.featureId != featureId || !sl.widget) continue;
             sl.selected = selected;
-            sl.widget->setStyleSheet(styleForSerial(selected, sl.yellowSublabel, backgroundColor.name()));
+            sl.widget->setStyleSheet(serialStyle(selected, sl.yellowSublabel));
         }
 #else
         (void)featureId;
@@ -590,6 +806,77 @@ public:
             else context->Erase(body.shape,Standard_False);
         }
         safeRedraw();
+#endif
+    }
+
+    void refreshLiveSceneContrast() {
+        applyHudThemeStyles();
+#ifdef LTC_HAS_OCCT
+        if (!initialized || context.IsNull() || view.IsNull()) return;
+        for (int idx = 0; idx < static_cast<int>(toolpathShapes.size()); ++idx) {
+            auto &shape = toolpathShapes[idx];
+            if (shape.IsNull()) continue;
+            const auto cwIt = camWires.find(idx);
+            const bool rawRef = (cwIt != camWires.end() && cwIt->second.rawReference);
+            const Quantity_Color baseCol = (idx < static_cast<int>(toolpathBaseColors.size()))
+                ? toolpathBaseColors[idx]
+                : Quantity_Color(Quantity_NOC_GREEN);
+            Aspect_TypeOfLine curType = Aspect_TOL_SOLID;
+            Standard_Real curWidth = shape->Width() > 0.0 ? shape->Width() : 2.5;
+            if (!shape->Attributes()->WireAspect().IsNull()) {
+                curType = shape->Attributes()->WireAspect()->Aspect()->Type();
+                curWidth = shape->Attributes()->WireAspect()->Aspect()->Width();
+            }
+            const Quantity_Color dispCol = adaptWireColor(baseCol, rawRef);
+            shape->SetColor(dispCol);
+            shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispCol, curType, curWidth));
+            context->Redisplay(shape, Standard_False);
+        }
+        if (!resultId.isEmpty() && resultId != QStringLiteral("unavailable") && owner) {
+            std::vector<std::string> order;
+            std::set<std::string> selected;
+            for (const auto &id : owner->property("resultReviewOrder").toStringList())
+                order.push_back(id.toStdString());
+            for (const auto &id : owner->property("resultReviewSelection").toStringList())
+                selected.insert(id.toStdString());
+            if (!order.empty() || resultManual) {
+                owner->showResultContourState(order, selected,
+                                              owner->property("resultReviewActive").toString(),
+                                              owner->property("resultReviewManual").toBool());
+            }
+        }
+        if (!tubeShape.IsNull() && !smartDrawMode) {
+            const bool allSelected = !featureIdToShapeIdx.empty() &&
+                                     highlightedFeatureIds.size() >= featureIdToShapeIdx.size();
+            tubeShape->SetColor(allSelected ? Quantity_Color(kSelectedColor) : baseTubeBodyColor());
+            applyCadFaceEdges(tubeShape);
+            context->Redisplay(tubeShape, Standard_False);
+        }
+        for (const auto &body : resultBodies) {
+            if (!body.shape.IsNull()) {
+                applyCadFaceEdges(body.shape, 1.05);
+                context->Redisplay(body.shape, Standard_False);
+            }
+        }
+        if (!simWhiteTrailShape.IsNull()) {
+            const Quantity_Color trailCol = isLightViewport()
+                ? Quantity_Color(0.06, 0.09, 0.16, Quantity_TOC_sRGB)
+                : Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB);
+            simWhiteTrailShape->Attributes()->SetWireAspect(
+                new Prs3d_LineAspect(trailCol, Aspect_TOL_SOLID, 3.6));
+            context->Redisplay(simWhiteTrailShape, Standard_False);
+        }
+        if (!simTravelShape.IsNull()) {
+            const Quantity_Color travCol = isLightViewport()
+                ? Quantity_Color(0.706, 0.325, 0.035, Quantity_TOC_sRGB)
+                : Quantity_Color(1.0, 0.85, 0.15, Quantity_TOC_RGB);
+            simTravelShape->Attributes()->SetWireAspect(
+                new Prs3d_LineAspect(travCol, Aspect_TOL_DASH, 1.5));
+            context->Redisplay(simTravelShape, Standard_False);
+        }
+        if (owner) {
+            owner->refreshViewOverlays();
+        }
 #endif
     }
 };
@@ -630,22 +917,34 @@ TubeViewerWidget::TubeViewerWidget(QWidget* parent)
     impl_->camStatusLabel = new QLabel(this);
     impl_->camStatusLabel->setObjectName("camSceneStatus");
     impl_->camStatusLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
-    impl_->camStatusLabel->setStyleSheet("QLabel {color:#ddd;background:#252525;padding:5px 8px;font-size:11px;}");
+    impl_->camStatusLabel->setStyleSheet(
+        "QLabel { color:#FDE68A; background:#451A03; border:1px solid #D97706; border-radius:4px; "
+        "padding:4px 104px 4px 10px; font:600 11px 'Segoe UI'; }");
     impl_->camStatusLabel->hide();
+    impl_->staleNestBtn = new QPushButton(QStringLiteral("Auto Nest ▸"), this);
+    impl_->staleNestBtn->setObjectName("staleNestButton");
+    impl_->staleNestBtn->setCursor(Qt::PointingHandCursor);
+    impl_->staleNestBtn->setStyleSheet(
+        "QPushButton { background:#D97706; color:#FFFFFF; border:1px solid #F59E0B; border-radius:3px; "
+        "padding:2px 8px; font:600 10px 'Segoe UI'; }"
+        "QPushButton:hover { background:#B45309; }");
+    impl_->staleNestBtn->hide();
+    connect(impl_->staleNestBtn, &QPushButton::clicked, this, &TubeViewerWidget::autoNestRequested);
+
     impl_->camLegend = new QLabel(this);
     impl_->camLegend->setObjectName("camRoleLegend");
     impl_->camLegend->setAttribute(Qt::WA_TransparentForMouseEvents);
-    impl_->camLegend->setStyleSheet("QLabel {color:#aaa;background:transparent;font-size:10px;}");
-    impl_->camLegend->setText("<span style='color:#00ff00'>■</span> Assigned layer &nbsp; "
-                            "<span style='color:#ff3e3e'>■</span> Lead &nbsp; "
-                            "<span style='color:#ff9c36'>■</span> Beam-off gap");
+    impl_->camLegend->setStyleSheet("QLabel {color:#CBD5E1;background:#0F172A;border:1px solid #334155;border-radius:4px;padding:2px 8px;font-size:10px;}");
+    impl_->camLegend->setText("<span style='color:#22C55E'>■</span> Layer &nbsp; "
+                            "<span style='color:#EF4444'>■</span> Lead &nbsp; "
+                            "<span style='color:#F59E0B'>■</span> Microjoint");
     impl_->camLegend->hide();
     impl_->simCollisionBanner = new QLabel(this);
     impl_->simCollisionBanner->setObjectName("simCollisionWarning");
     impl_->simCollisionBanner->setAttribute(Qt::WA_TransparentForMouseEvents);
     impl_->simCollisionBanner->setStyleSheet(
         "QLabel { color:#ffffff; background:#c62828; border:1px solid #ff8a80; "
-        "padding:4px 10px; font:bold 11px 'Segoe UI'; border-radius:3px; }");
+        "padding:4px 10px; font:bold 11px 'Segoe UI'; border-radius:4px; }");
     impl_->simCollisionBanner->hide();
 
     // Task 1.1: Create tube info overlay label
@@ -653,18 +952,106 @@ TubeViewerWidget::TubeViewerWidget(QWidget* parent)
     impl_->tubeInfoLabel->setObjectName("tubeInfoOverlay");
     impl_->tubeInfoLabel->setStyleSheet(
         "QLabel {"
-        "  color: white;"
-        // OCCT paints this native surface without Qt's background clearing.
-        // An alpha background retains the previous caption on context changes.
-        "  background-color: black;"
-        "  padding: 4px 8px;"
-        "  font-size: 12px;"
-        "  border-radius: 3px;"
+        "  color: #F8FAFC;"
+        "  background-color: #0F172A;"
+        "  border: 1px solid #334155;"
+        "  padding: 5px 9px;"
+        "  font: 11px 'Segoe UI';"
+        "  border-radius: 5px;"
         "}"
     );
     impl_->tubeInfoLabel->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     impl_->tubeInfoLabel->move(10, 10);
     impl_->tubeInfoLabel->hide();  // Hidden until profile is set
+
+    // Floating Quick-View & Rapid/Chuck Pill Bar (top-right HUD)
+    impl_->floatingViewBar = new QFrame(this);
+    impl_->floatingViewBar->setObjectName("floatingViewBar");
+    impl_->floatingViewBar->setStyleSheet(
+        "QFrame#floatingViewBar { background:#0F172A; border:1px solid #334155; border-radius:6px; }"
+        "QToolButton { background:transparent; color:#E2E8F0; border:1px solid transparent; "
+        "border-radius:4px; padding:2px 7px; font:600 10px 'Segoe UI'; }"
+        "QToolButton:hover { background:#1E293B; border-color:#475569; color:#FFFFFF; }"
+        "QToolButton:checked { background:#1D4ED8; border-color:#3B82F6; color:#FFFFFF; }");
+    auto *fvLay = new QHBoxLayout(impl_->floatingViewBar);
+    fvLay->setContentsMargins(5, 3, 5, 3);
+    fvLay->setSpacing(3);
+    auto makeQuickBtn = [this](const QString &objName, const QString &text, const QString &tip, bool checkable = false) {
+        auto *b = new QToolButton(impl_->floatingViewBar);
+        b->setObjectName(objName);
+        b->setText(text);
+        b->setToolTip(tip);
+        b->setCheckable(checkable);
+        b->setCursor(Qt::PointingHandCursor);
+        return b;
+    };
+    auto *btnFit = makeQuickBtn("quickViewFit", "Fit", "Fit to window (F)");
+    auto *btnIso = makeQuickBtn("quickViewIso", "Iso", "Isometric 3D view");
+    auto *btnTop = makeQuickBtn("quickViewTop", "Top", "Top view");
+    auto *btnFront = makeQuickBtn("quickViewFront", "Front", "Front section view");
+    auto *btnRight = makeQuickBtn("quickViewRight", "Right", "Right side view");
+    connect(btnFit, &QToolButton::clicked, this, &TubeViewerWidget::fitAll);
+    connect(btnIso, &QToolButton::clicked, this, [this] { setTubeKitCamViewPreset("full"); });
+    connect(btnTop, &QToolButton::clicked, this, [this] { setTubeKitCamViewPreset("top"); });
+    connect(btnFront, &QToolButton::clicked, this, [this] { setTubeKitCamViewPreset("front"); });
+    connect(btnRight, &QToolButton::clicked, this, [this] { setTubeKitCamViewPreset("right"); });
+    fvLay->addWidget(btnFit);
+    fvLay->addWidget(btnIso);
+    fvLay->addWidget(btnTop);
+    fvLay->addWidget(btnFront);
+    fvLay->addWidget(btnRight);
+    auto *sep = new QFrame(impl_->floatingViewBar);
+    impl_->floatingViewSep1 = sep;
+    sep->setFixedSize(1, 16);
+    fvLay->addWidget(sep);
+    impl_->quickRapidBtn = makeQuickBtn("quickViewRapid", "G0", "Toggle rapid G0 travel links", true);
+    connect(impl_->quickRapidBtn, &QToolButton::toggled, this, [this](bool on) {
+        setViewOverlay("travel", on);
+        emit rapidOverlayToggled(on);
+    });
+    fvLay->addWidget(impl_->quickRapidBtn);
+    impl_->quickChuckBtn = makeQuickBtn("quickViewChuck", "Chuck", "Toggle 3D tail chuck & dead-zone", true);
+    impl_->quickChuckBtn->setChecked(true);
+    connect(impl_->quickChuckBtn, &QToolButton::toggled, this, [this](bool on) {
+        setShowChuckDeadZone(on);
+        emit chuckDisplayToggled(on);
+    });
+    fvLay->addWidget(impl_->quickChuckBtn);
+    impl_->floatingViewSep2 = new QFrame(impl_->floatingViewBar);
+    impl_->floatingViewSep2->setFixedSize(1, 16);
+    fvLay->addWidget(impl_->floatingViewSep2);
+    impl_->quickViewBgBtn = makeQuickBtn("quickViewBg", QString::fromUtf8("Bg ▾"), "3D viewport background theme", false);
+    impl_->quickViewBgBtn->setPopupMode(QToolButton::InstantPopup);
+    auto *bgMenu = new QMenu(impl_->quickViewBgBtn);
+    bgMenu->setObjectName("quickViewBgMenu");
+    bgMenu->setStyleSheet(
+        "QMenu { background:#FFFFFF; color:#0F172A; border:1px solid #94A3B8; padding:4px 0; font:11px 'Segoe UI'; }"
+        "QMenu::item { padding:4px 18px 4px 26px; }"
+        "QMenu::item:selected { background:#DBEAFE; color:#1E3A8A; }");
+    auto *bgGrp = new QActionGroup(bgMenu);
+    bgGrp->setExclusive(true);
+    struct PresetDef { ViewportBgPreset p; const char *obj; QString label; };
+    const PresetDef defs[4]{
+        {ViewportBgPreset::IceSteelLight, "quickBgIceSteel", QString::fromUtf8("Ice-Steel Light (#B8C7D9 → #E2E8F0)")},
+        {ViewportBgPreset::SteelHorizon,  "quickBgHorizon",  QString::fromUtf8("CAD Steel Horizon (#2B3D54 → #4B627E)")},
+        {ViewportBgPreset::SoftSlate,     "quickBgSlate",    QString::fromUtf8("Soft Slate (#334155 → #52637A)")},
+        {ViewportBgPreset::ClassicBlack,  "quickBgBlack",    QStringLiteral("Classic Black (#000000)")},
+    };
+    for (int i = 0; i < 4; ++i) {
+        auto *act = bgMenu->addAction(defs[i].label);
+        act->setObjectName(QString::fromLatin1(defs[i].obj));
+        act->setCheckable(true);
+        act->setChecked(i == 0);
+        bgGrp->addAction(act);
+        impl_->bgPresetActions[i] = act;
+        const ViewportBgPreset preset = defs[i].p;
+        connect(act, &QAction::triggered, this, [this, preset] { setViewportBgPreset(preset); });
+    }
+    impl_->quickViewBgBtn->setMenu(bgMenu);
+    fvLay->addWidget(impl_->quickViewBgBtn);
+    impl_->applyHudThemeStyles();
+    impl_->floatingViewBar->adjustSize();
+    impl_->floatingViewBar->show();
 }
 
 TubeViewerWidget::~TubeViewerWidget() {
@@ -754,12 +1141,10 @@ void TubeViewerWidget::showEvent(QShowEvent* event) {
                 impl_->view->ChangeRenderingParams().NbMsaaSamples = 0;
             }
 
-            impl_->view->SetBackgroundColor(Quantity_Color(impl_->backgroundColor.redF(), impl_->backgroundColor.greenF(), impl_->backgroundColor.blueF(), Quantity_TOC_sRGB));
+            impl_->initialized = true;
+            impl_->applyViewportBackground();
             impl_->view->SetProj(-1.0, 1.0, 1.0);
             impl_->view->SetUp(0.0, 1.0, 0.0);
-            impl_->view->TriedronDisplay(Aspect_TOTP_LEFT_LOWER, Quantity_NOC_GRAY30, 0.08, V3d_ZBUFFER);
-
-            impl_->initialized = true;
             impl_->pendingResize = false;
             if (impl_->hasPendingSmartState) {
                 const PartDrawSpec specCopy = impl_->pendingSmartCommitted;
@@ -812,29 +1197,122 @@ void TubeViewerWidget::paintEvent(QPaintEvent*) {
 }
 
 void TubeViewerWidget::setBackgroundColor(const QColor& color) {
-    impl_->backgroundColor = color;
-    for (auto &sl : impl_->serialLabels) {
-        if (sl.widget) sl.widget->setStyleSheet(Impl::styleForSerial(sl.selected, sl.yellowSublabel, color.name()));
+    if (color == QColor(Qt::black) && impl_->viewportGradientEnabled) {
+        setViewportBgPreset(impl_->lastGradientPreset);
+        return;
     }
+    impl_->useCustomSolidBg = true;
+    impl_->backgroundColor = color;
+    impl_->refreshLiveSceneContrast();
 #ifdef LTC_HAS_OCCT
     if (impl_->initialized && !impl_->view.IsNull()) {
         try {
-            impl_->view->SetBackgroundColor(Quantity_Color(color.redF(), color.greenF(), color.blueF(), Quantity_TOC_sRGB));
+            impl_->applyViewportBackground();
             impl_->safeRedraw();
         } catch (const Standard_Failure&) {
         } catch (...) {
         }
     }
 #endif
+    emit viewportPresetChanged(impl_->bgPreset, impl_->isLightViewport());
+    update();
+}
+
+void TubeViewerWidget::setViewportBgPreset(ViewportBgPreset preset) {
+    impl_->useCustomSolidBg = false;
+    impl_->bgPreset = preset;
+    if (preset != ViewportBgPreset::ClassicBlack) {
+        impl_->lastGradientPreset = preset;
+        impl_->viewportGradientEnabled = true;
+    } else {
+        impl_->viewportGradientEnabled = false;
+    }
+    impl_->backgroundColor = QColor(impl_->badgeBgHex());
+    const int idx = static_cast<int>(preset);
+    for (int i = 0; i < 4; ++i) {
+        if (impl_->bgPresetActions[i]) {
+            impl_->bgPresetActions[i]->blockSignals(true);
+            impl_->bgPresetActions[i]->setChecked(i == idx);
+            impl_->bgPresetActions[i]->blockSignals(false);
+        }
+    }
+    impl_->refreshLiveSceneContrast();
+#ifdef LTC_HAS_OCCT
+    if (impl_->initialized && !impl_->view.IsNull()) {
+        try {
+            impl_->applyViewportBackground();
+            impl_->safeRedraw();
+        } catch (const Standard_Failure&) {
+        } catch (...) {
+        }
+    }
+#endif
+    emit viewportPresetChanged(impl_->bgPreset, impl_->isLightViewport());
+    update();
+}
+
+ViewportBgPreset TubeViewerWidget::viewportBgPreset() const {
+    return impl_->bgPreset;
+}
+
+bool TubeViewerWidget::isLightViewport() const {
+    return impl_->isLightViewport();
+}
+
+void TubeViewerWidget::setViewportGradientEnabled(bool enabled) {
+    if (enabled) {
+        setViewportBgPreset(impl_->lastGradientPreset);
+    } else {
+        setViewportBgPreset(ViewportBgPreset::ClassicBlack);
+    }
+}
+
+bool TubeViewerWidget::isViewportGradientEnabled() const {
+    return impl_->viewportGradientEnabled;
+}
+
+void TubeViewerWidget::setShowChuckDeadZone(bool visible) {
+    impl_->showChuckDeadZone = visible;
+    if (impl_->quickChuckBtn && impl_->quickChuckBtn->isChecked() != visible) {
+        impl_->quickChuckBtn->blockSignals(true);
+        impl_->quickChuckBtn->setChecked(visible);
+        impl_->quickChuckBtn->blockSignals(false);
+    }
+#ifdef LTC_HAS_OCCT
+    if (!impl_->context.IsNull()) {
+        if (!impl_->chuckShape.IsNull()) {
+            if (visible) impl_->context->Display(impl_->chuckShape, AIS_Shaded, -1, Standard_False);
+            else impl_->context->Erase(impl_->chuckShape, Standard_False);
+        }
+        if (!impl_->deadZoneShape.IsNull()) {
+            if (visible) impl_->context->Display(impl_->deadZoneShape, AIS_Shaded, -1, Standard_False);
+            else impl_->context->Erase(impl_->deadZoneShape, Standard_False);
+        }
+        impl_->safeRedraw();
+    }
+#endif
+    update();
+}
+
+bool TubeViewerWidget::showChuckDeadZone() const {
+    return impl_->showChuckDeadZone;
 }
 
 void TubeViewerWidget::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
+    if (impl_->floatingViewBar) {
+        impl_->floatingViewBar->adjustSize();
+        impl_->floatingViewBar->move(qMax(12, width() - impl_->floatingViewBar->width() - 12), 10);
+        impl_->floatingViewBar->raise();
+    }
     layoutViewCaptions();
     impl_->measureTip->move(qMax(8,qMin(280,width()-impl_->measureTip->width()-8)),
                             qMax(32,qMin(140,height()-impl_->measureTip->height()-8)));
-    impl_->camStatusLabel->setGeometry(20, height()-88, qMax(1,width()-40), 24);
-    impl_->camLegend->setGeometry(qMax(0,width()-335), height()-88, 320, 24);
+    impl_->camStatusLabel->setGeometry(20, height()-92, qMax(1,width()-40), 28);
+    if (impl_->staleNestBtn) {
+        impl_->staleNestBtn->setGeometry(qMax(24, width() - 114), height() - 89, 88, 22);
+    }
+    impl_->camLegend->setGeometry(qMax(0,width()-270), height()-122, 255, 24);
 #ifdef LTC_HAS_OCCT
     if (!impl_->initialized && isVisible() && impl_->canRenderWindowSurface()) {
         QShowEvent syntheticShow;
@@ -1115,8 +1593,9 @@ void TubeViewerWidget::displayTube(const TubeProfile& profile) {
     const auto shape=analyzer.getNormalizedShape();
 
     impl_->tubeShape = new AIS_Shape(shape);
-    impl_->tubeShape->SetColor(Impl::kTubeColor);
-    impl_->tubeShape->SetTransparency(0.6);
+    impl_->tubeShape->SetColor(impl_->baseTubeBodyColor());
+    impl_->tubeShape->SetTransparency(0.45);
+    impl_->applyCadFaceEdges(impl_->tubeShape);
     // Selection mode 0 để click được vào ống (→ chọn toàn bộ biên dạng). Ống nằm
     // sát contour nên nó sẽ tranh pick; mouseReleaseEvent xử lý bằng cách duyệt
     // toàn bộ danh sách detected và ưu tiên wire của feature.
@@ -1152,8 +1631,9 @@ void TubeViewerWidget::displayStepShape(const std::filesystem::path& stepFile) {
     if (shape.IsNull()) return;
 
     impl_->tubeShape = new AIS_Shape(shape);
-    impl_->tubeShape->SetColor(Quantity_NOC_LIGHTSTEELBLUE);
-    impl_->tubeShape->SetTransparency(0.3);
+    impl_->tubeShape->SetColor(impl_->baseTubeBodyColor());
+    impl_->tubeShape->SetTransparency(0.28);
+    impl_->applyCadFaceEdges(impl_->tubeShape);
     impl_->context->Display(impl_->tubeShape, AIS_Shaded, -1, Standard_False);
 
     fitAll();
@@ -1182,8 +1662,9 @@ void TubeViewerWidget::displayAnalyzerShape(ITubeAnalyzer& analyzer) {
     if (shape.IsNull()) return;
 
     impl_->tubeShape = new AIS_Shape(shape);
-    impl_->tubeShape->SetColor(Quantity_NOC_LIGHTSTEELBLUE);
-    impl_->tubeShape->SetTransparency(0.3);
+    impl_->tubeShape->SetColor(impl_->baseTubeBodyColor());
+    impl_->tubeShape->SetTransparency(0.28);
+    impl_->applyCadFaceEdges(impl_->tubeShape);
     impl_->context->Display(impl_->tubeShape, AIS_Shaded, -1, Standard_False);
 
     fitAll();
@@ -1297,8 +1778,10 @@ void TubeViewerWidget::displayToolpath(const ToolpathSet& toolpaths,
 
             Handle(AIS_Shape) aisWire = new AIS_Shape(wireBuilder.Wire());
             const Quantity_Color baseColor(colorForType(currentType));
-            aisWire->SetColor(baseColor);
+            const Quantity_Color dispColor = impl_->adaptWireColor(baseColor, false);
+            aisWire->SetColor(dispColor);
             aisWire->SetWidth(3.0);
+            aisWire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispColor, Aspect_TOL_SOLID, 3.0));
             // Selection mode 0 = cả object. KHÔNG dùng -1: theo AIS_InteractiveContext.hxx,
             // -1 nghĩa là "displayed but will not be selectable" — đó là lý do
             // click-chọn trước đây không hoạt động dù map featureId vẫn được build.
@@ -1380,7 +1863,7 @@ void TubeViewerWidget::displayToolpath(const ToolpathSet& toolpaths,
 
             auto* w = new QLabel(QString::number(orderIdx), this);
             w->setAttribute(Qt::WA_TransparentForMouseEvents);  // không chắn việc pick
-            w->setStyleSheet(Impl::styleForSerial(false, false, impl_->backgroundColor.name()));
+            w->setStyleSheet(impl_->serialStyle(false, false));
             QFont f = w->font();
             f.setPointSize(11);
             f.setBold(true);
@@ -1502,8 +1985,9 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
                 style = Aspect_TOL_SOLID; width = 2.6;
             }
             Handle(AIS_Shape) wire = new AIS_Shape(builder.Wire());
-            wire->SetColor(color); wire->SetWidth(width);
-            wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(color, style, width));
+            const Quantity_Color dispColor = impl_->adaptWireColor(color, segment.rawReference);
+            wire->SetColor(dispColor); wire->SetWidth(width);
+            wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispColor, style, width));
             pending.push_back({wire, color, {segment.contour, segment.role,
                 segment.rawReference, pickable, style,
                 segment.nodes.front().position, segment.nodes.back().position}});
@@ -1568,7 +2052,7 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
                     parentSerial.widget = new QLabel(QString::number(ord), this);
                     parentSerial.widget->setObjectName(QString("camSerial-%1").arg(QString::fromStdString(ref.localId)));
                     parentSerial.widget->setAttribute(Qt::WA_TransparentForMouseEvents);
-                    parentSerial.widget->setStyleSheet(Impl::styleForSerial(false, false, impl_->backgroundColor.name()));
+                    parentSerial.widget->setStyleSheet(impl_->serialStyle(false, false));
                     parentSerial.widget->adjustSize();
                     impl_->serialLabels.push_back(parentSerial);
                 }
@@ -1579,7 +2063,7 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
                     marker->setToolTip("Special R0 corner cut start");
                     marker->setAttribute(Qt::WA_TransparentForMouseEvents);
                     marker->setFixedSize(6, 6);
-                    marker->setStyleSheet("QLabel {background:white;border:1px solid #222;}");
+                    marker->setStyleSheet(impl_->pathStartStyle());
                     impl_->pathStarts.push_back({gp_Pnt(cp.x, cp.y, cp.z), marker});
 
                     const Vec3& cpNext = corners[static_cast<std::size_t>((c + 1) % 4)];
@@ -1596,7 +2080,7 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
                     serial.widget = new QLabel(QString("%1_%2").arg(ord).arg(c + 1), this);
                     serial.widget->setObjectName(QString("camSerial-%1-%2").arg(QString::fromStdString(ref.localId)).arg(c + 1));
                     serial.widget->setAttribute(Qt::WA_TransparentForMouseEvents);
-                    serial.widget->setStyleSheet(Impl::styleForSerial(false, true, impl_->backgroundColor.name()));
+                    serial.widget->setStyleSheet(impl_->serialStyle(false, true));
                     serial.widget->adjustSize();
                     impl_->serialLabels.push_back(serial);
                 }
@@ -1607,7 +2091,7 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
             marker->setToolTip("Committed CAM path entry");
             marker->setAttribute(Qt::WA_TransparentForMouseEvents);
             marker->setFixedSize(6, 6);
-            marker->setStyleSheet("QLabel {background:white;border:1px solid #222;}");
+            marker->setStyleSheet(impl_->pathStartStyle());
             impl_->pathStarts.push_back({gp_Pnt(entry.position.x, entry.position.y, entry.position.z), marker});
             if (anchor == serialAnchors.end()) continue;
             const auto& node = anchor->second.front();
@@ -1628,7 +2112,7 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
             serial.widget = new QLabel(labelText, this);
             serial.widget->setObjectName(QString("camSerial-%1").arg(QString::fromStdString(ref.localId)));
             serial.widget->setAttribute(Qt::WA_TransparentForMouseEvents);
-            serial.widget->setStyleSheet(Impl::styleForSerial(false, false, impl_->backgroundColor.name()));
+            serial.widget->setStyleSheet(impl_->serialStyle(false, false));
             serial.widget->adjustSize();
             impl_->serialLabels.push_back(serial);
         }
@@ -1678,7 +2162,10 @@ QJsonObject TubeViewerWidget::camSceneDiagnostics() const {
     for (const auto& [index, item] : impl_->camWires) {
         const auto& shape = impl_->toolpathShapes.at(index);
         const auto aspect = shape->Attributes()->WireAspect()->Aspect();
-        const auto color = aspect->Color();
+        const auto renderedColor = aspect->Color();
+        const auto color = (index >= 0 && index < static_cast<int>(impl_->toolpathBaseColors.size()))
+            ? impl_->toolpathBaseColors.at(index)
+            : renderedColor;
         const auto point = [](const Vec3& p) { return QJsonArray{p.x, p.y, p.z}; };
         wires.append(QJsonObject{{"contour", QString::fromStdString(item.contour.localId)},
             {"partId", QString::fromStdString(item.contour.partId)},
@@ -1686,6 +2173,7 @@ QJsonObject TubeViewerWidget::camSceneDiagnostics() const {
             {"raw", item.rawReference}, {"pickable", item.pickable},
             {"lineType", static_cast<int>(aspect->Type())}, {"width", aspect->Width()},
             {"color", QJsonArray{color.Red(), color.Green(), color.Blue()}},
+            {"displayColor", QJsonArray{renderedColor.Red(), renderedColor.Green(), renderedColor.Blue()}},
             {"first", point(item.first)}, {"last", point(item.last)}});
         if (item.rawReference) ++rawCount;
     }
@@ -1710,6 +2198,14 @@ QJsonObject TubeViewerWidget::camSceneDiagnostics() const {
         bodies.append(QJsonObject{{"placement",body.id},{"bounds",QJsonArray{x0,y0,z0,x1,y1,z1}}});
     }
     out["resultBodies"]=bodies;
+    out["chuckDisplayed"] = impl_->showChuckDeadZone && !impl_->chuckShape.IsNull() &&
+                            !impl_->context.IsNull() && impl_->context->IsDisplayed(impl_->chuckShape);
+    out["deadZoneDisplayed"] = impl_->showChuckDeadZone && !impl_->deadZoneShape.IsNull() &&
+                               !impl_->context.IsNull() && impl_->context->IsDisplayed(impl_->deadZoneShape);
+    out["deadZoneLengthMm"] = impl_->activeDeadZoneMm;
+    out["viewportGradientEnabled"] = impl_->viewportGradientEnabled;
+    out["viewportPreset"] = static_cast<int>(impl_->bgPreset);
+    out["viewportLightMode"] = impl_->isLightViewport();
     if (!impl_->view.IsNull()) {
         const auto camera = impl_->view->Camera();
         out["camera"] = QJsonObject{{"eye", xyz(camera->Eye())}, {"center", xyz(camera->Center())},
@@ -1721,10 +2217,19 @@ QJsonObject TubeViewerWidget::camSceneDiagnostics() const {
 
 void TubeViewerWidget::showCamSceneStatus(const QString& reason, bool current) {
     impl_->camStatusLabel->setText(reason);
-    impl_->camStatusLabel->setVisible(!current && !reason.isEmpty());
+    const bool showWarn = !current && !reason.isEmpty();
+    impl_->camStatusLabel->setVisible(showWarn);
+    if (impl_->staleNestBtn) {
+        const bool showAction = showWarn && reason.contains(QStringLiteral("stale"), Qt::CaseInsensitive);
+        impl_->staleNestBtn->setVisible(showAction);
+        if (showAction) impl_->staleNestBtn->raise();
+    }
     impl_->camLegend->setVisible(current);
     if (current) impl_->camLegend->raise();
-    else if (!reason.isEmpty()) impl_->camStatusLabel->raise();
+    else if (showWarn) {
+        impl_->camStatusLabel->raise();
+        if (impl_->staleNestBtn && impl_->staleNestBtn->isVisible()) impl_->staleNestBtn->raise();
+    }
 }
 
 void TubeViewerWidget::displayFeatureBoundaries(const FeatureList& features) {
@@ -1767,8 +2272,10 @@ void TubeViewerWidget::displayFeatureBoundaries(const FeatureList& features) {
         // Green like TubeKit. Matters mainly for the ImportDialog preview, which
         // has no toolpath — on the main viewport this layer is normally hidden.
         Handle(AIS_Shape) aisWire = new AIS_Shape(wireBuilder.Wire());
-        aisWire->SetColor(Quantity_NOC_GREEN);
+        const Quantity_Color dispGreen = impl_->adaptWireColor(Quantity_Color(Quantity_NOC_GREEN), false);
+        aisWire->SetColor(dispGreen);
         aisWire->SetWidth(2.5);
+        aisWire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispGreen, Aspect_TOL_SOLID, 2.5));
         // Selection mode 0 — xem ghi chú ở displayToolpath về lý do không dùng -1.
         impl_->context->Display(aisWire, AIS_WireFrame, 0, Standard_False);
 
@@ -1784,11 +2291,11 @@ void TubeViewerWidget::displayFeatureBoundaries(const FeatureList& features) {
         serial.widget=new QLabel(QString::number(++ordinal),this);
         serial.widget->setObjectName(QString("boundarySerial-%1").arg(feature.id));
         serial.widget->setAttribute(Qt::WA_TransparentForMouseEvents);
-        serial.widget->setStyleSheet("QLabel {color:white;background:black;}");
+        serial.widget->setStyleSheet(impl_->serialStyle(false, false));
         serial.widget->adjustSize();impl_->serialLabels.push_back(serial);
         auto* marker=new QLabel(this);marker->setObjectName(QString("boundaryPathStart-%1").arg(feature.id));
         marker->setAttribute(Qt::WA_TransparentForMouseEvents);marker->setFixedSize(6,6);
-        marker->setStyleSheet("QLabel {background:white;border:1px solid #222;}");
+        marker->setStyleSheet(impl_->pathStartStyle());
         impl_->pathStarts.push_back({gp_Pnt(start.x,start.y,start.z),marker});
     }
 
@@ -1880,7 +2387,7 @@ bool TubeViewerWidget::displayResultScene(const ResultScene& scene) {
             sl.customResultText=label.customText;
             sl.widget=new QLabel(label.customText.isEmpty()?QString::number(label.ordinal):label.customText,this);
             sl.widget->setAttribute(Qt::WA_TransparentForMouseEvents);
-            sl.widget->setStyleSheet(Impl::styleForSerial(false,label.yellowSub,impl_->backgroundColor.name()));sl.widget->adjustSize();
+            sl.widget->setStyleSheet(impl_->serialStyle(false,label.yellowSub));sl.widget->adjustSize();
             impl_->serialLabels.push_back(sl);
         }
         const auto body=[&](TubeProfile profile,double offset,double rotation,const QString &id,const QColor &color,
@@ -1919,6 +2426,7 @@ bool TubeViewerWidget::displayResultScene(const ResultScene& scene) {
             Handle(AIS_Shape) ais=new AIS_Shape(BRepBuilderAPI_Transform(shape,transform).Shape());
             Quantity_Color native(color.redF(),color.greenF(),color.blueF(),Quantity_TOC_RGB);
             ais->SetColor(native);ais->SetTransparency(.15);
+            impl_->applyCadFaceEdges(ais, 1.05);
             impl_->resultBodies.push_back({ais,id,native});
             impl_->context->Display(ais,AIS_Shaded,id.isEmpty()?-1:0,Standard_False);
         };
@@ -1932,8 +2440,74 @@ bool TubeViewerWidget::displayResultScene(const ResultScene& scene) {
         const double remnant=scene.stock.lengthMm-scene.stock.usedSpanMm;
         if(remnant>1e-6) {auto profile=scene.profile;profile.length=remnant;body(profile,scene.stock.usedSpanMm,0,{},QColor("#aa5942"));}
         const double radius=scene.profile.isRound()?scene.profile.outerRadius:std::max(scene.profile.width,scene.profile.height)/2;
-        impl_->resultBounds.Add(gp_Pnt(0,-radius,-radius));
-        impl_->resultBounds.Add(gp_Pnt(scene.displayLengthMm,radius,radius));
+
+        // Build 3D 4-Jaw Tail Chuck + Translucent Crimson Forbidden Dead-Zone at bar tail
+        const double tailX = scene.stock.lengthMm > 0.0 ? scene.stock.lengthMm : scene.displayLengthMm;
+        const double chuckBodyLen = std::clamp(radius * 1.35, 42.0, 110.0);
+        const double chuckOuterR = std::max(radius * 1.62, radius + 22.0);
+        if (tailX > 1.0 && radius > 0.5) {
+            BRep_Builder bb;
+            TopoDS_Compound chuckComp;
+            bb.MakeCompound(chuckComp);
+            TopoDS_Shape collar = BRepPrimAPI_MakeCylinder(
+                gp_Ax2(gp_Pnt(tailX, 0.0, 0.0), gp_Dir(1.0, 0.0, 0.0)),
+                chuckOuterR, chuckBodyLen).Shape();
+            bb.Add(chuckComp, collar);
+            const double jawGrip = std::clamp(scene.stock.reservedTailMm > 1.0 ? scene.stock.reservedTailMm * 0.22 : 12.0, 8.0, 24.0);
+            const double jawLen = jawGrip + chuckBodyLen * 0.55;
+            const double jawThick = std::max(6.0, radius * 0.28);
+            const double jawRadial = std::max(8.0, chuckOuterR - radius * 0.92);
+            for (int j = 0; j < 4; ++j) {
+                TopoDS_Shape jawBox = BRepPrimAPI_MakeBox(
+                    gp_Pnt(tailX - jawGrip, radius * 0.92, -jawThick * 0.5),
+                    jawLen, jawRadial, jawThick).Shape();
+                if (j > 0) {
+                    gp_Trsf rotJaw;
+                    rotJaw.SetRotation(gp_Ax1(gp_Pnt(0.0, 0.0, 0.0), gp_Dir(1.0, 0.0, 0.0)), j * M_PI * 0.5);
+                    jawBox = BRepBuilderAPI_Transform(jawBox, rotJaw, true).Shape();
+                }
+                bb.Add(chuckComp, jawBox);
+            }
+            impl_->chuckShape = new AIS_Shape(chuckComp);
+            Graphic3d_MaterialAspect steelMat(Graphic3d_NOM_STEEL);
+            impl_->chuckShape->SetMaterial(steelMat);
+            impl_->chuckShape->SetColor(Quantity_Color(0.30, 0.36, 0.45, Quantity_TOC_sRGB));
+            impl_->chuckShape->Attributes()->SetFaceBoundaryDraw(Standard_True);
+            impl_->chuckShape->Attributes()->SetFaceBoundaryAspect(
+                new Prs3d_LineAspect(Quantity_Color(0.12, 0.16, 0.22, Quantity_TOC_sRGB), Aspect_TOL_SOLID, 1.0));
+            if (impl_->showChuckDeadZone) {
+                impl_->context->Display(impl_->chuckShape, AIS_Shaded, -1, Standard_False);
+            }
+
+            const double dzLen = std::clamp(scene.stock.reservedTailMm, 0.0, tailX);
+            impl_->activeDeadZoneMm = dzLen;
+            if (dzLen > 1e-3) {
+                const double xStart = std::max(0.0, tailX - dzLen);
+                TopoDS_Shape dzSolid;
+                if (scene.profile.isRound()) {
+                    dzSolid = BRepPrimAPI_MakeCylinder(
+                        gp_Ax2(gp_Pnt(xStart, 0.0, 0.0), gp_Dir(1.0, 0.0, 0.0)),
+                        radius * 1.15, dzLen).Shape();
+                } else {
+                    const double hy = std::max(4.0, scene.profile.height * 0.58);
+                    const double hz = std::max(4.0, scene.profile.width * 0.58);
+                    dzSolid = BRepPrimAPI_MakeBox(
+                        gp_Pnt(xStart, -hy, -hz), dzLen, 2.0 * hy, 2.0 * hz).Shape();
+                }
+                impl_->deadZoneShape = new AIS_Shape(dzSolid);
+                impl_->deadZoneShape->SetColor(Quantity_Color(0.92, 0.16, 0.20, Quantity_TOC_sRGB));
+                impl_->deadZoneShape->SetTransparency(0.68);
+                impl_->deadZoneShape->Attributes()->SetFaceBoundaryDraw(Standard_True);
+                impl_->deadZoneShape->Attributes()->SetFaceBoundaryAspect(
+                    new Prs3d_LineAspect(Quantity_Color(0.98, 0.44, 0.44, Quantity_TOC_sRGB), Aspect_TOL_DASH, 1.4));
+                if (impl_->showChuckDeadZone) {
+                    impl_->context->Display(impl_->deadZoneShape, AIS_Shaded, -1, Standard_False);
+                }
+            }
+        }
+
+        impl_->resultBounds.Add(gp_Pnt(0,-chuckOuterR,-chuckOuterR));
+        impl_->resultBounds.Add(gp_Pnt(std::max(scene.displayLengthMm, tailX + chuckBodyLen),chuckOuterR,chuckOuterR));
         setOriginAxes(scene.profile);impl_->applyTubeVisibility();
         impl_->view->SetProj(-1.0, 1.0, 1.0);
         impl_->view->SetUp(0.0, 1.0, 0.0);
@@ -2013,23 +2587,31 @@ void TubeViewerWidget::showResultContourState(const std::vector<std::string>& or
         const auto shapes=impl_->featureIdToShapeIdx.find(fid);
         if(shapes!=impl_->featureIdToShapeIdx.end())for(int index:shapes->second) {
             auto &shape=impl_->toolpathShapes[index];
-            const auto color=manual?Quantity_Color(picked?Quantity_NOC_GREEN:Quantity_NOC_GRAY50):
+            const auto rawColor=manual?Quantity_Color(picked?Quantity_NOC_GREEN:Quantity_NOC_GRAY50):
                 marked?Quantity_Color(Quantity_NOC_YELLOW):impl_->toolpathBaseColors[index];
+            const auto cwIt=impl_->camWires.find(index);
+            const bool isRaw=(cwIt!=impl_->camWires.end()&&cwIt->second.rawReference);
+            const auto color=impl_->adaptWireColor(rawColor,isRaw);
             shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(color,
                 marked||current?Aspect_TOL_DASH:Aspect_TOL_SOLID,shape->Width()));
             impl_->context->Redisplay(shape,Standard_False);
         }
         for(auto &label:impl_->serialLabels)if(label.featureId==fid) {
+            label.selected = marked;
             const int ordNum = manual ? label.resultOrdinal : static_cast<int>(std::distance(order.begin(),position))+1;
             if (label.yellowSublabel) {
                 const int us = label.customResultText.indexOf('_');
                 const QString suffix = us >= 0 ? label.customResultText.mid(us) : QString();
                 label.widget->setText(picked ? QString("%1%2").arg(ordNum).arg(suffix) : QString());
-                label.widget->setStyleSheet(Impl::styleForSerial(marked, true, impl_->backgroundColor.name()));
+                label.widget->setStyleSheet(impl_->serialStyle(marked, true));
             } else {
                 const bool legacyArrow = current && !impl_->simActive;
                 label.widget->setText(picked ? QString(legacyArrow ? "▼ %1" : "%1").arg(ordNum) : QString());
-                label.widget->setStyleSheet(legacyArrow ? "QLabel {color:#ff3b30;background:black;}" : Impl::styleForSerial(marked, false, impl_->backgroundColor.name()));
+                label.widget->setStyleSheet(legacyArrow
+                    ? (impl_->isLightViewport()
+                        ? QStringLiteral("QLabel {color:#DC2626;background:#FEE2E2;border:1px solid #DC2626;padding:0px 3px;border-radius:2px;font-weight:bold;}")
+                        : QStringLiteral("QLabel {color:#ff3b30;background:black;}"))
+                    : impl_->serialStyle(marked, false));
             }
         }
     }
@@ -2059,7 +2641,7 @@ void TubeViewerWidget::highlightFeatures(const std::set<int>& featureIds) {
     if (!impl_->tubeShape.IsNull()) {
         const bool allSelected = !impl_->featureIdToShapeIdx.empty() &&
                                  featureIds.size() >= impl_->featureIdToShapeIdx.size();
-        impl_->tubeShape->SetColor(allSelected ? Impl::kSelectedColor : Impl::kTubeColor);
+        impl_->tubeShape->SetColor(allSelected ? Quantity_Color(Impl::kSelectedColor) : impl_->baseTubeBodyColor());
         impl_->context->Redisplay(impl_->tubeShape, Standard_False);
     }
 
@@ -2085,14 +2667,20 @@ void TubeViewerWidget::clearHighlight() {
             if (index < 0 || index >= static_cast<int>(impl_->toolpathShapes.size())) continue;
             auto& shape = impl_->toolpathShapes[index];
             if (shape.IsNull()) continue;
-            const auto color = index < static_cast<int>(impl_->toolpathBaseColors.size())
+            const auto baseCol = index < static_cast<int>(impl_->toolpathBaseColors.size())
                 ? impl_->toolpathBaseColors[index] : Quantity_Color(Quantity_NOC_GREEN);
+            const auto cwIt = impl_->camWires.find(index);
+            const bool rawRef = (cwIt != impl_->camWires.end() && cwIt->second.rawReference);
+            const auto color = impl_->adaptWireColor(baseCol, rawRef);
             shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(color, Aspect_TOL_SOLID, shape->Width()));
             impl_->context->Redisplay(shape, Standard_False);
         }
     }
     for (auto& label : impl_->serialLabels) {
-        if (label.contour) label.widget->setStyleSheet(Impl::styleForSerial(false, label.yellowSublabel));
+        if (label.contour) {
+            label.selected = false;
+            label.widget->setStyleSheet(impl_->serialStyle(false, label.yellowSublabel));
+        }
     }
     impl_->safeRedraw();
     update();
@@ -2110,15 +2698,20 @@ void TubeViewerWidget::highlightContours(const std::set<ContourRef>& refs) {
             if (index < 0 || index >= static_cast<int>(impl_->toolpathShapes.size())) continue;
             auto& shape = impl_->toolpathShapes[index];
             if (shape.IsNull()) continue;
-            const auto color = index < static_cast<int>(impl_->toolpathBaseColors.size())
+            const auto baseCol = index < static_cast<int>(impl_->toolpathBaseColors.size())
                 ? impl_->toolpathBaseColors[index] : Quantity_Color(Quantity_NOC_GREEN);
+            const auto cwIt = impl_->camWires.find(index);
+            const bool rawRef = (cwIt != impl_->camWires.end() && cwIt->second.rawReference);
+            const auto color = impl_->adaptWireColor(baseCol, rawRef);
             shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(
                 color, Aspect_TOL_DOT, shape->Width()));
             impl_->context->Redisplay(shape, Standard_False);
         }
         for (auto& label : impl_->serialLabels)
-            if (label.contour && *label.contour == ref)
-                label.widget->setStyleSheet(Impl::styleForSerial(true, label.yellowSublabel));
+            if (label.contour && *label.contour == ref) {
+                label.selected = true;
+                label.widget->setStyleSheet(impl_->serialStyle(true, label.yellowSublabel));
+            }
     }
     impl_->safeRedraw();
     update();
@@ -2432,7 +3025,8 @@ void TubeViewerWidget::applyDynamicSimulationPose(const SimPose4Axis &pose,
             impl_->simCollisionBanner->setText(
                 QStringLiteral("⚠ Head collision (%1): %2").arg(impl_->simHeadModel, reason));
             impl_->simCollisionBanner->adjustSize();
-            impl_->simCollisionBanner->move(qMax(12, width() - impl_->simCollisionBanner->width() - 14), 10);
+            const int bannerY = (impl_->floatingViewBar && impl_->floatingViewBar->isVisible()) ? 44 : 10;
+            impl_->simCollisionBanner->move(qMax(12, width() - impl_->simCollisionBanner->width() - 14), bannerY);
             impl_->simCollisionBanner->show();
             impl_->simCollisionBanner->raise();
         } else {
@@ -2627,6 +3221,12 @@ void TubeViewerWidget::applyDynamicSimulationPose(const SimPose4Axis &pose,
     if (!impl_->originAxes.IsNull()) {
         impl_->context->SetLocation(impl_->originAxes, chuckLoc);
     }
+    if (!impl_->chuckShape.IsNull()) {
+        impl_->context->SetLocation(impl_->chuckShape, chuckLoc);
+    }
+    if (!impl_->deadZoneShape.IsNull()) {
+        impl_->context->SetLocation(impl_->deadZoneShape, chuckLoc);
+    }
 
     // 3. Render progressive bright white (#ffffff) completed cut/mark trail (reusing AIS_Shape & VBOs)
     std::size_t totalTrailPts = 0;
@@ -2668,8 +3268,11 @@ void TubeViewerWidget::applyDynamicSimulationPose(const SimPose4Axis &pose,
                     impl_->simWhiteTrailShape = new AIS_Shape(trailComp);
                     ++impl_->simDynamicShapeAllocCount;
                     impl_->simWhiteTrailShape->SetZLayer(Graphic3d_ZLayerId_Top);
+                    const Quantity_Color trailCol = impl_->isLightViewport()
+                        ? Quantity_Color(0.06, 0.09, 0.16, Quantity_TOC_sRGB)
+                        : Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB);
                     impl_->simWhiteTrailShape->Attributes()->SetWireAspect(
-                        new Prs3d_LineAspect(Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB), Aspect_TOL_SOLID, 3.6));
+                        new Prs3d_LineAspect(trailCol, Aspect_TOL_SOLID, 3.6));
                     impl_->context->Display(impl_->simWhiteTrailShape, AIS_WireFrame, -1, Standard_False);
                 } else {
                     impl_->simWhiteTrailShape->SetShape(trailComp);
@@ -2727,8 +3330,11 @@ void TubeViewerWidget::applyDynamicSimulationPose(const SimPose4Axis &pose,
                     impl_->simTravelShape = new AIS_Shape(travelComp);
                     ++impl_->simDynamicShapeAllocCount;
                     impl_->simTravelShape->SetZLayer(Graphic3d_ZLayerId_Top);
+                    const Quantity_Color travCol = impl_->isLightViewport()
+                        ? Quantity_Color(0.706, 0.325, 0.035, Quantity_TOC_sRGB)
+                        : Quantity_Color(1.0, 0.85, 0.15, Quantity_TOC_RGB);
                     impl_->simTravelShape->Attributes()->SetWireAspect(
-                        new Prs3d_LineAspect(Quantity_Color(1.0, 0.85, 0.15, Quantity_TOC_RGB), Aspect_TOL_DASH, 1.5));
+                        new Prs3d_LineAspect(travCol, Aspect_TOL_DASH, 1.5));
                 } else {
                     impl_->simTravelShape->SetShape(travelComp);
                     impl_->context->Redisplay(impl_->simTravelShape, Standard_False);
@@ -2814,6 +3420,8 @@ void TubeViewerWidget::clearDynamicSimulationPose() {
                 if (!ov.IsNull()) impl_->context->SetLocation(ov, home);
             }
             if (!impl_->originAxes.IsNull()) impl_->context->SetLocation(impl_->originAxes, home);
+            if (!impl_->chuckShape.IsNull()) impl_->context->SetLocation(impl_->chuckShape, home);
+            if (!impl_->deadZoneShape.IsNull()) impl_->context->SetLocation(impl_->deadZoneShape, home);
             impl_->updateSerialLabelPositions();
             impl_->safeRedraw();
             update();
@@ -2895,6 +3503,15 @@ void TubeViewerWidget::clearAll() {
             impl_->context->Remove(impl_->originAxes, Standard_False);
             impl_->originAxes.Nullify();
         }
+        if (!impl_->chuckShape.IsNull()) {
+            impl_->context->Remove(impl_->chuckShape, Standard_False);
+            impl_->chuckShape.Nullify();
+        }
+        if (!impl_->deadZoneShape.IsNull()) {
+            impl_->context->Remove(impl_->deadZoneShape, Standard_False);
+            impl_->deadZoneShape.Nullify();
+        }
+        impl_->activeDeadZoneMm = 0.0;
 
         impl_->featureIdToShapeIdx.clear();
         impl_->camContourToShapeIdx.clear();
@@ -3395,8 +4012,10 @@ void TubeViewerWidget::updateWrapPreview(const Vec3& endPt, bool shiftAlternate)
     }
     if(hasEdge && wb.IsDone()) {
         impl_->wrapPreviewWire = new AIS_Shape(wb.Wire());
-        impl_->wrapPreviewWire->SetColor(Quantity_NOC_YELLOW);
+        const Quantity_Color wrapCol = impl_->adaptWireColor(Quantity_Color(Quantity_NOC_YELLOW), false);
+        impl_->wrapPreviewWire->SetColor(wrapCol);
         impl_->wrapPreviewWire->SetWidth(2.2);
+        impl_->wrapPreviewWire->Attributes()->SetWireAspect(new Prs3d_LineAspect(wrapCol, Aspect_TOL_SOLID, 2.2));
         impl_->context->Display(impl_->wrapPreviewWire, AIS_WireFrame, -1, Standard_False);
     }
     impl_->safeRedraw();
@@ -3408,6 +4027,11 @@ void TubeViewerWidget::updateWrapPreview(const Vec3& endPt, bool shiftAlternate)
 void TubeViewerWidget::keyPressEvent(QKeyEvent* event) {
     if(event->key()==Qt::Key_Escape&&cancelOrStepBackCraftPick()){event->accept();return;}
     if(event->key()==Qt::Key_Escape&&(impl_->measuring||impl_->measurement)){setMeasureMode(false);event->accept();return;}
+    if(event->key()==Qt::Key_F && event->modifiers()==Qt::NoModifier) {
+        fitAll();
+        event->accept();
+        return;
+    }
     if(event->key()==Qt::Key_Shift && impl_->craftPickMode==CraftPickMode::WrappingLinePick &&
        impl_->twoPointFirstPick && impl_->lastWrapHoverPoint) {
         updateWrapPreview(*impl_->lastWrapHoverPoint, true);
@@ -3469,8 +4093,10 @@ void TubeViewerWidget::refreshPlacedViewPaths() {
                 }else if(segment.cyanLink){color=Quantity_Color(0.,.898,1.,Quantity_TOC_RGB);width=1.9;style=Aspect_TOL_DASH;}
                 else if(segment.role==CamPathRole::MicrojointGap){color=Quantity_Color(1.,.612,.212,Quantity_TOC_RGB);width=3.2;style=Aspect_TOL_DOT;}
                 else if(segment.cyanProcess){color=Quantity_Color(0.,.898,1.,Quantity_TOC_RGB);width=2.6;style=Aspect_TOL_SOLID;}
-                Handle(AIS_Shape) wire=new AIS_Shape(builder.Wire());wire->SetColor(color);wire->SetWidth(width);
-                wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(color,style,width));
+                Handle(AIS_Shape) wire=new AIS_Shape(builder.Wire());
+                const Quantity_Color dispColor=impl_->adaptWireColor(color,segment.rawReference);
+                wire->SetColor(dispColor);wire->SetWidth(width);
+                wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispColor,style,width));
                 pending.push_back({wire,color,{segment.contour,segment.role,segment.rawReference,!segment.rawReference&&cut,
                     style,segment.nodes.front().position,segment.nodes.back().position,path.key},ids.at(path.key)});
             }
@@ -3489,13 +4115,13 @@ void TubeViewerWidget::refreshPlacedViewPaths() {
             const auto& p=entries.at(path.key).position;
             auto* marker=new QLabel(this);marker->setObjectName("placedPathStart-"+QString::fromStdString(path.key));
             marker->setAttribute(Qt::WA_TransparentForMouseEvents);marker->setFixedSize(6,6);
-            marker->setStyleSheet("QLabel {background:white;border:1px solid #222;}");impl_->pathStarts.push_back({gp_Pnt(p.x,p.y,p.z),marker});
+            marker->setStyleSheet(impl_->pathStartStyle());impl_->pathStarts.push_back({gp_Pnt(p.x,p.y,p.z),marker});
             Impl::SerialLabel label;const auto& node=anchors.at(path.key).front();
             label.anchor=gp_Pnt(node.position.x,node.position.y,node.position.z);
             label.outward=gp_Dir(node.normal.x,node.normal.y,node.normal.z);label.surfaceAnchors=anchors.at(path.key);
             label.featureId=ids.at(path.key);label.resultLabel=true;label.resultOrdinal=path.ordinal;
             label.widget=new QLabel(QString::number(path.ordinal),this);label.widget->setObjectName("placedCamSerial-"+QString::fromStdString(path.key));
-            label.widget->setAttribute(Qt::WA_TransparentForMouseEvents);label.widget->setStyleSheet(Impl::styleForSerial(false));label.widget->adjustSize();impl_->serialLabels.push_back(std::move(label));
+            label.widget->setAttribute(Qt::WA_TransparentForMouseEvents);label.widget->setStyleSheet(impl_->serialStyle(false));label.widget->adjustSize();impl_->serialLabels.push_back(std::move(label));
         }
         impl_->placedPathCount=static_cast<int>(scene->paths.size());impl_->placedSceneKey=key;
         std::vector<std::string> order;std::set<std::string> selected;
@@ -3508,7 +4134,13 @@ void TubeViewerWidget::refreshPlacedViewPaths() {
 #endif
 }
 void TubeViewerWidget::setViewOverlay(const QString& name,bool on) {
-    impl_->viewFlags[name]=on;refreshViewOverlays();
+    impl_->viewFlags[name]=on;
+    if (name == QLatin1String("travel") && impl_->quickRapidBtn && impl_->quickRapidBtn->isChecked() != on) {
+        impl_->quickRapidBtn->blockSignals(true);
+        impl_->quickRapidBtn->setChecked(on);
+        impl_->quickRapidBtn->blockSignals(false);
+    }
+    refreshViewOverlays();
 }
 void TubeViewerWidget::layoutViewCaptions() {
     // Result summaries can span several lines; size tightly to text width unless narrower than viewport.
@@ -3558,8 +4190,9 @@ void TubeViewerWidget::refreshViewOverlays() {
     const auto line=[&](const Vec3& a,const Vec3& b,Quantity_NameOfColor color,double width=2.,Aspect_TypeOfLine style=Aspect_TOL_SOLID) {
         if(!measureViewPoints(a,b)||(a-b).length()<1e-7)return;
         BRepBuilderAPI_MakeEdge edge(gp_Pnt(a.x,a.y,a.z),gp_Pnt(b.x,b.y,b.z));if(!edge.IsDone())return;
-        Handle(AIS_Shape) shape=new AIS_Shape(edge.Edge());shape->SetColor(color);shape->SetWidth(width);
-        shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(Quantity_Color(color),style,width));
+        const Quantity_Color dispCol=impl_->adaptWireColor(Quantity_Color(color),false);
+        Handle(AIS_Shape) shape=new AIS_Shape(edge.Edge());shape->SetColor(dispCol);shape->SetWidth(width);
+        shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispCol,style,width));
         impl_->context->Display(shape,AIS_WireFrame,-1,Standard_False);impl_->viewOverlays.push_back(shape);
     };
     if(impl_->viewFlags["section"]) {

@@ -9,6 +9,7 @@
 #include <QFrame>
 #include <QVector>
 #include <QHash>
+#include "IndustrialHmiTheme.h"
 
 class QResizeEvent;
 class QScrollArea;
@@ -32,6 +33,7 @@ public:
     QAction* displayAction() const { return displayAction_; }
     QAction* action(const QString& id) const { return actions_.value(id); }
     void setPartAvailable(bool available);
+    void applyLanguage(UiLanguage lang);
 
 signals:
     void openFileRequested();

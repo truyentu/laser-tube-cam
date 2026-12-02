@@ -2,6 +2,7 @@
 
 #include "AnimationController.h"
 #include "DocumentController.h"
+#include "IndustrialHmiTheme.h"
 #include "FeatureTreeWidget.h"
 #include "LayerPanelWidget.h"
 #include "LogWidget.h"
@@ -51,6 +52,9 @@ class MainWindow : public QMainWindow {
     void openWave2BResultSort(const QString &resultId);
     void openWave2BFaceSort(const QString &resultId);
     void openWave3AAddMenu();
+    void applyUiLanguage(UiLanguage lang);
+    UiLanguage uiLanguage() const { return uiLanguage_; }
+    bool handleDroppedFilePaths(const QStringList &filePaths, QString *errorOut = nullptr);
 
   public slots:
     void onCreateWrappingPart();
@@ -63,6 +67,8 @@ class MainWindow : public QMainWindow {
 
   protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
+    void dragEnterEvent(QDragEnterEvent *event) override;
+    void dropEvent(QDropEvent *event) override;
 
   private slots:
     void onOpenDxf();
@@ -98,6 +104,7 @@ class MainWindow : public QMainWindow {
     void setupLayerPanel();
     void setupNestingPanel();
     void setupAnimationPanel();
+    void applyViewportChromeStyle(bool lightViewport);
 #ifdef LTC_ENABLE_MACHINE_MODE
     void setupMachineWidgets();
 #endif
@@ -162,6 +169,9 @@ class MainWindow : public QMainWindow {
     LogWidget *logWidget_ = nullptr;
     QLabel *statusLabel_ = nullptr;
     QLabel *statusUnitsLabel_ = nullptr;
+    QToolButton *statusLangToggleBtn_ = nullptr;
+    QToolButton *statusUnitToggleBtn_ = nullptr;
+    UiLanguage uiLanguage_ = UiLanguage::English;
     QToolButton *qatUndoButton_ = nullptr;
     QToolButton *qatRedoButton_ = nullptr;
     QToolButton *qatSettingsButton_ = nullptr;

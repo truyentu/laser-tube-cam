@@ -32,6 +32,13 @@ enum class CraftPickMode {
     CurveSegmentPick
 };
 
+enum class ViewportBgPreset {
+    IceSteelLight = 0, // Default Option C: #B8C7D9 -> #E2E8F0 (SolidWorks / Inventor Light CAD)
+    SteelHorizon  = 1, // Option A: #2B3D54 -> #4B627E (CAD Steel Horizon)
+    SoftSlate     = 2, // Option B: #334155 -> #52637A (Soft Industrial Slate)
+    ClassicBlack  = 3  // Classic #000000
+};
+
 class TubeViewerWidget : public QWidget {
     Q_OBJECT
 
@@ -101,6 +108,13 @@ public:
     // Display toggles
     void setShowTube(bool visible);
     void setBackgroundColor(const QColor& color);
+    void setViewportBgPreset(ViewportBgPreset preset);
+    ViewportBgPreset viewportBgPreset() const;
+    bool isLightViewport() const;
+    void setViewportGradientEnabled(bool enabled);
+    bool isViewportGradientEnabled() const;
+    void setShowChuckDeadZone(bool visible);
+    bool showChuckDeadZone() const;
     void setShowBoundaries(bool visible);
     void setShowToolpath(bool visible);
     void setShowLaserCone(bool visible);
@@ -150,6 +164,10 @@ signals:
     // emptyClicked() vì hai thao tác cho kết quả trái ngược nhau.
     void tubeClicked();
     void contextAction(const QString& action, int featureId);
+    void autoNestRequested();
+    void rapidOverlayToggled(bool enabled);
+    void chuckDisplayToggled(bool enabled);
+    void viewportPresetChanged(ltc::ViewportBgPreset preset, bool isLight);
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;

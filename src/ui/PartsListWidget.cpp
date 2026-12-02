@@ -91,15 +91,15 @@ PartsListWidget::PartsListWidget(QWidget *parent) : QWidget(parent) {
     auto *main = new QVBoxLayout(this);
     main->setContentsMargins(0, 0, 1, 0);
     main->setSpacing(0);
-    setStyleSheet("QWidget#camLibrary {background:#efefef;border-right:1px solid #bcbcbc;} "
-                  "QLabel {border:0;background:transparent;color:#234b80;font:11px 'Segoe UI';} "
-                  "QWidget#partRow {background:white;border-bottom:1px solid #ddd;} "
-                  "QWidget#partRow[currentRow=\"true\"] {background:#f3f7fc;border-bottom:1px solid #ddd;} "
-                  "QWidget#partRow QSpinBox {background:white;border:1px solid #bbb;font-size:11px;padding:2px;}");
+    setStyleSheet("QWidget#camLibrary {background:#F1F5F9;border-right:1px solid #CBD5E1;} "
+                  "QLabel {border:0;background:transparent;color:#1E3A8A;font:11px 'Segoe UI';} "
+                  "QWidget#partRow {background:#FFFFFF;border-bottom:1px solid #E2E8F0;} "
+                  "QWidget#partRow[currentRow=\"true\"] {background:#EFF6FF;border-left:3px solid #2563EB;border-bottom:1px solid #BFDBFE;} "
+                  "QWidget#partRow QSpinBox {background:#FFFFFF;border:1px solid #CBD5E1;border-radius:3px;font-size:11px;padding:2px 4px;}");
     miniToolbar_ = new QWidget(this);
     miniToolbar_->setObjectName("partTools");
-    miniToolbar_->setFixedHeight(38);
-    miniToolbar_->setStyleSheet("background:#efefef;border-bottom:1px solid #ccc;");
+    miniToolbar_->setFixedHeight(36);
+    miniToolbar_->setStyleSheet("background:#E2E8F0;border-bottom:1px solid #CBD5E1;");
     auto *tools = new QHBoxLayout(miniToolbar_);
     tools->setContentsMargins(3, 0, 3, 0);
     tools->setSpacing(4);
@@ -268,13 +268,13 @@ void PartsListWidget::setupEmptyState() {
         auto *b = new QPushButton(labels[i], emptyState_);
         b->setObjectName(QString("emptyAddBtn%1").arg(i));
         b->setIcon(makeAddEntryIcon(i));
-        b->setIconSize(QSize(20, 20));
-        b->setFixedHeight(30);
+        b->setIconSize(QSize(22, 22));
+        b->setFixedHeight(35);
         b->setCursor(Qt::PointingHandCursor);
         b->setStyleSheet(
-            "QPushButton {background:#fafafa;border:1px solid #b5b5b5;color:#1e293b;"
-            "font:12px 'Segoe UI';text-align:left;padding-left:10px;} "
-            "QPushButton:hover {background:#e6f0fa;border-color:#1d5bbf;}");
+            "QPushButton {background:#FFFFFF;border:1px solid #CBD5E1;border-radius:5px;color:#0F172A;"
+            "font:500 12px 'Segoe UI';text-align:left;padding-left:12px;} "
+            "QPushButton:hover {background:#EFF6FF;border-color:#2563EB;color:#1D4ED8;}");
         if (i == 0)
             connect(b, &QPushButton::clicked, this, &PartsListWidget::addFromFileRequested);
         else if (i == 1)
@@ -329,18 +329,13 @@ void PartsListWidget::setupHasPartsState() {
     checkLayout->addStretch();
     layout->addWidget(checksRow_);
     auto *contextScroll = new QScrollArea(partsContainer_);
+    contextScroll_ = contextScroll;
     contextScroll->setObjectName("currentContext");
     contextScroll->setWidgetResizable(true);
-    contextScroll->setVerticalScrollBar(new ContextScrollBar(contextScroll));
     contextScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     contextScroll->setStyleSheet(
-        "QScrollArea {border:1px solid #bbb;background:#fafafa;} QScrollBar:vertical "
-        "{width:16px;background:#fafafa;margin:18px 3px 17px 4px;} QScrollBar::handle:vertical "
-        "{background:#8b8b8b;min-height:30px;border-radius:4px;} "
-        "QScrollBar::add-line:vertical {height:17px;subcontrol-position:bottom;subcontrol-origin:margin;background:#fafafa;border:0;} "
-        "QScrollBar::sub-line:vertical {height:17px;subcontrol-position:top;subcontrol-origin:margin;background:#fafafa;border:0;} "
-        "QScrollBar::up-arrow:vertical,QScrollBar::down-arrow:vertical {width:8px;height:4px;} "
-        "QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical {background:transparent;}");
+        "QScrollArea {border:1px solid #CBD5E1;border-radius:4px;background:#FFFFFF;} "
+        + globalIndustrialScrollbarAndTooltipQss());
     context_ = new LayerContextWidget(contextScroll);
     connect(context_, &LayerContextWidget::exportCurrentRequested,
             this, &PartsListWidget::exportCurrentResultRequested);
@@ -361,6 +356,11 @@ void PartsListWidget::showEmptyState() {
     if (checksRow_) checksRow_->hide();
     activeIndex_ = -1;
     summary_->setText("0 types · demand and stock repeats are separate.");
+    if (contextScroll_) {
+        contextScroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        contextScroll_->setMaximumHeight(58);
+        contextScroll_->setStyleSheet("QScrollArea {border:1px dashed #CBD5E1;border-radius:4px;background:#F8FAFC;}");
+    }
     context_->setContext(LayerProject{},LayerWorkspace{},false);
 }
 void PartsListWidget::showHasPartsState() {
@@ -369,6 +369,13 @@ void PartsListWidget::showHasPartsState() {
     scrollArea_->show();
     summary_->show();
     if (checksRow_) checksRow_->show();
+    if (contextScroll_) {
+        contextScroll_->setMaximumHeight(QWIDGETSIZE_MAX);
+        contextScroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        contextScroll_->setStyleSheet(
+            "QScrollArea {border:1px solid #CBD5E1;border-radius:4px;background:#FFFFFF;} "
+            + globalIndustrialScrollbarAndTooltipQss());
+    }
 }
 void PartsListWidget::resetRows() {
     items_.clear();
@@ -658,6 +665,20 @@ void PartsListWidget::setReviewPresentation(bool resultContext) {
 }
 void PartsListWidget::updateHeader(const TubeDocument &) { updatePartCount(); }
 void PartsListWidget::setLayerContext(const LayerProject& p,const LayerWorkspace& w, bool camGeometryCurrent) {
+    if (contextScroll_ && !reviewPresentation_) {
+        const bool emptyAll = p.parts.empty() && p.results.empty() && items_.isEmpty();
+        if (emptyAll) {
+            contextScroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+            contextScroll_->setMaximumHeight(44);
+            contextScroll_->setStyleSheet("QScrollArea {border:1px dashed #CBD5E1;border-radius:4px;background:#F8FAFC;}");
+        } else {
+            contextScroll_->setMaximumHeight(QWIDGETSIZE_MAX);
+            contextScroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+            contextScroll_->setStyleSheet(
+                "QScrollArea {border:1px solid #CBD5E1;border-radius:4px;background:#FFFFFF;} "
+                + globalIndustrialScrollbarAndTooltipQss());
+        }
+    }
     context_->setContext(p, w, reviewPresentation_, camGeometryCurrent);
     if(!reviewPresentation_) {
         const auto placedByPart = computePlacedDemandMap(p);
@@ -795,6 +816,18 @@ void PartsListWidget::deleteActivePart() {
     if (activeIndex_ < 0 || activeIndex_ >= items_.size())
         return;
     emit deletePartRequested(activeIndex_);
+}
+
+void PartsListWidget::applyLanguage(UiLanguage lang) {
+    if (auto *h = findChild<QLabel *>(QStringLiteral("emptyPartsHeading"))) {
+        h->setText(trHmi(lang, "empty_heading"));
+    }
+    static const char *const kAddKeys[7] = {"add_0", "add_1", "add_2", "add_3", "add_4", "add_5", "add_6"};
+    for (int i = 0; i < 7; ++i) {
+        if (auto *b = findChild<QPushButton *>(QStringLiteral("emptyAddBtn%1").arg(i))) {
+            b->setText(trHmi(lang, kAddKeys[i]));
+        }
+    }
 }
 
 // Task 5.4: Set error state for a part (red text)

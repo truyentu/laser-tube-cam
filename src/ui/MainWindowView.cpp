@@ -51,9 +51,62 @@ void MainWindow::setupViewTools() {
     connect(ribbonToolbar_->action("display-adapt"),&QAction::triggered,viewer_,&TubeViewerWidget::fitAll);
     for(const auto& id:{"normals","processing","unclosed","lead","layout","section","travel"})
         connect(ribbonToolbar_->action("display-"+QString(id)),&QAction::toggled,this,[this,id](bool on){viewer_->setViewOverlay(id,on);});
+    connect(viewer_, &TubeViewerWidget::rapidOverlayToggled, this, [this](bool on) {
+        if (auto *act = ribbonToolbar_->action("display-travel")) {
+            const QSignalBlocker blk(act);
+            act->setChecked(on);
+        }
+    });
+    const auto syncRibbonPresetChecks = [this](ViewportBgPreset preset) {
+        const std::pair<const char *, ViewportBgPreset> items[4]{
+            {"vp-bg-ice-steel",        ViewportBgPreset::IceSteelLight},
+            {"vp-bg-horizon",          ViewportBgPreset::SteelHorizon},
+            {"vp-bg-slate",            ViewportBgPreset::SoftSlate},
+            {"viewport-classic-black", ViewportBgPreset::ClassicBlack},
+        };
+        for (const auto &[id, p] : items) {
+            if (auto *act = ribbonToolbar_->action(QString::fromLatin1(id))) {
+                const QSignalBlocker blk(act);
+                act->setChecked(p == preset);
+            }
+        }
+    };
+    connect(viewer_, &TubeViewerWidget::viewportPresetChanged, this,
+            [this, syncRibbonPresetChecks](ViewportBgPreset preset, bool isLight) {
+                syncRibbonPresetChecks(preset);
+                applyViewportChromeStyle(isLight);
+            });
+    for (const auto &[id, preset] : {
+             std::make_pair("vp-bg-ice-steel", ViewportBgPreset::IceSteelLight),
+             std::make_pair("vp-bg-horizon",   ViewportBgPreset::SteelHorizon),
+             std::make_pair("vp-bg-slate",     ViewportBgPreset::SoftSlate)}) {
+        if (auto *act = ribbonToolbar_->action(QString::fromLatin1(id))) {
+            connect(act, &QAction::triggered, this, [this, preset] {
+                viewer_->setViewportBgPreset(preset);
+            });
+        }
+    }
+    if (auto *classicAct = ribbonToolbar_->action("viewport-classic-black")) {
+        connect(classicAct, &QAction::toggled, this, [this](bool classicBlack) {
+            viewer_->setViewportGradientEnabled(!classicBlack);
+        });
+    }
+    if (auto *chuckAct = ribbonToolbar_->action("display-chuck")) {
+        connect(chuckAct, &QAction::toggled, viewer_, &TubeViewerWidget::setShowChuckDeadZone);
+        connect(viewer_, &TubeViewerWidget::chuckDisplayToggled, this, [chuckAct](bool on) {
+            const QSignalBlocker blk(chuckAct);
+            chuckAct->setChecked(on);
+        });
+    }
+    if (auto *enAct = ribbonToolbar_->action("language-en")) {
+        connect(enAct, &QAction::triggered, this, [this] { applyUiLanguage(UiLanguage::English); });
+    }
+    if (auto *viAct = ribbonToolbar_->action("language-vi")) {
+        connect(viAct, &QAction::triggered, this, [this] { applyUiLanguage(UiLanguage::Vietnamese); });
+    }
     for(const auto& theme:{"light","dark"})connect(ribbonToolbar_->action("theme-"+QString(theme)),&QAction::triggered,this,[this,theme]{
         const bool dark=QString(theme)=="dark";
-        viewer_->setBackgroundColor(dark?QColor("#101820"):QColor(Qt::black));
+        viewer_->setViewportBgPreset(dark ? ViewportBgPreset::SteelHorizon : ViewportBgPreset::IceSteelLight);
         shell_->setStyleSheet(dark?"QWidget#camShell {background:#273341;color:#f1f1f1;}":"QWidget#camShell {background:#ededed;}");
         setProperty("viewTheme",dark?"dark":"light");
         // Keep the original light styles byte-for-byte when returning from the

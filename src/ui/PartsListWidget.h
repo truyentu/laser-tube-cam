@@ -11,6 +11,7 @@
 #include <core/tube_profile.h>
 #include <QPixmap>
 #include <core/project_layers.h>
+#include "IndustrialHmiTheme.h"
 
 namespace ltc {
 
@@ -28,6 +29,7 @@ public:
     void clearParts();
     void setReviewPresentation(bool resultContext);
     void setLayerContext(const LayerProject&,const LayerWorkspace&, bool camGeometryCurrent = false);
+    void applyLanguage(UiLanguage lang);
     QStringList checkedPartIds() const;
 
     // Task 5.1: Sort methods
@@ -96,6 +98,7 @@ private:
     // Has-parts state
     QWidget* partsContainer_ = nullptr;
     QScrollArea* scrollArea_ = nullptr;
+    QScrollArea* contextScroll_ = nullptr;
     QWidget* checksRow_ = nullptr;
     QWidget* addSection_ = nullptr;  // Bottom buttons (Select/Sort/Hide nested)
     QLabel* partCountLabel_ = nullptr;  // Task 1.3: Part count header
