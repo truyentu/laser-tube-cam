@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-12T22:26:59.231995+00:00",
+  "scope": "Plan21 result-owned viewport; regional UI and scoped desktop QA; not full V1 or OEM engine acceptance",
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r32.exe",
+    "sha256": "4961939120141498e699b5a416ce8c7cce1bbb5cd483cb107a34823936e4b8cc"
+  },
+  "configuration": "windows-cam Debug; machine mode OFF",
+  "contract": {
+    "path": "docs/plans/qt-cam/21-result-viewport.md",
+    "sha256": "78c0f83fd261fc8cb05a9b6de9583cfb15a3febbe85788ce23cd40303b8c5d8b"
+  },
+  "source_study": {
+    "path": "docs/reviews/qt-result-r32/SOURCE.md",
+    "sha256": "e5eb7b8f8d4f3c70893833f522aeb22eec406ee373f7df4ce990fbd45c3e9e0a"
+  },
+  "source_files": [
+    {
+      "path": "src/core/result_scene.h",
+      "sha256": "edf95a742301740f41908980172d6add5c84827b2393ff717308d93e409b84a9"
+    },
+    {
+      "path": "src/core/result_scene.cpp",
+      "sha256": "5356b92e196972b4634f8fc36b9af4be70b4d35227d5f8594debf8c69b1bd848"
+    },
+    {
+      "path": "src/core/CMakeLists.txt",
+      "sha256": "7647bb1c33c64b21b19707fe05dde1d1046d043d26d5314ee03a1dd1f2336509"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "sha256": "3fe14aaa05eab8d6ab08240815775c765b60874c591656177fb26977e54b9e59"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "82b79ca8ddad4bc5ff4edfbdb0e6434dcb1169d3b0d528a43edc05d7a3714fed"
+    },
+    {
+      "path": "src/ui/MainWindow.h",
+      "sha256": "cc46fbe8c752b490016826021b08c5c3e6724a6b06c0caa6271c8636174aae57"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "0ebafa4f2c5df89463c999efc36ab16743554b167283ffeae4241edccbdac5d5"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "7a9c982aa6739783739cf46755ff77379f454bab2fa44e2281966d133e268882"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "a672078c7da08d683adda571c748cedf01bdbe072721c943b09657bbf8e678f9"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "7cbcb6acd9a6ec922f20613d7c50c285e6ef520c62e234282089203905d5ec52"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "5af21488e3e5db7038e11905538de08456a7e0fe63b9009e8e3c404fe0263e0f"
+    }
+  ],
+  "selected_baselines": [
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+    }
+  ],
+  "opened_references": [
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/manual-placed.png",
+      "sha256": "5c6bfa9e086b26f28852eb34039ee09fb5525fd4ca1fbc1047ce2902c871c204"
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/placement-menu.png",
+      "sha256": "4a98d61f53d2efa12cb270708549bd3bb86591e6ba208e2417a15b693385d95d"
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+      "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+    }
+  ],
+  "build": {
+    "exit_code": 0,
+    "log": {
+      "path": "debug_output/result-r32-opaque-build.log",
+      "sha256": "d374b39d7c9e15134205d593063bce3fd4ef98966e3c08f3269ba9965d33172b"
+    }
+  },
+  "ctest": {
+    "passed": 250,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "debug_output/result-r32-opaque-ctest.log",
+      "sha256": "68458e8e348dc0a50ae4d0b12ba032b268e85a919a07062c2a5cde8d00a25708"
+    }
+  },
+  "helper_policy": {
+    "passed": 43,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "debug_output/result-r32-accepted-helper.log",
+      "sha256": "37c006627a4a59c79046a29f0f8618fb8cc2666e010a1ab30a1d5e1c6c8e80d1"
+    }
+  },
+  "baseline_integrity": {
+    "status": "PASS",
+    "count": 10,
+    "receipt": {
+      "path": "debug_output/result-r32-final-baselines.json",
+      "sha256": "2bb46248d17f311dac963bfd66057bfc301b37f7394df06cd99c8c6ca9bde330"
+    }
+  },
+  "normalized_captures": [
+    {
+      "state": "scene-mixed",
+      "pid": 748,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-mixed/RUN.json",
+        "sha256": "e370b706614838fe1151973f58acdca66bea8e4815058e42d94a73c54dec6cc9"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-mixed/layout.json",
+        "sha256": "05d13fe199d35284bb2bf4583c1807d4b9d7295a09783b876ae471c3a9a54fbf"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-mixed/SHELL-CHECKS.json",
+        "sha256": "95438c8fcb901c45b8cbbd7e4256663af001baffde9e96e62dfd7d71eb719565"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-mixed/client.png",
+          "sha256": "1b759946014ea066bf5c081d49221627f9a35468ab98341ecc270f0e51e9e54d"
+        }
+      ]
+    },
+    {
+      "state": "scene-empty",
+      "pid": 18700,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-empty/RUN.json",
+        "sha256": "1159ca8cc490c934ac5b24b6043447c47c6980ea103eaebfacb236d0d967031e"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-empty/layout.json",
+        "sha256": "4a6fc245575a7ad9aaade573ea190ad6a42709d9e96f4380847faa44450f801e"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-empty/SHELL-CHECKS.json",
+        "sha256": "dffbeeb0b895db42c4bd6dcf1f46323ef30bbb35ea81df5e0181bbb7bdae968b"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-empty/client.png",
+          "sha256": "65dff7de372c4c7e0bbb331cbce0c37c10b6659a0a11a6a1505e02b31ca1021f"
+        }
+      ]
+    },
+    {
+      "state": "scene-menu",
+      "pid": 17356,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-menu/RUN.json",
+        "sha256": "cbdc35efbce7e82a0f1823c33d0ee808fbfe80b376e92bc9881cba37eeb819a3"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-menu/layout.json",
+        "sha256": "fb16761323846298308060c3e1f82652f88795deddace541ff0ad0c65812bfcb"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-menu/SHELL-CHECKS.json",
+        "sha256": "bb27298102aa7bc88e52738760c156e2bbe45d92d75b00e79cfa87f4d8b76179"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-menu/client.png",
+          "sha256": "322e5373332ca7a78d1dbaafd50673332e043cc930498abe0eea319549eed706"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-menu/placementMenuDialog.png",
+          "sha256": "f664893492c886f8f5d6aaacce9a0ee3c455d01403c2057246e48f4cc7a68312"
+        }
+      ]
+    },
+    {
+      "state": "scene-moved",
+      "pid": 19848,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-moved/RUN.json",
+        "sha256": "eddbaba695bf10529e59a25cea66c6af830d6998bde902b53b5eb5a9cdb13dd7"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-moved/layout.json",
+        "sha256": "8b55b7f0c6ac7f635aef12b53df2f35fb3b8a08b81091ddb0f3390602d1ca1c9"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-moved/SHELL-CHECKS.json",
+        "sha256": "0f4963810d2db60a4e88d1c463a42b39ee489bbdb2876181c6cb28e5e67128b0"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-moved/client.png",
+          "sha256": "0de0e9b9e90904654e2bec7bfe50d7cb449b0910bc4bdb1a545615077a60c3f0"
+        }
+      ]
+    },
+    {
+      "state": "scene-removed",
+      "pid": 772,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-removed/RUN.json",
+        "sha256": "c2bc509cafa98c1d38cebd7d1130f98af56458b38a735979d40e5bbfdd827f60"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-removed/layout.json",
+        "sha256": "d360572560a6729b54765a51fa80426c467cb82d105bff74827faa2d29b92b14"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-removed/SHELL-CHECKS.json",
+        "sha256": "9657b5cc72c058e30a8d4c13dfcc528e0c55563dd292fbf37ce0a451a47dcc83"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-removed/client.png",
+          "sha256": "e97d4d7ec0f7e9f9670a128065b00002d93599a15e905cfe9364bb3ee79d2d19"
+        }
+      ]
+    },
+    {
+      "state": "scene-stale",
+      "pid": 15028,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-stale/RUN.json",
+        "sha256": "e490a38a54b2bbb4ada759b8d8696261f19964047aac45b33c0c2d01f835ee11"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-stale/layout.json",
+        "sha256": "d86650bef4a370aa13be04da8889f72d055339825d10e7c70cb7eb9b0fee7ea9"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-stale/SHELL-CHECKS.json",
+        "sha256": "47a8f970cc4e0120dc8cbfb126751bf7df946b5f027887fb9ff45f26510492a2"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-stale/client.png",
+          "sha256": "855c1fdd771dfd2b993cf8008fdaeed0d256038836a75110ac6c559852e86e17"
+        }
+      ]
+    },
+    {
+      "state": "scene-source",
+      "pid": 9828,
+      "exit_code": 0,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-source/RUN.json",
+        "sha256": "4d20a64ec380c9a16a794103fb52f9fffc8b54d9da5123e50ab5f6d6a214fdeb"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-source/layout.json",
+        "sha256": "38b557836a4676c4260a704f1074f6e25119ad077ada5e64f99aa4919d2b8073"
+      },
+      "shell": {
+        "path": "debug_output/qt-workspace-r02/r32-opaque-source/SHELL-CHECKS.json",
+        "sha256": "0b76ba32a65c91f3b88bbb129ceb46486036add85201daa7ec0c16a907f39706"
+      },
+      "viewed_images": [
+        {
+          "path": "debug_output/qt-workspace-r02/r32-opaque-source/client.png",
+          "sha256": "9a9e3975c62e38449823e4a197aec0ba537a790678691f66189f346b222849ed"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "path": "debug_output/r32-comparisons/result.png",
+      "sha256": "f275c66a23349f30afc1c3e3652577866adaa1a1f750e0008b3317ef8f34833e"
+    },
+    {
+      "path": "debug_output/r32-comparisons/placement-menu.png",
+      "sha256": "0664ca1a7ef2ec587290b28a641cce074d93e6f8e6a460f71fb94d6388b64b26"
+    }
+  ],
+  "desktop": {
+    "executable_sha256": "4961939120141498e699b5a416ce8c7cce1bbb5cd483cb107a34823936e4b8cc",
+    "pid": 11960,
+    "method": "Authorized exact-app Pillow/GDI capture/input; native launch and keyboard",
+    "image_count": 30,
+    "guarded_click_receipts": [
+      {
+        "path": "debug_output/r32-desktop-final/01-main.png.json.action.json",
+        "sha256": "722daa6fe984b3cce07acffaa4a977927975ddecd332a4adb438b332fcd55091"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/02-add.png.json.action.json",
+        "sha256": "5afd3bc201f84bafe9d53954cdd7b4a968fd6646b5febbd78bd3f4e90b5d86cf"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/03-chooser.png.json.action.json",
+        "sha256": "340b637002ae1509628a6ad737c9c889beaa5242e390140ca55bf886f177fb0a"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/04-diameter.png.json.action.json",
+        "sha256": "6249698a86eb10191e6df49d37435d31c7d142d82d19dad0e6178688e045ca13"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/05-parameters.png.json.action.json",
+        "sha256": "0ea5e696cc12ab63aab2702dfd17e4123f611ff12b2c84bf5299600ff24364a3"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/06-created.png.json.action.json",
+        "sha256": "4da00572587c55cb17089e9e8e4f24ed011fe08dfb6b234f0e602572e00a901b"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/07-add-second.png.json.action.json",
+        "sha256": "ec21fa7d7a4b55c158fcc9fdac8902d4dc9600c4153f7e69c3302e47b355ae85"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/08-chooser-second.png.json.action.json",
+        "sha256": "022dc49d7836a77afedd8c7621f840682d730ba06492bc999d0b683c103ccabc"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/09-diameter-second.png.json.action.json",
+        "sha256": "d8fee20cf9b7f03b757a7032f3ee1ea32c124678d25f7335cb91f90cff8d3fe8"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/10-parameters-second.png.json.action.json",
+        "sha256": "c11ce78ba80ebd5cd119e3a365565903216bc2ee07bc29f0b5be47a22ec22702"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/13-length-200.png.json.action.json",
+        "sha256": "47898a3673f02c544b6644bff7f32eb2b2e6b0cca51ed0bcc899701715dffa8d"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/14-second-created.png.json.action.json",
+        "sha256": "d49578d6855542184ae00839f02414ebcd3fc27bb01366935c5f58199a94bdd1"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/15-nest.png.json.action.json",
+        "sha256": "a462955b39ede6123d83da4afc749444fa758d6bb852a3c5fc4880e778b33314"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/16-auto-result.png.json.action.json",
+        "sha256": "76389ac7109a96a716f666aded01b200e765464d1905a3d3649435fcaedbc598"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/17-current-result.png.json.action.json",
+        "sha256": "5c596f4f9175c30e7c188e15bcf4d5bd895f5f348a8bfb232860e37c82b58402"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/18-locked.png.json.action.json",
+        "sha256": "90dd10deb4bd215d73ebf51a51d292c74f00102a5dfbb69e0a7f1a385d2198c0"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/19-body2-menu.png.json.action.json",
+        "sha256": "2f6c0ff185fcfcaf4f527b0f54d2d07b88b4c472e5bbdadb5de460f97a3754d4"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/20-close-no-op.png.json.action.json",
+        "sha256": "7d723948ad4c72edb41767347335c28f2b1b7a118b7bd085dbe31463e1ed6568"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/21-menu-reopen.png.json.action.json",
+        "sha256": "ec02e3b9c99cbb53ea06e01a8181eb5c0605da48887e62c376b9fb2763057457"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/22-locked-moved.png.json.action.json",
+        "sha256": "5b45040ff707e5102774def295e3ecdbe7b7e26f197978c334cb3c32d3e92c9e"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/23-first-menu.png.json.action.json",
+        "sha256": "eb7d2df0ab89c9a1d47a5cb78e57b3329ce10fb1e951cf15d2358405de41d10a"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/24-locked-removed.png.json.action.json",
+        "sha256": "eafc2252a64924aeafb2b4b6f93598865ea4698c9e1a84602c4638e8f183a4bc"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/25-source-switch.png.json.action.json",
+        "sha256": "066366dd27ee07705a152da7b430858bf2f8d6f3e3a5e34d21c32faf20629a1e"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/26-result-return.png.json.action.json",
+        "sha256": "4ac8eb609b3515185f529b01ba665757563c36c9ab1c7a3acc6259ec24e1bd4b"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/29-stale.png.json.action.json",
+        "sha256": "bf3939aced20f666d2d8a89364f82a833e2160bf99640850b1c603b8509b36a9"
+      }
+    ],
+    "viewed_images": [
+      {
+        "path": "debug_output/r32-desktop-final/01-main.png",
+        "sha256": "5ce0e37b9c79bc4b8e510902364f40cefbcc7b1e6894b773c23f2714caad5324"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/02-add.png",
+        "sha256": "07677846f16ef73aa2bdffa215e0b74dc7323c8efb3e70273b61c508caf8e3e0"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/03-chooser.png",
+        "sha256": "30bfd0b9168179638dd99f62c2d847a13571655f1e68feccc05ad0e5f8c7d2c1"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/04-diameter.png",
+        "sha256": "4a3030f4ced2b8f452f44b902e653fbefab741c96faaffc56f177e174a2c7028"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/05-parameters.png",
+        "sha256": "dda34f128b5220639a23aec0899950c4b1da254ea7748a1668854fe48e9b1453"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/06-created.png",
+        "sha256": "f47c217b94c378878195fb14778c6882c48aa85026962753f48f04f5283ba7d9"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/07-add-second.png",
+        "sha256": "07677846f16ef73aa2bdffa215e0b74dc7323c8efb3e70273b61c508caf8e3e0"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/08-chooser-second.png",
+        "sha256": "30bfd0b9168179638dd99f62c2d847a13571655f1e68feccc05ad0e5f8c7d2c1"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/09-diameter-second.png",
+        "sha256": "4a3030f4ced2b8f452f44b902e653fbefab741c96faaffc56f177e174a2c7028"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/10-parameters-second.png",
+        "sha256": "dda34f128b5220639a23aec0899950c4b1da254ea7748a1668854fe48e9b1453"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/11-length-focus.png",
+        "sha256": "43d225bca080d60e8cbb80a4382709faff6d83504a60a869f489865220d4b699"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/12-length-selected.png",
+        "sha256": "747b4000b1d91c5dbb44e7523c69374541e160611b77bf981dfc37aa7c58fc75"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/13-length-200.png",
+        "sha256": "eab165e36315723bcd3547fc87961279da5f35188f99c9199f7d0ec3a6f35dca"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/14-second-created.png",
+        "sha256": "7b57caf0920af5f3793e6c187a93d85c38d761ef634a8cda167ec0e578a431e8"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/15-nest.png",
+        "sha256": "b80226312a5903d6606ad0418a8a15ce35897036baec8b0ae314c29271d1338a"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/16-auto-result.png",
+        "sha256": "9d20b986d1abd5759e1e9a039c7c63f98e6c7f76bf92903904d7dd07a51154c4"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/17-current-result.png",
+        "sha256": "1424225d792cfd0bdc14692735dcce3b1acbd989dbb2a14363f6fdb41d556818"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/18-locked.png",
+        "sha256": "eda3a20857d335f579092d9703e01ab4f8962a5efb57bd1b07033762e47108a5"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/19-body2-menu.png",
+        "sha256": "4015bd8225e1873d76efbf05791babc8c0399311be067bf6b56d0bd0a914fce8"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/20-close-no-op.png",
+        "sha256": "1ed5fa0030face88fe18de5f61c59fe4b530b9868934663f3cec3f8cfb4685c6"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/21-menu-reopen.png",
+        "sha256": "4015bd8225e1873d76efbf05791babc8c0399311be067bf6b56d0bd0a914fce8"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/22-locked-moved.png",
+        "sha256": "f97c8710b73ff1b423864daa2b465dc00861b1a719f6b31089d93a4712540b0c"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/23-first-menu.png",
+        "sha256": "521216ee26a84d776431b49d96033dae681a45b843d97d279bfe52736dcff31c"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/24-locked-removed.png",
+        "sha256": "4655a802d5859d2e1c877f905da2ac1a2250febffee6ab61f37b777185d88744"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/25-source-switch.png",
+        "sha256": "6af81cabb0ef4b2e59d8c8afec3aea97711fbe99d1c225c5e56a2f1647a53e8c"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/26-result-return.png",
+        "sha256": "2c9486298d8350d51bb769f5f6133fd03a2ee5de5e4073b2e6f5bca1e9e45211"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/27-demand-focus.png",
+        "sha256": "8cd0d164df2a1f1418b4776f6196c9721ada722bdb63f010acd1b1e051cee5bf"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/28-demand-selected.png",
+        "sha256": "2c8df2b77fa7b06c9970e0e7c637a4d1d012c92754affbc9499b86483231c30c"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/29-stale.png",
+        "sha256": "4da2d20a9724f649fa500f60c194c83641728a1b956c51dc5a5b0b32813ae993"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/30-stale-disabled.png",
+        "sha256": "4da2d20a9724f649fa500f60c194c83641728a1b956c51dc5a5b0b32813ae993"
+      }
+    ],
+    "sidecars": [
+      {
+        "path": "debug_output/r32-desktop-final/01-main.png.json",
+        "sha256": "5d292246021dde52ca0fca7744ed30f7a4864476742b1ca4aba71ee835be4ab2"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/02-add.png.json",
+        "sha256": "48008825aee015c8bceedc0c4bcd81fd61597cccd7c5431492a48e47b6852a87"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/03-chooser.png.json",
+        "sha256": "46b45751a325d918d350d127954a010486936571383c334cb37ef9fc8fc4fdf5"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/04-diameter.png.json",
+        "sha256": "002184f351d9ee88a529c828eafb11b102d42f60c694f86bd4a13e1286940596"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/05-parameters.png.json",
+        "sha256": "2be99234f417707caf890c3998541698a65636ce5847e092566afedfe1718fc5"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/06-created.png.json",
+        "sha256": "026763ec769a3ca12960a1f1b9c7a17c489ba9a0a4690084ba64d6f68bc018f3"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/07-add-second.png.json",
+        "sha256": "96db70e01e88d92ec1cf11d7cba2bc170d9bf14daadf129eb57b0a4d8ad7c255"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/08-chooser-second.png.json",
+        "sha256": "65b9c6b4927520f7e9eb5e5e80fad6230d2c4d82a5993499740582d05b62e2e4"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/09-diameter-second.png.json",
+        "sha256": "83317cfe1a86c64e943c0d16609a6f4849967a9636b14abe422ca3583fb7f7d4"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/10-parameters-second.png.json",
+        "sha256": "7e33f0425d34343408b03618f844ff15aa43182a934202ad70478448af79efd8"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/11-length-focus.png.json",
+        "sha256": "84c88856c33cd911762a56dee6ed3258153501b38f9d216c81dfa8a7c1cf1c73"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/12-length-selected.png.json",
+        "sha256": "4bfec774bc34cd999ab05af844e8ddcc34814f81a893d30589ba9435fa6ca485"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/13-length-200.png.json",
+        "sha256": "c0835fa2942ed70d2dede25f0dbad3d570229d43ed1617fd6fde434b5a27396f"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/14-second-created.png.json",
+        "sha256": "036c62c3cb516d6bb2930942fc505f13488990d6dfeecbcd854ac5d94632079a"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/15-nest.png.json",
+        "sha256": "3a65a869235ac49bbb48a5498c5c1e1024198be696543fe54adcf1bca9c5aabb"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/16-auto-result.png.json",
+        "sha256": "6ce6086fb3e643f39028506b8c6e30d7e927e987027f8c26996d2ce4eabb1061"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/17-current-result.png.json",
+        "sha256": "3d46883e8a56ea93c16dc3c6807bedcae3e5a3b9da3feb2233a98c77c377668f"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/18-locked.png.json",
+        "sha256": "af72b9bc8f795a0fd98704ca5c0f8cd69f5231f126db9bba40bed59ab7f3a162"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/19-body2-menu.png.json",
+        "sha256": "f0af1ba71f57a6e4e554b6720187986ccd3124eb7ca5befbbb57d67a5508c77f"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/20-close-no-op.png.json",
+        "sha256": "405b6bcee1f824d60bf4a656f990c7562637fd31a389b4ca65924a98205cacf2"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/21-menu-reopen.png.json",
+        "sha256": "d9129400beec24c231b6b5736acf7a7ab1fc244829c8147d462cf2a80ffe5a6b"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/22-locked-moved.png.json",
+        "sha256": "f2cba2327d360412bf7652b8edb1c56cdba3d944d1ea820968b5445b93feac83"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/23-first-menu.png.json",
+        "sha256": "255ea157bdb17913ea8729c16bbb606a5a6ea45fc68080bafb0dcffc9b88eee3"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/24-locked-removed.png.json",
+        "sha256": "c7a9cdf121c1897a95272fe53a18f661d0856d232aa9b52824be450b75a7daa2"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/25-source-switch.png.json",
+        "sha256": "71129b1894b83d738817a22c448fccf0c9ddd9dde1f7d2e07d048d056f945160"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/26-result-return.png.json",
+        "sha256": "9961212f3d92826bb216defd99e8749ad1e838f78b2eb00f4eeb601397c59b4a"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/27-demand-focus.png.json",
+        "sha256": "7426c3a934a6a796363f735a66390ce43edc4570f718452a364be8ec57b4212e"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/28-demand-selected.png.json",
+        "sha256": "e003bbc0656cb96283ac66f212bef5d07d46f97f6e7d39c4be0c8daf84c61964"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/29-stale.png.json",
+        "sha256": "a764924823694c599302b85ea048e332839f70ef3fb4db2b79de923ae700bafc"
+      },
+      {
+        "path": "debug_output/r32-desktop-final/30-stale-disabled.png.json",
+        "sha256": "89e71608314a2eab14959896a6c34baa9f6c78a9986e6e918cf2b2ecd2b6dc8a"
+      }
+    ],
+    "native_text_key_actions": [
+      "Ctrl+A then literal 200 in observed Tube length",
+      "Ctrl+A then literal 2 in observed Requested"
+    ],
+    "native_capture": "NOT_RETESTED / UNVERIFIED; no repair claim",
+    "window_bounds": [
+      -8,
+      -8,
+      1374,
+      736
+    ],
+    "image_size": [
+      1382,
+      744
+    ],
+    "client_dpi": "Not independently measured; normalized evidence kept separate"
+  },
+  "process_lifetime": {
+    "agent_pids": [
+      18336,
+      11960
+    ],
+    "close_method": "Native Alt+F4 on freshly observed main windows",
+    "verified_absent": true,
+    "final_qt_inventory": [],
+    "tubeKit_user_app": "Kept open, no input during this QA; native inventory confirmed EmpowerTubekit"
+  },
+  "repaint_fix": {
+    "cause": "Alpha QLabel background retains previous caption on native OCCT surface",
+    "change": "Opaque black background only; no font/layout tuning",
+    "before_run": "debug_output/r32-desktop",
+    "superseded_sha256": "058761cde297178517fdb1cad60ca5ac6417006fa603c3ed0f5fdc2b1e88cc6e",
+    "before_pngs_opened": 30,
+    "final_verified_frames": [
+      17,
+      24,
+      25,
+      26,
+      29,
+      30
+    ]
+  },
+  "acceptance": {
+    "behavior": "VERIFIED_IN_BOUNDED_SCOPE",
+    "regional_ui": "VERIFIED",
+    "full_workspace": "CONTEXT_MISMATCH",
+    "font_equivalent_icons": "ACCEPTED_COSMETIC",
+    "production_engine_full_v1": "OPEN"
+  }
+}

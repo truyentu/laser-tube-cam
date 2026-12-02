@@ -2,6 +2,11 @@
 #include <ordering/OrderingStage.h>
 #include <core/cut_feature.h>
 #include <core/toolpath.h>
+#include <ordering/ResultOrderOptimizer.h>
+#include <core/cam_surface.h>
+#include <core/result_workflow.h>
+#include <algorithm>
+#include <limits>
 #include <cmath>
 
 #ifndef M_PI
@@ -9,6 +14,124 @@
 #endif
 
 using namespace ltc;
+
+namespace {
+TubeDocument wave2bSortFixture(ProfileType type=ProfileType::Square) {
+    TubeDocument d;LibraryPart source;source.id="part";
+    auto &p=source.profile;p.type=type;p.outerRadius=25;p.width=80;p.height=40;p.wallThickness=2;p.webThickness=2;p.length=200;
+    if(type==ProfileType::Square)p.height=80;
+    if(type==ProfileType::Stadium)p.cornerRadius=20;
+    const auto cp=camProfileFor(p);const auto perimeter=camProfilePerimeter(cp).value();
+    std::vector<std::optional<CamFace>> faces={CamFace::Top,CamFace::Right,CamFace::Bottom,CamFace::Left};
+    if(type==ProfileType::Angle)faces={CamFace::Left,CamFace::Bottom};
+    if(type==ProfileType::Channel)faces={CamFace::Left,CamFace::Top,CamFace::Right};
+    if(type==ProfileType::HBeam)faces={CamFace::Top,CamFace::Web,CamFace::Bottom};
+    if(type==ProfileType::Round||type==ProfileType::Ellipse||type==ProfileType::Stadium)faces={{},{},{},{}};
+    LayerPart binding;binding.id=source.id;binding.sectionKey="section";
+    const auto add=[&](int id,double x,std::size_t face,ContourKind kind,int parent=-1,CutoffEnd end=CutoffEnd::Unknown){
+        double s=perimeter*(face+.2)/faces.size();
+        if(cp.kind==CamProfileKind::Angle||cp.kind==CamProfileKind::Channel||cp.kind==CamProfileKind::HBeam) {
+            const auto interval=camOpenFaceInterval(cp,*faces[face]);s=(interval->first+interval->second)/2;
+        } else if(faces[face]) {
+            const double bounds[]={0,p.width,p.width+p.height,2*p.width+p.height,perimeter};
+            const auto idx=static_cast<int>(*faces[face]);s=(bounds[idx]+bounds[idx+1])/2;
+        }
+        const auto value=evaluateCamSurface(cp,{x,s},faces[face]).value();
+        CutFeature f;f.id=id;f.type=kind==ContourKind::Mark?FeatureType::Engrave:kind==ContourKind::Cutoff?FeatureType::StraightEndCut:FeatureType::CircularHole;
+        f.parentId=parent;f.boundary3D.points={value.position,value.position,value.position};f.axialPosition=x;
+        source.features.features.push_back(f);
+        binding.contours.push_back({std::to_string(id),kind,kind==ContourKind::Mark?layerId(8):layerId(1),true,true,end});
+    };
+    add(1,170,0,ContourKind::Mark);add(2,30,0,ContourKind::Hole,3);add(3,30,0,ContourKind::Hole);
+    for(std::size_t face=0;face<faces.size();++face)for(int i=0;i<4;++i)add(10+static_cast<int>(face)*4+i,i<2?20+i*60:120+(i-2)*60,face,ContourKind::Hole);
+    add(100,0,0,ContourKind::Cutoff,-1,CutoffEnd::Start);add(101,200,0,ContourKind::Cutoff,-1,CutoffEnd::End);
+    d.library={source};d.layerProject.parts={binding};
+    LayerResult r;r.id="r";r.sectionPartId="part";r.placements=3;r.stock=ResultStock{"stock",1,1000,2,0,604};
+    for(int i=0;i<3;++i) {
+        ResultPlacement p;p.id="p"+std::to_string(i);p.partId="part";p.lengthMm=200;p.offsetMm=i*202;
+        for(const auto &c:binding.contours){p.contourIds.push_back(c.localId);r.order.insert(r.order.begin(),p.id+"/"+c.localId);}
+        r.partIds.push_back("part");r.placementItems.push_back(p);
+    }
+    d.layerProject.results={r};return d;
+}
+}
+
+TEST(ResultOrder, Wave2BAlongYAllProfilesTopologyAndPlacementOrder) {
+    for(auto type:{ProfileType::Round,ProfileType::Square,ProfileType::Rectangular,ProfileType::Ellipse,
+        ProfileType::Stadium,ProfileType::Angle,ProfileType::Channel,ProfileType::HBeam}) {
+        const auto d=wave2bSortFixture(type);std::string e;
+        const auto sorted=sortResultAlongY(d,"r",&e);ASSERT_TRUE(sorted)<<e;
+        const auto &order=sorted->order;EXPECT_TRUE(sorted->changed);
+        auto expected=d.layerProject.results[0].order,actual=order;std::sort(expected.begin(),expected.end());std::sort(actual.begin(),actual.end());EXPECT_EQ(actual,expected);
+        const auto count=d.layerProject.parts[0].contours.size();
+        for(int i=0;i<3;++i) {
+            const auto base=i*count;const auto prefix="p"+std::to_string(i)+"/";
+            EXPECT_EQ(order[base],prefix+"1");EXPECT_EQ(order[base+1],prefix+"2");
+            EXPECT_EQ(order[base+count-2],prefix+"100");EXPECT_EQ(order[base+count-1],prefix+"101");
+            for(std::size_t j=base;j<base+count;++j)EXPECT_TRUE(order[j].starts_with(prefix));
+        }
+    }
+}
+TEST(ResultOrder, Wave2BFlipAndRollUseStockGeometry) {
+    auto d=wave2bSortFixture();auto &r=d.layerProject.results[0];r.placementItems[0].flipZ=true;r.placementItems[0].rotationDeg=180;
+    const auto sorted=sortResultAlongY(d,"r");ASSERT_TRUE(sorted);
+    const auto &order=sorted->order;
+    EXPECT_LT(std::find(order.begin(),order.end(),"p0/13"),std::find(order.begin(),order.end(),"p0/10"));
+    const auto count=d.layerProject.parts[0].contours.size();EXPECT_EQ(order[count-2],"p0/101");EXPECT_EQ(order[count-1],"p0/100");
+}
+TEST(ResultOrder, Wave2BFaceSortRejectsInvalidAndAlternatesDirection) {
+    for(auto type:{ProfileType::Square,ProfileType::Rectangular,ProfileType::Angle,ProfileType::Channel,ProfileType::HBeam}) {
+        const auto d=wave2bSortFixture(type);const auto before=d.layerProject.results[0].order;
+        for(double invalid:{0.,-1.,std::numeric_limits<double>::quiet_NaN(),std::numeric_limits<double>::infinity()})EXPECT_FALSE(sortResultByFace(d,"r",invalid));
+        const auto sorted=sortResultByFace(d,"r",100);ASSERT_TRUE(sorted);
+        const auto &o=sorted->order;
+        // The first two active faces traverse their first segment in opposite directions.
+        EXPECT_LT(std::find(o.begin(),o.end(),"p0/10"),std::find(o.begin(),o.end(),"p0/11"));
+        EXPECT_LT(std::find(o.begin(),o.end(),"p0/15"),std::find(o.begin(),o.end(),"p0/14"));
+        EXPECT_EQ(d.layerProject.results[0].order,before);
+    }
+}
+TEST(ResultOrder, Wave2BStaticFourArrowsAreExactPermutationsAndNoOps) {
+    const std::vector<std::string> order={"a","b","c","d"};
+    EXPECT_FALSE(stepResultContourOrder(order,"",StaticOrderStep::MoveFirst).changed);
+    EXPECT_FALSE(stepResultContourOrder(order,"missing",StaticOrderStep::MoveLast).changed);
+    EXPECT_FALSE(stepResultContourOrder(order,"a",StaticOrderStep::MoveEarlier).changed);
+    EXPECT_EQ(stepResultContourOrder(order,"c",StaticOrderStep::MoveEarlier).order,(std::vector<std::string>{"a","c","b","d"}));
+    EXPECT_EQ(stepResultContourOrder(order,"b",StaticOrderStep::MoveLater).order,(std::vector<std::string>{"a","c","b","d"}));
+    EXPECT_EQ(stepResultContourOrder(order,"c",StaticOrderStep::MoveFirst).order,(std::vector<std::string>{"c","a","b","d"}));
+    EXPECT_EQ(stepResultContourOrder(order,"b",StaticOrderStep::MoveLast).order,(std::vector<std::string>{"a","c","d","b"}));
+}
+TEST(ResultOrder, Wave2BSFormAlternatesConsecutiveActiveFaces) {
+    auto d=wave2bSortFixture();
+    const std::set<std::string> keep={"10","11","18","19","100","101"};
+    auto &bindings=d.layerProject.parts[0].contours;
+    std::erase_if(bindings,[&](const auto &v){return !keep.contains(v.localId);});
+    auto &r=d.layerProject.results[0];
+    for(auto &p:r.placementItems)std::erase_if(p.contourIds,[&](const auto &v){return !keep.contains(v);});
+    std::erase_if(r.order,[&](const auto &key){return !keep.contains(key.substr(key.find('/')+1));});
+    const auto sorted=sortResultByFace(d,"r",100);ASSERT_TRUE(sorted);
+    const auto &o=sorted->order;
+    EXPECT_LT(std::find(o.begin(),o.end(),"p0/19"),std::find(o.begin(),o.end(),"p0/18"));
+}
+TEST(ResultOrder, Wave2BRotationBreaksEqualAxialTiesClockwiseAndCyclesReject) {
+    auto d=wave2bSortFixture();d.layerProject.results[0].placementItems[0].rotationDeg=90;
+    const auto sorted=sortResultAlongY(d,"r");ASSERT_TRUE(sorted);const auto &o=sorted->order;
+    EXPECT_LT(std::find(o.begin(),o.end(),"p0/10"),std::find(o.begin(),o.end(),"p0/22"));
+    EXPECT_LT(std::find(o.begin(),o.end(),"p0/22"),std::find(o.begin(),o.end(),"p0/18"));
+    EXPECT_LT(std::find(o.begin(),o.end(),"p0/18"),std::find(o.begin(),o.end(),"p0/14"));
+    d.library[0].features.findById(3)->parentId=2;EXPECT_FALSE(sortResultAlongY(d,"r"));
+}
+TEST(ResultOrder, Wave2BSFormReducesTravelComparedWithInterleavedFaces) {
+    auto d=wave2bSortFixture();
+    for(auto &f:d.library[0].features.features)if(f.id>=10&&f.id<100)for(auto &p:f.boundary3D.points)p.x=20+20*((f.id-10)%4);
+    const auto sorted=sortResultByFace(d,"r",100);ASSERT_TRUE(sorted);
+    std::vector<int> actual,naive;
+    for(const auto &key:sorted->order)if(key.starts_with("p0/")){const auto id=std::stoi(key.substr(3));if(id>=10&&id<100)actual.push_back(id);}
+    naive=actual;const auto point=[&](int id){return d.library[0].features.findById(id)->boundary3D.points.front();};
+    std::sort(naive.begin(),naive.end(),[&](int a,int b){return std::pair{point(a).x,a}<std::pair{point(b).x,b};});
+    const auto distance=[&](const auto &order){double length=0;for(std::size_t i=1;i<order.size();++i)length+=(point(order[i])-point(order[i-1])).length();return length;};
+    EXPECT_LT(distance(actual),distance(naive));
+}
 
 class OrderingTest : public ::testing::Test {
 protected:

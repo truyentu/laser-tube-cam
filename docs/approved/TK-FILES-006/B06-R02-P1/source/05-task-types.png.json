@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794280857.1258197,
+  "window": {
+    "hwnd": 2622742,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "Save As",
+    "rect": [
+      0,
+      0,
+      683,
+      480
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b06-live-r02/05-task-types.png",
+  "image_size": [
+    683,
+    480
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "75b8c548a22ab56ee233f8a61dea89ce9903d20742d4d1ba56d4b6f7b10922e5",
+  "variance": [
+    3743.529039292047,
+    2470.51279385738,
+    1891.9670553951626
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 329012,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        133,
+        414,
+        670,
+        431
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 198002,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        133,
+        414,
+        675,
+        436
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null
+}

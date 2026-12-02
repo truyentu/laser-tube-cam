@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qt R47 · View implementation review</title>
+<style>
+body{margin:20px;font:15px 'Segoe UI',Arial,sans-serif;background:#eef2f5;color:#233547}
+h1{font-size:25px}p{max-width:1200px;line-height:1.55}a{color:#12618b}
+select{font:inherit;padding:7px;min-width:240px}img{display:block;width:100%;height:auto;background:white;border:1px solid #adb9c1;margin:12px 0}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0}code{overflow-wrap:anywhere}
+#note{min-height:48px}button{font:inherit;padding:7px 12px;margin-left:8px}
+</style>
+<h1>Qt R47 · View</h1>
+<p>Triển khai selected <b>VW-R01-P1 / VW-01…06</b>: Select, Advanced,
+Display, View, Measure và appearance. Ảnh cặp: <b>approved bên trái, Qt thật bên phải</b>.
+Client 1366×768, DPR1. Các ảnh bổ sung chỉ có Qt; không phải baseline mới.</p>
+<nav><a href="REVIEW.md">Kết quả / giới hạn</a><a href="EVIDENCE.json">Evidence / hash</a>
+<a href="DESKTOP.md">Desktop QA</a><a href="CODE-REVIEW.md">Inline code review</a>
+<a href="../../APPROVALS.md">Approval registry</a>
+<a href="../../../out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r47.exe">Binary R47</a></nav>
+<p>Font và icon tương đương: ACCEPTED_COSMETIC. Hình học, shading, camera fit,
+axes và occlusion OCCT được kiểm riêng với SVG minh họa; không claim toàn workspace
+trùng pixel hay full OEM parity. Pseudo/similar, Section/travel, non-English và
+physical placed Result CAM còn dependency; controls liên quan giữ disabled.</p>
+<label>State <select id="state"></select></label><button id="previous">←</button><button id="next">→</button>
+<p id="note"></p>
+<nav><a id="original" target="_blank">Mở ảnh gốc</a><a id="actual" target="_blank">Actual Qt 1366×768</a>
+<a id="baseline" target="_blank">Exact approved PNG</a></nav>
+<img id="comparison" alt="Approved và actual Qt theo state đã chọn">
+<p>Design approval đã ghi nhận. Bằng chứng implementation, native source parity,
+engine/Machine/hardware và user nghiệm thu implementation là các kết luận riêng.</p>
+<script>
+const paired=['workspace','select','layer','advanced','invalid','display','theme','language','view','front','measure-ready','measure-first','measure-result','empty'];
+const extras=['raw','result','stale','overlays','dark'];const states=[...paired,...extras];
+const notes={workspace:'Giữ shell, library296, layer strip27, playback và7 Results columns; actual Circle D50/t2/L200 + Start90.',
+select:'13 entries đúng thứ tự; pseudo/similar unavailable. Type/face/layer thay selection trong context hiện hành.',
+layer:'8 project layers và swatches; chỉ thay selection, không Assign.',
+advanced:'Type/layer/range/Other, preview count, Confirm/Cancel/×. Boolean/length metric theo approved target.',
+invalid:'min150 > max100: thông báo lỗi, giữ dialog và selection.',
+display:'14 entries; missing/stale producer disable theo dữ liệu thực. Các flags View không sửa project.',
+theme:'Light/Dark session preference; giữ layout. Xem Dark bổ sung và regression Light restoration.',
+language:'English active; other languages visibly unavailable.',
+view:'7 presets; Full=isometric+fit. Adapt/View all giữ orientation.',
+front:'Camera theo tube+X. Kích thước/projection OCCT khác SVG minh họa được đánh giá riêng.',
+'measure-ready':'Prompt Pick starting point; tooltip số chưa xuất hiện trước điểm đầu. Dấu P1/P2 của HTML là fixture controls, không đưa vào CAD.',
+'measure-first':'Prompt Pick end point, transient tooltip; actual model coordinates mm.',
+'measure-result':'200mm, signed ΔX200/ΔY0/ΔZ0, transient line và existing log. Desktop bổ sung dùng real OCCT picks.',
+empty:'Basic display preferences còn hoạt động; geometry-dependent entries disabled.',
+raw:'Source boundaries thật trước Craft; không dựng CAM giả.',
+result:'2 placements,4qualified contours; transform once. Used402/remnant5598. Physical placed Result CAM unavailable.',
+stale:'Geometry và selection/Measure unavailable khi Result stale; yêu cầu rebuild.',
+overlays:'Normals/cut direction từ committed immutable CAM nodes; không tạo travel giả.',
+dark:'Dark shell/ribbon; summary đủ contrast, footer không clipping. Light restoration và project invariance có regression.'};
+const select=document.querySelector('#state');states.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;select.append(o)});
+function show(){const state=select.value;const pair=paired.includes(state);const actual='../../../debug_output/qt-workspace-r02/vw47-'+state+'-a09/client.png';
+ const image=pair?'comparisons-a09/'+state+'.png':actual;document.querySelector('#comparison').src=image;
+ document.querySelector('#note').textContent=notes[state];document.querySelector('#original').href=image;document.querySelector('#actual').href=actual;
+ const baseline=document.querySelector('#baseline');baseline.hidden=!pair;baseline.href='../../approved/TK-VIEW-012/VW-R01-P1/screens-r2/'+state+'.png';
+ history.replaceState(null,'','#'+state)}
+select.addEventListener('change',show);for(const [id,delta] of [['previous',-1],['next',1]])document.querySelector('#'+id).onclick=()=>{select.selectedIndex=(select.selectedIndex+delta+states.length)%states.length;show()};
+if(states.includes(location.hash.slice(1)))select.value=location.hash.slice(1);show();
+</script>
+</html>

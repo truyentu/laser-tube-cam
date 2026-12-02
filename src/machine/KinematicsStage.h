@@ -26,7 +26,7 @@ public:
 private:
     MachineToolpath convertPath(const Toolpath& path, const TubeProfile& profile,
                                  const MachineConfig& machine, ISurfaceMapper& mapper);
-    void unwrapAngles(MachineToolpath& path);
+    void unwrapAngles(MachineToolpath& path, double* ioPrevUnwrappedDeg = nullptr);
     void scaleFeedrates(MachineToolpath& path, const TubeProfile& profile,
                         const MachineConfig& machine);
     void validateChuckZone(const MachineToolpathSet& paths,

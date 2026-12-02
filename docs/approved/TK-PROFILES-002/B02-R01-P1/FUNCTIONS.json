@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "TK-P21",
+      "title": "Choose standard profile",
+      "trigger": "Chooser → Square/Rectangle/Ellipse/Stadium",
+      "input": "Profile enum",
+      "condition": "Chooser open",
+      "result": "Open corresponding observed section fields",
+      "cancel": "Back → chooser; Cancel returns to context",
+      "data_effect": "Staged profile only",
+      "evidence": "OBSERVED all four branches, fields and session values; wording normalized in target",
+      "source": "15-chooser / 16-square-section / 21-rectangle-section / 26-ellipse-section / 31-stadium-section"
+    },
+    {
+      "id": "TK-P22",
+      "title": "Section input and radius",
+      "trigger": "Enter numbers → Next",
+      "input": "mm; side(s)/axes/radius; Stadium radius read-only",
+      "condition": "Profile selected",
+      "result": "Stage dimensions; open tube/end page",
+      "cancel": "Proposed invalid inputs remain on section page",
+      "data_effect": "No part until final Next",
+      "evidence": "OBSERVED field counts/values and disabled Stadium R20 at H40. Native numeric fields, finite positive dims, ordered sides, 0≤r≤short/2 and Stadium r=H/2 update are PROPOSED; not OEM ranges",
+      "source": "16 / 21 / 26 / 31 section PNGs; manual PDF13 establishes chooser only"
+    },
+    {
+      "id": "TK-P23",
+      "title": "Tube and end-surface input",
+      "trigger": "Length/wall, X/Z, angle → Next",
+      "input": "mm/degrees; observed L100/t2/Z0 both ends",
+      "condition": "Valid staged section",
+      "result": "Stage tube and active end values; final Next commits",
+      "cancel": "Back returns to same section; proposed validation stays on ends page",
+      "data_effect": "Values only; no angled geometry calculation",
+      "evidence": "OBSERVED matching pages for four profiles; numeric editing, retention, exclusive ±90° angle bound and 0<t<short/2 are proposed envelope checks, not full solid validation",
+      "source": "18-square-ends-settled / 23-rectangle-ends-settled / 28-ellipse-ends-settled / 32-stadium-ends"
+    },
+    {
+      "id": "TK-P24",
+      "title": "Create additional standard part",
+      "trigger": "Final Next",
+      "input": "Staged profile/dimensions, requested1",
+      "condition": "Proposed valid inputs",
+      "result": "Append part, keep earlier parts, display new part/two schematic contours",
+      "cancel": "Target Cancel/errors preserve existing library/current; repeated names not resolved",
+      "data_effect": "In-page array; no automatic Craft/Nest/Sort/Export",
+      "evidence": "OBSERVED Stadium appends second group/current Oblate Width80 X R20; target Stadium naming normalized. Square/Rectangle/Ellipse final creation and naming are PROPOSED, not observed",
+      "source": "32-stadium-ends → 33-stadium-created; B01 Circle is prior source context"
+    },
+    {
+      "id": "TK-P25",
+      "title": "Wizard Back, Cancel and current part",
+      "trigger": "Back / Cancel / close / Escape; select library item",
+      "input": "Staged vs committed values",
+      "condition": "Wizard or loaded review",
+      "result": "Back retains target staging; exits discard staging and preserve parts/current; library item changes current",
+      "cancel": "No new part on Cancel; existing quantity unchanged",
+      "data_effect": "Preview current/selection separate from committed part data",
+      "evidence": "OBSERVED Back navigation for Square/Rectangle/Ellipse. Edited-value retention and non-Circle Cancel/close/Escape are proposed; library simplified, no collapse/group merge rules",
+      "source": "19/20,24/25,29/30 debug Back images; current-source result 33/40"
+    }
+  ]
+}

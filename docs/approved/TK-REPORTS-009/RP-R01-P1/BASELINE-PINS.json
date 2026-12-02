@@ -1,0 +1,41 @@
+{
+  "registry": [
+    {
+      "path": "docs/APPROVALS.md",
+      "sha256": "30b0d89842411e4b48e1544e2d27f54f46ae62991daa67d845bacb457bfd2ab9"
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/workspace.png",
+      "sha256": "3ed69f288ef18b6da3b2314081864801c96ed7047d79f6feac1c07b961da9e05"
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+    }
+  ],
+  "inherited_files": [
+    {
+      "source": "docs/approved/TK-MAIN-001/B07-R01-P1/prototype.css",
+      "destination": "prototype.css",
+      "sha256": "c61f148717d77571195106054b21fa6a48472ff1db7e66587431efcf5c574abd"
+    },
+    {
+      "source": "docs/approved/TK-MAIN-001/B07-R01-P1/flow.css",
+      "destination": "flow.css",
+      "sha256": "c666592eb123576cdf5b0bf6a782ac5833dfec16e74fc317b952482b7b0e53ea"
+    },
+    {
+      "source": "docs/approved/TK-MAIN-001/B07-R01-P1/ribbon.js",
+      "destination": "ribbon.js",
+      "sha256": "6c314889fac70c03df43eca6fda28021844f46b8743b7cd3f5e53db933232760"
+    }
+  ],
+  "mutable_seams": [
+    "prototype.html: Reports title/tag and new module dependencies",
+    "flow.js: detached Reports snapshot and review-fixture seeding, no baseline method changes"
+  ]
+}

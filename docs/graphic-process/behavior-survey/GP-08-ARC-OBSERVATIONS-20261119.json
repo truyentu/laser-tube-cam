@@ -1,0 +1,448 @@
+{
+  "survey_id": "GP-08-ARC-20261119",
+  "status": "ARC_XY_CORE_RECORDED_BOUNDED",
+  "full_behavior": "GP-08 PARTIAL",
+  "images": [
+    {
+      "image": "debug_output/gp08-arc-20261119/01-baseline.png",
+      "sidecar": "debug_output/gp08-arc-20261119/01-baseline.png.json",
+      "sha256": "69fb9340d4481cfd4f2df216eba129e38c785d7a45ad3edecbe85501930e4790",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/02-preimport.png",
+      "sidecar": "debug_output/gp08-arc-20261119/02-preimport.png.json",
+      "sha256": "69fb9340d4481cfd4f2df216eba129e38c785d7a45ad3edecbe85501930e4790",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/03-add.png",
+      "sidecar": "debug_output/gp08-arc-20261119/03-add.png.json",
+      "sha256": "914febbdecf2ead93e2c92bf7ef764d7fca3fe3163b1f614e54aa5faa2949ea4",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/04-open.png",
+      "sidecar": "debug_output/gp08-arc-20261119/04-open.png.json",
+      "sha256": "6e5e4d337629b855461642d1ff3235c0090838512c6a077639ded97a58f54095",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/05-preview.png",
+      "sidecar": "debug_output/gp08-arc-20261119/05-preview.png.json",
+      "sha256": "05d8810c69ec40b5684dc97d58c70557276674ab589125d8fb43a1947b1da2dc",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/06-preview-Z.png",
+      "sidecar": "debug_output/gp08-arc-20261119/06-preview-Z.png.json",
+      "sha256": "94ea98b88cd2e7bc0692464b2358fdef724d938c61b743da765e9c78dda493b3",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/09-main-reobserve.png",
+      "sidecar": "debug_output/gp08-arc-20261119/09-main-reobserve.png.json",
+      "sha256": "aee38dc36b15af60239909227a2177346d7be0b4770e3b5e10fc42c8a197b082",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/10-view.png",
+      "sidecar": "debug_output/gp08-arc-20261119/10-view.png.json",
+      "sha256": "5f1c13a81c6b385b38611415ca46a241d386d01bd7cc10535df3d971265ddbef",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/11-flat-array.png",
+      "sidecar": "debug_output/gp08-arc-20261119/11-flat-array.png.json",
+      "sha256": "9e73218dfc2aea2ef49d4887b8dc07132429aa8b1cab22dffb7d6f591339e7e9",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/12-select-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/12-select-menu.png.json",
+      "sha256": "e6d078d3664ab007746ab1f4122950addbfb68eb8ad6336a906ff54eaff98cd5",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/13-holes-selected.png",
+      "sidecar": "debug_output/gp08-arc-20261119/13-holes-selected.png.json",
+      "sha256": "0436f8510620168749aa757cb866db7b6c726fcc5481629574173aff264ed718",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/14-resume.png",
+      "sidecar": "debug_output/gp08-arc-20261119/14-resume.png.json",
+      "sha256": "0436f8510620168749aa757cb866db7b6c726fcc5481629574173aff264ed718",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/15-flycut-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/15-flycut-menu.png.json",
+      "sha256": "6c7f5ba80a34305f268444eb4ddb5c3667dd348d9adae5620e80105a37c6a97c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/16-arc-form.png",
+      "sidecar": "debug_output/gp08-arc-20261119/16-arc-form.png.json",
+      "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/17-cancel.png",
+      "sidecar": "debug_output/gp08-arc-20261119/17-cancel.png.json",
+      "sha256": "0436f8510620168749aa757cb866db7b6c726fcc5481629574173aff264ed718",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/18-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/18-menu.png.json",
+      "sha256": "6c7f5ba80a34305f268444eb4ddb5c3667dd348d9adae5620e80105a37c6a97c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/19-X-form.png",
+      "sidecar": "debug_output/gp08-arc-20261119/19-X-form.png.json",
+      "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/20-X-applied.png",
+      "sidecar": "debug_output/gp08-arc-20261119/20-X-applied.png.json",
+      "sha256": "c5d1b155453f6c2e73e5ded677d9df2afa32cf10ccc0ea5545414fd359b3b51a",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/21-X-deselected.png",
+      "sidecar": "debug_output/gp08-arc-20261119/21-X-deselected.png.json",
+      "sha256": "f6e916a4b73c92fc28ccca6a80e0982abe92b9c3ee7fa55714a85fa64c7b87d6",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/22-display-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/22-display-menu.png.json",
+      "sha256": "52fd65d070cfb03485493abefcdda136845750ac3c8be1ff6b2e272438469a0e",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/23-X-path.png",
+      "sidecar": "debug_output/gp08-arc-20261119/23-X-path.png.json",
+      "sha256": "042718720b3acf2f8547133070debb72b44f06a99962ec7a23d248d32b026535",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/25-undo-X-reobserve.png",
+      "sidecar": "debug_output/gp08-arc-20261119/25-undo-X-reobserve.png.json",
+      "sha256": "c6f10eccd2b936a33fe1789b367860b53d5343c9d6e769f354186c0756c01b72",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/26-select-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/26-select-menu.png.json",
+      "sha256": "4248dfbb5049c1a3d2f0c2d8ca78ae9450cc1da8c2f8ba9538ff94cfdf1bf56a",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/27-selected.png",
+      "sidecar": "debug_output/gp08-arc-20261119/27-selected.png.json",
+      "sha256": "c5b67639626f010a825c6d10bd6f4e879930beaae9abb179cbf0171cadde212b",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/28-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/28-menu.png.json",
+      "sha256": "70a106192e96ad4c4a459bdde7d9b12052938bff685f0a5748a19f337eac019a",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/29-form.png",
+      "sidecar": "debug_output/gp08-arc-20261119/29-form.png.json",
+      "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/30-Y-form.png",
+      "sidecar": "debug_output/gp08-arc-20261119/30-Y-form.png.json",
+      "sha256": "e963766f366bcd29882a40447e5f7488b4d98820bbf7728f1db3b9761871faf9",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/31-Y-applied.png",
+      "sidecar": "debug_output/gp08-arc-20261119/31-Y-applied.png.json",
+      "sha256": "6bc8c53896645d41f1711fafd8ca47b03ceea9fd115c4cf3ff6192c6e86cf3b1",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/32-Y-deselected.png",
+      "sidecar": "debug_output/gp08-arc-20261119/32-Y-deselected.png.json",
+      "sha256": "6dafc51bd3b8fac61096c2a8dc5f08ce22304f14d01e91a9deadd7213b036822",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/33-undo-Y.png",
+      "sidecar": "debug_output/gp08-arc-20261119/33-undo-Y.png.json",
+      "sha256": "6383a4e9d9ae0da82ccb5ca886a39eadd6ed37dd7e3c342acc1b353211ea0b10",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/34-empty-selection.png",
+      "sidecar": "debug_output/gp08-arc-20261119/34-empty-selection.png.json",
+      "sha256": "c33fae8a98db128d324cd9f6710e556f0cf9b4dc4976d7ed7cb75c411e7f9508",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/35-menu.png",
+      "sidecar": "debug_output/gp08-arc-20261119/35-menu.png.json",
+      "sha256": "d1db5582d341a2a4b8c944353573564c68e477238432f82197b241a74bf6cb5c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/36-empty-form.png",
+      "sidecar": "debug_output/gp08-arc-20261119/36-empty-form.png.json",
+      "sha256": "078e7072b9fda67fa36100ba29b3d44dfccf7320cf4de0f722b81462e19bb7e4",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/37-empty-X-form.png",
+      "sidecar": "debug_output/gp08-arc-20261119/37-empty-X-form.png.json",
+      "sha256": "1643c970ba027c2ea0a65ce2f7207d809301ffc82a0a202e41b22740f4fbf3a8",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/38-empty-confirm.png",
+      "sidecar": "debug_output/gp08-arc-20261119/38-empty-confirm.png.json",
+      "sha256": "c54b3097d1d7c61932f47ba6627e27084d3fd0fa329e635e29ee9642c18efc2f",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/39-undo-import.png",
+      "sidecar": "debug_output/gp08-arc-20261119/39-undo-import.png.json",
+      "sha256": "d22782866689b168021e58d97932c009f8b6c5dccb91b6fc9cf71861dd090b37",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/40-display-restore.png",
+      "sidecar": "debug_output/gp08-arc-20261119/40-display-restore.png.json",
+      "sha256": "9ffdaeb1c9ffe6627faf348bda6d0b54e29bd6378dc5115aec5bacf581516adc",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/41-restored.png",
+      "sidecar": "debug_output/gp08-arc-20261119/41-restored.png.json",
+      "sha256": "9b3d1cc77b6411402d6f11c9c7ba05453d973cb1f9aa544bb9fa0dc67817a197",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-arc-20261119/42-final.png",
+      "sidecar": "debug_output/gp08-arc-20261119/42-final.png.json",
+      "sha256": "9b3d1cc77b6411402d6f11c9c7ba05453d973cb1f9aa544bb9fa0dc67817a197",
+      "visually_opened": true
+    }
+  ],
+  "fallback_actions": [
+    {
+      "receipt": "debug_output/gp08-arc-20261119/02-preimport.png.json.action.json",
+      "sha256": "de6407d1a1540409d533304193c6364e2550b981e056a3a71356067fbc0663d9"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/03-add.png.json.action.json",
+      "sha256": "a9cf87ae5005993ab65324ff80b0f504836c8a524c093fed34c51171492f40c3"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/04-open.png.json.action.json",
+      "sha256": "33f2d14ebf43109c17ee8c0c9ff7d5a2cd00a5dfb9f753204c4e3c5b41b5775c"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/05-preview.png.json.action.json",
+      "sha256": "63c00e56f17031d0417140527d6377f25701c76550949635b992a043d0d06398"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/06-preview-Z.png.json.action.json",
+      "sha256": "727f3a0c7b4f49dfae7dc7af05a6d30c6c058dbd3059490ce60a7bd5bb76c7f8"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/09-main-reobserve.png.json.action.json",
+      "sha256": "286959940c680ee15ded1e375e007d361fec324b1b5e5f732b11689760ed389b"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/10-view.png.json.action.json",
+      "sha256": "9de44903acdcc4590959485e31f0586efd2808b51d3d9e9a7edced7ffd36e871"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/11-flat-array.png.json.action.json",
+      "sha256": "337393c576f298d8073b156b1f5e5b1cf0e2f94e0de461b63be4c5fc446ff438"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/12-select-menu.png.json.action.json",
+      "sha256": "33ae6443da4086fea5cc370d5b5cee43aab5a4ab3e5c37b2b62ce22b74f96d2e"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/14-resume.png.json.action.json",
+      "sha256": "5a3094d3a3ae1337c7cfd416166f506e3c06796a896386e7a091b8c054fba142"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/15-flycut-menu.png.json.action.json",
+      "sha256": "b366e084d544486f304a82fff5afd166337737e52e85e1290425bdba5a81e4b5"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/16-arc-form.png.json.action.json",
+      "sha256": "682f9a2c132875923db30219254e2a961bdcf685fa548c94358ca205468c17e6"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/17-cancel.png.json.action.json",
+      "sha256": "71f98a004911daff8a2c7ef094dba8763adce03085e37e1f4fcda5837f755830"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/18-menu.png.json.action.json",
+      "sha256": "8753969d9b78cbec072926873a8c757faee02e984a46bc366401e8374e71dd63"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/19-X-form.png.json.action.json",
+      "sha256": "7e191f45b7d7a7b08d06d799b2feda50a6cc041a50b429d919d97279a2d67889"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/20-X-applied.png.json.action.json",
+      "sha256": "43dfc2140f3c69d3afd9ba2049a3c5a77dade5a34b433f2d007b6127b0b2432d"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/21-X-deselected.png.json.action.json",
+      "sha256": "387c1c7ba55d23dde8949c03cbb26e42fb340d4cd6a35019356d1d4b72e10a21"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/22-display-menu.png.json.action.json",
+      "sha256": "220708adf215482447b18ca4c8716081f21ba874aa375845ccb3f02f0489f2b0"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/23-X-path.png.json.action.json",
+      "sha256": "0322934239605185c82db2515ecd147e8485cae000f44d728112fd7d457343f4"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/25-undo-X-reobserve.png.json.action.json",
+      "sha256": "29a4af1acc50998afb6279d3958d814794eeb89e8c0bd10b5e5385859241acdc"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/26-select-menu.png.json.action.json",
+      "sha256": "95f7f04f8d7317f4b004b0c5af9a588f6348d95e84840e23c88991c6325c8ead"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/27-selected.png.json.action.json",
+      "sha256": "4d3d17406de53088077ffd5797528b42ec05eeaed66f354ac1ea23ba4f3eba35"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/28-menu.png.json.action.json",
+      "sha256": "6bf377636e70596ba14775a88f48d693e1a28718003509c87d6245a02bc5ae0c"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/29-form.png.json.action.json",
+      "sha256": "fceff008cef01b2fe5e9f98289f434f36f4fbe02f49b86e6adc75885c6edd3cc"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/30-Y-form.png.json.action.json",
+      "sha256": "4d7f3c92b35c8028b87613ccc2cc33243b1431b3baec731c108866ca413bc99c"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/31-Y-applied.png.json.action.json",
+      "sha256": "9da7db6337eadcc50af1464dc7b06c4d922717970cb5be34c986eff77fbb5055"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/32-Y-deselected.png.json.action.json",
+      "sha256": "d1b406540f6912038b8b77229ae3d7802c1f46baceae1e08a95c832c521072b8"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/33-undo-Y.png.json.action.json",
+      "sha256": "63c57deeee0a53ef614d36e1849bd71bd243b13a76a152b8e3eb2f50926bccf3"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/34-empty-selection.png.json.action.json",
+      "sha256": "7ad92e8787fc5fa04735b058d33d2c91d2143bb40bb28d83a1b1b95c009fd006"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/35-menu.png.json.action.json",
+      "sha256": "58a69cff5a195e0f5fccdf9d35894ce33e884e6435cd0d313a835e3335a152ff"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/36-empty-form.png.json.action.json",
+      "sha256": "122e6c659874588ec9db5e349821193362dcc58f15defa73ea44684d6ff5634d"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/37-empty-X-form.png.json.action.json",
+      "sha256": "81b960a566ab47db0700c143c53c4451dd5aad8bfb8c41f4de33728a6ec7a6d9"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/38-empty-confirm.png.json.action.json",
+      "sha256": "1ac5a80f03806da61668727d7b33f694146ecc9adf77bb423e5053269539d94b"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/39-undo-import.png.json.action.json",
+      "sha256": "e2e39343f707d9550fee4acf686732700363c63bb36537365ef0cf8a7bcae062"
+    },
+    {
+      "receipt": "debug_output/gp08-arc-20261119/40-display-restore.png.json.action.json",
+      "sha256": "135eb70c60a90994f4194233b29b242c0152a56d442cb0e30313bec4431d92b8"
+    }
+  ],
+  "native_inputs": [],
+  "manual_pages_text_and_images_opened": [
+    44,
+    45,
+    46
+  ],
+  "capture_only_frames": [
+    1,
+    2,
+    9,
+    14,
+    25,
+    42
+  ],
+  "absent_frames": [
+    7,
+    8,
+    24
+  ],
+  "recovery": [
+    {
+      "source": "06-preview-Z.png.json",
+      "input_events": "4/4",
+      "result": "Import verified at09; no replay;08 absent Open capture refused"
+    },
+    {
+      "source": "23-X-path.png.json",
+      "input_events": "2/2",
+      "result": "Undo verified at25; no replay;24 after-image absent"
+    }
+  ],
+  "fixture": {
+    "path": "debug_output/tubekit-b02/fixtures/gp08-arc-array-r0-20261119.step",
+    "sha256": "5e921f889526867dff40afb9d89164c99f1b644a7ad0a2d012af3b057f02898b",
+    "units": "mm",
+    "source_axis": "Z",
+    "holes": "8 x diameter12; X +/-20, Z40/80/120/160; +Y wall",
+    "pitch": 40
+  },
+  "final": {
+    "image": "debug_output/gp08-arc-20261119/42-final.png",
+    "sha256": "9b3d1cc77b6411402d6f11c9c7ba05453d973cb1f9aa544bb9fa0dc67817a197",
+    "timestamp": "2026-11-19T02:22:17.857089+07:00",
+    "current": "Original R5",
+    "parts": 2,
+    "checks": "OFF",
+    "selection": "NONE",
+    "results": "EMPTY",
+    "processing_path": "OFF",
+    "serial": "ON",
+    "next_undo": "Older original Add standard part — DO NOT UNDO",
+    "last_input_source_frame": 40,
+    "last_input_after_image_frame": 41,
+    "no_input_after_frame": 41
+  },
+  "command_accounting": {
+    "arc_commands": 3,
+    "arc_successes": 2,
+    "arc_undos": 2,
+    "arc_requirement_cancels": 1,
+    "dialog_cancels": 1,
+    "import_commands": 1,
+    "import_undos": 1
+  },
+  "next": "GP-08 Arc Max interval around40mm, selected array, X; segment/surface/Square branches remain OPEN"
+}

@@ -1,0 +1,247 @@
+{
+  "started_at": "2026-11-14T20:02:39.232832+00:00",
+  "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r47.exe",
+  "sha256": "d546d052bf2845a0a3cacebb55313375336f43a3ee4cea79444f910289483371",
+  "client": [
+    1366,
+    768
+  ],
+  "DPR": 1,
+  "state": "vw-invalid",
+  "scene": "occt",
+  "solverRun": false,
+  "fileImported": false,
+  "fileSaved": false,
+  "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+  "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+  "pid": 2864,
+  "exit_code": 0,
+  "completed_at": "2026-11-14T20:02:46.347814+00:00",
+  "viewDiagnostic": {
+    "actions": [
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-rendering"
+      },
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-serial"
+      },
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-starts"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-normals"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-processing"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-travel"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-section"
+      },
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-axes"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-unclosed"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-lead"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-layout"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-adapt"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-theme"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-language"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "tool-measure"
+      }
+    ],
+    "beforeViewProjectSha256": "f52d787c752680e85275e42adbf7cf90be4e459d1922cf8945269a66d252cb6d",
+    "cam": {
+      "camera": {
+        "center": [
+          93.51246105919003,
+          -6.487538940809969,
+          -12.975077881619939
+        ],
+        "eye": [
+          -6.487538940809982,
+          -106.48753894080998,
+          87.02492211838008
+        ],
+        "scale": 215.9328224187133,
+        "up": [
+          0.408248290463863,
+          0.408248290463863,
+          0.816496580927726
+        ]
+      },
+      "partId": "part-1",
+      "pickableContourCount": 2,
+      "rawWireCount": 0,
+      "serials": [
+        {
+          "name": "camSerial-1",
+          "position": [
+            0,
+            -17.677669529663685,
+            17.67766952966369
+          ],
+          "style": "QLabel { color: #ffffff; background: transparent; }",
+          "text": "1",
+          "visible": true
+        },
+        {
+          "name": "camSerial-2",
+          "position": [
+            200,
+            -17.677669529663685,
+            17.67766952966369
+          ],
+          "style": "QLabel { color: #ffffff; background: transparent; }",
+          "text": "2",
+          "visible": true
+        }
+      ],
+      "starts": [
+        {
+          "name": "camPathStart-1",
+          "pixel": [
+            328,
+            261
+          ],
+          "position": [
+            0,
+            25,
+            0
+          ],
+          "style": "QLabel {background:white;border:1px solid #222;}",
+          "visible": true
+        },
+        {
+          "name": "camPathStart-2",
+          "pixel": [
+            630,
+            86
+          ],
+          "position": [
+            200,
+            25,
+            0
+          ],
+          "style": "QLabel {background:white;border:1px solid #222;}",
+          "visible": true
+        }
+      ],
+      "wireCount": 2,
+      "wires": [
+        {
+          "color": [
+            0,
+            1,
+            0
+          ],
+          "contour": "1",
+          "epoch": 1,
+          "first": [
+            0,
+            25,
+            0
+          ],
+          "last": [
+            0,
+            25,
+            0
+          ],
+          "lineType": 0,
+          "partId": "part-1",
+          "pickable": true,
+          "raw": false,
+          "role": 0
+        },
+        {
+          "color": [
+            0,
+            1,
+            0
+          ],
+          "contour": "2",
+          "epoch": 1,
+          "first": [
+            200,
+            25,
+            0
+          ],
+          "last": [
+            200,
+            25,
+            0
+          ],
+          "lineType": 0,
+          "partId": "part-1",
+          "pickable": true,
+          "raw": false,
+          "role": 0
+        }
+      ]
+    },
+    "contentRevision": 2,
+    "contours": 2,
+    "dirty": true,
+    "fixture": "F01 actual Circle D50/t2/L200; Start90",
+    "nativeParity": "UNVERIFIED",
+    "physicalResultCam": "UNAVAILABLE",
+    "projectSha256": "f52d787c752680e85275e42adbf7cf90be4e459d1922cf8945269a66d252cb6d",
+    "recordedAt": "2026-11-14T20:02:42.886Z",
+    "selected": [],
+    "state": "vw-invalid",
+    "success": true,
+    "transport": "app-owned actual Qt/controller diagnostic",
+    "view": {
+      "available": true,
+      "context": "1/2/0/part-1/",
+      "measuring": false,
+      "overlayCount": 0
+    }
+  },
+  "fixtureContext": "Actual Circle/controller/Craft/OCCT; known model-mm Measure points injected for visual state only. Real picking is tested separately."
+}

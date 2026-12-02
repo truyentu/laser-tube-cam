@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794573702.497377,
+  "window": {
+    "hwnd": 134390,
+    "pid": 19852,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      10,
+      3,
+      1374,
+      729
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/reports-v1-20261113/019-report-closed.png",
+  "image_size": [
+    1364,
+    726
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "11b03cac059e5868e7994bfc9ec93cff04e07176ebc5abbc6949cb49a2027ecd",
+  "variance": [
+    11943.445418954285,
+    11421.76728456378,
+    11823.534730069476
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 35391804,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1295,
+        34,
+        1343,
+        67
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 126683176,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1295,
+        34,
+        1348,
+        72
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null,
+  "filename_focused": false
+}

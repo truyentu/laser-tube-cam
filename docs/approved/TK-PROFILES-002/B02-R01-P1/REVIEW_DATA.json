@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "data": [
+    {
+      "key": "parts[]",
+      "origin": "Local fixtures / staged user input",
+      "unit": "mm, degrees, integer parts",
+      "ownership": "In-page review only, no persistence"
+    },
+    {
+      "key": "staged_profile / staged_import",
+      "origin": "User form",
+      "unit": "mm/degrees/axis/flags",
+      "ownership": "Uncommitted until final Next/Open; Cancel preserves existing parts"
+    },
+    {
+      "key": "current / selected_contours",
+      "origin": "Review interaction",
+      "unit": "Local array index / contour IDs",
+      "ownership": "View/selection; separate from requested quantity"
+    },
+    {
+      "key": "Results",
+      "origin": "Not generated",
+      "unit": "none",
+      "ownership": "Future Nest batch"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Main → Add",
+      "to": "Import / Standard Part",
+      "status": "B02 draft NOT_REVIEWED"
+    },
+    {
+      "from": "Open / final Next",
+      "to": "Main with appended part",
+      "status": "Local fixture only; no automatic process/nesting"
+    },
+    {
+      "from": "Cancel",
+      "to": "Existing main context",
+      "status": "Preserve committed parts/current"
+    },
+    {
+      "from": "Craft → Nest → Sort/Simulation → Files/Export",
+      "to": "Following review batches",
+      "status": "Not implemented by B02; .ltcp primary / CAM–Machine boundary retained"
+    }
+  ],
+  "open_items": [
+    "Manual/build revision match UNKNOWN; session values are not established factory defaults.",
+    "eedf import, arbitrary models/units, Y/Manual direction results, outer-wall/nested-hole/marking-layer consequences remain OPEN.",
+    "Square/Rectangle/Ellipse final OEM creation, OEM validation, numeric editing, nonzero end calculations and duplicate naming remain OPEN.",
+    "HTML uses fixed schematic SVG, no real CAD/STEP parser, Craft, nesting, sorting, persistence or hardware integration.",
+    "Native plugin capture remains NOT_FIXED; authorized TubeKit fallback used. Existing approved R02 bytes remain unchanged."
+  ],
+  "screen_id": "TK-PROFILES-002",
+  "title": "Standard profiles · B02 R01",
+  "functions": [
+    {
+      "id": "TK-P21",
+      "title": "Choose standard profile",
+      "trigger": "Chooser → Square/Rectangle/Ellipse/Stadium",
+      "input": "Profile enum",
+      "condition": "Chooser open",
+      "result": "Open corresponding observed section fields",
+      "cancel": "Back → chooser; Cancel returns to context",
+      "data_effect": "Staged profile only",
+      "evidence": "OBSERVED all four branches, fields and session values; wording normalized in target",
+      "source": "15-chooser / 16-square-section / 21-rectangle-section / 26-ellipse-section / 31-stadium-section"
+    },
+    {
+      "id": "TK-P22",
+      "title": "Section input and radius",
+      "trigger": "Enter numbers → Next",
+      "input": "mm; side(s)/axes/radius; Stadium radius read-only",
+      "condition": "Profile selected",
+      "result": "Stage dimensions; open tube/end page",
+      "cancel": "Proposed invalid inputs remain on section page",
+      "data_effect": "No part until final Next",
+      "evidence": "OBSERVED field counts/values and disabled Stadium R20 at H40. Native numeric fields, finite positive dims, ordered sides, 0≤r≤short/2 and Stadium r=H/2 update are PROPOSED; not OEM ranges",
+      "source": "16 / 21 / 26 / 31 section PNGs; manual PDF13 establishes chooser only"
+    },
+    {
+      "id": "TK-P23",
+      "title": "Tube and end-surface input",
+      "trigger": "Length/wall, X/Z, angle → Next",
+      "input": "mm/degrees; observed L100/t2/Z0 both ends",
+      "condition": "Valid staged section",
+      "result": "Stage tube and active end values; final Next commits",
+      "cancel": "Back returns to same section; proposed validation stays on ends page",
+      "data_effect": "Values only; no angled geometry calculation",
+      "evidence": "OBSERVED matching pages for four profiles; numeric editing, retention, exclusive ±90° angle bound and 0<t<short/2 are proposed envelope checks, not full solid validation",
+      "source": "18-square-ends-settled / 23-rectangle-ends-settled / 28-ellipse-ends-settled / 32-stadium-ends"
+    },
+    {
+      "id": "TK-P24",
+      "title": "Create additional standard part",
+      "trigger": "Final Next",
+      "input": "Staged profile/dimensions, requested1",
+      "condition": "Proposed valid inputs",
+      "result": "Append part, keep earlier parts, display new part/two schematic contours",
+      "cancel": "Target Cancel/errors preserve existing library/current; repeated names not resolved",
+      "data_effect": "In-page array; no automatic Craft/Nest/Sort/Export",
+      "evidence": "OBSERVED Stadium appends second group/current Oblate Width80 X R20; target Stadium naming normalized. Square/Rectangle/Ellipse final creation and naming are PROPOSED, not observed",
+      "source": "32-stadium-ends → 33-stadium-created; B01 Circle is prior source context"
+    },
+    {
+      "id": "TK-P25",
+      "title": "Wizard Back, Cancel and current part",
+      "trigger": "Back / Cancel / close / Escape; select library item",
+      "input": "Staged vs committed values",
+      "condition": "Wizard or loaded review",
+      "result": "Back retains target staging; exits discard staging and preserve parts/current; library item changes current",
+      "cancel": "No new part on Cancel; existing quantity unchanged",
+      "data_effect": "Preview current/selection separate from committed part data",
+      "evidence": "OBSERVED Back navigation for Square/Rectangle/Ellipse. Edited-value retention and non-Circle Cancel/close/Escape are proposed; library simplified, no collapse/group merge rules",
+      "source": "19/20,24/25,29/30 debug Back images; current-source result 33/40"
+    }
+  ],
+  "variants": [
+    {
+      "id": "chooser",
+      "page": "Standard Part",
+      "state": "chooser",
+      "language": "en-US",
+      "profile": "All standard profiles",
+      "source": {
+        "image": "source/15-chooser.png",
+        "page": "source/15-chooser.png",
+        "label": "OBSERVED · five-profile chooser",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=chooser",
+        "image": "screens-v2/chooser.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Circle remains prior-batch context; four additional branches are this review."
+    },
+    {
+      "id": "square-section",
+      "page": "Standard Part",
+      "state": "square-section",
+      "language": "en-US",
+      "profile": "square",
+      "source": {
+        "image": "source/16-square-section.png",
+        "page": "source/16-square-section.png",
+        "label": "OBSERVED · square section",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=square-section",
+        "image": "screens-v2/square-section.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Normalize source labels; HTML numeric fields and validation are target proposals."
+    },
+    {
+      "id": "square-ends",
+      "page": "Standard Part",
+      "state": "square-ends",
+      "language": "en-US",
+      "profile": "square",
+      "source": {
+        "image": "source/18-square-ends-settled.png",
+        "page": "source/18-square-ends-settled.png",
+        "label": "OBSERVED · square ends",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=square-ends",
+        "image": "screens-v2/square-ends.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Source field structure retained; illustration redrawn. No dimension-driven or angled geometry."
+    },
+    {
+      "id": "rectangle-section",
+      "page": "Standard Part",
+      "state": "rectangle-section",
+      "language": "en-US",
+      "profile": "rectangle",
+      "source": {
+        "image": "source/21-rectangle-section.png",
+        "page": "source/21-rectangle-section.png",
+        "label": "OBSERVED · rectangle section",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=rectangle-section",
+        "image": "screens-v2/rectangle-section.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Normalize source labels; HTML numeric fields and validation are target proposals."
+    },
+    {
+      "id": "rectangle-ends",
+      "page": "Standard Part",
+      "state": "rectangle-ends",
+      "language": "en-US",
+      "profile": "rectangle",
+      "source": {
+        "image": "source/23-rectangle-ends-settled.png",
+        "page": "source/23-rectangle-ends-settled.png",
+        "label": "OBSERVED · rectangle ends",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=rectangle-ends",
+        "image": "screens-v2/rectangle-ends.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Source field structure retained; illustration redrawn. No dimension-driven or angled geometry."
+    },
+    {
+      "id": "ellipse-section",
+      "page": "Standard Part",
+      "state": "ellipse-section",
+      "language": "en-US",
+      "profile": "ellipse",
+      "source": {
+        "image": "source/26-ellipse-section.png",
+        "page": "source/26-ellipse-section.png",
+        "label": "OBSERVED · ellipse section",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=ellipse-section",
+        "image": "screens-v2/ellipse-section.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Normalize source labels; HTML numeric fields and validation are target proposals."
+    },
+    {
+      "id": "ellipse-ends",
+      "page": "Standard Part",
+      "state": "ellipse-ends",
+      "language": "en-US",
+      "profile": "ellipse",
+      "source": {
+        "image": "source/28-ellipse-ends-settled.png",
+        "page": "source/28-ellipse-ends-settled.png",
+        "label": "OBSERVED · ellipse ends",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=ellipse-ends",
+        "image": "screens-v2/ellipse-ends.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Source field structure retained; illustration redrawn. No dimension-driven or angled geometry."
+    },
+    {
+      "id": "stadium-section",
+      "page": "Standard Part",
+      "state": "stadium-section",
+      "language": "en-US",
+      "profile": "stadium",
+      "source": {
+        "image": "source/31-stadium-section.png",
+        "page": "source/31-stadium-section.png",
+        "label": "OBSERVED · stadium section",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=stadium-section",
+        "image": "screens-v2/stadium-section.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Normalize source labels; HTML numeric fields and validation are target proposals."
+    },
+    {
+      "id": "stadium-ends",
+      "page": "Standard Part",
+      "state": "stadium-ends",
+      "language": "en-US",
+      "profile": "stadium",
+      "source": {
+        "image": "source/32-stadium-ends.png",
+        "page": "source/32-stadium-ends.png",
+        "label": "OBSERVED · stadium ends",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=stadium-ends",
+        "image": "screens-v2/stadium-ends.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Source field structure retained; illustration redrawn. No dimension-driven or angled geometry."
+    },
+    {
+      "id": "stadium-created",
+      "page": "Main result",
+      "state": "stadium-created",
+      "language": "en-US",
+      "profile": "stadium",
+      "source": {
+        "image": "source/33-stadium-created.png",
+        "page": "source/33-stadium-created.png",
+        "label": "OBSERVED · Stadium created as second part",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=stadium-created",
+        "image": "screens-v2/stadium-created.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "Target name Stadium W80 × H40 replaces source Oblate Width80 X R20; fixed outline geometry."
+    },
+    {
+      "id": "profile-error",
+      "page": "Standard Part",
+      "state": "profile-error",
+      "language": "en-US",
+      "profile": "square",
+      "source": {
+        "image": "source/16-square-section.png",
+        "page": "source/16-square-section.png",
+        "label": "CONTEXT ONLY · no OEM validation error captured",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=profile-error",
+        "image": "screens-v2/profile-error.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "PROPOSED validation state; source image is ordinary Square page context."
+    },
+    {
+      "id": "ends-error",
+      "page": "Standard Part",
+      "state": "ends-error",
+      "language": "en-US",
+      "profile": "square",
+      "source": {
+        "image": "source/18-square-ends-settled.png",
+        "page": "source/18-square-ends-settled.png",
+        "label": "CONTEXT ONLY · no OEM validation error captured",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=ends-error",
+        "image": "screens-v2/ends-error.png"
+      },
+      "function_ids": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "note": "PROPOSED validation state; source image is ordinary Square page context."
+    }
+  ]
+}

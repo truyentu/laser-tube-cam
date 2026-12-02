@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "screen_id": "QT-G4-EXPORT-010",
+  "baseline_id": "G4-EXPORT-R01-P3",
+  "name": "G4 Export R01-P3",
+  "created_at": "2026-11-14T11:24:23.168Z",
+  "approval": "NOT_REVIEWED",
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "G4-E01",
+      "title": "Build scoped CAM job preview",
+      "trigger": "Build review preview",
+      "input": "Current / Checked / All Results and requested .ltcp basename; accepted committed sources/Craft/layers/order/placements/repeats.",
+      "units": "mm, deg, mm/min, W, ms; suggestions remain optional.",
+      "condition": "Captured document/generation/revision/operation/source/result context is current; nonempty complete selection; typed producer/assembler/codec validation succeeds.",
+      "result": "Stage one detached immutable job. Compile missing derived paths internally from committed intent if needed. Show qualified summary and enable Export only for fully valid job.",
+      "cancel": "Form Cancel/Close/Escape discards draft; preview Done/Cancel/Close closes without writing.",
+      "error": "Filename/empty/unchecked/stale/unsupported source or contour error is visible. No partial job or silent filtering.",
+      "data_effect": "No file, authoring revision, savedRevision, project path, selection/checks, Results or accepted Craft mutation. No implicit Apply/Nest/Sort/legacy Generate.",
+      "source": "B06 E03/E04/E05 preview and error rules; B07 scope/context; approved G4 technical contract. Proposed write-enabled adaptation.",
+      "evidence": "Current and All + unchecked/unsupported fixture shown; positive Checked and real typed validation require T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E02",
+      "title": "Choose destination or cancel",
+      "trigger": "Export .ltcp… in validated preview",
+      "input": "Native Windows Save As, CAM job (*.ltcp), seeded requested basename; selected filesystem destination.",
+      "units": "Filesystem path; not an editable project Save.",
+      "condition": "Validated candidate and current context before chooser and immediately before atomic begin.",
+      "result": "Native chooser owns overwrite confirmation. Reject active editable project destination including normalized/canonical paths and existing-file aliases; keep preview for another destination.",
+      "cancel": "Destination Cancel and overwrite Cancel return unchanged preview; no write, no revision or project-path mutation.",
+      "error": "Choose a different destination; this is the open editable project. Other invalid destinations show visible error; retry available.",
+      "data_effect": "Output destination only; editable project path never changes.",
+      "source": "B06 staged flow plus proposed G4 destination isolation; native chooser layout is excluded from layout approval.",
+      "evidence": "HTML demonstrates Save/Cancel with labeled chooser illustration only. Actual native dialog, overwrite cancellation and alias checks require T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E03",
+      "title": "Atomic write, receipt and retry",
+      "trigger": "Native destination confirmation after guards",
+      "input": "Validated detached job bytes and exact destination; bounded atomic store.",
+      "units": "Receipt path and encoded byte count.",
+      "condition": "Encode/validate before begin; no direct-write fallback; receipt only after successful atomic commit.",
+      "result": "Success says Wrote machine-neutral CAM job with exact path/bytes; no No-file-written notice remains. Failure preserves old destination, keeps preview and permits another choice/retry.",
+      "cancel": "Done/Cancel/Close outside atomic busy only closes without further write; destination Cancel performs no write.",
+      "error": "Visible failure with old-file-preserved meaning; no success receipt before commit.",
+      "data_effect": "Never clears dirty or changes savedRevision/editable project path; no selection/checks/Results mutation or machine-ready claim.",
+      "source": "Approved G4 technical atomic output contract; T10 tests are separate real-disk evidence. New UI adaptation.",
+      "evidence": "HTML receipt path/43,210 bytes and writes counter are fixture values, not real output. Real Qt integration remains T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E04",
+      "title": "Context, busy and late completion",
+      "trigger": "Context change before write; atomic write begins/completes",
+      "input": "Document generation/content/operation and source/result token captured with immutable candidate.",
+      "units": "Exact identity/revision tokens.",
+      "condition": "Recheck before begin; completion delivered safely to original owner and staged snapshot.",
+      "result": "Pre-write context change disables Export and requires reopen. Busy shows Writing… and disables Export/Done/Cancel/Close. Late receipt describes original bytes, never acknowledges newer document or executes pending New/Open/Export.",
+      "cancel": "No competing close/cancel once atomic writing begins; no pending action replay after completion.",
+      "error": "Context changed — reopen this dialog. No stale write or partial acceptance.",
+      "data_effect": "No new-document Save acknowledgment; immutable snapshot and owner-safe completion.",
+      "source": "G4 immutable operations/atomic output contracts; proposed UI busy/context state.",
+      "evidence": "Busy/context state visually shown; actual token races/lifetime and async delivery require T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E05",
+      "title": "One Export route; preserve Apply workflow",
+      "trigger": "Ribbon File / File menu / result-context Export; existing Craft Apply",
+      "input": "Existing independent Current/Checked/All context and committed Craft intent.",
+      "units": "Existing project units.",
+      "condition": "Existing busy/current part/result guards; typed per-job resolver gates Export.",
+      "result": "All primary Export entries use same staged flow; no primary legacy G-code path and no added Generate/Prepare button. Existing Craft controls/layout/Apply/Cancel/no-op/revision/stale rules remain.",
+      "cancel": "Existing Craft Cancel discards draft; no implicit Apply while preparing Export.",
+      "error": "Qualified unsupported/missing capability error; no full legacy pipeline fallback or caller boolean release.",
+      "data_effect": "Only explicit authoring commands can commit Craft; derived compilation alone does not alter authoring/savedRevision.",
+      "source": "B03 Apply/Cancel, B07 integrated shell/workflow, approved G4 technical adaptation.",
+      "evidence": "Static inherited shell is context only; routes and real Apply regression remain T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    }
+  ],
+  "sources": [
+    {
+      "id": "input-1",
+      "path": "approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119F184563C663FBFC566EFC971889743625FAF026849BD8B3ADB305C0F0957"
+    },
+    {
+      "id": "input-2",
+      "path": "approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "FD79874B950F5F11096D21EB416D91B4FA06D05F496777E7A65228877216F539"
+    },
+    {
+      "id": "input-3",
+      "path": "approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4"
+    },
+    {
+      "id": "input-4",
+      "path": "approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266DB5FA5D11F031C61AE48F4723055C0325EC06C31E42077C1BF1220C0F010"
+    },
+    {
+      "id": "input-5",
+      "path": "approved/TK-MAIN-001/B07-R01-P1/screens/workspace.png",
+      "sha256": "3ED69F288EF18B6DA3B2314081864801C96ED7047D79F6FEAC1C07B961DA9E05"
+    },
+    {
+      "id": "input-6",
+      "path": "approved/TK-FILES-006/B06-R02-P1/screens/export-current.png",
+      "sha256": "5BFAFC5EE52E9D7666FB59638BF48573B0BEA7CBB828C1DC8B1A18BE52E4CE6A"
+    },
+    {
+      "id": "input-7",
+      "path": "approved/TK-FILES-006/B06-R02-P1/screens/export-preview.png",
+      "sha256": "7F3748B603CCF3D8696DB26137643485AE8C0C8B96E15BBA34BB562B8B03C0DD"
+    },
+    {
+      "id": "input-8",
+      "path": "approved/TK-FILES-006/B06-R02-P1/screens/export-unchecked.png",
+      "sha256": "75AFD43611C574AF0F34889F329FB2169568FC5B6770936CD1B3B0E6ED0D4B25"
+    },
+    {
+      "id": "input-9",
+      "path": "approved/TK-FILES-006/B06-R02-P1/screens/export-stale.png",
+      "sha256": "DA412CF653C10F32FD39C39375B6546F01E901DE6F040A488E42BA153B1B5432"
+    },
+    {
+      "id": "input-10",
+      "path": "approved/TK-CRAFT-003/B03-R01-P1/screens-v3/comp.png",
+      "sha256": "B85A81631EA425D65CE1566E33A0223153B74A40BDEA947825B6945300329B12"
+    },
+    {
+      "id": "input-11",
+      "path": "approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "id": "input-12",
+      "path": "approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-073.png",
+      "sha256": "648D2BDBBDC3B4F294EA23189606F2702FFD26A7813F4C522F5FED6FBA6A8E8F"
+    },
+    {
+      "id": "input-13",
+      "path": "approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-073.txt",
+      "sha256": "09C1615A1EF496E407E4B1F4F42CB63B767C156ABC5E94E7BC4814FF518D7FF3"
+    },
+    {
+      "id": "input-14",
+      "path": "approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-074.png",
+      "sha256": "A762DEE16896FE2C27D2D01B5FA8C705055A14BC6905A7E65E220BBC8C5499AB"
+    },
+    {
+      "id": "input-15",
+      "path": "approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-074.txt",
+      "sha256": "5928D8E7B8CF23123593B5E377666CBC3666942F6D45105FF56E4083D2BF3137"
+    },
+    {
+      "id": "input-16",
+      "path": "approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-075.png",
+      "sha256": "74E55B984B99406923DF06DE59545707E2341F0D991F0C97AFB811632502DAD2"
+    },
+    {
+      "id": "input-17",
+      "path": "approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-075.txt",
+      "sha256": "580A70B275311C9D1DE9FD60E3466CE33E8CF0BD5795DAB06AC9FC1472D6ED43"
+    },
+    {
+      "id": "technical-contract",
+      "path": "reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331A30D05AC25BF85B6438A188F43111432B4D598395E177FADA8BA2C1A6A911"
+    },
+    {
+      "id": "technical-decision",
+      "path": "decisions/2026-11-14-qt-g4-job.md",
+      "sha256": "79BADCBBE7781BC442BDD6BD5C1E47CAFA50F49C88F301C018365D2FD6AA7742"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CAPTURE-REPORT-v3.json",
+      "sha256": "0D86254932801607B622858B4061EBA70244B7BEC8C67F005D2C0F8E213709F5"
+    },
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "44418C98ADE72923F8CD659DA73E3E12112ADF2455677B78C8EB1860598BE3B4"
+    },
+    {
+      "path": "delta.css",
+      "sha256": "87D3C90B1EC7F308B46FEFF814E8826205C791AAC14A691D0DDF9E9068F06631"
+    },
+    {
+      "path": "delta.js",
+      "sha256": "880D23DB70C7D3F5EDA1E69C2DEBE0B3E631C9C18E0917125A90670A0FCEF35D"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "E63FCAF2C69E423033FBF75CBAE47BFBE4B9DBC5C7723F6D89BB689736222E18"
+    },
+    {
+      "path": "inherited.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "4D246945092DF34B71223942E5374C99834E337824A26E642650F58B09DF9EF3"
+    },
+    {
+      "path": "qa-v2/destination-cancel.png",
+      "sha256": "3A61EFD149EFCC05E3F37FAA5914CF0341017DC349C71182C67D56D0183EF55F"
+    },
+    {
+      "path": "qa-v2/destination-cancel.png.json",
+      "sha256": "72408B433D812F7B08951D488C1D97E698E1F48D6CA26975AC7CD1267DFC25AB"
+    },
+    {
+      "path": "qa-v2/destination-confirm.png",
+      "sha256": "7A1D5C9C7B69E49F9E3331B96102734B453B7EF66398BF7198AF10320B62477C"
+    },
+    {
+      "path": "qa-v2/destination-confirm.png.json",
+      "sha256": "2F0DD642AA759D3C6BC55600B196CAA4438B2AB5C1F12E1F180DCCC5EDA81775"
+    },
+    {
+      "path": "qa-v2/done-no-write.png",
+      "sha256": "38E4C1084FFB3D82B6963FE1B57E713142841EFF96CCF9072EF775D155C38928"
+    },
+    {
+      "path": "qa-v2/done-no-write.png.json",
+      "sha256": "E20A0CCE7648A76E0294B8CF2612D41BF72008C2F30568170C1034998D2BFD0E"
+    },
+    {
+      "path": "qa-v2/invalid-and-cancel.png",
+      "sha256": "38E4C1084FFB3D82B6963FE1B57E713142841EFF96CCF9072EF775D155C38928"
+    },
+    {
+      "path": "qa-v2/invalid-and-cancel.png.json",
+      "sha256": "F350B11477EC5C8892522D42AF331864264D086A7A1C85A9DAE44E1436F8B3BE"
+    },
+    {
+      "path": "qa-v2/retry-after-failure.png",
+      "sha256": "1B5A4CCD7798AE788BAA4F97E5963A535C499F03F7A266A2A2CF164960B8F797"
+    },
+    {
+      "path": "qa-v2/retry-after-failure.png.json",
+      "sha256": "5E743393FAD229D4B9D7BC450CAE0FD4604CAF5A05E68D01F90317DADDA574BC"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "E6C7F04B327DFB911E01C4F5F762C73BC1198DF2797CF161EEAA5453DA50C875"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "8BD4EDBEBDD59BE4666AF0CF07F3A52752FF2729578253E694F67C54624D18E5"
+    },
+    {
+      "path": "screens-v3/all.png",
+      "sha256": "22EB7D5204BE5CDC7AC521389BC4F11E7F5F5AD23CBDF73ECAAB4BECCF9818DE"
+    },
+    {
+      "path": "screens-v3/all.png.json",
+      "sha256": "71E3DEB11C6BEB11145415BFCAAE0A244CC5A61215FE89EA26AE9F8C9609CCBA"
+    },
+    {
+      "path": "screens-v3/busy.png",
+      "sha256": "958F7E6DA874CF00D7F28DA03EAE118A8F75D7BFEA40285EA685EE3ADFC1AD46"
+    },
+    {
+      "path": "screens-v3/busy.png.json",
+      "sha256": "A1BC67E2CC5ABE26561191FAFAA50DCA37A8AF401CAFB02850C10BEF8EE531F0"
+    },
+    {
+      "path": "screens-v3/context-changed.png",
+      "sha256": "9155D5F12F70895BC8E2C9151BEAB8474B967A6158887AB402B52B942A2BDDD6"
+    },
+    {
+      "path": "screens-v3/context-changed.png.json",
+      "sha256": "CD3EA6BFE15A1479C150E13E35A4F9A2BA33139F159ED2DBA1DBCD282716945F"
+    },
+    {
+      "path": "screens-v3/form.png",
+      "sha256": "E43691E949885BDD43718ECF8E9F08D7610688ACAB8F1F7F7CA2F7DEF84FA5BD"
+    },
+    {
+      "path": "screens-v3/form.png.json",
+      "sha256": "DA7735674E1D927D4057A9D57636D85E72F62E7986E6D0E64E93028A30EDF171"
+    },
+    {
+      "path": "screens-v3/preview.png",
+      "sha256": "8930D4DB60F2A9CF170D28B0BE498C83D634D3016D476877B327513A2C8A1B32"
+    },
+    {
+      "path": "screens-v3/preview.png.json",
+      "sha256": "7265D5D66D9F9DB25E722BFE160DE26C7D402756CA8A212E3114DBBC0128CB6F"
+    },
+    {
+      "path": "screens-v3/success.png",
+      "sha256": "737E3A7C34C6C208976F645137BE2FB7E95E98B5C7A4259239FD334576094800"
+    },
+    {
+      "path": "screens-v3/success.png.json",
+      "sha256": "39BD253D04BBC7E80A2600902C43E7BA4E2B63FEE975C2F5DE6D98D22F279A8C"
+    },
+    {
+      "path": "screens-v3/unchecked.png",
+      "sha256": "30A23D5453DA2F1EA80E6E297FCF5BF64291EFC5FA18A71C880F59D258D3E3E6"
+    },
+    {
+      "path": "screens-v3/unchecked.png.json",
+      "sha256": "9E51FD58AE43F5C52C3657C65DCFCE70F49D3792081FA581E5076AA816E0A358"
+    },
+    {
+      "path": "screens-v3/unsupported.png",
+      "sha256": "65AA279DE8C495FE426E70BA59D4E81100D9CBBFC544CE3314A7199041B15CA3"
+    },
+    {
+      "path": "screens-v3/unsupported.png.json",
+      "sha256": "E4AF1489070EBE0DE38674B80B197746D4910A3760B9D34B38FA95EF9D00F7C4"
+    },
+    {
+      "path": "screens-v3/write-error.png",
+      "sha256": "3261E7ADE41B918D687620310F44CFE91E5863CD2A4B967917E9208D683E8F7D"
+    },
+    {
+      "path": "screens-v3/write-error.png.json",
+      "sha256": "6FBD166E5BC029CC4A15C3599E795ADBA8C055A912A52937C0E7641C79BBD898"
+    },
+    {
+      "path": "shell-context.png",
+      "sha256": "2B36F42D8A35191FA55053B8D57E85192AEF9A3019AF53E9E6EBD2F557400C49"
+    },
+    {
+      "path": "shell-context.png.json",
+      "sha256": "B97F8504EEF87AD95AA7735FE5A7369F3DE30BD3F568E7088FFE9F76B4DACAC6"
+    },
+    {
+      "path": "source/b03-compensation.png",
+      "sha256": "B85A81631EA425D65CE1566E33A0223153B74A40BDEA947825B6945300329B12"
+    },
+    {
+      "path": "source/b06-form.png",
+      "sha256": "5BFAFC5EE52E9D7666FB59638BF48573B0BEA7CBB828C1DC8B1A18BE52E4CE6A"
+    },
+    {
+      "path": "source/b06-preview.png",
+      "sha256": "7F3748B603CCF3D8696DB26137643485AE8C0C8B96E15BBA34BB562B8B03C0DD"
+    },
+    {
+      "path": "source/b06-stale.png",
+      "sha256": "DA412CF653C10F32FD39C39375B6546F01E901DE6F040A488E42BA153B1B5432"
+    },
+    {
+      "path": "source/b06-unchecked.png",
+      "sha256": "75AFD43611C574AF0F34889F329FB2169568FC5B6770936CD1B3B0E6ED0D4B25"
+    },
+    {
+      "path": "source/b07-workspace.png",
+      "sha256": "3ED69F288EF18B6DA3B2314081864801C96ED7047D79F6FEAC1C07B961DA9E05"
+    },
+    {
+      "path": "source/manual-73.png",
+      "sha256": "648D2BDBBDC3B4F294EA23189606F2702FFD26A7813F4C522F5FED6FBA6A8E8F"
+    },
+    {
+      "path": "source/manual-73.txt",
+      "sha256": "09C1615A1EF496E407E4B1F4F42CB63B767C156ABC5E94E7BC4814FF518D7FF3"
+    },
+    {
+      "path": "source/manual-74.png",
+      "sha256": "A762DEE16896FE2C27D2D01B5FA8C705055A14BC6905A7E65E220BBC8C5499AB"
+    },
+    {
+      "path": "source/manual-74.txt",
+      "sha256": "5928D8E7B8CF23123593B5E377666CBC3666942F6D45105FF56E4083D2BF3137"
+    },
+    {
+      "path": "source/manual-75.png",
+      "sha256": "74E55B984B99406923DF06DE59545707E2341F0D991F0C97AFB811632502DAD2"
+    },
+    {
+      "path": "source/manual-75.txt",
+      "sha256": "580A70B275311C9D1DE9FD60E3466CE33E8CF0BD5795DAB06AC9FC1472D6ED43"
+    },
+    {
+      "path": "source/sl-workspace.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "04410040755E7CFF08955E372D7906601917C020DAF23B6A8630E013F4BBA5E8"
+    },
+    {
+      "path": "TECHNICAL-CONTEXT.md",
+      "sha256": "C652BEB624CAD6ADE83E5CDAB162BD5DCDFCC6F9C7C1BF92D6AC94A07D555095"
+    },
+    {
+      "path": "UI-DELTA-INPUTS.json",
+      "sha256": "77D01A2EDD35F32BF250AE7894C5E27E6CDB1766FAE4A2ED0A63069863AFD2D3"
+    },
+    {
+      "path": "UI-DELTA.md",
+      "sha256": "E6069630C52AE2E271F45D5FE976CDFADBB00F16D344394CAAA1D86C472E40D7"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "9B8C950FE2B346B2DED959612371FEBA133716F23CFDEBB156CA8C210AA155EB"
+    }
+  ]
+}

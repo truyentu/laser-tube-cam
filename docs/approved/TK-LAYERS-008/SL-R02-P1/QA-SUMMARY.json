@@ -1,0 +1,424 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-10T17:02:53.348Z",
+  "model": {
+    "tests": 48,
+    "pass": 48,
+    "unchanged_from_R01": true,
+    "report": "MODEL-TESTS.txt"
+  },
+  "browser": {
+    "unique_scenario_groups": 24,
+    "definition_steps": 318,
+    "note": "318 logical definition steps include assertions, wrapper toggle omissions, fixture commands and inputs; not318physical clicks. Entry paths adapted to real menus.",
+    "report": "qa/all-r01/REPORT.json"
+  },
+  "actual_pointer_keyboard": {
+    "checks": 12,
+    "report": "qa/all-r01/REPORT.json"
+  },
+  "supporting_controls": {
+    "checks": 11,
+    "report": "qa/extra-r02/REPORT.json"
+  },
+  "shell": {
+    "checks": 23,
+    "report": "qa/shell-r03/REPORT.json",
+    "status": "PASS_WITH_SCOPED_DELTAS",
+    "full_state": "CONTEXT_MISMATCH"
+  },
+  "selected_visual_states": [
+    {
+      "state": "workspace",
+      "file": "qa/screens-r02/workspace.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": []
+      },
+      "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "empty",
+      "file": "qa/extra-r02/empty.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": []
+      },
+      "sha256": "a8cbbd757cf5c0262f06b950002d0048b21efd3a357e838c83c83e46d8f37dfb",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "editor",
+      "file": "qa/screens-r02/editor.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "metadata",
+      "file": "qa/screens-r02/metadata.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "invalid",
+      "file": "qa/screens-r02/invalid.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "assign",
+      "file": "qa/screens-r02/assign.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 135.328125,
+            "width": 646,
+            "height": 501.34375
+          }
+        ]
+      },
+      "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "all",
+      "file": "qa/screens-r02/all.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 135.328125,
+            "width": 646,
+            "height": 501.34375
+          }
+        ]
+      },
+      "sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "mixed",
+      "file": "qa/screens-r02/mixed.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 135.328125,
+            "width": 646,
+            "height": 501.34375
+          }
+        ]
+      },
+      "sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "no-selection",
+      "file": "qa/screens-r02/no-selection.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 135.328125,
+            "width": 646,
+            "height": 501.34375
+          }
+        ]
+      },
+      "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "suggestions",
+      "file": "qa/screens-r02/suggestions.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "intent",
+      "file": "qa/screens-r02/intent.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Bounded internal field scroll; counts and footer remain visible"
+    },
+    {
+      "state": "engrave",
+      "file": "qa/screens-r02/engrave.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "result",
+      "file": "qa/screens-r02/result.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      },
+      "sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "stale",
+      "file": "qa/screens-r02/stale.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": []
+      },
+      "sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "import",
+      "file": "qa/screens-r02/import.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 350.5,
+            "y": 197.96875,
+            "width": 665,
+            "height": 376.046875
+          }
+        ]
+      },
+      "sha256": "de9704e9d0d107ba0f0a516f124935a86e8e29c460117d0707d0e8a6d051077f",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "import-blocked",
+      "file": "qa/screens-r02/import-blocked.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 350.5,
+            "y": 197.96875,
+            "width": 665,
+            "height": 376.046875
+          }
+        ]
+      },
+      "sha256": "cf7aa3134c0ffd09f93c3fb5a9291b5c613fc038cd3071d757be78de289d0fc6",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    },
+    {
+      "state": "dirty",
+      "file": "qa/screens-r02/dirty.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 405.5,
+            "y": 268.5,
+            "width": 555,
+            "height": 235
+          }
+        ]
+      },
+      "sha256": "68134dfe0d8de907ad0b8180a28c3972ccd38fda12363122afae8b5d1ceb7a11",
+      "visual_inspection": "VIEWED_IN_MODEL_IMAGE_TOOL",
+      "finding": "Readable fields/counts, correct state and no unexplained shell drift or whole-page clipping"
+    }
+  ],
+  "protected": {
+    "files": 4324,
+    "all_unchanged": true,
+    "historical_files": 3490,
+    "historical_unchanged": true
+  },
+  "selected_baselines": {
+    "count": 9,
+    "artifacts": 1321,
+    "status": "PASS"
+  },
+  "history": [
+    "shell-r01: execution sandbox disconnected browser; task-scoped Chrome launch permission used, Chrome sandbox retained",
+    "shell-r02 passed then visual inspection refined unsupported button states, locks and preserved result controls",
+    "screens-r02 final16states + extra-r02 empty; prior captures preserved, no duplicated coverage",
+    "Behavior24groups and12pointer checks ran before scoped radio/placement/context/notice refinements; affected supporting controls and wrapper passed11extra checks, final17states recaptured"
+  ],
+  "limits": [
+    "No global pixel score, masks, rewritten approved PNG or auto design approval",
+    "Supporting out-of-scope commands show a scope notice; not a replacement for B07 integrated functionality",
+    "Qt/native capture and product/engine acceptance remain UNVERIFIED"
+  ]
+}

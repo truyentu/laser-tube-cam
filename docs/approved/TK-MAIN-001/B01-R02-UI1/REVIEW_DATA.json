@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "data": [
+    {
+      "key": "part",
+      "origin": "Observed field meanings; target local schema",
+      "unit": "mm / degrees",
+      "ownership": "HTML in-page fixture; not product engine"
+    },
+    {
+      "key": "staged_circle",
+      "origin": "Target user input",
+      "unit": "mm / degrees / X or Z",
+      "ownership": "Wizard only until final Next; Cancel preserves committed part"
+    },
+    {
+      "key": "requested_quantity",
+      "origin": "Target user input; proposed 1–9999",
+      "unit": "integer parts",
+      "ownership": "Demand, separate from nest repetitions"
+    },
+    {
+      "key": "selected_contours",
+      "origin": "Target interaction",
+      "unit": "fixture start/end IDs",
+      "ownership": "Viewport selection, separate from library checkbox/current part"
+    },
+    {
+      "key": "nesting_results",
+      "origin": "Not generated",
+      "unit": "none",
+      "ownership": "Future P3 batch"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "TK-MAIN-001",
+      "to": "TK-PART-001",
+      "status": "NOT_REVIEWED; Add menu/chooser/diameter/parameters"
+    },
+    {
+      "from": "Final Next",
+      "to": "TK-MAIN-001 loaded",
+      "status": "Local fixture only; no automatic downstream operation"
+    }
+  ],
+  "open_items": [
+    "User approved basic layout only: loaded, selected, add-menu. Excluded pending layouts: empty. All functions remain NOT_REVIEWED; OEM semantics/calculations remain unverified.",
+    "OEM numeric validation, edited-value persistence, axis switching/nonzero end angles and naming/collision rules remain OPEN. No source file saved. Manual revision match unknown.",
+    "Fixed schematic SVG and icons; no CAD import, geometry calculation, Nest, Sort, export or Qt implementation.",
+    "Factory defaults are not established: 100/100/2 are observed session values."
+  ],
+  "screen_id": "TK-MAIN-001",
+  "title": "Main workspace · basic UI layout · R02",
+  "functions": [
+    {
+      "id": "TK-F01",
+      "title": "Open Add menu / Standard Part",
+      "trigger": "Plus → Add standard part; empty library entry",
+      "input": "Entry choice",
+      "condition": "CAM workspace",
+      "result": "Open chooser; preserve current part/selection",
+      "cancel": "Menu close / chooser Cancel preserves context",
+      "data_effect": "No part created until final Next",
+      "evidence": "OBSERVED entry/menu; target reset of staged defaults PROPOSED",
+      "source": "01-chooser / 21-pinned-menu / 31-cancel-main; manual PDF13"
+    },
+    {
+      "id": "TK-F05",
+      "title": "Library checkbox and current part",
+      "trigger": "Checkbox / part thumbnail",
+      "input": "Current fixture / library boolean",
+      "condition": "Part loaded",
+      "result": "Checkbox changes library selection independently of current part and contour selection",
+      "cancel": "Uncheck retains current viewport; thumbnail keeps displayed part",
+      "data_effect": "Preview context only",
+      "evidence": "OBSERVED unchecked library with current/contour context; target gestures PROPOSED",
+      "source": "09-main-loaded / 11-contour-settled / manual PDF5,9"
+    },
+    {
+      "id": "TK-F06",
+      "title": "Select / clear contour",
+      "trigger": "Click end-contour hit area; background; Select menu",
+      "input": "Start/end fixture contour IDs",
+      "condition": "Current part exists",
+      "result": "Dotted contour + magenta sequence; background clears; target Select all supports both",
+      "cancel": "Click-again toggle/all/clear and larger hit areas are PROPOSED",
+      "data_effect": "Selection only; library checkbox/quantity retained",
+      "evidence": "OBSERVED click and background responses; target additions PROPOSED",
+      "source": "09-main-loaded / 11-contour-settled / 12-clear-selection"
+    },
+    {
+      "id": "TK-F07",
+      "title": "Requested part quantity",
+      "trigger": "Change Requested field",
+      "input": "Integer 1–9999, proposed preview bounds",
+      "condition": "Part exists",
+      "result": "Update demand and library summary; results remain empty",
+      "cancel": "Reject invalid quantity, restore previous value",
+      "data_effect": "Part demand separate from nest result repetitions",
+      "evidence": "PROPOSED bounds and binding; source displays 1 / 1",
+      "source": "09-main-loaded; manual PDF7,73"
+    },
+    {
+      "id": "TK-F08",
+      "title": "Display overlays",
+      "trigger": "Display menu toggles",
+      "input": "Sequence numbers, starting points, axes",
+      "condition": "Workspace",
+      "result": "Toggle illustrated overlays",
+      "cancel": "Toggle again restores; part data retained",
+      "data_effect": "View preferences in this page only",
+      "evidence": "MANUAL context and PROPOSED demo toggles",
+      "source": "Manual PDF10; source 09 sequence/axis visible"
+    },
+    {
+      "id": "TK-F09",
+      "title": "Preview view preset",
+      "trigger": "View → Isometric / Front / Fit",
+      "input": "Illustration preset",
+      "condition": "Part exists",
+      "result": "Change/reset fixed SVG presentation",
+      "cancel": "No geometry, quantity or selection mutation",
+      "data_effect": "View only, not CAD camera",
+      "evidence": "PROPOSED schematic behavior",
+      "source": "Manual PDF10 view context"
+    },
+    {
+      "id": "TK-F10",
+      "title": "Active preview layer",
+      "trigger": "Click palette",
+      "input": "Layer 1–10",
+      "condition": "Workspace",
+      "result": "Change active layer status",
+      "cancel": "Choose another palette entry",
+      "data_effect": "Does not assign process or reassign contours",
+      "evidence": "PROPOSED behavior; palette OBSERVED",
+      "source": "09-main-loaded palette"
+    },
+    {
+      "id": "TK-F11",
+      "title": "New preview",
+      "trigger": "File → New preview",
+      "input": "Confirm / Cancel",
+      "condition": "Confirmation if local fixture exists",
+      "result": "Confirm clears only this HTML page fixture",
+      "cancel": "Cancel preserves all local fixture context",
+      "data_effect": "In-page memory only, no files deleted",
+      "evidence": "PROPOSED",
+      "source": "R02 review behavior; source Save/dirty state OPEN"
+    },
+    {
+      "id": "TK-F12",
+      "title": "Deferred scope notice",
+      "trigger": "Click deferred entry or enabled ribbon tool",
+      "input": "Tool label",
+      "condition": "Review workspace",
+      "result": "Explain scope; preserve current context",
+      "cancel": "OK returns to context or chooser",
+      "data_effect": "No CAD/process/nesting/file effects",
+      "evidence": "Review harness mechanism",
+      "source": "B01 scope and roadmap"
+    }
+  ],
+  "variants": [
+    {
+      "id": "main-loaded",
+      "page": "Main workspace",
+      "state": "loaded",
+      "language": "en-US",
+      "profile": "CAM · Circle D100 fixture",
+      "source": {
+        "image": "source/09-main-loaded.png",
+        "page": "source/09-main-loaded.png",
+        "label": "OBSERVED · Circle D100 loaded/current",
+        "note": "Actual English source image from TubeKit 2.0.0.53437."
+      },
+      "draft": {
+        "html": "prototype.html?state=loaded",
+        "image": "screens/loaded-R02.png"
+      },
+      "function_ids": [
+        "TK-F01",
+        "TK-F05",
+        "TK-F06",
+        "TK-F07",
+        "TK-F08",
+        "TK-F09",
+        "TK-F10",
+        "TK-F11",
+        "TK-F12"
+      ],
+      "note": "Contour-only fixed SVG fixture, D100 / wall2 / L100. Target labels and library layout adapted; not CAD geometry.",
+      "hotspots": []
+    },
+    {
+      "id": "main-selected",
+      "page": "Main workspace",
+      "state": "selected",
+      "language": "en-US",
+      "profile": "CAM · Circle D100 fixture",
+      "source": {
+        "image": "source/11-contour-settled.png",
+        "page": "source/11-contour-settled.png",
+        "label": "OBSERVED · first contour clicked",
+        "note": "Actual English source image from TubeKit 2.0.0.53437."
+      },
+      "draft": {
+        "html": "prototype.html?state=selected",
+        "image": "screens/selected-R02.png"
+      },
+      "function_ids": [
+        "TK-F01",
+        "TK-F05",
+        "TK-F06",
+        "TK-F07",
+        "TK-F08",
+        "TK-F09",
+        "TK-F10",
+        "TK-F11",
+        "TK-F12"
+      ],
+      "note": "Dotted contour and magenta sequence; selected badge and broad hit targets are proposed adaptations.",
+      "hotspots": [
+        {
+          "function_id": "TK-F06",
+          "rect": [
+            0.48,
+            0.39,
+            0.13,
+            0.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main-add-menu",
+      "page": "Main workspace",
+      "state": "add-menu",
+      "language": "en-US",
+      "profile": "CAM · Circle D100 fixture",
+      "source": {
+        "image": "source/21-pinned-menu.png",
+        "page": "source/21-pinned-menu.png",
+        "label": "OBSERVED · Add menu",
+        "note": "Actual menu with seven entries; source image includes native tool cursor glow."
+      },
+      "draft": {
+        "html": "prototype.html?state=add-menu",
+        "image": "screens/add-menu-R02.png"
+      },
+      "function_ids": [
+        "TK-F01",
+        "TK-F12"
+      ],
+      "note": "Add menu opens from Plus; Standard part is the implemented branch. Other entries show deferred-scope notes.",
+      "hotspots": []
+    }
+  ]
+}

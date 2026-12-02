@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "format": "inspire-1",
+  "screen_id": "TK-CRAFT-003",
+  "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+  "name": "B03 Craft · Starting Point / Lead / Compensation / Microjoint",
+  "date": "2026-11-09",
+  "approval": {
+    "layout": "APPROVED",
+    "function_map": "APPROVED",
+    "decision": "đồng ý duyệt, tiếp theo là **B04 Nest → B05 Sort/Simulation → B06 Files/Export**.",
+    "scope": "B03 CRAFT-R01-P1 as presented: all18 English visual states and10 target function contracts TK-C01…TK-C10. Preserve SPEC source gaps, proposed ranges/errors/staging, fixed illustrative geometry and page-local metadata. No source/OEM validation, CAM solver/implementation, hardware acceptance, R02 function or B04/B05/B06 destination approval.",
+    "actor": "user",
+    "destination_screen_layouts_approved": false,
+    "inherited_function_ids": []
+  },
+  "implementation_verified": false,
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "TK-C01",
+      "title": "Contour selection and current-part scope",
+      "trigger": "Click contour; Select all / Clear selection",
+      "input": "Contour IDs, current part",
+      "condition": "Loaded fixture",
+      "result": "Toggle selected set without changing demand, parts or Results",
+      "cancel": "Background clears selection; no craft removal",
+      "data_effect": "Selection only; library selection vs contour selection distinct",
+      "evidence": "OBSERVED click contour1 dotted/purple; target toggle/all/clear and button hit area PROPOSED",
+      "source": "17-selected.png; R02 selection context"
+    },
+    {
+      "id": "TK-C02",
+      "title": "Place starting point",
+      "trigger": "Starting point → Place on contour; click contour",
+      "input": "Contour ID / eventual geometric point",
+      "condition": "Placement mode active",
+      "result": "Fixed illustrative start marker; subsequent clicks continue mode",
+      "cancel": "Exit / Escape / right-click ends mode, prior placed edits retained",
+      "data_effect": "Local per-contour start metadata",
+      "evidence": "MANUAL direct positioning/exits; source live manual mode NOT executed. HTML click maps to fixed schematic point, not actual coordinate picking; persistence on exit PROPOSED",
+      "source": "PDF34"
+    },
+    {
+      "id": "TK-C03",
+      "title": "Batch starting points",
+      "trigger": "Starting point → Batch; Apply",
+      "input": "Selected/all current part, accuracy mm, cutoff angle degrees, near/far/long-side/max-Z priority, avoidance flags",
+      "condition": "Matching graphics; proposed finite positive accuracy and angle0..360; enabled priority",
+      "result": "Commit metadata to matching contours; fixed near/far marker illustration",
+      "cancel": "Invalid/no selection/no match stays open, no commit; Cancel discards staged",
+      "data_effect": "Per-contour start intent only; no geometric solver",
+      "evidence": "OBSERVED dialog fields/Cancel; MANUAL near/far Y=0. Shared cutoff/hole priority list, target selected validation, Apply results, last-applied retention PROPOSED",
+      "source": "03-start-batch.png; PDF34"
+    },
+    {
+      "id": "TK-C04",
+      "title": "Lead-in and lead-out",
+      "trigger": "Lead; set type/angle/length/radius; Apply",
+      "input": "Independent None/Straight/Straight+Arc; mm/degrees",
+      "condition": "Active fields finite; length≥0, radius>0 for arc, angle0..360 proposed",
+      "result": "Commit lead metadata; fixed solid/dashed red illustrative lead markers",
+      "cancel": "Invalid keeps staged dialog, no change; Cancel preserves prior commit",
+      "data_effect": "Per-contour lead settings; zero length omits that illustrated lead",
+      "evidence": "OBSERVED Line/Line+arc/N/A,90°/3mm,conditional radius3mm,Cancel and later Confirm/log Set lead. Exact OEM trajectory OPEN; target validation and schematic effects PROPOSED",
+      "source": "05-lead.png / 06-lead-types.png / 07-lead-arc.png / 18-lead-selected.png / 19-lead-applied.png; PDF35/36"
+    },
+    {
+      "id": "TK-C05",
+      "title": "Lead position and application filters",
+      "trigger": "Toggle optional cutoff/hole position, choose scope/types",
+      "input": "Cutoff clockwise-from-Z angle; hole near/far/long-side/vertex; selected/all, cutoff/hole",
+      "condition": "Loaded current part, matching contour type",
+      "result": "Stage and commit intent only to matching contours",
+      "cancel": "No matching type or selected empty: explanatory proposed error, no commit",
+      "data_effect": "No hole/position solver; other current-part contours untouched",
+      "evidence": "OBSERVED control layout; MANUAL angle orientation and scope. Target current-part boundary, errors, preview behavior PROPOSED; outside-sheet/check-lead deferred",
+      "source": "05-lead.png; PDF36/37"
+    },
+    {
+      "id": "TK-C06",
+      "title": "Kerf compensation",
+      "trigger": "Compensation → distance/style/scope → Apply",
+      "input": "mm nonnegative finite; Automatic/Inward/Outward; cutoff/hole filters",
+      "condition": "Matching selected/all current-part contours",
+      "result": "Record inward for hole / outward for cutoff on Automatic; fixed white-original/green-offset illustration",
+      "cancel": "Invalid/no selection/no match commits nothing; Cancel preserves original",
+      "data_effect": "Per-contour offset intent only; no real offset/overlap calculation",
+      "evidence": "OBSERVED value0mm,Auto/Shrink/Expand,scope,extended/corner options and Cancel. MANUAL semantics; no source Apply. Extended/max/min/corner deferred. Half-kerf guidance is not target default",
+      "source": "09-comp.png; PDF37/38"
+    },
+    {
+      "id": "TK-C07",
+      "title": "Place microjoint",
+      "trigger": "Microjoints → Place on contour; click contour",
+      "input": "Contour ID; review-only width1mm",
+      "condition": "Placement mode active",
+      "result": "Store one illustrative joint per click; inspector counts clicks",
+      "cancel": "Exit / Escape / right-click stops mode; placed edits retained",
+      "data_effect": "Local microjoint metadata; single marker illustrates presence, not count/position",
+      "evidence": "MANUAL tool/exits; source manual mode not executed. Click mapping, width, counting and retaining edits on exit PROPOSED",
+      "source": "PDF40"
+    },
+    {
+      "id": "TK-C08",
+      "title": "Batch microjoint count or interval",
+      "trigger": "Microjoints → Batch; method, parameters; Apply",
+      "input": "Count positive integer or interval>0mm; uncut width>0mm; move-start flag",
+      "condition": "Matching contours; target finite checks",
+      "result": "Commit intent to matching contours; one orange presence marker, fixed start illustration",
+      "cancel": "Invalid stays open and commits nothing; Cancel discards staging",
+      "data_effect": "No interval-count/distribution/topology calculation",
+      "evidence": "OBSERVED count5,width1,interval10,auto-modify flag and Cancel. No source Apply; target envelope checks/effects PROPOSED",
+      "source": "13-micro-count.png / 15-micro-interval.png; PDF40/41"
+    },
+    {
+      "id": "TK-C09",
+      "title": "Microjoint type and path-length filters",
+      "trigger": "Set selected/all, cutoff/pseudo/hole, range min/max",
+      "input": "Contour trajectory length mm; below/above/between/any",
+      "condition": "Ordered nonnegative range when enabled; matching type/scope",
+      "result": "Apply only matching local contour records; optional review-only hole exercises filtering",
+      "cancel": "No match remains in dialog, no commit; Cancel leaves all records",
+      "data_effect": "Fixture lengths157.08/125.66mm; between includes endpoints as target proposal",
+      "evidence": "OBSERVED fields; MANUAL path length definition. Fixture numbers/range inclusivity PROPOSED; pseudo-cutoff absent; source hole effect OPEN",
+      "source": "13-micro-count.png / 15-micro-interval.png; PDF42"
+    },
+    {
+      "id": "TK-C10",
+      "title": "Apply / Cancel / tool exit boundaries",
+      "trigger": "Apply; Cancel; close; Escape; explicit Exit; right-click viewport",
+      "input": "Staged vs committed data; current selection",
+      "condition": "Form dialog or placement mode",
+      "result": "Apply explicitly commits scope; successful dialog closes; placement remains until exit",
+      "cancel": "Cancel/close/Escape discards current form only; placement exit keeps placed edits",
+      "data_effect": "Page-local state only; no disk, Nest or machine commands",
+      "evidence": "Source Cancel observed across all four dialogs, Lead Confirm. Target Escape/close equivalence, last-applied settings and placement exit retention PROPOSED. Button Cancel/Exit tested; physical Escape/right-click not exercised by DOM harness",
+      "source": "03/04,07/08,09/10,15/16,18/19; manual34/40"
+    }
+  ],
+  "approved_function_ids": [
+    "TK-C01",
+    "TK-C02",
+    "TK-C03",
+    "TK-C04",
+    "TK-C05",
+    "TK-C06",
+    "TK-C07",
+    "TK-C08",
+    "TK-C09",
+    "TK-C10"
+  ],
+  "unreviewed_function_ids": [],
+  "sources": [
+    {
+      "id": "TK-MANUAL",
+      "path": "raytools/TubeKit.pdf",
+      "revision": "UNKNOWN edition/build match",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "TK-LIVE-B03",
+      "path": "ui-reference/tubekit/B03-source/OBSERVATIONS.json",
+      "revision": "2.0.0.53437",
+      "sha256": "76B572E047740671681451B1109B3518001A4E5B81B4E7BE1DCAD8D083EC0177"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "A1CA755E72DAA74E9760119B3D89B37C699AEA453DD2A715219F4FC588880296"
+    },
+    {
+      "path": "CHECKS.json",
+      "sha256": "4C941F32D491B4341286005D9FF8021B34A8A0E7C7266AAFC64439A6F1C4DDBD"
+    },
+    {
+      "path": "craft.css",
+      "sha256": "8D9C0C20665C612960AB2FB09CF5A095A48969D83B76A35111B433376E149283"
+    },
+    {
+      "path": "craft.js",
+      "sha256": "08C69764D03E0DB1DDE353E904655F2C82101BEBA7E9071EAFB3736F057FADB9"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "9824BCBB2F09CBCDE7AF48EA35075805327F02F8EDDA8C284C9EAA32BF146BCA"
+    },
+    {
+      "path": "manual/SOURCE_MAP.json",
+      "sha256": "A748032F1F99A185A61267C5F32413CC31FD46EBFF2D005249E445FB15D41C7A"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-034.png",
+      "sha256": "667D96ACC87DA8501176DB4D8424FE8111FC3A260353FBCA31CB009A8ADD145C"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-034.png.json",
+      "sha256": "A951205F636AADE6B491A6082C54D9EC27207320A133A710501447A3F430B01B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-034.txt",
+      "sha256": "6830077AC0A0D686ED427E10B1D6752156374F7A9887BE42C4BAAD2EC376407D"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-035.png",
+      "sha256": "6988D4EB26353D3CDD46C54DC6D980A1ECF3D9A023E0C34F71A60239E9631F2D"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-035.png.json",
+      "sha256": "68682ACCCE772FE97DAF9A48BCF9AEAB34F6EC0D537ED9F408636E5219AC6138"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-035.txt",
+      "sha256": "D2A7CAE1523C063BDBF4163AAF94A1375EB40A911B9E7C15F549BA79DF36791B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-036.png",
+      "sha256": "410D72F99A313D59EFC4CCD1EE0673862BB51177B869335C3BB16BEE9B3C877B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-036.png.json",
+      "sha256": "CF0855D1B05352C45F072AEBA92FA123F44ACA2ABCE190E00BEEAFBE21901F2B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-036.txt",
+      "sha256": "C07A718AAAB8B1E26ECCD4DA6387763D1C84050532870445CFABAE6D4DF60879"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-037.png",
+      "sha256": "5C1B1DED70926DC05D41673BD7FE4E472FA0FE562068B37D5E3808EC241CD8C1"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-037.png.json",
+      "sha256": "EE536A0CFD5E59B809B0DCAAD2B79FFC12919948D7CFED52775AF98598F95943"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-037.txt",
+      "sha256": "374E58E879BE8218423A82CF0ED546C5E16CFAC75CF097F1E55043EACB10EF9B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-038.png",
+      "sha256": "83E538AFE8B6264F2B895609C48FDE2ED8FF597D64AF7A346CFD97D830411202"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-038.png.json",
+      "sha256": "F144D65A3C82D7975818129D12E06B6C586EE4C6E306E1854F4FF8BDA9CE9902"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-038.txt",
+      "sha256": "CA0D482BB8C5DE5C6AD8F593051B9ABC7176E867944078DA82EE566B2DBDAB91"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-040.png",
+      "sha256": "4FC1325FED3067A2317236739D2C9E137ED1B1880159202CE48078A22FF49E05"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-040.png.json",
+      "sha256": "BF27BC5CA6B5A3EC9A5EC441164FC38DAE1335AAAC98BEDF3005ECCC7B88BCC6"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-040.txt",
+      "sha256": "58D11630DB6CE76B7630CE9101533003ADA5440425C49721FC3CE8CECFFA1631"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-041.png",
+      "sha256": "70E4D9630294D4ECE5A0F58354D625B4147A3E5618D28F355B00497AAB344110"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-041.png.json",
+      "sha256": "E63AA867156DD97462B4BDF45DDD1FF2823D71B77D28C1B0DB619AE841D27FFA"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-041.txt",
+      "sha256": "2B5CAC2FD1C954D535C335A352E25726ADEEADBAA1FD9E2BA4D0F87A8F377232"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-042.png",
+      "sha256": "260635AFBC05A1359AD3C7B9204345A955157A7C7DF577AAD450F69FA5D71DE7"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-042.png.json",
+      "sha256": "083E7251B42A5E319541CF04077B245F414A9ABB828862EF7FA5D021150D0B4A"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-042.txt",
+      "sha256": "17E4AE97615112FE7586DB384A5C3A4EDFA8125D2F7BBF59353F5F55B5E2625D"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "A8B553B107A901CE0D43F70C518C93F9A92501666D140896A446A980614B8A9B"
+    },
+    {
+      "path": "qa/lead-commit-cancel.png",
+      "sha256": "06150797E39D803057A9D29D476DF26870618FF40B97E0AE4C58F741A04F46A8"
+    },
+    {
+      "path": "qa/lead-commit-cancel.png.json",
+      "sha256": "537AC5258BDEC08CDE6A15BA6FFE8327FC237729C3287B4A8408E99D8D50874F"
+    },
+    {
+      "path": "qa/lead-conditional-filters.png",
+      "sha256": "16E6E03F5ED83ADBB906BF3AA3D13E8DFB08F44A22E90BA0EEF5BA763075837F"
+    },
+    {
+      "path": "qa/lead-conditional-filters.png.json",
+      "sha256": "0D0F90B3EBE4D1843486E943EEAFB84CB9B39CCE3F51E5181AF735B59E0C47AA"
+    },
+    {
+      "path": "qa/micro-count-interval-filter.png",
+      "sha256": "A9B90E3B1C6B6D8EB971BF3C5EEC3BA79400919CFFEC2F76BF286433958E040C"
+    },
+    {
+      "path": "qa/micro-count-interval-filter.png.json",
+      "sha256": "6CEB3D1A4B93A003AD96F1B54221AFE94A1F868B23201A78F538F77B189F865A"
+    },
+    {
+      "path": "qa/placement-and-priority.png",
+      "sha256": "FF78298981EBC1DF26DC3E882DAEFA5222D0F64E45DCB58E32979DD26961E1A7"
+    },
+    {
+      "path": "qa/placement-and-priority.png.json",
+      "sha256": "225746CC55B1D215640C5413A7E5BAAAC28CDF362AD22E010A348CD7653DD132"
+    },
+    {
+      "path": "qa/selection-and-auto.png",
+      "sha256": "26F71B3CCBE3F49156382A8C763A738185467D65F4AD5DFECC25DFE319123480"
+    },
+    {
+      "path": "qa/selection-and-auto.png.json",
+      "sha256": "0BF780F6EEF9657AC6F610B21B1EF612264EEA723B9A375878C8C227863FD3C1"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "CE2916837932336657928864844E3A3C8550B2EC37257D554EA9A581A7B11600"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "A6BA211B25CD1C880A190BADE4C49FED91085FF090F4847E7C57484967E72984"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens-v3/comp-applied.png",
+      "sha256": "F3A943EBC1FD8694CFD0024A6AA9ADB065828CD403A9153E0B0961A0D9713D6A"
+    },
+    {
+      "path": "screens-v3/comp-applied.png.json",
+      "sha256": "BBE9E85DEF3C44324199756BDB056532F64B7F5ED274483896BA92C918CB2634"
+    },
+    {
+      "path": "screens-v3/comp.png",
+      "sha256": "B85A81631EA425D65CE1566E33A0223153B74A40BDEA947825B6945300329B12"
+    },
+    {
+      "path": "screens-v3/comp.png.json",
+      "sha256": "0CD8C9B61E615CFC08AF3E461CB46F9296BD06A6802A2EC663BD0E14FC55FAF6"
+    },
+    {
+      "path": "screens-v3/filter-empty.png",
+      "sha256": "5810CE18A7B68527FFE3D03FE5A2E4095284A7B14B993D3B0387055593CF6A34"
+    },
+    {
+      "path": "screens-v3/filter-empty.png.json",
+      "sha256": "4BD77C05860ABC2CD76A0BEA94C643CA5E69EEF190CC53FBCC47ADE53F85432B"
+    },
+    {
+      "path": "screens-v3/invalid-lead.png",
+      "sha256": "0F40CA733E0AEF8956CE7723B0B89334CF257D730A5032FA786A028C7042D164"
+    },
+    {
+      "path": "screens-v3/invalid-lead.png.json",
+      "sha256": "4A303EDDE9A610571CD5B6E9113C02A3B9E736F45128825CFFB783EF27B28CA2"
+    },
+    {
+      "path": "screens-v3/invalid-micro.png",
+      "sha256": "8FD3B498D75C89ABACB7E7806C7EF743FC80D76949E6BAF78AA12B4109DA54D0"
+    },
+    {
+      "path": "screens-v3/invalid-micro.png.json",
+      "sha256": "6E00AEADBA7C810DCE611A6B7684BAC103ADF2816D34421FDD680F84BDC97EF3"
+    },
+    {
+      "path": "screens-v3/lead-applied.png",
+      "sha256": "75DA9E1C842D83B7B11F49BF7F0F8FD9515C7748014B8BBB5F50730C450F24F4"
+    },
+    {
+      "path": "screens-v3/lead-applied.png.json",
+      "sha256": "CDDB636DA280A66FB5AC94958CD48056D553F91A228C2E458BED8C74AB8E4A7B"
+    },
+    {
+      "path": "screens-v3/lead-arc.png",
+      "sha256": "EAC2A46CA6869FF37FBEB3617D4B7852C525C0518CFD6E398E916000A90F22E0"
+    },
+    {
+      "path": "screens-v3/lead-arc.png.json",
+      "sha256": "0F87954B45B45353D10A428C6E24E43AA63F58D9FD6C97E4A1E4787EE7893E6B"
+    },
+    {
+      "path": "screens-v3/lead-line.png",
+      "sha256": "B2AF7EA35435C83C320D0C2DB51C2E74DDE478420B5CF5AA4649F81ABE760311"
+    },
+    {
+      "path": "screens-v3/lead-line.png.json",
+      "sha256": "3DE73355A659121C2BC99AEFA7F5987D127FE0691BBB58777ABCE0DDB406A05B"
+    },
+    {
+      "path": "screens-v3/micro-applied.png",
+      "sha256": "199D60C2D1F38D1518F31FD57BCF59A604253C9C45ADCF42E58AFE10A2DCA900"
+    },
+    {
+      "path": "screens-v3/micro-applied.png.json",
+      "sha256": "3209C91EBFFB3A149573BE1008B72CF86429C199606F4F67B1E2AE52EF2FF185"
+    },
+    {
+      "path": "screens-v3/micro-count.png",
+      "sha256": "627492AF0ADC03DCA92CA1AD68242807C80755EA1448E765A373C638D4BE54F6"
+    },
+    {
+      "path": "screens-v3/micro-count.png.json",
+      "sha256": "B823119F644B86011A87664FF6BAAEBA0C3CD10EF01F523CE24B8C8E8FB90350"
+    },
+    {
+      "path": "screens-v3/micro-interval.png",
+      "sha256": "CCF4EC70FA77B5FC4F6B0B62944F2CA81E7512C62201FEA31496B3A1CEFB1FA1"
+    },
+    {
+      "path": "screens-v3/micro-interval.png.json",
+      "sha256": "466512FA0E62CADAAF752E21FDD2EFDCC12CA7B14349353C4520E08AEF2AAF48"
+    },
+    {
+      "path": "screens-v3/micro-tool.png",
+      "sha256": "005030382874844B6D91CB26E27D97AB3AC3AA867310D084BA30531BAFB6E97F"
+    },
+    {
+      "path": "screens-v3/micro-tool.png.json",
+      "sha256": "9B94BF115A758582377144BBF0C0AA780D4BAC4758942F0EFD0C08194ADC611A"
+    },
+    {
+      "path": "screens-v3/no-selection.png",
+      "sha256": "5845F52C8054150FC42FD1D83CAA2E00CB232BC9400D0E9479404C142AC8EB7D"
+    },
+    {
+      "path": "screens-v3/no-selection.png.json",
+      "sha256": "D5E517271C7E50AE327ED75244EC8133F787FB7973DFC0B0A1981C038A3502B4"
+    },
+    {
+      "path": "screens-v3/selected.png",
+      "sha256": "73708A14EF4DBA6AFD5EAEFAC5D284C1883A1C1EA48071BB7944B28DDCF5E2A5"
+    },
+    {
+      "path": "screens-v3/selected.png.json",
+      "sha256": "B736492A67DA01D955E544FC86A65B40CEFF13EDEE4DB86145A0224D86F13AF6"
+    },
+    {
+      "path": "screens-v3/start-applied.png",
+      "sha256": "325E3ECEE798E39208F114EB9C500FBB836B93F9E1988AA0192F57F954D5168D"
+    },
+    {
+      "path": "screens-v3/start-applied.png.json",
+      "sha256": "ACD64EFDAA935521D0D149356B8576E191214AE1BAE2C20DEE4E564E664B0564"
+    },
+    {
+      "path": "screens-v3/start-batch.png",
+      "sha256": "FB8147644A855A54134D13D4BB432DF55E29BF19B7B3DC52724748758C1D70F3"
+    },
+    {
+      "path": "screens-v3/start-batch.png.json",
+      "sha256": "338B1B7C33EDA79D4EC026BC18F39048DB7FD37C9A1C091403B89C6E4843B36D"
+    },
+    {
+      "path": "screens-v3/start-menu.png",
+      "sha256": "BA7A42D709F6C76188A72DF0BA316D22E8BB52BAC0518DD3E3C08313A9FB736B"
+    },
+    {
+      "path": "screens-v3/start-menu.png.json",
+      "sha256": "4D96729F62C2CCA901BE776F44D23279BE2E39AA5D5C4E62FCB3AEE36C1D9B70"
+    },
+    {
+      "path": "screens-v3/start-tool.png",
+      "sha256": "C0492F3BD9E700F8B03EA7DA3DB4C20F054097F409EDD2F25CC77A6360C9F920"
+    },
+    {
+      "path": "screens-v3/start-tool.png.json",
+      "sha256": "FBF92C9B9EC649A4D17688207193B087B2FAA99DB4EEFB44B9D91FF4924DA274"
+    },
+    {
+      "path": "source/01-main.png",
+      "sha256": "D5882184A1ED8DA87F65966B5D90EC5D2EFAF80ABEFA2181D59EE6E129CB8072"
+    },
+    {
+      "path": "source/01-main.png.json",
+      "sha256": "9660E991C13C568FEF5FDDE0A6A0582889E062B3DCCB7DE461746822CE784FAA"
+    },
+    {
+      "path": "source/01-main.png.json.action.json",
+      "sha256": "0FA3FC9DB8ED39826E62C1B6EF10E4439FB61D7C9D8FF4013CC1D306120E6220"
+    },
+    {
+      "path": "source/02-start-menu.png",
+      "sha256": "54B97ED6EE241CD6FAE455DA63476465EF8795D39579E62F521E944DCD7AEB6C"
+    },
+    {
+      "path": "source/02-start-menu.png.json",
+      "sha256": "760FBD8C198C3AEA65F1E939F16E4C994A3A8FD22C0A4A00E0E9451A06CE2791"
+    },
+    {
+      "path": "source/02-start-menu.png.json.action.json",
+      "sha256": "235E7BB29721B9CCBBD66DA570FA394AC7CC0B9A147BD7B7F2931910FD54E8A4"
+    },
+    {
+      "path": "source/03-start-batch.png",
+      "sha256": "F1783E709D1922240239AF17867084277D7C331957FFF6392E77C21EA4549BCE"
+    },
+    {
+      "path": "source/03-start-batch.png.json",
+      "sha256": "A3B0299BF9CEBF69859A2A8CCBC1C312992F3BDA3AED18154A7F80BD685DE30B"
+    },
+    {
+      "path": "source/03-start-batch.png.json.action.json",
+      "sha256": "D17CC7D1637CC9A7CCF764CBDCA8FEA068E55537FD267DA58BC550445D74780C"
+    },
+    {
+      "path": "source/04-start-cancel.png",
+      "sha256": "DF2699A6EA251094D9C59480473E2293A63ABC42B047E74130A15B05741F6279"
+    },
+    {
+      "path": "source/04-start-cancel.png.json",
+      "sha256": "969667B6A9A593601D999B0171BCDAA5762E1B88A0D054DE69F4A2379DA30A6B"
+    },
+    {
+      "path": "source/04-start-cancel.png.json.action.json",
+      "sha256": "02C934C37E7FCDE62E042AC53CB7694477735A5952A327950A173E4B603DD59A"
+    },
+    {
+      "path": "source/05-lead.png",
+      "sha256": "F47690D4833DE14E3B1D81FFE91FFF6F8AEEB775F6F2ED5EC27C9978CD71B3CC"
+    },
+    {
+      "path": "source/05-lead.png.json",
+      "sha256": "F562EE06C9786CED669CAE1FED843DC65BB85D586AC706ECFF417BF92EBC8830"
+    },
+    {
+      "path": "source/05-lead.png.json.action.json",
+      "sha256": "F0D519C226321E4B00D1BB6DB39A7CFEAF4840C10EC7E1A0611AE29ADBC8BBAA"
+    },
+    {
+      "path": "source/06-lead-types.png",
+      "sha256": "5DCA5CC3DC970AAE9659DB3FB00B59C4D097E9685F43C3A6D30E277719FE722A"
+    },
+    {
+      "path": "source/06-lead-types.png.json",
+      "sha256": "306B28175380FB30EC5811F9589E6238EA0A77D59CD8774F5E1F9BABCA2A3907"
+    },
+    {
+      "path": "source/06-lead-types.png.json.action.json",
+      "sha256": "1A6CB5AC22B2598C7B1676C1EF0C486DE8B9194C144972EC63E1C05DAAE962BF"
+    },
+    {
+      "path": "source/07-lead-arc.png",
+      "sha256": "C27B0D8D9365FF5894BC7D3180DB6457E160F79D42D63D77C8ABFC0F5137D1AE"
+    },
+    {
+      "path": "source/07-lead-arc.png.json",
+      "sha256": "ED9E946450EF16E9B4CD9EF624432298DA15A8C30EDF417795433E759E7D81BF"
+    },
+    {
+      "path": "source/07-lead-arc.png.json.action.json",
+      "sha256": "A96791C6149A250A958521F3647C5A1EF4FAE234896144CB8B2D356B9B708635"
+    },
+    {
+      "path": "source/08-lead-cancel.png",
+      "sha256": "314D39340263636238F6D88E85B2F5D1CF68CFCBFB68F87B9E61C97A7148444B"
+    },
+    {
+      "path": "source/08-lead-cancel.png.json",
+      "sha256": "58854B5448313E8A3619E423D30FC5688F3C6D2E30474BBE3183C3FACC72EA2E"
+    },
+    {
+      "path": "source/08-lead-cancel.png.json.action.json",
+      "sha256": "BBBCAC5521AA2F7303150174A94C21643DCDE75BB73179EB0E3E84B57D16E3EA"
+    },
+    {
+      "path": "source/09-comp.png",
+      "sha256": "5D00CD15B5EC4D6FDE15E70FC08EF22A5498383F8AD049B2B029D59EE5ACC6AB"
+    },
+    {
+      "path": "source/09-comp.png.json",
+      "sha256": "75F2CBDE7F9CD912656F0CB862B5DF6C5BC85513662B23C14E522AB1FBAD1CAB"
+    },
+    {
+      "path": "source/09-comp.png.json.action.json",
+      "sha256": "4267023DCAE9819B8926A6EABED36FD19C0FF6615791FCF8C74751C6AC767B1E"
+    },
+    {
+      "path": "source/10-comp-cancel.png",
+      "sha256": "C0FA8913F72428E63AA0CC0F47C36AAEE588A11B8D4D030F96D652ABF11D1459"
+    },
+    {
+      "path": "source/10-comp-cancel.png.json",
+      "sha256": "45CBA1C9B31C1FEC13A8CC3B661C27AE67FE19297851B0CB84D36712618393D4"
+    },
+    {
+      "path": "source/10-comp-cancel.png.json.action.json",
+      "sha256": "A8373F219D46AF595EB7B4E723A10AFBC4F3D414AC5276B189AAC306ECC61B23"
+    },
+    {
+      "path": "source/11-micro-menu.png",
+      "sha256": "4D6835DA335B10190CB4847C56525A23AD3EB839F77EC6FAEA10F2F76F3FA156"
+    },
+    {
+      "path": "source/11-micro-menu.png.json",
+      "sha256": "9ED7BA4CDDBCFFB3C13EE1B5534129EF303879DBB3C88A9A22BB97399731E935"
+    },
+    {
+      "path": "source/12-micro-menu-fresh.png",
+      "sha256": "7CE21A560B0F0EC22EC00A7FF95816460A58D9094CDC9FC4D4979C65BBDC58EC"
+    },
+    {
+      "path": "source/12-micro-menu-fresh.png.json",
+      "sha256": "B4DA69D706A05A489A20E39A6EACB1653C0D7309F64569FDD50BE06423405420"
+    },
+    {
+      "path": "source/12-micro-menu-fresh.png.json.action.json",
+      "sha256": "C8C1292DC0958473A99DD6164ED8B710713B06CA4B14C81703E4713092FC7A75"
+    },
+    {
+      "path": "source/13-micro-count.png",
+      "sha256": "AEDE417B6DE8918541A183E4BB4F67BA7B1E940B3032638594C96FBEA482C194"
+    },
+    {
+      "path": "source/13-micro-count.png.json",
+      "sha256": "F1AF185CEE4E3459F8E95A4658EB683D35488FED7C649EE0FC7B573341F077CE"
+    },
+    {
+      "path": "source/14-micro-count-fresh.png",
+      "sha256": "AEDE417B6DE8918541A183E4BB4F67BA7B1E940B3032638594C96FBEA482C194"
+    },
+    {
+      "path": "source/14-micro-count-fresh.png.json",
+      "sha256": "B9067A66BC1CA9A8FBAE9312F5D1B0E869CEB56C41B93954523108C467FC4E18"
+    },
+    {
+      "path": "source/14-micro-count-fresh.png.json.action.json",
+      "sha256": "387370A6D64ECFE2475E7964C5D26F6137FD08C8151D461AE2A81B71F9316AED"
+    },
+    {
+      "path": "source/15-micro-interval.png",
+      "sha256": "BEAB6B2F7A8ADB908112B140937BF16B04330BA2CC0110DBE840978053AF3756"
+    },
+    {
+      "path": "source/15-micro-interval.png.json",
+      "sha256": "EA2D8A59673E871528EEEC9637B870C0D4A3655AD62DA2541AAF4C0BBD815DE7"
+    },
+    {
+      "path": "source/15-micro-interval.png.json.action.json",
+      "sha256": "2330D7881EEDE1CC34B6895235154D778A9BE3F9AA1AC03F22FDA5A159EEA110"
+    },
+    {
+      "path": "source/16-micro-cancel.png",
+      "sha256": "9B8020CA53FE6029BE1EBA794B82F396BE988CECBDFCD0ABFFFD913FD8B4AD28"
+    },
+    {
+      "path": "source/16-micro-cancel.png.json",
+      "sha256": "1630513B49B1D8C3E13D79D035146822119C466899DCFF64919AD5EFF4CA967D"
+    },
+    {
+      "path": "source/16-micro-cancel.png.json.action.json",
+      "sha256": "ADC0C017A92C8F4D9EC4CCE7F0589DB5F4E9E0F842A7C8D42A028C8F8F7FE88C"
+    },
+    {
+      "path": "source/17-selected.png",
+      "sha256": "E9B8718E09F9D9BC8CFC86E520C13B7BD738062CF06B63048085DF1468DA65CF"
+    },
+    {
+      "path": "source/17-selected.png.json",
+      "sha256": "8854C2958F69B635C89E2F6B5CC711C14413F12313A1353DCB964F416CBDD36D"
+    },
+    {
+      "path": "source/17-selected.png.json.action.json",
+      "sha256": "4605BAA2812D932B4A24C7C8DC8E141628FA6F1436DC0E261BC8FE57DE640370"
+    },
+    {
+      "path": "source/18-lead-selected.png",
+      "sha256": "F47690D4833DE14E3B1D81FFE91FFF6F8AEEB775F6F2ED5EC27C9978CD71B3CC"
+    },
+    {
+      "path": "source/18-lead-selected.png.json",
+      "sha256": "59EC3D4CE9F34205631BA0D68E6A95D0875A5249ED3208CED6844A58E12C328D"
+    },
+    {
+      "path": "source/18-lead-selected.png.json.action.json",
+      "sha256": "969D29450FF00201C999C7D6E52E0D607674E0E89BD518837852ED9922E14E99"
+    },
+    {
+      "path": "source/19-lead-applied.png",
+      "sha256": "790BBDA5125270B23C1697E8FDF8E615D311D1F4E7CACD87E9B1A94F9690AF1E"
+    },
+    {
+      "path": "source/19-lead-applied.png.json",
+      "sha256": "E0BAA04F1B3651296CCD2FA18C2C6A010E21AFB63E251D989AF99A08FF68C77F"
+    },
+    {
+      "path": "source/OBSERVATIONS.json",
+      "sha256": "76B572E047740671681451B1109B3518001A4E5B81B4E7BE1DCAD8D083EC0177"
+    },
+    {
+      "path": "source/SOURCE-STUDY.md",
+      "sha256": "5EB4C54C1807B988F892BBAED1F299D02AF55E046EC2D7F49BA64CAFC0E05F66"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "17C824E8175A17953131B3BB06495BB3B88A838933990628F0B17E00B36B0F6F"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "5C16C67E88947253CADB4B3925EFE4B29FC054FDF9D5C0828E5619DFC8B78D08"
+    },
+    {
+      "path": "REVIEW_SNAPSHOT.json",
+      "sha256": "4920CC371C1D30746BAE6D04D4BAF2942DE9F669E5D2E50388291801FC18ACEC"
+    }
+  ]
+}

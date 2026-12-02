@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794192165.8702412,
+  "window": {
+    "hwnd": 4065526,
+    "pid": 11636,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "Lead",
+    "rect": [
+      515,
+      53,
+      850,
+      674
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b03/06-lead-types.png",
+  "image_size": [
+    335,
+    621
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "5dca5cc3dc970aae9659db3fb00b59c4d097e9685f43c3a6d30e277719fe722a",
+  "variance": [
+    899.4802982560541,
+    846.238003077374,
+    682.6277109356487
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 2230334,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        646,
+        135,
+        732,
+        194
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 2820344,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        646,
+        135,
+        737,
+        199
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null
+}

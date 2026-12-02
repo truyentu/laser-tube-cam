@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-12T16:33:14.334312+00:00",
+  "executable": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r30.exe",
+  "sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6",
+  "ctest": {
+    "passed": 235,
+    "total": 235,
+    "log": "debug_output/qt-part-bridge-r10/ctest-r30-final.log"
+  },
+  "desktop_policy": {
+    "passed": 41,
+    "total": 41,
+    "log": "debug_output/qt-part-bridge-r10/r30-helper-green.log"
+  },
+  "baseline_integrity": "10 selected baselines PASS; r30-integrity.log",
+  "captures": [
+    {
+      "state": "layers-workspace-result",
+      "image": "debug_output/qt-workspace-r02/r30-final-layers-workspace-result/client.png",
+      "sha256": "0a2df265051cf770c368e32d7cf22306a889c0b0b2e8fb03489a055539b46638",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "manual-place",
+      "image": "debug_output/qt-workspace-r02/r30-final-manual-place/client.png",
+      "sha256": "717b82daefbf9a11ff95875b8e559f278b239f42a8320ed9b6e2d24acfe4ccc8",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "nest-dialog",
+      "image": "debug_output/qt-workspace-r02/r30-final-nest-dialog/client.png",
+      "sha256": "aeee22668d5ad051e8f40c7d91f0cbc77b935f3bac1ef9b8696a79119868c69b",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "placement-moved",
+      "image": "debug_output/qt-workspace-r02/r30-final-placement-moved/client.png",
+      "sha256": "80d82e00014af56c2b28b62db134530cb71f5927c2d991c1a0c2ab001e6fb3c7",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "placement-removed",
+      "image": "debug_output/qt-workspace-r02/r30-final-placement-removed/client.png",
+      "sha256": "0af3477094e62b0b7a989deaaa41c2f17dc230a46188ccb17ee35529196d752e",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    }
+  ],
+  "references": [
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/manual-placed.png",
+      "sha256": "5c6bfa9e086b26f28852eb34039ee09fb5525fd4ca1fbc1047ce2902c871c204",
+      "viewed": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/manual-empty.png",
+      "sha256": "11eb74cb33e4458b1fa4fbc5926b16b01b4dc2a45f5b509c6f7466dcae2f6cfc",
+      "viewed": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/nest.png",
+      "sha256": "3be6a3a5d47861ed89ad6349421a170c137f9c006bc3db4a8606af98a97fc895",
+      "viewed": true
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "src/ui/LayerContextWidget.cpp",
+      "sha256": "31fa40b1050f3ed151ff1d7a5c5f5bb5ccc4f7164b18186e7ea0620d449eed24"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "a9978535fd1423aafb835e4e60fe3e03593375f6ca54c3f6fafe1e719829d701"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "9e92b7a106e5417c07b34c517b688d56573e71ba48facdfa1cec3d57fed3ffc3"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "41064141dcc4de5638a23951285230e543df176476e96dd9f8b615fc6008adb2"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "55f92f58c762cdceba22ddb2798e249462bec78ba91d7e528a1d99d450548937"
+    }
+  ],
+  "regional_stock_summary": "VERIFIED",
+  "full_workspace": "CONTEXT_MISMATCH",
+  "font_icon": "ACCEPTED_COSMETIC",
+  "desktop_smoke": "NOT_RUN: user stopped Computer Use with physical Escape during prelaunch inventory",
+  "normal_R30_process_launched": false,
+  "diagnostic_children_exited": true,
+  "R29_QA_pid18368_closed_and_verified": true,
+  "user_TubeKit_untouched": true,
+  "inline_review": "Presentation reads current result only; no model mutation; ordinals preserve permutation; exact helper scope retained. No independent agent review.",
+  "remaining": [
+    "R30 fresh desktop smoke",
+    "shared same-profile stock/insertion",
+    "real result3D",
+    "geometric Nest/Y/face Sort",
+    "normal/arc/production engine",
+    "disk LTCP/G0/fullV1"
+  ]
+}

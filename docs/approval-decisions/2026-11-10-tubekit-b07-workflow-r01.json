@@ -1,0 +1,44 @@
+{
+  "actor": "user",
+  "date": "2026-11-10",
+  "quote": "ok,duyệt B07",
+  "scope": "All three presented B07 R01-P1 packages:24states/20contracts; scoped target design approval with retained exclusions/technical gaps.",
+  "decisions": [
+    {
+      "actor": "user",
+      "date": "2026-11-10",
+      "quote": "ok,duyệt B07",
+      "screen_id": "TK-MAIN-001",
+      "baseline_id": "TK-MAIN-001-B07-R01-P1",
+      "layout": true,
+      "function_map": true,
+      "scope": "B07 MAIN-B07-R01-P1 as presented. Main9states workspace/part-context/selected/Add/Display/View/layer/dirty/notice and9 contracts TK-F01,F05…F12. Approves current-versus-checks/selection ownership, target single-click part activation, demand0..9999, view-only overlays/presets/layer, explicit New dirty Save/Discard/Cancel binding and declared deferred notices. Exact empty Main layout remains excluded/OPEN. All declared SPEC source/target adaptations remain effective: schematic geometry, static STEP fixture and Compensation metadata, tab-only snapshot lost on reload, readable .ltcp summary without file output. Approval is target layout/function design only; no full OEM parity, real CAD/Craft/Nest geometry/solver, LTCP serializer/parser/disk persistence, Qt/CAM implementation, machine or hardware acceptance. Prepared historical NOT_REVIEWED/PROPOSED wording is preserved; this decision and registry establish current scoped approval.",
+      "prepared_manifest": "docs/drafts/tubekit/B07/review/MAIN-B07-R01-P1/REVIEW_SNAPSHOT.json",
+      "prepared_manifest_sha256": "5A60EB39EFF5F10C7A38015EBD2E91F34BC8B09DC191D792E43B7E8B49D47462"
+    },
+    {
+      "actor": "user",
+      "date": "2026-11-10",
+      "quote": "ok,duyệt B07",
+      "screen_id": "TK-PART-001",
+      "baseline_id": "TK-PART-001-B07-R01-P1",
+      "layout": true,
+      "function_map": true,
+      "scope": "B07 PART-B07-R01-P1 as presented. Circle6states chooser/diameter/parameters/diameter-error/parameter-error/circle-created and5 contracts TK-F02,F03,F04,F13,F14. Approves Circle-only staged wizard/Back/Cancel/validation, append unique part/demand1, preserving prior library/results with stale invalidation and no automatic downstream stage. Other profile forms remain separate B02 scope; numeric/end geometry OEM parity remains OPEN. All declared SPEC source/target adaptations remain effective: schematic geometry, static STEP fixture and Compensation metadata, tab-only snapshot lost on reload, readable .ltcp summary without file output. Approval is target layout/function design only; no full OEM parity, real CAD/Craft/Nest geometry/solver, LTCP serializer/parser/disk persistence, Qt/CAM implementation, machine or hardware acceptance. Prepared historical NOT_REVIEWED/PROPOSED wording is preserved; this decision and registry establish current scoped approval.",
+      "prepared_manifest": "docs/drafts/tubekit/B07/review/PART-B07-R01-P1/REVIEW_SNAPSHOT.json",
+      "prepared_manifest_sha256": "F8BC69B201FC8089F2E84E6EBFFBDD0F49EFCA72660E484C86F64D678DF2EE92"
+    },
+    {
+      "actor": "user",
+      "date": "2026-11-10",
+      "quote": "ok,duyệt B07",
+      "screen_id": "TK-FLOW-007",
+      "baseline_id": "TK-FLOW-007-B07-R01-P1",
+      "layout": true,
+      "function_map": true,
+      "scope": "B07 FLOW-B07-R01-P1 as presented. Workflow9states import-bridge/compensation/crafted/nested/craft-stale/locked-stale/locked-demand/retained/export-preview and6 contracts TK-W01…W06. Approves stable part/result/placement identity distinct from order; per-part Compensation metadata/revision; atomic locked excess-demand/stale-Craft Nest guards; extended snapshot including Craft/revisions/stock/order; explicit stages; current/checked/all export summary; append/Cancel across contexts. Integrated Simulation is result-only. All declared SPEC source/target adaptations remain effective: schematic geometry, static STEP fixture and Compensation metadata, tab-only snapshot lost on reload, readable .ltcp summary without file output. Approval is target layout/function design only; no full OEM parity, real CAD/Craft/Nest geometry/solver, LTCP serializer/parser/disk persistence, Qt/CAM implementation, machine or hardware acceptance. Prepared historical NOT_REVIEWED/PROPOSED wording is preserved; this decision and registry establish current scoped approval.",
+      "prepared_manifest": "docs/drafts/tubekit/B07/review/FLOW-B07-R01-P1/REVIEW_SNAPSHOT.json",
+      "prepared_manifest_sha256": "B09A1B29651D380753EBA3E1A77466353AD7EE3018B383972CE0DDEB0E224492"
+    }
+  ]
+}

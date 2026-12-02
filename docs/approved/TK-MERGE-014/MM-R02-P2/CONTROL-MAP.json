@@ -1,0 +1,331 @@
+{
+  "status": "PROPOSED_QT_MAPPING_NOT_BOUND",
+  "selected_and_target_geometry": {
+    "selected": {
+      "groups": [
+        {
+          "title": "View",
+          "rect": [
+            3,
+            30,
+            199,
+            101
+          ]
+        },
+        {
+          "title": "Part correction",
+          "rect": [
+            204,
+            30,
+            185,
+            101
+          ]
+        },
+        {
+          "title": "Graphic process",
+          "rect": [
+            391,
+            30,
+            402,
+            101
+          ]
+        },
+        {
+          "title": "Nest",
+          "rect": [
+            795,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Sort",
+          "rect": [
+            853,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Process",
+          "rect": [
+            911,
+            30,
+            87,
+            101
+          ]
+        },
+        {
+          "title": "File",
+          "rect": [
+            1000,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Help",
+          "rect": [
+            1058,
+            30,
+            56,
+            101
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "selector": ".parts-pane",
+          "rect": [
+            0,
+            132,
+            296,
+            613
+          ]
+        },
+        {
+          "selector": ".layers-pane",
+          "rect": [
+            1339,
+            132,
+            27,
+            613
+          ]
+        },
+        {
+          "selector": ".flow-bottom",
+          "rect": [
+            299,
+            600,
+            1037,
+            145
+          ]
+        },
+        {
+          "selector": ".sim-controls",
+          "rect": [
+            310,
+            545,
+            1015,
+            43
+          ]
+        }
+      ],
+      "columns": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ]
+    },
+    "target": {
+      "groups": [
+        {
+          "title": "View",
+          "rect": [
+            3,
+            30,
+            199,
+            101
+          ]
+        },
+        {
+          "title": "Part correction",
+          "rect": [
+            204,
+            30,
+            185,
+            101
+          ]
+        },
+        {
+          "title": "Graphic process",
+          "rect": [
+            391,
+            30,
+            402,
+            101
+          ]
+        },
+        {
+          "title": "Nest",
+          "rect": [
+            795,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Sort",
+          "rect": [
+            853,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Process",
+          "rect": [
+            911,
+            30,
+            87,
+            101
+          ]
+        },
+        {
+          "title": "File",
+          "rect": [
+            1000,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Help",
+          "rect": [
+            1058,
+            30,
+            56,
+            101
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "selector": ".parts-pane",
+          "rect": [
+            0,
+            132,
+            296,
+            613
+          ]
+        },
+        {
+          "selector": ".layers-pane",
+          "rect": [
+            1339,
+            132,
+            27,
+            613
+          ]
+        },
+        {
+          "selector": ".flow-bottom",
+          "rect": [
+            299,
+            600,
+            1037,
+            145
+          ]
+        },
+        {
+          "selector": ".sim-controls",
+          "rect": [
+            310,
+            545,
+            1015,
+            43
+          ]
+        }
+      ],
+      "columns": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ]
+    },
+    "controls": [
+      {
+        "selector": "#tool-nest",
+        "rect": [
+          799.859375,
+          34,
+          45,
+          71.09375
+        ]
+      },
+      {
+        "selector": "#tool-merge",
+        "rect": [
+          798.859375,
+          89,
+          47,
+          20
+        ]
+      },
+      {
+        "selector": "#placement-strip",
+        "rect": [
+          318,
+          509,
+          999,
+          29
+        ]
+      },
+      {
+        "selector": "#viewport",
+        "rect": [
+          299,
+          132,
+          1037,
+          464
+        ]
+      },
+      {
+        "selector": "#results",
+        "rect": [
+          300.5,
+          626.5,
+          671.046875,
+          27
+        ]
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "region": "Nest / Merge",
+      "baseline": "VW-R01-P1 Nest group; native03 Merge menu",
+      "target": "#tool-merge / #mm-entry-menu",
+      "qt": "RibbonToolbar.cpp / RibbonToolbarLayout.cpp; new named QAction/menu in existing Nest group"
+    },
+    {
+      "region": "range mode",
+      "target": "#mm-banner / #mm-pick-* / [data-mm-placement]",
+      "qt": "MainWindow new isolated range-session coordinator; TubeViewerWidget placed-occurrence picking; existing PlacementStripWidget"
+    },
+    {
+      "region": "Merge commit",
+      "target": "#mm-commit",
+      "qt": "DocumentController::prepareManualMerge/commitManualMerge; no new model algorithm"
+    },
+    {
+      "region": "Exit and rejection",
+      "target": "#mm-exit / #mm-exit-menu / Escape",
+      "qt": "Scoped input mode; restore selection only if generation/context still match; reason in existing message/banner"
+    },
+    {
+      "region": "Undo/Redo",
+      "target": "#mm-undo / #mm-redo",
+      "qt": "DocumentController::undo/redo and exact current history guards"
+    },
+    {
+      "region": "Pseudo consumers",
+      "target": "Selected existing Select/Advanced shell; Pseudo checkbox active",
+      "qt": "Existing MainWindowView.cpp / ViewTools qualified predicates; no layout change"
+    }
+  ]
+}

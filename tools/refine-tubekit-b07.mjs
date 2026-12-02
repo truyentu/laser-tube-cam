@@ -1,0 +1,3 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const b='docs/drafts/tubekit/B07/R01';let js=fs.readFileSync(b+'/flow.js','utf8');assert(js.includes('JSON.stringify(r.craftSnapshot)'));js=js.replace('JSON.stringify(r.craftSnapshot)','craftText(r.craftSnapshot)');fs.writeFileSync(b+'/flow.js',js);
+let h=fs.readFileSync(b+'/prototype.html','utf8');h=h.replace('<details><summary>Source identity / Craft','<details open><summary>Review identity / Craft');h=h.replace('Laser Tube CAM — Nest / Sort / Files review','Laser Tube CAM — Integrated workflow review');fs.writeFileSync(b+'/prototype.html',h);

@@ -1,0 +1,501 @@
+{
+  "baseline": "QT-CRAFT-VIEWPORT-011/CV-R01-P1",
+  "baselineManifestSha256": "EA372236D97AC057FCB78DA7536E93D0DE0758C81D0C60F8F3A35EAA0CCB0C36",
+  "pairLayout": "Exact unscaled 1366x768 images; approved LEFT / actual RIGHT",
+  "states": [
+    {
+      "state": "raw",
+      "variant": "CV-R01-raw",
+      "functions": [
+        "CV-01"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/raw.png",
+      "targetSha256": "87056517B6DC75F765FFDA55D4E84B15E00B87976C7C1E4931CF21BEE540912D",
+      "actual": "debug_output/qt-workspace-r02/cv45-raw-a23/client.png",
+      "actualSha256": "5915169C06369183DBCE4303250CB692D4123E88D178815E3BD70B1FB18A97B0",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/raw.png",
+      "pairSha256": "721F22772DF3D091943198AB1B4461E5F32EDF1450C2D154CE5724EFFB0C34F5",
+      "run": "debug_output/qt-workspace-r02/cv45-raw-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "start",
+      "variant": "CV-R01-start",
+      "functions": [
+        "CV-02"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/start.png",
+      "targetSha256": "B4E70DB5348A74B2AB268A28E78D74064C1D3F446A9F068C6E6057C35C06E683",
+      "actual": "debug_output/qt-workspace-r02/cv45-start-a23/client.png",
+      "actualSha256": "3436D9581B2472C53417351919E6BEB40ADD2C2C3711F14846CE7D217336DD04",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/start.png",
+      "pairSha256": "E583A364A0CFA2BC119BD1204C0094861F1EED55E6192158092FC1E1B847B1F7",
+      "run": "debug_output/qt-workspace-r02/cv45-start-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "starts-off",
+      "variant": "CV-R01-starts-off",
+      "functions": [
+        "CV-02",
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/starts-off.png",
+      "targetSha256": "C776E692223171759D2F382590C09F11B2747E70A34D350CE3B1325191C927E8",
+      "actual": "debug_output/qt-workspace-r02/cv45-starts-off-a23/client.png",
+      "actualSha256": "B0DB6442CE2277CCFFC6BB64C6BABDB129BFD3E865C2A634AB5959401A7DBD52",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/starts-off.png",
+      "pairSha256": "093373ED5834BC68C8696F851EE5F5DE3D23BA287CA27E0DE2F342F810DF54A9",
+      "run": "debug_output/qt-workspace-r02/cv45-starts-off-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "lead-line",
+      "variant": "CV-R01-lead-line",
+      "functions": [
+        "CV-02",
+        "CV-03"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/lead-line.png",
+      "targetSha256": "174C86B5799FF7FA631C3F54443E27DC54BF0F6B6A29CF26E5787DBCF18F593C",
+      "actual": "debug_output/qt-workspace-r02/cv45-lead-line-a23/client.png",
+      "actualSha256": "43C1AE55FBD019C5F0B67D55083AED756257895EFC0C042565F4E81E31F45992",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/lead-line.png",
+      "pairSha256": "572F9D9157BC17A29015DAF7248F250AF074C1CDA37A360650D685E3F8D0B2BC",
+      "run": "debug_output/qt-workspace-r02/cv45-lead-line-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN."
+      ]
+    },
+    {
+      "state": "lead-arc",
+      "variant": "CV-R01-lead-arc",
+      "functions": [
+        "CV-03"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/lead-arc.png",
+      "targetSha256": "6038B4155474670C0DE2184DBAECACA223223CBA06D07144863A8746153E6FC0",
+      "actual": "debug_output/qt-workspace-r02/cv45-lead-arc-a23/client.png",
+      "actualSha256": "0C784FFA739547921B47FC4D6B8F7525C1DE039B92B12378F594C9626AE871A4",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/lead-arc.png",
+      "pairSha256": "A2DA2A8D736E20657C52A7D632AA15B06A1EBE9F0F366837C041D44FC0C55899",
+      "run": "debug_output/qt-workspace-r02/cv45-lead-arc-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN."
+      ]
+    },
+    {
+      "state": "comp",
+      "variant": "CV-R01-comp",
+      "functions": [
+        "CV-04"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/comp.png",
+      "targetSha256": "498EAFC6832C0DC363164367D814D3F0828206D8A26FDA990FF0015261270AB0",
+      "actual": "debug_output/qt-workspace-r02/cv45-comp-a23/client.png",
+      "actualSha256": "343C6C4647F43139CB003737FC328A6DDA7EA67FEEF8818F70E1A48FD965359B",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/comp.png",
+      "pairSha256": "9D166E4C6EF3C4B9A8AA4E5A3E0B658BF22CC8854C42C31CCCFE77E5D4A6C636",
+      "run": "debug_output/qt-workspace-r02/cv45-comp-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN."
+      ]
+    },
+    {
+      "state": "micro-count",
+      "variant": "CV-R01-micro-count",
+      "functions": [
+        "CV-05"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/micro-count.png",
+      "targetSha256": "35295D9AC44C6255CF02ADB9E7732501C8C25BE9C034BB0FBB6CDF8A9812BB21",
+      "actual": "debug_output/qt-workspace-r02/cv45-micro-count-a23/client.png",
+      "actualSha256": "BBBFAE8F726F883DF73D036130EAA6094943C827AE63BB4F173225F49B46B17B",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/micro-count.png",
+      "pairSha256": "B135B30D2AF2C9EAAD823AEEF383397E6E7322EF96E57884CE7D72A395C73FDB",
+      "run": "debug_output/qt-workspace-r02/cv45-micro-count-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "micro-interval",
+      "variant": "CV-R01-micro-interval",
+      "functions": [
+        "CV-05"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/micro-interval.png",
+      "targetSha256": "F26450851737A74E3C656DCD108FF0B893F99843D6B85F3328339CD170261E4C",
+      "actual": "debug_output/qt-workspace-r02/cv45-micro-interval-a23/client.png",
+      "actualSha256": "90BE6F4A92F156474F197680468C887579755D601CA102515E17EBD8CC669326",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/micro-interval.png",
+      "pairSha256": "FA41342FACB37BECC86398922020A64FA5024E25E5F58880F7FFB8769B8A7C33",
+      "run": "debug_output/qt-workspace-r02/cv45-micro-interval-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "layers",
+      "variant": "CV-R01-layers",
+      "functions": [
+        "CV-06",
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/layers.png",
+      "targetSha256": "CBD9E9DD1FEE79F9D80A151EFF90DA916FC54CD2CF8AA643C347637647CEE2DF",
+      "actual": "debug_output/qt-workspace-r02/cv45-layers-a23/client.png",
+      "actualSha256": "57BD4034988EAF8F2CF62CB2CAB5AB509B83C7960A1130095E4160FDE28C5149",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/layers.png",
+      "pairSha256": "475C61F2D9EE2568AFE13E0B3595D1F7CD2C0A2B42ABC7ED1544ED37F2D1D6DB",
+      "run": "debug_output/qt-workspace-r02/cv45-layers-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN."
+      ]
+    },
+    {
+      "state": "stale",
+      "variant": "CV-R01-stale",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/stale.png",
+      "targetSha256": "22DE0F50ED437D47C98A6ACB50D1E7AADAA30673651300E8DE71F16DA174E066",
+      "actual": "debug_output/qt-workspace-r02/cv45-stale-a23/client.png",
+      "actualSha256": "D128B8F7C67CCBA8C91269EB4C53989CA549C8EE749C99AF7EE88CA96FB287C9",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/stale.png",
+      "pairSha256": "2DB5E5BBC0A50F72655B39EF091D282EBB86EADD141BD17B5B3F00A99A5D966F",
+      "run": "debug_output/qt-workspace-r02/cv45-stale-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN."
+      ]
+    },
+    {
+      "state": "error",
+      "variant": "CV-R01-error",
+      "functions": [
+        "CV-07",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/error.png",
+      "targetSha256": "0F80359BD525E1658E1B04F44A82C0DBC1F41AACB052E790FA4A3E1BD4D0D105",
+      "actual": "debug_output/qt-workspace-r02/cv45-error-a23/client.png",
+      "actualSha256": "0F19F8ACAC016E1A29C26DF8A27347D7A239490F641748461B4453F20BE846BA",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/error.png",
+      "pairSha256": "F4B605D9FB9996D0B901E4540E12E09EB905EF5A2E7B7B6FBB31DD43C8343D04",
+      "run": "debug_output/qt-workspace-r02/cv45-error-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN.",
+        "Diagnostic invokes controller rejection directly and proves scene retention; target viewport error notice is not demonstrated by this capture. Keep exact error presentation UNVERIFIED."
+      ]
+    },
+    {
+      "state": "rectangle",
+      "variant": "CV-R01-rectangle",
+      "functions": [
+        "CV-01"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/rectangle.png",
+      "targetSha256": "6D210A6971CEA5F3E6D9D62E40C1D76424225FB92CCA0A758A19A162C3DBCC10",
+      "actual": "debug_output/qt-workspace-r02/cv45-rectangle-a23/client.png",
+      "actualSha256": "FEB8596CC96F961A8156A4167B0F3EDE52876BFED32C2D965268A7A279F2C341",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/rectangle.png",
+      "pairSha256": "22C7452DFE38677CB0E2E8759A06582F57803F153D80345632F4963591FDF04B",
+      "run": "debug_output/qt-workspace-r02/cv45-rectangle-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F03 actual portable Rectangle60x40/t2/L200",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "transformed",
+      "variant": "CV-R01-transformed",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/transformed.png",
+      "targetSha256": "797F0E2A1C791E072A0B612DD3F6415A2B3E49A2DFDAF137C0EFD4A825F49F37",
+      "actual": "debug_output/qt-workspace-r02/cv45-transformed-a23/client.png",
+      "actualSha256": "AE113523DDE58691D20D634EC11F0A225354D51DF5EA9D1FB853C0AE802027E4",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/transformed.png",
+      "pairSha256": "66D30B7B17F7C73576E0CD92EF3A5C66CC958E206581202203C36ADA76BFE972",
+      "run": "debug_output/qt-workspace-r02/cv45-transformed-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F04 actual accepted DXF, x+5 and seam+20deg once",
+      "context": "CONTEXT_MISMATCH: approved illustration uses different curves",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F04 actual accepted DXF has different source curves/inventory from illustration; transform/provenance tests do not establish exact target parity."
+      ]
+    },
+    {
+      "state": "workspace",
+      "variant": "CV-R01-workspace",
+      "functions": [
+        "CV-06",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v4/workspace.png",
+      "targetSha256": "F0CEAE28C815399F16F7AA7F7EF2B44245434463416DAC63F2C12C197176DB13",
+      "actual": "debug_output/qt-workspace-r02/cv45-workspace-a23/client.png",
+      "actualSha256": "152399BF93566AF8A35EC688B829A593A17EC2EEDBE468A26A0E6578677264C4",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/workspace.png",
+      "pairSha256": "069BE9E2BEFCC24CC261CA187D3DE5A4E761652B07ABA949C4F3C17A41B9186C",
+      "run": "debug_output/qt-workspace-r02/cv45-workspace-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F05",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "result",
+      "variant": "CV-R01-result",
+      "functions": [
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v4/result.png",
+      "targetSha256": "812333CFB77CF59086D0F327C3C1678C1ECB7F918F88207C8D25DCDD7B8080FF",
+      "actual": "debug_output/qt-workspace-r02/cv45-result-a23/client.png",
+      "actualSha256": "1DF629425DBC1C0D3A2CE7C7B73F360A5B0B6DFC1AFAD75DBC2080627C9CB913",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/result.png",
+      "pairSha256": "7EC8960355E998AEAABECB706B98A122C1A8023164A0F6D4F17AF312B08E7C45",
+      "run": "debug_output/qt-workspace-r02/cv45-result-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F05",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "Source CAM overlay cleared; actual stock/remnant and legacy ordinal playback are existing Result presentation. Physical placed CAM and machining timing are outside V1."
+      ]
+    },
+    {
+      "state": "empty",
+      "variant": "CV-R01-empty",
+      "functions": [
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/empty.png",
+      "targetSha256": "F44AC8661257BAC3AB328A280F213AAA320785C8DF644E69703D40EE4938A1C9",
+      "actual": "debug_output/qt-workspace-r02/cv45-empty-a23/client.png",
+      "actualSha256": "E75E9E8CD99ED34412661AE8931B47945E7D795B4D20702A1863D26842C3DCEE",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/empty.png",
+      "pairSha256": "EDC8594F5135835947EE96C91D729304F575BF49D15D7F1A09F3B542CC244652",
+      "run": "debug_output/qt-workspace-r02/cv45-empty-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_CONTROLS_AND_OVERLAY_SEMANTICS",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output."
+      ]
+    },
+    {
+      "state": "display-menu",
+      "variant": "CV-R01-display-menu",
+      "functions": [
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/display-menu.png",
+      "targetSha256": "524231515873358A8F0286D19DC25C3139CB98DB0AFA315120321AED903455FC",
+      "actual": "debug_output/qt-workspace-r02/cv45-display-menu-a23/client.png",
+      "actualSha256": "A8358E093E5866F439930297A033A7750CFE1D83F017C1CE13CEFF00C509A6F4",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a23/display-menu.png",
+      "pairSha256": "C8290C59ECB675A881CBA308F2E724CF7809221138753B4440692B341989808C",
+      "run": "debug_output/qt-workspace-r02/cv45-display-menu-a23/RUN.json",
+      "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "CONTEXT_MISMATCH",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T17:02:07.985032+00:00",
+      "reviewer": "Codex inline; actual paired PNG opened; no delegated review",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "wholeState": "CONTEXT_MISMATCH; no full-state implementation acceptance",
+      "findings": [
+        "Ribbon groups, Library/current context, Results columns, layer strip and explicit Apply boundary retained.",
+        "HTML illustrative projection/shading differs from real OCCT; geometric correctness checked independently.",
+        "Existing Manual stock/result controls and actual logs remain under prior scope; review harness text is not product output.",
+        "F02 illustration has four composite contours; actual reconstructible F02-B DXF has hole+mark only. Required same-fixture gate remains OPEN.",
+        "Final Display dropdown has four ordered checkable entries and the approved compact under-button placement. Previous centered/header/shaded layout was corrected after a20 inspection."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "schema_version": 1,
+  "survey_id": "GP-13-G08-ANGLE45-OUT-20261120",
+  "date": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "status": "LINE_LEAD_OUT_45_REPEAT_TOGGLE_MARKER_RETAINED_TWO_UNDOS_RECORDED_BOUNDED / GP-13_PARTIAL",
+  "scope": "TubeKit native behavior survey only; algorithm/OCCT/PoC/implementation deferred",
+  "app": {
+    "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "capture_size": [
+      1364,
+      726
+    ],
+    "client_size_dpi_monitor": "not separately measured",
+    "native_capture": "prior UNVERIFIED; not retried G08"
+  },
+  "fixture": {
+    "path": "debug_output/tubekit-b02/fixtures/gp12-clear-square-r0-20261120.step",
+    "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3",
+    "context": "80x80/R0/t2/L200mm;8sharp12x20mm holes;explicitZ;actual logTop view;hole5 third row right",
+    "boundary": "Menu07 Bottom selected but log08 Top; preserve mismatch, no axis mapping inference"
+  },
+  "manual": {
+    "path": "docs/raytools/TubeKit.pdf",
+    "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+    "physical_pages": [
+      35,
+      36
+    ],
+    "printed_pages": [
+      35,
+      36
+    ],
+    "images": [
+      "debug_output/gp13-lead-side-20261120/manual-035.png",
+      "debug_output/gp13-lead-side-20261120/manual-036.png"
+    ],
+    "text_and_full_images_viewed_in_g08": true,
+    "authority": "Lead type/Angle/Length/Arc radius definitions and45deg example; not exact GP13 specification"
+  },
+  "helper": {
+    "path": "tools/tubekit_desktop.py",
+    "sha256": "fd7681477fec1713bc2bd7156dad482ba28ed34d9aca28891a98b497412abd4b"
+  },
+  "parameters": {
+    "lead_in": "N/A",
+    "lead_out": "Line",
+    "lead_out_angle_degrees": 45,
+    "lead_out_length_mm": 6,
+    "inactive_lead_in_angle_degrees": 90,
+    "inactive_lead_in_length_mm": 3,
+    "scope": "Apply to selected graphic",
+    "cutoff": false,
+    "hole": true,
+    "lead_starting_of_section": false,
+    "change_lead_position_of_surface_hole": false
+  },
+  "app_images": [
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/01-entry.png",
+      "sha256": "27c87c0cde4602fd130c3a997e7e32c54ce28294a3bf1dc9a1fc3b921757bf70",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/02-add-menu.png",
+      "sha256": "300a97fa2ea030623322c5c76966ab2648cac67ba66a9b598f93371e5199f41f",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/03-open.png",
+      "sha256": "e6bd05b76d2fcb302e6262d09177c167ab3755c69a4ffc6eea160a609c36cdbf",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/04-fixture-selected.png",
+      "sha256": "9f400617d06d49402e138f19a1b5510a504b71690555966a8bc752477ce1bc46",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/05-explicit-z.png",
+      "sha256": "7fde745ca607c23c55977ab5e33dc0d3eeda80ef9335ac9be1375106d949a3e1",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/06-imported.png",
+      "sha256": "5235370496634617a9d6a129fb2491228e1b900ed1df34d0dcb7a828fc490baf",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/07-view-menu.png",
+      "sha256": "a7cef7495f8140571ac87ff62cfd1759fa99d76934187ccc725f5e77556abb9b",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/08-planar-baseline.png",
+      "sha256": "ab72a70f13bd1aa65ef23de7a350154814c132bfecf0f07953454c6b2f27e1ef",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/09-hole5-selected.png",
+      "sha256": "5632b82d15a0748255831d6d90d32a7ce6de14457189ee27d9cc4115e17d041c",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/10-lead-entry.png",
+      "sha256": "95927e1bd8f8b759b6a708866943c87e354541b07d1cf6c8db11b117328d7b96",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/11-in-menu.png",
+      "sha256": "7fc50144dbd3ced5fef726e09e9d479eb0af38b00769ceab777169bbbbedea38",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/12-recovery.png",
+      "sha256": "7fc50144dbd3ced5fef726e09e9d479eb0af38b00769ceab777169bbbbedea38",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/13-in-na.png",
+      "sha256": "c808403da06d02d7db66433558f589a681ec53029354058ee40ff9afc03a6074",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/14-out-angle45.png",
+      "sha256": "c84249f5fee50223c9cd01b82bb15f66c86a9f7b5ed1348f1e2d122209610d50",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/15-out-length6.png",
+      "sha256": "50eff53bf6b72e736e4f57d325b1615d2c93d4e16c116ece83978bb24da013fd",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/16-scope-menu.png",
+      "sha256": "b566dcf3c2fc70e576d0c40a6cb63896943f484a06947a541c84a212bfd22358",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/17-qualified-form.png",
+      "sha256": "62c73089556541db78e1c5faaf573b22285b92fa5faf62cf979585842ed5b727",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/18-lead-applied.png",
+      "sha256": "804bcb91b68a3353cdcdafe6b2cdbaf3467c0ca2289f820020c9cde908a5ff03",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/19-inside-solid.png",
+      "sha256": "ea56b9a12e54308edaee39c28df042f2af15076260f4ad6b24d643e6500ec26c",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/20-before-first.png",
+      "sha256": "0d4d694e13cfc5b4c42621bb454b6db07488b60f992706293cae38b9b48a601c",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/21-clear-all-selection.png",
+      "sha256": "ea56b9a12e54308edaee39c28df042f2af15076260f4ad6b24d643e6500ec26c",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/22-only-hole5-qualified.png",
+      "sha256": "ec4eeb123ee67207641357e0fe5ad3e2a08fec3a42bc3a424847d1ff21b4b872",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/23-first-command.png",
+      "sha256": "2a5effe7c6c916f88f7fbfb9f03aa7da2e5439eec0c4d6ae126945d974a86c23",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/24-outside-solid.png",
+      "sha256": "8f5605a4c6e0f6d0b54eb67b5e498c6978bbaf5ba71a9162b9219e5c94ebf89f",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/25-before-second.png",
+      "sha256": "5ef9b3454c27958706192e8e923a203e6098f0bec5a8ea41a505c52113aee699",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/26-clear-all-selection.png",
+      "sha256": "57864a73a0d4b440ef3cc38923dc6abded35a1f8b8ae5f06cb05cf8b82684478",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/27-only-hole5-qualified.png",
+      "sha256": "5ef9b3454c27958706192e8e923a203e6098f0bec5a8ea41a505c52113aee699",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/28-clear-selection-again.png",
+      "sha256": "57864a73a0d4b440ef3cc38923dc6abded35a1f8b8ae5f06cb05cf8b82684478",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/29-only-hole5.png",
+      "sha256": "3372cc01efcc22d49726cacfc2b883941af72e41a347aa72a4c9a2110932de86",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/30-second-command.png",
+      "sha256": "1ee74b1e658e437a00c2d989b77eae727e4f23792625ec5f1309a804b2ad09d4",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/31-inside-second-solid.png",
+      "sha256": "0f3667363f214d86b822b66a88c36b19b769d63b142290fb093e6fa4c2858d99",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/32-undo-second-outside.png",
+      "sha256": "bf19254126b26668405570a35cec478570181b7e5e813ce41e9a6f7a69afcb28",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/33-undo-first-inside.png",
+      "sha256": "393d9aa9eed0217dbedf7e379880888f9c84a2ac49b1f63c4461829ea13f31df",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/34-undo-set-lead.png",
+      "sha256": "b5ae0f80d7ddf6ae1244f1fecb7c214c460ae88fd23005405912687881422d7f",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/35-select-for-restore.png",
+      "sha256": "875faf00639041e3ddfc68df87c94b0942d1bb462b2d5549814ae36852e3f31a",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/36-reopen-restore.png",
+      "sha256": "a7b5e21950566d5830ab27a74e33a56a5f5ca1ea9ef943eb5b07fe4167274043",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/37-out-angle90.png",
+      "sha256": "1581f0b7faf9c05ab607a672cc688ace45a3134daf92b914c4a1361fb144c5c7",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/38-out-length3.png",
+      "sha256": "ff3bc3381c6de0a1f37e00d07ffa23f03618667f341d81862fee961b090c9a32",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/39-restore-in-menu.png",
+      "sha256": "e78963f9ed0f9cc487d1558e04e97179b8fe576f239ec3ac6fee439ec234a5e1",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/40-restored-in-line.png",
+      "sha256": "c664311237c20a6f4e2e7833ed618c36719168a95064e41b1c3656d5b1615a75",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/41-restore-scope-menu.png",
+      "sha256": "f8f64df6126267b412ead4aced1bfbb6c73ef2bd8d675556ea19688a6ca7a77f",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/42-restored-form.png",
+      "sha256": "6202e52dbbe811243d0423ecf20851316e92d873ac5e686ed49e2b8a64205f5b",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/43-confirm-restore.png",
+      "sha256": "290e5fdc7f09dee5a33d30a17df8bf2e4701b9e94e26aab10c3e9928f730377c",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/44-undo-restore.png",
+      "sha256": "ac7ebac1099bb1794f4eea2168ec35883c7f1cb1e67ed40147f55d3c40f7ef71",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/45-verified-restored-form.png",
+      "sha256": "eece8cc40350392d561c7a8509e83ea6cc314bd772621f087d3dcdb93e9a3487",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/46-cancel-restored.png",
+      "sha256": "71dc35693d1419db7a6982802b06425e6db36a3e13a873d022b88c1143f0e426",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/47-undo-import.png",
+      "sha256": "f3b6aca768891effe57196bfa6119cfd1685c60ed5cef34f69fbf8fb54717890",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    },
+    {
+      "path": "debug_output/gp13-angle45-out-20261120/48-final.png",
+      "sha256": "bc3e39e0cfa3507ef04e22de3c2baa503ea5cbbd413bf56b596e5631090c84df",
+      "sidecar_hash_matches": true,
+      "viewed_in_live_survey": true
+    }
+  ],
+  "qa": {
+    "scope": "Offline evidence QA, not product build/tests or geometry acceptance",
+    "app_pngs": 48,
+    "matching_app_png_sidecar_hashes": 48,
+    "viewed_app_pngs_live": 48,
+    "successful_fallback_receipts": 42,
+    "refused_before_input_receipts": 1,
+    "successful_actions": {
+      "click": 29,
+      "popup-click": 6,
+      "escape": 7
+    },
+    "native_set_value_count": 4,
+    "refusal": "Another window owns foreground or action point",
+    "recovery": "fresh native inventory/activate/AX plus fallback capture12, popup-click13; no blind retry",
+    "comparisons": [
+      {
+        "label": "First command raw viewport",
+        "before": 19,
+        "after": 24,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 46,
+        "image_bbox": [
+          867,
+          399,
+          886,
+          407
+        ]
+      },
+      {
+        "label": "Second command restores inside viewport",
+        "before": 19,
+        "after": 31,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo second restores outside viewport",
+        "before": 24,
+        "after": 32,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo first restores inside viewport",
+        "before": 19,
+        "after": 33,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "First command target",
+        "before": 19,
+        "after": 24,
+        "roi": [
+          840,
+          380,
+          910,
+          440
+        ],
+        "different_RGB_pixels": 46,
+        "image_bbox": [
+          867,
+          399,
+          886,
+          407
+        ]
+      },
+      {
+        "label": "Second command target",
+        "before": 19,
+        "after": 31,
+        "roi": [
+          840,
+          380,
+          910,
+          440
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo second target",
+        "before": 24,
+        "after": 32,
+        "roi": [
+          840,
+          380,
+          910,
+          440
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo first target",
+        "before": 19,
+        "after": 33,
+        "roi": [
+          840,
+          380,
+          910,
+          440
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Unselected left holes first command",
+        "before": 19,
+        "after": 24,
+        "roi": [
+          750,
+          210,
+          810,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Unselected left holes second command",
+        "before": 24,
+        "after": 31,
+        "roi": [
+          750,
+          210,
+          810,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Unselected upper right holes first command",
+        "before": 19,
+        "after": 24,
+        "roi": [
+          840,
+          210,
+          910,
+          350
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Unselected upper right holes second command",
+        "before": 24,
+        "after": 31,
+        "roi": [
+          840,
+          210,
+          910,
+          350
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Target label upper portion",
+        "before": 19,
+        "after": 24,
+        "roi": [
+          878,
+          380,
+          897,
+          400
+        ],
+        "different_RGB_pixels": 2,
+        "image_bbox": [
+          884,
+          399,
+          886,
+          400
+        ]
+      },
+      {
+        "label": "Target root marker and adjacent pixels",
+        "before": 19,
+        "after": 24,
+        "roi": [
+          873,
+          405,
+          880,
+          413
+        ],
+        "different_RGB_pixels": 6,
+        "image_bbox": [
+          873,
+          405,
+          880,
+          407
+        ]
+      },
+      {
+        "label": "Undo Set lead raw viewport",
+        "before": 8,
+        "after": 34,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 22005,
+        "image_bbox": [
+          446,
+          134,
+          708,
+          445
+        ]
+      },
+      {
+        "label": "Undo Set lead scratch array",
+        "before": 8,
+        "after": 34,
+        "roi": [
+          750,
+          210,
+          920,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Entry final raw viewport",
+        "before": 1,
+        "after": 48,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 22005,
+        "image_bbox": [
+          446,
+          134,
+          708,
+          445
+        ]
+      },
+      {
+        "label": "Entry final original array and ends",
+        "before": 1,
+        "after": 48,
+        "roi": [
+          730,
+          140,
+          920,
+          590
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Entry restored full Lead form",
+        "before": 10,
+        "after": 45,
+        "roi": [
+          0,
+          0,
+          335,
+          621
+        ],
+        "different_RGB_pixels": 21551,
+        "image_bbox": [
+          0,
+          37,
+          213,
+          392
+        ]
+      },
+      {
+        "label": "Undo restore scratch array all-selection retained",
+        "before": 8,
+        "after": 44,
+        "roi": [
+          750,
+          210,
+          920,
+          520
+        ],
+        "different_RGB_pixels": 1817,
+        "image_bbox": [
+          765,
+          217,
+          878,
+          516
+        ]
+      }
+    ],
+    "zero_diff_comparisons": 12,
+    "fresh_log_lines": 12,
+    "entry_log_prefix_preserved": true,
+    "own_edits_undone": 5,
+    "process_identity_entry_final_equal": true,
+    "final_png_sha256": "bc3e39e0cfa3507ef04e22de3c2baa503ea5cbbd413bf56b596e5631090c84df"
+  },
+  "observations": [
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        17,
+        19,
+        22,
+        23,
+        24,
+        29,
+        30,
+        31
+      ],
+      "result": "Inside -> outside -> inside, no Undo/Set lead between commands; same apparent junction/root-marker/label; free endpoint upper-left -> upper-right in image"
+    },
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        20,
+        21,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "result": "All-selection cleared/requalified before each command; frame27 filename not selection authority"
+    },
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        32,
+        33
+      ],
+      "result": "Two independent Undos restore outside then inside; wholeviewportRGB equality"
+    },
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        34,
+        35,
+        36,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "result": "Five own edits undone; restored bothLine90deg3mm/All parameters; cleanup Set leadAll undone, not GP13All scope trial; original contour ROI restored; raw cursor/form/selection differences retained"
+    }
+  ],
+  "limitations": [
+    "Displayed parameter/raster evidence only, no native angle/length/3D/normal/topology/flag measurement",
+    "No transform/reflection/rotation algorithm inferred;45deg arc/radius/unequal/targets/scopes/Redo/Clear/cache/disk OPEN"
+  ],
+  "final": {
+    "frame": 48,
+    "no_input_after": true,
+    "next_undo": "Preexisting Manual microjoint: DO NOT RUN",
+    "process_retained": "UserTubeKit23776 for next survey; preexisting R51PID22856 untouched",
+    "created_or_closed_gui_processes": 0,
+    "qt_capability": "UNCHANGED",
+    "save_export": false
+  },
+  "next": {
+    "id": "GP-13-G09",
+    "status": "PROPOSED_NOT_RUN",
+    "question": "Line+arc Lead-in45deg/6mm/r3, Lead-outN/A/Selected; two commands and per-step Undo"
+  }
+}

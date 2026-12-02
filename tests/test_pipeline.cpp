@@ -62,8 +62,43 @@ TEST_F(PipelineTest, DxfEndToEnd) {
     EXPECT_FALSE(doc.machinePaths.paths.empty());
     EXPECT_FALSE(doc.gcode.isEmpty());
     EXPECT_NE(doc.gcode.content.find("G1"), std::string::npos);
-    EXPECT_NE(doc.gcode.content.find("M30"), std::string::npos);
+    EXPECT_NE(doc.gcode.content.find("M2"), std::string::npos);  // LinuxCNC program end
 }
+
+#ifdef LTC_HAS_OCCT
+// Part vẽ parametric (ống tròn + lỗ) → pipeline → G-code. Cần OCCT (OcctPartBuilder).
+TEST_F(PipelineTest, DrawnPartEndToEnd) {
+    TubeDocument doc;
+    doc.profile.type = ProfileType::Round;
+    doc.profile.outerRadius = 40.0;
+    doc.profile.length = 1000.0;
+    doc.profile.wallThickness = 2.0;
+
+    // Vẽ part: ống tròn + 1 lỗ tròn
+    doc.importedGeom.source = ImportSource::Drawn;
+    PartDrawSpec spec;
+    spec.profile = doc.profile;
+    HoleSpec h; h.kind = HoleSpec::Round; h.x = 500.0; h.a = 0.0; h.diameter = 20.0;
+    spec.holes.push_back(h);
+    doc.importedGeom.drawSpec = spec;
+
+    doc.params.kerf.width = 0.2;
+    doc.params.cutting.feedrate = 3000.0;
+    doc.params.cutting.power = 1000.0;
+    doc.machine.type = MachineType::XA;
+    doc.machine.xAxis.maxVelocity = 20000.0;
+    doc.machine.aAxis.maxVelocity = 36000.0;
+    doc.selectedPostName = "custom";
+
+    PipelineRunner runner;
+    runner.rebuildFrom(doc, PipelineStage::Import);
+
+    // Part vẽ đi hết pipeline → có feature (lỗ) + toolpath + G-code
+    EXPECT_FALSE(doc.features.features.empty()) << "no features recognized from drawn part";
+    EXPECT_FALSE(doc.toolpaths.paths.empty());
+    EXPECT_FALSE(doc.gcode.isEmpty());
+}
+#endif
 
 TEST_F(PipelineTest, IncrementalRebuild) {
     TubeDocument doc;

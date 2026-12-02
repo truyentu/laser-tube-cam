@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-15",
+  "candidate": "A13",
+  "status": "APPROVED_MM_SUPPORTED_AUTHORING_WORKFLOW_VERIFIED",
+  "designAuthority": "TK-MERGE-014/MM-R02-P2; 20 states; MM-01..06; existing MP-R01 and VW-R01-P1",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r50.exe",
+    "sha256": "0EA37650AF52C1C544E96BBAB963C9418D698A671A0915171889A229FBBE0B3E",
+    "configuration": "windows-cam Debug; Machine OFF"
+  },
+  "baseline": {
+    "manifestSha256": "AEC4202A4E350FCDE1F930CA37665F9BB1764AD1ECBD6225B6122FF0588247F9",
+    "selectedCount": 15,
+    "status": "PASS"
+  },
+  "build": {
+    "allTargets": true,
+    "exitCode": 0,
+    "log": "debug_output/manual-merge-r50-build-a13.log"
+  },
+  "tests": {
+    "ctest": {
+      "passed": 726,
+      "failed": 0,
+      "serial": true,
+      "log": "debug_output/manual-merge-r50-ctest-a13.log"
+    },
+    "focused": {
+      "tests": 12,
+      "repetitions": 1,
+      "passed": 12,
+      "log": "debug_output/manual-merge-r50-focused-a13.log"
+    },
+    "priorFocusedRepeat": {
+      "tests": 12,
+      "repetitions": 3,
+      "passed": 36,
+      "observedInTurn": true
+    }
+  },
+  "visual": {
+    "openedPairs": 20,
+    "contactSheets": [
+      "debug_output/manual-merge-r50-a06-target-contact.png",
+      "debug_output/manual-merge-r50-a06-actual-contact.png"
+    ],
+    "client": [
+      1366,
+      768
+    ],
+    "DPR": 1,
+    "manifest": "docs/reviews/qt-manual-merge/comparisons-r50-a06/PAIRS.json",
+    "status": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH; export integration delta OPEN; font/icons ACCEPTED_COSMETIC"
+  },
+  "desktop": "docs/reviews/qt-manual-merge/R50-DESKTOP.json",
+  "sourceHashes": "docs/reviews/qt-manual-merge/R50-SOURCE-HASHES.json",
+  "userImplementationAcceptance": "OPEN",
+  "fullNativeOrExactSceneParity": false,
+  "remaining": [
+    "Auto Merge and optional layer override excluded from approved scope",
+    "Grouped job output intentionally unsupported/rejected",
+    "Export presentation integration delta remains open for user implementation acceptance",
+    "Native Computer Use os error3; authorized GDI fallback used",
+    "Full OEM/arbitrary CAD/full-workspace/Machine/hardware acceptance separate",
+    "Part correction deferred"
+  ],
+  "process": {
+    "ownedQaPid": 13352,
+    "ownedQaProcessAbsent": true,
+    "userTubeKitPidRetained": 19852
+  }
+}

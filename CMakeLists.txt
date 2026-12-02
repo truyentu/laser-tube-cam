@@ -19,8 +19,15 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
+# Offline-pinned JSON dependency selected by ADR-002.
+add_subdirectory(third_party/nlohmann)
+
+# Offline-vendored HiGHS v1.9.0 (MIT) static solver for r65-M5 1D Multi-Stock Nesting.
+include(cmake/AddHighs.cmake)
+
 # Core library (always built)
 add_subdirectory(src/core)
+add_subdirectory(src/io)
 
 # Geometry interfaces (header-only, always available)
 add_subdirectory(src/geometry/api)

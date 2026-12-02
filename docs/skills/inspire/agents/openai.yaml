@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inspire"
+  short_description: "Manuals and screenshots to reviewable UI drafts"
+  default_prompt: "Use $inspire to inspect the reference images and manual, create an HTML UI draft for review, and preserve scoped approvals for implementation handoff."

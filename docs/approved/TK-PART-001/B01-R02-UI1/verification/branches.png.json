@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B01/R02/prototype.html?state=chooser",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#profile-circle",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-back",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#standard-dialog",
+      "text": "Rectangle",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "[data-profile=\"Square\"]",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#info-message",
+      "text": "outside this Circle review",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#info-ok",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#standard-dialog",
+      "text": "Circle",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#chooser-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#new-project",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#empty-library",
+      "text": "No parts",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\62b96bb5-f71a-40d2-b5cb-4546dc92bf2f",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-r02-20261108T222447207Z\\branches.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "screen_id": "TK-REPORTS-009",
+  "approval": "NOT_REVIEWED",
+  "images": [
+    {
+      "id": "003-file-menu",
+      "path": "live/003-file-menu.png",
+      "original": "debug_output/reports-v1-20261113/003-file-menu.png",
+      "sha256": "327f9f92cc4c97c1d75ae1924ff70164ef7f9052af6bc056a9c11fb5d0afa160",
+      "size": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          10,
+          3,
+          1374,
+          729
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "004-report-scope-menu",
+      "path": "live/004-report-scope-menu.png",
+      "original": "debug_output/reports-v1-20261113/004-report-scope-menu.png",
+      "sha256": "1a5816961568f8373e5a5298dc1be8349399cfe7608f73b10a4d2c172bf67d17",
+      "size": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          10,
+          3,
+          1374,
+          729
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "006-report-simple",
+      "path": "live/006-report-simple.png",
+      "original": "debug_output/reports-v1-20261113/006-report-simple.png",
+      "sha256": "13012af649006d558eb6a856719f30ae2bf36ed8ef3b46c4b86c6d20965d38f0",
+      "size": [
+        1188,
+        734
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          98,
+          0,
+          1286,
+          734
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "007-report-maximized",
+      "path": "live/007-report-maximized.png",
+      "original": "debug_output/reports-v1-20261113/007-report-maximized.png",
+      "sha256": "c1c935ee881faeade0dbf8c4eab93fa23932b00fe96ba39bfed094bd82439c1d",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "008-detailed-top",
+      "path": "live/008-detailed-top.png",
+      "original": "debug_output/reports-v1-20261113/008-detailed-top.png",
+      "sha256": "3759236243ab5a6a97224a375ef8b51b23bb5db80fa55ea618bb2525e273a87c",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "009-detailed-summary",
+      "path": "live/009-detailed-summary.png",
+      "original": "debug_output/reports-v1-20261113/009-detailed-summary.png",
+      "sha256": "7c4ee5d9c2ccbfca93da63fdc6eed70f469392e04ac5df5b79a622d6dacac82a",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "010-detailed-summary-right",
+      "path": "live/010-detailed-summary-right.png",
+      "original": "debug_output/reports-v1-20261113/010-detailed-summary-right.png",
+      "sha256": "7c1d1bea5a1779204016ac46c9efd00fb2c89caafda207a48061dfa2f3549f32",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "011-detailed-list-page2",
+      "path": "live/011-detailed-list-page2.png",
+      "original": "debug_output/reports-v1-20261113/011-detailed-list-page2.png",
+      "sha256": "8b53e30a10c815569eb2739c17ada2325530544cec9bc6a20e5f769bfabb8be0",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "013-simple-list",
+      "path": "live/013-simple-list.png",
+      "original": "debug_output/reports-v1-20261113/013-simple-list.png",
+      "sha256": "ad75a7d5bf16c384c5d94b4e6d915bc1e67a14f03eaa3b9c213fd6872f3f94b6",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "014-simple-part-tube-right",
+      "path": "live/014-simple-part-tube-right.png",
+      "original": "debug_output/reports-v1-20261113/014-simple-part-tube-right.png",
+      "sha256": "06ddb3f942a0e9d52f555a7dcf9b22e56095ed124b6e956385155922f59690a0",
+      "size": [
+        1382,
+        744
+      ],
+      "window": {
+        "hwnd": 35260732,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "017-pricing-config",
+      "path": "live/017-pricing-config.png",
+      "original": "debug_output/reports-v1-20261113/017-pricing-config.png",
+      "sha256": "f92bd9d248d091f2e1f7a5d7d8402952b408eed39def64dfccfba593ee11c7bd",
+      "size": [
+        754,
+        578
+      ],
+      "window": {
+        "hwnd": 23070798,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "General config para for report",
+        "rect": [
+          306,
+          75,
+          1060,
+          653
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "019-report-closed",
+      "path": "live/019-report-closed.png",
+      "original": "debug_output/reports-v1-20261113/019-report-closed.png",
+      "sha256": "11b03cac059e5868e7994bfc9ec93cff04e07176ebc5abbc6949cb49a2027ecd",
+      "size": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          10,
+          3,
+          1374,
+          729
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "021-current1-checked0",
+      "path": "live/021-current1-checked0.png",
+      "original": "debug_output/reports-v1-20261113/021-current1-checked0.png",
+      "sha256": "8aabeb9eb681d504ab90299a1761bbdb1ca3ecb26613e7f4bbbb63deaa0a60fe",
+      "size": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          10,
+          3,
+          1374,
+          729
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    },
+    {
+      "id": "024-report-checked-recovered",
+      "path": "live/024-report-checked-recovered.png",
+      "original": "debug_output/reports-v1-20261113/024-report-checked-recovered.png",
+      "sha256": "442b674de7d401db3510e694493c036aec617a24b7bbf16f79ca18f7e47b355d",
+      "size": [
+        1188,
+        734
+      ],
+      "window": {
+        "hwnd": 135201678,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Nesting report",
+        "rect": [
+          98,
+          0,
+          1286,
+          734
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "current result1; checked result0; report still includes all3results"
+    },
+    {
+      "id": "028-context-restored",
+      "path": "live/028-context-restored.png",
+      "original": "debug_output/reports-v1-20261113/028-context-restored.png",
+      "sha256": "b8e8a002ad990a36b455efb8bf12d88587851c1d156146abb7c4b1269b26d92e",
+      "size": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          10,
+          3,
+          1374,
+          729
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "method": "Pillow.ImageGrab.screen",
+      "viewed": true,
+      "viewed_by": "assistant via view_image,2026-11-13",
+      "context": "see SOURCE-STUDY"
+    }
+  ],
+  "manual": {
+    "path": "manual/TK-MANUAL-pdf-076.png",
+    "sha256": "c4d9426335bcdb4ce122c8cb37b588d30dfe2d81d9e4306ea4ab9ae09a453f73",
+    "pdf_sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+    "physical_page": 76,
+    "printed_label": "76",
+    "text_and_full_image_viewed": true,
+    "statement": "Simple: Part info, Tube info, Nest list. Detailed adds Nest summary. Quotation config can set part prices."
+  },
+  "observed": [
+    {
+      "id": "RP-O01",
+      "evidence": "OBSERVED",
+      "sources": [
+        "003-file-menu",
+        "004-report-scope-menu"
+      ],
+      "finding": "File flyout has Export and split Nesting report; lower menu has Quotation config para. Report main command opens Nesting report window; dropdown is not current/checked/all selector."
+    },
+    {
+      "id": "RP-O02",
+      "evidence": "OBSERVED",
+      "sources": [
+        "006-report-simple",
+        "007-report-maximized",
+        "008-detailed-top"
+      ],
+      "finding": "Separate report window, left Import/Export template, Simple/Detailed tree, User template, bottom Quotation config; upper Save template(disabled), Save as new template, Export excel file, Export pdf file, Printing; Print preview with horizontal/vertical scrolling."
+    },
+    {
+      "id": "RP-O03",
+      "evidence": "OBSERVED",
+      "sources": [
+        "009-detailed-summary",
+        "010-detailed-summary-right",
+        "011-detailed-list-page2",
+        "013-simple-list",
+        "014-simple-part-tube-right"
+      ],
+      "finding": "Part: Number, Part name, Count, Part length(mm). Tube: Number, Tube count, Tube length(mm), Cut distance(mm). Detailed summary: Nesting result, Count, Part count of single tube, Tube length, Remnant length, Utilization, Contour count, Cutting length, Price. Nest list has result row then source part rows, same-part count and thumbnails."
+    },
+    {
+      "id": "RP-O04",
+      "evidence": "OBSERVED",
+      "sources": [
+        "019-report-closed",
+        "010-detailed-summary-right"
+      ],
+      "finding": "Fixture sources D100 L100 demand3 / D100 L200 demand2 / D80 L200 demand1. Three results, repeats1: placements3/span404/remnant5596/util6.733%; placements2/span302/remnant5698/util5.033%; placements1/span200/remnant5800/util3.333%. Part count ratios3/3,2/2,1/1; tube supply ratios2/999 and1/999. Native cutting lengths/contours/prices are visible but do not validate producer/formula for target."
+    },
+    {
+      "id": "RP-O05",
+      "evidence": "OBSERVED",
+      "sources": [
+        "021-current1-checked0",
+        "024-report-checked-recovered"
+      ],
+      "finding": "With result1 current and only result0 checked, report still shows all3sources/sections and tube counts2+1. Same as initially no checked results. This supports All results for this fixture only."
+    },
+    {
+      "id": "RP-O06",
+      "evidence": "OBSERVED",
+      "sources": [
+        "017-pricing-config"
+      ],
+      "finding": "General config para for report: Quotation para; Price unit CNY; Excluding currency conversion; Number/Thumbnail/Part name/Unit price of part, zeros; Confirm/Cancel. Cancel used, no price edit/Confirm."
+    },
+    {
+      "id": "RP-O07",
+      "evidence": "OBSERVED",
+      "sources": [
+        "028-context-restored"
+      ],
+      "finding": "Report/config closed; all results unchecked; result1 current, source0 selected; unchanged demands/results/locks. User process19852 retained. No app launched by agent."
+    }
+  ],
+  "recovery": {
+    "input_receipt": "debug_output/reports-v1-20261113/022-file-checked0.png.json.action.json",
+    "failure": "Input sent; expected Nesting report title not yet available at after-capture",
+    "resolution": "No click replay. Fresh window inventory/capture024 located report; closed with one guarded action. Fresh026 then uncheck027/current restore028.",
+    "native_capture": "UNVERIFIED; not retested",
+    "fallback": "Authorized exact-TubeKit Pillow/GDI captures and guarded inputs"
+  },
+  "open": [
+    "Native empty/no-result/source-change/repeats>1 report branches unobserved; retained user geometry was not replaced.",
+    "Complete OEM pricing formula, validation, Save/Import/Export template, Excel/PDF/Printing dialog/file producers not observed.",
+    "Installed build/edition match UNKNOWN.",
+    "Full native report viewport differs from target1366x768; compare regional controls/layout, not full pixel identity."
+  ]
+}

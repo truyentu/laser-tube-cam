@@ -1,0 +1,42 @@
+{
+  "actor": "user",
+  "date": "2026-11-15",
+  "quote": "ok,duyệt và triển khai Qt",
+  "screen_id": "TK-MERGE-014",
+  "baseline_id": "MM-R02-P2",
+  "layout": true,
+  "layout_variant_ids": [
+    "MM-workspace",
+    "MM-merge-menu",
+    "MM-mode-empty",
+    "MM-first-selected",
+    "MM-range-selected",
+    "MM-context-menu",
+    "MM-invalid-range",
+    "MM-locked",
+    "MM-stale",
+    "MM-empty-result",
+    "MM-part-context",
+    "MM-late-token",
+    "MM-cancel",
+    "MM-merged",
+    "MM-pseudo-selected",
+    "MM-advanced-pseudo",
+    "MM-already-merged",
+    "MM-undo",
+    "MM-redo",
+    "MM-export-blocked"
+  ],
+  "function_map": true,
+  "function_ids": [
+    "MM-01",
+    "MM-02",
+    "MM-03",
+    "MM-04",
+    "MM-05",
+    "MM-06"
+  ],
+  "scope": "Exact presented MM-R02-P2:20 states and MM-01..06. Nest compact Merge dropdown, in-place first/last body/chip range, modifiers, guarded commit/Exit, history and View Pseudo consumers. Reuse approved MP producer and selected VW shell. Auto Merge and optional layer override unavailable. Source layer styling retained; font/equivalent icons accepted cosmetic. User authorizes Qt implementation; final-binary behavioral/visual, persistence/output verification and implementation acceptance remain separate. Part correction deferred; no hardware authorization.",
+  "prepared_manifest": "docs/drafts/tubekit-manual-merge/R02/review/MM-R02-P2/REVIEW_SNAPSHOT.json",
+  "prepared_manifest_sha256": "F856EDBDF5AECD6ADE25C6DAAC3993F421ED2847118769C67A7C458C5B4E9D97"
+}

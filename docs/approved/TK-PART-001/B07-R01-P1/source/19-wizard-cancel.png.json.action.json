@@ -1,0 +1,14 @@
+{
+  "status": "REFUSED_OR_FAILED",
+  "action": "click",
+  "source": "debug_output/tubekit-b07-live-r01/19-wizard-cancel.png.json",
+  "source_sha256": "53d4ca5ed7a2e1ca4d4ffb5e2d87d5427351afab695f00672bf27fa08332f678",
+  "caller_attests_image_viewed": true,
+  "point": [
+    668,
+    80
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "error": "Expected one visible TubeKit window named 'Set compensate'; found 0"
+}

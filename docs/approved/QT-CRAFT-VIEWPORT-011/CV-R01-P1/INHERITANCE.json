@@ -1,0 +1,27 @@
+{
+  "unchanged_assets": [
+    {
+      "path": "prototype.css",
+      "source": "docs/approved/TK-LAYERS-008/SL-R02-P1/prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "flow.css",
+      "source": "docs/approved/TK-LAYERS-008/SL-R02-P1/flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "layers.css",
+      "source": "docs/approved/TK-LAYERS-008/SL-R02-P1/layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "ribbon.js",
+      "source": "docs/approved/TK-LAYERS-008/SL-R02-P1/ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    }
+  ],
+  "shell_source": "docs/approved/TK-LAYERS-008/SL-R02-P1/prototype.html",
+  "html_delta": "Change title/review label; replace old schematic model/app scripts with scoped fixture presentation. Shell DOM and styles preserved.",
+  "behavior_limit": "Only new overlay/view demo active. Existing dialogs/Craft authorship unchanged in product; harness simulates commit outcomes outside target screen."
+}

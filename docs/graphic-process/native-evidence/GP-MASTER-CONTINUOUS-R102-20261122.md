@@ -1,0 +1,13 @@
+# GP master R102 — Reverse with ordinary Compensation / Clear
+
+22-Nov-2026. **RECORDED_BOUNDED / B2 W22/W27; full survey PARTIAL; Qt UNCHANGED.**
+
+Responsive retained TubeKit18940/main16779300/exact C:/RayToolSoftWare/TubeKit/TubeKit.exe; bounds[-8,-8,1374,736]/Pillow1382×744. Nativecapture inheritedR88UNVERIFIED, exact-appfallback/nativekeys/AX usable; client/DPI/monitor unverified. Manualphysical/printed37 text/fullPNG reopened (Compensation intent);43 Reverse intent reopenedR101. ManualSHA25625c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8, edition/build matchUNKNOWN. Cfree~2.56GB.
+
+Reuse source square80×80/R0/t2/L200/eight12×20holes and two protectedResultsR97. Sourcecard002 onlyhighlighted;003 actualsourceheader verifies activation.004 onlyhole5 selected.010 recipe:2mm/Selected/HoleON/CutoffOFF/Autojudge90°/extendedOFF.011 Confirm visibly creates greeninset plus whitereference; hole6control unchanged.012 DirectReverse flips upperedge arrow from down-left to up-right, inset/reference retained.014 ClearComp removes inset/referencepair and restores originaloutline, while arrow remains up-right; hole6 stays unchanged.015 UndoClear restores inset with up-right arrow;016 RedoClear originaloutline/up-right;017 reUndoClear inset/up-right;018 UndoReverse inset/down-left;019 UndoComp originaloutline/no addedprocess. Three ownprocess units independently restored; no exact path/start/metadata equality or new2mm measurement claimed.
+
+This supplies the remaining declared representative Reverse+Compensation Clear-retention discriminator. In combination with existing R11/W22/R19/R65/R66/R93 it bounds representative process-pair contracts for GP03/07/12; it does not assert every process/order/profile pair. Extended-specific and other exact gates remain separate.
+
+Opening Compensation004 sent one click, expected aftertitleCompensate absent; freshinventory found actual Cutting seam compensation,006 captured without replay.005 absent. Numeric focus independently observed by nativeAX before physicalCtrlA/KP2. Existing guards unchanged.18actualPNG allindividuallydisplayed, sidecarhashes0mismatch (EVIDENCE-QA.json). No Save/Export/launch/close/kill/product/helper/algorithm/approved/security changes or product tests.
+
+Boundary019 sourceAactive/selectedhole5/zoomed/no modal/addedoffset; oldtwoResults retained/bothunchecked, sourceCount4/checkON/remaining0. AllR102processunitsUndone. Comp recipe memory now2/ordinaryOFF (baseline0/extendedON restorationPENDING); otherLead/Square/Batch unchanged. OwnedNest1 aboveR96zeroMove0or1UNVERIFIED/3protectedimports; no blindUndo. Keep responsive agentcreated18940 for authorized continuation.

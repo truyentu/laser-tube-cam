@@ -1,0 +1,194 @@
+{
+  "date": "2026-11-15",
+  "revision": "R51",
+  "status": "SUPPORTED_VIEW_SCOPE_VERIFIED",
+  "designAuthority": "TK-VIEW-012/VW-R01-P1 + technical VIEW-PSEUDO-MP/MP-R01 + MM-R02-P2",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe",
+    "sha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+    "configuration": "windows-cam Debug; Machine OFF"
+  },
+  "baseline": {
+    "id": "TK-VIEW-012/VW-R01-P1",
+    "sha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140",
+    "selectedCount": 14,
+    "status": "PASS"
+  },
+  "build": {
+    "allTargets": true,
+    "exitCode": 0,
+    "log": "debug_output/view-r51-build.log"
+  },
+  "tests": {
+    "ctest": {
+      "passed": 726,
+      "total": 726,
+      "failed": 0,
+      "serial": true,
+      "log": "debug_output/view-r51-ctest.log"
+    },
+    "focusedViewMergeCamViewer": {
+      "passed": 52,
+      "total": 52,
+      "log": "debug_output/view-r51-ctest.log"
+    },
+    "producerExport": {
+      "passed": 57,
+      "total": 57,
+      "log": "debug_output/view-r51-ctest.log"
+    },
+    "latestCombined": {
+      "passed": 74,
+      "total": 74,
+      "log": "debug_output/view-r51-ctest.log"
+    },
+    "policy": {
+      "passed": 38,
+      "total": 38,
+      "log": "debug_output/view-r51-policy.log"
+    }
+  },
+  "visual": {
+    "states": 29,
+    "approvedPairs": 14,
+    "supplementaryActual": 15,
+    "matrix": "29/29 app-owned R51 diagnostics captured and receipts successful",
+    "representativeOpened": 7,
+    "contactSheets": [
+      "debug_output/view-r51-qa/R51-approved-target-contact.png",
+      "debug_output/view-r51-qa/R51-qt-approved-contact.png",
+      "debug_output/view-r51-qa/R51-qt-supplementary-contact.png"
+    ],
+    "client": [
+      1366,
+      768
+    ],
+    "DPR": 1,
+    "manifest": "docs/reviews/qt-view/R51-PAIRS.json",
+    "status": "SCOPED_CONTROLS_REVIEWED; full scene CONTEXT_MISMATCH; font/icons ACCEPTED_COSMETIC"
+  },
+  "viewer": {
+    "status": "PASS",
+    "states": 29,
+    "localLinks": 7,
+    "receipt": "debug_output/view-r51-qa/R51-browser-QA-v3.json",
+    "openedPngs": [
+      "debug_output/view-r51-qa/R51-review-pseudo-advanced-v3.png"
+    ],
+    "boundary": "Review-page/browser smoke and screenshots are separate from product and native parity acceptance"
+  },
+  "desktop": {
+    "status": "CAPTURED_WORKSPACE_WITH_RECOVERY_BOUNDARY",
+    "receipt": "debug_output/view-r51-desktop-a05/vw-workspace/DESKTOP.json",
+    "capture": "debug_output/view-r51-desktop-a05/vw-workspace/workspace.png",
+    "recovery": "debug_output/view-r51-desktop-a05/RECOVERY.json",
+    "note": "Guarded GDI capture succeeded. Normal close exposed a Microsoft Visual C++ Runtime Library abort dialog; exact owned PID was then closed and verified absent. This does not promote native CUA or full interactive parity."
+  },
+  "contracts": [
+    {
+      "id": "VW-01",
+      "status": "PASS_SUPPORTED_SCOPE",
+      "source": "VW-R01-P1",
+      "tests": [
+        "ViewToolsUi",
+        "ViewCompletionUi",
+        "ViewPseudo",
+        "CamViewerUi"
+      ]
+    },
+    {
+      "id": "VW-02",
+      "status": "PASS_SUPPORTED_SCOPE",
+      "source": "VW-R01-P1",
+      "tests": [
+        "ViewToolsUi",
+        "ViewCompletionUi",
+        "ViewPseudo",
+        "CamViewerUi"
+      ]
+    },
+    {
+      "id": "VW-03",
+      "status": "PASS_SUPPORTED_SCOPE",
+      "source": "VW-R01-P1",
+      "tests": [
+        "ViewToolsUi",
+        "ViewCompletionUi",
+        "ViewPseudo",
+        "CamViewerUi"
+      ]
+    },
+    {
+      "id": "VW-04",
+      "status": "PASS_SUPPORTED_SCOPE",
+      "source": "VW-R01-P1",
+      "tests": [
+        "ViewToolsUi",
+        "ViewCompletionUi",
+        "ViewPseudo",
+        "CamViewerUi"
+      ]
+    },
+    {
+      "id": "VW-05",
+      "status": "PASS_SUPPORTED_SCOPE",
+      "source": "VW-R01-P1",
+      "tests": [
+        "ViewToolsUi",
+        "ViewCompletionUi",
+        "ViewPseudo",
+        "CamViewerUi"
+      ]
+    },
+    {
+      "id": "VW-06",
+      "status": "PASS_SUPPORTED_SCOPE",
+      "source": "VW-R01-P1",
+      "tests": [
+        "ViewToolsUi",
+        "ViewCompletionUi",
+        "ViewPseudo",
+        "CamViewerUi"
+      ]
+    }
+  ],
+  "dependencies": {
+    "manualMerge": [
+      "MM-01",
+      "MM-02",
+      "MM-03",
+      "MM-04",
+      "MM-05",
+      "MM-06"
+    ],
+    "authority": "TK-MERGE-014/MM-R02-P2"
+  },
+  "native": {
+    "status": "UNVERIFIED",
+    "reason": "Computer Use initialization OS error 3",
+    "fallback": "Authorized Pillow/GDI exact app scope"
+  },
+  "open": [
+    "R51-SCENE-01: native TubeKit geometry/placement fixture unavailable; CONTEXT_MISMATCH",
+    "R51-PROD-01: OEM Similar algorithm unverified",
+    "R51-PROD-04: Nest/Y-Face Sort/OEM geometry has no approved producer contract",
+    "R51-NATIVE-01: native Computer Use transport unverified",
+    "R51-NATIVE-02: OEM/full-workspace/Machine/hardware acceptance separate"
+  ],
+  "exclusions": [
+    "Auto Merge",
+    "optional layer override",
+    "Part correction"
+  ],
+  "process": {
+    "agentR51Pids": [
+      20336,
+      25012,
+      26340,
+      24076,
+      24692
+    ],
+    "agentProcessesAbsent": true,
+    "retainedUserTubeKitPid": 19852
+  }
+}

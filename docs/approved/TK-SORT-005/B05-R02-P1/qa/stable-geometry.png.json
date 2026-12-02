@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B05/R02/prototype.html?state=nested",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sort-manual",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#manual-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 2 → 1",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contours>g:first-child #contour-1",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#contours>g:first-child .contour-order",
+      "text": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#contours>g:nth-child(2) .contour-order",
+      "text": "1",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\8715fa66-5549-43c1-9fbb-b3f09b72352a",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b05-r02-qa-20261110T022000236Z\\stable-geometry.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

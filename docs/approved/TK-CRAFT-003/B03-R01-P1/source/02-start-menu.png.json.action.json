@@ -1,0 +1,13 @@
+{
+  "status": "REFUSED_OR_FAILED",
+  "action": "popup-click",
+  "source": "debug_output/tubekit-b03/02-start-menu.png.json",
+  "source_sha256": "54b97ed6ee241cd6fae455da63476465ef8795d39579e62f521e944dcd7aeb6c",
+  "caller_attests_image_viewed": true,
+  "point": [
+    721,
+    81
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "error": "Expected one visible TubeKit window named 'Batch set toolpath starting'; found 0"
+}

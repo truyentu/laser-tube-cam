@@ -1,0 +1,150 @@
+{
+  "scope": "Current implementation bytes; no VCS base or commit claimed",
+  "files": [
+    {
+      "path": "src/core/project_layers.h",
+      "bytes": 3791,
+      "sha256": "1e6f96f8abbe2ebe69650a04dcd2ed3a2bbfaab43f7f0775a297d6e51f0a4caf"
+    },
+    {
+      "path": "src/core/project_layers.cpp",
+      "bytes": 12188,
+      "sha256": "104b1bc4f14b14448df35c25b0aec249aa54ff0887af702f4cc52971c7b25241"
+    },
+    {
+      "path": "src/core/tube_document.h",
+      "bytes": 1361,
+      "sha256": "242eb15a57eca80c5a83a89546e89cb12cd6084651d43743539c46b2a60d10f4"
+    },
+    {
+      "path": "src/core/CMakeLists.txt",
+      "bytes": 457,
+      "sha256": "bf4baab02b2d3877727c30698f11216f1a43816bb72f8247eeb06ba49f022cf7"
+    },
+    {
+      "path": "src/ui/DocumentController.h",
+      "bytes": 3393,
+      "sha256": "64f667963ea74efcbe5e5b9f8baaf1fe0c49cdba0a73f0d9a0b4128417bad729"
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "bytes": 12500,
+      "sha256": "68bc3e986743dbbe22f5a7ab23f4ad29753e93601d912d5c2c58b4a806f80a6a"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "bytes": 1575,
+      "sha256": "2fda55787a0f3f0d4aecd96a567b0ea843cd439f74384b4640003f42865b57c1"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "bytes": 22575,
+      "sha256": "41d550e3e1cc8663e995c4cfb92043bbd1c038ac9b0867edf8cb1f2c9efcdc3c"
+    },
+    {
+      "path": "src/ui/MainWindow.h",
+      "bytes": 4102,
+      "sha256": "4eafb2ead9ccdefe8a638df4272e517aa98ce19d6056f9579070b74255447f2e"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "bytes": 46516,
+      "sha256": "4e924b2de390dac5714847f79979ee8850a4fe1e8ab29de17e1e0884b35e596e"
+    },
+    {
+      "path": "src/ui/LayerPanelWidget.h",
+      "bytes": 743,
+      "sha256": "fd832b41c9fbb278c545d3db024f77bcffc96ab8c513d40c1131d96846710f5d"
+    },
+    {
+      "path": "src/ui/LayerPanelWidget.cpp",
+      "bytes": 2741,
+      "sha256": "fbdf30e6ad5f72752e3b895c76aac739eb32e3a08f2f86d550469cbbb8d71794"
+    },
+    {
+      "path": "src/ui/PartsListWidget.h",
+      "bytes": 2999,
+      "sha256": "dbc382ae75411c070ccad38ee0ab46ba00792ca21b3d65a6a555e89e76b9f60f"
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "bytes": 17965,
+      "sha256": "29a7d72ce45190ecbc47a2c6b7c882584cf3fd6d3a5cd46f905ee274bb0e0d1e"
+    },
+    {
+      "path": "src/ui/RibbonToolbar.cpp",
+      "bytes": 11025,
+      "sha256": "44b9fd027a8a2c50eb1eaff11ee9c8eef02aa970132a4f080e93c1d433288024"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.h",
+      "bytes": 860,
+      "sha256": "0684383ede3a0b3eb354b60572b636f933ace05cddee64bdfd4981b4aa958c95"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.cpp",
+      "bytes": 5740,
+      "sha256": "51e4f7944976735e3e5fa46239aad1b302f8513d843392737b78094e14624248"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "bytes": 3125,
+      "sha256": "5be9b51fa17ec78e5d11af31b92f65db77d750d4e5c1a657d0fd968433ad7c3a"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "bytes": 45637,
+      "sha256": "79b63e31509322891f318ad4e456b3b7b832344fc983d5691d190aaf6cf15122"
+    },
+    {
+      "path": "src/ui/PipelineWorker.cpp",
+      "bytes": 1223,
+      "sha256": "2ad7e3891c34edb56d105843863d273812795f86c85d7c1488843ec95366fbc8"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "bytes": 13825,
+      "sha256": "b4eb10b74446144cf177fcda878c71a5dbfa794bc04fbcf4975eb486f3643bb6"
+    },
+    {
+      "path": "src/ui/resources.qrc",
+      "bytes": 8103,
+      "sha256": "ca2027d2611a85157a83e1bbf7cd4bb820c70100354a465f3b0065079c58a815"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron.png",
+      "bytes": 98,
+      "sha256": "f265ce6a0c26dcac1c0d037efd526f63c603b4c21162e1a7b41d36b4b7771550"
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "bytes": 5068,
+      "sha256": "a6c99fbae8ae592b15fd0dece58cc1ff509eb4afa32cc30a0ada099cd7247e52"
+    },
+    {
+      "path": "tests/test_project_layers.cpp",
+      "bytes": 6719,
+      "sha256": "3a4d50bdc8de4d98f89686d1c43207ed8440b0d30bad592ee7583a5116a5bc48"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "bytes": 6224,
+      "sha256": "71faef8327fb5cdabcae324facc89b5aad2c6bb0c6bdce2dcc5c5e7b66f7f275"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 5600,
+      "sha256": "511da2a191862704a80fc92de440d9bc3e65ca15052a477b887d4ca7e76d2d7c"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "bytes": 2113,
+      "sha256": "5ac8958e66b21797ec9b8bc3efb1b38cc4223e3c3ed85c6ba46930b4248aa9f1"
+    },
+    {
+      "path": "tools/check-qt-layers.py",
+      "bytes": 3894,
+      "sha256": "4d65b27070a9432589deaff460f997d68fd239b9b88cbd08e2b4f5fe1635fde6"
+    }
+  ]
+}

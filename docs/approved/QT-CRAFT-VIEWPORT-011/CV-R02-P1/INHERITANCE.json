@@ -1,0 +1,28 @@
+{
+  "baseline": "QT-CRAFT-VIEWPORT-011/CV-R01-P1",
+  "manifestSha256": "EA372236D97AC057FCB78DA7536E93D0DE0758C81D0C60F8F3A35EAA0CCB0C36",
+  "unchangedAssets": [
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    }
+  ],
+  "actualQtError": {
+    "path": "source/actual-qt-invalid-micro.png",
+    "sha256": "6D90F47FBDDF0A89AAD30DAA599E4360976D9D778E83E2768E154414F63D2F9B",
+    "classification": "OBSERVED Qt R45 app-owned capture; F01 without prior cache; context only for form; not OEM evidence"
+  },
+  "approval": "NOT_REVIEWED"
+}

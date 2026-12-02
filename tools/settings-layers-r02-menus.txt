@@ -1,0 +1,18 @@
+function closeMenu(){const d=$('#menu-dialog');if(d.open)d.close();}
+function menu(title,items,anchor){closeMenu();$('#menu-title').textContent=title;$('#menu-content').innerHTML='';for(const item of items){const b=document.createElement('button');b.id=item.id;b.textContent=item.label;b.disabled=!!item.disabled;b.onclick=()=>{closeMenu();item.action();};$('#menu-content').append(b);}const d=$('#menu-dialog'),r=anchor.getBoundingClientRect();d.show();d.style.left=Math.min(r.x,innerWidth-380)+'px';d.style.top=r.bottom+'px';}
+function scopeNotice(label){menu(label,[], $('#tool-help'));$('#menu-content').innerHTML='<p class="scope-note">'+e(label)+' remains in the approved B07 workflow. This focused Settings/Layers fixture does not execute that flow. No project change was made.</p>';}
+function create(){try{M.create(s);render();message('Created sample Circle. New cut contour uses L1, independent of active swatch.');}catch(err){message(err.message);}}
+const stage=op=>()=>message(M.guardStage(s,op));
+$('#tool-select').onclick=()=>menu('Select',[{id:'select-all',label:'Select all contours',action:()=>{if(s.context==='part'){s.selected=M.part(s).contours.map(c=>c.id);render();}}},{id:'deselect',label:'Deselect contours',action:()=>{s.selected=[];render();}}],$('#tool-select'));
+$('#tool-process').onclick=()=>menu('Process',[{id:'assign',label:'Assign layer…',disabled:s.context!=='part'||!M.part(s)?.contours.length||s.busy,action:openAssign},{id:'manage-process-labels',label:'Manage process labels',action:()=>scopeNotice('Manage process labels')}],$('#tool-process'));
+// Keep Process reachable to explain unavailable Assign in result/empty context.
+$('#tool-process').removeAttribute('data-requires');
+$('#tool-file').onclick=()=>menu('File',[{id:'new',label:'New',action:()=>request('new')},{id:'open',label:'Open in-tab snapshot',action:()=>request('open')},{id:'save',label:'Save in-tab snapshot',action:save},{id:'export',label:'Export',action:stage('Export')}],$('#tool-file'));
+$('#tool-add').onclick=()=>menu('Add part',[{id:'import',label:'Add from file · layer mapping fixture',action:openImport},{id:'create',label:'Add standard part · Circle fixture',action:create},...['Add wrapping part','Draw part','Add railing part','Quick create part','Stair railing breakdown'].map((label,i)=>({id:'add-other-'+i,label,action:()=>scopeNotice(label)}))],$('#tool-add'));
+$('#tool-nest').onclick=stage('Nest');$('#sim-play').onclick=stage('Playback');$('#sim-stop').onclick=()=>message('Stopped · no engine playback in this fixture');
+$('#all-parts').onclick=()=>{s.parts.forEach(p=>p.checked=true);render();};$('#no-parts').onclick=()=>{s.parts.forEach(p=>p.checked=false);render();};
+$('#parts-list').addEventListener('change',ev=>{if(ev.target.dataset.demand){const p=s.parts.find(p=>p.id===ev.target.dataset.demand),n=Number(ev.target.value);if(Number.isSafeInteger(n)&&n>0&&n!==p.demand){p.demand=n;s.contentRevision++;s.results.filter(r=>r.partIds.includes(p.id)).forEach(r=>{if(!r.stale.includes('DemandChanged'))r.stale.push('DemandChanged');});}render();}});
+for(const b of document.querySelectorAll('#ribbon button'))if(!b.onclick)b.onclick=()=>scopeNotice(b.textContent.trim());
+for(const id of ['new-stock','place-part'])$('#'+id).onclick=()=>scopeNotice($('#'+id).title);
+document.querySelector('#menu-dialog [data-close]').onclick=closeMenu;
+document.addEventListener('pointerdown',ev=>{if($('#menu-dialog').open&&!ev.target.closest('#menu-dialog')&&!ev.target.closest('#ribbon')&&!ev.target.closest('.part-tools'))closeMenu();});

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794682161.4369764,
+  "window": {
+    "hwnd": 55970312,
+    "pid": 16104,
+    "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r46.exe",
+    "title": "laser_asking",
+    "rect": [
+      -8,
+      -8,
+      1374,
+      736
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/view-inspire-20261115/29-qt-current.png",
+  "image_size": [
+    1382,
+    744
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "capture_elapsed_ms": 243,
+  "sha256": "b40f54df3342980814ac47c2e34d489ad203753fa4af13416d013edec2e0c0cb",
+  "executable_sha256": "7c983cd51aa001217a89d38cfa6174e1adb4ec8a23935b2206401877094e7dce",
+  "variance": [
+    13430.072459860732,
+    13298.681692642336,
+    13297.989860893054
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+  "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+  "input_surfaces": []
+}

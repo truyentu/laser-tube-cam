@@ -1,0 +1,79 @@
+{
+  "functions": [
+    {
+      "id": "G4-E01",
+      "title": "Build scoped CAM job preview",
+      "trigger": "Build review preview",
+      "input": "Current / Checked / All Results and requested .ltcp basename; accepted committed sources/Craft/layers/order/placements/repeats.",
+      "units": "mm, deg, mm/min, W, ms; suggestions remain optional.",
+      "condition": "Captured document/generation/revision/operation/source/result context is current; nonempty complete selection; typed producer/assembler/codec validation succeeds.",
+      "result": "Stage one detached immutable job. Compile missing derived paths internally from committed intent if needed. Show qualified summary and enable Export only for fully valid job.",
+      "cancel": "Form Cancel/Close/Escape discards draft; preview Done/Cancel/Close closes without writing.",
+      "error": "Filename/empty/unchecked/stale/unsupported source or contour error is visible. No partial job or silent filtering.",
+      "data_effect": "No file, authoring revision, savedRevision, project path, selection/checks, Results or accepted Craft mutation. No implicit Apply/Nest/Sort/legacy Generate.",
+      "source": "B06 E03/E04/E05 preview and error rules; B07 scope/context; approved G4 technical contract. Proposed write-enabled adaptation.",
+      "evidence": "Current and All + unchecked/unsupported fixture shown; positive Checked and real typed validation require T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E02",
+      "title": "Choose destination or cancel",
+      "trigger": "Export .ltcp… in validated preview",
+      "input": "Native Windows Save As, CAM job (*.ltcp), seeded requested basename; selected filesystem destination.",
+      "units": "Filesystem path; not an editable project Save.",
+      "condition": "Validated candidate and current context before chooser and immediately before atomic begin.",
+      "result": "Native chooser owns overwrite confirmation. Reject active editable project destination including normalized/canonical paths and existing-file aliases; keep preview for another destination.",
+      "cancel": "Destination Cancel and overwrite Cancel return unchanged preview; no write, no revision or project-path mutation.",
+      "error": "Choose a different destination; this is the open editable project. Other invalid destinations show visible error; retry available.",
+      "data_effect": "Output destination only; editable project path never changes.",
+      "source": "B06 staged flow plus proposed G4 destination isolation; native chooser layout is excluded from layout approval.",
+      "evidence": "HTML demonstrates Save/Cancel with labeled chooser illustration only. Actual native dialog, overwrite cancellation and alias checks require T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E03",
+      "title": "Atomic write, receipt and retry",
+      "trigger": "Native destination confirmation after guards",
+      "input": "Validated detached job bytes and exact destination; bounded atomic store.",
+      "units": "Receipt path and encoded byte count.",
+      "condition": "Encode/validate before begin; no direct-write fallback; receipt only after successful atomic commit.",
+      "result": "Success says Wrote machine-neutral CAM job with exact path/bytes; no No-file-written notice remains. Failure preserves old destination, keeps preview and permits another choice/retry.",
+      "cancel": "Done/Cancel/Close outside atomic busy only closes without further write; destination Cancel performs no write.",
+      "error": "Visible failure with old-file-preserved meaning; no success receipt before commit.",
+      "data_effect": "Never clears dirty or changes savedRevision/editable project path; no selection/checks/Results mutation or machine-ready claim.",
+      "source": "Approved G4 technical atomic output contract; T10 tests are separate real-disk evidence. New UI adaptation.",
+      "evidence": "HTML receipt path/43,210 bytes and writes counter are fixture values, not real output. Real Qt integration remains T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E04",
+      "title": "Context, busy and late completion",
+      "trigger": "Context change before write; atomic write begins/completes",
+      "input": "Document generation/content/operation and source/result token captured with immutable candidate.",
+      "units": "Exact identity/revision tokens.",
+      "condition": "Recheck before begin; completion delivered safely to original owner and staged snapshot.",
+      "result": "Pre-write context change disables Export and requires reopen. Busy shows Writing… and disables Export/Done/Cancel/Close. Late receipt describes original bytes, never acknowledges newer document or executes pending New/Open/Export.",
+      "cancel": "No competing close/cancel once atomic writing begins; no pending action replay after completion.",
+      "error": "Context changed — reopen this dialog. No stale write or partial acceptance.",
+      "data_effect": "No new-document Save acknowledgment; immutable snapshot and owner-safe completion.",
+      "source": "G4 immutable operations/atomic output contracts; proposed UI busy/context state.",
+      "evidence": "Busy/context state visually shown; actual token races/lifetime and async delivery require T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "G4-E05",
+      "title": "One Export route; preserve Apply workflow",
+      "trigger": "Ribbon File / File menu / result-context Export; existing Craft Apply",
+      "input": "Existing independent Current/Checked/All context and committed Craft intent.",
+      "units": "Existing project units.",
+      "condition": "Existing busy/current part/result guards; typed per-job resolver gates Export.",
+      "result": "All primary Export entries use same staged flow; no primary legacy G-code path and no added Generate/Prepare button. Existing Craft controls/layout/Apply/Cancel/no-op/revision/stale rules remain.",
+      "cancel": "Existing Craft Cancel discards draft; no implicit Apply while preparing Export.",
+      "error": "Qualified unsupported/missing capability error; no full legacy pipeline fallback or caller boolean release.",
+      "data_effect": "Only explicit authoring commands can commit Craft; derived compilation alone does not alter authoring/savedRevision.",
+      "source": "B03 Apply/Cancel, B07 integrated shell/workflow, approved G4 technical adaptation.",
+      "evidence": "Static inherited shell is context only; routes and real Apply regression remain T11/T12.",
+      "review_status": "NOT_REVIEWED"
+    }
+  ]
+}

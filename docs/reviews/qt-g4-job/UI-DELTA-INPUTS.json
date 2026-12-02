@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-11-14T18:08:54.122031+07:00",
+  "status": "PROPOSED_UI_DELTA_NOT_APPROVED",
+  "baselinePins": [
+    {
+      "screen": "TK-CRAFT-003",
+      "baselineId": "TK-CRAFT-003-B03-R01-P1",
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+    },
+    {
+      "screen": "TK-FILES-006",
+      "baselineId": "TK-FILES-006-B06-R02-P1",
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+    },
+    {
+      "screen": "TK-MAIN-001",
+      "baselineId": "TK-MAIN-001-B07-R01-P1",
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+    },
+    {
+      "screen": "TK-LAYERS-008",
+      "baselineId": "TK-LAYERS-008-SL-R02-P1",
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/workspace.png",
+      "copy": "source/b07-workspace.png",
+      "sha256": "3ed69f288ef18b6da3b2314081864801c96ed7047d79f6feac1c07b961da9e05"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-current.png",
+      "copy": "source/b06-form.png",
+      "sha256": "5bfafc5ee52e9d7666fb59638bf48573b0bea7cbb828c1dc8b1a18be52e4ce6a"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-preview.png",
+      "copy": "source/b06-preview.png",
+      "sha256": "7f3748b603ccf3d8696db26137643485ae8c0c8b96e15bba34bb562b8b03c0dd"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-unchecked.png",
+      "copy": "source/b06-unchecked.png",
+      "sha256": "75afd43611c574af0f34889f329fb2169568fc5b6770936cd1b3b0e6ed0d4b25"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-stale.png",
+      "copy": "source/b06-stale.png",
+      "sha256": "da412cf653c10f32fd39c39375b6546f01e901de6f040a488e42ba153b1b5432"
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/comp.png",
+      "copy": "source/b03-compensation.png",
+      "sha256": "b85a81631ea425d65ce1566e33a0223153b74a40bdea947825b6945300329b12"
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+      "copy": "source/sl-workspace.png",
+      "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-073.png",
+      "copy": "source/manual-73.png",
+      "sha256": "648d2bdbbdc3b4f294ea23189606f2702ffd26a7813f4c522f5fed6fba6a8e8f"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-073.txt",
+      "copy": "source/manual-73.txt",
+      "sha256": "09c1615a1ef496e407e4b1f4f42cb63b767c156abc5e94e7bc4814ff518d7ff3"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-074.png",
+      "copy": "source/manual-74.png",
+      "sha256": "a762dee16896fe2c27d2d01b5fa8c705055a14bc6905a7e65e220bbc8c5499ab"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-074.txt",
+      "copy": "source/manual-74.txt",
+      "sha256": "5928d8e7b8cf23123593b5e377666cbc3666942f6d45105ff56e4083d2bf3137"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-075.png",
+      "copy": "source/manual-75.png",
+      "sha256": "74e55b984b99406923df06de59545707e2341f0d991f0c97afb811632502dad2"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/manual/TK-MANUAL-pdf-075.txt",
+      "copy": "source/manual-75.txt",
+      "sha256": "580a70b275311c9d1de9fd60e3466ce33e8cf0bd5795dab06ac9fc1472d6ed43"
+    }
+  ],
+  "sourceViewing": "Selected PNGs and manual 73-75 text/full PNGs opened in this turn",
+  "scope": "New G4 Export delta only; immutable B07 backdrop, B06 form/preview geometry; no Qt edits"
+}

@@ -1,0 +1,160 @@
+{
+  "reference_id": "RT-TK-53437",
+  "build": "2.0.0.53437",
+  "date": "2026-11-09",
+  "images": [
+    {
+      "id": "TK-LIVE-R02-01-chooser",
+      "file": "01-chooser.png",
+      "sha256": "21F8BBDDACCD3AB25788E526F55BA0AB6D843253F4F9193B2C720B11A26C7E72",
+      "native_size": [
+        511,
+        348
+      ],
+      "original": "debug_output/tubekit-circle-r02/01-chooser.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-02-diameter",
+      "file": "02-diameter.png",
+      "sha256": "03E2FA47C861F005B1C9792981ED75A95847FE1D5BCD28F2270EB16D162EF6D5",
+      "native_size": [
+        511,
+        348
+      ],
+      "original": "debug_output/tubekit-circle-r02/02-diameter.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-06-cutting",
+      "file": "06-cutting.png",
+      "sha256": "EA2D462077E0E49CA9356EBE68D4C2C54D6D6083534AB8AE1D5ED8E34273BA73",
+      "native_size": [
+        511,
+        348
+      ],
+      "original": "debug_output/tubekit-circle-r02/06-cutting.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-09-main-loaded",
+      "file": "09-main-loaded.png",
+      "sha256": "D77BAAB7B17A8DB3F12ACECDFB1F0010A888662998E8026BC74B732C95F24A80",
+      "native_size": [
+        1382,
+        744
+      ],
+      "original": "debug_output/tubekit-circle-r02/09-main-loaded.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-11-contour-settled",
+      "file": "11-contour-settled.png",
+      "sha256": "213003A0F647D8939369E9F25830F0B816F98E16E49C171C59D2FBB1DD1290F4",
+      "native_size": [
+        1382,
+        744
+      ],
+      "original": "debug_output/tubekit-circle-r02/11-contour-settled.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-12-clear-selection",
+      "file": "12-clear-selection.png",
+      "sha256": "22CD4D3F42B95592047304CC05802DDF7D5E890193C301BD531506F43E4C54B5",
+      "native_size": [
+        1382,
+        744
+      ],
+      "original": "debug_output/tubekit-circle-r02/12-clear-selection.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-21-pinned-menu",
+      "file": "21-pinned-menu.png",
+      "sha256": "4F2C0B815A15FE6959421BDA693D846190A05295ADE27683CDDF0CA5E9596B5C",
+      "native_size": [
+        1382,
+        744
+      ],
+      "original": "debug_output/tubekit-circle-r02/21-pinned-menu.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-30-back-diameter",
+      "file": "30-back-diameter.png",
+      "sha256": "11D8A097AC9EE7C516E2BB1DCB9A2CFCC0F3D068840413C65191DAD9D6071F3B",
+      "native_size": [
+        511,
+        348
+      ],
+      "original": "debug_output/tubekit-circle-r02/30-back-diameter.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-31-cancel-main",
+      "file": "31-cancel-main.png",
+      "sha256": "C206FCAB063D6FC7F1761447096DB880C39E0C8BC6594CBCFA11E39D2CC9B7B8",
+      "native_size": [
+        1382,
+        744
+      ],
+      "original": "debug_output/tubekit-circle-r02/31-cancel-main.png",
+      "viewed": true
+    },
+    {
+      "id": "TK-LIVE-R02-24-keypad",
+      "file": "24-keypad.png",
+      "sha256": "AAB11500699C6289E704CC698364AB3F7E781DE60FC40A2BCA9F352D152C0A98",
+      "native_size": [
+        511,
+        348
+      ],
+      "original": "debug_output/tubekit-circle-r02/24-keypad.png",
+      "viewed": true
+    }
+  ],
+  "manual": {
+    "path": "../../../raytools/TubeKit.pdf",
+    "physical_page": 13,
+    "printed_page": "13",
+    "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8",
+    "meaning": "Standard part quickly creates limited standard geometry; chooser only. Wizard not described."
+  },
+  "helper": {
+    "path": "tools/tubekit_desktop.py",
+    "sha256": "995EB6685B51E4463AECCF5173AD4FCD81BFB1A35E8040F69B0B3F939E12BD7F"
+  },
+  "observed_values": {
+    "diameter_mm": 100,
+    "length_mm": 100,
+    "thickness_mm": 2,
+    "left_axis": "Z",
+    "right_axis": "Z",
+    "left_angle_deg": 0,
+    "right_angle_deg": 0,
+    "name": "Circle D100",
+    "is_factory_default": false
+  },
+  "transitions": [
+    "chooser single click Circle -> diameter",
+    "diameter Next -> length/thickness/end surfaces",
+    "parameter Next -> loaded part (no extra name/create page)",
+    "loaded contour click -> dotted contour/magenta number",
+    "background click -> clears highlight",
+    "Add -> menu -> Standard part -> chooser",
+    "parameters Back -> diameter",
+    "diameter Cancel -> main; original one part remains"
+  ],
+  "limits": [
+    "Manual/build edition match unverified.",
+    "No OEM numeric value successfully edited: keypad 0 click refused before input. Ranges/validation OPEN.",
+    "Keypad extends outside captured dialog; shown source is clipped on right.",
+    "X/Z switching and nonzero angles not exercised.",
+    "Source main native capture includes off-screen border padding at -8,-8; not target viewport size.",
+    "Some native CUA calls failed or changed window placement; system menu Alt+Space then x restored maximized state.",
+    "Raw receipts are not proof of model viewing: sources 19,21,24,26,27 were emitted and their next inputs attempted in the same tool script before returning to the model. Those PNGs and resulting states were inspected afterward; do not claim every input followed a model inspection pause. Subsequent Back/Cancel used separate observed steps.",
+    "Main images 18 onward include native tool cursor glow; use clean 09/11/12 for layout comparison.",
+    "No part file saved, no Nest/Export, no machine connection."
+  ]
+}

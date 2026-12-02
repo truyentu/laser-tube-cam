@@ -1,0 +1,11 @@
+# Checkpoint — GP priority R156
+
+444 questions:306 RECORDED_BOUNDED/91 inherited/20 OPEN/8 BLOCKED_EVIDENCE/6 N/A/13 DEFERRED;115 baseline IDs retained;28 exact residuals. Full GP PARTIAL; master EXECUTING;18/36 packages DONE_BOUNDED; Qt UNCHANGED.
+
+GP-01-AVOID closes bounded: native R3 Near-only/accuracy0.01/verticesOFF, CornerOFF start(39.1213,91,-39.1213), U135deg -> CornerON(40,91.3621,-36.4322), U90deg on planar x40. Close-up distinguishes the new marker from the original node; Undo restores the measured R3 point. Exact clearance formula/all-priority ties are not inferred. Accuracy Near-only0.1 versus requested0.001/effective0.01 both choose(5.9583,59.9751,-40) despite qualified candidate axial difference0.05; semantics remain OPEN.
+
+[R156 report](../graphic-process/native-evidence/GP-PRIORITY-R156-20261123.md) · [focus plan](../graphic-process/plans/2026-11-23-gp-priority-behavior-r03.md) · [28 residuals](../graphic-process/behavior-survey/handoff/R156-RESIDUAL-HANDOFF.md)
+
+R156/092: original Square source active,80x80/R0/t2/L200/eight holes/two ends; no selection/modal/pick/owned edit. Two imports, two Accuracy units, one Avoidance unit, one recipe sentinel and one native R3 support edit individually undone (7 units total); protected lower Rcorner/failedBridge/failedConner/DrawAngle/negative/import untouched. Batch recipe reopened089: Selected/accuracy0.1/cutoffOFF/angle90/holeON/Near-only/orderFar,Near,Long,MaxZ/CornerON/verticesON. Square2/6, Arc4/4, sources unchecked, old locked Results402/600/Count1/two placements/remnant0/198 preserved. Existing unsaved user TubeKit18940/main16779300 retained for continuing survey. Guarded Pillow1364x726/window[23,-12,1387,714]; native capture/client/DPI/monitor UNVERIFIED. DRAW exited normally; no agent-created app remains. Inherited Lead/other recipe obligations unchanged. No Save/Export/Delete/kill/product/helper/security/approved/prepared change or product test.
+
+Next: Continue approved R03 order: qualify Flycut Surface/eligibility discriminator, then Bridge, then dependent curved/seam Clear. Accuracy requires a new distinguishing criterion (not the same Near-only0.05 sweep). Check-lead modal-time color and Arc anchor remain OPEN; do not replay their blocked/equivalent trials.

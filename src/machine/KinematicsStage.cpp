@@ -14,10 +14,18 @@ KinematicsOutput KinematicsStage::execute(const ToolpathSet& orderedPaths,
                                            const MachineConfig& machine,
                                            ISurfaceMapper& mapper) {
     KinematicsOutput output;
+    bool hasPrevAngle = false;
+    double prevUnwrappedA = 0.0;
 
     for (const auto& path : orderedPaths.paths) {
         auto mpath = convertPath(path, profile, machine, mapper);
-        unwrapAngles(mpath);
+        if (!mpath.points.empty()) {
+            if (!hasPrevAngle) {
+                prevUnwrappedA = mpath.points.front().A;
+                hasPrevAngle = true;
+            }
+            unwrapAngles(mpath, &prevUnwrappedA);
+        }
         scaleFeedrates(mpath, profile, machine);
         output.machinePaths.paths.push_back(mpath);
     }
@@ -61,12 +69,19 @@ MachineToolpath KinematicsStage::convertPath(const Toolpath& path,
     return mpath;
 }
 
-void KinematicsStage::unwrapAngles(MachineToolpath& path) {
-    for (size_t i = 1; i < path.points.size(); i++) {
-        double diff = path.points[i].A - path.points[i-1].A;
-        if (diff > 180.0)  path.points[i].A -= 360.0;
-        if (diff < -180.0) path.points[i].A += 360.0;
+void KinematicsStage::unwrapAngles(MachineToolpath& path, double* ioPrevUnwrappedDeg) {
+    if (path.points.empty()) return;
+    double prev = ioPrevUnwrappedDeg ? *ioPrevUnwrappedDeg : path.points.front().A;
+    for (size_t i = 0; i < path.points.size(); i++) {
+        if (i == 0 && !ioPrevUnwrappedDeg) {
+            prev = path.points[0].A;
+            continue;
+        }
+        const double diff = std::remainder(path.points[i].A - prev, 360.0);
+        path.points[i].A = prev + diff;
+        prev = path.points[i].A;
     }
+    if (ioPrevUnwrappedDeg) *ioPrevUnwrappedDeg = prev;
 }
 
 void KinematicsStage::scaleFeedrates(MachineToolpath& path,

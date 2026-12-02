@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>laser_asking CAM Mode — TubeKit Inspired Mockup v2</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; font-size: 12px; background: #2b2b2b; color: #ddd; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Title Bar */
+.titlebar { background: linear-gradient(180deg, #1e3a5f 0%, #152d4a 100%); color: #fff; padding: 4px 12px; display: flex; justify-content: space-between; align-items: center; height: 28px; }
+.titlebar .title { font-size: 13px; font-weight: 600; }
+.titlebar .controls span { margin-left: 14px; cursor: pointer; opacity: 0.7; font-size: 14px; }
+.titlebar .controls span:hover { opacity: 1; }
+
+/* Ribbon Toolbar */
+.ribbon { background: linear-gradient(180deg, #f8f9fa 0%, #e8ecef 100%); border-bottom: 1px solid #b0b0b0; display: flex; padding: 4px 6px 0 6px; gap: 0; min-height: 108px; }
+.ribbon-group { display: flex; flex-direction: column; border-right: 1px solid #ccc; padding: 4px 6px 0 6px; }
+.ribbon-group:last-child { border-right: none; }
+.ribbon-group .group-label { font-size: 10px; color: #666; text-align: center; margin-top: auto; padding: 3px 0 2px 0; border-top: 1px solid #ddd; }
+.ribbon-group .buttons { display: flex; gap: 4px; flex-wrap: wrap; align-content: flex-start; }
+
+/* Large icon buttons (View, Part Correction, Special, Nest) */
+.ribbon-btn-lg { display: flex; flex-direction: column; align-items: center; background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 4px 8px; cursor: pointer; color: #333; min-width: 52px; }
+.ribbon-btn-lg:hover { background: #dbeafe; border-color: #93c5fd; }
+.ribbon-btn-lg .icon { font-size: 28px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.ribbon-btn-lg .label { font-size: 10px; margin-top: 2px; white-space: nowrap; }
+.ribbon-btn-lg.active { background: #bfdbfe; border-color: #60a5fa; }
+
+/* Small text buttons (Graphic Process) */
+.ribbon-btn-sm { display: flex; align-items: center; gap: 4px; background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 2px 8px; cursor: pointer; color: #333; height: 22px; white-space: nowrap; font-size: 11px; }
+.ribbon-btn-sm:hover { background: #dbeafe; border-color: #93c5fd; }
+.ribbon-btn-sm .icon { font-size: 13px; color: #1565c0; }
+.ribbon-btn-sm .arrow { font-size: 8px; color: #888; margin-left: 2px; }
+
+/* Process group - 3 rows layout */
+.process-rows { display: flex; flex-direction: column; gap: 1px; }
+.process-row { display: flex; gap: 2px; flex-wrap: nowrap; }
+
+/* Main Content */
+.main { display: flex; flex: 1; overflow: hidden; }
+
+/* Left Panel — Light theme (matches real TubeKit) */
+.left-panel { width: 260px; background: #f5f5f5; border-right: 1px solid #ccc; display: flex; flex-direction: column; overflow-y: auto; }
+.left-panel .panel-toolbar { display: flex; gap: 3px; padding: 5px 6px; border-bottom: 1px solid #ddd; background: #e8e8e8; }
+.left-panel .panel-toolbar button { background: #fff; border: 1px solid #ccc; border-radius: 3px; width: 28px; height: 28px; cursor: pointer; font-size: 14px; color: #555; }
+.left-panel .panel-toolbar button:hover { background: #e3f2fd; border-color: #90caf9; }
+.left-panel .panel-toolbar button.active { background: #4caf50; color: #fff; border-color: #388e3c; }
+
+/* Part items */
+.part-item { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #e0e0e0; cursor: pointer; background: #fff; }
+.part-item:hover { background: #e8f5e9; }
+.part-item.active { background: #c8e6c9; border-left: 3px solid #4caf50; }
+.part-thumb { width: 44px; height: 44px; background: #222; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4caf50; font-size: 22px; border: 1px solid #999; }
+.part-info { flex: 1; }
+.part-info .name { font-weight: 600; color: #222; font-size: 12px; }
+.part-info .desc { color: #666; font-size: 10px; margin-top: 2px; }
+.part-info .qty { margin-top: 5px; display: flex; align-items: center; gap: 4px; color: #555; font-size: 10px; }
+.part-info .qty input { width: 40px; background: #fff; border: 1px solid #999; border-radius: 3px; padding: 2px 6px; text-align: center; color: #222; font-size: 12px; }
+
+/* Add buttons (shown at bottom or when empty) */
+.add-section { padding: 10px; margin-top: auto; }
+.add-btn { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin-bottom: 6px; background: #fff; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; color: #333; width: 100%; font-size: 12px; }
+.add-btn:hover { background: #e3f2fd; border-color: #90caf9; }
+.add-btn .icon { font-size: 18px; width: 24px; text-align: center; }
+
+/* Center Viewport */
+.viewport { flex: 1; background: #111; position: relative; display: flex; align-items: center; justify-content: center; }
+.viewport .tube-info { position: absolute; top: 8px; left: 8px; background: rgba(30,30,30,0.9); padding: 5px 10px; border-radius: 4px; font-size: 11px; color: #aaa; border: 1px solid #444; }
+.viewport .gizmo { position: absolute; bottom: 16px; left: 16px; font-size: 13px; font-weight: bold; }
+.viewport .gizmo .x { color: #f44336; }
+.viewport .gizmo .y { color: #4caf50; }
+.viewport .gizmo .z { color: #2196f3; }
+
+/* Right Layer Panel — Light theme */
+.right-panel { width: 32px; background: #f5f5f5; border-left: 1px solid #ccc; display: flex; flex-direction: column; align-items: center; padding: 6px 4px; gap: 4px; }
+.right-panel .close-btn { font-size: 11px; color: #666; cursor: pointer; margin-bottom: 6px; }
+.right-panel .close-btn:hover { color: #333; }
+.layer-swatch { width: 18px; height: 18px; border-radius: 2px; cursor: pointer; border: 2px solid transparent; transition: all 0.15s; }
+.layer-swatch:hover { border-color: rgba(0,0,0,0.4); transform: scale(1.15); }
+.layer-swatch.active { border-color: #333; box-shadow: 0 0 4px rgba(0,0,0,0.3); }
+.right-panel .settings-btn { margin-top: auto; font-size: 14px; cursor: pointer; color: #666; }
+.right-panel .settings-btn:hover { color: #333; }
+
+/* Bottom Panel */
+.bottom-panel { height: 150px; background: #f5f5f5; border-top: 2px solid #999; display: flex; flex-direction: column; }
+.bottom-tabs { display: flex; background: #e0e0e0; border-bottom: 1px solid #ccc; }
+.bottom-tabs .tab { padding: 5px 14px; cursor: pointer; font-size: 11px; color: #555; border-bottom: 2px solid transparent; }
+.bottom-tabs .tab:hover { background: #eee; }
+.bottom-tabs .tab.active { color: #1565c0; font-weight: 600; border-bottom-color: #1565c0; background: #f5f5f5; }
+.nesting-table { flex: 1; overflow-y: auto; }
+.nesting-table table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.nesting-table th { background: #e8e8e8; padding: 5px 10px; text-align: left; border-bottom: 1px solid #ccc; color: #444; font-weight: 600; position: sticky; top: 0; }
+.nesting-table td { padding: 5px 10px; border-bottom: 1px solid #eee; color: #333; }
+.nesting-table tr:hover { background: #e3f2fd; }
+.nesting-table .util-high { color: #2e7d32; font-weight: 600; }
+.nesting-table .util-low { color: #c62828; font-weight: 600; }
+
+/* Status Bar */
+.statusbar { background: #e0e0e0; border-top: 1px solid #bbb; height: 26px; display: flex; align-items: center; padding: 0 12px; gap: 16px; font-size: 11px; color: #555; }
+.statusbar select { font-size: 11px; border: 1px solid #bbb; border-radius: 3px; background: #fff; padding: 2px 6px; }
+.statusbar .right-info { margin-left: auto; color: #888; }
+</style>
+</head>
+<body>
+
+<!-- Title Bar -->
+<div class="titlebar">
+  <div class="title">laser_asking — CAM Mode</div>
+  <div class="controls"><span>─</span><span>□</span><span>×</span></div>
+</div>
+
+<!-- Ribbon Toolbar -->
+<div class="ribbon">
+  <!-- View Group: Large icons -->
+  <div class="ribbon-group">
+    <div class="buttons">
+      <div class="ribbon-btn-lg active"><div class="icon">🖱️</div><div class="label">Select</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">👁️</div><div class="label">Display</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">🔲</div><div class="label">View</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">📏</div><div class="label">Measure</div></div>
+    </div>
+    <div class="group-label">View</div>
+  </div>
+
+  <!-- Part Correction: Large icons -->
+  <div class="ribbon-group">
+    <div class="buttons">
+      <div class="ribbon-btn-lg"><div class="icon">⬡</div><div class="label">Section ▼</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">〰️</div><div class="label">Curve ▼</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">🛡️</div><div class="label">Anti-coll ▼</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">📐</div><div class="label">2D editing</div></div>
+    </div>
+    <div class="group-label">Part Correction</div>
+  </div>
+
+  <!-- Graphic Process: 3 rows of small text buttons -->
+  <div class="ribbon-group" style="min-width: 420px;">
+    <div class="process-rows">
+      <div class="process-row">
+        <div class="ribbon-btn-sm"><span class="icon">⊙</span>Start Pt<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">↗</span>Lead<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">⇄</span>Reverse<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">⚡</span>Flycut<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">⊕</span>Merge part<span class="arrow">▼</span></div>
+      </div>
+      <div class="process-row">
+        <div class="ribbon-btn-sm"><span class="icon">◎</span>Compensate</div>
+        <div class="ribbon-btn-sm"><span class="icon">⊖</span>Outer/Inner<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">┄</span>Microjoint<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">↔</span>Move</div>
+      </div>
+      <div class="process-row">
+        <div class="ribbon-btn-sm"><span class="icon">●</span>Inner contour<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">↝</span>Overcut<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">✂</span>Cutoff<span class="arrow">▼</span></div>
+        <div class="ribbon-btn-sm"><span class="icon">🌉</span>Bridge</div>
+        <div class="ribbon-btn-sm"><span class="icon">⚙</span>Settings</div>
+      </div>
+    </div>
+    <div class="group-label">Graphic Process</div>
+  </div>
+
+  <!-- Special: Large icons -->
+  <div class="ribbon-group">
+    <div class="buttons">
+      <div class="ribbon-btn-lg"><div class="icon">⊕</div><div class="label">Intersect ▼</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">∠</div><div class="label">Weld Comp</div></div>
+      <div class="ribbon-btn-lg"><div class="icon">🧹</div><div class="label">Clear ▼</div></div>
+    </div>
+    <div class="group-label">Special</div>
+  </div>
+
+  <!-- Nest: Large icon -->
+  <div class="ribbon-group">
+    <div class="buttons">
+      <div class="ribbon-btn-lg" style="height: 68px;"><div class="icon" style="font-size: 36px;">🧩</div><div class="label">Nest</div></div>
+    </div>
+    <div class="group-label">Nest</div>
+  </div>
+
+  <!-- Sort -->
+  <div class="ribbon-group">
+    <div class="buttons" style="flex-direction: column; gap: 2px;">
+      <div class="ribbon-btn-sm"><span class="icon">🔢</span>Sort<span class="arrow">▼</span></div>
+      <div class="ribbon-btn-sm"><span class="icon">▶️</span>Simulate</div>
+    </div>
+    <div class="group-label">Sort</div>
+  </div>
+
+  <!-- File: Large Export + Generate + small Report -->
+  <div class="ribbon-group">
+    <div class="buttons" style="flex-direction: column; align-items: center;">
+      <div style="display: flex; gap: 4px;">
+        <div class="ribbon-btn-lg" style="height: 48px;"><div class="icon" style="font-size: 28px;">💾</div><div class="label">Export</div></div>
+        <div class="ribbon-btn-lg" style="height: 48px;"><div class="icon" style="font-size: 28px;">▶️</div><div class="label">Generate</div></div>
+      </div>
+      <div class="ribbon-btn-sm"><span class="icon">📊</span>Report<span class="arrow">▼</span></div>
+    </div>
+    <div class="group-label">File</div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+  <!-- Left Panel -->
+  <div class="left-panel">
+    <div class="panel-toolbar">
+      <button class="active" title="Add">＋</button>
+      <button title="Remove">—</button>
+      <button title="Standard">⬡</button>
+      <button title="Copy">📋</button>
+      <button title="Delete">🗑</button>
+      <button title="Color">🎨</button>
+    </div>
+
+    <!-- Parts list -->
+    <div class="part-item active">
+      <div class="part-thumb">⊚</div>
+      <div class="part-info">
+        <div class="name">Part-1</div>
+        <div class="desc">Round ø60 × L500</div>
+        <div class="qty"><span>Qty:</span><input type="number" value="3" min="1"></div>
+      </div>
+    </div>
+    <div class="part-item">
+      <div class="part-thumb" style="color: #2196f3;">▭</div>
+      <div class="part-info">
+        <div class="name">Part-2</div>
+        <div class="desc">Rect 40×80 × L300</div>
+        <div class="qty"><span>Qty:</span><input type="number" value="5" min="1"></div>
+      </div>
+    </div>
+    <div class="part-item">
+      <div class="part-thumb">⊚</div>
+      <div class="part-info">
+        <div class="name">Part-3 ✏️</div>
+        <div class="desc">Round ø40 × L200</div>
+        <div class="qty"><span>Qty:</span><input type="number" value="2" min="1"></div>
+      </div>
+    </div>
+
+    <!-- Add buttons at bottom -->
+    <div class="add-section">
+      <button class="add-btn"><span class="icon">📂</span> Add from file</button>
+      <button class="add-btn"><span class="icon">🔲</span> Add standard part</button>
+      <button class="add-btn"><span class="icon">🎨</span> Add wrapping part</button>
+      <button class="add-btn"><span class="icon">✏️</span> Draw part</button>
+      <button class="add-btn"><span class="icon">🏗️</span> Add railing part</button>
+      <button class="add-btn"><span class="icon">⚡</span> Quick create part</button>
+      <button class="add-btn"><span class="icon">🔧</span> Dismantling of stair railings</button>
+    </div>
+  </div>
+
+  <!-- Center: 3D Viewport -->
+  <div class="viewport">
+    <div class="tube-info">Round tube ø60.0 × L500mm, Wall 3.0mm | Features: 12</div>
+
+    <svg viewBox="0 0 600 350" width="600" height="350">
+      <!-- Tube body - elliptical representation -->
+      <defs>
+        <linearGradient id="tubeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#3949ab;stop-opacity:0.3"/>
+          <stop offset="50%" style="stop-color:#1a237e;stop-opacity:0.15"/>
+          <stop offset="100%" style="stop-color:#3949ab;stop-opacity:0.3"/>
+        </linearGradient>
+      </defs>
+      <!-- Tube outline -->
+      <ellipse cx="300" cy="175" rx="230" ry="90" fill="url(#tubeGrad)" stroke="#5c6bc0" stroke-width="1.5" opacity="0.7"/>
+      <ellipse cx="300" cy="175" rx="230" ry="90" fill="none" stroke="#7986cb" stroke-width="0.8" opacity="0.4"/>
+
+      <!-- Cut paths (GREEN - Raytools style) -->
+      <circle cx="180" cy="145" r="16" fill="none" stroke="#4caf50" stroke-width="2.5"/>
+      <circle cx="250" cy="140" r="13" fill="none" stroke="#4caf50" stroke-width="2.5"/>
+      <circle cx="320" cy="142" r="16" fill="none" stroke="#4caf50" stroke-width="2.5"/>
+      <circle cx="390" cy="148" r="11" fill="none" stroke="#4caf50" stroke-width="2.5"/>
+      <circle cx="440" cy="150" r="14" fill="none" stroke="#4caf50" stroke-width="2.5"/>
+
+      <!-- Rectangular holes -->
+      <rect x="165" y="185" width="28" height="22" fill="none" stroke="#4caf50" stroke-width="2.5" rx="1"/>
+      <rect x="240" y="188" width="24" height="20" fill="none" stroke="#4caf50" stroke-width="2.5" rx="1"/>
+      <rect x="330" y="186" width="26" height="21" fill="none" stroke="#4caf50" stroke-width="2.5" rx="1"/>
+
+      <!-- Lead-in lines (CYAN) -->
+      <line x1="164" y1="145" x2="155" y2="136" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="237" y1="140" x2="228" y2="131" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="304" y1="142" x2="295" y2="133" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="379" y1="148" x2="371" y2="140" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="426" y1="150" x2="418" y2="142" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="165" y1="191" x2="157" y2="184" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="240" y1="194" x2="232" y2="187" stroke="#00bcd4" stroke-width="1.5"/>
+      <line x1="330" y1="192" x2="322" y2="185" stroke="#00bcd4" stroke-width="1.5"/>
+
+      <!-- Start points (white dots) -->
+      <circle cx="164" cy="145" r="3" fill="#fff"/>
+      <circle cx="237" cy="140" r="3" fill="#fff"/>
+      <circle cx="304" cy="142" r="3" fill="#fff"/>
+      <circle cx="379" cy="148" r="3" fill="#fff"/>
+      <circle cx="426" cy="150" r="3" fill="#fff"/>
+
+      <!-- Feature numbers -->
+      <text x="174" y="133" fill="#fff" font-size="12" font-weight="bold">1</text>
+      <text x="246" y="128" fill="#fff" font-size="12" font-weight="bold">2</text>
+      <text x="316" y="130" fill="#fff" font-size="12" font-weight="bold">3</text>
+      <text x="386" y="136" fill="#fff" font-size="12" font-weight="bold">4</text>
+      <text x="437" y="138" fill="#fff" font-size="12" font-weight="bold">5</text>
+      <text x="170" y="180" fill="#fff" font-size="12" font-weight="bold">6</text>
+      <text x="245" y="183" fill="#fff" font-size="12" font-weight="bold">7</text>
+      <text x="335" y="181" fill="#fff" font-size="12" font-weight="bold">8</text>
+
+      <!-- End cut lines (YELLOW dashed) -->
+      <line x1="80" y1="110" x2="80" y2="250" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="520" y1="110" x2="520" y2="250" stroke="#ffeb3b" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="72" y="262" fill="#ffeb3b" font-size="11" font-weight="bold">9</text>
+      <text x="513" y="262" fill="#ffeb3b" font-size="11" font-weight="bold">10</text>
+    </svg>
+
+    <div class="gizmo">
+      <span class="x">X───</span> <span class="y">Y───</span> <span class="z">Z│</span>
+    </div>
+  </div>
+
+  <!-- Right: Layer Panel -->
+  <div class="right-panel">
+    <div class="close-btn">×</div>
+    <div class="layer-swatch" style="background: #1a237e;" title="L1: Dark Blue"></div>
+    <div class="layer-swatch active" style="background: #2196f3;" title="L2: Blue"></div>
+    <div class="layer-swatch" style="background: #4fc3f7;" title="L3: Light Blue"></div>
+    <div class="layer-swatch" style="background: #00bcd4;" title="L4: Cyan"></div>
+    <div class="layer-swatch" style="background: #4caf50;" title="L5: Green"></div>
+    <div class="layer-swatch" style="background: #ffeb3b;" title="L6: Yellow"></div>
+    <div class="layer-swatch" style="background: #ff9800;" title="L7: Orange"></div>
+    <div class="layer-swatch" style="background: #f44336;" title="L8: Red"></div>
+    <div class="layer-swatch" style="background: #e91e63;" title="L9: Pink"></div>
+    <div class="layer-swatch" style="background: #9c27b0;" title="L10: Magenta"></div>
+    <div class="settings-btn" title="Layer Settings">⚙</div>
+  </div>
+</div>
+
+<!-- Bottom Panel -->
+<div class="bottom-panel">
+  <div class="bottom-tabs">
+    <div class="tab active">Nesting Results</div>
+    <div class="tab">Log</div>
+    <div class="tab">G-code Preview</div>
+  </div>
+  <div class="nesting-table">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:30px;">☐</th>
+          <th>Name</th>
+          <th>Count</th>
+          <th>Part number</th>
+          <th>Total Length</th>
+          <th>Remnant Length</th>
+          <th>Utilization</th>
+          <th style="width:50px;">Lock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>☑</td><td>Nest-1</td><td>3</td><td>2</td><td>5800 mm</td><td>200 mm</td><td class="util-high">96.7%</td><td>🔓</td></tr>
+        <tr><td>☐</td><td>Nest-2</td><td>2</td><td>1</td><td>4500 mm</td><td>1500 mm</td><td class="util-low">75.0%</td><td>🔓</td></tr>
+        <tr><td>☐</td><td>Nest-3</td><td>5</td><td>3</td><td>5950 mm</td><td>50 mm</td><td class="util-high">99.2%</td><td>🔒</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Status Bar -->
+<div class="statusbar">
+  <span>Select: <select><option>Single</option><option>All</option><option>Inverse</option><option>By Face</option></select></span>
+  <span>Sort: <select><option>By Y</option><option>By Face</option><option>Manual</option></select></span>
+  <label style="margin-left: 8px;"><input type="checkbox"> Hide nested parts</label>
+  <span class="right-info">Parts: 3 | Total qty: 10 | Tubes needed: 3</span>
+</div>
+
+</body>
+</html>

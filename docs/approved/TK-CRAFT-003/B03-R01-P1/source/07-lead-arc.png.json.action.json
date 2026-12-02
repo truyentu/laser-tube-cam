@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b03/07-lead-arc.png.json",
+  "source_sha256": "c27b0d8d9365ff5894bc7d3180db6457e160f79d42d63d77c8abfc0f5137d1ae",
+  "caller_attests_image_viewed": true,
+  "point": [
+    286,
+    603
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794192306.1440277,
+    "window": {
+      "hwnd": 5244588,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "EmpowerTubekit",
+      "rect": [
+        -8,
+        -8,
+        1374,
+        736
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b03/08-lead-cancel.png",
+    "image_size": [
+      1382,
+      744
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "314d39340263636238f6d88e85b2f5d1cf68cfcbfb68f87b9e61c97a7148444b",
+    "variance": [
+      13531.09207620348,
+      13457.512394241778,
+      13575.845120594397
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

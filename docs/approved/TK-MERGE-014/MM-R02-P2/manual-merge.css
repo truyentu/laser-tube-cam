@@ -1,0 +1,18 @@
+/* Reviewed delta candidate only. The selected shell styles remain unchanged. */
+.ribbon-group.mm-nest{position:relative}.mm-nest .ribbon-button{padding-bottom:23px}
+#tool-merge{position:absolute;left:4px;right:4px;bottom:22px;height:20px;padding:0;border:1px solid transparent;background:transparent;color:#123b64;font-size:10px;white-space:nowrap}
+#tool-merge:hover:not(:disabled){background:#e5eff9;border-color:#9ab4d0}#tool-merge:disabled{color:#929292}
+#mm-banner{position:absolute;top:55px;left:14px;right:14px;z-index:5;display:flex;align-items:center;gap:10px;background:#f0f4f8;border:1px solid #9daebd;padding:7px 10px;color:#123b64;font-size:11px}
+#mm-banner span{flex:1}#mm-banner button{border:1px solid #a0a8af;background:#fff;padding:3px 10px;color:#123b64}
+#mm-banner.error{background:#fff0e6;border-color:#be744e;color:#8d381b}
+#mm-guidance{position:absolute;top:104px;left:20px;background:#fffff4;border:1px solid #aeb3b8;padding:7px 10px;font-size:11px;color:#123b64;pointer-events:none;white-space:pre-line;max-width:680px}
+#placement-strip{position:absolute;left:18px;right:18px;bottom:57px;height:29px;display:flex;gap:5px;z-index:3}
+#placement-strip button{min-width:110px;flex:0 0 15%;border:1px solid #8998a8;background:#edf3f8;color:#123b64;font-size:11px;padding:2px 6px}
+#placement-strip button.mm-range{background:#132fb8;color:white;border-color:#65e0ff}#placement-strip span{align-self:center;font-size:10px;color:#bbb}
+.mm-body{fill:#795bb0;stroke:none;cursor:pointer}.mm-body.alt{fill:#347677}.mm-body.range{fill:#1426bd}
+.mm-edge{fill:none;stroke:#00ff00;stroke-width:1.7;vector-effect:non-scaling-stroke;cursor:pointer}.mm-edge.selected{stroke:#ff5cfa;stroke-width:2.5;stroke-dasharray:2 2}
+.mm-label{fill:#fff;font:17px Arial;pointer-events:none}#mm-layer-unavailable{font-size:10px;color:#777;padding:5px 10px;white-space:normal;line-height:1.4}
+#mm-summary{white-space:pre-line;font-size:10px;color:#536574;margin:7px 0}
+#mm-export-error{position:absolute;left:24px;right:24px;bottom:105px;padding:12px;background:#fff0e6;color:#923d1e;border:1px solid #ba7652;font-size:12px;z-index:5}
+.mm-menu-note{font-size:10px;color:#777;padding:5px 10px;line-height:1.35}.mm-type-note{font-size:10px;color:#777;margin:6px 10px}
+.mm-mode #ribbon button:disabled,.mm-mode .parts-pane button:disabled{opacity:.45}

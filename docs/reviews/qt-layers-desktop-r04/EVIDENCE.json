@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T08:12:28.170028+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "tested_binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+  "binary_note": "Final detail-r05 binary; editor/alignment/Engrave/Cancel checked. Extended Assign desktop QA is retained separately for detail-r04.",
+  "fixture": {
+    "path": "debug_output/qt-layers-desktop-r01/triangle-host-readable.dxf",
+    "sha256": "2a0395ee3fd154ad2a8bf9761baafcd981be7053dae5cf9dfbf9238cf9acefaa"
+  },
+  "states": [
+    {
+      "state": "01-main",
+      "capture": {
+        "path": "debug_output/qt-layers-desktop-r04/01-main.png",
+        "sha256": "603b681f9619fc2d5071ae3e6d9ed54593760ef98e477660ad2dd89b044ffd73"
+      },
+      "sidecar": {
+        "path": "debug_output/qt-layers-desktop-r04/01-main.png.json",
+        "sha256": "0903bdd64a647097e47613f880e14636409202a3e57db6ce4d2423b19381b3f1"
+      },
+      "binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+      "image_size": [
+        1296,
+        703
+      ],
+      "viewed": "Opened through image tool; native frame included, client/DPR unmeasured"
+    },
+    {
+      "state": "02-maximized",
+      "capture": {
+        "path": "debug_output/qt-layers-desktop-r04/02-maximized.png",
+        "sha256": "9973438eaf2ba7988d5cea85b95b56b7efc279a55214faad20d888ee1e04e8b5"
+      },
+      "sidecar": {
+        "path": "debug_output/qt-layers-desktop-r04/02-maximized.png.json",
+        "sha256": "a50f8dc2084a9e20ea5cf6acc8d51752912c9f91194b04dd895d74a16eec7036"
+      },
+      "binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+      "image_size": [
+        1382,
+        744
+      ],
+      "viewed": "Opened through image tool; native frame included, client/DPR unmeasured"
+    },
+    {
+      "state": "03-editor",
+      "capture": {
+        "path": "debug_output/qt-layers-desktop-r04/03-editor.png",
+        "sha256": "fd7c8a844872135d174f1bb31e80ac3ef89f9292547a08e6e2de9e0e30c0d71a"
+      },
+      "sidecar": {
+        "path": "debug_output/qt-layers-desktop-r04/03-editor.png.json",
+        "sha256": "8505b710d70bb8add3a19595ec5da7da9ca175d33d6a0bf19779664a7d2df393"
+      },
+      "binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+      "image_size": [
+        984,
+        665
+      ],
+      "viewed": "Opened through image tool; native frame included, client/DPR unmeasured"
+    },
+    {
+      "state": "04-engrave",
+      "capture": {
+        "path": "debug_output/qt-layers-desktop-r04/04-engrave.png",
+        "sha256": "977fd741be509e82cd704f7ae59381f4de524ffea67373390e3a416001751096"
+      },
+      "sidecar": {
+        "path": "debug_output/qt-layers-desktop-r04/04-engrave.png.json",
+        "sha256": "8125baf7bfa64ca00cba014d4527ffe231aa8d1e43ef6b6863d28ad13874b77a"
+      },
+      "binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+      "image_size": [
+        984,
+        665
+      ],
+      "viewed": "Opened through image tool; native frame included, client/DPR unmeasured"
+    },
+    {
+      "state": "05-disabled-intent",
+      "capture": {
+        "path": "debug_output/qt-layers-desktop-r04/05-disabled-intent.png",
+        "sha256": "977fd741be509e82cd704f7ae59381f4de524ffea67373390e3a416001751096"
+      },
+      "sidecar": {
+        "path": "debug_output/qt-layers-desktop-r04/05-disabled-intent.png.json",
+        "sha256": "4ad0691e93c34c0e5fb95c39fc17ed1e0ccd31456ac6151e8421f38ae29cbf72"
+      },
+      "binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+      "image_size": [
+        984,
+        665
+      ],
+      "viewed": "Opened through image tool; native frame included, client/DPR unmeasured"
+    },
+    {
+      "state": "06-final-main",
+      "capture": {
+        "path": "debug_output/qt-layers-desktop-r04/06-final-main.png",
+        "sha256": "f8aa87e4b678f3220f6d0cf06a4749ff50b37dba4ebbd1393abccee1ec7af6ee"
+      },
+      "sidecar": {
+        "path": "debug_output/qt-layers-desktop-r04/06-final-main.png.json",
+        "sha256": "396b51eaf6b56cdfde7c138f43b777d85b76e8bfb476ca8620fde692eb56d6e0"
+      },
+      "binary_sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b",
+      "image_size": [
+        1382,
+        744
+      ],
+      "viewed": "Opened through image tool; native frame included, client/DPR unmeasured"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/qt-layers-desktop-r04/01-main.png.json.action.json",
+      "sha256": "e27f7af34ead76149ea88b00c6e58ed9acf396ef8fba0ade509c1977cc6df4f1"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r04/02-maximized.png.json.action.json",
+      "sha256": "612da1ca1ed738c9c8a094373cfb029f8cc8f79e3b83f60c532e98f295c48f44"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r04/03-editor.png.json.action.json",
+      "sha256": "6f32fa7d426799f20d53fd107f43d4101b2396a390711800e4bb2e3b615fb017"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r04/04-engrave.png.json.action.json",
+      "sha256": "80607c260141f6d84a30f1ab654b0ea549e1effa057bda4ad5ab2a36fbe299d2"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r04/05-disabled-intent.png.json.action.json",
+      "sha256": "d9889b1b6a0fc3c7b79a22d2e0ff0fee2b8b253d0f52f4c01398466b36db9982"
+    }
+  ],
+  "png_count": 6,
+  "receipt_count": 5,
+  "limitations": "Counts are captures/receipts, not unique scenarios. Native screenshot timeout not fixed. See findings for failed captures/inputs and later Close."
+}

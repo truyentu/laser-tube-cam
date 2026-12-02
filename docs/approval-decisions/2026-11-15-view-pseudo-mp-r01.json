@@ -1,0 +1,20 @@
+{
+  "decision_id": "view-pseudo-mp-r01-2026-11-15",
+  "actor": "user",
+  "date": "2026-11-15",
+  "quote": "ok,ti?n h?nh",
+  "context": [
+    "User asked what MP-01..06 do; assistant explained producer/selection/persistence/export boundaries.",
+    "User confirmed the objective is the functions inside Select/Display/View/Measure.",
+    "Assistant confirmed MP-01..06 supplies the missing Pseudo consumers; user then authorized proceeding."
+  ],
+  "status": "APPROVED",
+  "scope": "Technical MP-01..06 exactly as presented; real bounded Manual Merge producer/Result membership, atomic command+Undo, strict Save/Open/capability, grouped Export rejection, read-only Pseudo consumers and acceptance. Proceed inline; no agents.",
+  "limits": "New Manual Merge authoring UI remains subject to exact source-to-target UI review before Qt binding. No full Auto Merge, downstream output/hardware or implementation acceptance. Existing VW-R01-P1/6contracts unchanged.",
+  "contract": {
+    "path": "docs/reviews/qt-view/PSEUDO-MERGE-CONTRACT.md",
+    "sha256": "0FC3E0EF61EE683D87972DCFBF982773A0EFDAEC1B4F50FFE73BC0CA5DEA196F",
+    "preserve_bytes": true
+  },
+  "frozen_contract": "docs/approved/VIEW-PSEUDO-MP/MP-R01/CONTRACT.md"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "popup-click",
+  "source": "debug_output/manual-merge-r02-native/03-merge-menu.png.json",
+  "source_sha256": "dc0acf0d4e6b13fe80cc253ac8b22e9377b34733f8dd4966c4a1dc31cccbb0d7",
+  "caller_attests_image_viewed": true,
+  "point": [
+    1044,
+    124
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794730985.0694559,
+    "window": {
+      "hwnd": 134390,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "EmpowerTubekit",
+      "rect": [
+        6,
+        0,
+        1370,
+        726
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/manual-merge-r02-native/04-manual-mode.png",
+    "image_size": [
+      1364,
+      726
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "fca9fcef118fdee3e724fa428b57b774f7e804f4834a393722259e2f6fd07fa8",
+    "variance": [
+      12206.040161467881,
+      11852.288495481691,
+      12174.696786284641
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null,
+    "filename_focused": false
+  }
+}

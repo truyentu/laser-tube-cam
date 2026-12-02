@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-MERGE-014",
+  "title": "Manual Merge · MM-R02-P2 · NOT_REVIEWED",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "MM-01",
+      "title": "Nest / Merge entry and availability",
+      "trigger": "Nest → Merge ▾ → Manual merge",
+      "input": "Current ResultId, placement occurrences, fresh stamps; no implicit current/all scope",
+      "condition": "Stopped/offline; Result fresh, unlocked, ≥2 placements; final producer eligibility checked before Merge",
+      "result": "Enter in-place range mode. Unrelated authoring controls disabled. Auto merge and optional layer override unavailable with reason.",
+      "cancel": "Unavailable entry gives reason; opening/closing menu does not alter selection/document.",
+      "data_effect": "Session only until MM-03",
+      "source": "Native03/04; manual70; MP-01",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-02",
+      "title": "Contiguous placement range",
+      "trigger": "Click first, then last body or occurrence chip; Ctrl/Shift extends",
+      "input": "Stable placement occurrence IDs in one stock order; all between endpoints included; reverse endpoints normalize",
+      "condition": "Active captured Manual Merge session; camera interaction must not pick parts; ≥2 members for commit",
+      "result": "Separate blue range highlight/count. Third unmodified click starts a new anchor. Keep contour selection separately.",
+      "cancel": "Exit/Escape restores prior contour selection in current valid context; no model write. Already merged or ambiguous ends show inline reason.",
+      "data_effect": "Session range only; no document dirty/revision/Craft change",
+      "source": "Native05/06; manual70–71; MP-01/02",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-03",
+      "title": "Guarded Merge commit",
+      "trigger": "Right-click viewport → Merge",
+      "input": "Detached producer candidate: generation/content/Result/source stamps + ordered occurrence refs",
+      "condition": "Producer validates supported Round/Rect axial cutoff geometry, contiguous fresh unlocked unmerged members; exact token rechecked at commit",
+      "result": "One atomic Result-owned group. Outer cutoffs ordinary; both actual interior end/start refs Pseudo; preserve gaps, geometry, source layers and quantities. Exit mode after success.",
+      "cancel": "Empty/single/invalid/stale/late/locked/busy: reason, no partial write. Repeated late confirmation cannot commit again; user exits or reopens.",
+      "data_effect": "One content revision/dirty change, unchanged source/Craft revisions; existing controller persistence/export guards retained",
+      "source": "Native07 shows command only; no positive native commit. Approved MP-01…04",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-04",
+      "title": "Exit / Cancel and mode isolation",
+      "trigger": "Exit in banner or context menu; Escape",
+      "input": "Prior contour selection + current captured context",
+      "condition": "Active mode or popup",
+      "result": "Escape closes popup first; next Escape exits. Restore prior contour selection; discard staged range/candidate; unlock UI.",
+      "cancel": "Context replacement clears transient state and never restores refs into a different project/context. Normal close/New/Open cannot commit.",
+      "data_effect": "No authoring or disk effect",
+      "source": "Native07/08 Exit; manual70; MP-03/05",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-05",
+      "title": "Undo / Redo complete group",
+      "trigger": "Stopped viewport context menu Undo/Redo; Ctrl+Z / Ctrl+Y",
+      "input": "Existing guarded DocumentController history; exact generation/revision and current filename handling",
+      "condition": "No active range mode; history current and nonempty",
+      "result": "Atomic membership/Pseudo restore, cache refresh, one history action; unavailable action disabled; revisions follow existing R49 controller.",
+      "cancel": "Stale/busy/empty history rejects without partial changes; do not substitute fixture history for product implementation.",
+      "data_effect": "Existing authored history; no source geometry regeneration or machine output",
+      "source": "Manual71; R49 DocumentController undo/redo; MP-03",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-06",
+      "title": "View consumption / persistence and output boundary",
+      "trigger": "After Merge: Select Pseudo; Advanced → Pseudo; project Save/Open; grouped Export",
+      "input": "Current Result-qualified refs; existing VW boolean/layer/size/Keep/Clear rules",
+      "condition": "Validated current Merge groups; stale queries reject",
+      "result": "Pseudo consumers include only current group internal refs; repeated source P3 excluded. Ordinary cutoff disjoint. Existing strict Save/Open preserves real metadata; grouped output rejects visibly.",
+      "cancel": "View Cancel/error preserves model and selection; valid empty query clears. No query authors groups. Save/Open/export actual Qt QA remains required.",
+      "data_effect": "Queries view-only; persistence uses approved result-merge/1.0 capability; export writes no grouped job",
+      "source": "Approved VW-01/02 and MP-04/05/06; R49 producer/consumer evidence (historical, not rerun here)",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    }
+  ],
+  "variants": [
+    {
+      "id": "MM-workspace",
+      "page": "Manual Merge",
+      "state": "workspace",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/01-before.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=workspace",
+        "image": "qa-a03/workspace.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-merge-menu",
+      "page": "Manual Merge",
+      "state": "merge-menu",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/03-merge-menu.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=merge-menu",
+        "image": "qa-a03/merge-menu.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-mode-empty",
+      "page": "Manual Merge",
+      "state": "mode-empty",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/04-manual-mode.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=mode-empty",
+        "image": "qa-a03/mode-empty.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-first-selected",
+      "page": "Manual Merge",
+      "state": "first-selected",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/05-first-selected.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=first-selected",
+        "image": "qa-a03/first-selected.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-range-selected",
+      "page": "Manual Merge",
+      "state": "range-selected",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/06-range-selected.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=range-selected",
+        "image": "qa-a03/range-selected.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-context-menu",
+      "page": "Manual Merge",
+      "state": "context-menu",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=context-menu",
+        "image": "qa-a03/context-menu.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-invalid-range",
+      "page": "Manual Merge",
+      "state": "invalid-range",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=invalid-range",
+        "image": "qa-a03/invalid-range.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-locked",
+      "page": "Manual Merge",
+      "state": "locked",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=locked",
+        "image": "qa-a03/locked.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-stale",
+      "page": "Manual Merge",
+      "state": "stale",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=stale",
+        "image": "qa-a03/stale.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-empty-result",
+      "page": "Manual Merge",
+      "state": "empty-result",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=empty-result",
+        "image": "qa-a03/empty-result.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-part-context",
+      "page": "Manual Merge",
+      "state": "part-context",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=part-context",
+        "image": "qa-a03/part-context.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-late-token",
+      "page": "Manual Merge",
+      "state": "late-token",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=late-token",
+        "image": "qa-a03/late-token.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-cancel",
+      "page": "Manual Merge",
+      "state": "cancel",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/08-exit.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "Native observed source state",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=cancel",
+        "image": "qa-a03/cancel.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-merged",
+      "page": "Manual Merge",
+      "state": "merged",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=merged",
+        "image": "qa-a03/merged.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-pseudo-selected",
+      "page": "Manual Merge",
+      "state": "pseudo-selected",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=pseudo-selected",
+        "image": "qa-a03/pseudo-selected.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-advanced-pseudo",
+      "page": "Manual Merge",
+      "state": "advanced-pseudo",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=advanced-pseudo",
+        "image": "qa-a03/advanced-pseudo.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-already-merged",
+      "page": "Manual Merge",
+      "state": "already-merged",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=already-merged",
+        "image": "qa-a03/already-merged.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-undo",
+      "page": "Manual Merge",
+      "state": "undo",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=undo",
+        "image": "qa-a03/undo.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-redo",
+      "page": "Manual Merge",
+      "state": "redo",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=redo",
+        "image": "qa-a03/redo.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MM-export-blocked",
+      "page": "Manual Merge",
+      "state": "export-blocked",
+      "language": "en-US",
+      "profile": "Circle D100 · 3 occurrence fixture",
+      "source": {
+        "image": "source/native/07-context.png",
+        "page": "source/manual/TK-MANUAL-pdf-070.png",
+        "label": "CONTEXT ONLY — target guard/positive result proposed",
+        "note": "Native1364×726; target1366×768. Different fixtures. Positive Merge/guard states follow approved MP target semantics, not native observed outcomes."
+      },
+      "draft": {
+        "html": "prototype.html?fixture=result&mmstate=export-blocked",
+        "image": "qa-a03/export-blocked.png"
+      },
+      "function_ids": [
+        "MM-01",
+        "MM-02",
+        "MM-03",
+        "MM-04",
+        "MM-05",
+        "MM-06"
+      ],
+      "hotspots": [
+        {
+          "function_id": "MM-01",
+          "rect": [
+            0.5849194729136163,
+            0.11588541666666667,
+            0.034407027818448024,
+            0.026041666666666668
+          ]
+        },
+        {
+          "function_id": "MM-02",
+          "rect": [
+            0.232796486090776,
+            0.6627604166666666,
+            0.7313323572474377,
+            0.037760416666666664
+          ]
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "key": "Merge membership",
+      "origin": "Approved MP producer; HTML fixture only in this review",
+      "unit": "Result/placement/contour identities; geometry mm",
+      "ownership": "Result-owned, strict persistence"
+    },
+    {
+      "key": "Range / contour selection",
+      "origin": "current UI session",
+      "ownership": "detached; Cancel preserves authoring"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Nest / Manual merge",
+      "to": "View / Select Pseudo + Advanced",
+      "status": "DESIGN_PROPOSED; real producer and consumers R49 verified separately"
+    }
+  ],
+  "open_items": [
+    "Exact design decision needed before Qt binding",
+    "Actual final-binary authoring and same-context Qt capture QA",
+    "Auto Merge and optional cutoff-layer override excluded",
+    "Positive native Merge / exact OEM algorithm unknown",
+    "Part correction deferred"
+  ]
+}

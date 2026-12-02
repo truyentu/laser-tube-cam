@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "screen_id": "QT-CRAFT-VIEWPORT-011",
+  "title": "Craft / Layer Viewport · CV-R01 · chờ duyệt",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "CV-01",
+      "title": "Current source cache only",
+      "trigger": "Source/cache refresh",
+      "input": "Paired immutable raw/crafted paths, qualified part/epoch/input stamp and captured layer styles",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Current complete supported source cache; raw normalization limited to demand/Craft stamps",
+      "result": "Show complete sampled geometry; missing/stale/invalid clears old CAM decoration and retains source boundaries",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "No partial or foreign scene; scoped reason visible",
+      "data_effect": "Read-only cache/scene; no derived generation on view",
+      "source": "G4 technical cache contract; manual34/38; T01 source study",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-02",
+      "title": "Committed path start",
+      "trigger": "Existing Display → Path starting",
+      "input": "First committed motion node for each contour; lead entry if LeadIn exists, otherwise first Cut/Engrave node",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "CV-01 current scene and Path starting ON",
+      "result": "White square at actual motion entry; no marker on raw/no-cache scene",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Toggle OFF removes marker; unavailable scene never substitutes boundary traversal as Craft start",
+      "data_effect": "View only; document/Craft/revisions unchanged",
+      "source": "Manual34 white marker; native22/24; precise lead-entry semantics PROPOSED",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-03",
+      "title": "Separate real lead segments",
+      "trigger": "Successful existing Lead Apply",
+      "input": "Actual LeadIn and LeadOut segments; independently optional Line or Line+Arc",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Committed current source geometry",
+      "result": "LeadIn solid red; LeadOut dashed red; sample each separate segment without synthetic joining",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel/failed Apply preserves prior valid scene; no lead drawn when role absent",
+      "data_effect": "Display only; existing explicit Apply owns authoring change",
+      "source": "B03 style + native23/24; red/dashed roles are approved-style adaptation, exact OEM trajectory OPEN",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-04",
+      "title": "Raw vs compensated geometry",
+      "trigger": "Successful existing Compensation Apply",
+      "input": "mm offset and each assigned LayerId",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Valid supported typed cache; actual geometric nonzero offset",
+      "result": "Thin white raw reference; actual path uses assigned layer. Zero offset does not add coincident raw wire",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel/no-op/invalid offset cannot replace valid scene",
+      "data_effect": "No modification of analytic curves or source geometry",
+      "source": "Manual38 white/green; B03/SL adaptation. Native nonzero Apply OPEN",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-05",
+      "title": "Beam-off microjoint gap",
+      "trigger": "Successful existing Microjoint Apply",
+      "input": "Count or Interval mm; width mm; move-start from committed segment order",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Valid typed roles; distinct gap endpoints",
+      "result": "Omit cutting wire through each gap; draw orange dashed indicator over gap only; marker follows actual entry order",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel/invalid keeps prior scene; no invented cutting connection",
+      "data_effect": "Rendering does not change gap count/width or authoring intent",
+      "source": "Manual40/41; native36/43 visible interruptions. Orange dashed indicator PROPOSED",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-06",
+      "title": "Assigned layers and stable selection",
+      "trigger": "Contour click/background, existing layer swatch",
+      "input": "Qualified ContourRef→LayerId, captured eight-layer styles, selection and active view LayerId",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Current part scene; valid refs",
+      "result": "Each Cut/Engrave follows its assignment; selected dotted wire/purple ordinal. Lead/Gap retain role styles. Single swatch click view-only",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Foreign refs rejected; decorations do not add selectable contours",
+      "data_effect": "Selection/swatch never Assign, filter, dirty, stale or alter cache",
+      "source": "SL-02/SL-04, B07; native37 dotted selection",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-07",
+      "title": "View-only and explicit authoring boundary",
+      "trigger": "Display/selection/camera; existing Craft Apply/Cancel",
+      "input": "Current committed scene and staged authoring draft",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Current context and existing operation token",
+      "result": "Display changes only view; successful changed Apply revision once; unchanged Apply no revision",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel discards draft; unsupported/invalid Apply preserves committed scene and revisions",
+      "data_effect": "No implicit Generate/Apply/Nest/Sort/Export; demand/order/placements/source bytes unchanged by view",
+      "source": "B03/B07/G4 contracts; HTML harness only demonstrates local behavior",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-08",
+      "title": "Context and stale isolation",
+      "trigger": "Part/Result/source/New/Open transition or cache invalidation",
+      "input": "Source/Result context and validated cache identity",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Resolve scene for exact active source only",
+      "result": "Clear old CAM overlay immediately on unavailable/source switch; Result keeps existing source-boundary presentation; camera preserved on view-only changes",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Context-raced Apply rejected; failed Apply keeps previous current scene; stale loaded cache not resurrected",
+      "data_effect": "No physical placed Result CAM, machining timing or fake Result for source",
+      "source": "G4 current/stale contracts; native initial Result/source contexts; exact Qt QA pending",
+      "review_status": "NOT_REVIEWED"
+    }
+  ],
+  "variants": [
+    {
+      "id": "CV-R01-raw",
+      "page": "Current-part viewport",
+      "state": "raw",
+      "language": "en-US",
+      "profile": "F01",
+      "source": {
+        "image": "source/native/01-main.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=raw",
+        "image": "screens-v3/raw.png"
+      },
+      "function_ids": [
+        "CV-01"
+      ],
+      "note": "Source only · no current cache · F01 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-start",
+      "page": "Current-part viewport",
+      "state": "start",
+      "language": "en-US",
+      "profile": "F01",
+      "source": {
+        "image": "source/native/22-start-applied.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=start",
+        "image": "screens-v3/start.png"
+      },
+      "function_ids": [
+        "CV-02"
+      ],
+      "note": "Committed batch Start · F01 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-starts-off",
+      "page": "Current-part viewport",
+      "state": "starts-off",
+      "language": "en-US",
+      "profile": "F01",
+      "source": {
+        "image": "source/native/31-display-menu.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=starts-off",
+        "image": "screens-v3/starts-off.png"
+      },
+      "function_ids": [
+        "CV-02",
+        "CV-07"
+      ],
+      "note": "Path starting off · F01 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-lead-line",
+      "page": "Current-part viewport",
+      "state": "lead-line",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/native/24-lead-applied.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=lead-line",
+        "image": "screens-v3/lead-line.png"
+      },
+      "function_ids": [
+        "CV-02",
+        "CV-03"
+      ],
+      "note": "Straight LeadIn / LeadOut · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-lead-arc",
+      "page": "Current-part viewport",
+      "state": "lead-arc",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/native/23-lead-dialog.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=lead-arc",
+        "image": "screens-v3/lead-arc.png"
+      },
+      "function_ids": [
+        "CV-03"
+      ],
+      "note": "Line + Arc LeadIn · independent straight out · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-comp",
+      "page": "Current-part viewport",
+      "state": "comp",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/manual-38.png",
+        "label": "MANUAL physical/printed38",
+        "note": "Native nonzero Apply OPEN. Manual supplies raw-vs-offset style."
+      },
+      "draft": {
+        "html": "prototype.html?state=comp",
+        "image": "screens-v3/comp.png"
+      },
+      "function_ids": [
+        "CV-04"
+      ],
+      "note": "Compensation 1 mm · raw reference · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-micro-count",
+      "page": "Current-part viewport",
+      "state": "micro-count",
+      "language": "en-US",
+      "profile": "F01",
+      "source": {
+        "image": "source/native/36-wireframe.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=micro-count",
+        "image": "screens-v3/micro-count.png"
+      },
+      "function_ids": [
+        "CV-05"
+      ],
+      "note": "Count 5 · width 1 mm · F01 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-micro-interval",
+      "page": "Current-part viewport",
+      "state": "micro-interval",
+      "language": "en-US",
+      "profile": "F01",
+      "source": {
+        "image": "source/native/43-interval-deselected.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=micro-interval",
+        "image": "screens-v3/micro-interval.png"
+      },
+      "function_ids": [
+        "CV-05"
+      ],
+      "note": "Interval 10 mm · width 1 mm · F01 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-layers",
+      "page": "Current-part viewport",
+      "state": "layers",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/native/37-selected.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=layers",
+        "image": "screens-v3/layers.png"
+      },
+      "function_ids": [
+        "CV-06",
+        "CV-07"
+      ],
+      "note": "L1 / L2 / L8 · selected hole · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-stale",
+      "page": "Current-part viewport",
+      "state": "stale",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/sl-workspace.png",
+        "label": "APPROVED shell context",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=stale",
+        "image": "screens-v3/stale.png"
+      },
+      "function_ids": [
+        "CV-01",
+        "CV-08"
+      ],
+      "note": "Inputs changed · old CAM overlay cleared · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-error",
+      "page": "Current-part viewport",
+      "state": "error",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/native/25-comp-dialog.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=error",
+        "image": "screens-v3/error.png"
+      },
+      "function_ids": [
+        "CV-07",
+        "CV-08"
+      ],
+      "note": "Apply rejected · previous scene retained · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-rectangle",
+      "page": "Current-part viewport",
+      "state": "rectangle",
+      "language": "en-US",
+      "profile": "F03",
+      "source": {
+        "image": "source/native/18-square-created.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Native rounded80x80/R5 is context only; target sharp60x40 remains G4 technical adaptation."
+      },
+      "draft": {
+        "html": "prototype.html?state=rectangle",
+        "image": "screens-v3/rectangle.png"
+      },
+      "function_ids": [
+        "CV-01"
+      ],
+      "note": "Sharp Rectangle 60 × 40 · face corners · F03 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-transformed",
+      "page": "Current-part viewport",
+      "state": "transformed",
+      "language": "en-US",
+      "profile": "F04",
+      "source": {
+        "image": "source/sl-workspace.png",
+        "label": "APPROVED shell context",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=transformed",
+        "image": "screens-v3/transformed.png"
+      },
+      "function_ids": [
+        "CV-01",
+        "CV-08"
+      ],
+      "note": "Accepted transformed analytic source · F04 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-workspace",
+      "page": "Current-part viewport",
+      "state": "workspace",
+      "language": "en-US",
+      "profile": "F05",
+      "source": {
+        "image": "source/b07-part.png",
+        "label": "APPROVED shell context",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=workspace",
+        "image": "screens-v4/workspace.png"
+      },
+      "function_ids": [
+        "CV-06",
+        "CV-08"
+      ],
+      "note": "Populated B07 / SL shell · current part · F05 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-result",
+      "page": "Current-part viewport",
+      "state": "result",
+      "language": "en-US",
+      "profile": "F05",
+      "source": {
+        "image": "source/native/01-main.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=result",
+        "image": "screens-v4/result.png"
+      },
+      "function_ids": [
+        "CV-08"
+      ],
+      "note": "Result context · no current-part CAM overlay · F05 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-empty",
+      "page": "Current-part viewport",
+      "state": "empty",
+      "language": "en-US",
+      "profile": "F01",
+      "source": {
+        "image": "source/sl-workspace.png",
+        "label": "APPROVED shell context",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=empty",
+        "image": "screens-v3/empty.png"
+      },
+      "function_ids": [
+        "CV-08"
+      ],
+      "note": "New / empty · no foreign overlay · F01 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    },
+    {
+      "id": "CV-R01-display-menu",
+      "page": "Current-part viewport",
+      "state": "display-menu",
+      "language": "en-US",
+      "profile": "F02",
+      "source": {
+        "image": "source/native/31-display-menu.png",
+        "label": "OBSERVED TubeKit · different source fixture",
+        "note": "Reference context is different from target fixture; no native numeric/full-workspace parity claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=display-menu",
+        "image": "screens-v3/display-menu.png"
+      },
+      "function_ids": [
+        "CV-07"
+      ],
+      "note": "Existing Display toggles · F02 · PROPOSED projected review fixture; see SPEC/FIXTURES"
+    }
+  ],
+  "data": [
+    {
+      "name": "Fixture context",
+      "description": "FIXTURES.json pins source/profile/layers/demand/Results/toggles; actual Qt IDs/hashes recorded in T04/T05."
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Part",
+      "to": "Result/New/Open",
+      "behavior": "Clear source CAM overlay; preserve existing Result presentation"
+    }
+  ],
+  "open_items": [
+    "Nonzero native compensation and exact OEM numeric solver/lead-entry/gap dimensions not verified",
+    "Picked tools, placed Result CAM and machining timing outside V1",
+    "T03–T05 actual engine/controller/binary/visual QA pending",
+    "R44 user implementation acceptance separate"
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "classification": "PROPOSED R02 reconstructible fixture contracts; standalone review projection",
+  "viewport": {
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "language": "en-US"
+  },
+  "camera": {
+    "mode": "Illustrative orthographic projection",
+    "equation": "u=230+2.4*x+0.8*y; v=320-0.8*x+0.5*y-1.7*z; SVG1000x500 contain",
+    "limit": "Schematic review projection, not numeric OEM/OCCT equivalence; final Qt camera/context to be pinned in diagnostics"
+  },
+  "layers": [
+    {
+      "id": "layer-01",
+      "intent": "cut",
+      "color": "#00FF00",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-02",
+      "intent": "cut",
+      "color": "#FFFF00",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-03",
+      "intent": "cut",
+      "color": "#0000FF",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-04",
+      "intent": "cut",
+      "color": "#8383FF",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-05",
+      "intent": "cut",
+      "color": "#00FFFF",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-06",
+      "intent": "cut",
+      "color": "#FF00FF",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-07",
+      "intent": "cut",
+      "color": "#FF0000",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    },
+    {
+      "id": "layer-08",
+      "intent": "engrave",
+      "color": "#FF7F38",
+      "suggestions": {
+        "feedrate": null,
+        "power": null,
+        "pierceTime": null
+      }
+    }
+  ],
+  "common": {
+    "epoch": 1,
+    "selection": "none except layers:contour1 of F02-B",
+    "activeViewLayer": "L1",
+    "rawCache": "raw state missing; stale state invalid; other Part states current",
+    "rendering": true,
+    "serial": true,
+    "pathStarting": "ON except starts-off",
+    "simulation": "Disabled: no recipe/timed-playback readiness inferred",
+    "savedRevision": 0,
+    "contentAndCraftRevision": "raw/empty0; otherwise1; demo Apply increments once",
+    "resultsChecked": [],
+    "autoOperations": 0,
+    "revisions": "Per-state actual recipe operations pinned in viewport.js fixtureRevisions; read-only view does not change them",
+    "stale": "F02-B explicit Assign All?L1 invalidates previous cache; two bindings become L1; no previous Craft decorations"
+  },
+  "fixtures": [
+    {
+      "id": "F01",
+      "recipe": "createCircle(50,200,2)",
+      "profile": "Circle D50 t2 L200",
+      "demand": 1,
+      "partChecked": false,
+      "contours": [
+        "c1:cutoff@x0/L1",
+        "c2:cutoff@x200/L1"
+      ],
+      "results": [],
+      "effects": {
+        "startAngleDeg": 90,
+        "leadInOutMm": 3,
+        "compensationMm": 1,
+        "microCount": 5,
+        "microIntervalMm": 10,
+        "microWidthMm": 1
+      },
+      "limit": "Native study used rounded80x80, not this fixture; HTML interval15 is illustrative floor(50*pi/10), not an OEM count oracle"
+    },
+    {
+      "id": "F02-B",
+      "recipe": "prepareDxf(cv-hole-mark.dxf); recognize=true; CUT→L2, MARK→L8; current part",
+      "profile": "Circle D50 t2 L200",
+      "demand": 1,
+      "partChecked": false,
+      "contours": [
+        "1:closed chart circle center(100,25*pi/2),radius10/L2",
+        "2:open chart mark (82..118,25*pi/2+8)/L8"
+      ],
+      "results": [],
+      "limit": "Exactly two source contours. Tube solid is contextual geometry, not two additional cutoff paths. L1 is independently covered by F01.",
+      "files": [
+        {
+          "path": "tests/fixtures/ltcp/cv-hole-mark.dxf",
+          "sha256": "8C67027ADD6A11523BA988F3A8611752C2D528EADA223F8C860CB61843AF2DF9"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "recipe": "createRectangle(60,40,200,2,0)",
+      "profile": "Sharp Rectangle60x40 t2 L200",
+      "demand": 1,
+      "contours": [
+        "c1:cutoff/L1",
+        "c2:cutoff/L1"
+      ],
+      "results": [],
+      "limit": "Native R5 profile is context only; accepted G4 supports sharp corners"
+    },
+    {
+      "id": "F04",
+      "recipe": "prepareDxf(g4-line-arc-circle.dxf); CUT→L2; chart wrap x+5 mm, s+25*20*pi/180 mm once",
+      "files": [
+        {
+          "path": "tests/fixtures/ltcp/g4-line-arc-circle.dxf",
+          "sha256": "183B16213CA27D9A7FEBBED074197796FB77963F082D09BEB9B5E62B11B6835C"
+        },
+        {
+          "path": "tests/fixtures/ltcp/g4-D50-t2-L200-hole.step",
+          "sha256": "E596AD88D3F42B1B27AA5BA6B0E1F4AF9BB8463DA1A9768317F309269371EB15"
+        }
+      ],
+      "transform": {
+        "translateX_mm": 5,
+        "rotateX_deg": 20
+      },
+      "results": [],
+      "limit": "Two actual closed chart loops; no end cutoffs/open mark. STEP is supplementary actual producer evidence, not this DXF target.",
+      "contours": [
+        "1:closed quarter ARC center(20,30) radius5 0..90deg + LINE(20,35→20,30) + LINE(20,30→25,30)/L2",
+        "2:CIRCLE center(60,30),radius4/L2"
+      ]
+    },
+    {
+      "id": "F05",
+      "recipe": "JobDiagnostics.cpp::seed: createCircle(100,100,2), demand3, createManualStock(6000,2,0), place+lock, autoNest All6000/gap2/tail0",
+      "profile": "Circle D100 t2 L100",
+      "demand": 3,
+      "partChecked": true,
+      "contours": [
+        "c1:cutoff/L1",
+        "c2:cutoff/L1"
+      ],
+      "results": [
+        {
+          "name": "Circle D100 · Nest 1",
+          "origin": "manual",
+          "placements": 1,
+          "repeats": 1,
+          "stock_mm": 6000,
+          "remnant_mm": 5900,
+          "locked": true,
+          "checked": false
+        },
+        {
+          "name": "Circle D100 · Nest 2",
+          "origin": "automatic",
+          "placements": 2,
+          "repeats": 1,
+          "stock_mm": 6000,
+          "remnant_mm": 5798,
+          "locked": false,
+          "checked": false
+        }
+      ],
+      "limit": "Independent populated shell target. Separate layers state F02 uses supported hole/mark; no invented extra F05 contours"
+    }
+  ]
+}

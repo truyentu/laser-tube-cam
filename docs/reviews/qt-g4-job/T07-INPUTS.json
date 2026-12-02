@@ -1,0 +1,136 @@
+{
+  "kind": "T07_RESUME_INPUT_CHECK",
+  "recordedAt": "2026-11-14T15:39:23.038751",
+  "note": "Input verification recorded after initial read/preflight and first edits; old code inputs trace to T06 evidence. No invented pristine workspace snapshot.",
+  "freeBytes": 896995328,
+  "preserved": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "bytes": 6262272,
+      "unchanged": true,
+      "observedSha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320"
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "bytes": 6215168,
+      "unchanged": true,
+      "observedSha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be"
+    },
+    {
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "bytes": 17274,
+      "unchanged": true,
+      "observedSha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+    },
+    {
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "bytes": 18768,
+      "unchanged": true,
+      "observedSha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "bytes": 29507,
+      "unchanged": true,
+      "observedSha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "bytes": 30414,
+      "unchanged": true,
+      "observedSha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+    },
+    {
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "bytes": 25665,
+      "unchanged": true,
+      "observedSha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "bytes": 35927,
+      "unchanged": true,
+      "observedSha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "bytes": 31723,
+      "unchanged": true,
+      "observedSha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+    },
+    {
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "bytes": 29372,
+      "unchanged": true,
+      "observedSha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+    },
+    {
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "bytes": 30752,
+      "unchanged": true,
+      "observedSha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "bytes": 20415,
+      "unchanged": true,
+      "observedSha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "bytes": 24054,
+      "unchanged": true,
+      "observedSha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb"
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "bytes": 1432,
+      "unchanged": true,
+      "observedSha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c"
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "bytes": 2507,
+      "unchanged": true,
+      "observedSha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc"
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.cpp",
+      "sha256": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd",
+      "bytes": 7292,
+      "unchanged": true,
+      "observedSha256": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd"
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "bytes": 16573,
+      "unchanged": true,
+      "observedSha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911"
+    }
+  ],
+  "processes": [
+    {
+      "pid": 19852,
+      "name": "TubeKit.exe",
+      "executable": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "owner": "user",
+      "action": "retained untouched"
+    }
+  ]
+}

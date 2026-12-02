@@ -1,0 +1,707 @@
+{
+  "source_scope": "View group only",
+  "native": "UNVERIFIED capture timeout after retry/reset",
+  "fallback": "Pillow.ImageGrab.screen",
+  "images": [
+    {
+      "id": "VIEW-01",
+      "image": "source/native/01-baseline.png",
+      "sha256": "44ACEB509702FC7370A83DBEFC7E892490BCC4BDA2C83364903BB2AD831D51FF",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-02",
+      "image": "source/native/02-select-menu.png",
+      "sha256": "B8353CF6490661FEAC86885DF4E2CE74B6B36B147CFF053ED6D1389DBDA9BC64",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-04",
+      "image": "source/native/04-advanced-fresh.png",
+      "sha256": "18ED416F28EE01B22B9EC6D071329E8AE2BC558D78CD24C058EB58CA83ED9C91",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 17104950,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Advanced",
+        "rect": [
+          532,
+          45,
+          844,
+          680
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        312,
+        635
+      ]
+    },
+    {
+      "id": "VIEW-05",
+      "image": "source/native/05-advanced-cancel.png",
+      "sha256": "9017F5BF542B8DC6F91B9B76CF19FAB855812375D4F3D5B2FABA4D82A41132CE",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-06",
+      "image": "source/native/06-display-menu.png",
+      "sha256": "B644A8390FB5A5317C828CE4F029171CCC2885FAEAB9F82FF51E6A902F464ADC",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-07",
+      "image": "source/native/07-display-cancel.png",
+      "sha256": "07DDBEE1679D742B5EBA29E55625F8FA23669D63D7525A46489B920538329747",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-08",
+      "image": "source/native/08-view-menu.png",
+      "sha256": "094317C3CE33ACB8BF403986B1FA18BE79DB684398066106254EFC8650710ABA",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-09",
+      "image": "source/native/09-front-view.png",
+      "sha256": "8F9B6A1CE36B027E4FD59978802D967EA318FD93795A153DFFDF49CADD944894",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-10",
+      "image": "source/native/10-measure-open.png",
+      "sha256": "8C9193CB5BF3E7CD5E8C263835850351125448D63DE22C7D1204C0C46E9F2F87",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-11",
+      "image": "source/native/11-measure-settled.png",
+      "sha256": "C7C2281108728B5571CDF4E1B3996A79330129016D5B3C0FBC50930D3CA290B7",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-12",
+      "image": "source/native/12-measure-first.png",
+      "sha256": "8C6613396AA3783146E90C71FA07B9AFBE389DB492DF858ED339DF40F262C559",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-13",
+      "image": "source/native/13-measure-second.png",
+      "sha256": "6BA0205B53DFD9B1A7F9918B71F4E44BF7206D7DB054CD8EF321D7741D3AC76B",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-14",
+      "image": "source/native/14-context-menu.png",
+      "sha256": "814419C181D75C03E31783DB39E27A44F958456FE2ADB80C1DDF2655EA82E0B9",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-15",
+      "image": "source/native/15-zoom-menu.png",
+      "sha256": "32344D4B3FC10A6B475B81CEBEB35FFCDECB0D8736FBB56DC1DEAE862A97829D",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-16",
+      "image": "source/native/16-context-close.png",
+      "sha256": "D5C7F95C9443089467D3DE6629B65C1E4801BCBFE248304FCE2145314D475921",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-17",
+      "image": "source/native/17-context-closed.png",
+      "sha256": "6BA0205B53DFD9B1A7F9918B71F4E44BF7206D7DB054CD8EF321D7741D3AC76B",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-18",
+      "image": "source/native/18-select-again.png",
+      "sha256": "41DB27FCA7D8B922A4B239B2E03DEEABD6E9795B928AA30B6125C7E50C9D0327",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-19",
+      "image": "source/native/19-select-layer.png",
+      "sha256": "2FE3EBD164AD42D58F60A163C237E68FB36604A4541C825FB3379E93ED604E88",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-20",
+      "image": "source/native/20-layer1-selected.png",
+      "sha256": "5384A0E16649BA05F30629835ED03AA1E9DA5F9A17E0A17A5BFE62287FFC115F",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-21",
+      "image": "source/native/21-selection-cleared.png",
+      "sha256": "6BA0205B53DFD9B1A7F9918B71F4E44BF7206D7DB054CD8EF321D7741D3AC76B",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-22",
+      "image": "source/native/22-display-again.png",
+      "sha256": "CC5F9A3DB4F32454E74578560C425618C600F7EA1C92D357472E2336A50819A7",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-23",
+      "image": "source/native/23-theme-menu.png",
+      "sha256": "3C4A380C0ABE2CD16EFC4A749F0BC763514FFC67258EEC5EA63B3C6C43C42363",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-24",
+      "image": "source/native/24-language-menu.png",
+      "sha256": "8C6C9B69EE9126C39B2AAEADE83071CB3FCE33845A1EB24CCC73B6DC26902017",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-25",
+      "image": "source/native/25-language-close.png",
+      "sha256": "97FEC23BFA94BFA8DAAF9F8B1CB21E3C605BE9B03FA2DCFB9AB20184E296C147",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-26",
+      "image": "source/native/26-display-closed.png",
+      "sha256": "F57624038945EE8B609B4059FC4E429F2DCCD26C85898FB9EE5DCD3FD4BE27D1",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-27",
+      "image": "source/native/27-view-restore-menu.png",
+      "sha256": "58FC8EB6BDD81D1468E029387954C23500EFFFF1AE8B61CF8E4D3A766AEB2713",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-28",
+      "image": "source/native/28-final-full-view.png",
+      "sha256": "EBDD50A18598FBD50AF5529D85375970CB59ADF450254272CD109C289CD053C5",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 134390,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1364,
+        726
+      ]
+    },
+    {
+      "id": "VIEW-29",
+      "image": "source/native/29-qt-current.png",
+      "sha256": "B40F54DF3342980814AC47C2E34D489AD203753FA4AF13416D013EDEC2E0C0CB",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 55970312,
+        "pid": 16104,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r46.exe",
+        "title": "laser_asking",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ]
+    }
+  ]
+}

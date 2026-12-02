@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=crafted",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-new",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#save-next",
+      "text": "New project",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-save",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#flow-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#part-0",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "0.15 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-open",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "0.15 mm",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\ba16f86e-e1d9-4acd-81b5-f07b5268dcc2",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120542312Z\\pending-cancel-after-craft.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

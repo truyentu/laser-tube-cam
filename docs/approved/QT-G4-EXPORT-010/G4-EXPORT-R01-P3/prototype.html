@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G4 Export delta R01 — review fixture</title>
+<link rel="stylesheet" href="inherited.css"><link rel="stylesheet" href="delta.css">
+<script src="delta.js" defer></script></head><body>
+<img id="shell" src="shell-context.png" alt="Approved B07 shell with selected SL-R02 eight-layer strip; static draft composite">
+<div id="shade"></div>
+<section id="export-dialog" role="dialog" aria-modal="true" aria-labelledby="export-title">
+  <header class="dialog-title"><span class="dialog-mark">▪</span><span id="export-title">Export processing package</span><button id="export-close" class="dialog-close" aria-label="Close">×</button></header>
+  <div class="heading"><strong id="heading">Export processing package</strong><span id="subtitle">Machine-neutral CAM job · .ltcp</span></div>
+  <form id="form" novalidate>
+    <div class="scope-row"><label for="scope">Results</label><select id="scope"><option value="current">Current result</option><option value="checked">Checked results</option><option value="all">All results</option></select></div>
+    <label class="filename-label" for="filename">File name</label><input id="filename" value="tube-job.ltcp" autocomplete="off">
+    <div class="info">2 available results<br>Machine-neutral CAM job<br>Build preview does not write a file<br>No machine connection</div>
+  </form>
+  <div id="preview-body" hidden><pre id="summary"></pre><div id="receipt" hidden></div><p id="preview-error" class="error" role="alert" hidden></p></div>
+  <p id="form-error" class="error" role="alert" hidden></p>
+  <footer class="dialog-footer"><span id="footnote">Staged until confirmed</span><button id="write" class="primary-button" hidden>Export .ltcp…</button><button id="confirm" class="primary-button">Build review preview</button><button id="cancel">Cancel</button></footer>
+</section>
+<section id="destination" role="dialog" aria-modal="true" aria-labelledby="destination-title" hidden>
+  <header class="dialog-title"><span id="destination-title">Choose export destination — workflow illustration</span></header>
+  <div class="destination-body"><p>Qt opens the native Windows Save As dialog here.</p><p>This HTML illustrates Save / Cancel only; its layout is not a native-dialog target.</p><label for="path">File name</label><input id="path" value="C:\CAM\tube-job.ltcp"><p>CAM job (*.ltcp) · Existing-file replacement requires native confirmation.</p></div>
+  <footer class="dialog-footer"><button id="destination-save" class="primary-button">Save</button><button id="destination-cancel">Cancel</button></footer>
+</section>
+<output id="demo-audit" hidden>dirty=true; savedRevision=1; authoringRevision=2; writes=0</output>
+</body></html>

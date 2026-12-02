@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "format": "inspire-1",
+  "screen_id": "TK-MERGE-014",
+  "baseline_id": "MM-R02-P2",
+  "name": "Manual Merge · View dependency",
+  "date": "2026-11-15",
+  "approval": {
+    "layout": "APPROVED",
+    "function_map": "APPROVED",
+    "decision": "ok,duyệt và triển khai Qt",
+    "scope": "Exact presented MM-R02-P2:20 states and MM-01..06. Nest compact Merge dropdown, in-place first/last body/chip range, modifiers, guarded commit/Exit, history and View Pseudo consumers. Reuse approved MP producer and selected VW shell. Auto Merge and optional layer override unavailable. Source layer styling retained; font/equivalent icons accepted cosmetic. User authorizes Qt implementation; final-binary behavioral/visual, persistence/output verification and implementation acceptance remain separate. Part correction deferred; no hardware authorization.",
+    "actor": "user",
+    "destination_screen_layouts_approved": false,
+    "inherited_function_ids": []
+  },
+  "implementation_verified": false,
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "MM-01",
+      "title": "Nest / Merge entry and availability",
+      "trigger": "Nest → Merge ▾ → Manual merge",
+      "input": "Current ResultId, placement occurrences, fresh stamps; no implicit current/all scope",
+      "condition": "Stopped/offline; Result fresh, unlocked, ≥2 placements; final producer eligibility checked before Merge",
+      "result": "Enter in-place range mode. Unrelated authoring controls disabled. Auto merge and optional layer override unavailable with reason.",
+      "cancel": "Unavailable entry gives reason; opening/closing menu does not alter selection/document.",
+      "data_effect": "Session only until MM-03",
+      "source": "Native03/04; manual70; MP-01",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-02",
+      "title": "Contiguous placement range",
+      "trigger": "Click first, then last body or occurrence chip; Ctrl/Shift extends",
+      "input": "Stable placement occurrence IDs in one stock order; all between endpoints included; reverse endpoints normalize",
+      "condition": "Active captured Manual Merge session; camera interaction must not pick parts; ≥2 members for commit",
+      "result": "Separate blue range highlight/count. Third unmodified click starts a new anchor. Keep contour selection separately.",
+      "cancel": "Exit/Escape restores prior contour selection in current valid context; no model write. Already merged or ambiguous ends show inline reason.",
+      "data_effect": "Session range only; no document dirty/revision/Craft change",
+      "source": "Native05/06; manual70–71; MP-01/02",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-03",
+      "title": "Guarded Merge commit",
+      "trigger": "Right-click viewport → Merge",
+      "input": "Detached producer candidate: generation/content/Result/source stamps + ordered occurrence refs",
+      "condition": "Producer validates supported Round/Rect axial cutoff geometry, contiguous fresh unlocked unmerged members; exact token rechecked at commit",
+      "result": "One atomic Result-owned group. Outer cutoffs ordinary; both actual interior end/start refs Pseudo; preserve gaps, geometry, source layers and quantities. Exit mode after success.",
+      "cancel": "Empty/single/invalid/stale/late/locked/busy: reason, no partial write. Repeated late confirmation cannot commit again; user exits or reopens.",
+      "data_effect": "One content revision/dirty change, unchanged source/Craft revisions; existing controller persistence/export guards retained",
+      "source": "Native07 shows command only; no positive native commit. Approved MP-01…04",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-04",
+      "title": "Exit / Cancel and mode isolation",
+      "trigger": "Exit in banner or context menu; Escape",
+      "input": "Prior contour selection + current captured context",
+      "condition": "Active mode or popup",
+      "result": "Escape closes popup first; next Escape exits. Restore prior contour selection; discard staged range/candidate; unlock UI.",
+      "cancel": "Context replacement clears transient state and never restores refs into a different project/context. Normal close/New/Open cannot commit.",
+      "data_effect": "No authoring or disk effect",
+      "source": "Native07/08 Exit; manual70; MP-03/05",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-05",
+      "title": "Undo / Redo complete group",
+      "trigger": "Stopped viewport context menu Undo/Redo; Ctrl+Z / Ctrl+Y",
+      "input": "Existing guarded DocumentController history; exact generation/revision and current filename handling",
+      "condition": "No active range mode; history current and nonempty",
+      "result": "Atomic membership/Pseudo restore, cache refresh, one history action; unavailable action disabled; revisions follow existing R49 controller.",
+      "cancel": "Stale/busy/empty history rejects without partial changes; do not substitute fixture history for product implementation.",
+      "data_effect": "Existing authored history; no source geometry regeneration or machine output",
+      "source": "Manual71; R49 DocumentController undo/redo; MP-03",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    },
+    {
+      "id": "MM-06",
+      "title": "View consumption / persistence and output boundary",
+      "trigger": "After Merge: Select Pseudo; Advanced → Pseudo; project Save/Open; grouped Export",
+      "input": "Current Result-qualified refs; existing VW boolean/layer/size/Keep/Clear rules",
+      "condition": "Validated current Merge groups; stale queries reject",
+      "result": "Pseudo consumers include only current group internal refs; repeated source P3 excluded. Ordinary cutoff disjoint. Existing strict Save/Open preserves real metadata; grouped output rejects visibly.",
+      "cancel": "View Cancel/error preserves model and selection; valid empty query clears. No query authors groups. Save/Open/export actual Qt QA remains required.",
+      "data_effect": "Queries view-only; persistence uses approved result-merge/1.0 capability; export writes no grouped job",
+      "source": "Approved VW-01/02 and MP-04/05/06; R49 producer/consumer evidence (historical, not rerun here)",
+      "evidence": "PROPOSED target UI; approved MP-01…06 technical semantics; native/manual facts separately cited"
+    }
+  ],
+  "approved_function_ids": [
+    "MM-01",
+    "MM-02",
+    "MM-03",
+    "MM-04",
+    "MM-05",
+    "MM-06"
+  ],
+  "unreviewed_function_ids": [],
+  "sources": [
+    {
+      "id": "TubeKit-manual",
+      "path": "raytools/TubeKit.pdf",
+      "model": "TubeKit",
+      "revision": "edition/build match unknown",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "VW-R01-P1",
+      "path": "approved/TK-VIEW-012/VW-R01-P1/BASELINE.json",
+      "model": "Selected target shell",
+      "sha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CONTROL-MAP.json",
+      "sha256": "707D55219DBE9ABE10ECBBF6F527D494A072F9AE8C93CA72F1DF4B2D83072AFE"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "CE8AC4D61BCD2F1256AA29842B22E15639149DF773C66291C0BF2DCB0701B548"
+    },
+    {
+      "path": "INHERITANCE.json",
+      "sha256": "5106B8ACF09B735980CBD3361D6801288D05F74DCC5650C1269305A6F2F04363"
+    },
+    {
+      "path": "layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "manual-merge.css",
+      "sha256": "F1954B22DDCF308B2CB1D89EC59076E2ED00A5531A542DC32C8F783BD44046B9"
+    },
+    {
+      "path": "manual-merge.js",
+      "sha256": "58F1CEBEED67AA598E4DA42662487060B2A42753149884917D28D81122E7B0BB"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "DCC65D18AD8A0F45C2000DC04DBECCE47228C72AE547E1D7D0A3E6F0CD83AC1F"
+    },
+    {
+      "path": "qa-a03/advanced-pseudo.png",
+      "sha256": "1BCDB18135DC1097ABE5AA2BAC8C4D8130600DC28425B751E85365B0A15F7249"
+    },
+    {
+      "path": "qa-a03/already-merged.png",
+      "sha256": "45A5CFD73E024300EE06C0079918696603CA63E54440F6F228CDA10C505AF612"
+    },
+    {
+      "path": "qa-a03/cancel.png",
+      "sha256": "1552386B56ED21D014521F23539C23A7441922394BFE2FC811ECA3B4038690A3"
+    },
+    {
+      "path": "qa-a03/context-menu.png",
+      "sha256": "CA4EAA495881108B066E78D7737891F9589A6575369D6F41EFC887BDF2FF5598"
+    },
+    {
+      "path": "qa-a03/empty-result.png",
+      "sha256": "B6EA7C91883019AEA1221800D557716F146BF6C269FFA6C0F6B3CCB20059F0E2"
+    },
+    {
+      "path": "qa-a03/export-blocked.png",
+      "sha256": "4D18E3EC7BBE82AE8C0C830D0E6DA39257EDB123A2F0181603724AA7B3BC429D"
+    },
+    {
+      "path": "qa-a03/first-selected.png",
+      "sha256": "F51E95F6248D7FAE1A8E851A6060E0C9348C5C03388F30B86E2A6108A1A2A3DE"
+    },
+    {
+      "path": "qa-a03/invalid-range.png",
+      "sha256": "91FAD720FE81212054D262F0571E73F0DFA7582CE50A72A382F555A830E9DED7"
+    },
+    {
+      "path": "qa-a03/late-token.png",
+      "sha256": "3728C8BDCA4AF4D1B9FF8BA7BEB48BAE9AB973943D147D6FA912193EA171822F"
+    },
+    {
+      "path": "qa-a03/locked.png",
+      "sha256": "A42CEBCE385AC8BDCDC83D782596AA57E5557DD8A593DDFD307BAB32A9C44AA6"
+    },
+    {
+      "path": "qa-a03/merge-menu.png",
+      "sha256": "6B627EF958F39E54F951F3C2A6EA27E034537ADC9F56C87AAC204E3B2814FA85"
+    },
+    {
+      "path": "qa-a03/merged.png",
+      "sha256": "EA5051A866BDB93704B567B9E90B8D1C23AEA2914278145DAC8C80B93F7DE125"
+    },
+    {
+      "path": "qa-a03/mode-empty.png",
+      "sha256": "6B57BA5E899B2B7E57BC1050728168C49DBBD6AD31F4012CF2D77EDEF0595FCF"
+    },
+    {
+      "path": "qa-a03/part-context.png",
+      "sha256": "E16FC5C131447516946A673F75951C6E01F633CFB607B46D9C2C0B99EE1AB217"
+    },
+    {
+      "path": "qa-a03/pseudo-selected.png",
+      "sha256": "55F0C275CC97F7C155A0EDB7F30FFA55F2A4C67B144F6545A661911F1159F20A"
+    },
+    {
+      "path": "qa-a03/QA.json",
+      "sha256": "84D5694B941BEC493C2AF30B1C622F4E0548DD00FB98AC6957D719E8009726C3"
+    },
+    {
+      "path": "qa-a03/range-selected.png",
+      "sha256": "687C9BB440993C8C48D08F933270D28064775EFCCF1A34A2953C8758417D9703"
+    },
+    {
+      "path": "qa-a03/redo.png",
+      "sha256": "30E175878EB0D22F35C4DAE35E9AB0784C087AF1BF1BBF0E3D9CAD0F477F0424"
+    },
+    {
+      "path": "qa-a03/stale.png",
+      "sha256": "FD59D160479F9EF0296EA6C91912FFB303831228B2B48EFB34AE34AA5DA810B4"
+    },
+    {
+      "path": "qa-a03/undo.png",
+      "sha256": "51FF2BF793F38A01A0FA695048A1A11E1C1B15D2B160BF77F6F27755C0B2DD1B"
+    },
+    {
+      "path": "qa-a03/workspace.png",
+      "sha256": "44F6E17C65892659C75F1BB57214C9527A275F17C85D097D2BCC931925B7809A"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "B269922B2C34742185465E45843C941BF3334B8B05A080CFF6F4375A2A0DBCC6"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "CDD8A0FE504B2EC9080F8723534E0DCEF33C060B373C71B0E7CF2E120D990BA5"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "source/approved-workspace.png",
+      "sha256": "231E27CF3C305577BF08A781A9B71D64BA094F5E62941C10F8A86D78B23477A7"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-070.png",
+      "sha256": "24502BEDFA375C927278F6E7FAB0755FC3F1E860E863627A95DFA54F80B774F5"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-070.png.json",
+      "sha256": "46F877A7A772B080BBD3F38EA787D4E3AC25B251005510CA29A7554BA8FB5CB1"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-070.txt",
+      "sha256": "725891604F0A993EB011AB83B0B8014CEEAA745D9E4E025F5BEB149788E226AF"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-071.png",
+      "sha256": "D98E03C2C6D1E29B2438BE9AB5B0738B44857BC155C777E348AA12187339D241"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-071.png.json",
+      "sha256": "51889AF6367C9FCFD84798402A59BE248392ED1A4829D6D4F428C1A5843B6208"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-071.txt",
+      "sha256": "6963913EE56479F0C11131BCBBF0CAB28B2F4C470C01A378A693AA8AE8C453B2"
+    },
+    {
+      "path": "source/native/01-before.png",
+      "sha256": "6A2963F1FDF17006BA2E4A96ABAAFD6107E404A090ADE878F3A496FAA507EDDD"
+    },
+    {
+      "path": "source/native/01-before.png.json",
+      "sha256": "B4514389F4501E96906778AF0AB0D94A7F2E78E52085F3D97318C820D72C6E07"
+    },
+    {
+      "path": "source/native/01-before.png.json.action.json",
+      "sha256": "AAE75C70B9BB4863A1B38054D7BCFA104AC72B00C828375A949F973EC0548C7E"
+    },
+    {
+      "path": "source/native/02-merge-menu.png",
+      "sha256": "F56FAA47D0F0AF0B2CA4092E6C28172E8BC3A47272A3E6F670661D5751E47FF9"
+    },
+    {
+      "path": "source/native/02-merge-menu.png.json",
+      "sha256": "70E8253E9245F5693BFE69A7E4205532841FEF6191ABC3BDE8F080B07D622C18"
+    },
+    {
+      "path": "source/native/02-merge-menu.png.json.action.json",
+      "sha256": "FADECD6039B3C49B15C1FB5976E8F11B75B0BF3EC2023A1BB2C2BDDFA344EDB3"
+    },
+    {
+      "path": "source/native/03-merge-menu.png",
+      "sha256": "DC0ACF0D4E6B13FE80CC253AC8B22E9377B34733F8DD4966C4A1DC31CCCBB0D7"
+    },
+    {
+      "path": "source/native/03-merge-menu.png.json",
+      "sha256": "06FCAD3703D45CDE04C63CBCA4CA521879516950363D9F9B208C7AE387D68183"
+    },
+    {
+      "path": "source/native/03-merge-menu.png.json.action.json",
+      "sha256": "B7689A6723228459135F82FADF5C0338F756C1C8006F06E0455B1EF2F1782EC2"
+    },
+    {
+      "path": "source/native/04-manual-mode.png",
+      "sha256": "FCA9FCEF118FDEE3E724FA428B57B774F7E804F4834A393722259E2F6FD07FA8"
+    },
+    {
+      "path": "source/native/04-manual-mode.png.json",
+      "sha256": "3991B94AD1F136536376321F8D74D1212D828317C534DEFCF1F520E39748933B"
+    },
+    {
+      "path": "source/native/04-manual-mode.png.json.action.json",
+      "sha256": "373B9AB4663079FDA9277A5A873C4778D14990678F479F4999CEFBFEF53B8F58"
+    },
+    {
+      "path": "source/native/05-first-selected.png",
+      "sha256": "7ADF8A7A0404F00B260DB621FA0BAA4EB8A9E951101997748F37BC638B653AB6"
+    },
+    {
+      "path": "source/native/05-first-selected.png.json",
+      "sha256": "FCBB46565495578515D1A239B47CC9A9F7C3A6F37780A44BD06F95D129256C77"
+    },
+    {
+      "path": "source/native/05-first-selected.png.json.action.json",
+      "sha256": "D4437C2A2C98ACE433D06D5401218D23883160B5FEAF1DF73A7001BCAEC83B05"
+    },
+    {
+      "path": "source/native/06-range-selected.png",
+      "sha256": "C21430C74DF8B0D13AD52B7BBD54F1F85050948177B5A5E467149060FA4FDE4F"
+    },
+    {
+      "path": "source/native/06-range-selected.png.json",
+      "sha256": "0DD618A3918542240837CF374A157DF0E587BC363CDF524B6D0B53BDA3AE3A39"
+    },
+    {
+      "path": "source/native/06-range-selected.png.json.action.json",
+      "sha256": "B463E7FDB26FDD47BA5AB0FBC8D437EE80DFAFC1B9562EF2A317C8CD5C2B85F4"
+    },
+    {
+      "path": "source/native/07-context.png",
+      "sha256": "323D07F2C760CBD88206FA0CF36D0AC5FD742B27F56713D2A1F648096C1E07F2"
+    },
+    {
+      "path": "source/native/07-context.png.json",
+      "sha256": "A58E193268AE06766C034E56899A362F3EED59F94955E8FCC63510A671DB086A"
+    },
+    {
+      "path": "source/native/07-context.png.json.action.json",
+      "sha256": "789BE645945909E302E32130B77036615763F101F836459DDACFA92C1DDA8883"
+    },
+    {
+      "path": "source/native/08-exit.png",
+      "sha256": "8DD7C543E985DE6A2ECE90D1BFA451F8F4AC0B1B34667F175778942D6A816864"
+    },
+    {
+      "path": "source/native/08-exit.png.json",
+      "sha256": "30476B03965D5464AC83F5709C042B7181694E6FB0FE396212654A15DDFF7641"
+    },
+    {
+      "path": "source/SELECTED-BASELINE.json",
+      "sha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140"
+    },
+    {
+      "path": "SOURCE-STUDY.md",
+      "sha256": "2546E82347D6D5FCB4FA7B31B48BD18E779876FFD8DA43047B1917A83609E1DB"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "B9538259C022F996C9616662FC8731019B8C1174EB3036D5EB499F4A3BCEECFE"
+    },
+    {
+      "path": "view.css",
+      "sha256": "565307F087EFDE534ADC0036943370B7318090EED1D37AA2511491412DF97A45"
+    },
+    {
+      "path": "view.js",
+      "sha256": "B316F940951D5F62DFD7D87F50E8B8C60044F2619631EF22F58817B0BB8A933D"
+    },
+    {
+      "path": "viewport.css",
+      "sha256": "BDBCAAA5DF2A07714CF34DDAC28D92ADA802EFC7C165ECC802BD9D1247309D27"
+    },
+    {
+      "path": "viewport.js",
+      "sha256": "28476D2C2F2D33B8C25053A66C2B0B6BC2F1AB27788E8813593C32509249835C"
+    },
+    {
+      "path": "VISUAL-QA.json",
+      "sha256": "D3649DF5A172BCFBF4417ADEE3294F0759D2BDF1D538B9B5CF6F90537AE447BD"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "F9FCBE2F7D3F6E7263F8080AE91BCAE46C48639FF0BBCAB8B0005926C9A7A4CE"
+    },
+    {
+      "path": "REVIEW_SNAPSHOT.json",
+      "sha256": "F856EDBDF5AECD6ADE25C6DAAC3993F421ED2847118769C67A7C458C5B4E9D97"
+    }
+  ]
+}

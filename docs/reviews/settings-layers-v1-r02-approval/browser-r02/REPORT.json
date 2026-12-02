@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-11-10T17:34:25.029Z",
+  "status": "FAIL",
+  "scope": "Approval labels, frozen references, representative states and local entry; no Qt acceptance",
+  "checks": [
+    {
+      "label": "Entry labels R02 approved",
+      "pass": true
+    },
+    {
+      "label": "Entry selects approved viewer",
+      "pass": true
+    },
+    {
+      "label": "Entry preserves implementation boundary and scope",
+      "pass": true
+    },
+    {
+      "label": "Viewer approval metadata",
+      "pass": true
+    },
+    {
+      "label": "Viewer exact 17 states / 4 approved functions",
+      "pass": true
+    },
+    {
+      "label": "Viewer retains unverified product implementation",
+      "pass": true
+    },
+    {
+      "label": "Viewer images come from frozen package",
+      "pass": true
+    },
+    {
+      "label": "Rendered approved labels",
+      "pass": true
+    },
+    {
+      "label": "Rendered SL-01 approval status",
+      "pass": true
+    },
+    {
+      "label": "Rendered SL-03 approval status",
+      "pass": true
+    },
+    {
+      "label": "Rendered SL-04 approval status",
+      "pass": true
+    },
+    {
+      "label": "Assign state / SL-02 approved contract",
+      "pass": false
+    }
+  ],
+  "screenshots": [
+    "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\reviews\\settings-layers-v1-r02-approval\\browser-r02\\entry.png",
+    "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\reviews\\settings-layers-v1-r02-approval\\browser-r02\\approved-header.png",
+    "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\reviews\\settings-layers-v1-r02-approval\\browser-r02\\approved-editor.png"
+  ],
+  "visual_inspection": "NOT_RECORDED",
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\2b539b45-c548-4060-9b57-01e8117ca374",
+  "error": "Error: Assign state / SL-02 approved contract\n    at assert (file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/tools/qa-settings-layers-r02-approval.mjs:10:83)\n    at file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/tools/qa-settings-layers-r02-approval.mjs:44:3"
+}

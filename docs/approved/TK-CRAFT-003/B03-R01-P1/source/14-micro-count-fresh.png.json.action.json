@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b03/14-micro-count-fresh.png.json",
+  "source_sha256": "aede417b6de8918541a183e4bb4f67ba7b1e940b3032638594c96fbea482c194",
+  "caller_attests_image_viewed": true,
+  "point": [
+    338,
+    251
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794193091.7753942,
+    "window": {
+      "hwnd": 5638138,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Batch set microjoint",
+      "rect": [
+        367,
+        125,
+        999,
+        603
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b03/15-micro-interval.png",
+    "image_size": [
+      632,
+      478
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "beab6b2f7a8adb908112b140937bf16b04330ba2cc0110dbe840978053af3756",
+    "variance": [
+      888.3302137725567,
+      853.3180510033288,
+      702.9967142936379
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

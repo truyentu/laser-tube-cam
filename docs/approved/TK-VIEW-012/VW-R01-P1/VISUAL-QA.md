@@ -1,0 +1,11 @@
+# View R01 ? browser and visual QA
+
+2026-11-15. Final **64/64 browser checks PASS**,14states1366?768/DPR1. Report QA-REPORT-r2.json. Checks exercise selection/reverse/layer, staged Cancel, invalid/valid Advanced, unchanged content/Craft/bindings, rendering, camera/selection retention, theme, English restriction, Measure first/second/Escape/right-click/context cleanup, Advanced context race and empty-state disabled entries. These verify the HTML fixture only. No Qt build/CTest/new product run.
+
+All14 final selected images visually inspected:11 are SHA256/byte-identical to the opened screens-final images; corrected advanced/invalid/empty screens-r2 images opened after fixes. The initial Advanced image failed visually despite59 passing browser checks: inherited global fieldset label/input CSS expanded native controls. Scoped geometry fixed; added containment/13px-input checks. A second visual review caught overlapping helper text and empty-state availability; corrected, recaptured and checked context cleanup. Historical captures retained and excluded from prepared target.
+
+Exact CV-R02 start image opened beside inherited workspace; ribbon/group order/width, library296, eight-layer strip27, playback and bottom Results columns remain. New tag/menus/Advanced/Measure are declared deltas. Compact Select/View menus deliberately replace historical centered demo menus to match native source. Native27images+R46current image and manual9/10/11 opened in source intake. Native full-workspace fixture/client differs, so full-scene parity CONTEXT_MISMATCH. Font and equivalent icons ACCEPTED_COSMETIC.
+
+The new overlays/camera are fixture illustrations. OEM Advanced metric, native non-front directions, Section geometry and pseudo/similar producers, other languages, actual Qt model-space picking and numerical/physical Result acceptance remain OPEN. Default fixture has no lead/open contour; their illustrative flags do not establish native/product geometry. Empty Main approval is limited to View disabled-state logic, not reopening B07 full empty-layout approval.
+
+No security/provider/skill/install change, source file write or product implementation. Browser helper closes each task-owned headless process. TubeKit19852 retained user-owned; Qt16104 retained under prior explicit preview request.

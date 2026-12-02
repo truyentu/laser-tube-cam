@@ -1,0 +1,101 @@
+{
+  "scope": "Final A09 source and QA helpers; inline review, not an independent review or git diff",
+  "files": [
+    {
+      "path": "src/ui/ViewTools.h",
+      "sha256": "5A82E7F3693D2EADB31E3306AC8DC9006D54A9E77481FA1273B8022B1B6AF98A"
+    },
+    {
+      "path": "src/ui/ViewTools.cpp",
+      "sha256": "A3504A31C4743077B8719233E808920024624C9DE94C50D806BE6DED15019EC2"
+    },
+    {
+      "path": "src/ui/MainWindowView.cpp",
+      "sha256": "A7FF2528354DC2E20D763AA48841BCED04501E7D96AA92AB2158630CC3ED9D18"
+    },
+    {
+      "path": "src/ui/ViewDiagnostics.h",
+      "sha256": "276A2FFCB1EB7502338B3ECDBD7EC29BBB9FFCEC28B1052C86015BFB682DCE20"
+    },
+    {
+      "path": "src/ui/ViewDiagnostics.cpp",
+      "sha256": "5F22D6D679C6EAF72A6E88A8DC47DBBE3039601989D1BC8813E2B5175C2B9E12"
+    },
+    {
+      "path": "src/ui/DocumentController.h",
+      "sha256": "98FEC3D1865AA2B406A7697D4A35E14994DEF6180AFBBB564695CC11AA7F7660"
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "ED9FE24601C57FAF47C26F188F9033F32AB8DC520F3D28027B1E04200B979767"
+    },
+    {
+      "path": "src/ui/MainWindow.h",
+      "sha256": "705CC112D2B6E49D89BEA26B77708F7EC4308646DB8F26BDA60F80795ED16C49"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "8F1F5EB234A62DF73D12547E1998E4592836E760B6F371AFCB246F30F0BBDF98"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "sha256": "590C6F2A74518F38C820080C11ABE8776FC7F3F2EC55679833E002EBF8009A30"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "6F46F4611BC4F56A60BD3A67A16B96310B8156AE55B841F98C5C2695931C1FC9"
+    },
+    {
+      "path": "src/ui/RibbonToolbar.h",
+      "sha256": "AEAAF6DED07DFE4BE4DE8C32B5D7C048E9F56A0BC25AC166FFE37509B46F8626"
+    },
+    {
+      "path": "src/ui/RibbonToolbar.cpp",
+      "sha256": "080EC59FB8F3213D5E5898F4CDBB91B4FA2426D54AADCC6B84A5BEADD814E623"
+    },
+    {
+      "path": "src/ui/main.cpp",
+      "sha256": "9DD9D4C3D0A153D1B0B1878A371A3C3DED1B888F88C47CA8FCB1BC38E6932F71"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "97F3E98CF09E1CED81DC7A9410DCE09486DD8FCB95FF17916D0073D2B08CB9BB"
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "sha256": "5537711625D89F1CEECB5EAEE4A7B6A5089F3E65F9904FE8B4D268D6FA5C26AF"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "65DFA38C9498340511AC8F3C191BC8D16D1FD48D414846F1C0CC98CA754B43FF"
+    },
+    {
+      "path": "tests/test_view_tools_ui.cpp",
+      "sha256": "29066A9846B1DB563B9787405CB3E9C08D96DF0DBAEDF8D6CC81BF9720145468"
+    },
+    {
+      "path": "tests/test_cam_viewer_ui.cpp",
+      "sha256": "BDECAA43287EC50037AC257B863AFBAB466261AC8ECB1109D84C64AFADAE3BD7"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "414D547A797D8301B3E39CB6332A034E9386C53C1524C6C75A765A36072E7541"
+    },
+    {
+      "path": "tools/qa-view-qt.py",
+      "sha256": "6905780B9BB510869430075EC865FAD612F351FD68FCAA51403CFC5642BB9453"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "E11C2FC41B35A191CC91EC2B4EA6609509FB001782B7BE8D03F8CDF67A4C46E1"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "E79DDD254DB0069B64EEC4BE2F556D95963C46A1250D07FE0DA0EE13A3E90E0A"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "78A8CBDA6C349CEDBACE552B69A7118939C31293087A0109338ACB47646879FD"
+    }
+  ]
+}

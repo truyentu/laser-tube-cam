@@ -1,0 +1,76 @@
+{
+  "functions": [
+    {
+      "id": "AD-01",
+      "title": "Empty library panel & anchored + Add part menu",
+      "trigger": "Empty workspace sidebar or top-left + ▾ split button",
+      "input": "One of 7 native entries: Add from file(U), Add standard part(V), Add wrapping part(W), Draw part (X), Add railing part, Quick create part, Dismantling of stair railings",
+      "condition": "Stopped offline CAM workspace; not busy with generation or playback",
+      "result": "Empty workspace shows all 7 icon+text buttons; + ▾ opens anchored 7-item icon popup directly below + ▾. Selecting an implemented workflow opens its modal/editor; out-of-scope modules preserve document state cleanly.",
+      "cancel": "Escape or clicking outside closes + ▾ popup with zero document/selection mutation",
+      "data_effect": "UI navigation only until final Confirm/Next/Open inside target workflow",
+      "source": "01-empty-sidebar.png; 02-add-popup.png; TubeKit.pdf p.11, p.18",
+      "evidence": "All 7 entries, icons, order and mnemonics OBSERVED in live EmpowerTubekit PID 13132."
+    },
+    {
+      "id": "AD-02",
+      "title": "Unified Standard part & Add wrapping part 3-step wizards",
+      "trigger": "Add standard part(V) or Add wrapping part(W) -> Choose profile -> Section -> Parameters -> Next",
+      "input": "5 closed profiles (Circle, Square, Rectangle, Ellipse, Stadium shape); outer dimensions (Page 1); Standard ends (Length, Thickness, Left/Right X or Z angle) or Wrap parameters (DXF file, Rotate angle, Wrap para group incl. Nested hole recognition, Part para Tube thickness)",
+      "condition": "Finite positive dimensions, Stadium width > height, valid wall < half minor dimension, existing readable DXF file for Wrap",
+      "result": "Appends one parametric or wrapped source part to library without auto-running Craft/Nest/Sort",
+      "cancel": "Back retains staged values; Cancel/×/Escape discards staged wizard with zero library/revision change",
+      "data_effect": "On final Next: appends 1 LibraryPart and increments contentRevision once",
+      "source": "03-wrap-chooser.png; 04-wrap-section.png; 05-wrap-params.png; 21-std-chooser.png; 22-std-ends.png; TubeKit.pdf pp.13-14",
+      "evidence": "Wizard 511x348 / 511x369 layouts, 1-row 5-shape chooser, and Wrap/Part para groupboxes OBSERVED."
+    },
+    {
+      "id": "AD-03",
+      "title": "Draw part — Main tube 12-profile extrusion base & QAT",
+      "trigger": "Draw part (X) -> Main tube ▾ (or Para Type) -> Apply; QAT New / Open / Save / Undo / Redo",
+      "input": "12 profiles: Circle, Rectangle, Waist shape (Oblate), Ellipse, Angle steel, U steel, Hot-rolled angle steel, Hot-rolled U steel, Flat steel, H steel, C steel, T steel; Section dimensions + Extrusion base Length (mm)",
+      "condition": "Main tube enabled before base commit (or Base node selected in Resource tree); finite positive section dimensions and length",
+      "result": "Live purple 3D preview + 2D schematic; Apply commits Extrusion base--<Profile> node, disables Main tube button, and enables Branch, Sharp V-groove, Cut and Confirm. QAT Open/Save round-trip .eedf.",
+      "cancel": "QAT Undo reverts committed editor step; closing Draw part via × discards uncommitted editor session",
+      "data_effect": "Local editor transaction until Confirm; Save writes user-chosen .eedf only",
+      "source": "06-draw-empty.png; 07-draw-main-menu.png; 08-draw-main-rect.png; 09-draw-main-csteel.png; TubeKit.pdf pp.14-15",
+      "evidence": "All 12 profiles, PropertyGrid rows, QAT 5 buttons and enablement transitions OBSERVED."
+    },
+    {
+      "id": "AD-04",
+      "title": "Draw part — Branch extrusion cuts, X/Y array & Create nested holes",
+      "trigger": "Branch ▾ -> Circle / Rectangle / Waist shape / Ellipse / Nested hole -> Apply",
+      "input": "Extrusion cut (Mark, Through completely, Extrusion length, Reverse extrusion, Reverse cut), Translation XYZ, Rotate XYZ, Array (Enable, Arrange by X/Y branch, Offset X, Array count X, Offset Y, Array count Y), Section; or Create nested holes 2D layout",
+      "condition": "Requires committed Extrusion base in Resource tree",
+      "result": "Shows bounded translucent green 3D extruded cutter(s) intersecting purple base; Apply appends/updates Extrusion cut--<Shape> node (or Nested hole feature) in Resource tree; Mark assigns non-through Layer 8 marking contours",
+      "cancel": "Switching tools or closing Create nested holes discards unapplied cutter preview without mutating Resource tree",
+      "data_effect": "Local editor feature list until Confirm",
+      "source": "10-draw-branch-menu.png; 11-draw-branch-cut-array.png; 12-draw-nested-holes.png; TubeKit.pdf p.15",
+      "evidence": "5 Branch items, Reverse cut, Offset(X/Y)/Array count(X/Y), and Create nested holes window OBSERVED."
+    },
+    {
+      "id": "AD-05",
+      "title": "Draw part — 6-type V-groove extrusion cuts",
+      "trigger": "Sharp V-groove ▾ -> Sharp / Round / Left 90° / Right 90° / Cut bottom V-groove / Bottom release hole -> Apply",
+      "input": "Type-specific Shape para (Mark, V angle, Bend r, Bend k-factor, Bottom cut, Left/Right angles, release hole dimensions), Position para (Bottom distance Z, Distance Y, Y rotate), and Y-axis Array",
+      "condition": "Requires committed Extrusion base; valid non-self-intersecting V cutter parameters within 4-axis mechanical constraints",
+      "result": "Renders bounded translucent green V-cutter wedge and 2D bend/release schematic; Apply commits Extrusion cut--<V-groove> to Resource tree",
+      "cancel": "Unapplied V-groove preview discarded on tool switch or Confirm/Close",
+      "data_effect": "Local editor feature list until Confirm",
+      "source": "13-draw-vgroove-menu.png; 14-draw-vgroove-round.png; 15-draw-vgroove-cutbottom.png; TubeKit.pdf pp.16-17",
+      "evidence": "All 6 V-groove menu entries, PropertyGrid schemas and 2D schematics OBSERVED; k-factor/release formulas PARTIAL/PROPOSED for 4-axis OCCT."
+    },
+    {
+      "id": "AD-06",
+      "title": "Draw part — Arc tube top, Plane Cut, Resource tree, View 8-preset & Confirm/Re-edit",
+      "trigger": "Cut ▾ -> Arc tube top / Cut; Resource tree right-click; View ▾; Confirm ✓; Part card ✎",
+      "input": "Arc tube top (Center x, Interval L, Radius r, Y rotate, Reverse); Cut (Translate XYZ, Rotate XYZ, Left cutting surface); Tree Copy/Delete/Hidden feature; 8 View presets",
+      "condition": "Cut/Confirm require committed base; tree context menu applies only to non-base features",
+      "result": "Confirm ignores unapplied green preview, builds final solid + 4-axis Cut/Mark contours, imports/updates LibraryPart with ✎ re-edit badge, and marks affected unlocked Results stale on re-edit",
+      "cancel": "Draw part × preserves prior LibraryPart and CAM workspace unchanged",
+      "data_effect": "Confirm creates or updates 1 LibraryPart; View presets are camera-only",
+      "source": "16-draw-cut-arc.png; 17-draw-cut-plane.png; 18-draw-tree-context.png; 19-draw-view-menu.png; 20-confirmed-part-card.png; 23-draw-cut-menu.png; TubeKit.pdf pp.17-18",
+      "evidence": "Cut menu, tree context menu, 8-item View menu, Confirm ignore-unapplied behavior and ✎ re-edit OBSERVED."
+    }
+  ]
+}

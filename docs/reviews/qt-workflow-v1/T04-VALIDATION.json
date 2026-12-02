@@ -1,0 +1,51 @@
+{
+  "task": "T04",
+  "status": "SUPPORTED_SCOPE_CLOSED",
+  "updated": "2026-11-13T11:31:00+07:00",
+  "authority": [
+    "TK-MAIN-001-B07-R01-P1",
+    "TK-PART-001-B07-R01-P1",
+    "TK-FLOW-007-B07-R01-P1"
+  ],
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r34.exe",
+    "sha256": "92b5ccd2c5c03406ccae22c7ddda2941c5e411f7b0ca7e974408b797fa9ef89f"
+  },
+  "verification": {
+    "ctest": "255/255 PASS",
+    "desktop_helper": "45/45 PASS",
+    "native_computer_use_screenshot": "UNVERIFIED; prior FrameArrived timeout",
+    "capture_route": "Pillow.ImageGrab.screen with exact r34 executable/PID guards",
+    "regional_ui": "VERIFIED",
+    "full_workspace_fixture": "CONTEXT_MISMATCH"
+  },
+  "states": [
+    {"id": "display-menu", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/02-display.png", "sha256": "candidates retained in sidecar"},
+    {"id": "view-menu", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/22-view.png", "sha256": "candidates retained in sidecar"},
+    {"id": "review-scope-notice", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/07-notice.png", "sha256": "candidates retained in sidecar"},
+    {"id": "auto-confirm-main", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/29-after-auto-confirm.png", "sha256": "6c4fe4129c5ae46f1256b35a2ee71363a39323d854ddb094f1cf7a3189b5dadb"},
+    {"id": "result-checked-current-source", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/31-result-row.png", "sha256": "c77d9309f383ecc517c99cf20646b5aae61e2ebd482b2e34ba5fbf58ee8aa46f"},
+    {"id": "result-selected", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/33-result-select.png", "sha256": "f2c36fe7f908b161273d9a35eb05c329a3d3302376c409d227331f4044918bdb"},
+    {"id": "result-locked", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/35-result-lock.png", "sha256": "44ca699d01c42bc40cb003f58568d17a9838c9da45f4bf250dd5ac776ad43165"},
+    {"id": "source-after-result-switch", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/37-source-switch.png", "sha256": "ad82dee686ece0120071a3173a9f01eac0a063d76c24d84de86dbb5aff1d8c5c"},
+    {"id": "source-final-unlocked", "image": "debug_output/qt-workflow-v1-20261113/t04-r34-desktop/39-after-unlock.png", "sha256": "42ef364033034b84d823a941ff81f4a7f3de450f77c131f4c77405ecd75479a5"}
+  ],
+  "findings": [
+    "Ribbon, Library, Current context, playback strip, Results seven columns/lock and Log are present in the inspected r34 shell.",
+    "Display exposes Serial number, Path starting and Coordinate axes; View exposes Front, Rear, Left, Right, Top, Bottom and Full.",
+    "Review-scope notice preserves document context and has OK/Cancel/Close routes.",
+    "Results checkbox remains independent from current result; selecting a result changes the result-owned viewport; lock toggles independently; selecting the source row clears result context without clearing the checked result.",
+    "Fonts and equivalent icons are ACCEPTED_COSMETIC under the current UI fidelity decision. No clipping or missing control was observed in these states."
+  ],
+  "open_gates": [
+    "Exact full-workspace fixture parity and normalized client/DPR comparison remain CONTEXT_MISMATCH.",
+    "Native Computer Use screenshot path remains UNVERIFIED; GDI evidence is scoped to the exact r34 process.",
+    "Geometry/solver and production engine acceptance remain separate from T04 UI closure."
+  ],
+  "process": {
+    "r34_pid": 1244,
+    "tubeKit_pid": 19852,
+    "r34_state": "kept open for immediate T05 Create/Import continuation",
+    "tubeKit_state": "user-owned, untouched"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "selected_baseline": "VW-R01-P1",
+  "baseline_sha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140",
+  "files": [
+    {
+      "path": "prototype.html",
+      "selected_sha256": "452722D3F242FCF87FCBD566FCA717B2C28CF097B7ED1D6F868F1D431E4F5AC5",
+      "copied_sha256": "452722D3F242FCF87FCBD566FCA717B2C28CF097B7ED1D6F868F1D431E4F5AC5",
+      "modified": true
+    },
+    {
+      "path": "prototype.css",
+      "selected_sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD",
+      "copied_sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD",
+      "modified": false
+    },
+    {
+      "path": "flow.css",
+      "selected_sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA",
+      "copied_sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA",
+      "modified": false
+    },
+    {
+      "path": "ribbon.js",
+      "selected_sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760",
+      "copied_sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760",
+      "modified": false
+    },
+    {
+      "path": "layers.css",
+      "selected_sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886",
+      "copied_sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886",
+      "modified": false
+    },
+    {
+      "path": "viewport.js",
+      "selected_sha256": "28476D2C2F2D33B8C25053A66C2B0B6BC2F1AB27788E8813593C32509249835C",
+      "copied_sha256": "28476D2C2F2D33B8C25053A66C2B0B6BC2F1AB27788E8813593C32509249835C",
+      "modified": false
+    },
+    {
+      "path": "viewport.css",
+      "selected_sha256": "BDBCAAA5DF2A07714CF34DDAC28D92ADA802EFC7C165ECC802BD9D1247309D27",
+      "copied_sha256": "BDBCAAA5DF2A07714CF34DDAC28D92ADA802EFC7C165ECC802BD9D1247309D27",
+      "modified": false
+    },
+    {
+      "path": "view.js",
+      "selected_sha256": "B316F940951D5F62DFD7D87F50E8B8C60044F2619631EF22F58817B0BB8A933D",
+      "copied_sha256": "B316F940951D5F62DFD7D87F50E8B8C60044F2619631EF22F58817B0BB8A933D",
+      "modified": false
+    },
+    {
+      "path": "view.css",
+      "selected_sha256": "565307F087EFDE534ADC0036943370B7318090EED1D37AA2511491412DF97A45",
+      "copied_sha256": "565307F087EFDE534ADC0036943370B7318090EED1D37AA2511491412DF97A45",
+      "modified": false
+    }
+  ],
+  "unchanged_shell": [
+    "ribbon group boundaries/order",
+    "library 296px",
+    "layer strip 27px",
+    "playback",
+    "Results columns",
+    "status bar"
+  ],
+  "new_deltas": [
+    "compact Merge dropdown inside existing Nest group",
+    "in-place Manual Merge mode banner, body/range picking and placement IDs",
+    "context Merge/Exit/Undo/Redo and explicit unavailable optional layer change",
+    "fixture groups feed Pseudo/Advanced/export feedback"
+  ],
+  "fixture_change": "Three occurrences of Circle D100 L100, 2mm gaps; scene differs from selected Part fixture."
+}

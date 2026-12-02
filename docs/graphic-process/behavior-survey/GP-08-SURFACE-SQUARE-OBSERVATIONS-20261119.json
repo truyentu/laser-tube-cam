@@ -1,0 +1,3385 @@
+{
+  "survey_id": "GP-08-SURFACE-SQUARE-20261119",
+  "updated_at": "2026-11-19T12:18:24.943129+07:00",
+  "status": "SURFACE_PAIR_AND_SQUARE_XY_RECORDED_BOUNDED",
+  "full_behavior": "GP-08 PARTIAL",
+  "images": [
+    {
+      "image": "debug_output/gp08-surface-square-20261119/03-normal-workspace.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/03-normal-workspace.png.json",
+      "sha256": "3d4e86b58f5630bb8919ad7661c61295888dda731a0aea280b0b17ed98812502",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/04-open-twoface.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/04-open-twoface.png.json",
+      "sha256": "3676c5e2408360cd3475fc04ced86b4282bed936db267e0806b8f942a963396b",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/05-twoface-preview.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/05-twoface-preview.png.json",
+      "sha256": "697a194c0450c78e348fccc721f973413a9531ba69580d35c97c6160d8c5daa7",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/06-twoface-Z.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/06-twoface-Z.png.json",
+      "sha256": "c54c0de8529866f1d611f7ed17ed5e847ce6435631c54ef5bee4dfd3ee2ac783",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/08-twoface-reobserve.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/08-twoface-reobserve.png.json",
+      "sha256": "f3bdcf33d762d5ec99e8ae239088bbf5f1e5b90190110d48057bfa85c00ea321",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/09-select-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/09-select-menu.png.json",
+      "sha256": "40a5c0cb9f8ecfa0b9ff2ceb0922cc0a741f9077e917ebec1a748db8e00844af",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/10-selected16.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/10-selected16.png.json",
+      "sha256": "f2ae062b16573018a7668b8b599bd0ec125100ec00d9fa94d977205a4a3028fa",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/11-fly-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/11-fly-menu.png.json",
+      "sha256": "6de9a960d85bf016d7b69fafbdc5135f71782a78325fc680000c2a58a469bc44",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/12-arc-form.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/12-arc-form.png.json",
+      "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/13-surface-off.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/13-surface-off.png.json",
+      "sha256": "ac2012ffc8c0a6a06cccdd731a8db668d507f1048a3e35dbff3debfd878785b2",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/14-undo-surface-off.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/14-undo-surface-off.png.json",
+      "sha256": "7c7574b54ceb79d0a35a01184c3747044323df4cf794eea9347b0f194fa53235",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "prior continuation, preserved in handoff"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/15-resume-fresh.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/15-resume-fresh.png.json",
+      "sha256": "e14ac233052bfc26ba0d9c0954357be36f982e3272212524c645e5d90e33020b",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/16-flycut-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/16-flycut-menu.png.json",
+      "sha256": "8543b0a011f3d18ffa8c579c5ec89a08671759b11d65681db00fc60e8db7704d",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/17-arc-reopen.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/17-arc-reopen.png.json",
+      "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/18-surface-on-setting.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/18-surface-on-setting.png.json",
+      "sha256": "92d042e71d274b4efe9ab807ba48b5255f4490b0d4ff4964cb08e9179357bf65",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/19-surface-on-result.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/19-surface-on-result.png.json",
+      "sha256": "bc5fe8108a05286e44d9f5a3fafca3de7e4efece724836b60f6207afe7ce2471",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/20-undo-surface-on.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/20-undo-surface-on.png.json",
+      "sha256": "01991f0bf2cf9e64484bcd76c9e5d36731532d8c5094cdcae0a494675d95038d",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/21-undo-own-import.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/21-undo-own-import.png.json",
+      "sha256": "47bf656053d793381b491cb35965711b6d31d1b53cc81dac5da23fd8e54edc6b",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/22-open-square.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/22-open-square.png.json",
+      "sha256": "eb5f2f4e8e2df9e5310628799d8786668e7f94fca71e754fa6cef8563ce2c257",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/23-square-preview.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/23-square-preview.png.json",
+      "sha256": "e90c3063a9cf60b942ace88d16cf2bcfd150b36a608d6357aa671bdf1a967eac",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/24-square-Z-preview.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/24-square-Z-preview.png.json",
+      "sha256": "c0908e7eb0449ad78e05be4566c750990d94e4c2f1a4bd8b43373a9f71e9e6ee",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/25-square-import.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/25-square-import.png.json",
+      "sha256": "e7dbcb6d1502bb7a0ad8c3b16f874b84f02e7affa05cf6e41b59d54015500239",
+      "visually_opened": true,
+      "context": "OCCLUDED_AFTER_IMPORT_NOT_USED_FOR_INPUT",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/26-square-fresh.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/26-square-fresh.png.json",
+      "sha256": "07bc9e498da3e3f4dcde2bb774fe129693475375fcf69ec3211d6da5ff4e862f",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/27-view-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/27-view-menu.png.json",
+      "sha256": "69b651e980ca2a2ceb116cda40eeac9a3b975e5b387b9368081cde0cd77443f6",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/28-view-escape.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/28-view-escape.png.json",
+      "sha256": "b394cec0f51cc81325336bd403d163ad4d54ea625d3b16b7504907383aa42b0b",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/29-display-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/29-display-menu.png.json",
+      "sha256": "a0181dab67410777680e7521e31bb7cbb2cbe260bede572f20aea79bca92f8d8",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/30-square-wireframe.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/30-square-wireframe.png.json",
+      "sha256": "f5fe26352c65c94f26b9a63c85ccb3a0cc889c70c056b97088a2e0a5e1dff833",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/31-square-select-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/31-square-select-menu.png.json",
+      "sha256": "f7b0135d7162566249ed3c274940463a0e06f684a860dabd41d764ba4e42d250",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/32-square-selected8.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/32-square-selected8.png.json",
+      "sha256": "c730e8cee8ccccfd12fb6e3adb2f36ae1e8555ddb1a88cdac8d4030c950fc71c",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/33-square-flycut-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/33-square-flycut-menu.png.json",
+      "sha256": "659231dbbf9f863c9694dd89b3b1c0ce99da6898a2f90cbedb01a4d40e8ab209",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/34-square-form.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/34-square-form.png.json",
+      "sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/35-square-cancel.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/35-square-cancel.png.json",
+      "sha256": "4956a649b85dfd7e647adfbf0d5d9314f681d498ae58a83603d2adf2e0f1e6c3",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/36-square-menu-reopen.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/36-square-menu-reopen.png.json",
+      "sha256": "547325091322f96e86a3e46295a6c89eac3119c578fb912ecf4351040dc79a4e",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/37-square-form-reopen.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/37-square-form-reopen.png.json",
+      "sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/38-square-X-result.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/38-square-X-result.png.json",
+      "sha256": "f4bb7cf88ff20294c3d8d2a2b6d9b1d5b425db9885c7092d5e46a894603e0bfa",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/39-square-X-undo.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/39-square-X-undo.png.json",
+      "sha256": "c2429c61fe7ef0da0a22859cb4767f24de893de833217cb26f2d1b50f1409f68",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/40-square-Y-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/40-square-Y-menu.png.json",
+      "sha256": "d960762eec0072004cf62d65cc15d203bf0051c1d6ade7eaaeb1d2d3a3805e79",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/41-square-Y-form.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/41-square-Y-form.png.json",
+      "sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/42-square-Y-selected.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/42-square-Y-selected.png.json",
+      "sha256": "e0602c65273e8815eedfb7c1e0a8819976dde09160764550ceb35ebadadbe717",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/43-square-Y-result.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/43-square-Y-result.png.json",
+      "sha256": "c5b9dee502a20a0bc705869e9d5ae8fbae7978ab89ddf56f97562b5aa1b00a26",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/44-square-Y-undo.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/44-square-Y-undo.png.json",
+      "sha256": "3e05b5f1bd4892279a213af6af11904016376b85652201b5f8df734ad96f81a8",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/45-square-import-undo.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/45-square-import-undo.png.json",
+      "sha256": "6f14e75dbcf0739c694028dbc53f5aad934f875503ac063edaebf6e54874c47a",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/46-display-restore-menu.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/46-display-restore-menu.png.json",
+      "sha256": "328ed9825d0e7fcd5ec36b8711a9caea423e7fd697e80321da58e2e1ac190463",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/47-final-empty-render.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/47-final-empty-render.png.json",
+      "sha256": "d0ca06dcdb0c6bbc6969e4f4fde536eeba09703355ccb0bd6a793698454d5746",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    },
+    {
+      "image": "debug_output/gp08-surface-square-20261119/51-close-modal.png",
+      "sidecar": "debug_output/gp08-surface-square-20261119/51-close-modal.png.json",
+      "sha256": "1d7289655f259c4a53573d5207946cefacb2ac8ba2fa9c2086981bec3555d53d",
+      "visually_opened": true,
+      "context": "OBSERVED",
+      "inspection_provenance": "current continuation image tool"
+    }
+  ],
+  "actions": [
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/03-normal-workspace.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/03-normal-workspace.png.json",
+      "source_sha256": "3d4e86b58f5630bb8919ad7661c61295888dda731a0aea280b0b17ed98812502",
+      "caller_attests_image_viewed": true,
+      "point": [
+        161,
+        241
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064325.0695503,
+        "window": {
+          "hwnd": 6685596,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            167,
+            101,
+            1199,
+            807
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/04-open-twoface.png",
+        "image_size": [
+          1032,
+          706
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "3676c5e2408360cd3475fc04ced86b4282bed936db267e0806b8f942a963396b",
+        "variance": [
+          5058.120553650938,
+          5147.435827735144,
+          4972.398732921903
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": {
+          "hwnd": 6163790,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            374,
+            747,
+            596,
+            760
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 6685596,
+          "enabled": true,
+          "parent": {
+            "hwnd": 7278000,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              370,
+              742,
+              616,
+              764
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 6685596,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/04-open-twoface.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/04-open-twoface.png.json",
+      "source_sha256": "3676c5e2408360cd3475fc04ced86b4282bed936db267e0806b8f942a963396b",
+      "caller_attests_image_viewed": true,
+      "point": [
+        271,
+        157
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064341.0773134,
+        "window": {
+          "hwnd": 6685596,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            167,
+            101,
+            1199,
+            807
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/05-twoface-preview.png",
+        "image_size": [
+          1032,
+          706
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "697a194c0450c78e348fccc721f973413a9531ba69580d35c97c6160d8c5daa7",
+        "variance": [
+          5123.866224460033,
+          5311.0255826095645,
+          5025.4676058170135
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": {
+          "hwnd": 6163790,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            374,
+            747,
+            596,
+            760
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 6685596,
+          "enabled": true,
+          "parent": {
+            "hwnd": 7278000,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              370,
+              742,
+              616,
+              764
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 6685596,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/05-twoface-preview.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/05-twoface-preview.png.json",
+      "source_sha256": "697a194c0450c78e348fccc721f973413a9531ba69580d35c97c6160d8c5daa7",
+      "caller_attests_image_viewed": true,
+      "point": [
+        816,
+        616
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064354.7190115,
+        "window": {
+          "hwnd": 6685596,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            167,
+            101,
+            1199,
+            807
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/06-twoface-Z.png",
+        "image_size": [
+          1032,
+          706
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "c54c0de8529866f1d611f7ed17ed5e847ce6435631c54ef5bee4dfd3ee2ac783",
+        "variance": [
+          5112.994693519858,
+          5274.81612673002,
+          5019.674836394987
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": {
+          "hwnd": 6163790,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            374,
+            747,
+            596,
+            760
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 6685596,
+          "enabled": true,
+          "parent": {
+            "hwnd": 7278000,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              370,
+              742,
+              616,
+              764
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 6685596,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/06-twoface-Z.png.json.action.json",
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/06-twoface-Z.png.json",
+      "source_sha256": "c54c0de8529866f1d611f7ed17ed5e847ce6435631c54ef5bee4dfd3ee2ac783",
+      "caller_attests_image_viewed": true,
+      "point": [
+        519,
+        653
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Windows did not grant target foreground; no input sent"
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/08-twoface-reobserve.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/08-twoface-reobserve.png.json",
+      "source_sha256": "f3bdcf33d762d5ec99e8ae239088bbf5f1e5b90190110d48057bfa85c00ea321",
+      "caller_attests_image_viewed": true,
+      "point": [
+        33,
+        104
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064396.7344108,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/09-select-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "40a5c0cb9f8ecfa0b9ff2ceb0922cc0a741f9077e917ebec1a748db8e00844af",
+        "variance": [
+          12173.630463832696,
+          12212.520097095572,
+          12366.62646879265
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 86573820,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              4,
+              109,
+              205,
+              428
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 10747970,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              4,
+              109,
+              210,
+              433
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/09-select-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/09-select-menu.png.json",
+      "source_sha256": "40a5c0cb9f8ecfa0b9ff2ceb0922cc0a741f9077e917ebec1a748db8e00844af",
+      "caller_attests_image_viewed": true,
+      "point": [
+        95,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064410.4810061,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/10-selected16.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f2ae062b16573018a7668b8b599bd0ec125100ec00d9fa94d977205a4a3028fa",
+        "variance": [
+          12077.800395939566,
+          12113.32242172576,
+          12257.71711823523
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/10-selected16.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/10-selected16.png.json",
+      "source_sha256": "f2ae062b16573018a7668b8b599bd0ec125100ec00d9fa94d977205a4a3028fa",
+      "caller_attests_image_viewed": true,
+      "point": [
+        920,
+        55
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064425.0825093,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/11-fly-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "6de9a960d85bf016d7b69fafbdc5135f71782a78325fc680000c2a58a469bc44",
+        "variance": [
+          12123.377717600095,
+          12161.637169766122,
+          12302.26557820372
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 86704892,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1006,
+              112
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 10813506,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1011,
+              117
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/11-fly-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/11-fly-menu.png.json",
+      "source_sha256": "6de9a960d85bf016d7b69fafbdc5135f71782a78325fc680000c2a58a469bc44",
+      "caller_attests_image_viewed": true,
+      "point": [
+        921,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064440.9680579,
+        "window": {
+          "hwnd": 86770428,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Arc flycut",
+          "rect": [
+            509,
+            215,
+            856,
+            513
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/12-arc-form.png",
+        "image_size": [
+          347,
+          298
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+        "variance": [
+          1366.5026389323468,
+          1280.3691193468,
+          1033.3674874435856
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/12-arc-form.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/12-arc-form.png.json",
+      "source_sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "caller_attests_image_viewed": true,
+      "point": [
+        211,
+        279
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064457.4180813,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/13-surface-off.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "ac2012ffc8c0a6a06cccdd731a8db668d507f1048a3e35dbff3debfd878785b2",
+        "variance": [
+          12075.138725077253,
+          12080.397633759143,
+          12261.992280656055
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/13-surface-off.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/13-surface-off.png.json",
+      "source_sha256": "ac2012ffc8c0a6a06cccdd731a8db668d507f1048a3e35dbff3debfd878785b2",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064471.7567399,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/14-undo-surface-off.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "7c7574b54ceb79d0a35a01184c3747044323df4cf794eea9347b0f194fa53235",
+        "variance": [
+          12120.361034736468,
+          12123.572395398129,
+          12301.285862534976
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 15339250,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 6491470,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/15-resume-fresh.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/15-resume-fresh.png.json",
+      "source_sha256": "e14ac233052bfc26ba0d9c0954357be36f982e3272212524c645e5d90e33020b",
+      "caller_attests_image_viewed": true,
+      "point": [
+        920,
+        55
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064598.9232795,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/16-flycut-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "8543b0a011f3d18ffa8c579c5ec89a08671759b11d65681db00fc60e8db7704d",
+        "variance": [
+          12138.477749853753,
+          12143.779467146092,
+          12318.194016064097
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 1969868,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1006,
+              112
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 9767806,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1011,
+              117
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/16-flycut-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/16-flycut-menu.png.json",
+      "source_sha256": "8543b0a011f3d18ffa8c579c5ec89a08671759b11d65681db00fc60e8db7704d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        919,
+        81
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064612.5455859,
+        "window": {
+          "hwnd": 2035404,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Arc flycut",
+          "rect": [
+            509,
+            215,
+            856,
+            513
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/17-arc-reopen.png",
+        "image_size": [
+          347,
+          298
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+        "variance": [
+          1366.5026389323468,
+          1280.3691193468,
+          1033.3674874435856
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/17-arc-reopen.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/17-arc-reopen.png.json",
+      "source_sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "caller_attests_image_viewed": true,
+      "point": [
+        46,
+        251
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064622.8044055,
+        "window": {
+          "hwnd": 2035404,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Arc flycut",
+          "rect": [
+            509,
+            215,
+            856,
+            513
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/18-surface-on-setting.png",
+        "image_size": [
+          347,
+          298
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "92d042e71d274b4efe9ab807ba48b5255f4490b0d4ff4964cb08e9179357bf65",
+        "variance": [
+          1261.037704848262,
+          1211.7798737151188,
+          1005.3904774564679
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/18-surface-on-setting.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/18-surface-on-setting.png.json",
+      "source_sha256": "92d042e71d274b4efe9ab807ba48b5255f4490b0d4ff4964cb08e9179357bf65",
+      "caller_attests_image_viewed": true,
+      "point": [
+        210,
+        280
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064633.207491,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/19-surface-on-result.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "bc5fe8108a05286e44d9f5a3fafca3de7e4efece724836b60f6207afe7ce2471",
+        "variance": [
+          12062.19431616721,
+          12064.265524086568,
+          12250.734056347212
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/19-surface-on-result.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/19-surface-on-result.png.json",
+      "source_sha256": "bc5fe8108a05286e44d9f5a3fafca3de7e4efece724836b60f6207afe7ce2471",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064652.4403825,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/20-undo-surface-on.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "01991f0bf2cf9e64484bcd76c9e5d36731532d8c5094cdcae0a494675d95038d",
+        "variance": [
+          12107.550477911958,
+          12107.47988074349,
+          12290.006153034243
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 7146830,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 7078812,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/20-undo-surface-on.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/20-undo-surface-on.png.json",
+      "source_sha256": "01991f0bf2cf9e64484bcd76c9e5d36731532d8c5094cdcae0a494675d95038d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064665.8183286,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/21-undo-own-import.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "47bf656053d793381b491cb35965711b6d31d1b53cc81dac5da23fd8e54edc6b",
+        "variance": [
+          13370.888785654935,
+          13322.353424695144,
+          13397.461331454062
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 7146830,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              160,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 10224580,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              165,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/21-undo-own-import.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/21-undo-own-import.png.json",
+      "source_sha256": "47bf656053d793381b491cb35965711b6d31d1b53cc81dac5da23fd8e54edc6b",
+      "caller_attests_image_viewed": true,
+      "point": [
+        161,
+        240
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064677.0177674,
+        "window": {
+          "hwnd": 2166476,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            167,
+            101,
+            1199,
+            807
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/22-open-square.png",
+        "image_size": [
+          1032,
+          706
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "eb5f2f4e8e2df9e5310628799d8786668e7f94fca71e754fa6cef8563ce2c257",
+        "variance": [
+          5055.893760506279,
+          5143.837383000154,
+          4973.094463447019
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": {
+          "hwnd": 42403266,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            374,
+            747,
+            596,
+            760
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 2166476,
+          "enabled": true,
+          "parent": {
+            "hwnd": 144903208,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              370,
+              742,
+              616,
+              764
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 2166476,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/22-open-square.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/22-open-square.png.json",
+      "source_sha256": "eb5f2f4e8e2df9e5310628799d8786668e7f94fca71e754fa6cef8563ce2c257",
+      "caller_attests_image_viewed": true,
+      "point": [
+        260,
+        176
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064687.463332,
+        "window": {
+          "hwnd": 2166476,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            167,
+            101,
+            1199,
+            807
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/23-square-preview.png",
+        "image_size": [
+          1032,
+          706
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e90c3063a9cf60b942ace88d16cf2bcfd150b36a608d6357aa671bdf1a967eac",
+        "variance": [
+          5103.512359294705,
+          5242.4383543314825,
+          5013.1106662259235
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10289230,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              427,
+              278,
+              625,
+              328
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 7867878,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              427,
+              278,
+              630,
+              333
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": {
+          "hwnd": 42403266,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            374,
+            747,
+            596,
+            760
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 2166476,
+          "enabled": true,
+          "parent": {
+            "hwnd": 144903208,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              370,
+              742,
+              616,
+              764
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 2166476,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/23-square-preview.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/23-square-preview.png.json",
+      "source_sha256": "e90c3063a9cf60b942ace88d16cf2bcfd150b36a608d6357aa671bdf1a967eac",
+      "caller_attests_image_viewed": true,
+      "point": [
+        815,
+        616
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064698.643595,
+        "window": {
+          "hwnd": 2166476,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            167,
+            101,
+            1199,
+            807
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/24-square-Z-preview.png",
+        "image_size": [
+          1032,
+          706
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "c0908e7eb0449ad78e05be4566c750990d94e4c2f1a4bd8b43373a9f71e9e6ee",
+        "variance": [
+          5110.756821383375,
+          5265.619093165268,
+          5019.747441683995
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": {
+          "hwnd": 42403266,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            374,
+            747,
+            596,
+            760
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 2166476,
+          "enabled": true,
+          "parent": {
+            "hwnd": 144903208,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              370,
+              742,
+              616,
+              764
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 2166476,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/24-square-Z-preview.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/24-square-Z-preview.png.json",
+      "source_sha256": "c0908e7eb0449ad78e05be4566c750990d94e4c2f1a4bd8b43373a9f71e9e6ee",
+      "caller_attests_image_viewed": true,
+      "point": [
+        516,
+        652
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064710.6532073,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/25-square-import.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e7dbcb6d1502bb7a0ad8c3b16f874b84f02e7affa05cf6e41b59d54015500239",
+        "variance": [
+          11254.631889169395,
+          11263.558437151278,
+          11615.837001623724
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/26-square-fresh.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/26-square-fresh.png.json",
+      "source_sha256": "07bc9e498da3e3f4dcde2bb774fe129693475375fcf69ec3211d6da5ff4e862f",
+      "caller_attests_image_viewed": true,
+      "point": [
+        117,
+        105
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064744.5477707,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/27-view-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "69b651e980ca2a2ceb116cda40eeac9a3b975e5b387b9368081cde0cd77443f6",
+        "variance": [
+          12069.018435639788,
+          12085.046789104816,
+          12287.239376259638
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10095486,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              109,
+              218,
+              281
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 6293096,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              109,
+              223,
+              286
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/27-view-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "escape",
+      "source": "debug_output/gp08-surface-square-20261119/27-view-menu.png.json",
+      "source_sha256": "69b651e980ca2a2ceb116cda40eeac9a3b975e5b387b9368081cde0cd77443f6",
+      "caller_attests_image_viewed": true,
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064758.700293,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/28-view-escape.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b394cec0f51cc81325336bd403d163ad4d54ea625d3b16b7504907383aa42b0b",
+        "variance": [
+          12035.52530425165,
+          12036.059337277484,
+          12248.1257798099
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10226558,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              132,
+              136,
+              165
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 6227924,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              132,
+              141,
+              170
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/28-view-escape.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/28-view-escape.png.json",
+      "source_sha256": "b394cec0f51cc81325336bd403d163ad4d54ea625d3b16b7504907383aa42b0b",
+      "caller_attests_image_viewed": true,
+      "point": [
+        76,
+        104
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064771.778994,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/29-display-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "a0181dab67410777680e7521e31bb7cbb2cbe260bede572f20aea79bca92f8d8",
+        "variance": [
+          12096.238792483487,
+          12132.48764459879,
+          12314.769089791798
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6489704,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              282,
+              449
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 78383500,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              287,
+              454
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/29-display-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/29-display-menu.png.json",
+      "source_sha256": "a0181dab67410777680e7521e31bb7cbb2cbe260bede572f20aea79bca92f8d8",
+      "caller_attests_image_viewed": true,
+      "point": [
+        149,
+        132
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064784.5947638,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/30-square-wireframe.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f5fe26352c65c94f26b9a63c85ccb3a0cc889c70c056b97088a2e0a5e1dff833",
+        "variance": [
+          13677.567444361315,
+          13572.038287234966,
+          13643.611074619732
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/30-square-wireframe.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/30-square-wireframe.png.json",
+      "source_sha256": "f5fe26352c65c94f26b9a63c85ccb3a0cc889c70c056b97088a2e0a5e1dff833",
+      "caller_attests_image_viewed": true,
+      "point": [
+        32,
+        105
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064796.6894872,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/31-square-select-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f7b0135d7162566249ed3c274940463a0e06f684a860dabd41d764ba4e42d250",
+        "variance": [
+          13756.646089645701,
+          13687.396322625433,
+          13748.82252877077
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6620776,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              4,
+              109,
+              205,
+              428
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 78449036,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              4,
+              109,
+              210,
+              433
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/31-square-select-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/31-square-select-menu.png.json",
+      "source_sha256": "f7b0135d7162566249ed3c274940463a0e06f684a860dabd41d764ba4e42d250",
+      "caller_attests_image_viewed": true,
+      "point": [
+        93,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064808.1534405,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/32-square-selected8.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "c730e8cee8ccccfd12fb6e3adb2f36ae1e8555ddb1a88cdac8d4030c950fc71c",
+        "variance": [
+          13667.332114515142,
+          13574.82597985193,
+          13633.63279236876
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/32-square-selected8.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/32-square-selected8.png.json",
+      "source_sha256": "c730e8cee8ccccfd12fb6e3adb2f36ae1e8555ddb1a88cdac8d4030c950fc71c",
+      "caller_attests_image_viewed": true,
+      "point": [
+        920,
+        55
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064819.9581678,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/33-square-flycut-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "659231dbbf9f863c9694dd89b3b1c0ce99da6898a2f90cbedb01a4d40e8ab209",
+        "variance": [
+          13718.632824705568,
+          13626.945284853646,
+          13685.720818536814
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6751848,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1006,
+              112
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 78514572,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1011,
+              117
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/33-square-flycut-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/33-square-flycut-menu.png.json",
+      "source_sha256": "659231dbbf9f863c9694dd89b3b1c0ce99da6898a2f90cbedb01a4d40e8ab209",
+      "caller_attests_image_viewed": true,
+      "point": [
+        932,
+        105
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064832.3339007,
+        "window": {
+          "hwnd": 6817384,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Square hole flycut",
+          "rect": [
+            516,
+            217,
+            849,
+            510
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/34-square-form.png",
+        "image_size": [
+          333,
+          293
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+        "variance": [
+          1454.5362128115428,
+          1352.0158152575814,
+          1102.4109287791537
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/34-square-form.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/34-square-form.png.json",
+      "source_sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        286,
+        274
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064848.8390598,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/35-square-cancel.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "4956a649b85dfd7e647adfbf0d5d9314f681d498ae58a83603d2adf2e0f1e6c3",
+        "variance": [
+          13667.36565526856,
+          13574.854879875646,
+          13633.66279633228
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/35-square-cancel.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/35-square-cancel.png.json",
+      "source_sha256": "4956a649b85dfd7e647adfbf0d5d9314f681d498ae58a83603d2adf2e0f1e6c3",
+      "caller_attests_image_viewed": true,
+      "point": [
+        920,
+        55
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064861.862784,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/36-square-menu-reopen.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "547325091322f96e86a3e46295a6c89eac3119c578fb912ecf4351040dc79a4e",
+        "variance": [
+          13718.666157894706,
+          13626.97398965799,
+          13685.750634303155
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 11403330,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1006,
+              112
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 7406492,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1011,
+              117
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/36-square-menu-reopen.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/36-square-menu-reopen.png.json",
+      "source_sha256": "547325091322f96e86a3e46295a6c89eac3119c578fb912ecf4351040dc79a4e",
+      "caller_attests_image_viewed": true,
+      "point": [
+        935,
+        105
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064874.6680226,
+        "window": {
+          "hwnd": 11468866,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Square hole flycut",
+          "rect": [
+            516,
+            217,
+            849,
+            510
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/37-square-form-reopen.png",
+        "image_size": [
+          333,
+          293
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+        "variance": [
+          1454.5362128115428,
+          1352.0158152575814,
+          1102.4109287791537
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/37-square-form-reopen.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/37-square-form-reopen.png.json",
+      "source_sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        198,
+        275
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064888.018653,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/38-square-X-result.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f4bb7cf88ff20294c3d8d2a2b6d9b1d5b425db9885c7092d5e46a894603e0bfa",
+        "variance": [
+          13654.555729921147,
+          13535.71281855273,
+          13630.418948056193
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/38-square-X-result.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/38-square-X-result.png.json",
+      "source_sha256": "f4bb7cf88ff20294c3d8d2a2b6d9b1d5b425db9885c7092d5e46a894603e0bfa",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064903.5964913,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/39-square-X-undo.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "c2429c61fe7ef0da0a22859cb4767f24de893de833217cb26f2d1b50f1409f68",
+        "variance": [
+          13707.949804362794,
+          13603.087249589227,
+          13672.619558072043
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 5835212,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 78842252,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/39-square-X-undo.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/39-square-X-undo.png.json",
+      "source_sha256": "c2429c61fe7ef0da0a22859cb4767f24de893de833217cb26f2d1b50f1409f68",
+      "caller_attests_image_viewed": true,
+      "point": [
+        920,
+        55
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064920.3845394,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/40-square-Y-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "d960762eec0072004cf62d65cc15d203bf0051c1d6ade7eaaeb1d2d3a3805e79",
+        "variance": [
+          13728.20814967652,
+          13625.819294337818,
+          13695.00367507064
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10618258,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1006,
+              112
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 10748868,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              848,
+              60,
+              1011,
+              117
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/40-square-Y-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/40-square-Y-menu.png.json",
+      "source_sha256": "d960762eec0072004cf62d65cc15d203bf0051c1d6ade7eaaeb1d2d3a3805e79",
+      "caller_attests_image_viewed": true,
+      "point": [
+        935,
+        105
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064933.1625416,
+        "window": {
+          "hwnd": 10683794,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Square hole flycut",
+          "rect": [
+            516,
+            217,
+            849,
+            510
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/41-square-Y-form.png",
+        "image_size": [
+          333,
+          293
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+        "variance": [
+          1454.5362128115428,
+          1352.0158152575814,
+          1102.4109287791537
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/41-square-Y-form.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/41-square-Y-form.png.json",
+      "source_sha256": "a0096d6b9d68e71cfa33532ee196cec1c5444693d3fca5b071346246a8e5b00d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        208,
+        162
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064945.724392,
+        "window": {
+          "hwnd": 10683794,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Square hole flycut",
+          "rect": [
+            516,
+            217,
+            849,
+            510
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/42-square-Y-selected.png",
+        "image_size": [
+          333,
+          293
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e0602c65273e8815eedfb7c1e0a8819976dde09160764550ceb35ebadadbe717",
+        "variance": [
+          1345.6639002645738,
+          1281.9506964825798,
+          1074.6759111310703
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/42-square-Y-selected.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/42-square-Y-selected.png.json",
+      "source_sha256": "e0602c65273e8815eedfb7c1e0a8819976dde09160764550ceb35ebadadbe717",
+      "caller_attests_image_viewed": true,
+      "point": [
+        198,
+        275
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064957.8640256,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/43-square-Y-result.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "c5b9dee502a20a0bc705869e9d5ae8fbae7978ab89ddf56f97562b5aa1b00a26",
+        "variance": [
+          13652.98142626097,
+          13534.002444393003,
+          13628.98838264956
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/43-square-Y-result.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/43-square-Y-result.png.json",
+      "source_sha256": "c5b9dee502a20a0bc705869e9d5ae8fbae7978ab89ddf56f97562b5aa1b00a26",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064969.922623,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/44-square-Y-undo.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "3e05b5f1bd4892279a213af6af11904016376b85652201b5f8df734ad96f81a8",
+        "variance": [
+          13707.383274849695,
+          13602.14151059059,
+          13671.51403829866
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 63442174,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 7734172,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/44-square-Y-undo.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/44-square-Y-undo.png.json",
+      "source_sha256": "3e05b5f1bd4892279a213af6af11904016376b85652201b5f8df734ad96f81a8",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064984.4348366,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/45-square-import-undo.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "6f14e75dbcf0739c694028dbc53f5aad934f875503ac063edaebf6e54874c47a",
+        "variance": [
+          13329.559327649835,
+          13259.833176198086,
+          13317.092942200386
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 63442174,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              160,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 52430170,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              165,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/45-square-import-undo.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/45-square-import-undo.png.json",
+      "source_sha256": "6f14e75dbcf0739c694028dbc53f5aad934f875503ac063edaebf6e54874c47a",
+      "caller_attests_image_viewed": true,
+      "point": [
+        75,
+        105
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795064999.155679,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/46-display-restore-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "328ed9825d0e7fcd5ec36b8711a9caea423e7fd697e80321da58e2e1ac190463",
+        "variance": [
+          13455.510712597625,
+          13418.338267452888,
+          13470.54117250629
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 79301004,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              282,
+              449
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 7605858,
+            "pid": 30492,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              287,
+              454
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/46-display-restore-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp08-surface-square-20261119/46-display-restore-menu.png.json",
+      "source_sha256": "328ed9825d0e7fcd5ec36b8711a9caea423e7fd697e80321da58e2e1ac190463",
+      "caller_attests_image_viewed": true,
+      "point": [
+        143,
+        132
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795065014.029477,
+        "window": {
+          "hwnd": 8063234,
+          "pid": 30492,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp08-surface-square-20261119/47-final-empty-render.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "d0ca06dcdb0c6bbc6969e4f4fde536eeba09703355ccb0bd6a793698454d5746",
+        "variance": [
+          13303.13299094105,
+          13235.603010628858,
+          13293.639405042173
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/47-final-empty-render.png.json.action.json",
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/47-final-empty-render.png.json",
+      "source_sha256": "d0ca06dcdb0c6bbc6969e4f4fde536eeba09703355ccb0bd6a793698454d5746",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1352,
+        24
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Target appears occluded; screen capture refused"
+    },
+    {
+      "receipt": "debug_output/gp08-surface-square-20261119/51-close-modal.png.json.action.json",
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp08-surface-square-20261119/51-close-modal.png.json",
+      "source_sha256": "1d7289655f259c4a53573d5207946cefacb2ac8ba2fa9c2086981bec3555d53d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        315,
+        176
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one visible TubeKit window named 'EmpowerTubekit'; found 0"
+    }
+  ],
+  "counts": {
+    "actual_opened_pngs": 45,
+    "fallback_actions": 43,
+    "explicit_mouse_input_results": 42,
+    "escape_actions": 1,
+    "after_images": 40,
+    "sent_mouse_after_capture_failures": 3,
+    "arc_confirms": 2,
+    "verified_arc_undos": 2,
+    "square_confirms": 2,
+    "verified_square_undos": 2,
+    "square_cancels": 1,
+    "imports": 2,
+    "import_undos": 2
+  },
+  "boundaries": [
+    "Images01/02 and QA.json belong to earlier integrity recovery, not this behavior run",
+    "Image25 occluded by Explorer preview; fresh26 recovered without replay",
+    "Missing07/48/49/50/52 are capture failures, not evidence images",
+    "Native screenshot UNVERIFIED; AX/foreground and exact-app Pillow route work",
+    "DPI/DPR not measured; no visual fidelity or native-coordinate claim"
+  ],
+  "process": {
+    "agent_created": 30492,
+    "observed_exited": true,
+    "user_closed_prior": 25416,
+    "untouched_lasertubecam": 22856,
+    "final_windows": "debug_output/gp08-surface-square-20261119/FINAL-WINDOWS.json",
+    "final_processes": "debug_output/gp08-surface-square-20261119/FINAL-PROCESSES.json"
+  },
+  "next": "Proposed GP-09 Move core; GP-08 quantitative/eligibility/Clear/disk return pass retained"
+}

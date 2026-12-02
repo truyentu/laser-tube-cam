@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "id": "GP-05-CLEAR",
+  "status": "CLEAR_AND_STEPWISE_UNDO_REDO_RECORDED_BOUNDED",
+  "full_behavior": "GP-05 PARTIAL; GP-12 PARTIAL",
+  "updated_at": "2026-11-19T14:23:37.658685+00:00",
+  "sources": [
+    {
+      "path": "docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": {
+    "section": "2.3.5",
+    "physical_page": 40,
+    "printed_page": 40,
+    "text_read": true,
+    "full_image_opened": true,
+    "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.png",
+    "sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05"
+  },
+  "context": {
+    "exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "window_rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "image_size": [
+      1364,
+      726
+    ],
+    "dpi": "NOT_FRESHLY_MEASURED",
+    "fixture": "80x80/R0/t2/L200; eight12x20mm holes and two ends",
+    "target": "one planar hole2",
+    "manual_size_mm": 2,
+    "auto_modify_start": false,
+    "no_preselection_for_picks": true,
+    "clear_selection": "hole2 only; part checks OFF; Results empty",
+    "batch_parameters": "Inherited unchanged; not reopened this slice"
+  },
+  "observed": [
+    "Two manual picks create two visibly open gaps, left and bottom edges.",
+    "Esc exits placing mode while retaining both edits.",
+    "Clear menu > Clear microjoint works after exiting placing mode; no extra dialog.",
+    "One Clear removes both gaps; Undo Clear restores both in one step.",
+    "Subsequent separate Undo Manual steps remove second then first gap.",
+    "Separate Redo steps restore first, second, then Clear removes both again.",
+    "Cleanup Undo Clear/Undo second/Undo first returns own visible geometry and start marker.",
+    "Visible neighbor holes unchanged; no unselected hole carrying microjoint was tested."
+  ],
+  "states": [
+    {
+      "png": "06-hole-baseline.png",
+      "visible_gaps": 0,
+      "selected": false
+    },
+    {
+      "png": "10-first-gap.png",
+      "visible_gaps": 1,
+      "selected": false
+    },
+    {
+      "png": "12-two-gaps-mode-exit.png",
+      "visible_gaps": 2,
+      "selected": false
+    },
+    {
+      "png": "13-selected-two-gaps.png",
+      "visible_gaps": 2,
+      "selected": true
+    },
+    {
+      "png": "15-clear-result.png",
+      "visible_gaps": 0,
+      "selected": true
+    },
+    {
+      "png": "16-undo-clear.png",
+      "visible_gaps": 2,
+      "selected": true
+    },
+    {
+      "png": "17-undo-second-pick.png",
+      "visible_gaps": 1,
+      "selected": true
+    },
+    {
+      "png": "18-undo-first-pick.png",
+      "visible_gaps": 0,
+      "selected": true
+    },
+    {
+      "png": "19-redo-first-pick.png",
+      "visible_gaps": 1,
+      "selected": true
+    },
+    {
+      "png": "20-redo-second-pick.png",
+      "visible_gaps": 2,
+      "selected": true
+    },
+    {
+      "png": "21-redo-clear.png",
+      "visible_gaps": 0,
+      "selected": true
+    },
+    {
+      "png": "22-cleared-unselected.png",
+      "visible_gaps": 0,
+      "selected": false
+    },
+    {
+      "png": "23-restore-undo-clear-unselected.png",
+      "visible_gaps": 2,
+      "selected": false
+    },
+    {
+      "png": "24-restore-undo-second-pick.png",
+      "visible_gaps": 1,
+      "selected": false
+    },
+    {
+      "png": "25-restore-undo-first-pick.png",
+      "visible_gaps": 0,
+      "selected": false
+    }
+  ],
+  "images": [
+    {
+      "path": "debug_output/gp05-clear-20261119/01-entry.png",
+      "sha256": "6357d057dc3af91cae4ad9e08d0186522befabd80cb3e54ca660d318fbaecf55",
+      "opened_this_continuation": true,
+      "capture_origin": "inherited baseline",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/01-entry.png.json",
+        "sha256": "4af0ed16fdf7e12446aeeab90b6b505dbc8b9318edfd7a914382e10b313c868c"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/02-resume.png",
+      "sha256": "c2bb42dfe6f5175362bd6596190f96b34763a4cfdbb74e5d56f7e8c743ee3c13",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/02-resume.png.json",
+        "sha256": "d97c702660637a444c24f7d5c5bd12e98c2317776d20bbd5b6cf108850c1acb2"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/03-zoom.png",
+      "sha256": "3960591af959b02128c3d18ef09905ce6f08063ed4798691099fb3f350cd3ee0",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/03-zoom.png.json",
+        "sha256": "da52c6cb0516bf56dfc4347f6faa5539e65f7ec5d19b9202b6c66a6815e018fd"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/04-close-baseline.png",
+      "sha256": "81247879b08f56c6085e4e8e773908c0edf3fed62e02f9ac965e4192becaa067",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/04-close-baseline.png.json",
+        "sha256": "b25229303d067342ff221d9851dad92327e045affb00aa3dfb3d9dbc7bd9cfad"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/05-zoom.png",
+      "sha256": "a5b5de503f30a00b0f2477ca5e88126494828ea918a007e53ac142712933033c",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/05-zoom.png.json",
+        "sha256": "87ad96e108407878a9de03bae3af27355565bc6d7926458feb3dfd63717547b6"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/06-hole-baseline.png",
+      "sha256": "335b85b914d728b9012029e9d71ac874db6c9dcb1931dd8ab5d6bad8f3a96049",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/06-hole-baseline.png.json",
+        "sha256": "cd367bf2ade6f2134bb293369c1a0bc5dd279f4c4eb179f5bc7be7dbd531ab11"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/08-manual-dialog-recovered.png",
+      "sha256": "49bac77a3885ded87eb85f330785618436b5e5697e4ca8890243abe6c50e039b",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/08-manual-dialog-recovered.png.json",
+        "sha256": "fcb06b4f610fcbd3450d6d861b55e6abd73a16f234ee7981663b977214d10ffc"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/09-manual-mode.png",
+      "sha256": "042002fe91e407e5640fdb83bc5a093ce410b4398868392d7f75eb2fde75debd",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/09-manual-mode.png.json",
+        "sha256": "af45bae015fb7774ed53068adf60318dc9e39e9e1b4d3c76056514fbe9fd160f"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/10-first-gap.png",
+      "sha256": "c2a2fa6ec4af10c71d520bb0d829e2aa016a8b6c2b4a6d224d4a9b75eb46532f",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/10-first-gap.png.json",
+        "sha256": "b707639df598405acca909522fe3453033738fd1e21d72aee47a62690a05ad56"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/11-second-gap.png",
+      "sha256": "eb0c4526b438b08de8b332e18f9780f24ebaacb9e541ea3d4a743bead9f5b6ae",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/11-second-gap.png.json",
+        "sha256": "d27dd44fd3cd6e1f0da6e20791e70b0182905db4ddad2ecc6ff6499b60a82271"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/12-two-gaps-mode-exit.png",
+      "sha256": "de8e44addcdd8d7d9759ce6651c540c012cf80abe89a8a9fdf98508a1a7a48a5",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/12-two-gaps-mode-exit.png.json",
+        "sha256": "b79aafc815d742823ea664a87ed20dbca91e1cfaf529223178a0ffdb54fa07fe"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/13-selected-two-gaps.png",
+      "sha256": "cc38804cb356b007370d53ea2e6942ef17cb9101af342383bd0af62be190845c",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/13-selected-two-gaps.png.json",
+        "sha256": "0a9f0929163409ec2a77be1d403296d0bae1f63c80c17336ed8f00653c59d36e"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/14-clear-menu.png",
+      "sha256": "210f515e994b11109b78db5ac387592aa2aaef56cae7bb49d61003dd11c95e72",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/14-clear-menu.png.json",
+        "sha256": "81c5e7b0ecbefed42e5c3c312747073e52b3282d77eff9d80a3edb2c4698424b"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/15-clear-result.png",
+      "sha256": "eff09ac14c66f459877f9da0dde92a7df664d139d728beb1bc54256b8e5cf175",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/15-clear-result.png.json",
+        "sha256": "219f0c7a7405d1dc1124aa6dc2180641c736d3cf704a205e35a9054eed34b9e2"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/16-undo-clear.png",
+      "sha256": "67ea15b18bbf5e6f4bcdd6f8ac2f241073f0474ddec193f0c1e6f8796b253032",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/16-undo-clear.png.json",
+        "sha256": "36c2fd5b19bffa90529084c12215d8bb1ccd538043dc0cd79feaadaf6e59c98a"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/17-undo-second-pick.png",
+      "sha256": "5798a63a5db9ec12abc71fc9696d55b72275d0263fab8617212795686c531a6a",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/17-undo-second-pick.png.json",
+        "sha256": "5e3edbce02d34b9024c0f7dcb07260bddb303d993deb4ae78648e4049df1342a"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/18-undo-first-pick.png",
+      "sha256": "ce1b50b378ea7ec834e3ddfb89ee22fa61056f27ac4827123b8fdbd694f0cdbf",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/18-undo-first-pick.png.json",
+        "sha256": "a659d780949f8afe112d64c45b151ed1a5b138bce1b8c69b143af8d78253bce6"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/19-redo-first-pick.png",
+      "sha256": "6c4062c4f37b30fd27c2ea526a22c5bc89089958012042459e5424f9b1865271",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/19-redo-first-pick.png.json",
+        "sha256": "5462768af7e05cd481eae25e2507458f5ef8d1cb5c8013efeb8e585c403c2336"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/20-redo-second-pick.png",
+      "sha256": "868e5c5aec0a34ce822eb826faa74c430a835eb6fbb75fbba6043c44729a0af0",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/20-redo-second-pick.png.json",
+        "sha256": "1019026e5819455fa9ce22315c9cc74061e84f80785fcc0c763825c7d944d841"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/21-redo-clear.png",
+      "sha256": "0b3e8f58ef59b0f2d2c94077e2c2b6bc52a4e20b8cccdc2d6e86cdb2f85e0f06",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/21-redo-clear.png.json",
+        "sha256": "cb36a5c7934381c7e849c0b0ef49ea0998e21b4b03ffc656284e9d004413ef50"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/22-cleared-unselected.png",
+      "sha256": "91999080db269178ae8abe29671a6f808d465d771d6e12c7e96b7c5b568c5c3d",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/22-cleared-unselected.png.json",
+        "sha256": "c088cf2c3aed8e2f20b3cddaf70efefa7ed4f5db462a7214f545aeac1ea9d2c7"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/23-restore-undo-clear-unselected.png",
+      "sha256": "91d32171e342fabd953f8faafe5dd83c322ab162bf913b046be70fce3d866693",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/23-restore-undo-clear-unselected.png.json",
+        "sha256": "5fb047ea2c6b2da9cc046d3c86052c64a5ec06d81e730b43ac412a49a0f8b90e"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/24-restore-undo-second-pick.png",
+      "sha256": "9724440b3dd215e2d18597f7f7c2986474833e313992caea693762de2cf421f8",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/24-restore-undo-second-pick.png.json",
+        "sha256": "7af123d71a6644811310b1cf1ddbb193bd9ce35fb3667d195615cc6f6d96b83a"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/25-restore-undo-first-pick.png",
+      "sha256": "8e6f01687ca0df39baff13932941b022eb21f2d9a02fc6d79a58aa36e5e35fe0",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/25-restore-undo-first-pick.png.json",
+        "sha256": "bb42f35b2a7399a9e3f16ae2bff34412c0f6edbfc06383d4a3fd8e49adab817d"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/26-zoom-out.png",
+      "sha256": "330321ad0b94e4ad70ed30a7715579bce4648e2acba471b1bf77ed229b8aebba",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/26-zoom-out.png.json",
+        "sha256": "a989a487fc4d8243636caed34d97c2738e61153defaf6a8242e8d6b33e63feab"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/27-final-whole-part.png",
+      "sha256": "a12147fe665a4ee6bd0e120beb1c845ebb4182fe032200505c3e57091be548ad",
+      "opened_this_continuation": true,
+      "capture_origin": "new capture",
+      "sidecar": {
+        "path": "debug_output/gp05-clear-20261119/27-final-whole-part.png.json",
+        "sha256": "305b4353ef9d263266da2720e3be9dd9d79406953e02c85e5c64ed653668ef02"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/gp05-clear-20261119/06-hole-baseline.png.json.action.json",
+      "sha256": "a06fbe6e520c8ebd7df28d3e08aec7100059c0d9d3d96fcbd0bad75c08e185fc"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/08-manual-dialog-recovered.png.json.action.json",
+      "sha256": "722fc32e9a4403416dfe85c9c059a2f78b691bdd34d809318e507129d9b78a9d"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/09-manual-mode.png.json.action.json",
+      "sha256": "e6a2400c6a6aa28ed7e22f251afff43639f74fad5be776ed302d434f64b7ac6c"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/10-first-gap.png.json.action.json",
+      "sha256": "e99880f9fc801bdc8859ba11e9fa16296224f2503e2677516de56fe187ce9122"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/11-second-gap.png.json.action.json",
+      "sha256": "ace60596cbd847c427d31068cb10a6fda5869adca636fcbaee3147d1c34adcd8"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/12-two-gaps-mode-exit.png.json.action.json",
+      "sha256": "0b2534226cb35449e44bf12ef2e658982683f7f3630c76fdf5afecdc1b1f574f"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/13-selected-two-gaps.png.json.action.json",
+      "sha256": "2d39b9ce6e066f53434f4e30c1399957b70137fdd2cd82aa40328daf3fe66a90"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/14-clear-menu.png.json.action.json",
+      "sha256": "04272668921c608443649bf6638f8533ba55fc947433610d7a254394d055d18f"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/15-clear-result.png.json.action.json",
+      "sha256": "79c964cce49471b88fe65d28e7204f31aede87ea4afe4944980131609485f8e4"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/16-undo-clear.png.json.action.json",
+      "sha256": "37f70730953cb1bc05c0f88ec10ffe4b05defdafc5808961cc55bbae93aab964"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/17-undo-second-pick.png.json.action.json",
+      "sha256": "77e2a35c4b770d41c026fc567639a23217aaed551713a4dbf3d63cff4e9eec0c"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/18-undo-first-pick.png.json.action.json",
+      "sha256": "b190183327b711516cbe55d5aeba77012db2c8b8fce97a83c7c02e3e7225916e"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/19-redo-first-pick.png.json.action.json",
+      "sha256": "643e97a23d7f8bd864d94cd327862ab60e51f22583b5816fff74fefd7acf9eb9"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/20-redo-second-pick.png.json.action.json",
+      "sha256": "47535ada0f414919df744f5f81666c535e160de2b8cd697082299594eb3b103a"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/21-redo-clear.png.json.action.json",
+      "sha256": "6a368cab8849c8f8b928cbb5d749764a65cbce290f37b730820a761549946d51"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/22-cleared-unselected.png.json.action.json",
+      "sha256": "1039b059b43cfd8676170132d2274a9587afddfba24d43dbfdd3d9f9e5195daa"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/23-restore-undo-clear-unselected.png.json.action.json",
+      "sha256": "6e43dab6058aab1d674bb4ca8d0f9f0bb3035760736008c5e3403cdce44e20c5"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/24-restore-undo-second-pick.png.json.action.json",
+      "sha256": "b086417c543aeee03503d81d3cf9f72e4b9b46e91c5e331478dee5bcd459e009"
+    }
+  ],
+  "transport": {
+    "fallback": "Existing exact-app guarded Pillow/Win32 helper unchanged",
+    "successful_with_after_image": 17,
+    "sent_after_capture_failed": 1,
+    "failed_after_capture": "06 click opened actual Set microjoint size; requested after-title Microjoint was wrong; fresh inventory/activation/AX + capture08 recovered without replay.",
+    "pre_input_refusals": 0,
+    "replayed_input": 0,
+    "native_scroll_actions": 6,
+    "native_capture": "UNVERIFIED inherited; no new attempts/reset",
+    "native_accessibility": "Fresh entry/final log; entry is exact prefix;12-line delta corroborates screenshots",
+    "helper_or_security_changed": false
+  },
+  "logs": [
+    {
+      "path": "debug_output/gp05-clear-20261119/ENTRY-LOG.txt",
+      "sha256": "f3971ade081df8c4492cabe50394a8db69ffbddb9be7bddc5af47db7e89520c9"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/FINAL-LOG.txt",
+      "sha256": "aaf4ebbf8fd0f12aa8144a630f668052259541af58b4ba301e93b4e1019fba40"
+    },
+    {
+      "path": "debug_output/gp05-clear-20261119/LOG-DELTA.txt",
+      "sha256": "915a286017a189f6d36260dc87e7f6c85ca1bc77c32b52a4b158ff555f19b3eb"
+    }
+  ],
+  "raster_check": {
+    "baseline": "debug_output/gp05-clear-20261119/06-hole-baseline.png",
+    "restored": "debug_output/gp05-clear-20261119/25-restore-undo-first-pick.png",
+    "roi": [
+      815,
+      144,
+      927,
+      324
+    ],
+    "predicate": "G>180,R<80,B<80",
+    "changed_mask_pixels": 0,
+    "scope": "Same-frame green contour pixels only; not geometry/metadata/NC equivalence"
+  },
+  "open": [
+    "Clear preserves an independent process on same graphic",
+    "Unselected graphic carrying microjoints; mixed/multiselect/part/checked/nest/source sharing",
+    "Empty/no-process/repeated Clear/no-op and history",
+    "Batch-created/other-face/end/pseudo microjoint Clear",
+    "Exact 3D/NC representation, first-slot geometry, cache and disk persistence",
+    "Prior end10 start-marker rollback discrepancy; untouched this slice"
+  ],
+  "process_hygiene": {
+    "created": [],
+    "closed": [],
+    "retained": [
+      {
+        "pid": 23776,
+        "reason": "User instance/fixture retained for next behavior survey"
+      },
+      {
+        "pid": 22856,
+        "reason": "Preexisting LaserTubeCam R51 untouched"
+      }
+    ]
+  },
+  "no_save_export_import_or_product_changes": true,
+  "production_tests": "NOT_RUN",
+  "approval_changed": false,
+  "next_proposed": "GP-05 Clear selection scope: two holes carrying microjoints; Clear one and inspect unselected control, then Undo."
+}

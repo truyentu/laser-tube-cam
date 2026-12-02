@@ -1,0 +1,22 @@
+body{width:1366px;height:768px;min-width:1366px;min-height:768px;overflow:hidden}
+#shell{position:absolute;inset:0;width:1366px;height:768px;pointer-events:none}
+#shade{position:absolute;inset:0;background:#0001}
+#export-dialog,#destination{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:620px;height:400px;background:#efefef;border:1px solid #8295a9;box-shadow:2px 4px 16px #0005;font:12px "Segoe UI",Arial,sans-serif;color:#173d65}
+#export-dialog.preview{width:820px;height:488px}
+#export-dialog.form-error{height:456px;margin:0;padding:0;border-left:1px solid #8295a9;font-size:12px;color:#173d65}
+.heading{height:64px;padding:7px 10px;border-bottom:1px solid #aaa;display:flex;flex-direction:column;gap:5px}
+.heading strong{font-size:14px;color:#222}.heading span{font-size:11px}
+#form{height:256px;padding:14px;position:relative}
+.scope-row{display:flex;align-items:center;justify-content:space-between;height:31px;font-size:11px}
+select{height:24px;width:160px;background:#fff;color:#173d65;border:1px solid #aaa;font-size:11px}
+.filename-label{display:block;font-size:11px;margin:19px 0 5px}
+#filename{display:block;width:590px;height:31px;background:#fff;border:1px solid #aaa;padding:5px 7px;font-size:11px;color:#173d65}
+.info{position:absolute;left:14px;top:136px;width:590px;height:106px;background:#fff;border:1px solid #bbb;padding:12px;font-size:11px;line-height:20px}
+.dialog-footer{position:absolute;bottom:0;width:100%}#footnote{margin-right:auto;color:#777;font-size:10px}
+#preview-body{height:344px;padding:14px}#summary{height:316px;margin:0;overflow:auto;white-space:pre-wrap;border:1px solid #bbb;background:white;padding:12px;font:11px/1.65 "Segoe UI",Arial,sans-serif;color:#173d65}
+#preview-body.has-status #summary{height:254px}
+.error{margin:12px 0 0;min-height:48px;padding:7px 10px;background:#ffebe3;color:#a43f21;border-left:3px solid #cf653b;font-size:11px;line-height:16px}
+#form-error{position:absolute;left:14px;right:14px;top:348px;margin:0}
+#receipt{margin-top:12px;min-height:48px;padding:7px 10px;border-left:3px solid #509563;background:#e8f4e9;color:#225e30;font-size:11px;line-height:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+#write:disabled,#confirm:disabled,#cancel:disabled{color:#929292;border-color:#c4c4c4;background:#eee;cursor:default}
+#destination{width:620px;height:320px;z-index:4}.destination-body{padding:14px;font-size:12px;line-height:1.6}.destination-body label{display:block}.destination-body input{width:100%;height:31px;padding:5px;border:1px solid #aaa;font-size:12px}

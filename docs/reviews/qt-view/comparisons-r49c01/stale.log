@@ -1,0 +1,152 @@
+{
+  "started_at": "2026-11-15T07:44:11.582122+00:00",
+  "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r49.exe",
+  "sha256": "81bb685ef485e0d629da849c99c1c98d65bba47dd3ce478567330538f239adba",
+  "client": [
+    1366,
+    768
+  ],
+  "DPR": 1,
+  "state": "vw-stale",
+  "scene": "occt",
+  "solverRun": false,
+  "fileImported": false,
+  "fileSaved": false,
+  "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+  "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+  "pid": 16940,
+  "exit_code": 0,
+  "completed_at": "2026-11-15T07:44:21.077086+00:00",
+  "viewDiagnostic": {
+    "actions": [
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-rendering"
+      },
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-serial"
+      },
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-starts"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-normals"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-processing"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-travel"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-section"
+      },
+      {
+        "checked": true,
+        "enabled": true,
+        "id": "display-axes"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-unclosed"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-lead"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "display-layout"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-adapt"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-theme"
+      },
+      {
+        "checked": false,
+        "enabled": true,
+        "id": "display-language"
+      },
+      {
+        "checked": false,
+        "enabled": false,
+        "id": "tool-measure"
+      }
+    ],
+    "beforeViewProjectSha256": "cd029804cc347f977af6786148e71f1299b55bcf41528eaf7081ec4537cd5da8",
+    "cam": {
+      "camera": {
+        "center": [
+          105.0322808260608,
+          -145.9677191739392,
+          -40.9354383478784
+        ],
+        "eye": [
+          -50.92212354514356,
+          -301.92212354514356,
+          115.01896602332596
+        ],
+        "scale": 952.2786465896206,
+        "up": [
+          0.408248290463863,
+          0.408248290463863,
+          0.816496580927726
+        ]
+      },
+      "partId": "",
+      "pickableContourCount": 0,
+      "placedPathCount": 0,
+      "rawWireCount": 0,
+      "resultBodies": [],
+      "serials": [],
+      "starts": [],
+      "wireCount": 0,
+      "wires": []
+    },
+    "contentRevision": 7,
+    "contours": 0,
+    "dirty": true,
+    "fixture": "Actual Circle, manual stock/two placements; transform once",
+    "nativeParity": "UNVERIFIED",
+    "physicalResultCam": "REQUIRES_CURRENT_SOURCE_CACHES",
+    "projectSha256": "cd029804cc347f977af6786148e71f1299b55bcf41528eaf7081ec4537cd5da8",
+    "pseudoRefs": [],
+    "recordedAt": "2026-11-15T07:44:17.913Z",
+    "selected": [],
+    "selectionScope": "Review unavailable",
+    "state": "vw-stale",
+    "success": true,
+    "transport": "app-owned actual Qt/controller diagnostic",
+    "view": {
+      "available": false,
+      "context": "1/7/1/part-1/manual-part-1-1",
+      "measuring": false,
+      "overlayCount": 0,
+      "sectionEdgeCount": 0,
+      "travelLinkCount": 0
+    }
+  },
+  "fixtureContext": "Actual Circle/controller/Craft/OCCT; known model-mm Measure points injected for visual state only. Real picking is tested separately."
+}

@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-10",
+  "source_exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+  "manual": {
+    "path": "docs/raytools/TubeKit.pdf",
+    "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8",
+    "physical_pages": [
+      71,
+      72,
+      77
+    ],
+    "printed_labels": [
+      71,
+      72,
+      77
+    ],
+    "images_viewed": true
+  },
+  "images": [
+    {
+      "file": "01-ready.png",
+      "sha256": "5DF42DF9D1023514BE70CF79EF1BAD031665BF01A545DCB650401F49520F3817",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276464.560524,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "02-sort-menu.png",
+      "sha256": "74949A1D5A585E50EB3B6AC1387BB0272F077EA266C5B2E9B293078AFADEDDFD",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276475.8700733,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "03-strategies.png",
+      "sha256": "D4EE0F2384493E9A744A9CFA969F0031089B82FC86F78CD8EEAF3B65CB534036",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276488.1828747,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "04-sort-y-result.png",
+      "sha256": "E29E8FCB29D2BE7BF7707A4D3A48A58683F56E498D55B9A3EAAB1814218A12DC",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276500.1541529,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "05-sort-ribbon.png",
+      "sha256": "0B52D6D2261BF5D556103001FBAD0D3CB7EB0884F46DD9D02AD5F1D88BB0031B",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276513.020989,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "06-strategies-face.png",
+      "sha256": "07631510A4F20434680EFE70B01141842ADA45129AC1CB4E04BD85DA4B59A73A",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276524.3332925,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "08-face-dialog.png",
+      "sha256": "1458AB34714AD4109CAEB486F65179139D1104E1222E7577A15E9FCF2078FF30",
+      "width": 263,
+      "height": 234,
+      "captured_at": 1794276553.6753693,
+      "window": {
+        "hwnd": 6227976,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set sort by face",
+        "rect": [
+          551,
+          247,
+          814,
+          481
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "09-face-confirmed.png",
+      "sha256": "22BD086A8C432E741159BC59A7B60112AB0B91BCA793F0DB41130393A6C70928",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276568.642967,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "10-ready-manual.png",
+      "sha256": "C999E0C38D4542F9858B72179DEA661A8B95EAF7DB7A8ABD2F46DA564F909E9D",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276612.707114,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "11-sort-ribbon.png",
+      "sha256": "80D99703991759796AACA074D5B7BB151880428807EA1FC642DF6473ECCE611A",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276623.707045,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "12-strategies-manual.png",
+      "sha256": "BD53065FD7698C02E31AC84103FFC69CDA4ED8E619B5E184D72935415D40D36D",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276635.4044774,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "13-manual-start.png",
+      "sha256": "63BACA7F37227E53A1E83C116D2DBCCC565AAF3332BE2BC6B328782F2B0C2747",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276648.497462,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "14-manual-picked.png",
+      "sha256": "78D8645C47BFC299C3F58589F6F02113B167AD0A48EC0248FF5EF797F929E667",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276663.5849,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "15-manual-finished.png",
+      "sha256": "F4ED3F5FE2EBE5468841930BB5BABA81D6B2DA29386BD4868AC6E5DDC5A6677B",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276694.878252,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "16-manual-before-finish.png",
+      "sha256": "AEA0BB0BFDF14EF1E874F866F16CBC8FD6004E210397A917D6DAD92FBEB96ED9",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276748.210958,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "17-manual-right-finished.png",
+      "sha256": "849C528029FEF4C53FB0A40F71B6202327814EEDDD2CAC4B60202279858B34AF",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276761.0088067,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "18-manual-end-sort.png",
+      "sha256": "B22D4EE7C12ED57C9995079FB21A870943081CFE72BEBABCD1DE368A570062AF",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276773.4568613,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "19-clear-contours.png",
+      "sha256": "25A67E5FA627C294990420CCE6E919B1546529153EDF2E937C9B4712C08EC99E",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276789.17686,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "20-sim-ribbon.png",
+      "sha256": "4F4CE74BD3A07A47A3327FEA77F77AE9B26B44B2A8CD170E2B0D465954EAF596",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276801.703664,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "21-simulation-all.png",
+      "sha256": "ACDEE5260BDFBF3DEC75721C94BFD10337C58C2585A7EA20F7FA2DE96BFC3D3E",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276814.063201,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "22-simulation-controls.png",
+      "sha256": "01A6A4554CBA85C8BE5F260734C58498E6BA8A54BFF0628F5DD6D2E22764456D",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276826.7521904,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "23-speed-forward.png",
+      "sha256": "D51B810C7237119791765211DDACDD8B0AC2A41FFE3953EB3FD82CE4313F05C6",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276839.038087,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "24-seek-back.png",
+      "sha256": "05BFEC974C6E667B476212EA6AF1008E37CE4BA3ECFD8A8F7A34189205DF29E7",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276851.5855873,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "25-simulation-stopped.png",
+      "sha256": "51D04C057F11450C30A3CA5954BF84806B029BE4D1DE8FC676CCFD7BBC278AFA",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276863.9410217,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "26-contour-selected.png",
+      "sha256": "76C160F62A55AF116A03629D2C083A44E2402C81BFD41E4CAA6035180A2FE668",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276876.7025762,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "27-selected-ribbon.png",
+      "sha256": "7D03BD858065F233C6F370E2626E1B267679386D1EBE78374C18D9B34A1EC691",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276892.0395694,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "28-selected-simulation.png",
+      "sha256": "24FA86BD7641422ADDD1441D497F088671B3BD39DF4C7C3AFB5C8D40C5936180",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276904.3647518,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    },
+    {
+      "file": "29-selected-progress.png",
+      "sha256": "98D458A1D62ABE28A62EEB7578B1569B5245B6E1A21987F999310546240FACF0",
+      "width": 1382,
+      "height": 744,
+      "captured_at": 1794276918.331777,
+      "window": {
+        "hwnd": 263684,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "viewed": true,
+      "view_method": "Actually opened each native PNG using view_image during B05 source study on 2026-11-10."
+    }
+  ],
+  "observed": [
+    "Fresh main image01: retained CircleD100/t2/L100, demand3. Locked row:1part/6000/5900/1.667%; current unlocked row:2parts/6000/5798/3.367%. Four numbered contours, two middle end contours nearly coincident.",
+    "Compact Sort ribbon expands to Sort/Simulate/arrows/slider. Strategy dropdown shows Sort along Y Axis, Sort by face, Manual sort. Y command logs Sort along Y Axis (04). No established change from already natural order.",
+    "Face opens titled Set sort by face, Fractional length100mm, Confirm/Cancel (08). Confirm closes/logs Sort by face (09), retains demand/result metrics. Initial after-title capture used wrong expected title; input was sent once and dialog was recovered by fresh list/capture. No replay.",
+    "Manual start13 removes solid rendering and disables editing; contours initially white. Click14 changes colors and numbering. Geometry/cardinality of a full custom sequence was not established.",
+    "Native Computer Use indexed right-click failed before observed mutation;15/16 remain in manual mode. Guarded fallback right-click17 opens Back / checked Set starting point / End sort / Zoom. End sort18 restores solid rendering/editing and logs Command: End manual sort. Filename17 is not proof of finish:18 establishes it.",
+    "Blank viewport click19 clears selection and refreshes part group header to un-nested0. All/current Simulation21 shows virtual red head at front contour;22 shows progress/head further along, Stop simulation and disabled editing.",
+    "Single-forward speed button23 accepted, but no multiplier label/timing verification. Slider click-back24 moves thumb back and head returns toward first contour. Stop25 removes head and re-enables editing; counts/metrics preserved.",
+    "Contour4 selection26 has purple number and dotted boundary. Selected Simulation28 begins at that far contour while earlier contours remain green. Later29 returns to editing with selection retained after short playback; full trajectory/time isolation was not audited."
+  ],
+  "manual_facts": [
+    "PDF71-72: Y is tube extension direction, increasing from start toward other end; equal-Y starts sorted clockwise, spring-like ordering.",
+    "PDF72: Face grouping applies within specified tube-length segments, Y/clockwise within each face; face changes optimize travel in an S shape. This is documentation, not an implemented target optimizer.",
+    "PDF72: Manual mode disables rendering, unpicked contours gray, picked green; right-click ends. Current app additionally exposes End sort in its context menu.",
+    "PDF77: no selection simulates all current part/result; selection restricts contours. Arrows adjust speed while playing and static order when stopped; draggable progress and Stop. Static reorder and special-profile interference deferred."
+  ],
+  "open": [
+    "Manual edition/build match UNKNOWN. The retained source session was previously identified as 2.0.0.53437; About was not rechecked.",
+    "Y and Face100mm commands were observed in the log on a simple Circle result. Geometric Y/clockwise correctness, face grouping/S-shaped travel, multi-profile behavior and arbitrary contour optimization remain OPEN. Target auto sorting uses natural fixture IDs only.",
+    "Native Manual mode, contour color/number changes and right-click → End sort were observed. Full custom order, Back, Set starting point and native cancellation semantics remain OPEN. Explicit target Finish/Cancel, duplicate suppression and appending remaining natural IDs are PROPOSED.",
+    "All/current and selected-contour4 simulation, moving virtual head, disabled editing, speed-button input, seek-back response and Stop were observed. Exact speed multipliers/timing, slider drag, full selected path isolation and arbitrary CAD trajectories remain OPEN. Target1/2/4× and timer/marker are schematic proposals.",
+    "Native Stop restored editing and retained demand/result metrics. A later controls capture showed progress at the left. Target retains stopped percentage; this is a deliberate PROPOSED difference. Static target seek shows an ordinal marker only, not computed geometry.",
+    "Positive finite face-segment validation, stale blocking and manual/playback edit locks are target proposals. Native numeric editing/errors and broad input limits were not tested.",
+    "No Qt/CAM implementation, solver, path/time/collision/interference acceptance, disk persistence, machine connection or machine operation. B06 remains separate pending scope. B04 approved baseline remains immutable.",
+    "Native Computer Use coordinate/right-click failed with coordinate input geometry unavailable. Authorized TubeKit-only Win32/Pillow fallback supports guarded right-click;16 pure helper tests PASS. This does not repair native capture."
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "survey_id": "GP-07-REVERSE-20261119",
+  "status": "DIRECT_AND_BATCH_CORES_RECORDED_BOUNDED",
+  "full_behavior": "PARTIAL",
+  "images": [
+    {
+      "image": "debug_output/gp07-reverse-20261119/01-baseline.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/01-baseline.png.json",
+      "sha256": "229659ac608aac5a6b55c6abd578c9a914cc36cead8feca9e453ffa7c0db7f01",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/02-add.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/02-add.png.json",
+      "sha256": "55feb17c5c030a8adf357057627abc472aa6b4d12e4698ea0a39c55567bd8d92",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/03-open.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/03-open.png.json",
+      "sha256": "b03e3854bb94e25aef201d72a2e7098b0e7ad62088f0a06413e8083997e42b45",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/04-file.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/04-file.png.json",
+      "sha256": "28f38e06d62f53df6b96ae4d4954093f7b98bf3ce52d502934839f8ee8691c08",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/05-Z.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/05-Z.png.json",
+      "sha256": "61c949b081ab45a823895ece9943a915d002c3a27ddf952fece8fff61a42e249",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/06-Z-correct.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/06-Z-correct.png.json",
+      "sha256": "6eaeb42ca1b990288e607620ee7d2788c5da468bc97aa59ab8103ff8b37df52f",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/07-import.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/07-import.png.json",
+      "sha256": "ba7f8e82c7ef5269a49a6ef421758b995919a9cc009e45b80f7e1103af64808c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/08-view-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/08-view-menu.png.json",
+      "sha256": "dee8f4f360cbb80ad3c26b2ef1bffc67d52066c1bccb8b22cd8b6af96eba9083",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/09-flat.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/09-flat.png.json",
+      "sha256": "4f604bd5f75208cfb3b2a67271119debaf7bfae4efa2504ea3c3e9dd17b3d0f1",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/10-display.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/10-display.png.json",
+      "sha256": "29ba15554593143d287e6dd6db2a7b80e299cc1737ff26cdc49b45a38fff8a31",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/11-paths.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/11-paths.png.json",
+      "sha256": "0e404e2681df78c5aeae1e4ec66bc6bfcc5b0a1209b603e18e2564324d50a8fd",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/12-H120-selected.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/12-H120-selected.png.json",
+      "sha256": "c2910e4b33596d2085f61f7a73223a59fb0f286dc6a5690513e04e29417ead87",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/13-reverse1.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/13-reverse1.png.json",
+      "sha256": "b00800975d585de08007faf912a4464dded33913b3b5f65dd833d48193136959",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/14-reverse2.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/14-reverse2.png.json",
+      "sha256": "00e2b8ccd490fbae4ed70e6e8b7d20d8ff887d292fa3a10c63c62295d789071b",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/15-undo2.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/15-undo2.png.json",
+      "sha256": "269b23ce5a73e7f5b71eea33b5eed13ffd0113ecc9932ca7ad7d5a83a4fe215c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/16-undo1.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/16-undo1.png.json",
+      "sha256": "c35a9ec6b2e3d3a2197978eeea7fc7aace09e356f34966bfbbe7160bc9258aff",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/18-reobserve.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/18-reobserve.png.json",
+      "sha256": "e5497de26883835a0ea2979744ef733478e690fbe8a6ef971d54b1abb9c9d26f",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/19-batch-ccw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/19-batch-ccw.png.json",
+      "sha256": "e9ceeb94f20b892162ad1b0dbd5c950e2960b2cdd90ebf8b3c741b3c9d3202e5",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/20-repeat-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/20-repeat-menu.png.json",
+      "sha256": "4c582bda832000671ff8702dce7712043e251cfca3075f352c6afe3471719959",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/21-ccw-repeat.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/21-ccw-repeat.png.json",
+      "sha256": "1b263662a3bead6b7683a53a32fa640ed33e77d1318574c1033dc987b5323ba9",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/22-undo-ccw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/22-undo-ccw.png.json",
+      "sha256": "6d0f01089db9239c92c6951640093f587b2ef946fcf85d5be516bc250e9196eb",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/23-redo-ccw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/23-redo-ccw.png.json",
+      "sha256": "06bb88b2e8a8563399be687cc9667761f8c8d30ac815c23d50c732c7fa5530cf",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/24-cw-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/24-cw-menu.png.json",
+      "sha256": "cca63d19796b2c834714cfc2e028dde9a82b0ae13ef9935ed288f7459f546bbe",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/25-batch-cw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/25-batch-cw.png.json",
+      "sha256": "89d4089257afdaef64700689cf4b9c2c6a20d4184a0e3db4632c034e0dc348db",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/26-no-selection.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/26-no-selection.png.json",
+      "sha256": "df0debdf42be246102e1ddd77c2fd49223754d42460a80c468c5d255f142bb08",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/27-reverse-empty.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/27-reverse-empty.png.json",
+      "sha256": "ee6d19bb577f1dbdbde60223afd8d8cfa5ebbf3fea68ec18c5bd7e0508cd1857",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/28-empty-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/28-empty-menu.png.json",
+      "sha256": "540f2e38afccae1799b17d0ab27544c023c4ee71bc4ff0dc355fadb6cd515115",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/29-ccw-empty.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/29-ccw-empty.png.json",
+      "sha256": "792f37ce578d874ba048ee2635807fd9e60410a2108b9225e09ffe7f6cfdb245",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/30-scratch-checked.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/30-scratch-checked.png.json",
+      "sha256": "668a4ac18cd05f9edd365047167290481072ca6fdc5277ebf35c4935ab5ed495",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/31-checked-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/31-checked-menu.png.json",
+      "sha256": "27c55263cbe100d2e3eca5c0236dc4d2e45e7b8334c65b58a6c2e4b22659fb93",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/32-checked-ccw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/32-checked-ccw.png.json",
+      "sha256": "8142b8eaf737498bbc51e3d1e1a88ac6a007cc356f39045f3dc1c1cbf3b7cf5c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/33-unchecked.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/33-unchecked.png.json",
+      "sha256": "fd5c4c06f617a0c40bc64468bf5adceecd9e56203fe0f94f8d9a5d2531d6fe7f",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/34-select-first.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/34-select-first.png.json",
+      "sha256": "d35d83320c91da4962a6af3de1ffedc9cea9d82d36f2afada88fb2145b53a094",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/35-two-selected.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/35-two-selected.png.json",
+      "sha256": "3357d0f1e1fe73f0b1305c152056f430806862ad115fd3a5f95d23169e531b21",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/36-select-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/36-select-menu.png.json",
+      "sha256": "67b4c0a4cb151d6e358dd6e7910189d9dfdb8ade9819f1a845d7e6465e10e36c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/37-all-hole-selected.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/37-all-hole-selected.png.json",
+      "sha256": "f66084c1ffbb751a96d6294535f9a1d55f4e7563a3d737a744512ee065452dd6",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/38-two-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/38-two-menu.png.json",
+      "sha256": "5823b76f4e2d12bac67fbe3eea9fc3b99725f05a8058e6dfafb5c544c23ba6f4",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/39-two-ccw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/39-two-ccw.png.json",
+      "sha256": "546339adc3d84fe411ac1fc3cbf627fd22752657defc73ded4dd8fc413c6740b",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/40-undo-two.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/40-undo-two.png.json",
+      "sha256": "4409e5ccc018cda5994b3c07048514128d6d0a2ef08671a1a7bae341da23f578",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/41-undo-cw.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/41-undo-cw.png.json",
+      "sha256": "fc31a578940263940795f18b0700f40f6e0635cedfe3504eb1bf2c36381c7da7",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/42-undo-ccw-restored.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/42-undo-ccw-restored.png.json",
+      "sha256": "ec9be09979817d1c13a083a9001d7b9d88232879188ee5e422cd19db0960333c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/43-undo-import.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/43-undo-import.png.json",
+      "sha256": "c246af053067b6f5ad231e14239507e1ea28d30d5d00aa3c7c571a3d2d14a26a",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/44-restore-display-menu.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/44-restore-display-menu.png.json",
+      "sha256": "87f3db1b3fdce1c2378aed91121604039e984ba728181dc5056fa9a9a4cef2d6",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/45-restored.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/45-restored.png.json",
+      "sha256": "69fb9340d4481cfd4f2df216eba129e38c785d7a45ad3edecbe85501930e4790",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp07-reverse-20261119/46-final.png",
+      "sidecar": "debug_output/gp07-reverse-20261119/46-final.png.json",
+      "sha256": "69fb9340d4481cfd4f2df216eba129e38c785d7a45ad3edecbe85501930e4790",
+      "visually_opened": true
+    }
+  ],
+  "fallback_actions": [
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/01-baseline.png.json.action.json",
+      "sha256": "898537ac9077377ec6f570d42e1ac6b4c061e94af3b2f51af37194feee737035",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/01-baseline.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/02-add.png.json.action.json",
+      "sha256": "bff2f6c221e2075a6af1cad6852d97e51460b9f1fdab5109d231e9e2b36011dd",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/02-add.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/03-open.png.json.action.json",
+      "sha256": "67af2eb38092fdfeb3ad97ab54cdf637f07d6d90a4494fbfc536e6dbac390567",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/03-open.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/04-file.png.json.action.json",
+      "sha256": "e5d02364b8374549074899d33ff64495d3fbf8d620dae64620535f2bee2d2a11",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/04-file.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/05-Z.png.json.action.json",
+      "sha256": "b259f8990aca68dfb55e1b1abb57897c72d4853d5cad4b802361f08510b56c3f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/05-Z.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/06-Z-correct.png.json.action.json",
+      "sha256": "10b1537355576dbd4f246c0c62c547b35038605dd5b77a8967d97f3df73dc6bc",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/06-Z-correct.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/07-import.png.json.action.json",
+      "sha256": "bc96ef04631dba7907a5013daee9418eee0fc1bdfa283f0d4b5fefbc255d3e1b",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/07-import.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/08-view-menu.png.json.action.json",
+      "sha256": "1676ec8a220e1b5450cd9a72e3dac6819ffe1965f62014b213d32290e55442c3",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/08-view-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/09-flat.png.json.action.json",
+      "sha256": "ebe522dea450a2971cc347f577fcaca32f058e203a6b721d27480002ef449baf",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/09-flat.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/10-display.png.json.action.json",
+      "sha256": "af4ad1cf8c9d1d72b4bee43ecd5c596091c20b84219e88761b16867661d1a91c",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/10-display.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/11-paths.png.json.action.json",
+      "sha256": "b61088952028c497bfdce5a063ec3738b71da0ffe10fd1c43d0ec8ef3cdfcb76",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/11-paths.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/12-H120-selected.png.json.action.json",
+      "sha256": "af08354f0a4ef9ca1edbe69b136105a4ffcbe321264e70808aa0ef78098ee89e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/12-H120-selected.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/13-reverse1.png.json.action.json",
+      "sha256": "4f41c1d1967692f4ee7aecac8eb506f601018b9a1e9a2b2c62a9ab8b3c95ccd4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/13-reverse1.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/14-reverse2.png.json.action.json",
+      "sha256": "6ee4dc0671e331f983b5d4ddf75ccc2fb8b41726ee515c161d9455b99cb6e0cc",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/14-reverse2.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/15-undo2.png.json.action.json",
+      "sha256": "a174013ee689b2f5c8b5fb70ad6b7589d7e034d45ecca819feafba8fde3f27c0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/15-undo2.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/16-undo1.png.json.action.json",
+      "sha256": "02b4b216506e49272c25671e3fe736f161e36782ba37d5273c30de96c31004bd",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp07-reverse-20261119/16-undo1.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/18-reobserve.png.json.action.json",
+      "sha256": "25b08137863bb00c528bf8cbeb79dbb61641bfdffa89afa0406ed124ac32b3e2",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/18-reobserve.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/19-batch-ccw.png.json.action.json",
+      "sha256": "528b7fa146c386cb589a81911bc246428f82ba8a0df8c68c660fdaed63a95858",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/19-batch-ccw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/20-repeat-menu.png.json.action.json",
+      "sha256": "95818cae755cebb8e9fc0dbc2968f1c3b00e6bb3408caa199d230d0c57c298a1",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/20-repeat-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/21-ccw-repeat.png.json.action.json",
+      "sha256": "13d35bd9671de675e1b9c8dd819895a092e7c6f4685346154fd48441f765d910",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/21-ccw-repeat.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/22-undo-ccw.png.json.action.json",
+      "sha256": "2333ffec1a5cf186db755d20a29a1ffcf23296a70e13fc5cbc4b0a3bc98463a3",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/22-undo-ccw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/23-redo-ccw.png.json.action.json",
+      "sha256": "d3bfe02f7e030948bbc0876257eb72de84e60061b365b8bbdbd906f04a7e36c8",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/23-redo-ccw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/24-cw-menu.png.json.action.json",
+      "sha256": "00cfd98bf69b16a3a5d559eeb321fbaa5556de07ee04e5521280eddcfec5b059",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/24-cw-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/25-batch-cw.png.json.action.json",
+      "sha256": "b67461dbdd2a366f18c622ba96078e0105c70794fc35618b311498d13c1e9e14",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/25-batch-cw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/26-no-selection.png.json.action.json",
+      "sha256": "6763f66c9c3156c05dc29a6a59c557cdb50e9f95f2a1e63884511d1706e57d1c",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/26-no-selection.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/27-reverse-empty.png.json.action.json",
+      "sha256": "b0369d99e2560e3dcb5f89b92ef1563e24f67de6605df554ce1f2ba5de13141e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/27-reverse-empty.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/28-empty-menu.png.json.action.json",
+      "sha256": "86e837f47cddab3e848cd777831b538564c087694c0da4dd43eab707e27c9da1",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/28-empty-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/29-ccw-empty.png.json.action.json",
+      "sha256": "e2a055df512ddd74083791990bea19c80d1293d74dc7322f8b787f370003135c",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/29-ccw-empty.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/30-scratch-checked.png.json.action.json",
+      "sha256": "95b0ec6cc2f5d87e41f87e05289ceeb7558610b9189525b43086b9a1b821e42d",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/30-scratch-checked.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/31-checked-menu.png.json.action.json",
+      "sha256": "06e76a0ccfa46860e6c5886b51fa02136bf558a6805eb5ba58e7f0c1ee20f120",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/31-checked-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/32-checked-ccw.png.json.action.json",
+      "sha256": "957ef9e270f48cc32f98bcdbe12236040c141cf54cbf801397424fa4aeef7acb",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/32-checked-ccw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/33-unchecked.png.json.action.json",
+      "sha256": "934216e60a7a788cf683216df8b3bf00c1413588b5ab4e59de49f71791880dc0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/33-unchecked.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/34-select-first.png.json.action.json",
+      "sha256": "812a4d2571f40629584566abf7c7acfc6f97b559d5ebf53651290e28d6037aa8",
+      "action": "held-ctrl-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/34-select-first.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/35-two-selected.png.json.action.json",
+      "sha256": "6e1262b816d8caa8a5d0aabb59a7a5143568e08afdcd6d34dee69b5a88fe96a8",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/35-two-selected.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/36-select-menu.png.json.action.json",
+      "sha256": "dcf3e79be9f48ff656b870a472d13c0b782c2e0303cc3abccff0f3f9da642f32",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/36-select-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/37-all-hole-selected.png.json.action.json",
+      "sha256": "8f0afcd402554fb1e3f60151b6d1ad6ae990e9140693817d3bcf10998490e800",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/37-all-hole-selected.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/38-two-menu.png.json.action.json",
+      "sha256": "96db6d2c3e1333d511a88e7d1282ee524fcc0f98a801cdd123e76ade7e263e24",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/38-two-menu.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/39-two-ccw.png.json.action.json",
+      "sha256": "698badbcd7cfac338e01121956e3d55339841602148716f5c64bb9db7f271035",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/39-two-ccw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/40-undo-two.png.json.action.json",
+      "sha256": "7ef87656e42de42134bd5c56d2b6357f9c00ab5c7ec572a80e3a6226d4d422c4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/40-undo-two.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/41-undo-cw.png.json.action.json",
+      "sha256": "00d661b09589d11522da93d35d3e34162c237acf0a13ae226a4ea5be795d7aa6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/41-undo-cw.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/42-undo-ccw-restored.png.json.action.json",
+      "sha256": "62bbb8a06af4c8ab740d1bd138ee82562835e041cdb4f8fc1cfc04fd2dbc0b25",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/42-undo-ccw-restored.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/43-undo-import.png.json.action.json",
+      "sha256": "a96a84784419efd2d64ad305567e21e11987845c794c0e900800ca4714ee45ea",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/43-undo-import.png.json"
+    },
+    {
+      "receipt": "debug_output/gp07-reverse-20261119/44-restore-display-menu.png.json.action.json",
+      "sha256": "f6ed6ac9db33f489793aba6f06ebdae15d7ba9622a0d7fb60d619730e1a884d3",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp07-reverse-20261119/44-restore-display-menu.png.json"
+    }
+  ],
+  "native_inputs": [],
+  "manual_pages_reopened": [
+    43,
+    44
+  ],
+  "successful_direction_commands": 5,
+  "direction_undos": 6,
+  "direction_redos": 1,
+  "command_cancels": 4,
+  "imports": 1,
+  "import_undos": 1,
+  "native_capture": "UNVERIFIED / no retry this continuation",
+  "filename_corrections": {
+    "05-Z.png": "Actual Y;06 correct Z before import",
+    "35-two-selected.png": "Only H125 selected;37 actually both selected"
+  },
+  "final": {
+    "image": "debug_output/gp07-reverse-20261119/46-final.png",
+    "sha256": "69fb9340d4481cfd4f2df216eba129e38c785d7a45ad3edecbe85501930e4790",
+    "no_input_after_frame": 45,
+    "state": "Original R0/R5/currentR5; checksOFF/no selection/menu/modal/mode; Results empty; SerialON/pathOFF; Grid label",
+    "next_undo": "Older original Add standard part; DO NOT UNDO"
+  },
+  "next_proposed": "GP-08 Arc flycut on circular-hole array"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-10T17:00:54.435Z",
+  "checks": [
+    {
+      "label": "Empty playback says No contours",
+      "status": "PASS"
+    },
+    {
+      "label": "Result retains placement strip and context controls",
+      "status": "PASS"
+    },
+    {
+      "label": "Context Export reports stale guard",
+      "status": "PASS"
+    },
+    {
+      "label": "Outside-scope Sort notice",
+      "status": "PASS"
+    },
+    {
+      "label": "Assign visible but unavailable in result",
+      "status": "PASS"
+    },
+    {
+      "label": "Retained lock control changes local fixture",
+      "status": "PASS"
+    },
+    {
+      "label": "Modal closed without changing result context",
+      "status": "PASS"
+    },
+    {
+      "label": "Technical fixture controls absent from target",
+      "status": "PASS"
+    },
+    {
+      "label": "Uncheck library preserves contour selection",
+      "status": "PASS"
+    },
+    {
+      "label": "Check all library preserves contour selection",
+      "status": "PASS"
+    },
+    {
+      "label": "Separate wrapper receives inspection after fixture injection",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\9929123f-82f2-44c4-a8e3-de2071adde55"
+}

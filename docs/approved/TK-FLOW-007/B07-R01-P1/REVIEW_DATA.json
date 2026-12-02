@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-FLOW-007",
+  "title": "B07 · Integrated workflow",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "TK-W01",
+      "title": "Stable part / placement contour identity",
+      "trigger": "Part/result selection and Sort",
+      "input": "Part ID, result UID, placement key, part contour ID",
+      "condition": "Stopped",
+      "result": "Context changes preserve document; sort changes ordinal labels while source/placement identity stays fixed.",
+      "cancel": "Staged manual Cancel preserves previous order.",
+      "data_effect": "Review-only identities; rebuild assigns new result UID.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "08-part-activated.png;25-final-result-context.png;B05 stable geometry"
+    },
+    {
+      "id": "TK-W02",
+      "title": "Atomic Nest and eligible locked results",
+      "trigger": "Demand edit → explicit Nest Confirm",
+      "input": "Demand pieces, placements×repeats, Craft revision, checked scope",
+      "condition": "Valid stock; eligible locked rows",
+      "result": "Retain revision-compatible locked rows. Reject locked excess demand or stale Craft before changing any result.",
+      "cancel": "Error/Cancel preserves all prior rows and order.",
+      "data_effect": "No over-allocation hidden by max(0); new target guard, no native solver claim.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "25-final-result-context.png context only;B04N03/N06"
+    },
+    {
+      "id": "TK-W03",
+      "title": "Compensation ownership and stale propagation",
+      "trigger": "Current part → Compensation → Apply",
+      "input": "Selected/all current-part cutoff metadata, mode, offset mm≥0",
+      "condition": "Part context; stopped; matching nonempty scope",
+      "result": "Update chosen contours/revision; retain demand and existing rows; affected results become stale. Result-directed Craft excluded.",
+      "cancel": "Invalid/no-selection/no-filter/Cancel commits nothing.",
+      "data_effect": "Part Craft metadata and captured result revision; no geometry offset.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "21-part-compensate.png;24-resumed-cancel.png;manualPDF38"
+    },
+    {
+      "id": "TK-W04",
+      "title": "Snapshot retains Craft, stock and order",
+      "trigger": "Save snapshot / Open retained",
+      "input": "*.review.json basename; local model",
+      "condition": "Explicit Retain/Open confirmation",
+      "result": "Restore demand/results/Craft/revisions/placement keys/order/stale; clear transient checks/selection/playback.",
+      "cancel": "Cancel Save clears pending New/Open. Invalid name preserves prior document.",
+      "data_effect": "Tab-only deep copy. New proposed extension beyond B06E02 exclusions; reload loses it.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "25-final-result-context.png context only;B06E01/E02"
+    },
+    {
+      "id": "TK-W05",
+      "title": "Explicit stage handoff and readable export",
+      "trigger": "Nest → separate Sort/Simulation → Export",
+      "input": "Current/checked/all fresh nonempty results; *.ltcp requested name",
+      "condition": "Stopped; no staged manual order; fresh results",
+      "result": "Show exact scoped counts/repeats/order/stock/spacing/tail/remnant and captured Compensation intent. No automatic stages.",
+      "cancel": "Stale/empty/unchecked/name errors stay open; Done/Cancel is read-only.",
+      "data_effect": "Human-readable summary only; no serializer/parser/toolpath/disk/machine action.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "25-final-result-context.png context only;B05/B06"
+    },
+    {
+      "id": "TK-W06",
+      "title": "Append / Cancel across document contexts",
+      "trigger": "Create Circle or choose recognized STEP review fixture",
+      "input": "Staged dimensions/end values or static import options",
+      "condition": "Valid staged data; explicit final Next/Open",
+      "result": "Append one unique part ID, keep old library/results, make new part current and mark old results stale.",
+      "cancel": "Wizard Back retains staging; Cancel/invalid/empty import preserves committed model.",
+      "data_effect": "One shared local document; no CAD/STEP parser or auto-processing.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "15–19 wizard;14-add-menu.png import context;B02I04/P24"
+    }
+  ],
+  "data": [
+    {
+      "key": "parts[].demand",
+      "origin": "Review fixture / explicit user edits",
+      "unit": "pieces",
+      "ownership": "Part library; distinct from placements and result repeats"
+    },
+    {
+      "key": "results[].placements / repeats",
+      "origin": "Explicit fixture Nest / manual place",
+      "unit": "part IDs / stock count",
+      "ownership": "Local result; no geometric nesting solver"
+    },
+    {
+      "key": "results[].tail / remnant",
+      "origin": "User reserved tail / length-only arithmetic",
+      "unit": "mm",
+      "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+    },
+    {
+      "key": "results[].order",
+      "origin": "Explicit Sort or fixed initial fixture order",
+      "unit": "contour IDs",
+      "ownership": "Current result; never inferred from geometry"
+    },
+    {
+      "key": "saved / dirty / stale",
+      "origin": "Explicit local actions",
+      "unit": "flags / tab-only snapshot",
+      "ownership": "No storage, serialization, file parser or machine I/O"
+    },
+    {
+      "key": "parts[].craft / revision",
+      "origin": "Explicit Compensation Apply",
+      "unit": "mm / revision integer",
+      "ownership": "Current part; copied into result when Nest, included in B07 retained snapshot"
+    },
+    {
+      "key": "result.uid / placementKeys / contour source mapping",
+      "origin": "Local fixture Nest / placement edits",
+      "unit": "review-only IDs",
+      "ownership": "Distinct from ordinal order; no production file schema"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Create/Import",
+      "to": "Current part → representative Compensation",
+      "status": "B07 new pending integration; B02/B03 approved references preserved"
+    },
+    {
+      "from": "Explicit Nest",
+      "to": "Current result → Sort/Simulation → Export",
+      "status": "B04/B05/B06 approved rules as context; W01…W06 new pending boundaries"
+    },
+    {
+      "from": "Main / Circle functions",
+      "to": "Separate B07 review subsets",
+      "status": "All14 NOT_REVIEWED; prior six basic layouts stay approved"
+    }
+  ],
+  "open_items": [
+    "Manual/build edition match UNKNOWN. Historical build2.0.0.53437; About not rechecked.",
+    "Native dirty/save/project parser, numeric bounds, active-layer process assignment, arbitrary view transforms and physical HTML keyboard remain OPEN.",
+    "B07 proposed deltas: demand0..9999 (latest B04 convention), globally stable part/result identity, per-part Craft revision, stale locked-result rejection, topology-order invalidation and snapshot including Craft metadata. These are new target review scope, not retroactive changes to frozen B01–B06.",
+    "Native Craft→Nest propagation/locked invalidation not tested; manualPDF38 recommends compensation before Nest due spacing/overlap risk. Review arithmetic/metadata is not a geometry/collision/CAM solver.",
+    "Integrated B07 uses Circle creation and one static STEP fixture plus Compensation as its representative Craft branch. Other approved B02/B03 parameter forms stay separate references; unsupported buttons explain scope. No full TubeKit parity claim.",
+    "No LTCP file writer/parser, disk persistence, production solver, Qt/CAM change or hardware operation. Prior B06 Documents EPF remains preserved; no B07 export experiments.",
+    "B07 integrated Simulation is result-only; part context shows its contour count with playback disabled. ManualPDF77 supports native part/result simulation; this is an explicit target limitation, not parity."
+  ],
+  "variants": [
+    {
+      "id": "flow-import-bridge",
+      "page": "Workflow",
+      "state": "import-bridge",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/14-add-menu.png",
+        "page": "source/14-add-menu.png",
+        "label": "CONTEXT ONLY · Add from file entry",
+        "note": "Recognized STEP fixture from separate B02 review; no B07 import/parser claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-bridge",
+        "image": "screens/import-bridge.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Recognized STEP fixture from separate B02 review; no B07 import/parser claim."
+    },
+    {
+      "id": "flow-compensation",
+      "page": "Workflow",
+      "state": "compensation",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/21-part-compensate.png",
+        "page": "source/21-part-compensate.png",
+        "label": "OBSERVED · part Compensation dialog",
+        "note": "Representative integrated Craft branch; target subset and revision policy proposed."
+      },
+      "draft": {
+        "html": "prototype.html?state=compensation",
+        "image": "screens/compensation.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Representative integrated Craft branch; target subset and revision policy proposed."
+    },
+    {
+      "id": "flow-crafted",
+      "page": "Workflow",
+      "state": "crafted",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/24-resumed-cancel.png",
+        "page": "source/24-resumed-cancel.png",
+        "label": "CONTEXT ONLY · Compensation canceled",
+        "note": "Target applied metadata/revision; source operation was canceled."
+      },
+      "draft": {
+        "html": "prototype.html?state=crafted",
+        "image": "screens/crafted.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Target applied metadata/revision; source operation was canceled."
+    },
+    {
+      "id": "flow-nested",
+      "page": "Workflow",
+      "state": "nested",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "OBSERVED CONTEXT · existing Nest results",
+        "note": "Target retains native-derived fixture. B07 did not regenerate source Nest."
+      },
+      "draft": {
+        "html": "prototype.html?state=nested",
+        "image": "screens/nested.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Target retains native-derived fixture. B07 did not regenerate source Nest."
+    },
+    {
+      "id": "flow-craft-stale",
+      "page": "Workflow",
+      "state": "craft-stale",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · existing fresh source results",
+        "note": "Target Craft edit marks result stale; source invalidation not established."
+      },
+      "draft": {
+        "html": "prototype.html?state=craft-stale",
+        "image": "screens/craft-stale.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Target Craft edit marks result stale; source invalidation not established."
+    },
+    {
+      "id": "flow-locked-stale",
+      "page": "Workflow",
+      "state": "locked-stale",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · source locked row",
+        "note": "Proposed locked Craft-version guard, not a native error capture."
+      },
+      "draft": {
+        "html": "prototype.html?state=locked-stale",
+        "image": "screens/locked-stale.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Proposed locked Craft-version guard, not a native error capture."
+    },
+    {
+      "id": "flow-locked-demand",
+      "page": "Workflow",
+      "state": "locked-demand",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · source locked row",
+        "note": "Proposed locked-demand guard reproduced RED/GREEN in target only."
+      },
+      "draft": {
+        "html": "prototype.html?state=locked-demand",
+        "image": "screens/locked-demand.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Proposed locked-demand guard reproduced RED/GREEN in target only."
+    },
+    {
+      "id": "flow-retained",
+      "page": "Workflow",
+      "state": "retained",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · source document",
+        "note": "Proposed tab-only snapshot includes Craft; no native project persistence claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=retained",
+        "image": "screens/retained.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Proposed tab-only snapshot includes Craft; no native project persistence claim."
+    },
+    {
+      "id": "flow-export-preview",
+      "page": "Workflow",
+      "state": "export-preview",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · source result set",
+        "note": "Target review summary only; no B07 native export or real LTCP file."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-preview",
+        "image": "screens/export-preview.png"
+      },
+      "function_ids": [
+        "TK-W01",
+        "TK-W02",
+        "TK-W03",
+        "TK-W04",
+        "TK-W05",
+        "TK-W06"
+      ],
+      "note": "Target review summary only; no B07 native export or real LTCP file."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B03/R01/prototype.html?state=selected",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#select-clear",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-start",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#batch-start",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "Select at least one",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-1",
+      "text": "Start: original",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#review-states",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#review-hole",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-comp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#distance",
+      "value": ".15",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-1",
+      "text": "outward 0.15 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-2",
+      "text": "outward 0.15 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-3",
+      "text": "inward 0.15 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-comp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#distance",
+      "value": "-.1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "non-negative",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-3",
+      "text": "inward 0.15 mm",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\fa5200d2-91e7-4bf0-85d6-c64c9e39d74c",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b03-qa-20261109T025943004Z\\selection-and-auto.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

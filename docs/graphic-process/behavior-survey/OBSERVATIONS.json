@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-19",
+  "classification": "OBSERVED inventory only",
+  "source_manifest": "SOURCE_MANIFEST.md",
+  "manual_text_and_images_viewed": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "native_images": [
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/01-baseline.png",
+      "sha256": "cb11a43a7e75be1e6843965b852972734f2dd659a6594426f19a0e7e70dc56d0",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/01-baseline.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:18:09.563188+07:00",
+      "evidence_id": "E-GP-N01"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/02-start-menu.png",
+      "sha256": "8f1fa921780e9d96300b43a71d31d96060831cbb06570cc7a3e691d66873b394",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/02-start-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:18:42.168872+07:00",
+      "evidence_id": "E-GP-N02"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/03-lead-menu.png",
+      "sha256": "9062a2843a1c1d9fb94dd38063c9fee50480d8a085790e7101f296a7a9e5d31e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/03-lead-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:19:05.134942+07:00",
+      "evidence_id": "E-GP-N03"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/04-reverse-menu.png",
+      "sha256": "735319d90ee129e4b0e12eb971dc30dc35aecad7cb2e3cd5de4c5f94c9134703",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/04-reverse-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:19:23.331708+07:00",
+      "evidence_id": "E-GP-N04"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/05-flycut-menu.png",
+      "sha256": "73536d5d5fb7ac034ffa323167f291ceeaf821fd78b836699d5a38c4e0b8ce3d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/05-flycut-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:19:42.099636+07:00",
+      "evidence_id": "E-GP-N05"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/06-microjoint-menu.png",
+      "sha256": "ffb6f67a2e0a356cb446ccbf71535cfd538abc05ee6deb197bad8e1f100cd6df",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/06-microjoint-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:20:02.408164+07:00",
+      "evidence_id": "E-GP-N06"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/08-fresh-menu.png",
+      "sha256": "ffb6f67a2e0a356cb446ccbf71535cfd538abc05ee6deb197bad8e1f100cd6df",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/08-fresh-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:20:36.420774+07:00",
+      "evidence_id": "E-GP-N08"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/09-menu-closed.png",
+      "sha256": "c12fbf8e836d9de5fe5179f5b11c8a58410795cf562695404356569353fd428c",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/09-menu-closed.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:20:57.175579+07:00",
+      "evidence_id": "E-GP-N09"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/10-chop-menu.png",
+      "sha256": "9f7a51d5d7ce0774d1874697182337647162c6dcada835b8330f5906c93d7573",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/10-chop-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:21:18.717497+07:00",
+      "evidence_id": "E-GP-N10"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/11-overcut-menu.png",
+      "sha256": "7d2ab40a6ce63e1adf8ab01dddc16c81c68486f3c0e5371c48ca5415212c8b1b",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/11-overcut-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:21:50.424387+07:00",
+      "evidence_id": "E-GP-N11"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/12-inner-menu.png",
+      "sha256": "354ceb414b1e70eb4e6770669a2b9dda0e8c10ef6a6c64b1c40f50321538ee0f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/12-inner-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:22:09.379822+07:00",
+      "evidence_id": "E-GP-N12"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/13-clear-menu.png",
+      "sha256": "cd7dc4024cebe05fa02c54da719ec6282e24746be1d8b145434fb0828eb2c54c",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/13-clear-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:22:30.399732+07:00",
+      "evidence_id": "E-GP-N13"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/14-intersect-menu.png",
+      "sha256": "baf35a5d58180f32de8bcb00d59dab20c75716387f57acc4fddf6783845e9ad6",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/14-intersect-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:23:16.522972+07:00",
+      "evidence_id": "E-GP-N14"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/15-weld-menu.png",
+      "sha256": "394d8177ae412c678124d1261a79cc03449a862c7b5e047c1e2a1e7311ec234b",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/15-weld-menu.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:23:37.409049+07:00",
+      "evidence_id": "E-GP-N15"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/16-final-workspace.png",
+      "sha256": "2e9ac7f1aa9a430f028d5b1deabc6da3e00e976f43d98be27986ff8964a8277f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/16-final-workspace.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:24:02.359806+07:00",
+      "evidence_id": "E-GP-N16"
+    },
+    {
+      "image": "../../../debug_output/graphic-process-inventory-20261119/17-final-clean.png",
+      "sha256": "2a66749b5e5bdf903e9854f8f790650ad98dc315f443e2a1d78b927aafe7db17",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "sidecar": "../../../debug_output/graphic-process-inventory-20261119/17-final-clean.png.json",
+      "visually_opened": true,
+      "captured_at": "2026-11-19T00:24:36.598795+07:00",
+      "evidence_id": "E-GP-N17"
+    }
+  ],
+  "historical_images_reopened": [
+    {
+      "image": "../../ui-reference/tubekit/craft-viewport-v1-source/22-start-applied.png",
+      "sha256": "8173150ad5fa1d8ad9e7325ea2471e763c938cb719c5d2b8f9b99c6409fd30f2",
+      "visually_opened_this_session": true,
+      "run_date": "2026-11-14",
+      "not_new_capture": true
+    },
+    {
+      "image": "../../ui-reference/tubekit/craft-viewport-v1-source/30-micro-count-applied.png",
+      "sha256": "4e31905e7b7313d58d7ba622d6da21ada14d4d69feb5574368ef67878640481f",
+      "visually_opened_this_session": true,
+      "run_date": "2026-11-14",
+      "not_new_capture": true
+    },
+    {
+      "image": "../../ui-reference/tubekit/craft-viewport-v1-source/36-wireframe.png",
+      "sha256": "969a6c6d2d0493a4152f790e129b65bf204989bb4476ec4432c1bfdfdb936705",
+      "visually_opened_this_session": true,
+      "run_date": "2026-11-14",
+      "not_new_capture": true
+    },
+    {
+      "image": "../../ui-reference/tubekit/craft-viewport-v1-source/43-interval-deselected.png",
+      "sha256": "bbb1986862c4f58d85b119d3a5e0b04de9566cd0b840f3c942627933ee74ff27",
+      "visually_opened_this_session": true,
+      "run_date": "2026-11-14",
+      "not_new_capture": true
+    }
+  ],
+  "actions_sent": 13,
+  "actions_refused_before_input": 1,
+  "distinct_dropdowns_opened": 11,
+  "baseline_final_log_equal": true,
+  "native_capture": "UNVERIFIED: initial+retry+one reset/fresh attempt all window capture timed out",
+  "fallback": "authorized exact-TubeKit helper; worked",
+  "ui_processes_created": 0,
+  "ui_processes_closed": 0,
+  "retained_processes": [
+    {
+      "pid": 22932,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "reason": "user reference instance with unsaved R0/R5; next survey"
+    },
+    {
+      "pid": 22856,
+      "exe": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe",
+      "reason": "pre-existing user app; untouched"
+    }
+  ],
+  "geometry_apply": 0,
+  "undo": 0,
+  "save_export": 0,
+  "hardware": 0,
+  "dpi": "not measured in this run; helper declares per-monitor DPI aware capture; no visual parity claim",
+  "client_rect": "not separately measured; outer rect[6,0,1370,726], image1364x726",
+  "final_image": {
+    "image": "../../../debug_output/graphic-process-inventory-20261119/17-final-clean.png",
+    "sha256": "2a66749b5e5bdf903e9854f8f790650ad98dc315f443e2a1d78b927aafe7db17",
+    "dimensions": [
+      1364,
+      726
+    ],
+    "sidecar": "../../../debug_output/graphic-process-inventory-20261119/17-final-clean.png.json",
+    "visually_opened": true,
+    "captured_at": "2026-11-19T00:24:36.598795+07:00",
+    "evidence_id": "E-GP-N17"
+  },
+  "continuations": [
+    {
+      "id": "GP-06-GRID",
+      "path": "GP-06-GRID-OBSERVATIONS-20261119.json",
+      "status": "GRID_CORE_RECORDED_BOUNDED"
+    },
+    {
+      "id": "GP-01-START",
+      "path": "GP-01-START-OBSERVATIONS-20261119.json",
+      "status": "MANUAL_START_AND_CLOSURE_CORES_RECORDED_BOUNDED",
+      "full_behavior": "GP-01 PARTIAL"
+    },
+    {
+      "id": "GP-02-LEAD",
+      "path": "GP-02-LEAD-OBSERVATIONS-20261119.json",
+      "status": "LEAD_AND_CHECK_CORES_RECORDED_BOUNDED",
+      "full_behavior": "GP-02 PARTIAL"
+    },
+    {
+      "id": "GP-03-COMPENSATION",
+      "path": "GP-03-COMPENSATION-OBSERVATIONS-20261119.json",
+      "status": "AUTO_SHRINK_EXPAND_AND_CORNER_CORES_RECORDED_BOUNDED",
+      "full_behavior": "GP-03 PARTIAL"
+    },
+    {
+      "id": "GP-05-MICROJOINT",
+      "path": "GP-05-MICROJOINT-OBSERVATIONS-20261119.json",
+      "status": "MANUAL_PICK_WIDTH_AND_ROLLBACK_RECORDED_BOUNDED",
+      "full_behavior": "GP-05 PARTIAL"
+    },
+    {
+      "id": "GP-05-BATCH",
+      "path": "GP-05-BATCH-OBSERVATIONS-20261119.json",
+      "status": "COUNT_DISTRIBUTION_AND_INTERVAL_SPACING_RECORDED_BOUNDED"
+    },
+    {
+      "id": "GP-05-START-SLOT",
+      "path": "GP-05-START-SLOT-OBSERVATIONS-20261119.json",
+      "status": "AUTO_START_OFF_ON_AND_WIDTH_RECORDED_BOUNDED",
+      "full_behavior": "GP-05 PARTIAL"
+    },
+    {
+      "id": "GP-05-INTERVAL-WIDTH2",
+      "path": "GP-05-INTERVAL-WIDTH2-OBSERVATIONS-20261119.json",
+      "status": "INTERVAL_OFF_ON_WIDTH2_RECORDED_BOUNDED",
+      "full_behavior": "GP-05 PARTIAL"
+    },
+    {
+      "id": "GP-05-SIZE-RANGE",
+      "path": "GP-05-SIZE-RANGE-OBSERVATIONS-20261119.json",
+      "status": "SIZE_RANGE_EQUALITY_RECORDED_BOUNDED",
+      "full_behavior": "GP-05 PARTIAL"
+    }
+  ]
+}

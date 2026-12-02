@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-g4-export/R01/prototype.html?state=form&audit=1",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "fill",
+      "selector": "#filename",
+      "value": "bad.epf",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "Use a filename ending in .ltcp",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#demo-audit",
+      "text": "dirty=true; savedRevision=1; authoringRevision=2; writes=0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#export-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#demo-audit",
+      "text": "dirty=true; savedRevision=1; authoringRevision=2; writes=0",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\f1d29543-7498-4d06-8a5b-cee1491ac00a",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-g4-export\\R01\\qa-v2\\invalid-and-cancel.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

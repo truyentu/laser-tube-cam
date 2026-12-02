@@ -1,0 +1,77 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/manual-merge-r02-native/05-first-selected.png.json",
+  "source_sha256": "7adf8a7a0404f00b260db621fa0baa4eb8a9e951101997748f37bc638b653ab6",
+  "caller_attests_image_viewed": true,
+  "point": [
+    1110,
+    224
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794731021.9567642,
+    "window": {
+      "hwnd": 134390,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "EmpowerTubekit",
+      "rect": [
+        6,
+        0,
+        1370,
+        726
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/manual-merge-r02-native/06-range-selected.png",
+    "image_size": [
+      1364,
+      726
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "c21430c74df8b0d13ad52b7bbd54f1f85050948177b5a5e467149060fa4fde4f",
+    "variance": [
+      13058.160527105858,
+      12954.847659814557,
+      12366.581405618666
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [
+      {
+        "hwnd": 179374340,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          676,
+          246,
+          1116,
+          311
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      {
+        "hwnd": 593694,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          676,
+          246,
+          1121,
+          316
+        ],
+        "visible": true,
+        "iconic": false
+      }
+    ],
+    "filename_control": null,
+    "filename_focused": false
+  }
+}

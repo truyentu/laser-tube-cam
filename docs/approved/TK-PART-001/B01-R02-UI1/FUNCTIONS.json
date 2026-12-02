@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "TK-F02",
+      "title": "Choose standard profile",
+      "trigger": "Single click Circle",
+      "input": "Circle; 4 deferred profile choices",
+      "condition": "Chooser open",
+      "result": "Open diameter page",
+      "cancel": "Back returns to chooser; deferred profiles show a review notice",
+      "data_effect": "Staged profile only",
+      "evidence": "OBSERVED Circle gesture/transition; other branches deferred",
+      "source": "01-chooser / 02-diameter"
+    },
+    {
+      "id": "TK-F03",
+      "title": "Wizard Back / Cancel / close",
+      "trigger": "Back or Cancel; close/Escape",
+      "input": "No committed data",
+      "condition": "Wizard open",
+      "result": "Parameters Back → diameter; diameter Back → chooser; Cancel → main",
+      "cancel": "Original part/quantity/selection preserved; edited-value retention/reset and close/Escape are PROPOSED",
+      "data_effect": "Only staged values; Cancel creates no part",
+      "evidence": "OBSERVED Back and diameter Cancel; other exits/adaptation PROPOSED",
+      "source": "30-back-diameter / 31-cancel-main; earlier live fallback diameter Back"
+    },
+    {
+      "id": "TK-F04",
+      "title": "Create local standard part",
+      "trigger": "Final Next on tube parameters",
+      "input": "Diameter, length, wall; active left/right end-axis and angle",
+      "condition": "Valid target inputs; no existing demo part",
+      "result": "Close wizard, auto-name Circle D{diameter}, create one in-memory part, show two schematic contours",
+      "cancel": "Proposed invalid inputs stay on page; existing part leads to notice and is preserved",
+      "data_effect": "Writes local fixture, quantity 1; no automatic Nest/Sort/Export",
+      "evidence": "OBSERVED final Next/result; schema/validation/one-part limit PROPOSED",
+      "source": "06-cutting → 09-main-loaded"
+    },
+    {
+      "id": "TK-F13",
+      "title": "Circle diameter step",
+      "trigger": "Numeric entry → Next",
+      "input": "mm; observed 100; target finite >0",
+      "condition": "Circle selected",
+      "result": "Stage diameter and open parameters",
+      "cancel": "Proposed invalid value stays on diameter page; Back retains staging",
+      "data_effect": "No part committed",
+      "evidence": "OBSERVED page/unit/Next; HTML numeric entry and validation PROPOSED",
+      "source": "02-diameter; 24-keypad shows clipped OEM calculator"
+    },
+    {
+      "id": "TK-F14",
+      "title": "Tube and end-surface parameters",
+      "trigger": "Edit length/wall; choose X/Z and angle",
+      "input": "mm/degrees; observed L100/t2, Z0 both ends",
+      "condition": "Diameter staged",
+      "result": "Retain staged values through Back; final Next uses active angle fields",
+      "cancel": "Target: L>0; 0<t<D/2; finite angles strictly between -90° and 90°",
+      "data_effect": "Numbers only: SVG does not scale or calculate angled ends",
+      "evidence": "OBSERVED fields/current values; edits/ranges/axis behavior PROPOSED",
+      "source": "06-cutting / 30-back-diameter; OEM numeric editing unverified"
+    }
+  ]
+}

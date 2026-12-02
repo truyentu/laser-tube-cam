@@ -18,6 +18,8 @@ struct CutFeature {
 
     // Unwrapped 2D representation (filled by Unwrap stage)
     Contour2D       boundary2D;
+    SourceCurveChain sourceCurves;
+    std::vector<Vec3> innerWallBoundary3D;
 
     // Position on tube (computed from boundary2D)
     double          axialPosition = 0.0;    // X center (mm along tube)

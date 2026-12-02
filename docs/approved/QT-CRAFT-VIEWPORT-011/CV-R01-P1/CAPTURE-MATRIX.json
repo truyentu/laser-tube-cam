@@ -1,0 +1,246 @@
+{
+  "viewport": {
+    "width": 1366,
+    "height": 768,
+    "dpr": 1,
+    "language": "en-US"
+  },
+  "requiredCases": {
+    "CV-S01": [
+      "raw"
+    ],
+    "CV-S02": [
+      "raw",
+      "start",
+      "starts-off"
+    ],
+    "CV-S03": [
+      "lead-line",
+      "lead-arc"
+    ],
+    "CV-S04": [
+      "comp"
+    ],
+    "CV-S05": [
+      "micro-count",
+      "micro-interval"
+    ],
+    "CV-S06": [
+      "layers"
+    ],
+    "CV-S07": [
+      "error"
+    ],
+    "CV-S08": [
+      "stale"
+    ],
+    "CV-S09": [
+      "rectangle",
+      "transformed"
+    ],
+    "CV-S10": [
+      "result",
+      "empty",
+      "stale"
+    ],
+    "CV-S11": [
+      "workspace"
+    ]
+  },
+  "states": [
+    {
+      "id": "CV-R01-raw",
+      "state": "raw",
+      "fixture": "F01",
+      "title": "Source only · no current cache",
+      "functions": [
+        "CV-01"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-start",
+      "state": "start",
+      "fixture": "F01",
+      "title": "Committed batch Start",
+      "functions": [
+        "CV-02"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-starts-off",
+      "state": "starts-off",
+      "fixture": "F01",
+      "title": "Path starting off",
+      "functions": [
+        "CV-02",
+        "CV-07"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-lead-line",
+      "state": "lead-line",
+      "fixture": "F02",
+      "title": "Straight LeadIn / LeadOut",
+      "functions": [
+        "CV-02",
+        "CV-03"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-lead-arc",
+      "state": "lead-arc",
+      "fixture": "F02",
+      "title": "Line + Arc LeadIn · independent straight out",
+      "functions": [
+        "CV-03"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-comp",
+      "state": "comp",
+      "fixture": "F02",
+      "title": "Compensation 1 mm · raw reference",
+      "functions": [
+        "CV-04"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-micro-count",
+      "state": "micro-count",
+      "fixture": "F01",
+      "title": "Count 5 · width 1 mm",
+      "functions": [
+        "CV-05"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-micro-interval",
+      "state": "micro-interval",
+      "fixture": "F01",
+      "title": "Interval 10 mm · width 1 mm",
+      "functions": [
+        "CV-05"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-layers",
+      "state": "layers",
+      "fixture": "F02",
+      "title": "L1 / L2 / L8 · selected hole",
+      "functions": [
+        "CV-06",
+        "CV-07"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-stale",
+      "state": "stale",
+      "fixture": "F02",
+      "title": "Inputs changed · old CAM overlay cleared",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-error",
+      "state": "error",
+      "fixture": "F02",
+      "title": "Apply rejected · previous scene retained",
+      "functions": [
+        "CV-07",
+        "CV-08"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-rectangle",
+      "state": "rectangle",
+      "fixture": "F03",
+      "title": "Sharp Rectangle 60 × 40 · face corners",
+      "functions": [
+        "CV-01"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-transformed",
+      "state": "transformed",
+      "fixture": "F04",
+      "title": "Accepted transformed analytic source",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-workspace",
+      "state": "workspace",
+      "fixture": "F05",
+      "title": "Populated B07 / SL shell · current part",
+      "functions": [
+        "CV-06",
+        "CV-08"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-result",
+      "state": "result",
+      "fixture": "F05",
+      "title": "Result context · no current-part CAM overlay",
+      "functions": [
+        "CV-08"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-empty",
+      "state": "empty",
+      "fixture": "F01",
+      "title": "New / empty · no foreign overlay",
+      "functions": [
+        "CV-08"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    },
+    {
+      "id": "CV-R01-display-menu",
+      "state": "display-menu",
+      "fixture": "F02",
+      "title": "Existing Display toggles",
+      "functions": [
+        "CV-07"
+      ],
+      "classification": "PROPOSED render target",
+      "finalQtQA": "NOT_RUN"
+    }
+  ]
+}

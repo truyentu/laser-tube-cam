@@ -1,0 +1,828 @@
+{
+  "schema_version": 1,
+  "id": "GP-12-CLEAR-SPECIAL",
+  "survey_date": "2026-11-20",
+  "status": "CLEAR_INTERSECT_AND_WELD_SINGLE_UNDO_RECORDED_BOUNDED",
+  "full_behavior": "GP-12 PARTIAL; eleven visible Clear branches have bounded core evidence",
+  "sources": [
+    {
+      "path": "docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp12-round-hole-oblique45-20261120.step",
+      "sha256": "0d4ab1dd6a9e809b7a9bde1d9c71a2ff17a0034dc2391405c52ade6ebde50ba9"
+    }
+  ],
+  "exe_sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba",
+  "captures": [
+    {
+      "path": "debug_output/gp12-clear-special-20261120/01-entry.png",
+      "sha256": "968a7b564b6350758dc906198f45a9a01a862e8500efdd797f811ae98e02f685",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/01-entry.png.json",
+        "sha256": "09970a60e6a30b392da293c3b835ff4a5d8418ecdba2148f5de9fa5faefffe5d"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/02-intersect-menu.png",
+      "sha256": "640468c56c343bc76d34dae39a7be574dc983f02b15ceddfd1a84dcdb2aac291",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/02-intersect-menu.png.json",
+        "sha256": "efa7f91d8c03c4078586ac9ac02aa36fdb8bdadca3062c112ec2449891947250"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/03-menu-closed.png",
+      "sha256": "10a932fa8a490ba51d59147108ab89e410ed08b0d8aa25fc3f68362e0d372129",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/03-menu-closed.png.json",
+        "sha256": "11946e757bebbc2fbd2af232d2a104ea9adfaa0cef058c54a60082f435e7e93c"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/04-add-menu.png",
+      "sha256": "264af2277dd85f1416f9f7ae8fbf484b4adceedd7c9c974f6446103ad2f8f6ba",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/04-add-menu.png.json",
+        "sha256": "87e736ddb2001a5c07d8c3222c815ce1b7aac58e01bd9494c6be49e384417ffa"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/05-open.png",
+      "sha256": "fac4990b2e725ef2aa9f7a41310c4b59291ea17c481d118d7d424d49e4a002f1",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/05-open.png.json",
+        "sha256": "3738cbc1c45b177bc9ad3bc37e66ad8d163da49f1daa8294eabcdbcb7844ba33"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/06-filename.png",
+      "sha256": "54eb2841a07638d318b3a32da4de185ebab4b1c91e6ed6011a5e86f92ac04a8d",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/06-filename.png.json",
+        "sha256": "c8782c2ffc943adbf7fee00f2743f6ed30eab38055961e2e8b1191b0c32b6c74"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/07-preview-auto.png",
+      "sha256": "ed7d7c2e2a4c9bcc880d2d9167d6fa7f9fff001c49e0033591a617833fec16fe",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/07-preview-auto.png.json",
+        "sha256": "727231153e7a3f61268e4b0b9f78626bfda9d5e4303a2bcd2997958650e9f91c"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/08-preview-z.png",
+      "sha256": "25b51fb0800d9c0eacb981c28184626afdbfe8abf2ffc5fc4ce39930a0c02099",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/08-preview-z.png.json",
+        "sha256": "706d108aeb477b7868add6d75029e4b39880039ae10568aca4372837b6957c2d"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/09-imported.png",
+      "sha256": "ecd1d49b24d0eca1bc8a23b1b4bb8c9596744bf11d5af5e73b385bc81cf89dc7",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/09-imported.png.json",
+        "sha256": "f68071a1731f626edf44bdb76b29875fdd991ede14d3d2721b9c11b6ec255e9d"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/10-display-menu.png",
+      "sha256": "691f90f92057ed143a55acdeaf7afc3c23695a265e3fc668d9f6f411525033d5",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/10-display-menu.png.json",
+        "sha256": "11d494efcb460a89700399087db7d5b414c1345e87d2d59bd81a8d0ebb49330e"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/11-normals-on.png",
+      "sha256": "5cf08919db76b70e75907346fc5b533a2b1621998e37d8bce00d4f89c7b7247f",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/11-normals-on.png.json",
+        "sha256": "04ee7ccae72f2982c85f25864fc8f1e3682758c2a62ca09f0d65d079e62bf48a"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/12-hole-selected.png",
+      "sha256": "415ec5b1cb3b2e89a13d190342bf96a77771eddcec1a7894c9d0ccc69f934d1c",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/12-hole-selected.png.json",
+        "sha256": "dbe83d290c4b507c49ee2fbc50a5fabc50c96bd90f91c78618c46e586a71e183"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/13-intersect-menu.png",
+      "sha256": "d528dc9eaf14ddf8ef5bb6cd1a8710695ef8068c289cc92ee2f0262a6677e921",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/13-intersect-menu.png.json",
+        "sha256": "3af4541bbc7280d1cdd1a968f2fcbf67850df93d6f1717cd2e664e7fdf4fc63c"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/14-common-applied.png",
+      "sha256": "3388ced4a04426887527e4358cf8248fd7995961b282627a289665321ba7f80f",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/14-common-applied.png.json",
+        "sha256": "951f47642a3668bce7f704e80aeb6ece5a08e7f8eace1c3cf54746adaebf6ca2"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/15-clear-menu.png",
+      "sha256": "bffe65462ce7311aa7f9d91d88faec8736afccc7c1375ad700a9bd1938f1719f",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/15-clear-menu.png.json",
+        "sha256": "cdfc95c25d0e095486cb6442940e374b6e89537878d023bf6c07327e4594186a"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/16-clear-intersect.png",
+      "sha256": "d023806ea21da1ab73616c80d4687e814e13979e64809a24de6dbe7864bb12a8",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/16-clear-intersect.png.json",
+        "sha256": "94d1cf9562bb15bf0e108eead7248f2d93eebf4204d3c424b9ca80909d63bde5"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/17-undo-clear-intersect.png",
+      "sha256": "4ee03e992140f60f71f19851940d08aff3249f93c91007f6060aaeea26ee5019",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/17-undo-clear-intersect.png.json",
+        "sha256": "4b917dbd3ce367463849d9fc6a1b18ff67ff4b273aabdc211ab7e69ce1472167"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/18-undo-common.png",
+      "sha256": "3650bd10372cf08bf4d8b3f248b0a5081262de92ba863911ed8c284248ba9e02",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/18-undo-common.png.json",
+        "sha256": "e7e639d63661305dfa51393b4c6072d0a2b96ec962918609d9cfdaaf3507b5bb"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/19-intersect-clean.png",
+      "sha256": "920cd66ee9efa0ffeebdfb905f99de5cac72b76741faa16cd10c9c8579a0c322",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/19-intersect-clean.png.json",
+        "sha256": "a956abad22525237e82ebbf2a6142445ce2b5a7795f4e09fea0cdc7092c83c2f"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/20-weld-menu.png",
+      "sha256": "d0eb0386d4592da52e39ec49d6518881635af1280db902dfa9e4751c90142bb0",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/20-weld-menu.png.json",
+        "sha256": "03e6961734b6f394eea28a55a60b949d94e10a49eeb3e2a7fa1e9d115bff82cc"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/21-weld-applied.png",
+      "sha256": "899174c1103f8c9741cde21de25ebc658e422ec72b820613cd4c87b6dc008553",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/21-weld-applied.png.json",
+        "sha256": "8395c01a34a1c2e786c1ba989051c0f90a2b664c11bbcd3b31552f105981c8a8"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/22-end3-selected.png",
+      "sha256": "302da1fbc670024c468ff1e6ce3fe92ebf233f8267d7251a8296426ca2e8354e",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/22-end3-selected.png.json",
+        "sha256": "97bc8c0c9dcc27e5045c6778f5ca6aaa0c26ecc70ee1c4532e65c1bbb74cf05e"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/23-weld-menu-selected.png",
+      "sha256": "5ffed0fba6ad341fc77821cb7e8755fa80899ef23f3f1701ea591804a18d5e31",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/23-weld-menu-selected.png.json",
+        "sha256": "d8d6e4d734f7917380f4d775cf384b4dc30d188942531c1c8d4ce3f4debaccd0"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/24-weld-selected-result.png",
+      "sha256": "6dc6c557092b4984d99952c593d044333d0e70b132b5c2121c5341d89bdfd034",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/24-weld-selected-result.png.json",
+        "sha256": "13837e0d5f309906c311684f239fd819a82867e2442d49238aa38e54ebee536c"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/25-clear-menu-weld.png",
+      "sha256": "05fe58edef5ef25d0ab88db748199dcc7194540c3ca3523f067fdfdfa49b13cd",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/25-clear-menu-weld.png.json",
+        "sha256": "962c8abf91146efb4a282b5bdba1cf0b6dc00102eb8446826cc6998d025b954b"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/28-weld-fresh.png",
+      "sha256": "58bb928b5f0c84d5400d8cc89685679ae7142fcc53633cafd4f83456a01504ca",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/28-weld-fresh.png.json",
+        "sha256": "ce0a8d5ccbe267964a495502bcb4f6862c91053b968a8123520e5b857fdd3892"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/29-clear-menu-fresh.png",
+      "sha256": "35ae87945c82b0bf9dedfb96ef9fd35a58d1ca8237eed8e4992ba3438911d608",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/29-clear-menu-fresh.png.json",
+        "sha256": "d7fd6f4e8fc7a8ea4f16af10e6c070b3a26f634ac63a460ed39840cbf53842f1"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/30-clear-weld.png",
+      "sha256": "d419c6fe4132d74c9b22974c5c45ab9dbe62769744dc29eca590da81b7884681",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/30-clear-weld.png.json",
+        "sha256": "ccaf592ceb10a9251605bc8da57cfccbf46fdb2e481305a1963b254d1ac65c0e"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/31-undo-clear-weld.png",
+      "sha256": "c04fa62f7c204fdc120074b492405b638a86086476bcdb90625a7c8c39d9e8bc",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/31-undo-clear-weld.png.json",
+        "sha256": "267b66712648acb7c81699d611d2d0df396bad7d3596760805e7b7c195d7478d"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/32-undo-weld-process.png",
+      "sha256": "f71939f9ce62a40ec36ad0d04858b9f61991eda97cc66b42da68960b28577aec",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/32-undo-weld-process.png.json",
+        "sha256": "cbf5e5966d24416ecdfa500bea844232e49b44c20df4f9b9f3fb7b8afbd883c3"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/33-display-restore.png",
+      "sha256": "0211540327f6f982830e4636f619d25554402c44c9cfeb9cf300d124ef144ae2",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/33-display-restore.png.json",
+        "sha256": "23e91dfe84e26a6a5a4120dba4d92a1eaf60af6925251b86e8ceb5939ac437b7"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/34-normals-off.png",
+      "sha256": "fc5bc45048130e22966afaba3c858ca706c3df9214f63d310c679c637b5b747f",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/34-normals-off.png.json",
+        "sha256": "416fa08033668c139e6260826db88197e73e7dc8bb07e4e54f78b5122c535027"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/35-undo-import.png",
+      "sha256": "7c4ddf187266d4015a851687dcff3aed86561d18dd373280073a26d99f0a26ea",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/35-undo-import.png.json",
+        "sha256": "cb5d395dfee0c595d96d314a27911ed484ae4c57c9262e27b3d8a71f77de1eae"
+      },
+      "opened_by_model": true
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/36-final.png",
+      "sha256": "2ce750b0180e1b5e3ff109e9a04d5cc5869702fd2187be3392414fbee8eb2e47",
+      "sidecar": {
+        "path": "debug_output/gp12-clear-special-20261120/36-final.png.json",
+        "sha256": "cfd7d1fe8ea2642dba071ccce8a2c5f2ea2f5487834a019968bafb05ca261450"
+      },
+      "opened_by_model": true
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/gp12-clear-special-20261120/01-entry.png.json.action.json",
+      "sha256": "19ff1a575aa71d2ab7fb2c80f4fbfa5c79fc25483e3e62d15be282d42851ed22",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/02-intersect-menu.png.json.action.json",
+      "sha256": "9ec91eb65d50127e22ddbfb7ff4e554205476bad4d9620babd7f47011d5ece8c",
+      "action": "escape"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/03-menu-closed.png.json.action.json",
+      "sha256": "8eadd0c89a14c818b5209ce7dc4b22f75c10c515f7e1e71179916b9410a18898",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/04-add-menu.png.json.action.json",
+      "sha256": "ffa53583ac0ff53a5fcdb75d86e05edc409792d8e5d47084b4acb14cce2a5e4a",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/05-open.png.json.action.json",
+      "sha256": "695e4910a8e5a77fc2a3def318e7b064b68835366b74a41e45a81dacff97c490",
+      "action": "filename"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/06-filename.png.json.action.json",
+      "sha256": "88a41c7006f98509be6d3a08e546ff2bc9a33efae032c6ef40d26e45351404ce",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/07-preview-auto.png.json.action.json",
+      "sha256": "3affcbd70978680c59351a783f53c5ce4d2cace58a3ed606a340c31a63192277",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/08-preview-z.png.json.action.json",
+      "sha256": "7853571c52b3a021131a0e456712b8352d481dab5a784f5baa76c59777cf688c",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/09-imported.png.json.action.json",
+      "sha256": "69c4dd1729f5e4dc92e4735e9a6725aa06502d60dd4f3f4189535ff757848550",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/10-display-menu.png.json.action.json",
+      "sha256": "d97184f1f21b1583d35388de66aa24bf936c1fff7c4327e9fa39a046248bf338",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/11-normals-on.png.json.action.json",
+      "sha256": "ea6b0e1b0af60166e4a27f024bb35c53262741451570e420dd2f83889cb44abe",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/12-hole-selected.png.json.action.json",
+      "sha256": "31a19d07fb932dfdd8e5f358985a0bd5cd354700bb6e3600850ec27bb5dec401",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/13-intersect-menu.png.json.action.json",
+      "sha256": "eb378b7322934994de517620be2ae74aab17ce4ab5b6ab925ab3a6aa16a40085",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/14-common-applied.png.json.action.json",
+      "sha256": "1df30d16e7f6c2a595d9c5ca7209006ac61d17e44312fabf2ebeac2bc264e9af",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/15-clear-menu.png.json.action.json",
+      "sha256": "bd4992900d0e02ebd1e84ae859ad42a585045c4f18b4f558787961fa6283edb4",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/16-clear-intersect.png.json.action.json",
+      "sha256": "d317b916fd57b5ca6367c1d5ffe57c9a465781db30165b5bcf96a76b62e7b255",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/17-undo-clear-intersect.png.json.action.json",
+      "sha256": "cd71ef52300ed768a16c2b6763bd471f01fe66729d0a80a98f5a7a16f92c56c6",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/18-undo-common.png.json.action.json",
+      "sha256": "7f4b6cac043159c1cc5eb0429702a7850dd545ff3372b6e04577ad454c1ea286",
+      "action": "escape"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/19-intersect-clean.png.json.action.json",
+      "sha256": "d14c000302506b4ccbf2c56e388f59b2624aac658137a0edf0d5de20f745628e",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/20-weld-menu.png.json.action.json",
+      "sha256": "716e5b38549ecea2b104befdb830186d3ee93450af7b5ce11ecbf45ca8e252e9",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/21-weld-applied.png.json.action.json",
+      "sha256": "1687b033cc7212266ccc3be6f958a88424c6825a154c49224a283ec5534c51a6",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/22-end3-selected.png.json.action.json",
+      "sha256": "82f0b746df95528226effc8063251678508abc6bec8b951164df375d0c0cb973",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/23-weld-menu-selected.png.json.action.json",
+      "sha256": "755601468913ec3c8c51b9dd1ebbe82033a5652a54a6ec3ef39b35e4163da8c3",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/24-weld-selected-result.png.json.action.json",
+      "sha256": "ca3b3cabf5562718cf1521ba26039b0aa9148f54864aa8a65ef7ed296949fd74",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/28-weld-fresh.png.json.action.json",
+      "sha256": "4fd14c84d12e0dd490866078a1196163acc0bd6d2ca50b064cc92091cc1c9533",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/29-clear-menu-fresh.png.json.action.json",
+      "sha256": "5c348fa0a339403c1e29fa6a68a6de62bdf3d3429c81750ece571c36086365b5",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/30-clear-weld.png.json.action.json",
+      "sha256": "47c4234c2ccdf4b12040a4919553d28b8f9cffc1c1d44405534406538ac9f9b2",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/31-undo-clear-weld.png.json.action.json",
+      "sha256": "7f31826e8735bc8f05ad1aa6c42d245ab4c7e190ab659b886249abea5cf518c4",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/32-undo-weld-process.png.json.action.json",
+      "sha256": "3377af23b7ad388c8860c6717ff590b4f1e54b7ffdc8fd502ad540c7f65a655c",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/33-display-restore.png.json.action.json",
+      "sha256": "c890cb1b44c25f17bd2be0f051eaf9d93ed9c1394b07202b7a96b2b36b475254",
+      "action": "popup-click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/34-normals-off.png.json.action.json",
+      "sha256": "5a222ecfa39f3432a6c6d35f16c88ae6241b98d3bd90030f43d71a57eaf9eaf9",
+      "action": "click"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/35-undo-import.png.json.action.json",
+      "sha256": "1cf2d801b0e00c1ad4e4b40126ad631ed804f251625588970dffae68b4344c77",
+      "action": "escape"
+    }
+  ],
+  "receipt_counts": {
+    "click": 20,
+    "escape": 3,
+    "popup-click": 8,
+    "filename": 1
+  },
+  "comparisons": [
+    {
+      "a": "12-hole-selected",
+      "b": "16-clear-intersect",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Clear restores pre-Common selected viewport",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "14-common-applied",
+      "b": "17-undo-clear-intersect",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Single Undo restores Common selected viewport",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "12-hole-selected",
+      "b": "18-undo-common",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Cleanup Common restores selected baseline",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "12-hole-selected",
+      "b": "14-common-applied",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Positive process discriminator",
+      "differing_pixels": 631,
+      "diff_bbox_local": [
+        540,
+        263,
+        593,
+        303
+      ]
+    },
+    {
+      "a": "11-normals-on",
+      "b": "19-intersect-clean",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Cleanup and deselection restore baseline",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "19-intersect-clean",
+      "b": "21-weld-applied",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Empty-selection Cancel control",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "22-end3-selected",
+      "b": "30-clear-weld",
+      "region": [
+        560,
+        160,
+        1100,
+        530
+      ],
+      "purpose": "Raw geometry box includes lower pointer glow boundary",
+      "differing_pixels": 64,
+      "diff_bbox_local": [
+        167,
+        368,
+        218,
+        370
+      ]
+    },
+    {
+      "a": "24-weld-selected-result",
+      "b": "31-undo-clear-weld",
+      "region": [
+        560,
+        160,
+        1100,
+        530
+      ],
+      "purpose": "Raw geometry box includes lower pointer glow boundary",
+      "differing_pixels": 212,
+      "diff_bbox_local": [
+        21,
+        190,
+        289,
+        370
+      ]
+    },
+    {
+      "a": "22-end3-selected",
+      "b": "32-undo-weld-process",
+      "region": [
+        560,
+        160,
+        1100,
+        530
+      ],
+      "purpose": "Raw geometry box includes lower pointer glow boundary",
+      "differing_pixels": 64,
+      "diff_bbox_local": [
+        167,
+        368,
+        218,
+        370
+      ]
+    },
+    {
+      "a": "22-end3-selected",
+      "b": "24-weld-selected-result",
+      "region": [
+        560,
+        160,
+        1100,
+        530
+      ],
+      "purpose": "Positive Weld process discriminator",
+      "differing_pixels": 12809,
+      "diff_bbox_local": [
+        20,
+        7,
+        504,
+        355
+      ]
+    },
+    {
+      "a": "24-weld-selected-result",
+      "b": "31-undo-clear-weld",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Raw viewport includes pointer/glow difference",
+      "differing_pixels": 7726,
+      "diff_bbox_local": [
+        276,
+        216,
+        544,
+        465
+      ]
+    },
+    {
+      "a": "01-entry",
+      "b": "36-final",
+      "region": [
+        305,
+        134,
+        1338,
+        599
+      ],
+      "purpose": "Raw final viewport comparison, no masking",
+      "differing_pixels": 7732,
+      "diff_bbox_local": [
+        383,
+        241,
+        1030,
+        465
+      ]
+    },
+    {
+      "a": "01-entry",
+      "b": "36-final",
+      "region": [
+        738,
+        210,
+        912,
+        520
+      ],
+      "purpose": "Final eight-hole array including preexisting gap4",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "01-entry",
+      "b": "36-final",
+      "region": [
+        763,
+        297,
+        800,
+        347
+      ],
+      "purpose": "Preexisting gap4 control",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "22-end3-selected",
+      "b": "30-clear-weld",
+      "region": [
+        560,
+        160,
+        1100,
+        520
+      ],
+      "purpose": "Clear restores pre-Weld contour/vector region",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    },
+    {
+      "a": "24-weld-selected-result",
+      "b": "31-undo-clear-weld",
+      "region": [
+        560,
+        160,
+        1100,
+        520
+      ],
+      "purpose": "Single Undo restores Weld contour/vector region",
+      "differing_pixels": 148,
+      "diff_bbox_local": [
+        21,
+        190,
+        289,
+        346
+      ]
+    },
+    {
+      "a": "22-end3-selected",
+      "b": "32-undo-weld-process",
+      "region": [
+        560,
+        160,
+        1100,
+        520
+      ],
+      "purpose": "Cleanup Weld restores baseline contour/vector region",
+      "differing_pixels": 0,
+      "diff_bbox_local": null
+    }
+  ],
+  "new_log_lines": [
+    "(11/20 13:37:34) Command: Add from file",
+    "(11/20 13:37:34) Complete",
+    "(11/20 13:38:12) Normal vector",
+    "(11/20 13:39:01) Command: Common",
+    "(11/20 13:39:43) Command: Clear intersecting hole",
+    "(11/20 13:40:01) Undo: Clear intersecting hole",
+    "(11/20 13:40:19) Undo: Common",
+    "(11/20 13:41:30) Command: Compensate all section",
+    "(11/20 13:41:30) Cancel",
+    "(11/20 13:42:35) Command: Compensate all section",
+    "(11/20 16:16:58) Command: Clear weldseam compensation",
+    "(11/20 16:17:20) Undo: Clear weldseam compensation",
+    "(11/20 16:17:44) Undo: Compensate all section",
+    "(11/20 16:18:24) Cancel:Normal vector",
+    "(11/20 16:18:45) Undo: Add from file"
+  ],
+  "process_inventory_equal": true,
+  "manual_pages_text_read_and_full_png_opened": [
+    48,
+    49,
+    50
+  ],
+  "manual_assets": [
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.txt",
+      "sha256": "56bedebc00c60e29e21abee07500540f5aa470e63d28016918efb219cb1591ba"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.png",
+      "sha256": "d9938133cd5e1cd9895e55cfccbbd618875f99bdb9d579f7af9bc6f17d7812db"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-049.txt",
+      "sha256": "53d7de5f9a174df197aab04ff4ca4b7278e714d051aa92b56d5f8d8fd5a23683"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-049.png",
+      "sha256": "ba57244e34367ceafb6856fe1138e1940184938876b1f67a6cb7a6f7e35f9ceb"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/manual-050.txt",
+      "sha256": "1ed5c0197fe45dd0e558fd2794f1a69cb84156ee1504cfb378350d87050d6cad"
+    },
+    {
+      "path": "debug_output/gp12-clear-special-20261120/manual-050.png",
+      "sha256": "2d42f8875d36ab518596b596d2b11b5537f1505415bcee66b0368bf29a99aed4"
+    }
+  ],
+  "native_capture": "INHERITED_UNVERIFIED; inventory/AX/activation usable",
+  "fallback": "Existing exact-app helper, unchanged; source25 pre-receipt refusal; capture27 occlusion refusal; fresh28 recovered without input replay",
+  "viewing": "34 app PNGs, full manual PNG48/49/50 and three derived comparisons opened",
+  "weld_undo_rgb_detail": {
+    "region": [
+      560,
+      160,
+      1100,
+      520
+    ],
+    "different_rgb_pixels": 148,
+    "green_channel_diff_bbox": null,
+    "interpretation": "Observed R/B become lighter along contour1; overlay/display difference possible, internal cause OPEN. No exact RGB/geometry parity claim."
+  },
+  "cleanup": "Five own history edits undone: ClearIntersect/Common/ClearWeld/Weld/Import; Normal vector OFF; original gap4 retained; next Undo preexisting Manual microjoint DO NOT RUN",
+  "open": [
+    "Vertical/Horizontal Clear variants",
+    "Exact native coordinates/vectors/topology and Weld 4mm policy",
+    "Mixed processes and other scopes/nests/shared source",
+    "Redo/repeated/empty Clear for these two branches",
+    "Cache/revisions/persistence/machine behavior"
+  ]
+}

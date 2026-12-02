@@ -108,3 +108,28 @@ TEST_F(DxfWrapTest, BoundsValidation) {
     EXPECT_TRUE(result.success);
     EXPECT_GE(result.warnings.size(), 1);
 }
+
+
+TEST_F(DxfWrapTest, NestedHoleRecognitionOrdersInnerContourBeforeOuterAndSetsParent) {
+    Contour2D outerBox;
+    outerBox.points = {{20, 20}, {60, 20}, {60, 60}, {20, 60}};
+    outerBox.isClosed = true;
+
+    Contour2D innerBox;
+    innerBox.points = {{32, 32}, {48, 32}, {48, 48}, {32, 48}};
+    innerBox.isClosed = true;
+
+    ImportedGeometry geom;
+    geom.source = ImportSource::DXF;
+    geom.dxfCutContours = {outerBox, innerBox}; // outer listed first in raw DXF
+    geom.nestedHoleRecognition = true;
+
+    DxfWrapStage stage;
+    auto result = stage.execute(geom, profile, *mapper);
+    ASSERT_TRUE(result.success);
+    ASSERT_EQ(result.features.features.size(), 2u);
+
+    // Inner contour must be ordered BEFORE outer contour and carry outer's id as parentId!
+    EXPECT_EQ(result.features.features[0].parentId, result.features.features[1].id);
+    EXPECT_EQ(result.features.features[1].parentId, -1);
+}

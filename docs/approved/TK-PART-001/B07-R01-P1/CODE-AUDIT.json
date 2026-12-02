@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-10",
+  "method": "Read-only full/targeted code inspection; scoped rg file search; no product source edit/build this batch.",
+  "files": [
+    {
+      "path": "src/core/tube_document.h",
+      "sha256": "6D9DA5C798097E8B70F84EDB2932CFADB9C137B2A98D458631937F9EACF4003F"
+    },
+    {
+      "path": "src/ui/DocumentController.h",
+      "sha256": "C4D62FC2A36AB88DDBC4D0AB4FF8C60E520A41D46675FC8CCF8C6696447E37E0"
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "649CBFE21D436C70C66F5B3D6D3FD574339DB680009F28948812B39E2734465D"
+    },
+    {
+      "path": "src/ui/MainWindow.h",
+      "sha256": "C89B3E3D4C86FCF6360295533344201C7128EB8550FF2EE49E3FBFBDB9A1611A"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "E73349DC1ECF3E6924AF04A665A6E5FE5EC43007B65E68162E96129238965501"
+    },
+    {
+      "path": "src/pipeline/PipelineRunner.cpp",
+      "sha256": "241D566245F5808D3713E60C8B757C514068C879BA927DB7230B8C0F3BF2F2DF"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C01",
+      "file": "src/core/tube_document.h",
+      "finding": "Single profile/imported geometry document; explicit multi-part/stock result ownership is needed."
+    },
+    {
+      "id": "C02",
+      "file": "src/ui/DocumentController.cpp",
+      "finding": "Import replaces document geometry; target append-to-library requires a core model change."
+    },
+    {
+      "id": "C03",
+      "file": "src/ui/MainWindow.h",
+      "finding": "autoGenerateEnabled_ defaults true; MainWindow importComplete can trigger Generate. Reconcile with explicit stages."
+    },
+    {
+      "id": "C04",
+      "file": "src/ui/DocumentController.cpp",
+      "finding": "onPipelineComplete clears dirty; separate unsaved document state from derived validity."
+    },
+    {
+      "id": "C05",
+      "file": "src/pipeline/PipelineRunner.cpp",
+      "finding": "Runner proceeds through kinematics and postprocess; enforce ADR-002/003 CAM boundary deliberately."
+    },
+    {
+      "id": "C06",
+      "file": "src/ui/DocumentController.cpp",
+      "finding": "exportGcode and MainWindow wiring currently export G-code; no real LTCP serializer established."
+    }
+  ],
+  "search_limit": "No src/io directory or LtcpWriter/LtcpReader filename returned in scoped repository search; external branches not searched.",
+  "implementation_verified": false
+}

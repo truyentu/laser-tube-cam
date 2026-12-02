@@ -1,6 +1,7 @@
 #pragma once
 
 #include <core/cut_feature.h>
+#include <core/import_options.h>
 #include <core/tube_profile.h>
 #include <core/types.h>
 #include <geometry/api/ITubeAnalyzer.h>
@@ -20,7 +21,9 @@ struct RecognitionOutput {
 
 class RecognitionStage {
 public:
-    RecognitionOutput execute(ITubeAnalyzer& analyzer, const TubeProfile& profile);
+    RecognitionOutput execute(ITubeAnalyzer& analyzer,
+                              const TubeProfile& profile,
+                              const ImportOptions& options = {});
 
 private:
     std::vector<int> findMainFaces(ITubeAnalyzer& analyzer, const TubeProfile& profile);

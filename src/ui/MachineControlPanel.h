@@ -59,7 +59,8 @@ private:
     QWidget* container_ = nullptr;
     QPushButton* modeBadgeLow_ = nullptr;
     QPushButton* modeBadgeHigh_ = nullptr;
-    double jogSpeed_ = 1000.0;
+    double jogSpeedLinear_ = 5000.0;   // mm/min (HIGH default)
+    double jogSpeedRotary_ = 3600.0;   // deg/min (HIGH default)
 };
 
 } // namespace ltc

@@ -1,0 +1,2914 @@
+{
+  "schema_version": 1,
+  "id": "GP-05-SIZE-RANGE",
+  "status": "SIZE_RANGE_EQUALITY_RECORDED_BOUNDED",
+  "full_behavior": "GP-05 PARTIAL",
+  "updated_at": "2026-11-19T13:29:41.212012+00:00",
+  "sources": [
+    {
+      "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/tubekit-b02/fixtures/gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": [
+    {
+      "page": 42,
+      "printed_page": 42,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-042.png",
+      "sha256": "260635afbc05a1359ad3c7b9204345a955157a7c7df577aad450f69fa5d71de7",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-042.txt",
+      "text_read": true,
+      "full_image_opened": true
+    }
+  ],
+  "images": [
+    {
+      "image": "debug_output/gp05-size-range-20261119/01-entry.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/01-entry.png.json",
+      "sha256": "ae293b0fe20d958e1030773b0180beddd938a8a5c8f0451fd528a6f21a9e7e06",
+      "sidecar_sha256": "433ba43bd16278379440ca35f7c1bf4690e8010be5705371412377303aa4f3c3",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093248.1946344,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/02-zoom.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/02-zoom.png.json",
+      "sha256": "218bc276bb7183f808c266540aa2d4e3da04c7457c96bce5f18daca2b0f7f6ca",
+      "sidecar_sha256": "ae63520309438c54b04625db25fc06cb25b9a87174ba730cd5dc7fd6f07fe3b0",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093266.0626917,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/03-zoom.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/03-zoom.png.json",
+      "sha256": "2233141d8c3aa96ef3b167868904dfd2e3c41c3617a7c4249e79d76132347e5f",
+      "sidecar_sha256": "f361eb92acfef430249b08c8a17a58932867d41328e90070c297a0ca52f9bb45",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093278.823439,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/04-selected.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/04-selected.png.json",
+      "sha256": "2c310b54d2bafd60beb4aea9728956b158bbe884dcae7cdea450943db9a86d00",
+      "sidecar_sha256": "964e12582f66a4db79142e007c825c4ea1155ae7fe7f99bd475358f3f09b5c96",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093310.9117768,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/05-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/05-menu.png.json",
+      "sha256": "ddc7c92e9548e79407dba7750970feace71930db05be6e0ba83ae5363f7ba9a6",
+      "sidecar_sha256": "db33136f039bc1504330aea2b4186ceb910b89bac520236d847ade365c3b1b0f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093326.369197,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/06-entry-form.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/06-entry-form.png.json",
+      "sha256": "0ac1b93df335e8a86470f019540afb322fd5941b4f1f5384a13caf253e35edc2",
+      "sidecar_sha256": "da193ec90a1988d55a9dbe9515a699807f85d060ba233b11b8b4c07a49dd09d1",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 29102016,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093342.596352,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/07-width2.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/07-width2.png.json",
+      "sha256": "6f2ddc02d4869d67f65b75139835b6c88bd4d93764a32ba8379716f8eba5e06a",
+      "sidecar_sha256": "44336d770ef8596e7692559e0d9cc68e13ff59f961e8f053553edda72efe3f8c",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 29102016,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093360.31048,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/08-min639.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/08-min639.png.json",
+      "sha256": "22cfa7a0df5b3a0a308f2d4af3cf52b801a67b2e7cfa763710779ce2d52a6fee",
+      "sidecar_sha256": "1f57fe7d57c32bf57273bbef50065cc843c02b3427c6f4f79875dbafa285c728",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 29102016,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093389.5874212,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/09-smaller639-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/09-smaller639-settings.png.json",
+      "sha256": "30e9a0dbefd39407fb47274c2c534df412188aba56b4384dfcb91d4a777909e1",
+      "sidecar_sha256": "e3c7045981b5916fdbfc20b2dac56b76ce2e1056d87ccb9365b46d65bf27b2f6",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 29102016,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093403.337953,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/10-smaller639-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/10-smaller639-result.png.json",
+      "sha256": "c1cd1a0d97cc0da2c5921b25d5268a39f52d6a53722dc309b74189e0d2550039",
+      "sidecar_sha256": "0a98adce6e0750fde8f8d4d7069888f25f7f26b41a7d4ab1f8e884dc5909730e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093419.6284306,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/11-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/11-menu.png.json",
+      "sha256": "e26d423f10bbf7e4b344e7ad3d13ddae845e80057a3241df8d1f658381a773f7",
+      "sidecar_sha256": "5c72f6674086ada5a67b1fc58375596e7c483a313ca9a57f53b29ce059c12b70",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093434.0252485,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/12-smaller-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/12-smaller-reopen.png.json",
+      "sha256": "47a47ff7653e7c2e421ee5166cab0b7f90001c0ad8cfb1b51563ab725dbb1053",
+      "sidecar_sha256": "4a7632096a21a11fa15e6b9c1f9f02c09ff2f94f5d30e908d62cd92ce73cfbbf",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 23005164,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093448.5681565,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/13-smaller64-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/13-smaller64-settings.png.json",
+      "sha256": "21ff07e97a22b72f67e0d3bcc1f39189aff0ac2b673049646177aa163fc2f9ae",
+      "sidecar_sha256": "6872989f7470787fcc4e1c3bd6e158baed22f87e0a74b843245abeb7c6912c98",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 23005164,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093470.0486586,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/14-smaller64-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/14-smaller64-result.png.json",
+      "sha256": "f145403ae237633384d7c1c854ea68beeb78ee961de31bbf0ba348b18f5d9d72",
+      "sidecar_sha256": "86020b9f7c7c63d957a9e71edf738f1628b04f3caf57eda0c71292f990bd11fb",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093485.4791274,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/15-smaller64-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/15-smaller64-undo.png.json",
+      "sha256": "34be51f8398500f0c34dd945a053cabfdda28fb6412eefa8ea44e75d2ef7524b",
+      "sidecar_sha256": "9f0394c845bad8c2cf1dd1b899b7ffb6e6e1b8e65b2ac589085a12e79a0a2729",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093503.4593327,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/16-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/16-menu.png.json",
+      "sha256": "32709262e585e815826a716668e67cec2fad802bd5d9d773deb474f23ace0c88",
+      "sidecar_sha256": "126aa1a6fd1e08d683e8d02e446f2fc6a28964578c16bbb16ecd62accdcaa097",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093530.5315056,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/17-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/17-reopen.png.json",
+      "sha256": "b30bfffaa3499b24937f344bca92da30532a71ce22c3fcdb07264082c7da4c59",
+      "sidecar_sha256": "c1e56037d1ba35929db1bb1a7d155788b265ede1ea16e2a0188cb4f3e23a1e15",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 233440142,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093548.1894577,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/18-smaller641-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/18-smaller641-settings.png.json",
+      "sha256": "1460ca2d4932d25f8079f54c7cc21d26f3c614791c98dd470c230a18510dbc77",
+      "sidecar_sha256": "f3befa35e8bfdbc9f10000d79e0f697b0e6e6ff48e1938e954122a5b4c726f0f",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 233440142,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093563.7365708,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/19-smaller641-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/19-smaller641-result.png.json",
+      "sha256": "26ad67e300ef706430b2e5fbee966fce00b455068f9d1b6d51cb84546db7d99b",
+      "sidecar_sha256": "f613e4a785ae46dd8fc79179243b527a9cfd822352568794074df92f4aa21959",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093579.3413281,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/20-smaller641-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/20-smaller641-undo.png.json",
+      "sha256": "85417b2e2c04f3bd1390740625e320a980693950fc042fba1ba2414f2459c967",
+      "sidecar_sha256": "22a9f0b20df45c5f9a5f3fb8c487793eeb5b74eecf6841ae2401d1ac9fa2a9f7",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093594.0763745,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/21-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/21-menu.png.json",
+      "sha256": "c6ce5a9e9889e127cd21118d55329a9bf8dc82f5fd4dd882d283d2f82115439e",
+      "sidecar_sha256": "8cb14a800db3fd40f55eef7f07f7ddda89cf3f11cfcd281e006ef9437a5faa13",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093607.022298,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/22-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/22-reopen.png.json",
+      "sha256": "160f3a6443ae33dc0515aaec6f8062231b184016296164f9d12aa548ccbbdd3f",
+      "sidecar_sha256": "b37358e57a6c753a5fb51c2966fe90566de42d5f27e571f79e89f3975e2d022a",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 16189144,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093624.1647193,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/23-max639.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/23-max639.png.json",
+      "sha256": "d0dd6f39bce2a62f942ca085a54df144d7885138d6c63b51ef6cef9ae4cb3b49",
+      "sidecar_sha256": "384b9e6fe070d61be0a3c39e8ee4fe02278d8b91b51f0eb11ff50d54550522de",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 16189144,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093638.9591522,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/24-min0.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/24-min0.png.json",
+      "sha256": "0fcb4ab2bbf0bf9fbdb26feea8611b531f24d91c52208c2490ab1c2f32a35436",
+      "sidecar_sha256": "f1d6c9f8c798b2d65f43556fe64254da1d3b11774956af48b57a174e731336e1",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 16189144,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093654.6451097,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/25-larger639-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/25-larger639-settings.png.json",
+      "sha256": "2b9b0e86442e6964544e880cfed69519ff4c72cceee7e6236df685f507114dff",
+      "sidecar_sha256": "7bee14ebb6b831718ba4d17fd6ebf23a1b6690cbf83176b98cc48b2a9deaafd3",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 16189144,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093667.4723659,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/26-larger639-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/26-larger639-result.png.json",
+      "sha256": "548e53af0e4bc17365a10efeefdf4b00f7ae6ff55957c910610076414c094b84",
+      "sidecar_sha256": "91d43dd864edfb22b8b277a44df227a0e53cead4ee696146546d4d5881595128",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093681.787002,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/27-larger639-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/27-larger639-undo.png.json",
+      "sha256": "bb02e73841637465b7d83f3f0bdff2fd1c6776f3b69f54592a776c8aab22cfc8",
+      "sidecar_sha256": "630e96d9a0171616c45791c975ebd8fc04561fe578ee22e2d7c8609d024d65f3",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093696.1290936,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/28-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/28-menu.png.json",
+      "sha256": "ca90235b82acd7e18a09fa782d1bb78439ec5b264a403e3fb0b248254a77f7e9",
+      "sidecar_sha256": "89ded987602c5a9c5a45087b6e08551aa2e9593f6e10dc2f900541216aa8440f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093711.3534474,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/29-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/29-reopen.png.json",
+      "sha256": "7eeb8808067426300195515432c9886fe319bcbb7e912ba9ff740b16808e7cdd",
+      "sidecar_sha256": "ec71f6790eab253f5a1cffbe47540cbecb0e5c949868be7b4214d3c0c50497c3",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15141600,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093727.74503,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/30-larger64-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/30-larger64-settings.png.json",
+      "sha256": "4c740c2f7df78c5cfd3ecdc09d11039416af74657a2a3b2740ec098488955957",
+      "sidecar_sha256": "a88426deb1c1548895ce06636709e806b70d8ff904d22eb5ee03a9539bd867a5",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15141600,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093743.239182,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/31-larger64-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/31-larger64-result.png.json",
+      "sha256": "0dcdcb9b6290d88b56b3cb31d571f12df246b73ce191804ea34b2ad90532023a",
+      "sidecar_sha256": "3b3327bbee5fa6b2fef7c183239cb787db9b6b2ebf4c1611f4f0fa2328bc9d62",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093758.3644135,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/32-larger64-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/32-larger64-undo.png.json",
+      "sha256": "2b9c56ebea5e5dcea87124067a200c3e5e5944b51125300e6e5a9ae155e9d036",
+      "sidecar_sha256": "d840f4b58aa22b2c1f0f5f9e5d1309432ac17944bbfddee7bc78e681e0bfd56e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093773.36303,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/33-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/33-menu.png.json",
+      "sha256": "da28181d26163509147c238e84eb531a54351c6c3a4a881e53f13ce7f0ee8daa",
+      "sidecar_sha256": "5c6554b11fb6184bfba7756923fc095e0749256120764dc15f446356de9c7d63",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093791.1302571,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/34-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/34-reopen.png.json",
+      "sha256": "48e5ea1f8463002e2ca669426ab5a914bcb93fada4c73aa3d7c0b0816f862dac",
+      "sidecar_sha256": "1f9a8fd3c6139bee9273fef9e493ac6d125039a8295c44c6cd8b33cb21fef733",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 18088900,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093806.228426,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/35-larger641-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/35-larger641-settings.png.json",
+      "sha256": "ad01b26a1d29188b3afbb6c36ad8ebff989218fe009f9a3f9f5ccb1175ca1e72",
+      "sidecar_sha256": "a1ef654d7b7f43c52b73040fcf837d9c4d5dd88cf6aac623977e1a6e888a55c3",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 18088900,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093822.1491506,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/36-larger641-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/36-larger641-result.png.json",
+      "sha256": "82259344aa2a7d8d65076441cf62b9e1f5ddf153fa19b68da153e9ba9c5f69c1",
+      "sidecar_sha256": "24c9b5bd3c0d49bd24c1a5d91f8753adf5d5e603f38aefdc65e82f9f14428a96",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093836.5424337,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/37-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/37-menu.png.json",
+      "sha256": "552b15a7a424e0faf20cb1a4bf16e3255c134a370518c74c0ea993d6cd4f3a50",
+      "sidecar_sha256": "17a12a5d5cc3a8ef86f30c8c48914b8cfb5604519342a6cfbc594ab992ebb751",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093853.413889,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/38-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/38-reopen.png.json",
+      "sha256": "3595ec244d29e9e76a8770f232f777a8ee642ac8b0782bf351c2f891843b84b6",
+      "sidecar_sha256": "173f4654b2383375f5fb75e2fa17b734470818f23e101f3bb4105ef0da2f0349",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 9440522,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093870.5601947,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/39-min639.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/39-min639.png.json",
+      "sha256": "4c5aeaae2dfd60a06f956b158b70b396579aa97fa6bf15a11fcea1830ddb8782",
+      "sidecar_sha256": "f3a6d2d0a8f332982c9718dc30c3aa5f947ceda60713d261fde068bd3ad5e2e3",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 9440522,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093885.324762,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/40-between-inside-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/40-between-inside-settings.png.json",
+      "sha256": "ae5d923623466b544d783231d22db0f2219587d3a50823d39b716025e922afb3",
+      "sidecar_sha256": "7af274cabfb0de4cfaa8463c476a2d86a8ff8f284888088fe9cd2f7afca49996",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 9440522,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093901.46966,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/41-between-inside-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/41-between-inside-result.png.json",
+      "sha256": "b7ba3e71493e9f05a40ef8d24a0a852b756b20eaa8ca98182ff40b663fa6ca7a",
+      "sidecar_sha256": "41bdae754dc6491ceb634c489c5ff8b5d5fbc4d33ebdbaa489faba2b03c30550",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093918.3180766,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/42-between-inside-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/42-between-inside-undo.png.json",
+      "sha256": "462e60c7bddd4430180efb45b6c0fa0f904dc67ddb922825dc5ef4a6d09cbeae",
+      "sidecar_sha256": "04f7d215456501671126fac0fb1b6842173a8823fc48f33f10a9504516e81a26",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093932.4380016,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/43-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/43-menu.png.json",
+      "sha256": "395539e34d775d8b915368ad27c133e4a314872f689ae46580dbb606d52ef03d",
+      "sidecar_sha256": "759064da760c5b07efde2d61f39df5d8eb3006e62bb3c10b6616c0134268b30d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093945.8833394,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/44-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/44-reopen.png.json",
+      "sha256": "dfb71a81e5cea617ba4a69eb300cc7c3be4a4555cdbf99f77ea5575b911d7f2d",
+      "sidecar_sha256": "d8c57606396f1316563c102ce667aa70b98c2713b4dde37d2ba37eb7b89de5f6",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 30609002,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093964.8292792,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/45-between-min64-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/45-between-min64-settings.png.json",
+      "sha256": "d018b8ef9e90736749820c776b9bcf60f4146728ddc16b23058d18ce8cde198c",
+      "sidecar_sha256": "8e04cc17b96897dff7832b0792e8e69204fdb8a123327208860ff15ce4eed72d",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 30609002,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093981.5209115,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/46-between-min64-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/46-between-min64-result.png.json",
+      "sha256": "065b6222985ef23b37bf56c5e941c1a3dce5da48de14a4e786308dd69ce557b2",
+      "sidecar_sha256": "05e0d058155bf63643c71bfcf6022bd6cd20a3544b0a9cecf62baa8f762f56f9",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795093999.0574179,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/47-between-min64-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/47-between-min64-undo.png.json",
+      "sha256": "e2a470b282626706f944a114c16a3b6e5edff6e84c66155ba4f0c753168e26c9",
+      "sidecar_sha256": "c86d77b88da6996e3ff5a1042c41bdca80830cfcdfb140828ae98bf0f012d61d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094014.8897088,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/48-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/48-menu.png.json",
+      "sha256": "f4e0553127a8e4bf1af027412370b6dc387c83b4147f3e45b1b7831f7f599982",
+      "sidecar_sha256": "a3775cf8aa1dcee2aff1edea8040589dc3c0998ea9771e0165232fc08e47c46c",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094031.9478114,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/49-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/49-reopen.png.json",
+      "sha256": "74e3f387de2bbc4187aec8aed758d1a41d2515ca21a841ea70d48cd17fed7706",
+      "sidecar_sha256": "541ca4383f230993101cec50629a360f88b68c4b2121ecf494ba5ec9d5f64359",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15797034,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094047.9729955,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/50-between-both64-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/50-between-both64-settings.png.json",
+      "sha256": "9496e72ef1eaa78a2a41402a4dec34b0fc36f12c224577d03c21ba4a3ab876e7",
+      "sidecar_sha256": "4f5453af5517b4d36886b7eb1f2e95d2688d6b92a7240c722b6fece1a6aa9d4a",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15797034,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094066.5585728,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/51-between-both64-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/51-between-both64-result.png.json",
+      "sha256": "5e45a01515f7c2f41a3aaf257974ac215f2df1dc23d3c3d2c628923a882256c4",
+      "sidecar_sha256": "365d5956e25cf1427414e8a7d9aa106f1b1e629a33e5135299452e6c91946707",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094083.0899904,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/52-between-both64-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/52-between-both64-undo.png.json",
+      "sha256": "91cbb28f86f1105c626994b29498db62d4e980f50278d5f20a48b551357e872d",
+      "sidecar_sha256": "b6a1b17d28081cf52ba02ddbd433232555bc8de7c0814d9aac63905f0d069759",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094097.0848768,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/53-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/53-menu.png.json",
+      "sha256": "73d8b2c915c02ab6b38491d994b6bbed96193b7336cd5a11dd6168076efb1fb6",
+      "sidecar_sha256": "958a7cb51e56942a93f7f6c42f236eda701c20c94a46874fef75cc34dbf5ea55",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094109.7026608,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/54-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/54-reopen.png.json",
+      "sha256": "9b404c22a6a2235dfb4fa76a4c4de0e6a14ef75fc095853314df734fa6846067",
+      "sidecar_sha256": "23f6f8dc10a4ad4d9e6f5956a7e5eb71f55523490144f81381eb445e566a3987",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 13895558,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094125.4885948,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/55-between-max64-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/55-between-max64-settings.png.json",
+      "sha256": "9885c5731857f0af4c6f0be7cbdcc17689a7c826ec7a04befeda88fcdcbe0c56",
+      "sidecar_sha256": "97a5390edeb6c6fcc9fcf61d8064c02956eefc0d187012221a8c9962b7e590dd",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 13895558,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094144.6360266,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/56-between-max64-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/56-between-max64-result.png.json",
+      "sha256": "be9c436fde83661082cfb94ba858f46e779933fe8705d05deae99c2b85e2f83d",
+      "sidecar_sha256": "e37342397aaf7dcbedaa05f2afc360e263b71c89f3db82743bba1ab9ea59ff35",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094165.8139222,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/57-between-max64-undo.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/57-between-max64-undo.png.json",
+      "sha256": "eea7eac21e55768d246bbd4e576c112e779ef08393bc464e3746dae77156b947",
+      "sidecar_sha256": "e1ae9e5e586ff6c55a8e8653c2f0dc35370c2a74b638c031aa45f115f895a6e3",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094179.8543527,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/58-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/58-menu.png.json",
+      "sha256": "c88e81b63756f740d1bcafe889a0e78b3029f110a431157a60e768bf2f8e3e51",
+      "sidecar_sha256": "2b146a20f48ee924ce2b63007eedf996854c1792a558cbddbc59df964cbfb845",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094194.1422005,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/59-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/59-reopen.png.json",
+      "sha256": "c4c90eb26d3174275a4a04b63b0546c00e7feb9dee48589e97be290cbc720af7",
+      "sidecar_sha256": "77fb2aa59a762f8aa3cca48508bef1cdccb53e0682c207963846b8a8db897dd1",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 33164032,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094212.2024734,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/60-between-below-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/60-between-below-settings.png.json",
+      "sha256": "a2d25b10635a5a5dd933ab7c3e4734b5a624d818a75bdbe4a341834ca746fb17",
+      "sidecar_sha256": "01b6063bd136844ef0c71bdc7499d8b71def2affe33d6810c299562424f7a126",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 33164032,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094231.3815033,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/61-between-below-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/61-between-below-result.png.json",
+      "sha256": "19b71c425ab772e98b648b3728c2bd47f3057cfaac08c6b0a442617f00f7600f",
+      "sidecar_sha256": "94fb3b6ac15e1de1ce6ce0b2d7afcbdbfb54bd9092f64697695ed53a212cf5ed",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094247.8079314,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/62-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/62-menu.png.json",
+      "sha256": "c124342a36e81220c99da8ebf70b75f93f3c6a17a65c91fa6f3517d8e03ee349",
+      "sidecar_sha256": "dc578aba68cbf905945ee0998907567b317319218b83d208d762de119ca12657",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094266.0613341,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/63-reopen.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/63-reopen.png.json",
+      "sha256": "f8f060a763e64d826c7ca42aae6518eff11d440f0ff92314e1e04f1f2fd2e4d3",
+      "sidecar_sha256": "9e099c21ab16f0d0ea355b539f6c35fce208f92b0beeb916e8fa4982e5f86a57",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 94242620,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094282.915256,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/64-max641.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/64-max641.png.json",
+      "sha256": "0d51d471aaab7f3f291f04674a2de6d080e1dab59defd86a0539f722731fa2e5",
+      "sidecar_sha256": "6329d4c4a27b74193e399bea6e620a3515242e95bd112a65f3d009b9baf57b21",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 94242620,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094300.0130634,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/65-resume-form.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/65-resume-form.png.json",
+      "sha256": "ab04e70dcd1cadd4af7ab209717a740b7eddd9d190547b2ca310c1aa54c0a86d",
+      "sidecar_sha256": "713ce422ab4240a6801a2b9f242b4c5138956ef75c2aa5cb1c384c56d3ac0f9b",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 94242620,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094445.087339,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/66-between-above-settings.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/66-between-above-settings.png.json",
+      "sha256": "03b98ba3868c26548f6c6837ad98a0dfd9181298693cdc9647076da88b7d18fd",
+      "sidecar_sha256": "15c51299e222d492890ac98560667b61809e3cb21a3f4b59db8a02c94f7f478f",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 94242620,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094463.5886285,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/67-between-above-result.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/67-between-above-result.png.json",
+      "sha256": "14ca6d08e9fa3775ac0e3304b08249b915e272d564ec7e34ebce8b0e2c2c5c07",
+      "sidecar_sha256": "31529925fd5bf668365a9f0123e464c67be79dd5090c6c935504ac9833d94c26",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094479.2907033,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/68-clear-selection.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/68-clear-selection.png.json",
+      "sha256": "63bd003e2701ae1cad272f32d78293705a3c548689e42b61e62c3cf88d4d2f1d",
+      "sidecar_sha256": "6c9fdef971eaf71451e0c28e52be8a1249baabf7e965e590a8390eedd288890d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094493.6296291,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/69-restore-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/69-restore-menu.png.json",
+      "sha256": "1df6265f94612bbf7eac488f9da85f01a80873c431d104870b8886cb7efa0aa9",
+      "sidecar_sha256": "5dbfb96a8cc46b3a2f399071b4dec51b1c6ee47bf5074ce896e73ef37ba3159a",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094508.7473395,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/70-restore-form.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/70-restore-form.png.json",
+      "sha256": "52975f35d607b7d315d2247a7196d0f65f4cc8e156774f902ad0906448b4cd4d",
+      "sidecar_sha256": "96805836590a613c06fb7525bff70e74d14ce97f1dde16479fd44936753798d5",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 89524944,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094526.3950098,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/71-restore-min.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/71-restore-min.png.json",
+      "sha256": "138fe2d05274d9ae7d279a81083b6d507d53e97233c0e75bae57c7e53c26d619",
+      "sidecar_sha256": "23f6a334927c0c10df485068f2e1406cd0e7e0afeee4e3596f83d4799a24b80b",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 89524944,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094539.6986053,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/72-restore-max.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/72-restore-max.png.json",
+      "sha256": "6579d05fda1c879a4495012b0c0992b4edf29724035e3198f100cd82d6895f72",
+      "sidecar_sha256": "611a7e5fb43c481a12ed91fdfc1682ab934dfe99af964102667a6eab59387212",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 89524944,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094552.689661,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/73-restore-width.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/73-restore-width.png.json",
+      "sha256": "5248a8d86eddfa63b06becf839ad6e762924efa8c670b917082b438796715971",
+      "sidecar_sha256": "36053a03e72adb6c5c3cf2e06e31a2949563119f5a238f81b00d2fde7ea84e76",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 89524944,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094564.8927796,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/74-restore-all-size.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/74-restore-all-size.png.json",
+      "sha256": "474dffcf25c71bbe85ea55278bbe9b421c138bfe5544a806d659df01bf509100",
+      "sidecar_sha256": "4953e342443dfb16d9bb66e313cabf15dcb9cf51502cb001a8e3040da3a57c66",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 89524944,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094576.1504538,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/75-restore-empty-confirm.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/75-restore-empty-confirm.png.json",
+      "sha256": "6232dd656f0d8c2fde51d01a106966ca1048bdb7693407ddc7b8e10a08c435b4",
+      "sidecar_sha256": "fa0047db010ba73599d0f0b85e8f3f23dc3d901c05d000db39f5c646b82d02a8",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094591.751732,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/76-verify-menu.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/76-verify-menu.png.json",
+      "sha256": "135b9d85b8e02fffd7ca7b8e366b0b243a01640fd64146d87b9cc5f6bd232949",
+      "sidecar_sha256": "35022287d75f5e17d0536f5d290b742dfa47e52e3ed1447a44962c3f03198904",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094603.7984035,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/77-restored-form-verified.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/77-restored-form-verified.png.json",
+      "sha256": "a5396065be20689d35d8fd2c41d2271f1999fc5bd78ddfd3bb506bd8ca364039",
+      "sidecar_sha256": "31afb6f0ee68d9b1402443e36dff02e50a2a6d8715d976458b333aba222ab2d5",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 14615910,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094619.0506952,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/78-restore-cancel.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/78-restore-cancel.png.json",
+      "sha256": "6232dd656f0d8c2fde51d01a106966ca1048bdb7693407ddc7b8e10a08c435b4",
+      "sidecar_sha256": "d39899c01696df138deddb1b17bd6e6a06977d7a231ac359ff50326b37532606",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094631.7152052,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/79-restore-zoom1.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/79-restore-zoom1.png.json",
+      "sha256": "b1e9de8caae083db300e0d99153b11557604d357950d8dca8d096bb17b8cf6d1",
+      "sidecar_sha256": "f74344ee1bff167b89c37fb796cc2b81ef8bf66b8857acd919c1f5db7f433849",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094642.6500025,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    },
+    {
+      "image": "debug_output/gp05-size-range-20261119/80-final-restored.png",
+      "sidecar": "debug_output/gp05-size-range-20261119/80-final-restored.png.json",
+      "sha256": "f1fb50429c3ac6e4b803e86e095353a7bbaa15f855266fd2c9cab46b7fa6164d",
+      "sidecar_sha256": "f261f767bef60ce745785f06051e7c9310e2ece638f1c9cb1ad1a24382b187e2",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795094658.2935574,
+      "visually_opened": true,
+      "inspection_provenance": "Actual PNG opened by model in this continuous survey; 01-64 viewing preserved by compaction handoff,65-80 opened after resumption; manual42 and entry/selected/equality/no-op exemplars reopened"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/gp05-size-range-20261119/03-zoom.png.json.action.json",
+      "sha256": "c1df2d300c4322247effd83c13c5ed2bb0a286e2f709b112bdc98b50f1c633e9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/04-selected.png.json.action.json",
+      "sha256": "e99bdece9658a4a7ec9b4d86edef4f2b8bccc922efced1ae94dad3b4660b80ce",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/05-menu.png.json.action.json",
+      "sha256": "e584db683ca0aeaf95d67f07af6ef07805fbe0bb8d6a3599b65640102933d578",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/08-min639.png.json.action.json",
+      "sha256": "5a512f10f580fef42c1babf8112ef928770d933e7383853f9e9da0f2b37cbe7b",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/09-smaller639-settings.png.json.action.json",
+      "sha256": "9c478618834a69ed1a39cacf83092cb606148a3cd6c9b53c7cc91627ea3f1a0d",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/10-smaller639-result.png.json.action.json",
+      "sha256": "6e6ed6ae7a77fe222b08006269c6356efa564a728259f017209c0c5c7ad1f1cf",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/11-menu.png.json.action.json",
+      "sha256": "84f3acbe8e382fbb41b31dd6a0d8d3d379b1d2e773b0bd820eddc00c791f4844",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/13-smaller64-settings.png.json.action.json",
+      "sha256": "5b26c14a0424929ed6ce0dfc5e10998c5f839a3e12d3377e54208f9762c620ff",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/14-smaller64-result.png.json.action.json",
+      "sha256": "f5f60b4bee9329d31f41f31859a681c05eee81dcd33d05a64559c72793f93672",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/15-smaller64-undo.png.json.action.json",
+      "sha256": "e9bd2f6968a0bfdc5bfd5d7d0af5715b2a84a502eaa91b69bf6dee9b8255cb6b",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/16-menu.png.json.action.json",
+      "sha256": "13009a3e07946143bec01ea9e957f1f5836b795675b8e544ec65103494ad5411",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/18-smaller641-settings.png.json.action.json",
+      "sha256": "628bf6e23ba95923870e574de48049bf465b008df0f2c5031704dc30e5abd4fb",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/19-smaller641-result.png.json.action.json",
+      "sha256": "a53725d1cf2c8cb6796350be463aa421ea01ffe7b032c1dfaf52d159934ac27b",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/20-smaller641-undo.png.json.action.json",
+      "sha256": "353e1beeada0aa02ef1e694b1bb39427b09a7b4e5fb2811026e392fe0eae4af0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/21-menu.png.json.action.json",
+      "sha256": "1764a33595b096c8570252fe73aa8223987c8554424ddd2315c21830de58f76b",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/24-min0.png.json.action.json",
+      "sha256": "2b35d9948a8d3c3d9f5b71b2cd633a1f5e2ff8014dc66fd1ef525c8f46cd0ceb",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/25-larger639-settings.png.json.action.json",
+      "sha256": "4431315a68acb05299e8010e48f9e797f634d14de2c2b16c3d1cdda5c4696bfa",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/26-larger639-result.png.json.action.json",
+      "sha256": "28326ccd93921e272203d5913d2bd7ecf3e9de9434f74bae542132553ffabd3f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/27-larger639-undo.png.json.action.json",
+      "sha256": "f55698dd080f40ec9e4c88a9620ea114e622385276bb66a18f136a961d59375c",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/28-menu.png.json.action.json",
+      "sha256": "2680c7ba26cccbae17864a2cf46dcf4c1717fb1726b84c34780214dc52a8eab7",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/30-larger64-settings.png.json.action.json",
+      "sha256": "a4f14d4c50468db07a4d0734d6b7f3815239838363ef384d208b437000132073",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/31-larger64-result.png.json.action.json",
+      "sha256": "167eea54a0bc449424a95aa0ca8e8f3b53334a3e875652d26cf94c00eda4e768",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/32-larger64-undo.png.json.action.json",
+      "sha256": "3b7bf692da5dc56cbda6b378ff247ec0e8e8786102937c68d8d31cddf1b93db7",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/33-menu.png.json.action.json",
+      "sha256": "ec31f44dc5b3bd0ab4e2329351a5eefb3520c966ed4357ee99ba4020f052c906",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/35-larger641-settings.png.json.action.json",
+      "sha256": "fe6cc6f3795b93e26b39a2738b6fe0dd67116db233c53a4fdefcee80a5ca87b8",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/36-larger641-result.png.json.action.json",
+      "sha256": "6798e1e169ab9b6ea121e7a5f25861c28891870c8bf61a062ba1d4d6077fe29f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/37-menu.png.json.action.json",
+      "sha256": "0b30f497d60e1c8033b88de4b516009e238814031193402ddfa4201620a0d5d3",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/39-min639.png.json.action.json",
+      "sha256": "56106945b8f8c975d772cb554a824edcd867448742810679ec382c91461bc9d6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/40-between-inside-settings.png.json.action.json",
+      "sha256": "1d8f5d183a81d362a6e65a0e1edd1a5b294e3512d174fa0cd4ccb1a213954052",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/41-between-inside-result.png.json.action.json",
+      "sha256": "4081bd69a8f617ac62e2a724a4d83d16e606953a107348c16a0cc5c6361bae85",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/42-between-inside-undo.png.json.action.json",
+      "sha256": "92db1da9693acca2941d2cebdbf41ec978b1421631cbaf9db750221d9cd873fd",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/43-menu.png.json.action.json",
+      "sha256": "ba6b257587cb3d10d78f1a2bb0a6248ea9839b73ccac7e1d96813a95dbc74cb1",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/45-between-min64-settings.png.json.action.json",
+      "sha256": "5069f5646cf116670920866e9765a9267e230f2b4762e6b05483cd10b3f99466",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/46-between-min64-result.png.json.action.json",
+      "sha256": "530e115f3581e792e95f6730ad7ea24890cc4decb373a784a614fab660744b36",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/47-between-min64-undo.png.json.action.json",
+      "sha256": "0ee65eec3fdf515164a5ad615ee160c00ea521cf28a97bc982346b909e91acf9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/48-menu.png.json.action.json",
+      "sha256": "d528b8d7e1ffc74f88488e87148d9288c00ed4d15f0ee463a6a7030ec47ff8de",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/50-between-both64-settings.png.json.action.json",
+      "sha256": "61c133fdc43a3fb609455816652b02fd084c970cdd9397d54c510d98c0481768",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/51-between-both64-result.png.json.action.json",
+      "sha256": "f1ce191e289fcc4e0ac5179047aba3f6fad015762f0391e6829ad091b7aa42dc",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/52-between-both64-undo.png.json.action.json",
+      "sha256": "4b4c2d42155574115dd07a29bbd6fd22820c0627864c10f1715455948936e285",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/53-menu.png.json.action.json",
+      "sha256": "85a7fc3a5623cda1629d622ec3b53abe4190642a59f9efa0559ee188132b87ab",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/55-between-max64-settings.png.json.action.json",
+      "sha256": "e43d8bf73e7c69f882deac17adcc5c210d523fc5ef5fa122a7210a80c97c6c94",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/56-between-max64-result.png.json.action.json",
+      "sha256": "f00be61ba0aeafbbfbe202e922d0721a7b6844b76f32f1f7de1157735a29989e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/57-between-max64-undo.png.json.action.json",
+      "sha256": "1993cc604cc28df0a57c7b8097642e636aa452f9b2965061864c645c8a65516f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/58-menu.png.json.action.json",
+      "sha256": "f836f4a964dd6c5a0c1ebd0d9476794443a95d96673ad4d8d042abb76ce1b582",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/60-between-below-settings.png.json.action.json",
+      "sha256": "e8a9abe43da79c95456cbac34874e52659ed0049b30cf521d2aa1c10cf164a99",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/61-between-below-result.png.json.action.json",
+      "sha256": "6bd04066d9a476f26177ad220ca8adbe2492a354eb372c98b8bf9ffaeb92e7c0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/62-menu.png.json.action.json",
+      "sha256": "7ca24d90916193c6678bda8ca6ab53ec04dd9f4b819f7f51d73b5fbc40ae1d35",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/66-between-above-settings.png.json.action.json",
+      "sha256": "e18a25bf2c0b83ddd5697d52a01dfaad409075678cc861a2334708575804128b",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/67-between-above-result.png.json.action.json",
+      "sha256": "37c429d0063f5de4a7e25bfa919df2f36a267786ca1d9f8105b41c265ad945b8",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/68-clear-selection.png.json.action.json",
+      "sha256": "fa00edb0dc19ddaf08027c3c7311e2eed73d9bbd7adb43a8b659e3f54e970619",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/69-restore-menu.png.json.action.json",
+      "sha256": "33b5d8a18580743d30791ab0b8f9272412fe6f90e3c985f937f862026361f63a",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/73-restore-width.png.json.action.json",
+      "sha256": "624108ada9f4de05688fa1f38f0f034bc1e21323df84b76f440a24c68b7ac879",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/74-restore-all-size.png.json.action.json",
+      "sha256": "c5ed9e4e2c13c8444d60d024c41e78cba69b62292e7ebb928748ef858b559e40",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/75-restore-empty-confirm.png.json.action.json",
+      "sha256": "749d216d773c3ebc4c6873be1b18629491f94d142a48fc6502c2061eecf9ac4f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/76-verify-menu.png.json.action.json",
+      "sha256": "b4ca16050b02f2e9350d7285af6686bf573e731b9b5f5e8fe42452b12d56a7ec",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    },
+    {
+      "path": "debug_output/gp05-size-range-20261119/77-restored-form-verified.png.json.action.json",
+      "sha256": "cb453c408fcf4ec0236c4a1982229f7fd458b3553822073218d321f782d3ccb1",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+    }
+  ],
+  "action_counts": {
+    "click": 42,
+    "popup-click": 14
+  },
+  "selected_trials": 12,
+  "applied_trials": 8,
+  "no_op_trials": 4,
+  "geometry_undos": 8,
+  "empty_selection_confirms": 1,
+  "cases": [
+    {
+      "id": "smaller639",
+      "mode": "Smaller",
+      "min_mm": 63.9,
+      "max_mm": 999,
+      "observed": "NO_OP_CANCEL",
+      "settings": "debug_output/gp05-size-range-20261119/09-smaller639-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/10-smaller639-result.png",
+      "undo": null,
+      "result_ax": "debug_output/gp05-size-range-20261119/10-smaller639-result-AX.json",
+      "result_ax_sha256": "5df7ae59f53db081a25d5a2e15d22d965b297ff44b1e9396ca78e960463c218c",
+      "native_log": "Batch set microjoint; Cancel",
+      "geometry": "Selected contour and old start visually unchanged",
+      "no_op_undo": "NOT_SENT"
+    },
+    {
+      "id": "smaller64",
+      "mode": "Smaller",
+      "min_mm": 64,
+      "max_mm": 999,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/13-smaller64-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/14-smaller64-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/15-smaller64-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/14-smaller64-result-AX.json",
+      "result_ax_sha256": "0750c1d80840033115a74a5dc39e5910edbf32ec5c72ae4b14813fe1e50a3877",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "smaller641",
+      "mode": "Smaller",
+      "min_mm": 64.1,
+      "max_mm": 999,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/18-smaller641-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/19-smaller641-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/20-smaller641-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/19-smaller641-result-AX.json",
+      "result_ax_sha256": "3140ffeb47c042d116627991f45662f2677c9ccce16c2003b06dc02dc799c45f",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "larger639",
+      "mode": "Larger",
+      "min_mm": 0,
+      "max_mm": 63.9,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/25-larger639-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/26-larger639-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/27-larger639-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/26-larger639-result-AX.json",
+      "result_ax_sha256": "701e67818ccca3560e095d989ab31762d71fd7a2f4daeaf1593e9a91f44adbcb",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "larger64",
+      "mode": "Larger",
+      "min_mm": 0,
+      "max_mm": 64,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/30-larger64-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/31-larger64-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/32-larger64-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/31-larger64-result-AX.json",
+      "result_ax_sha256": "6f5d09227f115bf67ebf98f2055cf9f9f33449e61a2410a40a612800b0045d40",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "larger641",
+      "mode": "Larger",
+      "min_mm": 0,
+      "max_mm": 64.1,
+      "observed": "NO_OP_CANCEL",
+      "settings": "debug_output/gp05-size-range-20261119/35-larger641-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/36-larger641-result.png",
+      "undo": null,
+      "result_ax": "debug_output/gp05-size-range-20261119/36-larger641-result-AX.json",
+      "result_ax_sha256": "8173f5531d16f13a80603da17cd580afab650c0a3d4ca1a7c541182823c3e5de",
+      "native_log": "Batch set microjoint; Cancel",
+      "geometry": "Selected contour and old start visually unchanged",
+      "no_op_undo": "NOT_SENT"
+    },
+    {
+      "id": "between-inside",
+      "mode": "Between",
+      "min_mm": 63.9,
+      "max_mm": 64.1,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/40-between-inside-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/41-between-inside-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/42-between-inside-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/41-between-inside-result-AX.json",
+      "result_ax_sha256": "b6b3e653a199478427c7d7d75b4d7edd633e589aeef9395825f23782984d2cac",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "between-min64",
+      "mode": "Between",
+      "min_mm": 64,
+      "max_mm": 64.1,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/45-between-min64-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/46-between-min64-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/47-between-min64-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/46-between-min64-result-AX.json",
+      "result_ax_sha256": "34a5f2cf8f9b28ddd4d86e5235b0a31085c1b8df4d5faf7ccfcb9835a8a1c75b",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "between-both64",
+      "mode": "Between",
+      "min_mm": 64,
+      "max_mm": 64,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/50-between-both64-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/51-between-both64-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/52-between-both64-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/51-between-both64-result-AX.json",
+      "result_ax_sha256": "eee749bb19c12d6ddc2684de51758da2abbf10720bfe2c73c7224753cf22d147",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "between-max64",
+      "mode": "Between",
+      "min_mm": 63.9,
+      "max_mm": 64,
+      "observed": "APPLIED",
+      "settings": "debug_output/gp05-size-range-20261119/55-between-max64-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/56-between-max64-result.png",
+      "undo": "debug_output/gp05-size-range-20261119/57-between-max64-undo.png",
+      "result_ax": "debug_output/gp05-size-range-20261119/56-between-max64-result-AX.json",
+      "result_ax_sha256": "f314a07c1dc46f04278d5d0d65dc87e8ac76dab36a2bd9d9d9dc746748b390f5",
+      "native_log": "Batch set microjoint; no Cancel",
+      "geometry": "New visible gaps and shifted start marker",
+      "no_op_undo": null
+    },
+    {
+      "id": "between-below",
+      "mode": "Between",
+      "min_mm": 63.9,
+      "max_mm": 63.9,
+      "observed": "NO_OP_CANCEL",
+      "settings": "debug_output/gp05-size-range-20261119/60-between-below-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/61-between-below-result.png",
+      "undo": null,
+      "result_ax": "debug_output/gp05-size-range-20261119/61-between-below-result-AX.json",
+      "result_ax_sha256": "d53ed002d7a97b36c07bbc3394e400c0f56624eb44b8ddf13cfed5a2634cb1f2",
+      "native_log": "Batch set microjoint; Cancel",
+      "geometry": "Selected contour and old start visually unchanged",
+      "no_op_undo": "NOT_SENT"
+    },
+    {
+      "id": "between-above",
+      "mode": "Between",
+      "min_mm": 64.1,
+      "max_mm": 64.1,
+      "observed": "NO_OP_CANCEL",
+      "settings": "debug_output/gp05-size-range-20261119/66-between-above-settings.png",
+      "result": "debug_output/gp05-size-range-20261119/67-between-above-result.png",
+      "undo": null,
+      "result_ax": "debug_output/gp05-size-range-20261119/67-between-above-result-AX.json",
+      "result_ax_sha256": "b35eca72b885792224d1fd3b84df31f1fa5695225b8c9c51d22bab47784af233",
+      "native_log": "Batch set microjoint; Cancel",
+      "geometry": "Selected contour and old start visually unchanged",
+      "no_op_undo": "NOT_SENT"
+    }
+  ],
+  "controls": {
+    "target": "hole2",
+    "contour_size_mm": [
+      12,
+      20
+    ],
+    "trajectory_length_mm": 64,
+    "fixture": "gp08-square-array-r0-20261119;80x80/R0/t2/L200; existing imported part",
+    "selection": "Selected graphic; only hole2",
+    "interval_mm": 10,
+    "width_mm": 2,
+    "auto_start": true,
+    "cutoff_line": true,
+    "surface_hole": true,
+    "pseudo": false,
+    "checks": false,
+    "results": "empty",
+    "display_processing": false,
+    "view": "wire; inherited Bottom/U=-180 degree qualification"
+  },
+  "conclusion": {
+    "observed": "Nominal64 equality admitted by Smaller, Larger and both Between boundaries; [64,64] applies",
+    "inferred": "Consistent with inclusive bounds on this fixture: L<=min, L>=max, min<=L<=max",
+    "boundary_probe_mm": [
+      63.9,
+      64,
+      64.1
+    ],
+    "limits": "No exact internal floating comparison/epsilon/tolerance or generalized formula established"
+  },
+  "raster_corroboration": {
+    "region_xyxy": [
+      810,
+      185,
+      925,
+      325
+    ],
+    "baseline": "debug_output/gp05-size-range-20261119/04-selected.png",
+    "applied_green_delta_pixels": 66,
+    "no_op_green_delta_pixels": 0,
+    "undo_green_delta_pixels": 0,
+    "purpose": "Corroborates observed mutation/no-op only; dashed selection pixels are not counted as gaps",
+    "entry_final_exact_pixel_equality": "NOT_CLAIMED; cursor positions differ and zoom roundtrip has minor raster changes"
+  },
+  "first_slot_actual_geometry": "OPEN",
+  "nc_uncut_count": "OPEN",
+  "native_capture": "UNVERIFIED inherited; zero new capture attempts/resets",
+  "native_actions": {
+    "set_value": 18,
+    "scroll": 4,
+    "set_value_records": [
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/07-width2.png",
+        "field": "width",
+        "value": 2
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/08-min639.png",
+        "field": "min",
+        "value": 63.9
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/13-smaller64-settings.png",
+        "field": "min",
+        "value": 64
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/18-smaller641-settings.png",
+        "field": "min",
+        "value": 64.1
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/23-max639.png",
+        "field": "max",
+        "value": 63.9
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/24-min0.png",
+        "field": "min",
+        "value": 0
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/30-larger64-settings.png",
+        "field": "max",
+        "value": 64
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/35-larger641-settings.png",
+        "field": "max",
+        "value": 64.1
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/39-min639.png",
+        "field": "min",
+        "value": 63.9
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/45-between-min64-settings.png",
+        "field": "min",
+        "value": 64
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/50-between-both64-settings.png",
+        "field": "max",
+        "value": 64
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/55-between-max64-settings.png",
+        "field": "min",
+        "value": 63.9
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/60-between-below-settings.png",
+        "field": "max",
+        "value": 63.9
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/64-max641.png",
+        "field": "max",
+        "value": 64.1
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/66-between-above-settings.png",
+        "field": "min",
+        "value": 64.1
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/71-restore-min.png",
+        "field": "min",
+        "value": 0
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/72-restore-max.png",
+        "field": "max",
+        "value": 999
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/73-restore-width.png",
+        "field": "width",
+        "value": 1
+      }
+    ],
+    "scroll_records": [
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/02-zoom.png",
+        "x": 864,
+        "y": 239,
+        "scrollY": -360
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/03-zoom.png",
+        "x": 864,
+        "y": 239,
+        "scrollY": -360
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/79-restore-zoom1.png",
+        "x": 864,
+        "y": 239,
+        "scrollY": 360
+      },
+      {
+        "after_image": "debug_output/gp05-size-range-20261119/80-final-restored.png",
+        "x": 864,
+        "y": 239,
+        "scrollY": 360
+      }
+    ],
+    "provenance": "Native actions recorded in continuous tool history; AX/image readback. No fallback action receipt for native API calls"
+  },
+  "failures": [],
+  "fallback_helper_sha256": "fd7681477fec1713bc2bd7156dad482ba28ed34d9aca28891a98b497412abd4b",
+  "cleanup": {
+    "final_image": "debug_output/gp05-size-range-20261119/80-final-restored.png",
+    "restored_form": "debug_output/gp05-size-range-20261119/77-restored-form-verified.png",
+    "geometry_start_framing": "RESTORED_AT_SCREENSHOT_LEVEL; eight Undo frames also match selected green raster",
+    "parameters": "All size/min0/max999/active Interval10/width1/auto-startON restored and reopen77 verified; hiddenCount5 untouched/inherited, not reverified",
+    "history": "DIFFERS",
+    "created_processes": [],
+    "closed_processes": [],
+    "retained_user_tubekit_pid": 23776,
+    "untouched_lasertubecam_pid": 22856,
+    "no_save_export_clear_delete_import": true
+  },
+  "prior_index": {
+    "path": "docs/graphic-process/behavior-survey/GP-05-INTERVAL-WIDTH2-OBSERVATIONS-20261119.json",
+    "sha256": "8ad6028b1438d6b4556f71eb7720782c3a484a5f7b4d74968402288e9673bd01"
+  },
+  "log_delta": "debug_output/gp05-size-range-20261119/LOG-DELTA.txt",
+  "next": "GP-05 Batch Type selection: Surface hole/Cutoff line OFF/ON with qualified targets; proposed, not run. Pseudo needs a qualified fixture. Retain first-slot actual geometry OPEN and all GP/PC residuals",
+  "scope": "Native behavior survey only; no Qt/producer/SDK/OCCT/approval change; production tests NOT_RUN"
+}

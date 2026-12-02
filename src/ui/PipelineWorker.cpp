@@ -5,6 +5,10 @@ namespace ltc {
 PipelineWorker::PipelineWorker(QObject* parent)
     : QObject(parent) {}
 
+void PipelineWorker::runCam(CamGenerationRequest request) {
+    emit camComplete(generateCam(request));
+}
+
 void PipelineWorker::runPipeline(TubeDocument* doc) {
     const QStringList stageNames = {
         "Import", "Recognition", "Unwrap", "Toolpath",
@@ -20,6 +24,8 @@ void PipelineWorker::runPipeline(TubeDocument* doc) {
     }
 
     // Run full pipeline
+    // Legacy Generate remains a full explicit rebuild. The controller advances
+    // the topology epoch afterwards; layer-aware process edits block this path.
     doc->pipelineState.invalidateFrom(PipelineStage::Recognition);
     runner_.rebuildFrom(*doc, PipelineStage::Import);
 

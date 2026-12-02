@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspire UI review</title>
+<style>{{VIEWER_CSS}}</style>
+<header>
+  <div class="eyebrow" id="kind"></div><h1 id="title"></h1>
+  <p id="scope"></p><p id="notice"></p>
+  <nav class="links"><a id="registry-link">Sổ approval</a><a id="spec-link">SPEC đã chốt</a></nav>
+  <div class="controls" id="variant-controls"></div>
+</header>
+<main>
+  <div class="compare">
+    <section class="card"><h2>Manual / ảnh nguồn</h2><p id="source-label"></p>
+      <div class="image-stage" id="source-stage"><a id="source-native" target="_blank" rel="noopener"><img id="source-image" alt="Ảnh nguồn thực tế"></a><div class="overlays" id="source-masks"></div></div>
+      <p id="source-note"></p><a id="source-page" target="_blank" rel="noopener">Mở toàn trang nguồn</a>
+    </section>
+    <section class="card"><h2 id="draft-heading">UI đề xuất</h2>
+      <div class="controls"><button id="show-image" type="button">Ảnh render</button><button id="show-live" type="button">HTML tương tác</button><a id="draft-link" target="_blank" rel="noopener">Mở HTML riêng</a></div>
+      <div class="image-stage" id="draft-stage"><a id="draft-native" target="_blank" rel="noopener"><img id="draft-image" alt="Ảnh chụp bản HTML đã render"></a><div class="overlays" id="hotspots"></div></div>
+      <div id="live-stage" class="live-stage" hidden><iframe id="draft-frame" title="Bản HTML đang review" sandbox="allow-scripts allow-same-origin"></iframe></div>
+      <p id="draft-note"></p>
+    </section>
+  </div>
+  <section class="card dossier">
+    <div class="tabs" role="tablist" aria-label="Hồ sơ thiết kế">
+      <button role="tab" aria-selected="true" data-tab="functions" type="button">Chức năng</button>
+      <button role="tab" aria-selected="false" data-tab="data" type="button">Dữ liệu</button>
+      <button role="tab" aria-selected="false" data-tab="navigation" type="button">Điều hướng</button>
+      <button role="tab" aria-selected="false" data-tab="open" type="button">Phần còn mở</button>
+    </div>
+    <div id="functions-panel" role="tabpanel"><div class="function-layout"><div id="function-list"></div><article id="function-detail"></article></div></div>
+    <div id="data-panel" role="tabpanel" hidden></div>
+    <div id="navigation-panel" role="tabpanel" hidden></div>
+    <div id="open-panel" role="tabpanel" hidden></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script id="inspire-data" type="application/json">{{DATA_JSON}}</script>
+<script>{{VIEWER_JS}}</script>
+</html>

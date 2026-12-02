@@ -1,0 +1,1252 @@
+{
+  "schema_version": 1,
+  "id": "GP-12-CLEAR-ARC-FLYCUT",
+  "survey_date": "2026-11-20",
+  "recorded_at": "2026-11-20T12:54:32.618845+07:00",
+  "status": "CLEAR_ARC_FLYCUT_UNGROUPS_EIGHT_SINGLE_UNDO_RECORDED_BOUNDED",
+  "full_behavior": "GP-12/GP-08 PARTIAL",
+  "sources": [
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\raytools\\TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02\\fixtures\\gp08-arc-array-r0-20261119.step",
+      "sha256": "5e921f889526867dff40afb9d89164c99f1b644a7ad0a2d012af3b057f02898b"
+    },
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02\\fixtures\\gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": [
+    {
+      "physical_page": 44,
+      "printed_page": 44,
+      "section": "2.3.8",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-044.png",
+      "image_sha256": "db6a6cc1a15b4d296b36a161dc2a30be5b7e1838f4b6e8280f30e60bed3a55f0",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-044.txt",
+      "text_sha256": "3c9a0269ff16763dfbff448421ae66a9d13637cad7ca4b077ce42cefbccdec84"
+    },
+    {
+      "physical_page": 45,
+      "printed_page": 45,
+      "section": "2.3.8",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-045.png",
+      "image_sha256": "f1b9f8618897be46100f10fedf33dc0ca31eba73fce22f9db04ffbb2c9c32784",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-045.txt",
+      "text_sha256": "7731618a8d08e434a0681662724f72787ff202f50c06917fc1d5b80a223f0f21"
+    },
+    {
+      "physical_page": 46,
+      "printed_page": 46,
+      "section": "2.3.8",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-046.png",
+      "image_sha256": "16e0e7892b433c0b360cec1abb29a8e445d123b195fdfde5b2a9595fdd1fc671",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-046.txt",
+      "text_sha256": "b267b902a75e125d834d8ac56b290c86fa79ea8843e1985f2a46d58c770d5d3c"
+    },
+    {
+      "physical_page": 48,
+      "printed_page": 48,
+      "section": "2.3.12",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.png",
+      "image_sha256": "d9938133cd5e1cd9895e55cfccbbd618875f99bdb9d579f7af9bc6f17d7812db",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.txt",
+      "text_sha256": "56bedebc00c60e29e21abee07500540f5aa470e63d28016918efb219cb1591ba"
+    }
+  ],
+  "context": {
+    "exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "image_size": [
+      1364,
+      726
+    ],
+    "client_dpi_monitor": "NOT_SEPARATELY_MEASURED",
+    "build": "2.0.0.53437 inherited; About not reopened",
+    "fixture": "Scratch gp08-arc-array-r0-20261119: rectangular80x80/R0/t2/L200;8diameter12 circles/two ends; explicit importZ",
+    "preserved": "Original square-array part with preexisting hole4 Microjoint gap; do not Undo it",
+    "display": "RenderingOFF, Serial/Path-starting visible, processing arrowsOFF; checksOFF/Results empty",
+    "selection": "Select all hole11 selects8 circles/excludes2 ends. After Arc one edge pick16 selects group2 (magenta serial)."
+  },
+  "parameters": {
+    "entry": "Fitting0.001mm/max50mm/X/segmentOFF200mm/surfaceON",
+    "trial": "Same as entry; no parameter edit",
+    "verified": "Reopen23 full form SHA256 equals13; Cancel24; no additional Apply"
+  },
+  "findings": [
+    {
+      "level": "MANUAL",
+      "statement": "Manual44-46: Arc flycut connects regularly arranged circular holes. Manual48: Clear removes specified process from selected graphic/part; menu includes Arc flycut."
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Arc14/15 creates one visible cyan U-route group2; lower end10 becomes3. Escape15 does not change raster; filename solid does not mean green circles.",
+      "images": [
+        "14",
+        "15"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Pick top-right circle edge16 changes group2 serial to magenta. Clear18 logs Command: Clear arc flycut and removes cyan route; Esc19 shows8 separate green circles/end10.",
+      "images": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Circle green raster equals original09; Clear retains visible circle positions/shapes and top start-markers. Serial order changes: original left3,4,7,8/right2,5,6,9; cleared left9,8,7,6/right2,3,4,5 (top to bottom). Clear does not restore original serial ordering.",
+      "images": [
+        "09",
+        "19"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "One actual Undo20 logs Undo: Clear arc flycut and restores cyan U-route/group2/end3. Entire fixed viewport RGB equals15 (zero differences).",
+      "images": [
+        "20"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Cleanup UndoArc21 restores original serials; UndoImport25 restores original square-array. Final26 viewport RGB equals entry01; original gap4 retained.",
+      "images": [
+        "21",
+        "25",
+        "26"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/01-entry.png",
+      "sha256": "2108d6f661f1eab5d86773c05ab070ffcf51711c27d37c0dcc759c1fbdd62acf",
+      "captured_at": 1795153445.9580572,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/02-add-menu.png",
+      "sha256": "951e6dbfe5044d7ec51cb5a41e2c262e7053c0fb190280e8996f116de8fc8bc7",
+      "captured_at": 1795153470.660749,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/03-open.png",
+      "sha256": "5e4cf28771f5bc74a8174ab3bf80c164068d128b3c5159e30777dd7888f0f496",
+      "captured_at": 1795153483.4192145,
+      "window": {
+        "hwnd": 6032486,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          0,
+          0,
+          1366,
+          728
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1366,
+        728
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/04-arc-preview.png",
+      "sha256": "499c61800301897bce9db7d992c98089c78bcf9d4287ad0fe6217a0978f8de90",
+      "captured_at": 1795153494.679429,
+      "window": {
+        "hwnd": 6032486,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          0,
+          0,
+          1366,
+          728
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1366,
+        728
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/05-z-preview.png",
+      "sha256": "98b56e7df447e5430fe4900647fc25f8cae247cd748f115b226b6d099a85be73",
+      "captured_at": 1795153506.6923912,
+      "window": {
+        "hwnd": 6032486,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          0,
+          0,
+          1366,
+          728
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1366,
+        728
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/07-recovered.png",
+      "sha256": "f7124217786e9fedbf662530ad9b75b2c4453085f966e9e50cddd53f134aaffa",
+      "captured_at": 1795153542.8589544,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/08-view-menu.png",
+      "sha256": "88c50e67ed78ced287b9c5d7385cf1ec405cbafbc01696126a9430a7e3b5284e",
+      "captured_at": 1795153557.1424692,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/09-flat.png",
+      "sha256": "b22e5ae1ff57dafdd628755b96e82c312a0fcc41e1bb853ea38a216839d697f7",
+      "captured_at": 1795153569.056394,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/10-select-menu.png",
+      "sha256": "31d394d9dee4ab31ec239934f9b353c1777f7f21d9db61d05272b07e24cb66e9",
+      "captured_at": 1795153580.4540083,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/11-eight-selected.png",
+      "sha256": "da11b1a6213ce65451b2aad22bc01cabd32ed14b3002d930fcd2eaa907b43c79",
+      "captured_at": 1795153591.9416504,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/12-flycut-menu.png",
+      "sha256": "b6a38c26a22bd3f293f959c767c40637fb6066bad93c4a55867c257f70b4fb09",
+      "captured_at": 1795153604.2337267,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/13-arc-form.png",
+      "sha256": "00d7c6d6197ff17a6c3bb4fe6b849eab5c0cf0b1dea12ac6d539b41cc674ec00",
+      "captured_at": 1795153619.7002528,
+      "window": {
+        "hwnd": 25561470,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Arc flycut",
+        "rect": [
+          509,
+          215,
+          856,
+          513
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        347,
+        298
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/14-arc-applied.png",
+      "sha256": "acdf0eb242d8f219bd18418c10fd142ef7c7ba3a5ae5f0c84121e3faf1cd2459",
+      "captured_at": 1795153636.512544,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/15-arc-solid.png",
+      "sha256": "acdf0eb242d8f219bd18418c10fd142ef7c7ba3a5ae5f0c84121e3faf1cd2459",
+      "captured_at": 1795153649.4947288,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/16-group-selected.png",
+      "sha256": "882d622831ae14c1be3902cfab81a215248fb725eea28680ad6c647dfb98c9f8",
+      "captured_at": 1795153662.3204606,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/17-clear-menu.png",
+      "sha256": "22809fd210a0c952a93f5839463a7583cfc1d82a41ce172db726302337a19e6f",
+      "captured_at": 1795153674.5544796,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/18-cleared.png",
+      "sha256": "2f43af0a109c2335fbc608bdf021855969e846ddb2317e0088fba1df0a1c4e66",
+      "captured_at": 1795153690.2488794,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/19-cleared-deselected.png",
+      "sha256": "e5a3df382d8b23a3777f3ced86b3714abd0995687cd3aa41b17245a908c34546",
+      "captured_at": 1795153705.226505,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/20-undo-clear.png",
+      "sha256": "4efbb634f949344453551ede885a0032098c633087501a14a0162a3152f54ad5",
+      "captured_at": 1795153721.570033,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/21-cleanup-undo-arc.png",
+      "sha256": "9c5bf240a3fcbbe6a99fc8d654fc07abfcdd740b2c94ff79558bb4888fd38b26",
+      "captured_at": 1795153734.5931795,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/22-verify-menu.png",
+      "sha256": "7bb6a5dfcfc0356c31f955ac1d4fcd564b6bcb7c27ff7ae271ea0bbd7091bef0",
+      "captured_at": 1795153750.2170439,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/23-params-verified.png",
+      "sha256": "00d7c6d6197ff17a6c3bb4fe6b849eab5c0cf0b1dea12ac6d539b41cc674ec00",
+      "captured_at": 1795153763.503995,
+      "window": {
+        "hwnd": 89722068,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Arc flycut",
+        "rect": [
+          509,
+          215,
+          856,
+          513
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        347,
+        298
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/24-cancel-verify.png",
+      "sha256": "dfe067d2bd59b5ad190fd1d6b258beb9f85463f1c08b7129efcffafc1305f3f9",
+      "captured_at": 1795153776.385288,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/25-cleanup-undo-import.png",
+      "sha256": "268a921c26ac45a1ad6603cc56dc541dc414a674db3a85d1d5234e671246a852",
+      "captured_at": 1795153788.5106971,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-arc-flycut-20261120/26-final.png",
+      "sha256": "528d0723db2fc9f096a809fa8b69287022f22cf249e4cc4bf00509a3243a3a06",
+      "captured_at": 1795153806.4572148,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    }
+  ],
+  "transport": {
+    "receipt_count": 24,
+    "receipt_statuses": {
+      "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED": 23,
+      "REFUSED_OR_FAILED": 1
+    },
+    "actions": {
+      "click": 15,
+      "popup-click": 6,
+      "escape": 3
+    },
+    "receipts": [
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/01-entry.png.json.action.json",
+        "sha256": "bf1cad8f8131ad219a5451db84726370ed5f1b865aed31c592afbc743aaf861e",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/02-add-menu.png.json.action.json",
+        "sha256": "82c13e2133003ab79edfc6ce3193b7c5ceee2a79d3187607a13371794f2ac298",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/03-open.png.json.action.json",
+        "sha256": "f89652d827ea7f06a95431c47c151a0deda17bdc4b94a1db3aeea8eaf1f20822",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/04-arc-preview.png.json.action.json",
+        "sha256": "ccbe78e83a874423b579d364e3d5ba8ca26871d57b172c6ec5abf9d6473497a2",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/05-z-preview.png.json.action.json",
+        "sha256": "02e300ba6f439f9d9b8519df3985e6ebb95118badc92cc49aa1a42600839e346",
+        "action": "click",
+        "status": "REFUSED_OR_FAILED",
+        "input_inserted": 2,
+        "error": "Windows did not grant target foreground; no input sent"
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/07-recovered.png.json.action.json",
+        "sha256": "a37d8a8dfd72dca1453532c3d5ed8f5d54a4e593a3df5a9142d3eef712b5d350",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/08-view-menu.png.json.action.json",
+        "sha256": "46304b316ed7a5f077842336adae0f073cee1cf7278a3e426e1134d71c4afaf1",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/09-flat.png.json.action.json",
+        "sha256": "e2da8be91aefd1689ccb6497b3d508fc8634d752d1168eaa05009830712f2386",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/10-select-menu.png.json.action.json",
+        "sha256": "f217654ef08c9aaea546fecddaf9da412f46614f263342b80551add313fd7ea6",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/11-eight-selected.png.json.action.json",
+        "sha256": "2565f8e924762b0702a39b6ddfe80007ac4eb8fab9d05bb88ab2ab4c25b9863d",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/12-flycut-menu.png.json.action.json",
+        "sha256": "286993351cb3911f28f94f6f28f06610edd85b1570f6830cdd11e018b17481ac",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/13-arc-form.png.json.action.json",
+        "sha256": "2f7d35c9a848e9fcf783fc3e9dd3efe296060f9fc880872a1e0a93075be3f25f",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/14-arc-applied.png.json.action.json",
+        "sha256": "eb192e9da7b289064414db504663a0693ec9c6c231bd2fe4d5f7afb137269dab",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": null,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/15-arc-solid.png.json.action.json",
+        "sha256": "4b8de5b54814a1b45eddf578aea66a8952de7fe19198e73889f07d45a797d452",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/16-group-selected.png.json.action.json",
+        "sha256": "4cbd35f1f23b9ef1eef07213e1dfcd7c7bfcb0423d1f49545155a773f758e937",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/17-clear-menu.png.json.action.json",
+        "sha256": "5ca45a8185aad715b8e3fdea02c5ac3401a2b87607df09703de8412b89131cb4",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/18-cleared.png.json.action.json",
+        "sha256": "bf7b1e0520b9eb7e29d72149055f8e877c87e7a62273edbb1f86238d4f2a6408",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": null,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/19-cleared-deselected.png.json.action.json",
+        "sha256": "aa2e5fb986c12128415b67cf706ae61d6c9ec7a08ba875a221867459af23cd28",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/20-undo-clear.png.json.action.json",
+        "sha256": "7d0bc66a0940f671de4f4563edd1a5d5b1e11fd9023ada2194621c7fae739c7a",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/21-cleanup-undo-arc.png.json.action.json",
+        "sha256": "e4e06b9ed8b492f28e8219b5996d7040f596644e993b0f9c999291a9d64232ff",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/22-verify-menu.png.json.action.json",
+        "sha256": "b4beb7666f923032bb435524cfff45b271e18113b3664888eb1b56fea93e2fd0",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/23-params-verified.png.json.action.json",
+        "sha256": "d0b5c774430ff7c8ebd50b38c3e421bebc0bb2d686b75eb57cc8c1a6996fdfb6",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/24-cancel-verify.png.json.action.json",
+        "sha256": "9be763ea334af00fe8f5419f3171b6d9cd5c8fd537510a9ccd918eee250116fd",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-arc-flycut-20261120/25-cleanup-undo-import.png.json.action.json",
+        "sha256": "67a4422323e30892c597c15c272925240ffb43e053f2994ff6e60ad27c610eaa",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": null,
+        "error": null
+      }
+    ],
+    "native_input_actions": {},
+    "native_activations": 2,
+    "native_capture": "Inherited UNVERIFIED; not retried",
+    "aftercapture_failures": 1,
+    "input_replays": 0,
+    "helper_security_changed": false,
+    "recovery": "Open input source05 inserted2/2 despite final error claiming no input sent. Fresh inventory/activation/AX and capture07 establish Add from file Complete; no replay. Initial commentary interpreted final error as pre-input refusal, then corrected after receipt/log inspection."
+  },
+  "restoration": {
+    "own_edits_undone": 3,
+    "undo_images": [
+      "20",
+      "21",
+      "25"
+    ],
+    "parameters": "Unchanged, identical form13/23; Cancel24",
+    "final": "26-final.png",
+    "no_input_after_final": true,
+    "next_undo": "Preexisting Manual microjoint; DO NOT RUN",
+    "process": "No GUI process created/closed. UserTubeKit23776 retained for ongoing survey; R51PID22856 untouched",
+    "disk": "Scratch import undone; no Save/Export/file deletion/product/helper/OCCT/algorithm change",
+    "session": "History/log changed; no full-session/internal/disk equality claim"
+  },
+  "raster_checks": {
+    "one_undo_full_viewport": {
+      "a": "15-arc-solid.png",
+      "b": "20-undo-clear.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "RGB",
+      "predicate_pixels_a": 708,
+      "predicate_pixels_b": 708,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "clear_vs_original_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 1640,
+      "predicate_pixels_b": 1640,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "clear_vs_original_RGB": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        750,
+        195,
+        900,
+        517
+      ],
+      "mode": "RGB",
+      "predicate_pixels_a": 932,
+      "predicate_pixels_b": 932,
+      "changed_pixels": 962,
+      "difference_bbox_xyxy": [
+        780,
+        201,
+        879,
+        476
+      ]
+    },
+    "clear_cyan_removed": {
+      "a": "15-arc-solid.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        750,
+        195,
+        900,
+        540
+      ],
+      "mode": "cyan",
+      "predicate_pixels_a": 756,
+      "predicate_pixels_b": 0,
+      "changed_pixels": 756,
+      "difference_bbox_xyxy": [
+        766,
+        226,
+        877,
+        507
+      ]
+    },
+    "undo_cyan_restored": {
+      "a": "15-arc-solid.png",
+      "b": "20-undo-clear.png",
+      "roi_xyxy": [
+        750,
+        195,
+        900,
+        540
+      ],
+      "mode": "cyan",
+      "predicate_pixels_a": 756,
+      "predicate_pixels_b": 756,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "cleanup_arc_vs_original": {
+      "a": "09-flat.png",
+      "b": "24-cancel-verify.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "RGB",
+      "predicate_pixels_a": 1640,
+      "predicate_pixels_b": 1640,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "entry_final_viewport": {
+      "a": "01-entry.png",
+      "b": "26-final.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "RGB",
+      "predicate_pixels_a": 2308,
+      "predicate_pixels_b": 2308,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "form_unchanged": {
+      "a": "13-arc-form.png",
+      "b": "23-params-verified.png",
+      "roi_xyxy": [
+        0,
+        0,
+        347,
+        298
+      ],
+      "mode": "RGB",
+      "predicate_pixels_a": 0,
+      "predicate_pixels_b": 0,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_1_left_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        764,
+        223,
+        795,
+        255
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 116,
+      "predicate_pixels_b": 116,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_1_right_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        849,
+        223,
+        880,
+        255
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 114,
+      "predicate_pixels_b": 114,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_2_left_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        764,
+        308,
+        795,
+        340
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 118,
+      "predicate_pixels_b": 118,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_2_right_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        849,
+        308,
+        880,
+        340
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 119,
+      "predicate_pixels_b": 119,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_3_left_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        764,
+        393,
+        795,
+        425
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 114,
+      "predicate_pixels_b": 114,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_3_right_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        849,
+        393,
+        880,
+        425
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 114,
+      "predicate_pixels_b": 114,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_4_left_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        764,
+        477,
+        795,
+        509
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 118,
+      "predicate_pixels_b": 118,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "circle_4_right_green": {
+      "a": "09-flat.png",
+      "b": "19-cleared-deselected.png",
+      "roi_xyxy": [
+        849,
+        477,
+        880,
+        509
+      ],
+      "mode": "green",
+      "predicate_pixels_a": 119,
+      "predicate_pixels_b": 119,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    }
+  },
+  "visual_log_transcript": [
+    "(11/20 12:45:19) Command: Add from file",
+    "(11/20 12:45:19) Complete",
+    "(11/20 12:46:06) Bottom view",
+    "(11/20 12:47:13) Command: Arc flycut",
+    "(11/20 12:48:06) Command: Clear arc flycut",
+    "(11/20 12:48:38) Undo: Clear arc flycut",
+    "(11/20 12:48:51) Undo: Arc flycut",
+    "(11/20 12:49:45) Undo: Add from file"
+  ],
+  "entry_log_prefix_preserved": true,
+  "derived_comparison": {
+    "path": "debug_output/gp12-clear-arc-flycut-20261120/comparison.png",
+    "sha256": "924fb4871ca4a91cd82a05af3c1346c470c4aa507a9637596a6f98f5c68a4ad0",
+    "visually_opened": true
+  },
+  "evidence_qa": "PASS saved-evidence only; no production build/tests",
+  "remaining": [
+    "Four other visible Clear branches: intersecting hole, weldseam compensation, square hole flycut, move",
+    "Arc Clear: multiple groups/subset/other directions/segment/surface OFF/curved/nest/shared-source scope, empty/repeat/Redo, coexistence with other processes",
+    "Physical geometry, internal grouping IDs/metadata/cache/NC/SaveOpen/algorithm remain OPEN",
+    "Full GP-12/GP-08 remain PARTIAL; Qt capability unchanged"
+  ],
+  "next_proposed": "GP-12 — Clear square hole flycut: tạo Square group trên fixture lỗ chữ nhật, kiểm contour/serial/grouping sau Clear và một Undo. Chưa chạy."
+}

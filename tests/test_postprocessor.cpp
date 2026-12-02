@@ -43,9 +43,10 @@ TEST_F(PostProcessorTest, GeneratesValidGCode) {
     EXPECT_NE(gcode.find("G90"), std::string::npos);
     EXPECT_NE(gcode.find("G0"), std::string::npos);
     EXPECT_NE(gcode.find("G1"), std::string::npos);
-    EXPECT_NE(gcode.find("M3"), std::string::npos);
-    EXPECT_NE(gcode.find("M5"), std::string::npos);
-    EXPECT_NE(gcode.find("M30"), std::string::npos);
+    // LinuxCNC fiber laser: M62/M63 (motion-synced laser gate), M2 (program end)
+    EXPECT_NE(gcode.find("M62"), std::string::npos);
+    EXPECT_NE(gcode.find("M63"), std::string::npos);
+    EXPECT_NE(gcode.find("M2"), std::string::npos);
 }
 
 TEST_F(PostProcessorTest, HeaderContainsTubeInfo) {

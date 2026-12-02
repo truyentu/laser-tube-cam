@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-g4-export/R01/prototype.html?state=context-changed",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "assertHidden",
+      "selector": "#destination",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#preview-error",
+      "text": "Context changed",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\461fe7dc-58ba-4da1-bc7a-23136a63012a",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-g4-export\\R01\\screens-v3\\context-changed.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

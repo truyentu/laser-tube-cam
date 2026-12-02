@@ -1,0 +1,14 @@
+{
+  "wave_id": "WAVE-3A",
+  "hard_pause": false,
+  "pause_reason": "",
+  "blocked_milestones": {},
+  "advisories": [
+    {
+      "id": "ADV-W3A-01",
+      "milestone": "*",
+      "resolved": false,
+      "message": "1) Set -DLTC_UI_OUTPUT_NAME=laser-tube-cam-ui-r56 BEFORE any ALL_BUILD in out/build/windows-cam so laser-tube-cam-ui-r55.exe stays 100% untouched. 2) Keep windows-core (USE_OCCT=OFF, BUILD_UI=OFF) compilable at all times (#ifdef LTC_HAS_OCCT guards in geometry/UI). 3) Omit authoredInSmartDraw, smartFeatures, and hasEndCutoffs in LtcpAuthoring Writer when false/empty so existing golden .ltcp fixtures remain byte-identical."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-15T04:20:58.102520+07:00",
+  "status": "SUPPORTED_SCOPE_VERIFIED_DEPENDENCIES_OPEN",
+  "designApproval": "TK-VIEW-012/VW-R01-P1 APPROVED/FROZEN; VW-01..06",
+  "decision": "docs/approval-decisions/2026-11-15-view-r01.json",
+  "implementationAcceptance": "NOT_RECORDED; separate from design approval",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r47.exe",
+    "sha256": "816378FA6DA28E4EF6330D4475B311893BEF3D588C704C4AAC86B6E0A6686CFA",
+    "configuration": "windows-cam Debug / Machine OFF"
+  },
+  "baseline": {
+    "id": "TK-VIEW-012/VW-R01-P1",
+    "manifestSha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140",
+    "preparedManifestSha256": "F075DF4398F540EC2B52FB5B0385746030CCE5F9AD08C2899BDAEE2B0C116DDF"
+  },
+  "build": {
+    "exitCode": 0,
+    "log": "debug_output/view-r47-final-build-a09.log"
+  },
+  "tests": {
+    "ctest": {
+      "passed": 681,
+      "total": 681,
+      "exitCode": 0,
+      "log": "debug_output/view-r47-ctest-a09.log"
+    },
+    "viewTestsIncludedInFullSuite": 18,
+    "contrastRegression": "Observed RED foreground102 then GREEN; layout/Light restoration/project invariance",
+    "contrastRed": "debug_output/view-r47-contrast-red.log",
+    "contrastGreen": "debug_output/view-r47-contrast-green-a09.log",
+    "helpers": {
+      "passed": 58,
+      "log": "debug_output/view-r47-helper-final-a08.log",
+      "boundary": "Same unchanged helper hashes; data-only tests"
+    },
+    "selectedBaselines": {
+      "passed": 14,
+      "report": "debug_output/view-r47-baselines-final-a09.json"
+    }
+  },
+  "visual": {
+    "scopedControlsLayout": "PASS",
+    "approvedPairs": 14,
+    "supplementalActualStates": 5,
+    "client": [
+      1366,
+      768
+    ],
+    "DPR": 1,
+    "fixture": "Actual CircleD50/t2/L200 + Start90; Result/stale actual2placements",
+    "manifest": "docs/reviews/qt-view/comparisons-a09/PAIRS.json",
+    "identicalImageInspectionsReused": 17,
+    "newImageBytesOpened": [
+      "measure-result",
+      "dark"
+    ],
+    "acceptedCosmetic": "Font and semantically equivalent icons per user2026-11-12",
+    "geometryBoundary": "Actual OCCT shading/projection/fit/axes/occlusion, live names/log times and SVG fixture P1/P2 controls evaluated separately; no full-workspace pixel-parity claim",
+    "blockingFindings": []
+  },
+  "desktopFinal": {
+    "binarySha256": "816378FA6DA28E4EF6330D4475B311893BEF3D588C704C4AAC86B6E0A6686CFA",
+    "pid": 25492,
+    "images": [
+      {
+        "path": "debug_output/view-r47-desktop-a09/01-dark.png",
+        "sha256": "743AB1BC133197D090FDD5A71693BEB3D093CAA3CEAE586E24D9D2530A7CFD6D",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/01-dark.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/02-select.png",
+        "sha256": "6E89E4E9C0E5869A9755516C3872BFBDF814336DD2B7A2EC8FA3CD446E33244E",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/02-select.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/03-selected.png",
+        "sha256": "5803A83ADF7656EA156E29AFF646DCF195201D75932798850D8FEBDDB058B61C",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/03-selected.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/04-display.png",
+        "sha256": "29D0B40F0B581D6775882A7D64B59EDE435653F8235DFF697F347DE46740D9D5",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/04-display.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/05-wire.png",
+        "sha256": "A0F365C97212EA0BF34DDC6F1FD54E59B093F4F07B5EDF7B8A1AFB70FCC6073A",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/05-wire.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/06-ready.png",
+        "sha256": "A6343CA2D681E6CAF12680E7BDE1E944B1C17F4FD9C27462275FF7AB6C15FB30",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/06-ready.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/07-first.png",
+        "sha256": "7DA469379B5A55437AFE383AE56C43914D8B3DE80ED115EA12A2CBA5A344A73B",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/07-first.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/08-measured.png",
+        "sha256": "D241B6288A41EE019A5A5F4BAE772F6B754BCA9ADDF4FF8DF0E8D960016C6BE8",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/08-measured.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/09-restart.png",
+        "sha256": "A5E7F81D753D4D67468CA17E3E7D70C71494555ECCEE3A8F69C266A70784CD96",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/09-restart.png.json"
+      },
+      {
+        "path": "debug_output/view-r47-desktop-a09/10-right-cancel.png",
+        "sha256": "7BCB27C85E96010A065E2117A876136A270D0637A6C011A9E9712FC9AE1F7D9F",
+        "imageViewed": true,
+        "sidecar": "debug_output/view-r47-desktop-a09/10-right-cancel.png.json"
+      }
+    ],
+    "guardedActions": 9,
+    "actionsInspected": true,
+    "measurement": {
+      "available": true,
+      "context": "1/2/0/part-1/",
+      "delta": [
+        200,
+        0,
+        0
+      ],
+      "distanceMm": 200,
+      "end": [
+        200,
+        24.646775462955897,
+        4.18765558261841
+      ],
+      "measuring": false,
+      "overlayCount": 0,
+      "start": [
+        0,
+        24.646775462955897,
+        4.18765558261841
+      ]
+    },
+    "projectSha256BeforeAndAfter": "F52D787C752680E85275E42ADBF7CF90BE4E459D1922CF8945269A66D252CB6D",
+    "serializedAndDiskInvariant": true,
+    "contentRevision": 2,
+    "dirty": false,
+    "closedNormally": "One native Alt+F4 after inspected clean frame10; immediate inventory stale, no replay",
+    "processExited": true,
+    "windowExited": true,
+    "finalProcesses": [
+      {
+        "ProcessId": 19852,
+        "Name": "TubeKit.exe",
+        "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+      },
+      {
+        "ProcessId": 16104,
+        "Name": "laser-tube-cam-ui-r46.exe",
+        "ExecutablePath": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r46.exe"
+      }
+    ],
+    "nativeCapture": "UNVERIFIED",
+    "captureRoute": "Existing exact-app Pillow/GDI; original guards unchanged",
+    "viewportBoundary": "1382x744 outer window including native frame and negative bounds; not normalized1366x768 client"
+  },
+  "desktopPreviousHash": "docs/reviews/qt-view/DESKTOP-A08.md",
+  "reviewViewer": {
+    "checks": 20,
+    "screenshotsViewed": [
+      "debug_output/view-r47-review-workspace-a09.png",
+      "debug_output/view-r47-review-dark-a09.png"
+    ],
+    "closed": true,
+    "report": "debug_output/view-r47-review-qa-a09.json"
+  },
+  "inlineCodeReview": "docs/reviews/qt-view/CODE-REVIEW.md",
+  "sourceHashes": "docs/reviews/qt-view/SOURCE-HASHES.json",
+  "open": [
+    "Pseudo/similar selection",
+    "Section/travel producer",
+    "Non-English localization",
+    "Physical placed Result CAM",
+    "Unobserved OEM Advanced metric/branches and full native parity",
+    "Untested full-workspace contexts",
+    "User implementation acceptance/Machine/hardware"
+  ],
+  "processes": "A07PID108, A08PID11088 and finalA09PID25492 closed normally and exit verified; all deterministic capture children exited; retained userR46PID16104 and TubeKit19852 untouched",
+  "sideEffects": "QA-only editable fixtures/receipts under debug_output; no user project/source TubeKit change, delete, install, security/guard change, agent delegation or commit"
+}

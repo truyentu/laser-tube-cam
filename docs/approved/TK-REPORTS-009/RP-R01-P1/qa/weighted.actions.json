@@ -1,0 +1,12 @@
+[
+  {
+    "type": "assertText",
+    "selector": "#rp-totals-section",
+    "text": "8.03%"
+  },
+  {
+    "type": "assertText",
+    "selector": "#rp-stock-total",
+    "text": "4"
+  }
+]

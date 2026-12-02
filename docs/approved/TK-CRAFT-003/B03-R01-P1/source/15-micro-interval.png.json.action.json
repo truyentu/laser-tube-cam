@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b03/15-micro-interval.png.json",
+  "source_sha256": "beab6b2f7a8adb908112b140937bf16b04330ba2cc0110dbe840978053af3756",
+  "caller_attests_image_viewed": true,
+  "point": [
+    584,
+    461
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794193130.0118253,
+    "window": {
+      "hwnd": 5244588,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "EmpowerTubekit",
+      "rect": [
+        -8,
+        -8,
+        1374,
+        736
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b03/16-micro-cancel.png",
+    "image_size": [
+      1382,
+      744
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "9b8020ca53fe6029be1eba794b82f396be988cecbdfcd0abfffd913fd8b4ad28",
+    "variance": [
+      13531.105641894801,
+      13457.521817125851,
+      13575.845702151864
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

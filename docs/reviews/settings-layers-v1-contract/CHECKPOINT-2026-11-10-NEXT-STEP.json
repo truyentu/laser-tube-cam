@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-10T22:44:37.805593+07:00",
+  "status": "PASS",
+  "errors": [],
+  "unchanged_input_pins": 19,
+  "unchanged_other_output_pins": 5,
+  "updated_checkpoint_pins": [
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "25fcc84f4a5ac91ec798bf79256a3ed5713b368f59280d64ecfcae3b55472b0d"
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "b9fe1f2e1e6a849c8a9597dd6718a3acb3f8bd548e08f43b10769b3a77bf5d83"
+    }
+  ],
+  "local_links_excluding_new_report": 23,
+  "encoding": "UTF-8 strict, Vietnamese retained; CURRENT has no literal question marks",
+  "report_path": "docs/reviews/settings-layers-v1-contract/CHECKPOINT-2026-11-10-NEXT-STEP.json",
+  "selected_baselines": {
+    "status": "PASS",
+    "count": 9,
+    "artifacts": 1321,
+    "errors": []
+  },
+  "limits": [
+    "Documentation/next-step checkpoint only; no HTML authored or src changes in this turn.",
+    "No product tests, new images or native app input. The 24 acceptance scenarios remain PLANNED_NOT_RUN.",
+    "Historical verification and immutable approved/prepared packages were not rewritten.",
+    "The two report links are checked after this new report is written."
+  ]
+}

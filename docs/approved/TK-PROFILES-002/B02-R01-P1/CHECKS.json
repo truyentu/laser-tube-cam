@@ -1,0 +1,417 @@
+{
+  "profileFlow": [
+    {
+      "type": "waitFor",
+      "selector": "#tube-scene",
+      "timeout_ms": 500
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-standard"
+    },
+    {
+      "type": "click",
+      "selector": "[data-profile=\"Square\"]"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-0",
+      "value": "80"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-0",
+      "value": "0"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "assertText",
+      "selector": "#diameter-error",
+      "text": "Proposed validation"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#parameters-dialog"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-0",
+      "value": "60"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "6"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "fill",
+      "selector": "#part-length",
+      "value": "300"
+    },
+    {
+      "type": "click",
+      "selector": "#left-x-axis"
+    },
+    {
+      "type": "fill",
+      "selector": "#left-x-angle",
+      "value": "15"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-back"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-0",
+      "value": "60"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#part-length",
+      "value": "300"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#left-x-angle",
+      "value": "15"
+    },
+    {
+      "type": "fill",
+      "selector": "#wall-thickness",
+      "value": "30"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part"
+    },
+    {
+      "type": "assertText",
+      "selector": "#parameter-error",
+      "text": "half"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types"
+    },
+    {
+      "type": "fill",
+      "selector": "#wall-thickness",
+      "value": "2"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#parameters-dialog"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Square 60"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-standard"
+    },
+    {
+      "type": "click",
+      "selector": "[data-profile=\"Rectangle\"]"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-cancel"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Square 60"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#end-0",
+      "timeout_ms": 500
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-spec",
+      "text": "60 × 60 · r6"
+    }
+  ],
+  "importFlow": [
+    {
+      "type": "click",
+      "selector": "#import-open"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-error",
+      "text": "Select a file"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types"
+    },
+    {
+      "type": "click",
+      "selector": "#file-failed"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-recognition",
+      "text": "Extrusion direction"
+    },
+    {
+      "type": "click",
+      "selector": "#axis-z"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-recognition",
+      "text": "Section identification error"
+    },
+    {
+      "type": "click",
+      "selector": "#import-open"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-error",
+      "text": "Cannot import"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types"
+    },
+    {
+      "type": "click",
+      "selector": "#section-steel"
+    },
+    {
+      "type": "fill",
+      "selector": "#import-lead-in",
+      "value": "4"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#import-lead-in",
+      "value": "4"
+    },
+    {
+      "type": "click",
+      "selector": "#import-cancel"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#import-dialog"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-import"
+    },
+    {
+      "type": "click",
+      "selector": "#file-straight"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-recognition",
+      "text": "Circle D50"
+    },
+    {
+      "type": "click",
+      "selector": "#preview-toggle"
+    },
+    {
+      "type": "click",
+      "selector": "#preview-toggle"
+    },
+    {
+      "type": "click",
+      "selector": "#import-open"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#import-dialog"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "straight-D50-t2-L200-X"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-spec",
+      "text": "L 200 mm"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-import"
+    },
+    {
+      "type": "click",
+      "selector": "#import-cancel"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "straight-D50-t2-L200-X"
+    }
+  ],
+  "stadiumFlow": [
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-back"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-2",
+      "value": "20"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "60"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-2",
+      "value": "30"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Stadium 80 × 60"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types"
+    }
+  ],
+  "ellipseFlow": [
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-back"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-0",
+      "value": "40"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "50"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "assertText",
+      "selector": "#diameter-error",
+      "text": "at least"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "20"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Ellipse 40 × 20"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types"
+    }
+  ]
+}

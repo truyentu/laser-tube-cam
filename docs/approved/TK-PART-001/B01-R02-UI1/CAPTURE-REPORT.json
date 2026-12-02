@@ -1,0 +1,106 @@
+{
+  "revision": "B01-R02",
+  "status": "PASS",
+  "results": [
+    {
+      "name": "creation/Back/Cancel/error/selection",
+      "status": "PASS",
+      "checks": 87,
+      "failed": [],
+      "errors": [],
+      "report": "debug_output/tubekit-r02-20261108T222447207Z/flow.png.json",
+      "image": "debug_output/tubekit-r02-20261108T222447207Z/flow.png"
+    },
+    {
+      "name": "chooser/back/deferred profile",
+      "status": "PASS",
+      "checks": 11,
+      "failed": [],
+      "errors": [],
+      "report": "debug_output/tubekit-r02-20261108T222447207Z/branches.png.json",
+      "image": "debug_output/tubekit-r02-20261108T222447207Z/branches.png"
+    },
+    {
+      "name": "empty",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/empty-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/empty-R02.png"
+    },
+    {
+      "name": "chooser",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/chooser-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/chooser-R02.png"
+    },
+    {
+      "name": "diameter",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/diameter-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/diameter-R02.png"
+    },
+    {
+      "name": "parameters",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/parameters-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/parameters-R02.png"
+    },
+    {
+      "name": "diameter-error",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/diameter-error-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/diameter-error-R02.png"
+    },
+    {
+      "name": "parameter-error",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/parameter-error-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/parameter-error-R02.png"
+    },
+    {
+      "name": "loaded",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/loaded-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/loaded-R02.png"
+    },
+    {
+      "name": "selected",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/selected-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/selected-R02.png"
+    },
+    {
+      "name": "add-menu",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "report": "docs/drafts/tubekit/B01/R02/screens/add-menu-R02.png.json",
+      "image": "docs/drafts/tubekit/B01/R02/screens/add-menu-R02.png"
+    }
+  ],
+  "visual_inspection": "Record actual openings in VERIFICATION.md"
+}

@@ -3,6 +3,8 @@
 #include <geometry/api/ISurfaceMapper.h>
 #include <core/tube_profile.h>
 #include <core/math_types.h>
+#include <core/cam_surface.h>
+#include <geometry/occt/OcctSurfaceMapper.h>
 #include <cmath>
 
 #ifndef M_PI
@@ -10,6 +12,61 @@
 #endif
 
 using namespace ltc;
+
+TEST(SurfaceMapperWave1B, DisjointHBeamEndpointsKeepIncidentFace) {
+    TubeProfile p;p.type=ProfileType::HBeam;p.width=100;p.height=100;p.wallThickness=8;p.webThickness=6;p.cornerRadius=5;p.length=250;
+    OcctSurfaceMapper mapper;mapper.setTubeProfile(p);const auto cp=camProfileFor(p);
+    for(auto face:{CamFace::Top,CamFace::Bottom,CamFace::Web}) {
+        const auto domain=camOpenFaceInterval(cp,face);ASSERT_TRUE(domain.has_value());
+        for(double s:{domain->first,domain->second}) {
+            const auto expected=evaluateCamSurface(cp,{100,s},face);ASSERT_TRUE(expected.isOk());
+            auto point=mapper.to3D({100,s},face);EXPECT_LT((point-expected.value().position).length(),1e-9);
+            EXPECT_LT((mapper.to3D(mapper.to2D(point))-point).length(),1e-6);
+        }
+    }
+}
+
+TEST(SurfaceMapperWave1B, NonPeriodicOpenFacesRoundTripAndNormals) {
+    for(auto kind:{ProfileType::Angle,ProfileType::Channel,ProfileType::HBeam}) {
+        TubeProfile p;p.type=kind;p.width=100;p.height=80;p.wallThickness=8;p.webThickness=6;p.cornerRadius=4;p.length=300;
+        auto mapper=GeometryFactory::createSurfaceMapper();mapper->setTubeProfile(p);
+        const auto cp=camProfileFor(p);
+        for(auto face:{CamFace::Left,CamFace::Right,CamFace::Top,CamFace::Bottom,CamFace::Web}) {
+            const auto bounds=camOpenFaceInterval(cp,face);if(!bounds)continue;
+            for(double fraction:{.01,.23,.5,.87,.99}) {
+                const double s=std::lerp(bounds->first,bounds->second,fraction);
+                auto expected=evaluateCamSurface(cp,{100,s},face);ASSERT_TRUE(expected.isOk());
+                const auto point=mapper->to3D({100,s});EXPECT_LT((point-expected.value().position).length(),1e-6);
+                const auto back=mapper->to2D(point);EXPECT_NEAR(back.y,s,1e-6);
+                EXPECT_LT((mapper->to3D(back)-point).length(),1e-6);
+                EXPECT_LT((mapper->surfaceNormal(point)-expected.value().normal).length(),1e-9);
+            }
+        }
+        EXPECT_THROW(mapper->to3D({100,p.perimeter()+100}),std::invalid_argument);
+    }
+}
+
+TEST(SurfaceMapperWave1A, AllSmoothSectionsRoundTripAndExactNormals) {
+    for(auto kind:{ProfileType::Square,ProfileType::Rectangular,ProfileType::Ellipse,ProfileType::Stadium}) {
+        TubeProfile p; p.type=kind; p.width=80; p.height=kind==ProfileType::Square?80:40;
+        p.cornerRadius=kind==ProfileType::Ellipse?0:kind==ProfileType::Stadium?20:5;
+        p.wallThickness=2; p.length=200;
+        auto mapper=GeometryFactory::createSurfaceMapper(); mapper->setTubeProfile(p);
+        for(int i=0;i<256;++i) {
+            SCOPED_TRACE("kind="+std::to_string(static_cast<int>(kind))+" sample="+std::to_string(i));
+            const Vec2 uv{100,p.perimeter()*i/256}; const auto xyz=mapper->to3D(uv);
+            const auto back=mapper->to2D(xyz);
+            ASSERT_TRUE(std::isfinite(back.y)) << "xyz=" << xyz.y << "," << xyz.z;
+            const auto again=mapper->to3D(back);
+            EXPECT_LT((xyz-again).length(),1e-6) << static_cast<int>(kind) << " s=" << uv.y;
+            EXPECT_LT(std::abs(std::remainder(back.y-uv.y,p.perimeter())),1e-6) << static_cast<int>(kind) << " s=" << uv.y;
+            const auto n=mapper->surfaceNormal(xyz);
+            EXPECT_DOUBLE_EQ(n.x,0); EXPECT_NEAR(n.length(),1,1e-12);
+            const auto tangent=mapper->to3D({100,uv.y+1e-5})-mapper->to3D({100,uv.y-1e-5});
+            EXPECT_NEAR(n.dot(tangent)/tangent.length(),0,1e-5);
+        }
+    }
+}
 
 class SurfaceMapperTest : public ::testing::Test {
 protected:

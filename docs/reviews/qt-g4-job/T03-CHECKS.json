@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2026-11-14T13:32:03.940071+07:00",
+  "status": "PASS",
+  "kind": "T03_DOCUMENT_HASH_AND_ACTIVE_LOCAL_LINK_VERIFICATION_ONLY",
+  "linkScope": "T03 report, active plan/CURRENT, newest status/capability sections only; historical links not revalidated",
+  "evidenceSha256": "aaa07cd52b5f3d13f15b9a1e297a7a87ee070d75d4acc8ccea561be2bdb0fe71",
+  "checks": [
+    {
+      "name": "source:src/core/cam_path.h",
+      "passed": true,
+      "detail": "449069e08ea8220628e21918d8b313452857e749f1f151d0f7154557cfe9a905"
+    },
+    {
+      "name": "source:src/core/cam_surface.h",
+      "passed": true,
+      "detail": "858520b0ac2c502f3d6d538aa2a3a00e9350a0883cae90c7ed102b75c5288dc0"
+    },
+    {
+      "name": "source:src/core/cam_surface.cpp",
+      "passed": true,
+      "detail": "4fd62411239595a2cb73e04a98049a29e1dcc2e9abe551a3f23583a19ae4d44f"
+    },
+    {
+      "name": "source:src/core/cam_path_validation.h",
+      "passed": true,
+      "detail": "a8f3af963c4fcd3fe2bef4a32c69b801bd66775a56af5d5210528ce5724e919e"
+    },
+    {
+      "name": "source:src/core/cam_path_validation.cpp",
+      "passed": true,
+      "detail": "3ea669d4e5d9a398a230d5a4ecd43df66c5901456c1030cde26a5b37e8b204e9"
+    },
+    {
+      "name": "source:src/core/tolerances.h",
+      "passed": true,
+      "detail": "a2d398024c551574b7f131c14b96ccf6bfe7eb9f7e1492b568ddbd3f0a80819e"
+    },
+    {
+      "name": "source:src/core/CMakeLists.txt",
+      "passed": true,
+      "detail": "6a36629f8a292dd879651fd0c3e10cc80acce2ff6529162aaa8401a49f882497"
+    },
+    {
+      "name": "source:tests/g4_path_fixtures.h",
+      "passed": true,
+      "detail": "131fc7a75df30701c55d46ae8ff4d4fd0effec4cdba13b16aa041bec3e46723d"
+    },
+    {
+      "name": "source:tests/test_cam_surface.cpp",
+      "passed": true,
+      "detail": "fbffdcce556d3583cfb02817f7794c0d8170ad451771951b57a5189b1f00d023"
+    },
+    {
+      "name": "source:tests/test_cam_path.cpp",
+      "passed": true,
+      "detail": "d4bb55970a8e0bb90ea8fa3f906fe3a74e7066fa854d604cf072581163f8589d"
+    },
+    {
+      "name": "source:tests/CMakeLists.txt",
+      "passed": true,
+      "detail": "c5c76b194c54f25ceac9a7ffd30b4e93944870b9943f31365ff0d8d3eb569839"
+    },
+    {
+      "name": "mutableDocuments:docs/reviews/qt-g4-job/T03-RESULTS.md",
+      "passed": true,
+      "detail": "8d346567a2915fb467807fbfc795ca6879a4df8f3af65003e2298654a4c4e201"
+    },
+    {
+      "name": "mutableDocuments:docs/plans/qt-cam/27-g4-job-production.md",
+      "passed": true,
+      "detail": "a71c52bb63506abbee9f33b2eb8855c7287bb09ce10513eb2ab9eefeeee5d5df"
+    },
+    {
+      "name": "mutableDocuments:docs/ui-inspire/CURRENT.md",
+      "passed": true,
+      "detail": "b65fe2b2577c5d0dbd38e42692097da53ba847740439cd4c6e6a41b866034a9b"
+    },
+    {
+      "name": "mutableDocuments:docs/PROJECT_STATUS.md",
+      "passed": true,
+      "detail": "eaf01fd2a3a043e44cc36dd45f484f3e85fb5959766f29e1a160503b9543a5f0"
+    },
+    {
+      "name": "mutableDocuments:docs/QT_CAPABILITY_STATUS.md",
+      "passed": true,
+      "detail": "6ba4ab54dfeff085c54d96ba202b20a350a0ef0eece9aab59695404123adf85b"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-behavior-red-a01.json",
+      "passed": true,
+      "detail": "202874ea459923f948daa96abab014a4ade470c0b77cbec2ecc476d588d625a2"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-behavior-red-a01.log",
+      "passed": true,
+      "detail": "6bb8afd0607320203a7ecb46dcec13af6142febb2e891385bac8bba3bea5ae8e"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-bootstrap-red-a01.log",
+      "passed": true,
+      "detail": "43a78f1ac9ab83239e52b9126b661ceaa80964be076327a2d5215076987bf793"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-corner-green-a01.json",
+      "passed": true,
+      "detail": "c12222cda75d703da3013661ef415ea47159f708964f563c27773c319fd7f8e4"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-corner-green-a01.log",
+      "passed": true,
+      "detail": "ac793683fd99ef530bacd769ac53e38bd62ec8e101d8e7f1d0145bc5e5c0feb4"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-corner-green-build-a01.log",
+      "passed": true,
+      "detail": "39a087d916569e11e3218d663965b25fec34cbc7144a1f64f658c331075e37e1"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-edge-red-a01.json",
+      "passed": true,
+      "detail": "de37e991ee571ab49d8317a93fa496126cfb528d4048779f207ff528217d8c3f"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-edge-red-a01.log",
+      "passed": true,
+      "detail": "e35f20ba5501331ae67d8730bb0a61c5f453a09ecd1ba890b09ed4a004663c65"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-edge-red-build-a01.log",
+      "passed": true,
+      "detail": "9e6b2bd14f733554a2fc9499dcf97ce6fc4ea1ff2cdf15b7a7aca27bca2bfea1"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-evidence-a01.py",
+      "passed": true,
+      "detail": "57a64ed6d3db3261ffb82137fa82272d50e7e38ea25c69b043de6cb30a8a3fd3"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-final-build-a01.log",
+      "passed": true,
+      "detail": "592b6fbfae19e8930b5ef086a1b4a831cae633e058b3a1ccee62288527e12fcb"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-final-core-a01.json",
+      "passed": true,
+      "detail": "a36eb5ddf4588d3ae825019c743dfde3c21ac4e6238e73713036620a059e934f"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-final-core-a01.log",
+      "passed": true,
+      "detail": "5c6441864e74c67e1a734889696ded85bc5abe70b5e5ccf5d1323f2167ca5e5e"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-final-focused-a01.log",
+      "passed": true,
+      "detail": "4be75817fa5ace1868f0ca43911da0d7e4d904ae5a07d80610e771932660b49b"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-final-focused-a01.xml",
+      "passed": true,
+      "detail": "7dac1218482debdc62e9889fafc676508456a4a4361f00aadd9c13a192a9d707"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-final-inventory-a01.json",
+      "passed": true,
+      "detail": "84b1c14e68260082e3e79edff0a78f4ebf1942cfd6c593246044ec2149cbb87d"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-green-a01.json",
+      "passed": true,
+      "detail": "2846d4d92886a24d3c354f94a32ca508c101caf7bb40a12fb8f543b2f1b3975a"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-green-a01.log",
+      "passed": true,
+      "detail": "a1e3d85d27daea4078e8c7ebb1dfa469fd846bb27c507f397b2860952e99a5b4"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-green-build-a01.log",
+      "passed": true,
+      "detail": "12ed07f9e6160499111e47f8b50c69232f615aec21077b0a6f4440166abacd40"
+    },
+    {
+      "name": "receipts:debug_output/g4-t03-stub-build-a01.log",
+      "passed": true,
+      "detail": "7a59730caf2f131ed4845750ab36301a31289711c82b186ab280a25a885cfd49"
+    },
+    {
+      "name": "binariesUnchanged:out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "passed": true,
+      "detail": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320"
+    },
+    {
+      "name": "binariesUnchanged:out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "passed": true,
+      "detail": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be"
+    },
+    {
+      "name": "new_or_active_local_link:docs/reviews/qt-g4-job/T03-RESULTS.md->../../decisions/2026-11-14-qt-g4-job.md",
+      "passed": true,
+      "detail": "../../decisions/2026-11-14-qt-g4-job.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/reviews/qt-g4-job/T03-RESULTS.md->../../plans/qt-cam/27-g4-job-production.md",
+      "passed": true,
+      "detail": "../../plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/reviews/qt-g4-job/T03-RESULTS.md->T03-EVIDENCE.json",
+      "passed": true,
+      "detail": "T03-EVIDENCE.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../decisions/2026-11-14-qt-g4-job.md",
+      "passed": true,
+      "detail": "../../decisions/2026-11-14-qt-g4-job.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../reviews/qt-g4-job/T03-RESULTS.md",
+      "passed": true,
+      "detail": "../../reviews/qt-g4-job/T03-RESULTS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../reviews/qt-g4-job/G4-DRAFT.md",
+      "passed": true,
+      "detail": "../../reviews/qt-g4-job/G4-DRAFT.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../reviews/qt-g4-job/PREFLIGHT.md",
+      "passed": true,
+      "detail": "../../reviews/qt-g4-job/PREFLIGHT.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../decisions/2026-11-13-qt-r5-g0-persistence.md",
+      "passed": true,
+      "detail": "../../decisions/2026-11-13-qt-r5-g0-persistence.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->25-r5-g0-persistence.md",
+      "passed": true,
+      "detail": "25-r5-g0-persistence.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->26-g3-runtime-reconstruction.md",
+      "passed": true,
+      "detail": "26-g3-runtime-reconstruction.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../DECISIONS.md",
+      "passed": true,
+      "detail": "../../DECISIONS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../spec-qt-cam-workflow-integration.md",
+      "passed": true,
+      "detail": "../../spec-qt-cam-workflow-integration.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../APPROVALS.md",
+      "passed": true,
+      "detail": "../../APPROVALS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/plans/qt-cam/27-g4-job-production.md->../../ui-inspire/UI-FIDELITY.md",
+      "passed": true,
+      "detail": "../../ui-inspire/UI-FIDELITY.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/T03-RESULTS.md",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/T03-RESULTS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/T03-EVIDENCE.json",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/T03-EVIDENCE.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../decisions/2026-11-14-qt-g4-job.md",
+      "passed": true,
+      "detail": "../decisions/2026-11-14-qt-g4-job.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../APPROVALS.md",
+      "passed": true,
+      "detail": "../APPROVALS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../decisions/2026-11-13-qt-r5-g0-persistence.md",
+      "passed": true,
+      "detail": "../decisions/2026-11-13-qt-r5-g0-persistence.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../plans/qt-cam/27-g4-job-production.md",
+      "passed": true,
+      "detail": "../plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/G4-DRAFT.md",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/G4-DRAFT.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/PREFLIGHT.md",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/PREFLIGHT.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/G4-INPUTS.json",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/G4-INPUTS.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/PLAN-CHECKS.json",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/PLAN-CHECKS.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g4-job/APPROVAL-CHECKS.json",
+      "passed": true,
+      "detail": "../reviews/qt-g4-job/APPROVAL-CHECKS.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../QT_CAPABILITY_STATUS.md",
+      "passed": true,
+      "detail": "../QT_CAPABILITY_STATUS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../PROJECT_STATUS.md",
+      "passed": true,
+      "detail": "../PROJECT_STATUS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g3-reconstruction/REVIEW.md",
+      "passed": true,
+      "detail": "../reviews/qt-g3-reconstruction/REVIEW.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/ui-inspire/CURRENT.md->../reviews/qt-g3-reconstruction/EVIDENCE.json",
+      "passed": true,
+      "detail": "../reviews/qt-g3-reconstruction/EVIDENCE.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/PROJECT_STATUS.md->reviews/qt-g4-job/T03-RESULTS.md",
+      "passed": true,
+      "detail": "reviews/qt-g4-job/T03-RESULTS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/PROJECT_STATUS.md->reviews/qt-g4-job/T03-EVIDENCE.json",
+      "passed": true,
+      "detail": "reviews/qt-g4-job/T03-EVIDENCE.json"
+    },
+    {
+      "name": "new_or_active_local_link:docs/PROJECT_STATUS.md->plans/qt-cam/27-g4-job-production.md",
+      "passed": true,
+      "detail": "plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/QT_CAPABILITY_STATUS.md->reviews/qt-g4-job/T03-RESULTS.md",
+      "passed": true,
+      "detail": "reviews/qt-g4-job/T03-RESULTS.md"
+    },
+    {
+      "name": "new_or_active_local_link:docs/QT_CAPABILITY_STATUS.md->reviews/qt-g4-job/T03-EVIDENCE.json",
+      "passed": true,
+      "detail": "reviews/qt-g4-job/T03-EVIDENCE.json"
+    },
+    {
+      "name": "T03_all_three_planned_checks_done",
+      "passed": true,
+      "detail": "RED, implementation, GREEN checked"
+    },
+    {
+      "name": "T04_not_started",
+      "passed": true,
+      "detail": "No downstream completion claimed"
+    },
+    {
+      "name": "CURRENT_points_to_T04",
+      "passed": true,
+      "detail": "G4 remains PARTIAL/OPEN"
+    },
+    {
+      "name": "evidence_checks_passed",
+      "passed": true,
+      "detail": 41
+    }
+  ]
+}

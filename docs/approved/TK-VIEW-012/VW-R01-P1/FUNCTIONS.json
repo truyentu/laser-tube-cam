@@ -1,0 +1,76 @@
+{
+  "functions": [
+    {
+      "id": "VW-01",
+      "title": "Selection menu / context",
+      "trigger": "Select → all/reverse/deselect, type, face, layer; background clear",
+      "input": "Current-context qualified contour refs; eight project LayerIds",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Selection set only. Type/face/layer replace selection; no match clears it. Round full cutoff has no single planar face. No library checkbox/quantity/Craft/result mutation.",
+      "cancel": "Escape closes menu; disabled pseudo/similar has no effect. Result refs must resolve uniquely before enabling.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "02-select-menu;19-select-layer;20-layer1-selected;21-selection-cleared;manual9;B07 F06",
+      "evidence": "Native layer1 selection/background clear OBSERVED; filter replacement/face whole-contour rules PROPOSED."
+    },
+    {
+      "id": "VW-02",
+      "title": "Advanced selection",
+      "trigger": "Select → Advanced → Confirm",
+      "input": "Type OR, layers OR, groups AND; empty group=any; finite 0≤min≤max mm; contour path length; strict smaller/larger, inclusive between; keep=union or clear=replace",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Atomic selection query against captured context/generation/content/Craft token; no document revisions. Preview/matched counts; valid empty match allowed.",
+      "cancel": "Cancel/×/Escape preserve full selection; invalid/race keep dialog open and preserve old selection.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "04-advanced-fresh;05-advanced-cancel",
+      "evidence": "Form/Cancel OBSERVED; metric, boolean composition, empty semantics, boundaries and race rule PROPOSED; OEM metric OPEN."
+    },
+    {
+      "id": "VW-03",
+      "title": "Display geometry overlays",
+      "trigger": "Display → toggle entry",
+      "input": "Rendering, Serial, Path starting, normals, processing arrows, travel path, Section, origin axes, unclosed highlight, lead highlight, layout part info",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "View preferences only; keep committed geometry/start/CAM/project bytes/revisions. Render actual normals/cut/beam-off data; missing/stale producer disables affected action with reason. Section is read-only profile/plane preview.",
+      "cancel": "Toggle again restores; Escape/outside closes; empty retains basic view preferences, unavailable geometry entries disabled.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "06-display-menu;manual9-10;CV-R02;Plan28 T01",
+      "evidence": "Four current entries implemented in R46. New source entries OBSERVED as labels; new visual/Section semantics PROPOSED; OEM exact Section behavior OPEN."
+    },
+    {
+      "id": "VW-04",
+      "title": "Camera presets / Fit / navigation",
+      "trigger": "View → Front/Rear/Left/Right/Top/Bottom/Full; Display → Adapt; viewport right-click Zoom → View all; MMB gestures",
+      "input": "Normalized project tube length +X, mm. Front looks into tube along X; Rear opposite; remaining orthographic views specified in DESIGN.",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Camera only; retain selection and document. Full=isometric orientation plus fit; Adapt/View all=fit while preserving orientation. MMB orbit, Ctrl+MMB pan, Shift+MMB axial rotation mapped to +X.",
+      "cancel": "Escape menus preserves prior camera. Block camera/measurement gesture overlap.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "08-view-menu;09-front-view;15-zoom-menu;28-final-full-view;manual10",
+      "evidence": "Native Front/full and Zoom submenu OBSERVED. Native tube axis Y versus target X adaptation explicit; six other camera directions/gesture mapping PROPOSED pending implementation QA."
+    },
+    {
+      "id": "VW-05",
+      "title": "Measure two model points",
+      "trigger": "Measure → pick start → pick end",
+      "input": "Actual model-space points in mm, source or placed Result context; finite coordinates and same captured generation/context. Euclidean 3D distance; signed end−start components.",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Transient rubber band/tooltip before end; completion logs start/end/distance/ΔXYZ and exits mode. No dimension edit, CAM update, save or project dirty flag.",
+      "cancel": "Escape/right-click cancels pending measurement; background/miss does not create a point; context/New/Open clears transient state; reject nonfinite/stale point.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "10-measure-open;12-measure-first;13-measure-second",
+      "evidence": "Two-point native log/result OBSERVED (80.0021mm, ΔX80/ΔY0/ΔZ−0.585). Target 200mm sample is fixture only; OCCT picking and numeric tests REQUIRED."
+    },
+    {
+      "id": "VW-06",
+      "title": "Appearance / language",
+      "trigger": "Display → Modify theme / Select language",
+      "input": "Light/Dark view preference; English en-US active",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Keep source entries; eight-layer cardinality and English V1 remain. Other languages visibly unavailable with reason until a separate localization scope. Theme must preserve layout/control contrast.",
+      "cancel": "Escape/outside leaves preference unchanged; no restart/file writes in demo.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "23-theme-menu;24-language-menu;SL-R02 contract",
+      "evidence": "Native two themes and visible multilingual list OBSERVED; lower clipped submenu and switching not tested. English-only target adaptation PROPOSED; no full multilingual claim."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B05/R02/prototype.html?state=loaded",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "waitFor",
+      "selector": "#sim-play:disabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#dialog-content",
+      "text": "non-empty",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results-empty",
+      "text": "No nesting results",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\af61938b-5322-4710-9329-ed993f4fd737",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b05-r02-qa-20261110T022000236Z\\empty-current-guard.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

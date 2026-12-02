@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-12T01:23:12.142322+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r09.exe",
+    "sha256": "966f849e15bcd051d690d8aa25ddccd64653400f702e6096ce9916b625f99359"
+  },
+  "configuration": "Debug/MachineOFF",
+  "capture": "App-owned QWidget/OCCT; schematic fixture is diagnostic only, not TubeKit or solver output",
+  "viewport": [
+    1366,
+    768
+  ],
+  "DPR": 1,
+  "source": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "1f9ffcd08fa33a3d2e09cfb8968bd4b66e07a7b0494e65b15de8398ccdeabf5a"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "sha256": "c13db7e0c802b9d0038e1ffaba5ec0bf7ccb5acb89a69da04abbbd0b30726a8a"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.cpp",
+      "sha256": "f3cf90c990c0f60839aca4f666aeb478014711662517f1f75ed2723293899df9"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.h",
+      "sha256": "f4c0cceb492eac4d576d340bf44387d8a0fd0e87dfcba87468a2648983f3a39e"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "01c595fc17f780f541c295713b3b9c0a4a901743e32b9745bf9951ef6b383cd3"
+    },
+    {
+      "path": "src/ui/main.cpp",
+      "sha256": "c0bc48d8175e1564fea506f0044676c61cedd06c06c4fa84c8c1e39ef6b0345c"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "59effe27b1457f30f94444d166d0750c1d711c3c4b69e875fc0cc810f17db99e"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "35509d59feb4b047fa69c141f6c56326e3815593a580893ed903b72f66baf362"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "232e341ef449681d2721f9a880860265f0adc549016ccaa59daf6cdf5c185336"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "4abd10ec07258a9ffcbdd6bca3f93b04dd1d725aeaee96817df5881d226c4895"
+    },
+    {
+      "path": "tools/QT_DESKTOP.md",
+      "sha256": "586180cb68722a6013749f28e0c57d8db667ed6a1ea578e8958237bf0b9fe0c8"
+    }
+  ],
+  "verification": [
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/build-r09-fixed.log",
+      "sha256": "d6d37cef804d48c6ba76d595abb7fcf60fb9be957309aca94c855a662a8b2980"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/ctest-r09-final.log",
+      "sha256": "b4721c36a1a82662a380ba53c48c90fb3477ee529c608ade17f14afff5c49208"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/helper-GREEN.log",
+      "sha256": "dc092ae0ac37ae7e4b899c46167d4a21fd15d1f6fe8e9225cba24fe2f0ed23ad"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/results-RED.log",
+      "sha256": "a5aeeada94d13a7596a7217fd804e2b7f17a0bff74e1d1f1f469455b78ffa849"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/MATRIX.json",
+      "sha256": "d4de6c944b39c53ecd335ddb764c14cb82007deb3f8620aca79a7d281fa5b44f"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/DIAGNOSIS.md",
+      "sha256": "abc135e389b1024a08713a516c0a0de6d83066e00bd596245137e552b48f8afb"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/BUILD-INCIDENT.json",
+      "sha256": "121e9f1adb415c6d8a7b65c9f53a8a5840e16b0301036b31e4ea59026f452575"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/MATRIX-AUDIT.json",
+      "sha256": "c0678e33c069dcdbc9655d3a3eaaa0bcecd181eb0eae002400bae8fb8d46bfd0"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/DESKTOP-LAUNCH.json",
+      "sha256": "9bb74954a9aaf624afb96a69132acddb1f047f3123e4e90a463ae72fbd961b35"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/runtime-assert.png",
+      "sha256": "36435c6296f0dcb73c95905eca350f038079bb29f9209771a477e274facd6dae"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/runtime-assert.png.json",
+      "sha256": "deb61f965b52044665702f32585799a2494f98b176a446a8b25be616cb1de99b"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/NATIVE-LAUNCH-RETRY.json",
+      "sha256": "78a2d26caaaf7e744eb614ac41e23dc0a250fc8b41add28a7264be9ba6e20bab"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/SOURCE-FREEZE.json",
+      "sha256": "4ac15f33c34ad02b366a864029f049b233fbb7368e1962f7303a05c66812b932"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/BROWSER.json",
+      "sha256": "8bf23db6c3f0e13af353f3637ffbbe3a81e84388ccdfc1d1549edd02290c0e3c"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/browser-entry.png",
+      "sha256": "eec16e66e1f5cf9499424f5a6f89a593b9b63c4d22be2a624a606ca6961d9bc6"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/browser-intent.png",
+      "sha256": "77d5ee7e594e253d417dd8173928634f915b94632b387ffdbe1df18aba505ee7"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/browser-empty.png",
+      "sha256": "d991199a5af2b8dd79dd6ed746b490aae879780a4bf9b0a1edd0a62bfa09fc6f"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/approval-verify.log",
+      "sha256": "63c5f8d2402cdae802fa8bcc343f9500e9cbe4f5df8ba7832baadc7f6de073fb"
+    },
+    {
+      "path": "debug_output/qt-sl-fidelity-r09-20261112/approval-verify.json",
+      "sha256": "4695b1ecb5f5d55fc69b3ee4180bb6143c438115e3c8fbf29f4ac9bdc609b8ad"
+    },
+    {
+      "path": "docs/reviews/qt-sl-r09/REVIEW.html",
+      "sha256": "eacb3139db0df66c98a8c59380831ff822460193551d21d317adb1189a64cccf"
+    },
+    {
+      "path": "docs/reviews/qt-sl-r09/FINDINGS.md",
+      "sha256": "696ccf3902b03eb627cfc964e87a62408dad5db04737508b646ac31f855fc8e2"
+    }
+  ],
+  "states": [
+    {
+      "id": "SL-workspace",
+      "requestedState": "layers-workspace",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-workspace/RUN.json",
+        "sha256": "cb5a6aaa6c80559505e84cbe0b052575c323c8b17104f079343684cb8700fe29"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-workspace/layout.json",
+        "sha256": "aaabb2b10adb38ebde1848a279c58331cf42972ad2e817aa9b9485991df5f5a6"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-workspace/client.png",
+        "sha256": "8adf12ec5777c16927cb0b04b505c528b9ca5fd2e1cf7a046b7c2b6456e18598"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/workspace-r02.png",
+        "sha256": "62bef31b010a86639f7fec9c2ba572c63605b6e8b5a9bd03f7abcfff170b82ee"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/workspace-qt.png",
+        "sha256": "9ce3f97da04028e75eecd2f019c5e8de5740f6813321496aa6841bbf12c4f526"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/workspace.png",
+        "sha256": "d8d8e5c277ccb3fe41ec69bb30172757dd2539f51a36445aea170e77a17f6eae"
+      },
+      "scope": "Full schematic diagnostic fixture; capability/status context mismatch",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "CONTEXT_MISMATCH",
+      "actualScene": "Visible diagnostic schematic overlay",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-empty",
+      "requestedState": "layers-empty-workspace",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-empty/RUN.json",
+        "sha256": "8a96bb3955b2eef14dc79121f1338df2b1b3d7084aa20105fe62e956429db601"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-empty/layout.json",
+        "sha256": "e82b00671d6ed8fb909b27921f5f7673e52983c5e2ba8cd6c356952692d90d9c"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/extra-r02/empty.png",
+        "sha256": "a8cbbd757cf5c0262f06b950002d0048b21efd3a357e838c83c83e46d8f37dfb"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-empty/client.png",
+        "sha256": "5c199aa82941ce95847cd727e3617037543d9f12193fb006746fc2fa3b651770"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/empty-r02.png",
+        "sha256": "de5a37ecc91f15d9c2aa599a82aedd41d9b95528adfb78c5dee6a75a1774f249"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/empty-qt.png",
+        "sha256": "394d3dbcb5fca0b6a49982f481b46b94f7eef6eae281db0760ea4a317b8bc840"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/empty.png",
+        "sha256": "8b0e7777a5e45ee6076b8c98a524ceb0a784675ee066eafda933256fcb9e87c1"
+      },
+      "scope": "Full schematic diagnostic fixture; capability/status context mismatch",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "CONTEXT_MISMATCH",
+      "actualScene": "Visible diagnostic schematic overlay",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-editor",
+      "requestedState": "layers-editor",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-editor/RUN.json",
+        "sha256": "160ebc0eb478b423c8400533c60490baf1271bce354279f7d0af8da86524be49"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-editor/layout.json",
+        "sha256": "3631eae8f9e8ba69f17115da6fb82c7ee778df20f85e16a0c487a87b7636cf89"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-editor/client.png",
+        "sha256": "d95e98c570c134141533a585c5388cc5c80401a366da0c06a81493209fa93d66"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/editor-r02.png",
+        "sha256": "c5f4fbe166d4b977e6d632ca094ec4debb645d306c2c54be61cc6cab32ffaa43"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/editor-qt.png",
+        "sha256": "383a740238d7be63f18d19000321f48388d317ff93ce7511d539c25c2c213197"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/editor.png",
+        "sha256": "5d5dacf92556fed62adf4c400a074718d53b00c33726556faf1987b9f1136f96"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-metadata",
+      "requestedState": "layers-metadata",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-metadata/RUN.json",
+        "sha256": "bbf8736c97f8086cab1084aa0f3303671b7296950de4e8ce23eb70d1dcbd3a45"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-metadata/layout.json",
+        "sha256": "95d12562ce04abe9c5aa97c07f84651b8a941be9b03adb6e91eec6b5d94544b9"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/metadata.png",
+        "sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-metadata/client.png",
+        "sha256": "56104ce25fd16aed704fc8e768eef902a6a44aa2c8846280710c8b6b0405c401"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/metadata-r02.png",
+        "sha256": "771fd7347315b3f5c242c6511fd0275548c38c58357f68a061c2f7a9b9e82bd9"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/metadata-qt.png",
+        "sha256": "889805ead9c1f2c8f7c32f71048475a5412d4d14549350f11585daf857451f08"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/metadata.png",
+        "sha256": "8938e3b5be02b24b09b63f0b18aa8742fa6d7213d6bf69b88af126760df0b015"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-invalid",
+      "requestedState": "layers-invalid",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-invalid/RUN.json",
+        "sha256": "cd80ad77fa28e5be5bfc70ad6628d6bbd2a9b5d7b72da078ec92d4e5923cda1f"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-invalid/layout.json",
+        "sha256": "5f0bfb360a13c81750983f26c35f440210b954709ebd328100cc7573091354d8"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-invalid/client.png",
+        "sha256": "c0a7f1ecd5d4ce046aefce9c5fadb89a3b132753c37fd78e293dc293a7612352"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/invalid-r02.png",
+        "sha256": "802b0db1f4c143c852d926943362e40897ceb659993d3fe6b7b7e3f863109302"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/invalid-qt.png",
+        "sha256": "7539ab1799135a90f24cdb3f15ee3e9d55474b400a61a61ba57ec344f5eb2597"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/invalid.png",
+        "sha256": "64ab62b9a039c47be46c5ee99c896e930c2ec81ab63278e238d54f8aa81dfe18"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-assign",
+      "requestedState": "layers-assign",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-assign/RUN.json",
+        "sha256": "1daef3fa4b9c2903d28fb096bf1c6cc0b3bab7a8fdad3216d29e47b509733a53"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-assign/layout.json",
+        "sha256": "3b4bc241f47f2139a6b41cb1d4b48bbd111bf2dbdb153511d969680258aead40"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-assign/client.png",
+        "sha256": "73936663486d280cac90f725317a80fb499074394e6b4bdabdb260afdb02c47e"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/assign-r02.png",
+        "sha256": "c1ea5a4e5df5f3c163b8e0a33c86202c4992b59e7fc4d6018af1e4c9a4a75750"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/assign-qt.png",
+        "sha256": "8e7cdb09215e09caf8d4bda88ac2c18087655d9eca4de526b8730460682565b7"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/assign.png",
+        "sha256": "2002da1f2d4a5a5cbb619b9544221e44c6fc3da2d54818a4917692fd10869e91"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-all",
+      "requestedState": "layers-all",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-all/RUN.json",
+        "sha256": "837453576e0b61c40e2e932d012dc6ca4820503a4759251e479919f82556dd3f"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-all/layout.json",
+        "sha256": "9dff583457863f2280611820cdb05d0bc63ac53c0f706ec0044cac4619fd8c84"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/all.png",
+        "sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-all/client.png",
+        "sha256": "c721f7aff534471f02c8a30f63d55531644da2d9afd8725830d4eddd1c4cd47d"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/all-r02.png",
+        "sha256": "465fcea295e4f9bb6751d0216aea2877bbd232225c17b57a0bbaf90c0a91b38b"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/all-qt.png",
+        "sha256": "d93162defa34f0fbfc19ca4cdb67432bc2ea4c36c50d29936aad62fde3a8cea3"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/all.png",
+        "sha256": "e8f1eae4b2707ef95641d6c65a1194666c57d0fbadc01da2465d11c6c6499095"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-mixed",
+      "requestedState": "layers-mixed",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-mixed/RUN.json",
+        "sha256": "8cfa5d34937299de8d2d020f33204af948b67a0ce9b4b1c966f4be3c206cb6c8"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-mixed/layout.json",
+        "sha256": "3948df8bb2007c1c78c3d192022e9373750ec8bfb8c2929dd453e69ea7f2fdfe"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/mixed.png",
+        "sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-mixed/client.png",
+        "sha256": "580a14643ecbd162656246dbb0e655d1a18f8f47d63285bd29b2791704b7422b"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/mixed-r02.png",
+        "sha256": "39615525d0e084230b3467680f943a0106f630ab5e06840a597a46cdc837b1b0"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/mixed-qt.png",
+        "sha256": "e9c4d31ace606ce6cf3ba7f858b3cd157ac8bd8ccb83a0da89e1ae8b7f59e993"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/mixed.png",
+        "sha256": "fe92c169644a8313d2acf5e2766b6e436e7a488c09c7c5222529ed240e298887"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-no-selection",
+      "requestedState": "layers-no-selection",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-no-selection/RUN.json",
+        "sha256": "cc40ab08bab264717668a412a33dfdebbbddd9cd3eb3a7568b3702575186fe89"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-no-selection/layout.json",
+        "sha256": "35c990dc0234bf26ecdc843dbee0567a931d55154403a799ddd6481acd1a8250"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-no-selection/client.png",
+        "sha256": "b97d37da68faf780ef3326c6fad139757fbe93bcd6b4676738849adf61026efa"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/no-selection-r02.png",
+        "sha256": "5ca92448589afcdd6c926340c3b2c70fea5935d1376e27ba796352c9f466468b"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/no-selection-qt.png",
+        "sha256": "ecc0e8006e2c7f933ce5ee37d613424f5ce1404204b883fe3d99187747f53d87"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/no-selection.png",
+        "sha256": "f108ba08a88e8ae5a60ee9340de20a9b41e8f3071d0531a787c404fa9c1e48ef"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-suggestions",
+      "requestedState": "layers-suggestions",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-suggestions/RUN.json",
+        "sha256": "5cde295cf48803decbaee64c5093f9d97eb5f12f058ea62e172604ed5828fe25"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-suggestions/layout.json",
+        "sha256": "c5b1e294b8e4ec0946d0abd97ec0055fbd2768a0f03dd826d56f868828fa1594"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/suggestions.png",
+        "sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-suggestions/client.png",
+        "sha256": "e502854827cf69ad63992c0b5887295998a6aafd4e4e1f7f6f88a269071a8ca1"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/suggestions-r02.png",
+        "sha256": "73c896a376b7af10a7d5e12b665fba000abaf8de9efdbe2725307f6b76b6549f"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/suggestions-qt.png",
+        "sha256": "f087f405fec563b6500c9257bf9c3b430d699f11298f0538dd8ebd073d9272bc"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/suggestions.png",
+        "sha256": "7aea570dcad298c62ee4834062b2fd3e100c961bbdf9ab870df812f727325339"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-intent",
+      "requestedState": "layers-intent",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-intent/RUN.json",
+        "sha256": "09cd9c1932344bba24c84bd622bd9d53f2d953f1527063d8d45d08a989caddbd"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-intent/layout.json",
+        "sha256": "21f306f27279718c2069285b1e9faa2ab987d383beee8b0ba87b62559cdbe211"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/intent.png",
+        "sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-intent/client.png",
+        "sha256": "30c862cf377c8f304a4a1b5e78eea7bbe88b5e0a34d0911915e382e1c919c716"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/intent-r02.png",
+        "sha256": "df8f73a7b0f0c126814e1ccd0f9f3cabb90a088ce26accf291839724a50da7a9"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/intent-qt.png",
+        "sha256": "90d6c3c2483ba259fa43cb217c20a3a5b44fc5562fe3db6f01f5f0aaf4a4fe39"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/intent.png",
+        "sha256": "4bbcf898205b8fc080addf26c05ad69ab7163c583a4a12d4fbb9394a20dedb96"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-engrave",
+      "requestedState": "layers-engrave",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-engrave/RUN.json",
+        "sha256": "d405d4b67f7cdf1f96e849f2daa9c3216a18945a10d48b81ba0fd25d35392494"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-engrave/layout.json",
+        "sha256": "f57557a8c47bd3eea846f13f2cc4879ff0528044bd33caa715c42283d1654f46"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-engrave/client.png",
+        "sha256": "23b6277e94f4c2e26cbc8fbdaa25c12265535700ac993e007d604f140bd44826"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/engrave-r02.png",
+        "sha256": "b623e339d180012e7c03dd25506eb98d934ceb41345b9169f0718cfafc32e27b"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/engrave-qt.png",
+        "sha256": "4eaed0339e3cd5b2ae8ebeff03be3e9188b25c79cd3b798f9ebfe43cb08b6638"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/engrave.png",
+        "sha256": "8575d93545cb79d649020bd0fc2964ee4493b80f29a894dabcace060ea72d011"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-result",
+      "requestedState": "layers-result",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-result/RUN.json",
+        "sha256": "00a917938dac165f8d4f52c9b84c292c0f8770c23dd7d60c4ea784b903e2b251"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-result/layout.json",
+        "sha256": "f1c9b9a01ce7133e2bc94bec469bf97f2ae5929376d2ff142e82fdcad220cae3"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/result.png",
+        "sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-result/client.png",
+        "sha256": "ca72a1d1e8e337a5672dc10475f5a28bebe0e904edefdd5334675a43471b9f80"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/result-r02.png",
+        "sha256": "4d975db4ec70eddabf1396803b9ea851748612d8da34051bc861bdfb1b4df476"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/result-qt.png",
+        "sha256": "a9152769088a54293df5d131eadfa36870ddd3ff9baad267432bb418787069d9"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/result.png",
+        "sha256": "44f5072ddcc9d304b67f44db1c91236eabba9555e05b9d605b7d6087f1dbe004"
+      },
+      "scope": "Dialog region",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "NEEDS_CHANGES",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-stale",
+      "requestedState": "layers-stale",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r09-final-stale/RUN.json",
+        "sha256": "75aff055751e750c519db4f429a1f92a48af81623a5e5eb404fd7a0695a325e4"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r09-final-stale/layout.json",
+        "sha256": "addbd5a8eac7711017ca1e9c71e2178517fb878a46e4bc0acfb4d26eddc2c971"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/stale.png",
+        "sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r09-final-stale/client.png",
+        "sha256": "be772dc9e1abb91f8a20eaa15de915d70549074371c5c994ffd48f467bc18207"
+      },
+      "referenceCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/stale-r02.png",
+        "sha256": "cf13c99f91eb6f331f831b2c522ec8809426a66eeba5d7130fae92c54cec3055"
+      },
+      "actualCrop": {
+        "path": "docs/reviews/qt-sl-r09/crops/stale-qt.png",
+        "sha256": "8440d81da93357d0224dd749a314c2091b1d4bfd005df98bc9038e4868ba06cd"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-r09/pairs/stale.png",
+        "sha256": "1f6fb7f3cd025a882688c2364a4b2086abfe9406be9b014c8b016f1fb205a2b2"
+      },
+      "scope": "Full real OCCT diagnostic fixture; scene/capability/status context mismatch",
+      "visualInspection": "Opened native-size stacked pair; all original actual full clients opened",
+      "visualGate": "CONTEXT_MISMATCH",
+      "actualScene": "Actual OCCT framebuffer with Qt overlays; no schematic reproduced",
+      "fullStateGate": "CONTEXT_MISMATCH"
+    }
+  ],
+  "desktop": "NOT_RUN on final hash; two exact native launch attempts denied with no additional reason; fresh fixed-r09 GDI list[]; no alternative interactive launch",
+  "acceptance": "NEEDS_CHANGES; full V1/engine/DEP-01..05 OPEN",
+  "updated": "2026-11-12T08:37:02+07:00"
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Fixed crops; no threshold or automatic visual acceptance",
+  "measurements": [
+    {
+      "state": "editor",
+      "region": "title",
+      "bounds": [
+        21,
+        28,
+        321,
+        57
+      ],
+      "reference": {
+        "meanChannelDelta": 0.0,
+        "maxChannelDelta": 0
+      },
+      "old37b6": {
+        "meanChannelDelta": 7.56383141762452,
+        "maxChannelDelta": 201
+      },
+      "final": {
+        "meanChannelDelta": 1.5329501915708812,
+        "maxChannelDelta": 118
+      }
+    },
+    {
+      "state": "editor",
+      "region": "eyebrow",
+      "bounds": [
+        21,
+        10,
+        300,
+        26
+      ],
+      "reference": {
+        "meanChannelDelta": 0.0,
+        "maxChannelDelta": 0
+      },
+      "old37b6": {
+        "meanChannelDelta": 4.39433990442055,
+        "maxChannelDelta": 137
+      },
+      "final": {
+        "meanChannelDelta": 1.8310185185185184,
+        "maxChannelDelta": 110
+      }
+    },
+    {
+      "state": "assign",
+      "region": "title",
+      "bounds": [
+        21,
+        28,
+        321,
+        57
+      ],
+      "reference": {
+        "meanChannelDelta": 0.0,
+        "maxChannelDelta": 0
+      },
+      "old37b6": {
+        "meanChannelDelta": 3.126743295019157,
+        "maxChannelDelta": 165
+      },
+      "final": {
+        "meanChannelDelta": 1.68639846743295,
+        "maxChannelDelta": 118
+      }
+    },
+    {
+      "state": "assign",
+      "region": "eyebrow",
+      "bounds": [
+        21,
+        10,
+        300,
+        26
+      ],
+      "reference": {
+        "meanChannelDelta": 0.0,
+        "maxChannelDelta": 0
+      },
+      "old37b6": {
+        "meanChannelDelta": 6.9339904420549585,
+        "maxChannelDelta": 137
+      },
+      "final": {
+        "meanChannelDelta": 1.8688769414575865,
+        "maxChannelDelta": 113
+      }
+    }
+  ]
+}

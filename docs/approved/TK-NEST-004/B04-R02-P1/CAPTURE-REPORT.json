@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "candidate": "docs/drafts/tubekit/B04/R02",
+  "steps": 68,
+  "results": [
+    {
+      "name": "state-loaded",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-loaded.png"
+    },
+    {
+      "name": "state-nest",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-nest.png"
+    },
+    {
+      "name": "state-nest-selected",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-nest-selected.png"
+    },
+    {
+      "name": "state-nest-invalid",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-nest-invalid.png"
+    },
+    {
+      "name": "state-nest-insufficient",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-nest-insufficient.png"
+    },
+    {
+      "name": "state-nested",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-nested.png"
+    },
+    {
+      "name": "state-manual-stock",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-manual-stock.png"
+    },
+    {
+      "name": "state-manual-empty",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-manual-empty.png"
+    },
+    {
+      "name": "state-manual-placed",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-manual-placed.png"
+    },
+    {
+      "name": "state-lock-rebuild",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-lock-rebuild.png"
+    },
+    {
+      "name": "state-placement-menu",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/state-placement-menu.png"
+    },
+    {
+      "name": "flow-nest",
+      "status": "PASS",
+      "checks": 21,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/flow-nest.png"
+    },
+    {
+      "name": "flow-manual",
+      "status": "PASS",
+      "checks": 17,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/flow-manual.png"
+    },
+    {
+      "name": "flow-stale-manual-placement",
+      "status": "PASS",
+      "checks": 7,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b04-focused-qa-20261109T164214672Z/flow-stale-manual-placement.png"
+    },
+    {
+      "name": "native-span-and-locked-rebuild",
+      "status": "PASS",
+      "steps": 13,
+      "failed": [],
+      "errors": [],
+      "image": "debug_output/tubekit-b04-r02-boundaries-20261109T164214858Z/native-span-and-locked-rebuild.png",
+      "checks": 13,
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "manual-and-outside-scope-warning",
+      "status": "PASS",
+      "steps": 10,
+      "failed": [],
+      "errors": [],
+      "image": "debug_output/tubekit-b04-r02-boundaries-20261109T164214858Z/manual-and-outside-scope-warning.png",
+      "checks": 10,
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    }
+  ],
+  "visual_inspection": "All11 state PNGs,3 flow-result PNGs and2 boundary-result PNGs actually opened with view_image.",
+  "native_source_evidence": "Separate source/OBSERVATIONS.json; browser PASS is not native solver verification."
+}

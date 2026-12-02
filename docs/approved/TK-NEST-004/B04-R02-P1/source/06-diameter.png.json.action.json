@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b04-live-r02/06-diameter.png.json",
+  "source_sha256": "a2f1311d8538e99c34a2f3223eafe920668525e07f23f477d9fe8971b8fc7b52",
+  "caller_attests_image_viewed": true,
+  "point": [
+    357,
+    324
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794241407.827893,
+    "window": {
+      "hwnd": 198620,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Standard part",
+      "rect": [
+        427,
+        190,
+        938,
+        538
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b04-live-r02/07-parameters.png",
+    "image_size": [
+      511,
+      348
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "f5fa6a711ebda1af546c22558359bbd7dbe0090ee7a104637c523e8022443739",
+    "variance": [
+      1018.0779165537634,
+      1171.0181396561902,
+      923.8815512171179
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

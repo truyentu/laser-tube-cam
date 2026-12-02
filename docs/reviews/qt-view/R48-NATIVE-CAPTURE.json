@@ -1,0 +1,11 @@
+{
+  "status": "UNVERIFIED",
+  "runtime": "computer-use skill / node_repl / @oai/sky",
+  "attempts": ["initialize", "retry initialize", "one kernel reset then initialize"],
+  "error": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+  "inventoryReturned": false,
+  "nativeInputSent": false,
+  "securityOrProviderChanges": false,
+  "fallback": "Existing project qt_desktop.py, exact fixed R48 executable; fresh identity/hash/foreground/hit/freshness/one-attempt guards",
+  "appOwnedCapture": "Existing deterministic Qt/OCCT capture, client1366x768 DPR1; separate from native/GDI interaction evidence"
+}

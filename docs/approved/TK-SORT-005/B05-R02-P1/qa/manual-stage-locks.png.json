@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B05/R02/prototype.html?state=nested",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sort-manual",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#demand-0:disabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#result-0:disabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#tool-nest:disabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#sim-play:disabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#sim-progress:disabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-4",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#sequence-hint",
+      "text": "4",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contours>g:last-child .manual-picked",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#manual-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 1 → 2 → 3 → 4",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#demand-0:enabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sort-manual",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#manual-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 4 → 1 → 2 → 3",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "3.367%",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "0 unplaced / 3 requested",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\232a8d72-c3ad-4414-8b23-7dff318414dd",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b05-r02-qa-20261110T022000236Z\\manual-stage-locks.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

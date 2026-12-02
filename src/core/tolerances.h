@@ -13,6 +13,12 @@ constexpr double coincident = 0.001;
 /// Two directions are parallel (dot product threshold: 1 - parallel)
 constexpr double parallel = 1e-6;
 
+/// Unit-normal magnitude error (dimensionless); G4 contract section 3.
+constexpr double unitNormal = 1e-6;
+
+/// Angular degeneracy/comparison tolerance (degrees), not a length tolerance.
+constexpr double angleDeg = 1e-9;
+
 // --- DXF import ---
 /// Max distance to close gap between DXF entity endpoints (mm)
 constexpr double gapClose = 0.01;
@@ -25,7 +31,7 @@ constexpr double duplicate = 0.001;
 constexpr double chordCut = 0.01;
 
 /// Engrave quality (mm)
-constexpr double chordEngrave = 0.05;
+constexpr double chordEngrave = 0.01;
 
 /// Preview/viewer quality (mm)
 constexpr double chordPreview = 0.1;

@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B05/R02/prototype.html?state=nested",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#sim-play",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#sim-scope",
+      "text": "All 4",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#sim-progress",
+      "value": "100",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#sim-play:enabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#sim-label",
+      "text": "Complete",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#sim-progress",
+      "value": "100",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 1 → 2 → 3 → 4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sim-play",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#sim-label",
+      "text": "Playing",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sim-stop",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#tool-sort:enabled",
+      "timeout_ms": 800,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "0 unplaced / 3 requested",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\963173ee-1342-4f65-bc84-17a270b5ddec",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b05-r02-qa-20261110T022000236Z\\all-playback-complete.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

@@ -1,0 +1,3917 @@
+{
+  "survey_id": "GP-05-MICROJOINT-20261119",
+  "updated_at": "2026-11-19T10:58:37.779413+00:00",
+  "status": "MANUAL_PICK_WIDTH_AND_ROLLBACK_RECORDED_BOUNDED",
+  "full_behavior": "GP-05 PARTIAL",
+  "images": [
+    {
+      "image": "debug_output/gp05-microjoint-20261119/01-entry.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\01-entry.png.json",
+      "sha256": "c7b0e9a661ad1b03dfc8c31ff9c1fc16d1a8a1d82ea31c6da1da314d2751a7e5",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795084862.8947766,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/02-before-manual.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\02-before-manual.png.json",
+      "sha256": "c7b0e9a661ad1b03dfc8c31ff9c1fc16d1a8a1d82ea31c6da1da314d2751a7e5",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795084920.2219896,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/04-size-entry.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\04-size-entry.png.json",
+      "sha256": "f756c805bc9faa9dd76c2e198dc8f6297b7e8e478c14ba2966a1c21f932baa5f",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 26150708,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795084959.0157242,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/05-size-edited.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\05-size-edited.png.json",
+      "sha256": "7e1fc0443ba1fd3b4b6a72bbf2b3b13bc0a288ebc7300c917527b79ebd0d7abd",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 26150708,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795084973.0939662,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/06-size-cancel.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\06-size-cancel.png.json",
+      "sha256": "c7b0e9a661ad1b03dfc8c31ff9c1fc16d1a8a1d82ea31c6da1da314d2751a7e5",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795084983.8680046,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/07-hole-zoom.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\07-hole-zoom.png.json",
+      "sha256": "d427390758645a129a9fa13fb05c04a3af539b4358c809e536649dfc35911d52",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795084999.1135466,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/08-hole-zoom.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\08-hole-zoom.png.json",
+      "sha256": "ec86ba3a30fec60c38a816da190eea734463ab3f4f09306a4658b6ad74150f07",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085011.257754,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/09-size-reopen.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\09-size-reopen.png.json",
+      "sha256": "e16fee21afd6cb0f2810523e91b0b723a5a16f63b07cf203980d6e04422ec7f6",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 13042630,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085023.755591,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/10-pick-mode.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\10-pick-mode.png.json",
+      "sha256": "440b1ce690cbd3a44776c14c9026da01c04cf0271dd064ceb89007c6be55444f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085037.4033585,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/11-first-pick.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\11-first-pick.png.json",
+      "sha256": "a6889a62410a6fdb6c19ae3b4bfc6454d1013a1387d05387c9c7cc2187ad696a",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085051.1225452,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/12-first-esc.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\12-first-esc.png.json",
+      "sha256": "943734bcbc6843b1068f543504f086a4643cb07ccac2005c0ede7503c969ea16",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085066.1386263,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/13-measure-mode.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\13-measure-mode.png.json",
+      "sha256": "ad6a42e2fef12cec3f984a4c50b118550a1625aeb02d2635706f202dbbb8b9ef",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085092.1798651,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/14-measure-menu.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\14-measure-menu.png.json",
+      "sha256": "2a5092e4b04490e9dab257fe9d2958dfc28986910cac110a9498e48c0186a843",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085105.7006059,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/15-menu-dismissed.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\15-menu-dismissed.png.json",
+      "sha256": "ed507a94d825ef9cff222f8e139ff37b0b96603ffda0932e2fd9acf61db3dbfb",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085119.09512,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/16-gap-start.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\16-gap-start.png.json",
+      "sha256": "0b51646bab17bce009606ff17d67b9b7694ec15fa0f088222a943b6ec9901752",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085133.1465175,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/17-gap-width-two.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\17-gap-width-two.png.json",
+      "sha256": "871afc2208567e21b764bd8a639eeec8cdb29d9d0f514eeebd91484769ab3198",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085155.3126311,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/18-undo-probe.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\18-undo-probe.png.json",
+      "sha256": "d53ee9675244ab43b0dbd31f0e0f8661ae2927f458f1cdb6dc8e860281ebab40",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085174.6411986,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/19-redo-first.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\19-redo-first.png.json",
+      "sha256": "9771475018bfb989d4c6e0cdd547acfc214372da7bee1d6450d4ff61c95b6104",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085200.0893867,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/20-first-restored.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\20-first-restored.png.json",
+      "sha256": "5206284806f2a55db813e236bfccafd708b52ef8f66b8133831955731b12e602",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085212.1339598,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/21-second-form.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\21-second-form.png.json",
+      "sha256": "e16fee21afd6cb0f2810523e91b0b723a5a16f63b07cf203980d6e04422ec7f6",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 11603286,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085227.5160763,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/22-size-four.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\22-size-four.png.json",
+      "sha256": "c317a0c05df8d39743065179cc1ca1a24a628943161230f3f5be69efb3e4e041",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 11603286,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085239.3932629,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/23-auto-start-on.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\23-auto-start-on.png.json",
+      "sha256": "5e5e4ef2c9ff224b36bf95e9346deb3969b0b97d1dc7dc22c0d3c9f9d6d9b8c6",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 11603286,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085251.717814,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/24-second-pick-mode.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\24-second-pick-mode.png.json",
+      "sha256": "e55e5a25aafe7f7b4f6e7d371d660faeec4b9cce0c0e81721b76c130afad0dad",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085265.3998928,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/25-four-pick.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\25-four-pick.png.json",
+      "sha256": "16951897e6e06ab7c600149eddecfbec937fe18488f1ea5d753e90add2e9b188",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085277.8023398,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/26-second-four-pick.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\26-second-four-pick.png.json",
+      "sha256": "70e98dd70c24ee03de4913f5c24940a7227ce1e2c9a336a12d13744c105d96ba",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085299.82729,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/27-right-exit.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\27-right-exit.png.json",
+      "sha256": "98373cb79a63322728d977eff3074b78d556e169b623457d282b5d7d28bae62f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085315.8277998,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/28-two-gaps-retained.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\28-two-gaps-retained.png.json",
+      "sha256": "b3743b20c15e0f59bc20a486381637955af8d228713bd74941a0a888acbfa0de",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085328.18405,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/29-measure-four-mode.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\29-measure-four-mode.png.json",
+      "sha256": "dcfe340a146b26f46f1fe6886af45d00dde784f01f114cfeda08b6648cbfeca0",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085343.6287599,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/30-four-start.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\30-four-start.png.json",
+      "sha256": "4834275101abb8042973afee4f0eba140b49087900fae8abd25f376d61ea3d03",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085356.9548075,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/31-gap-width-four.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\31-gap-width-four.png.json",
+      "sha256": "52af6180be844ad608ac85cd2f37edbb9a8a9851bd5fef9dd0a8cfe05785258d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085372.2291174,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/32-before-zoom-measure.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\32-before-zoom-measure.png.json",
+      "sha256": "52af6180be844ad608ac85cd2f37edbb9a8a9851bd5fef9dd0a8cfe05785258d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085390.142705,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/33-four-zoomed.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\33-four-zoomed.png.json",
+      "sha256": "0a66501ef80e625c605a4716790bbe213c9a61eb4704d8a0a88887260c6cc7bc",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085403.7688892,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/34-measure-zoomed.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\34-measure-zoomed.png.json",
+      "sha256": "df5d5798c6f24b976e5f4ff44b2e5ea5d8484c49ca26bfa062a8a86935cab23f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085428.0876753,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/35-four-zoom-start.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\35-four-zoom-start.png.json",
+      "sha256": "dd1c2c102cdb7e12791f5fcda1c7a33ab2c1f0bc108e0fc49edd36a2f10d187a",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085442.0958488,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/36-gap-width-four-exact.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\36-gap-width-four-exact.png.json",
+      "sha256": "6039fcc81f69efab2095f88c69cca607b963557fdd0488281774ac0e6766c9ed",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085457.3396938,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/37-undo-last-pick.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\37-undo-last-pick.png.json",
+      "sha256": "6f7550151f677bc1a48df7b64c088f3dda4141f7a563e357e974dc228dc39f8c",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085482.6025667,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/38-all-picks-undone.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\38-all-picks-undone.png.json",
+      "sha256": "05ae31c7c177150525f7210cd87846fdea1b32d9108f0f7ee24ee6412e9cb0e1",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085496.5755563,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/39-postundo-session.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\39-postundo-session.png.json",
+      "sha256": "5ed76be6dd452a9428ff57a5a2b5176795601ec24577a6890db507c969737a62",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 9176176,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085513.160564,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/40-restore-two.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\40-restore-two.png.json",
+      "sha256": "3b9a69ef9c99cfeac6faa45b7470396af55bbb980fafb931edf258f9853f0cd5",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 9176176,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085527.376527,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/41-restore-off.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\41-restore-off.png.json",
+      "sha256": "b158c1cb903f56f579e33709e3e8c28648c90f10643cc85b40abd6c9426b3ac0",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 9176176,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085539.5894103,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/42-restored-pick-mode.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\42-restored-pick-mode.png.json",
+      "sha256": "3c453578f969250dfb812e09643f62c9238062f48e847b09d2ab67cbfab0289a",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085554.151495,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/43-empty-pick-cancel.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\43-empty-pick-cancel.png.json",
+      "sha256": "5d3e751e29174ee9f375ddff1ea7aa8a5c3ddd2cd0adae779ccdfc7d7458100b",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085568.656474,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/44-restored-reopen.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\44-restored-reopen.png.json",
+      "sha256": "52e5b150f12bcfbe25acd8ab6851aca89cedfe94b37b228e4692f3d40d6ea02e",
+      "dimensions": [
+        317,
+        217
+      ],
+      "window": {
+        "hwnd": 35261214,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085582.007434,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/45-form-closed.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\45-form-closed.png.json",
+      "sha256": "5d3e751e29174ee9f375ddff1ea7aa8a5c3ddd2cd0adae779ccdfc7d7458100b",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085595.4682782,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/46-zoom-restore-one.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\46-zoom-restore-one.png.json",
+      "sha256": "30c8f82ab920752bb56cff0c6675fafdaeaad1a273436d3240f90a4110f3cc67",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085611.6960368,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/47-zoom-restore-two.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\47-zoom-restore-two.png.json",
+      "sha256": "64ffc57a088cf8a0e0f5c8e2451639cd3ff832f21838f15ec3a098d3946ca4cf",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085625.2612724,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    },
+    {
+      "image": "debug_output/gp05-microjoint-20261119/48-final-restored.png",
+      "sidecar": "debug_output\\gp05-microjoint-20261119\\48-final-restored.png.json",
+      "sha256": "b301173b57f1bd3218c142b574f191d646844e4d698a187b16351cc3e04a41e5",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          2,
+          42,
+          1366,
+          768
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795085641.5185244,
+      "visually_opened": true,
+      "inspection_provenance": "Actual view_image tool result in this GP-05 turn; no contact sheet substituted"
+    }
+  ],
+  "manual": [
+    {
+      "physical_page": 39,
+      "printed_page": 39,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-039.png",
+      "image_sha256": "53b006c4512b3e57fef65f6badbe9da14785a1079fee6c12404275fefd89ea21",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-039.txt",
+      "text_sha256": "d192b28219a60754598d6695c69535548b36a775a459caff1fb7c3d4522b8400",
+      "text_read": true,
+      "full_image_opened": true
+    },
+    {
+      "physical_page": 40,
+      "printed_page": 40,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.png",
+      "image_sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.txt",
+      "text_sha256": "58d11630db6ce76b7630ce9101533003ada5440425c49721fc3ce8cecffa1631",
+      "text_read": true,
+      "full_image_opened": true
+    },
+    {
+      "physical_page": 41,
+      "printed_page": 41,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-041.png",
+      "image_sha256": "70e4d9630294d4ece5a0f58354d625b4147a3e5618d28f355b00497aab344110",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-041.txt",
+      "text_sha256": "2b5cac2fd1c954d535c335a352e25726adeeadbaa1fd9e2ba4d0f87a8f377232",
+      "text_read": true,
+      "full_image_opened": true
+    },
+    {
+      "physical_page": 42,
+      "printed_page": 42,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-042.png",
+      "image_sha256": "260635afbc05a1359ad3c7b9204345a955157a7c7df577aad450f69fa5d71de7",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-042.txt",
+      "text_sha256": "17e4ae97615112fe7586db384a5c3a4edfa8125d2f7bbf59353f5f55b5e2625d",
+      "text_read": true,
+      "full_image_opened": true
+    },
+    {
+      "physical_page": 43,
+      "printed_page": 43,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-043.png",
+      "image_sha256": "25d200704f60225ac3e9426f97d3be79b477bfcb4d16d4360c99ffef6636ecfa",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-043.txt",
+      "text_sha256": "d384cf4f2de92d391d881b9e1a04046120330f4daf85ecfec936fb649b8bd262",
+      "text_read": true,
+      "full_image_opened": true
+    }
+  ],
+  "action_receipts": [
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/02-before-manual.png.json.action.json",
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/02-before-manual.png.json",
+      "source_sha256": "c7b0e9a661ad1b03dfc8c31ff9c1fc16d1a8a1d82ea31c6da1da314d2751a7e5",
+      "caller_attests_image_viewed": true,
+      "point": [
+        802,
+        72
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Target appears occluded; screen capture refused"
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/05-size-edited.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/05-size-edited.png.json",
+      "source_sha256": "7e1fc0443ba1fd3b4b6a72bbf2b3b13bc0a288ebc7300c917527b79ebd0d7abd",
+      "caller_attests_image_viewed": true,
+      "point": [
+        268,
+        198
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795084983.8680046,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/06-size-cancel.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "c7b0e9a661ad1b03dfc8c31ff9c1fc16d1a8a1d82ea31c6da1da314d2751a7e5",
+        "variance": [
+          13726.579044758651,
+          13593.970598162296,
+          13669.79772707978
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/08-hole-zoom.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/08-hole-zoom.png.json",
+      "source_sha256": "ec86ba3a30fec60c38a816da190eea734463ab3f4f09306a4658b6ad74150f07",
+      "caller_attests_image_viewed": true,
+      "point": [
+        800,
+        72
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085023.755591,
+        "window": {
+          "hwnd": 13042630,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Set microjoint size",
+          "rect": [
+            524,
+            255,
+            841,
+            472
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/09-size-reopen.png",
+        "image_size": [
+          317,
+          217
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e16fee21afd6cb0f2810523e91b0b723a5a16f63b07cf203980d6e04422ec7f6",
+        "variance": [
+          1730.363797302084,
+          1601.6814157305068,
+          1288.7994150211778
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/09-size-reopen.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/09-size-reopen.png.json",
+      "source_sha256": "e16fee21afd6cb0f2810523e91b0b723a5a16f63b07cf203980d6e04422ec7f6",
+      "caller_attests_image_viewed": true,
+      "point": [
+        181,
+        198
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085037.4033585,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/10-pick-mode.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "440b1ce690cbd3a44776c14c9026da01c04cf0271dd064ceb89007c6be55444f",
+        "variance": [
+          13742.751269101173,
+          13606.833540069218,
+          13689.296677540236
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              705,
+              401,
+              851,
+              453
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 108925040,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              705,
+              401,
+              856,
+              458
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/10-pick-mode.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/10-pick-mode.png.json",
+      "source_sha256": "440b1ce690cbd3a44776c14c9026da01c04cf0271dd064ceb89007c6be55444f",
+      "caller_attests_image_viewed": true,
+      "point": [
+        817,
+        270
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085051.1225452,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/11-first-pick.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "a6889a62410a6fdb6c19ae3b4bfc6454d1013a1387d05387c9c7cc2187ad696a",
+        "variance": [
+          13725.365545163744,
+          13613.716336215797,
+          13717.41010072231
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              819,
+              260,
+              965,
+              312
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 108925040,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              819,
+              260,
+              970,
+              317
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/11-first-pick.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "escape",
+      "source": "debug_output/gp05-microjoint-20261119/11-first-pick.png.json",
+      "source_sha256": "a6889a62410a6fdb6c19ae3b4bfc6454d1013a1387d05387c9c7cc2187ad696a",
+      "caller_attests_image_viewed": true,
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085066.1386263,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/12-first-esc.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "943734bcbc6843b1068f543504f086a4643cb07ccac2005c0ede7503c969ea16",
+        "variance": [
+          13724.48133015902,
+          13589.98747396067,
+          13666.96418794663
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/12-first-esc.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/12-first-esc.png.json",
+      "source_sha256": "943734bcbc6843b1068f543504f086a4643cb07ccac2005c0ede7503c969ea16",
+      "caller_attests_image_viewed": true,
+      "point": [
+        154,
+        56
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085092.1798651,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/13-measure-mode.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "ad6a42e2fef12cec3f984a4c50b118550a1625aeb02d2635706f202dbbb8b9ef",
+        "variance": [
+          13719.331435834758,
+          13602.827761294608,
+          13691.603879593464
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10751318,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              133,
+              174,
+              204,
+              207
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 228197262,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              133,
+              174,
+              209,
+              212
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/13-measure-mode.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/13-measure-mode.png.json",
+      "source_sha256": "ad6a42e2fef12cec3f984a4c50b118550a1625aeb02d2635706f202dbbb8b9ef",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1025,
+        410
+      ],
+      "button": "right",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085105.7006059,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/14-measure-menu.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "2a5092e4b04490e9dab257fe9d2958dfc28986910cac110a9498e48c0186a843",
+        "variance": [
+          13773.94249614232,
+          13631.827769820124,
+          13715.344145276851
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10816854,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1027,
+              452,
+              1202,
+              507
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 19006880,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1027,
+              452,
+              1207,
+              512
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1027,
+              400,
+              1151,
+              452
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 6163506,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1027,
+              400,
+              1156,
+              457
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/14-measure-menu.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "escape",
+      "source": "debug_output/gp05-microjoint-20261119/14-measure-menu.png.json",
+      "source_sha256": "2a5092e4b04490e9dab257fe9d2958dfc28986910cac110a9498e48c0186a843",
+      "caller_attests_image_viewed": true,
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085119.09512,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/15-menu-dismissed.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "ed507a94d825ef9cff222f8e139ff37b0b96603ffda0932e2fd9acf61db3dbfb",
+        "variance": [
+          13734.945797000886,
+          13604.21299932549,
+          13695.0070791718
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1027,
+              400,
+              1151,
+              452
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 6163506,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1027,
+              400,
+              1156,
+              457
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/15-menu-dismissed.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/15-menu-dismissed.png.json",
+      "source_sha256": "ed507a94d825ef9cff222f8e139ff37b0b96603ffda0932e2fd9acf61db3dbfb",
+      "caller_attests_image_viewed": true,
+      "point": [
+        817,
+        253
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085133.1465175,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/16-gap-start.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "0b51646bab17bce009606ff17d67b9b7694ec15fa0f088222a943b6ec9901752",
+        "variance": [
+          13761.429680942929,
+          13641.070833004494,
+          13739.254415589216
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              819,
+              204,
+              1005,
+              295
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 6163506,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              819,
+              204,
+              1010,
+              300
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/16-gap-start.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/16-gap-start.png.json",
+      "source_sha256": "0b51646bab17bce009606ff17d67b9b7694ec15fa0f088222a943b6ec9901752",
+      "caller_attests_image_viewed": true,
+      "point": [
+        817,
+        270
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085155.3126311,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/17-gap-width-two.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "871afc2208567e21b764bd8a639eeec8cdb29d9d0f514eeebd91484769ab3198",
+        "variance": [
+          13722.057312277322,
+          13588.355552147275,
+          13665.155314301206
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/17-gap-width-two.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/17-gap-width-two.png.json",
+      "source_sha256": "871afc2208567e21b764bd8a639eeec8cdb29d9d0f514eeebd91484769ab3198",
+      "caller_attests_image_viewed": true,
+      "point": [
+        44,
+        15
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085174.6411986,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/18-undo-probe.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "d53ee9675244ab43b0dbd31f0e0f8661ae2927f458f1cdb6dc8e860281ebab40",
+        "variance": [
+          13754.496638967421,
+          13619.396237379717,
+          13696.793812183183
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6163034,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              203,
+              119
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 109252720,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              208,
+              124
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/18-undo-probe.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/18-undo-probe.png.json",
+      "source_sha256": "d53ee9675244ab43b0dbd31f0e0f8661ae2927f458f1cdb6dc8e860281ebab40",
+      "caller_attests_image_viewed": true,
+      "point": [
+        67,
+        15
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085200.0893867,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/19-redo-first.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "9771475018bfb989d4c6e0cdd547acfc214372da7bee1d6450d4ff61c95b6104",
+        "variance": [
+          13749.172039682035,
+          13614.078998968653,
+          13689.090783787427
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6163034,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              58,
+              86,
+              190,
+              119
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 228721550,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              58,
+              86,
+              195,
+              124
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/19-redo-first.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/19-redo-first.png.json",
+      "source_sha256": "9771475018bfb989d4c6e0cdd547acfc214372da7bee1d6450d4ff61c95b6104",
+      "caller_attests_image_viewed": true,
+      "point": [
+        44,
+        15
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085212.1339598,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/20-first-restored.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5206284806f2a55db813e236bfccafd708b52ef8f66b8133831955731b12e602",
+        "variance": [
+          13757.83303185108,
+          13623.188095045147,
+          13699.411433562873
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6163034,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              203,
+              119
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 109514864,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              208,
+              124
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/20-first-restored.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/20-first-restored.png.json",
+      "source_sha256": "5206284806f2a55db813e236bfccafd708b52ef8f66b8133831955731b12e602",
+      "caller_attests_image_viewed": true,
+      "point": [
+        800,
+        72
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085227.5160763,
+        "window": {
+          "hwnd": 11603286,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Set microjoint size",
+          "rect": [
+            524,
+            255,
+            841,
+            472
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/21-second-form.png",
+        "image_size": [
+          317,
+          217
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e16fee21afd6cb0f2810523e91b0b723a5a16f63b07cf203980d6e04422ec7f6",
+        "variance": [
+          1730.363797302084,
+          1601.6814157305068,
+          1288.7994150211778
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/22-size-four.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/22-size-four.png.json",
+      "source_sha256": "c317a0c05df8d39743065179cc1ca1a24a628943161230f3f5be69efb3e4e041",
+      "caller_attests_image_viewed": true,
+      "point": [
+        28,
+        158
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085251.717814,
+        "window": {
+          "hwnd": 11603286,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Set microjoint size",
+          "rect": [
+            524,
+            255,
+            841,
+            472
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/23-auto-start-on.png",
+        "image_size": [
+          317,
+          217
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5e5e4ef2c9ff224b36bf95e9346deb3969b0b97d1dc7dc22c0d3c9f9d6d9b8c6",
+        "variance": [
+          1643.5353855838084,
+          1568.3875388985578,
+          1316.069620907791
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/23-auto-start-on.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/23-auto-start-on.png.json",
+      "source_sha256": "5e5e4ef2c9ff224b36bf95e9346deb3969b0b97d1dc7dc22c0d3c9f9d6d9b8c6",
+      "caller_attests_image_viewed": true,
+      "point": [
+        181,
+        198
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085265.3998928,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/24-second-pick-mode.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e55e5a25aafe7f7b4f6e7d371d660faeec4b9cce0c0e81721b76c130afad0dad",
+        "variance": [
+          13748.049397177618,
+          13613.050271203881,
+          13692.102907981682
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              705,
+              401,
+              851,
+              453
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 11668822,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              705,
+              401,
+              856,
+              458
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/24-second-pick-mode.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/24-second-pick-mode.png.json",
+      "source_sha256": "e55e5a25aafe7f7b4f6e7d371d660faeec4b9cce0c0e81721b76c130afad0dad",
+      "caller_attests_image_viewed": true,
+      "point": [
+        868,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085277.8023398,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/25-four-pick.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "16951897e6e06ab7c600149eddecfbec937fe18488f1ea5d753e90add2e9b188",
+        "variance": [
+          13744.411503154359,
+          13613.136294424476,
+          13694.319535121016
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              870,
+              314,
+              1016,
+              366
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 11668822,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              870,
+              314,
+              1021,
+              371
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/25-four-pick.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/25-four-pick.png.json",
+      "source_sha256": "16951897e6e06ab7c600149eddecfbec937fe18488f1ea5d753e90add2e9b188",
+      "caller_attests_image_viewed": true,
+      "point": [
+        817,
+        280
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085299.82729,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/26-second-four-pick.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "70e98dd70c24ee03de4913f5c24940a7227ce1e2c9a336a12d13744c105d96ba",
+        "variance": [
+          13728.203832541885,
+          13620.02194409397,
+          13721.743978696768
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              819,
+              270,
+              965,
+              322
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 11668822,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              819,
+              270,
+              970,
+              327
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/26-second-four-pick.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/26-second-four-pick.png.json",
+      "source_sha256": "70e98dd70c24ee03de4913f5c24940a7227ce1e2c9a336a12d13744c105d96ba",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1050,
+        410
+      ],
+      "button": "right",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085315.8277998,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/27-right-exit.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "98373cb79a63322728d977eff3074b78d556e169b623457d282b5d7d28bae62f",
+        "variance": [
+          13781.971505989448,
+          13637.981207678538,
+          13709.222274167692
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 14881054,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1052,
+              452,
+              1209,
+              507
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 11406048,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1052,
+              452,
+              1214,
+              512
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1052,
+              400,
+              1198,
+              452
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 11668822,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              1052,
+              400,
+              1203,
+              457
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/27-right-exit.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp05-microjoint-20261119/27-right-exit.png.json",
+      "source_sha256": "98373cb79a63322728d977eff3074b78d556e169b623457d282b5d7d28bae62f",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1119,
+        423
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085328.18405,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/28-two-gaps-retained.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b3743b20c15e0f59bc20a486381637955af8d228713bd74941a0a888acbfa0de",
+        "variance": [
+          13719.55995547531,
+          13586.465849497563,
+          13659.880423871058
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/28-two-gaps-retained.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/28-two-gaps-retained.png.json",
+      "source_sha256": "b3743b20c15e0f59bc20a486381637955af8d228713bd74941a0a888acbfa0de",
+      "caller_attests_image_viewed": true,
+      "point": [
+        154,
+        56
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085343.6287599,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/29-measure-four-mode.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "dcfe340a146b26f46f1fe6886af45d00dde784f01f114cfeda08b6648cbfeca0",
+        "variance": [
+          13711.52425218051,
+          13596.296763764858,
+          13681.49293291332
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 9439062,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              133,
+              174,
+              204,
+              207
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 14946590,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              133,
+              174,
+              209,
+              212
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/29-measure-four-mode.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/29-measure-four-mode.png.json",
+      "source_sha256": "dcfe340a146b26f46f1fe6886af45d00dde784f01f114cfeda08b6648cbfeca0",
+      "caller_attests_image_viewed": true,
+      "point": [
+        834,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085356.9548075,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/30-four-start.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "4834275101abb8042973afee4f0eba140b49087900fae8abd25f376d61ea3d03",
+        "variance": [
+          13774.172513591013,
+          13651.423311855331,
+          13741.243362468353
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              836,
+              275,
+              1022,
+              366
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 5638530,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              836,
+              275,
+              1027,
+              371
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/30-four-start.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/30-four-start.png.json",
+      "source_sha256": "4834275101abb8042973afee4f0eba140b49087900fae8abd25f376d61ea3d03",
+      "caller_attests_image_viewed": true,
+      "point": [
+        869,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085372.2291174,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/31-gap-width-four.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "52af6180be844ad608ac85cd2f37edbb9a8a9851bd5fef9dd0a8cfe05785258d",
+        "variance": [
+          13720.008677590422,
+          13587.309405426782,
+          13663.258378576036
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/33-four-zoomed.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/33-four-zoomed.png.json",
+      "source_sha256": "0a66501ef80e625c605a4716790bbe213c9a61eb4704d8a0a88887260c6cc7bc",
+      "caller_attests_image_viewed": true,
+      "point": [
+        154,
+        56
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085428.0876753,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/34-measure-zoomed.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "df5d5798c6f24b976e5f4ff44b2e5ea5d8484c49ca26bfa062a8a86935cab23f",
+        "variance": [
+          13716.24209718553,
+          13615.13335882981,
+          13691.497445882911
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 9832278,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              133,
+              174,
+              204,
+              207
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 11799894,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              133,
+              174,
+              209,
+              212
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/34-measure-zoomed.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/34-measure-zoomed.png.json",
+      "source_sha256": "df5d5798c6f24b976e5f4ff44b2e5ea5d8484c49ca26bfa062a8a86935cab23f",
+      "caller_attests_image_viewed": true,
+      "point": [
+        818,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085442.0958488,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/35-four-zoom-start.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "dd1c2c102cdb7e12791f5fcda1c7a33ab2c1f0bc108e0fc49edd36a2f10d187a",
+        "variance": [
+          13768.14502869218,
+          13652.738274066809,
+          13725.407918048773
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              820,
+              275,
+              978,
+              366
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 110170224,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              820,
+              275,
+              983,
+              371
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/35-four-zoom-start.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/35-four-zoom-start.png.json",
+      "source_sha256": "dd1c2c102cdb7e12791f5fcda1c7a33ab2c1f0bc108e0fc49edd36a2f10d187a",
+      "caller_attests_image_viewed": true,
+      "point": [
+        886,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085457.3396938,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/36-gap-width-four-exact.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "6039fcc81f69efab2095f88c69cca607b963557fdd0488281774ac0e6766c9ed",
+        "variance": [
+          13723.94498065499,
+          13604.829099648605,
+          13668.771755180076
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/36-gap-width-four-exact.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/36-gap-width-four-exact.png.json",
+      "source_sha256": "6039fcc81f69efab2095f88c69cca607b963557fdd0488281774ac0e6766c9ed",
+      "caller_attests_image_viewed": true,
+      "point": [
+        44,
+        15
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085482.6025667,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/37-undo-last-pick.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "6f7550151f677bc1a48df7b64c088f3dda4141f7a563e357e974dc228dc39f8c",
+        "variance": [
+          13761.76552878046,
+          13639.561840726816,
+          13704.417113212861
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10225494,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              233,
+              119
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 15405342,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              238,
+              124
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/37-undo-last-pick.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/37-undo-last-pick.png.json",
+      "source_sha256": "6f7550151f677bc1a48df7b64c088f3dda4141f7a563e357e974dc228dc39f8c",
+      "caller_attests_image_viewed": true,
+      "point": [
+        44,
+        15
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085496.5755563,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/38-all-picks-undone.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "05ae31c7c177150525f7210cd87846fdea1b32d9108f0f7ee24ee6412e9cb0e1",
+        "variance": [
+          13756.466420705296,
+          13635.209597702415,
+          13698.967617451455
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 10225494,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              203,
+              119
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 110497904,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              34,
+              86,
+              208,
+              124
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/38-all-picks-undone.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/38-all-picks-undone.png.json",
+      "source_sha256": "05ae31c7c177150525f7210cd87846fdea1b32d9108f0f7ee24ee6412e9cb0e1",
+      "caller_attests_image_viewed": true,
+      "point": [
+        800,
+        72
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085513.160564,
+        "window": {
+          "hwnd": 9176176,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Set microjoint size",
+          "rect": [
+            524,
+            255,
+            841,
+            472
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/39-postundo-session.png",
+        "image_size": [
+          317,
+          217
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5ed76be6dd452a9428ff57a5a2b5176795601ec24577a6890db507c969737a62",
+        "variance": [
+          1737.1110129750878,
+          1600.2694671631803,
+          1288.8884000758164
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/40-restore-two.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/40-restore-two.png.json",
+      "source_sha256": "3b9a69ef9c99cfeac6faa45b7470396af55bbb980fafb931edf258f9853f0cd5",
+      "caller_attests_image_viewed": true,
+      "point": [
+        28,
+        158
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085539.5894103,
+        "window": {
+          "hwnd": 9176176,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Set microjoint size",
+          "rect": [
+            524,
+            255,
+            841,
+            472
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/41-restore-off.png",
+        "image_size": [
+          317,
+          217
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b158c1cb903f56f579e33709e3e8c28648c90f10643cc85b40abd6c9426b3ac0",
+        "variance": [
+          1646.2996703291392,
+          1565.1355774482438,
+          1314.135513236976
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/41-restore-off.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/41-restore-off.png.json",
+      "source_sha256": "b158c1cb903f56f579e33709e3e8c28648c90f10643cc85b40abd6c9426b3ac0",
+      "caller_attests_image_viewed": true,
+      "point": [
+        181,
+        198
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085554.151495,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/42-restored-pick-mode.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "3c453578f969250dfb812e09643f62c9238062f48e847b09d2ab67cbfab0289a",
+        "variance": [
+          13747.053896728661,
+          13627.498163175047,
+          13694.074191374946
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 13108166,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              705,
+              401,
+              851,
+              453
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 9241712,
+            "pid": 23776,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              705,
+              401,
+              856,
+              458
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/42-restored-pick-mode.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "escape",
+      "source": "debug_output/gp05-microjoint-20261119/42-restored-pick-mode.png.json",
+      "source_sha256": "3c453578f969250dfb812e09643f62c9238062f48e847b09d2ab67cbfab0289a",
+      "caller_attests_image_viewed": true,
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085568.656474,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/43-empty-pick-cancel.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5d3e751e29174ee9f375ddff1ea7aa8a5c3ddd2cd0adae779ccdfc7d7458100b",
+        "variance": [
+          13730.915643696313,
+          13611.03723138129,
+          13673.615344438678
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/43-empty-pick-cancel.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/43-empty-pick-cancel.png.json",
+      "source_sha256": "5d3e751e29174ee9f375ddff1ea7aa8a5c3ddd2cd0adae779ccdfc7d7458100b",
+      "caller_attests_image_viewed": true,
+      "point": [
+        800,
+        72
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085582.007434,
+        "window": {
+          "hwnd": 35261214,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Set microjoint size",
+          "rect": [
+            524,
+            255,
+            841,
+            472
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/44-restored-reopen.png",
+        "image_size": [
+          317,
+          217
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "52e5b150f12bcfbe25acd8ab6851aca89cedfe94b37b228e4692f3d40d6ea02e",
+        "variance": [
+          1735.4759612996988,
+          1599.6850955505327,
+          1287.9410353088163
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    },
+    {
+      "receipt": "debug_output/gp05-microjoint-20261119/44-restored-reopen.png.json.action.json",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp05-microjoint-20261119/44-restored-reopen.png.json",
+      "source_sha256": "52e5b150f12bcfbe25acd8ab6851aca89cedfe94b37b228e4692f3d40d6ea02e",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        198
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795085595.4682782,
+        "window": {
+          "hwnd": 8064638,
+          "pid": 23776,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            2,
+            42,
+            1366,
+            768
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp05-microjoint-20261119/45-form-closed.png",
+        "image_size": [
+          1364,
+          726
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5d3e751e29174ee9f375ddff1ea7aa8a5c3ddd2cd0adae779ccdfc7d7458100b",
+        "variance": [
+          13730.915643696313,
+          13611.03723138129,
+          13673.615344438678
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      }
+    }
+  ],
+  "counts": {
+    "images": 47,
+    "fallback_receipts": 35,
+    "actions": {
+      "click": 31,
+      "escape": 3,
+      "popup-click": 1
+    },
+    "after_images": 34,
+    "sent_aftercapture_failures": 1
+  },
+  "native": {
+    "capture": "UNVERIFIED: 3 timeouts / one reset; no further capture attempts",
+    "set_value": 3,
+    "scroll": 6,
+    "list_and_accessibility": "WORKED"
+  },
+  "process": {
+    "pid": 23776,
+    "hwnd": 8064638,
+    "ownership": "pre-existing user reference instance",
+    "created": 0,
+    "closed": 0,
+    "retained_reason": "user instance / original imported part retained",
+    "untouched_lasertubecam": 22856
+  },
+  "fixture": {
+    "current_part_name": "gp08-square-array-r0-20261119",
+    "native_header": "Rectangular tube Width80 X Height80 X R0 X Thickness2 X Length200 Unit:mm",
+    "source_candidate": "debug_output/tubekit-b02/fixtures/gp08-square-array-r0-20261119.step",
+    "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3",
+    "qualification": "current name/header match known fixture; not imported or requalified by agent in this run"
+  },
+  "observations": [
+    {
+      "probe": "Manual entry / edited Cancel",
+      "result": "2mm/move-startOFF entry; edit3 Cancel/reopen2; no Microjoint command until Confirm",
+      "images": [
+        "04",
+        "05",
+        "06",
+        "09"
+      ]
+    },
+    {
+      "probe": "Manual2 OFF",
+      "result": "No preselection; Confirm enters repeat pick mode; one click left edge hole2; Esc retains 2mm gap and original start marker",
+      "images": [
+        "10",
+        "11",
+        "12",
+        "16",
+        "17"
+      ]
+    },
+    {
+      "probe": "Measured2",
+      "result": "Native(14,41.6429,-40) to(14,43.6429,-40), Interval2mm/U-180",
+      "ax": "MANUAL-WIDTH2-AX.json"
+    },
+    {
+      "probe": "Undo/Redo2",
+      "result": "Undo Manual microjoint removes gap; Redo restores; reUndo restores baseline. Tooltip/AX Undo name stale Add from file",
+      "images": [
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "probe": "Manual4 ON / repeat",
+      "result": "Bottom click gives first4mm gap and start marker moves from right edge to left boundary of bottom gap; second left-edge click adds secondgap, start remains at first bottomgap",
+      "images": [
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28"
+      ]
+    },
+    {
+      "probe": "Right-click exit",
+      "result": "Right click opens menu; choose Cancel microjoint; both committed gaps retained",
+      "images": [
+        "27",
+        "28"
+      ]
+    },
+    {
+      "probe": "First4 measurement boundary",
+      "result": "4.0743mm start15.9257 not verified endpoint-snapped; NOT producer output-width acceptance or evidence of error",
+      "images": [
+        "30",
+        "31"
+      ]
+    },
+    {
+      "probe": "Measured4 zoomed",
+      "result": "Native(16,50,-40) to(20,50,-40), Interval4mm/U-180; exact shown boundary coordinates after zoom",
+      "ax": "MANUAL-WIDTH4-ZOOM-AX.json",
+      "images": [
+        "33",
+        "35",
+        "36"
+      ]
+    },
+    {
+      "probe": "Per-pick Undo",
+      "result": "First Undo removes last left-edge gap only; second removes bottom gap and restores right-edge start marker",
+      "images": [
+        "37",
+        "38"
+      ]
+    },
+    {
+      "probe": "Session/restoration",
+      "result": "After geometry Undo reopen retains4/ON; restore2/OFF Confirm, Esc without picks; reopen2/OFF; Cancel. Zoom reversed to entry framing; no remaining survey gap",
+      "images": [
+        "39",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48"
+      ]
+    }
+  ],
+  "limitations": [
+    "planar single hole only; first placement OFF vs ON uses different width/edge, not a matched-pair isolation",
+    "global frame/cutting-direction/centered-versus-one-sided formula not established",
+    "second4 gap visual only, not independently measured",
+    "metadata/independent process preservation/cache/source-sharing/disk OPEN",
+    "original redo history is not restored; manual operations and their redo entries alter command history"
+  ],
+  "next_question": "GP-05 Batch Count: native count/distribution on the known 64mm rectangular contour; then Interval, retaining all GP/PC residuals"
+}

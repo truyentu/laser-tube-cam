@@ -1,0 +1,29 @@
+# B07 — Workflow contracts / design decisions
+
+2026-11-10. User authorized B07 after approving B06. This is a review prototype/design audit, **NOT_REVIEWED**, no product implementation. Inline/no agents. Selected eight baseline manifests and all function/data maps are pinned in `drafts/tubekit/B07/R01/BASELINE-AUDIT.json`; manifest approval supersedes historical NOT_REVIEWED wording retained in frozen SPEC files.
+
+Three approaches considered: keep independent demos with reference links; build one local shared fixture model; connect HTML to the production CAM engine. The selected approach is one local model, as authorized in the B07 brief. It makes ownership/Cancel/stale behavior reviewable while source and engine gaps stay explicit. No production or machine integration belongs to this batch.
+
+| Boundary | Current reviewed inputs | B07 target rule / disposition |
+| --- | --- | --- |
+| Part library | B01 single Circle, B02 three-profile fixture, B04 length fixture, B05/B06 native-derived Circle | Default source-derived CircleD100/t2/L100 demand3 plus locked1/current2 result. Circle creation and static STEP append are explicit independent actions. Other B02 profiles remain approved separate references. |
+| Identity | Craft uses part-local contour IDs; result demos use1..N ordinals | Stable part IDs, result UID and placement keys; `p0:c1` differs from `r2:slot1 → p0:c1`. Sort changes ordinals only. Placement keys move with the corresponding placement; rebuild gives new result identities. Review-local keys, not a persisted UUID/schema. NEW TK-W01. |
+| Demand / repetitions | Pending B01F07 proposes1..9999; approved B04N01 allows0..9999 | B07 pending F07 adopts0..9999. Demand in pieces, placements per stock and stock repeats remain separate. Locked assigned pieces exceeding new demand block rebuild atomically. NEW TK-W02. |
+| Craft / Nest | B03 metadata on current part; B04/B06 omit Craft metadata. ManualPDF38 recommends compensation before Nest | Representative integrated operation is Compensation on the part only. Apply updates scoped cutoff metadata/revision, preserves demand and existing rows, marks results stale. Geometry is not offset. Result-direct Craft remains excluded. NEW TK-W03. |
+| Locked results | B04 retains locked rows on rebuild | Locked rows retain their captured Craft revision. If it differs from the current part, reject rebuild until the user unlocks; no silent upgrade, delete or stale export. Demand-only rebuild can retain revision-compatible locked rows. NEW TK-W02/W03. |
+| Result state | B05 global stale flag protects Sort/Simulation/Export | Part append/demand edits conservatively mark results stale. Craft Apply marks stale if the part occurs in results. Validation failure/Cancel makes no commit. Nest remains explicit and replaces unlocked rows per B04 policy. |
+| Save / restore | B06 tab-only deep copy excludes Craft/CAD | B07 snapshot additionally includes per-part Craft/revision and captured result Craft/placement keys. This is a proposed extension to E02, not an edit to its frozen contract. Selection/checks/playback reset on restore; dirty/stale and committed order/data are retained. NEW TK-W04. |
+| Current / checked / selected | B01/B04/B06 separate meanings | Library checkbox controls Nest scope, result checkbox controls export scope, current part/result controls viewport, selected contour IDs control current-context actions. Target single-click part activation differs from observed native double-click thumbnail. |
+| View / layer | B01 F08/F09/F10 pending | Serial/start/axes and seven SVG presets are view preferences; active layer is a view indicator only. No process assignment or document dirty mutation. Native Serial toggle confirmed; native layer assignment and preset outcomes remain OPEN. |
+| File boundary | B06 LTCP summary only; native EPF source files opaque | B07 exports human-readable result/identity/Craft revision summary only. No file emitted, parser/schema/units/toolpath acceptance. Native .epf/.eedf and target .ltcp remain distinct. NEW TK-W05. |
+| Main/Circle functions | Nine + five contracts pending; six basic layouts approved | Prepare separate Main/Circle review subsets with original IDs TK-F01…F14 (14 total). Updated append/demand/dirty/gesture adaptations must be explicitly reviewed. Existing basic layout authority remains unchanged pending new approval. |
+
+The same ribbon/Parts/black viewport/Results/Log hierarchy is retained. Forms stage values until explicit Next/Apply. Circle dimensions/end-axis values persist through Back; Cancel/new wizard clears staging. Validation is a proposed envelope, SVG schematic does not scale or calculate ends. Deferred authoring tools preserve the current model and explain scope. A new Main/Circle review is not automatic approval of the old pending functions.
+
+## Source / test boundaries
+
+Actual B07 source:23 opened native PNGs; manual full images/text physical5,13,38,77. Native double-click switch/selection/Serial/menus/wizard Back+Cancel/Compensation Cancel observed. No native part creation, Craft Apply, Nest regeneration, save/export or hardware operation in B07. New revision/invalidation/snapshot policies are PROPOSED, not OEM parity. Source edition/build match unknown.
+
+RED: reducing demand to0 then confirming Nest in copied B06 retained a locked1part row without an error (`debug_output/tubekit-b07-red-20261110T115545360Z/locked-demand.png`). B07 new guard rejects with no mutation; focused regression PASS (`.../tubekit-b07-red-20261110T115854065Z/locked-demand.png`). This is a new integration rule; frozen baseline bytes are untouched.
+
+Review output: MAIN-B07-R01-P1, PART-B07-R01-P1 and FLOW-B07-R01-P1, prepared after browser and actual-image QA. No layout/function approval is inferred from tests. All8 prior baselines and prior prepared snapshots must preserve hashes.

@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-12T16:28:49.877761+00:00",
+  "baseline_id": "TK-NEST-004-B04-R02-P1",
+  "baseline_sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+  "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+  "app_captures": [
+    {
+      "state": "manual-place",
+      "path": "debug_output/qt-workspace-r02/r29-final-manual-place/client.png",
+      "sha256": "e371fff76e4547337f1a7a2c3c65aa0889703f896e78020634ac5c67ed4bdfeb",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "manual-stock",
+      "path": "debug_output/qt-workspace-r02/r29-final-manual-stock/client.png",
+      "sha256": "23d18e7a06b5eecb56364fee99464c9f87ab793942c9c7d81b795b3292a3c7bb",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "nest-dialog",
+      "path": "debug_output/qt-workspace-r02/r29-final-nest-dialog/client.png",
+      "sha256": "214cb943319b5785c8e79d262ef195701d35659d43c632b2b95e86e43b573d50",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "nest-insufficient",
+      "path": "debug_output/qt-workspace-r02/r29-final-nest-insufficient/client.png",
+      "sha256": "cc4dbc40f85aa4d0c4982e246b9391c4a7875c55ef70615562e106eaccff7eed",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "nest-invalid",
+      "path": "debug_output/qt-workspace-r02/r29-final-nest-invalid/client.png",
+      "sha256": "c8e528425807e1ea3b9993e43a1a0f32147db0d96cc81b2a6c22ae422c34beaf",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "nest-selected",
+      "path": "debug_output/qt-workspace-r02/r29-final-nest-selected/client.png",
+      "sha256": "7457cf18e87cd230d8922b52d07962080c200e1d3feb2fd0df948125f3133719",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "placement-menu",
+      "path": "debug_output/qt-workspace-r02/r29-final-placement-menu/client.png",
+      "sha256": "66520c35a44efffbabf5ed8294ce05732b0ce2ef525f2c7d55bda45a0d4428a9",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "placement-moved",
+      "path": "debug_output/qt-workspace-r02/r29-final-placement-moved/client.png",
+      "sha256": "b1b896e5e19b7bc84e99ac5c05fd5b524b7e96a657ed1c7e7bacb1150c85ff22",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    },
+    {
+      "state": "placement-removed",
+      "path": "debug_output/qt-workspace-r02/r29-final-placement-removed/client.png",
+      "sha256": "cb8ec4d70d2f7da3672bf63b4d20b59c4ccff4aa91d8959b091bc3a0d0a0fb8b",
+      "viewed": true,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8",
+      "exit_code": 0,
+      "shell_checks": "PASS"
+    }
+  ],
+  "desktop_captures": [
+    {
+      "path": "debug_output/qt-r29-desktop/08-created.png",
+      "sha256": "a3705469f943022aab9b68f340bdba8bb8c87c30bc8e285667c965015a43d468",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/09-stock.png",
+      "sha256": "d3d0507352690180b5ac99ee7718c421e31426b4f72b1a101d371fa0ee20bbaa",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 14683062,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        820,
+        516
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/10-stock-cancel.png",
+      "sha256": "bfc18dc09411d60cfab135943c9b34945b36fb0fc5f73e420c8916fbae02405e",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/11-stock-reopen.png",
+      "sha256": "d3d0507352690180b5ac99ee7718c421e31426b4f72b1a101d371fa0ee20bbaa",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1248316,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        820,
+        516
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/12-stock-current.png",
+      "sha256": "e78d560a8708f8b9905ca26283ec22950e097e2c423dc227d09508a546796878",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/13-placed.png",
+      "sha256": "2bbcff615c69a36ed801bc0c328c2b9a022617eb3e0a0de6f8be77dff49df17e",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/14-demand-guard.png",
+      "sha256": "eaaafba65c3025850cd83b66e517186e86283c7b5918b7702c1093d22f85ba8a",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/15-p1-menu.png",
+      "sha256": "00cf1a959cddcaaf2641577cda2e19bf58ca73ee9bf7e1c5b4a83171e42e24b8",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 14879670,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "Placement 1",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        250,
+        159
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/16-menu-close.png",
+      "sha256": "7cc8bfc2689ae0151ab94d16d944a9568e0901d4254227f211b60cb2c751a37b",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/17-resumed.png",
+      "sha256": "b5d9d607650f1e9dcfb8a7734ba33b74c8bc6631557381117ec156ee07b27db2",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/19-menu-recovered.png",
+      "sha256": "00cf1a959cddcaaf2641577cda2e19bf58ca73ee9bf7e1c5b4a83171e42e24b8",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 15272886,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "Placement 1",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        250,
+        159
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/20-removed.png",
+      "sha256": "b605a480a06c4b9c0f88f1de9b053c12c0238ecab64ee093533d58a007f6db26",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    },
+    {
+      "path": "debug_output/qt-r29-desktop/21-reinserted.png",
+      "sha256": "77dec41219cf2c64ef9b55dc326c2e90ad39b8ddeda8e94e1e4e01d6ddb1e933",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3345474,
+        "pid": 18368,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r29.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1382,
+        744
+      ],
+      "executable_sha256": "0189a30e7cce163b4f549513978ae084b9feaf44a19ef988f9345e3d9a899cb8"
+    }
+  ],
+  "tests": {
+    "ctest": 233,
+    "passed": 233,
+    "log": "debug_output/qt-part-bridge-r10/ctest-r29-final.log"
+  },
+  "lifecycle": {
+    "agent_qa_pid": 18368,
+    "graceful_close": "native Alt_L+F4",
+    "verified_process_absent": true,
+    "verified_native_windows_empty": true,
+    "user_tubekit_pid": 19852,
+    "user_tubekit_untouched": true
+  },
+  "outcome": "CORRECTION_REQUIRED: result context missing stock fields and compact order",
+  "full_workspace": "CONTEXT_MISMATCH",
+  "native_screenshot": "UNVERIFIED; not retried",
+  "font_icon": "ACCEPTED_COSMETIC"
+}

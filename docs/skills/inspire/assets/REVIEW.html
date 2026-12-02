@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SCREEN_TITLE}}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #20383d; background: #eef4f2; font: 16px/1.5 system-ui, sans-serif; }
+  header, main, footer { max-width: 1920px; margin: auto; padding: 20px; }
+  header { padding-bottom: 0; }
+  h1 { margin: 0; font-size: 1.45rem; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 14px; font-size: 1.05rem; }
+  .status { display: inline-block; padding: 3px 10px; border: 1px solid #8aa7a4; margin-top: 10px; }
+  .compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .panel { min-width: 0; padding: 18px; background: white; border: 1px solid #cadbd6; }
+  .image-link { display: block; }
+  img { display: block; width: 100%; height: auto; border: 1px solid #d3dfdc; }
+  a { color: #086b7b; overflow-wrap: anywhere; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #086b7b; outline-offset: 4px; }
+  p { margin-bottom: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  footer { padding-top: 0; }
+  @media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<header>
+  <h1>{{SCREEN_TITLE}}</h1>
+  <span class="status">{{STATUS}}</span>
+  <p>{{REVIEW_NOTE}}</p>
+</header>
+<main class="compare" aria-label="Đối chiếu ảnh nguồn và bản phác">
+  <section class="panel">
+    <h2>Ảnh nguồn · {{SOURCE_LABEL}}</h2>
+    <a class="image-link" href="{{SOURCE_IMAGE_URL}}" target="_blank" rel="noopener">
+      <img src="{{SOURCE_IMAGE_URL}}" alt="Ảnh nguồn từ manual hoặc ứng dụng tham chiếu">
+    </a>
+    <p><a href="{{SOURCE_PAGE_URL}}" target="_blank" rel="noopener">Mở trang nguồn</a></p>
+  </section>
+  <section class="panel">
+    <h2>Bản phác · ảnh đã render</h2>
+    <a class="image-link" href="{{DRAFT_IMAGE_URL}}" target="_blank" rel="noopener">
+      <img src="{{DRAFT_IMAGE_URL}}" alt="Ảnh chụp thực tế của bản HTML đang được review">
+    </a>
+    <p class="links">
+      <a href="{{DRAFT_URL}}" target="_blank" rel="noopener">Mở HTML tương tác</a>
+      <a href="{{FUNCTION_MAP_URL}}" target="_blank" rel="noopener">Xem function map và điểm còn mở</a>
+    </p>
+  </section>
+</main>
+<footer>Nhận xét theo screen/state/action ID. Việc mở trang này không tự tạo phê duyệt.</footer>
+</html>

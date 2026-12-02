@@ -1,0 +1,421 @@
+{
+  "date": "2026-11-15T05:15:08.772073+00:00",
+  "binarySha256": "6A9D670375E6C35680EC4EB315A864F51B653FB696814FBE5D38238ED5D26E4E",
+  "transport": "guarded existing exact-R48 Pillow/GDI helper",
+  "native": "UNVERIFIED; R48-NATIVE-CAPTURE.json",
+  "client": [
+    1366,
+    705
+  ],
+  "DPR": 1,
+  "normalizedCaptureClient": [
+    1366,
+    768
+  ],
+  "preexistingRetained": [
+    16104,
+    19852
+  ],
+  "fixtures": [
+    {
+      "kind": "source",
+      "launch": {
+        "fixture": "vw-workspace",
+        "pid": 15428,
+        "preexisting": [
+          16104,
+          19852
+        ],
+        "binarySha256": "6A9D670375E6C35680EC4EB315A864F51B653FB696814FBE5D38238ED5D26E4E",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r48.exe"
+      },
+      "serializedInvariant": true,
+      "finalRecord": "debug_output/view-r48-desktop-b03-source/final-record.json",
+      "contentRevision": 2,
+      "finalView": {
+        "available": true,
+        "context": "1/2/0/part-1/",
+        "measuring": false,
+        "overlayCount": 315,
+        "sectionEdgeCount": 315,
+        "travelLinkCount": 0
+      },
+      "diskFinalSha256": "F52D787C752680E85275E42ADBF7CF90BE4E459D1922CF8945269A66D252CB6D",
+      "diskRoundTrip": "NOT_REPEATED",
+      "processExited": true,
+      "windowAbsent": true,
+      "closeReceipt": "debug_output/view-r48-desktop-b03-source/CLOSE.json",
+      "actions": [
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/01-main.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "F826B226C2309A61A23A2D9D4BE8177BFEC9A9EEBCF7C0AA2C65D6FB569C65F4"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/02-seed.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "4C253EED44196A91CCE31BB144AF78EDAFCB7CDEAC0ABBDDCDF91F11603D24F9"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/03-select.png.json.action.json",
+          "status": "REFUSED_OR_FAILED",
+          "afterInspected": false,
+          "sha256": "06D5581B469C3636AA6FC36346E691A8791A8525DEC22D9CD978B335AC039405"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/05-select-stable.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "065D3CCEC0EDBB9B1D289AFEFFE99A7F57184AEDDDCC3DAE5974A4F9EB89A653"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/06-similar.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "9EE29B4FCE9139E272C318D75C05DAE843F88C9E0ABCE44020B93955F7D47D89"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/08-display-stable.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "F0C0F4D93D0D0773A1197C9C1FBE94F189E90CFCE2F251ACF390DE87D6D822F2"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/09-section.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "CED6185903310F711B48F05083BDBC755B1A1EB64E4CE99D51946893A8E64A32"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/10-measure.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "832C9A82FFCB318467019E4ECEC0B42D63DE5A24A6C8A39C947DC8EFB1D5BBFF"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/11-first.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "940FFA60ED0F738A0685D9CAADEAF4931EDDF14870C830621FD977D0186762B2"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/12-measured.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "43DF958202679FDEA879851CE042A5E2C76908DFB0F59D3E45F68CD7E3770874"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/13-restart.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "16F0E41C77D315DFA246917706687E071B6823AD6C44606FC2D00B3C2A0E45A8"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-source/14-new-measure.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "8A8C85BF90949B37D6634945B3A55881F54650560D26F662004942BEBB3638C5"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "launch": {
+        "fixture": "vw-result-paths",
+        "pid": 10068,
+        "preexisting": [
+          16104,
+          19852
+        ],
+        "binarySha256": "6A9D670375E6C35680EC4EB315A864F51B653FB696814FBE5D38238ED5D26E4E",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r48.exe"
+      },
+      "serializedInvariant": true,
+      "finalRecord": "debug_output/view-r48-desktop-b03-result/final-record.json",
+      "contentRevision": 7,
+      "finalView": {
+        "available": true,
+        "context": "1/7/1/part-1/manual-part-1-1",
+        "measuring": false,
+        "overlayCount": 379,
+        "sectionEdgeCount": 315,
+        "travelLinkCount": 0
+      },
+      "diskFinalSha256": "9A632D037675CFCDF532AF7D8F95D6004DFD14C86A7C81AFD4E1744F1FBDC88C",
+      "diskRoundTrip": "NOT_REPEATED",
+      "processExited": true,
+      "windowAbsent": true,
+      "closeReceipt": "debug_output/view-r48-desktop-b03-result/CLOSE.json",
+      "actions": [
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-result/01-main.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "8C62CDED9B1F82E22B6EFBF1DA416A6F530C7E9E4500010A19CB333C00E706F4"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-result/02-picked.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "5FFAB8D768AFC85B31EF724B73FAFC1C8C399FF2479AE776A275CAC5CD59E6EC"
+        },
+        {
+          "receipt": "debug_output/view-r48-desktop-b03-result/04-display-stable.png.json.action.json",
+          "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+          "afterInspected": true,
+          "sha256": "507732C42CEDEAA94DF7B90D8214557DD69262230C63E0B098DEAF4ADC8741E5"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/01-main.png",
+      "sha256": "4177499C077A7C39EFD5DA53C436FC5F1A7DDFF4080BB4F82EA0FC2870917DBA",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/01-main.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/02-seed.png",
+      "sha256": "82DEFB5970414922A7BA929C7E357FC7077A0E4A708A0C88EC29E51637B886A4",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/02-seed.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/03-select.png",
+      "sha256": "9CA1A555A200E88228BE68BA52C810F61F5A462BD970D27AE7720D4E65A3BA63",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/03-select.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/05-select-stable.png",
+      "sha256": "AA9E7C70101F5EA74BD8FD4222828ADBF8640C49BC0DC44FABDDB5C5D8910FAC",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/05-select-stable.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        206,
+        320
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/06-similar.png",
+      "sha256": "35480E54B41A17E894CE51B7E8EC888ED78FEA8A92CF86E9083D24A7768D3EBF",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/06-similar.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/07-display.png",
+      "sha256": "ECCCC899A3A3B6906FB607094AB5960CFF8754F88DC2209DF18D6C28FC9A186E",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/07-display.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/08-display-stable.png",
+      "sha256": "3A668259B6E0BD5E9B5BB8E17162B7A2BA4DC7AA6899EFCC2BDD977F89CFD918",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/08-display-stable.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        254,
+        344
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/09-section.png",
+      "sha256": "E92D63D8B1477FA8FFCC62AB26EBBA6995D752FB4447438A3DD45631A861A03E",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/09-section.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/10-measure.png",
+      "sha256": "96485F25E0A56361D1028A91CBD093DEDB6ABEC802F2240379147228A1E10CF2",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/10-measure.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/11-first.png",
+      "sha256": "A2322990EED08D97D514A65E9EB1E26521E377A73DD1560A6A4FE6EE49C55769",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/11-first.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/12-measured.png",
+      "sha256": "A9311E10F56EFBDE699431CFDFB74ECB0E694263E19A2966DC9220790706A26D",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/12-measured.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/13-restart.png",
+      "sha256": "E5DDE68CE2299DECD7FCD26FB6E4516ECB60FC262B600EB1A7A0795966F9BE7F",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/13-restart.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/14-new-measure.png",
+      "sha256": "4AC68B51402FE807326D6A8E178A32F5A2A2CCAA8F6244862F79F2E41F2CF6F3",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/14-new-measure.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-source/15-cancel.png",
+      "sha256": "5CD8B63E262FEC8A6ADE9784F1040E99BCF3E7D1260303DE129F26FE299F9013",
+      "sidecar": "debug_output/view-r48-desktop-b03-source/15-cancel.png.json",
+      "imageViewed": true,
+      "pid": 15428,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-result/01-main.png",
+      "sha256": "3CDB4671222D8A0537C8A871DC7B214D9E5A28DFB8C700EE95F934F30F236D30",
+      "sidecar": "debug_output/view-r48-desktop-b03-result/01-main.png.json",
+      "imageViewed": true,
+      "pid": 10068,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-result/02-picked.png",
+      "sha256": "3D63B07D2309987EE3AE3B04BBCC672D4116E7A9488FA5BD8A4752370070FA34",
+      "sidecar": "debug_output/view-r48-desktop-b03-result/02-picked.png.json",
+      "imageViewed": true,
+      "pid": 10068,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-result/03-display.png",
+      "sha256": "785A20A02660BE09A7BF761BAA95AEC708A82C7A54154E280E80CDA0E02CBF41",
+      "sidecar": "debug_output/view-r48-desktop-b03-result/03-display.png.json",
+      "imageViewed": true,
+      "pid": 10068,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-result/04-display-stable.png",
+      "sha256": "A2F9C68E2414F77049534FE2D62F35BD7F2595924F65A93E8D86A750B7981413",
+      "sidecar": "debug_output/view-r48-desktop-b03-result/04-display-stable.png.json",
+      "imageViewed": true,
+      "pid": 10068,
+      "nativeImageSize": [
+        254,
+        344
+      ]
+    },
+    {
+      "path": "debug_output/view-r48-desktop-b03-result/05-travel-off.png",
+      "sha256": "F4E600D47158E78851392CD5457DD68313402931960275640A7F51653EF21CEA",
+      "sidecar": "debug_output/view-r48-desktop-b03-result/05-travel-off.png.json",
+      "imageViewed": true,
+      "pid": 10068,
+      "nativeImageSize": [
+        1382,
+        744
+      ]
+    }
+  ],
+  "successfulGuardedInputs": 14,
+  "rejectedBeforeSendInput": 1,
+  "measurement": {
+    "available": true,
+    "context": "1/2/0/part-1/",
+    "delta": [
+      174.38136840832493,
+      -24.636640081517612,
+      24.83693816217776
+    ],
+    "distanceMm": 177.85583819413418,
+    "end": [
+      174.38136840832493,
+      -7.446283842664059,
+      23.86530655437889
+    ],
+    "measuring": false,
+    "overlayCount": 315,
+    "sectionEdgeCount": 315,
+    "start": [
+      0,
+      17.190356238853553,
+      -0.9716316077988694
+    ],
+    "travelLinkCount": 0
+  },
+  "resultInitial": {
+    "available": true,
+    "context": "1/7/1/part-1/manual-part-1-1",
+    "measuring": false,
+    "overlayCount": 388,
+    "sectionEdgeCount": 315,
+    "travelLinkCount": 3
+  },
+  "resultPlacedPathCount": 4,
+  "filenameClarification": "13-restart.png is ordinary post-completion selection; actual restart is14-new-measure.png;15-cancel.png clears transient measurement",
+  "status": "SUPPORTED_DESKTOP_SMOKE_VERIFIED_OWNED_PROCESSES_CLOSED"
+}

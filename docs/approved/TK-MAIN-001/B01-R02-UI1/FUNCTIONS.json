@@ -1,0 +1,112 @@
+{
+  "functions": [
+    {
+      "id": "TK-F01",
+      "title": "Open Add menu / Standard Part",
+      "trigger": "Plus → Add standard part; empty library entry",
+      "input": "Entry choice",
+      "condition": "CAM workspace",
+      "result": "Open chooser; preserve current part/selection",
+      "cancel": "Menu close / chooser Cancel preserves context",
+      "data_effect": "No part created until final Next",
+      "evidence": "OBSERVED entry/menu; target reset of staged defaults PROPOSED",
+      "source": "01-chooser / 21-pinned-menu / 31-cancel-main; manual PDF13"
+    },
+    {
+      "id": "TK-F05",
+      "title": "Library checkbox and current part",
+      "trigger": "Checkbox / part thumbnail",
+      "input": "Current fixture / library boolean",
+      "condition": "Part loaded",
+      "result": "Checkbox changes library selection independently of current part and contour selection",
+      "cancel": "Uncheck retains current viewport; thumbnail keeps displayed part",
+      "data_effect": "Preview context only",
+      "evidence": "OBSERVED unchecked library with current/contour context; target gestures PROPOSED",
+      "source": "09-main-loaded / 11-contour-settled / manual PDF5,9"
+    },
+    {
+      "id": "TK-F06",
+      "title": "Select / clear contour",
+      "trigger": "Click end-contour hit area; background; Select menu",
+      "input": "Start/end fixture contour IDs",
+      "condition": "Current part exists",
+      "result": "Dotted contour + magenta sequence; background clears; target Select all supports both",
+      "cancel": "Click-again toggle/all/clear and larger hit areas are PROPOSED",
+      "data_effect": "Selection only; library checkbox/quantity retained",
+      "evidence": "OBSERVED click and background responses; target additions PROPOSED",
+      "source": "09-main-loaded / 11-contour-settled / 12-clear-selection"
+    },
+    {
+      "id": "TK-F07",
+      "title": "Requested part quantity",
+      "trigger": "Change Requested field",
+      "input": "Integer 1–9999, proposed preview bounds",
+      "condition": "Part exists",
+      "result": "Update demand and library summary; results remain empty",
+      "cancel": "Reject invalid quantity, restore previous value",
+      "data_effect": "Part demand separate from nest result repetitions",
+      "evidence": "PROPOSED bounds and binding; source displays 1 / 1",
+      "source": "09-main-loaded; manual PDF7,73"
+    },
+    {
+      "id": "TK-F08",
+      "title": "Display overlays",
+      "trigger": "Display menu toggles",
+      "input": "Sequence numbers, starting points, axes",
+      "condition": "Workspace",
+      "result": "Toggle illustrated overlays",
+      "cancel": "Toggle again restores; part data retained",
+      "data_effect": "View preferences in this page only",
+      "evidence": "MANUAL context and PROPOSED demo toggles",
+      "source": "Manual PDF10; source 09 sequence/axis visible"
+    },
+    {
+      "id": "TK-F09",
+      "title": "Preview view preset",
+      "trigger": "View → Isometric / Front / Fit",
+      "input": "Illustration preset",
+      "condition": "Part exists",
+      "result": "Change/reset fixed SVG presentation",
+      "cancel": "No geometry, quantity or selection mutation",
+      "data_effect": "View only, not CAD camera",
+      "evidence": "PROPOSED schematic behavior",
+      "source": "Manual PDF10 view context"
+    },
+    {
+      "id": "TK-F10",
+      "title": "Active preview layer",
+      "trigger": "Click palette",
+      "input": "Layer 1–10",
+      "condition": "Workspace",
+      "result": "Change active layer status",
+      "cancel": "Choose another palette entry",
+      "data_effect": "Does not assign process or reassign contours",
+      "evidence": "PROPOSED behavior; palette OBSERVED",
+      "source": "09-main-loaded palette"
+    },
+    {
+      "id": "TK-F11",
+      "title": "New preview",
+      "trigger": "File → New preview",
+      "input": "Confirm / Cancel",
+      "condition": "Confirmation if local fixture exists",
+      "result": "Confirm clears only this HTML page fixture",
+      "cancel": "Cancel preserves all local fixture context",
+      "data_effect": "In-page memory only, no files deleted",
+      "evidence": "PROPOSED",
+      "source": "R02 review behavior; source Save/dirty state OPEN"
+    },
+    {
+      "id": "TK-F12",
+      "title": "Deferred scope notice",
+      "trigger": "Click deferred entry or enabled ribbon tool",
+      "input": "Tool label",
+      "condition": "Review workspace",
+      "result": "Explain scope; preserve current context",
+      "cancel": "OK returns to context or chooser",
+      "data_effect": "No CAD/process/nesting/file effects",
+      "evidence": "Review harness mechanism",
+      "source": "B01 scope and roadmap"
+    }
+  ]
+}

@@ -1,0 +1,1451 @@
+{
+  "schema_version": 1,
+  "survey_id": "GRAPHIC-PROCESS-20261119",
+  "status": "PARTIAL",
+  "stage": "BEHAVIOR_SURVEY_PARTIAL",
+  "objective": "Survey manual/app behavior before later algorithm/implementation",
+  "orchestration": {
+    "task_id": "GP-SURVEY-CLOSEOUT-R01",
+    "status": "EXECUTING",
+    "planning_date_local": "2026-11-20",
+    "timezone": "Asia/Bangkok",
+    "plan": "docs/graphic-process/plans/2026-11-22-gp-remaining-behavior-r02.md",
+    "queue": "docs/graphic-process/behavior-survey/MASTER-QUEUE.md",
+    "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-NATIVE-CONTOURS-R169-20261124.md",
+    "work_packages": 36,
+    "work_packages_executed_under_plan": 36,
+    "active_work_package": "R04 continued: R169 native Circle/Array location contrast recorded;24 residuals",
+    "next_work_package": "The native Circle route has now been assessed; do not repeat this pair or sweep fitting accuracy without a distinct source-backed prediction. Rounded eligibility still needs a supported native class/property or a genuinely different qualified positive; Circle creation alone does not establish Flycut eligibility. Preserve the certified Shift-selection method for future matched arms. Surface needs an independently eligible distinguishing condition and Square needs its own case. Other generated-data, Check-message scene, anchor/interval reference and empty-Result prerequisites remain unchanged; no new dependent producer is qualified.",
+    "next_sequence": [
+      "Require a source-backed new classifier/membership property or genuinely different eligible rounded positive",
+      "Use certified Shift explicit selection for any later matched Surface arms",
+      "Keep independent Square/generated-data/scene/reference/empty-Result gates"
+    ],
+    "legacy_gp13_g09_package": "W02",
+    "execution_mode": "inline sequential; no agents; continue eligible queue without per-GP permission questions",
+    "planning_app_inputs_or_captures": 0,
+    "planning_product_builds_or_tests": 0,
+    "qt_capability": "UNCHANGED",
+    "native_coverage": "13/13 cards have native core cases bounded; full survey PARTIAL",
+    "last_actual_behavior_slice": "GP-NATIVE-CONTOURS-R169-20261124",
+    "app_state": "R169/081 final image opened;082 native inventory/AX and083 process inventory: original gp08-arc-array-r0-20261119 active,80x80/R0/t2/L200/eight circles/two ends; no contour selection/menu/modal/pick or retained own unit. Three main-history units individually undone: flat Arc071, 2D editing072, scratch import073; protected next Undo R corner adjust untouched. Arc0.001/Max200/X/SegmentOFF60/SurfaceON reopened079/080,Cancel081. Restoration Confirm077 reports requirements-not-met/Cancel and adds no established geometry unit. Editor Save054 committed only scratch in-memory geometry and was undone072; no workspace/disk Save or export. Original Square2/6,Arc4/4/sourcechecksOFF and locked Results402/600,Count1/two placements/remnants0/198 preserved. Inherited Lead/Profile obligations remain separate; no broader view/workspace rollback claimed. Existing unsaved user TubeKit PID18940/main16779300/exact C:/RayToolSoftWare/TubeKit/TubeKit.exe retained for workspace preservation. No agent-created GUI process. Guarded Pillow main1364x726/window[23,-12,1387,714],editor1188x732; native capture failed twice then once after one reset,UNVERIFIED; client/DPI/monitor UNVERIFIED. Last app input081;082/083 read-only. No Delete/kill/discard/helper/product/algorithm/security/approved/prepared change or product build/test.",
+    "coverage_register": "docs/graphic-process/behavior-survey/COVERAGE-REGISTER.md",
+    "coverage_register_counts": {
+      "CLOSED_BY_EXISTING_EVIDENCE": 91,
+      "RECORDED_BOUNDED": 310,
+      "BLOCKED_EVIDENCE": 8,
+      "OPEN": 16,
+      "NOT_APPLICABLE_JUSTIFIED": 6,
+      "DEFERRED_ENGINEERING": 13,
+      "total": 444
+    },
+    "native_capture": "UNVERIFIED; two timeouts, one reset and one fresh failure this R169 continuation",
+    "fallback": "Guarded exact-app Pillow; native inventory/AX read-only",
+    "work_packages_done_bounded": 18,
+    "blocked_work_packages": [
+      "W07",
+      "W10",
+      "W11",
+      "W12",
+      "W13",
+      "W14",
+      "W15",
+      "W21"
+    ],
+    "in_progress_work_packages": [
+      "W04",
+      "W22",
+      "W23",
+      "W24",
+      "W25",
+      "W26",
+      "W27",
+      "W28",
+      "W30",
+      "W34"
+    ],
+    "last_actual_app_attempt": "R169/081 final image opened;082 native inventory/AX and083 process inventory: original gp08-arc-array-r0-20261119 active,80x80/R0/t2/L200/eight circles/two ends; no contour selection/menu/modal/pick or retained own unit. Three main-history units individually undone: flat Arc071, 2D editing072, scratch import073; protected next Undo R corner adjust untouched. Arc0.001/Max200/X/SegmentOFF60/SurfaceON reopened079/080,Cancel081. Restoration Confirm077 reports requirements-not-met/Cancel and adds no established geometry unit. Editor Save054 committed only scratch in-memory geometry and was undone072; no workspace/disk Save or export. Original Square2/6,Arc4/4/sourcechecksOFF and locked Results402/600,Count1/two placements/remnants0/198 preserved. Inherited Lead/Profile obligations remain separate; no broader view/workspace rollback claimed. Existing unsaved user TubeKit PID18940/main16779300/exact C:/RayToolSoftWare/TubeKit/TubeKit.exe retained for workspace preservation. No agent-created GUI process. Guarded Pillow main1364x726/window[23,-12,1387,714],editor1188x732; native capture failed twice then once after one reset,UNVERIFIED; client/DPI/monitor UNVERIFIED. Last app input081;082/083 read-only. No Delete/kill/discard/helper/product/algorithm/security/approved/prepared change or product build/test.",
+    "app_recovery_gate": "No modal/pick/retained own unit; three main units individually undone; protected R corner adjust untouched; Array scratch recipe change documented",
+    "working_closeout": "docs/graphic-process/behavior-survey/CLOSEOUT-R01.md",
+    "open_questions_export": "debug_output/gp-residual-r167-20261124/GAP-ASSESSMENT.json",
+    "documentation_audit": "docs/graphic-process/behavior-survey/R02-EVIDENCE-AUDIT-R101.md",
+    "latest_evidence_qa": "debug_output/gp-native-contours-r169-20261124/DOC-EVIDENCE-QA.json",
+    "original_plan": "docs/graphic-process/plans/2026-11-20-gp-complete-behavior-survey-r01.md",
+    "interruption": null,
+    "current_work_package": "R04 continuation assessed with24 residuals",
+    "execution_focus": {
+      "id": "GP-RESIDUAL-R04",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "focus_plan": "docs/graphic-process/plans/2026-11-24-gp-residual-closeout-r04.md",
+      "report": "docs/graphic-process/native-evidence/GP-NATIVE-CONTOURS-R169-20261124.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-NATIVE-CONTOURS-R169-20261124.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R169-RESIDUAL-HANDOFF.md",
+      "new_bounded_closures": [
+        "GP-05-VALIDATION"
+      ],
+      "input_residuals": 25,
+      "remaining_residuals": 24,
+      "assessed_ids": [
+        "GP-01-OVERCUT-METRIC",
+        "GP-01-SEAL-METRIC",
+        "GP-02-IN-ANGLE",
+        "GP-02-IN-LENGTH",
+        "GP-02-IN-RADIUS",
+        "GP-02-OUT-ANGLE",
+        "GP-02-OUT-LENGTH",
+        "GP-02-OUT-RADIUS",
+        "GP-02-CHECK-RED-MANUAL",
+        "GP-02-CHECK-METRIC",
+        "GP-03-CIRCLE",
+        "GP-03-ROUND-METRIC",
+        "GP-05-FIRST-SLOT",
+        "GP-08-ARC-INTERVAL",
+        "GP-08-ARC-ANCHOR",
+        "GP-08-ARC-SURFACE",
+        "GP-08-SQUARE-SURFACE",
+        "GP-10-MAX-METRIC",
+        "GP-13-METRIC",
+        "GP-05-VALIDATION",
+        "GP-08-ELIGIBILITY",
+        "GP-11-REAPPLY",
+        "GP-02-OUTSIDE-HISTORY",
+        "GP-04-EXACT-BOUNDARY",
+        "GP-06-RCORNER-METRIC-R55"
+      ],
+      "remaining_high_value_ids": [
+        "GP-02-CHECK-RED-MANUAL",
+        "GP-08-ARC-ANCHOR",
+        "GP-08-ARC-SURFACE",
+        "GP-08-SQUARE-SURFACE",
+        "GP-08-ELIGIBILITY"
+      ],
+      "assessed_repeat_branch": "GP-11-REAPPLY two-X no-op; empty invocation remainsOPEN",
+      "r167_new_bounded_closures": [
+        "GP-05-VALIDATION"
+      ],
+      "latest_continuation_new_bounded_closures": [],
+      "r168_selection_gate": "NOT_CERTIFIED_MATCHED; no Surface closure",
+      "r169_selection_gate": "Explicit15/16 and17/18 selected independently via Shift; no Surface matched arms",
+      "r169_class_gate": "NOT_QUALIFIED: native-authored rounded candidate fails; copied flat control succeeds",
+      "r169_array_recipe": "Initial10x10/2mm; last2x1/40mm, not restored"
+    },
+    "work_packages_execution_count_note": "All36 rows now visited/dispositioned including docs-only bounded W35; not36 complete or36 new native trials.",
+    "current_handoff": "docs/graphic-process/behavior-survey/handoff/R169-RESIDUAL-HANDOFF.md",
+    "latest_evidence_qa_status": "PASS_ARTIFACT_INTEGRITY_ONLY",
+    "latest_evidence_qa_checked_at": "2026-11-23T19:01:16.057446+00:00"
+  },
+  "scope": {
+    "pages": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "core_pages": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "context_pages": [
+      49
+    ],
+    "page_count": 16
+  },
+  "updated_at": "2026-11-23T18:58:02.531290+00:00",
+  "sources": [
+    {
+      "source_id": "SRC-TK-MANUAL",
+      "path_or_url": "docs/raytools/TubeKit.pdf",
+      "resolved_path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\raytools\\TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+      "page_count": 77,
+      "revision": "UNKNOWN",
+      "authority": "OEM manual"
+    },
+    {
+      "source_id": "SRC-TK-APP",
+      "path_or_url": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "resolved_path": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba",
+      "revision": "FileVersion/ProductVersion2.0.0.53437; About not opened",
+      "authority": "running reference app"
+    },
+    {
+      "source_id": "SRC-TK-AX",
+      "path_or_url": "debug_output/graphic-process-inventory-20261119/AX-baseline.txt",
+      "resolved_path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\graphic-process-inventory-20261119\\AX-baseline.txt",
+      "sha256": "2898dbece496b8595ba6bcfcfc3e9b5bd5a056c61d9670d77c95cfdcf7c349b0",
+      "revision": "2026-11-19",
+      "authority": "supplementary accessibility labels"
+    },
+    {
+      "source_id": "SRC-B03",
+      "path_or_url": "docs/ui-reference/tubekit/B03-source/SOURCE-STUDY.md",
+      "resolved_path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\ui-reference\\tubekit\\B03-source\\SOURCE-STUDY.md",
+      "sha256": "5eb4c54c1807b988f892bbaed1f299d02af55e046ec2d7f49ba64cafc0e05f66",
+      "revision": "2026-11-09",
+      "authority": "historical source dossier"
+    },
+    {
+      "source_id": "SRC-T01",
+      "path_or_url": "docs/ui-reference/tubekit/craft-viewport-v1-source/SOURCE-STUDY.md",
+      "resolved_path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\ui-reference\\tubekit\\craft-viewport-v1-source\\SOURCE-STUDY.md",
+      "sha256": "c46bcd238deb397948ca98cc0c78c28cbe40764735987594697540fc4b7ccdba",
+      "revision": "2026-11-14",
+      "authority": "historical source dossier"
+    }
+  ],
+  "function_cards": 13,
+  "manual_topics": 12,
+  "ax_candidate_cards": 1,
+  "inventory_native_behavior_runs": 0,
+  "latest_behavior_slice": {
+    "id": "GP-NATIVE-CONTOURS-R169-20261124",
+    "report": "docs/graphic-process/native-evidence/GP-NATIVE-CONTOURS-R169-20261124.md",
+    "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-NATIVE-CONTOURS-R169-20261124.md",
+    "handoff": "docs/graphic-process/behavior-survey/handoff/R169-RESIDUAL-HANDOFF.md",
+    "status": "NATIVE_AUTHORING_CONTRAST_RECORDED_ELIGIBILITY_OPEN",
+    "new_bounded_closures": []
+  },
+  "prior_behavior_slices": [
+    {
+      "id": "GP-OBLATE-R168-20261124",
+      "report": "docs/graphic-process/native-evidence/GP-OBLATE-R168-20261124.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-OBLATE-R168-20261124.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R168-RESIDUAL-HANDOFF.md",
+      "status": "PROFILE_SUBSET_RECORDED_SURFACE_OPEN",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-SORT-LENGTH-R165-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-SORT-LENGTH-R165-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-SORT-LENGTH-R165-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R165-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-SORT-DEFAULT-R164-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-SORT-DEFAULT-R164-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-SORT-DEFAULT-R164-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R164-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-MEMBERSHIP-ORDER-R163-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MEMBERSHIP-ORDER-R163-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-MEMBERSHIP-ORDER-R163-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R163-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-SURFACE-DEFINITION-R162-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-SURFACE-DEFINITION-R162-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-SURFACE-R162-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R162-RESIDUAL-HANDOFF.md",
+      "status": "SOURCE_DEFINITION_RECORDED_RUNTIME_OPEN",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-PRIORITY-R161-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R161-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R161-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R161-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-PRIORITY-R160-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R160-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R160-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R160-RESIDUAL-HANDOFF.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "new_bounded_closures": [
+        "GP-01-BATCH-ACCURACY"
+      ]
+    },
+    {
+      "id": "GP-PRIORITY-R157-R159-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R157-R159-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R159-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R159-RESIDUAL-HANDOFF.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "new_bounded_closures": [
+        "GP-10-ELIGIBILITY",
+        "GP-12-ELIGIBILITY"
+      ]
+    },
+    {
+      "id": "GP-PRIORITY-R156-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R156-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R156-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R156-RESIDUAL-HANDOFF.md",
+      "status": "CORNER_AVOIDANCE_BOUNDED_ACCURACY_OPEN",
+      "new_bounded_closures": [
+        "GP-01-AVOID"
+      ]
+    },
+    {
+      "id": "GP-HIGH-VALUE-RESIDUAL-R154-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-RESIDUAL-R154-20261123.md",
+      "status": "HELPER_POLICY_PASS_WITH_LIVE_OPEN_GATE",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "User approved original capture-only helper exception. TDD missing-feature RED (39 old tests pass), final53/53 PASS. Live scene gate FAIL-CLOSED: Lead has an extra separately owned shadow; Open exceeds main bounds; untitled Check lead modal shares its empty title with shadows. No combined scene accepted and no invalid Lead recreated. One clean Check lead returns “All lead checks passed!” (modal-only021), dismissed022. Runtime amendment for pinned modal HWND + tightly verified decoration is PROPOSED, awaiting a new decision. Arc anchor unchanged from R153; no new Flycut/fixture/measurement trial.",
+      "raw": "debug_output/gp-high-value-residual-r154-20261123",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R154-RESIDUAL-HANDOFF.md"
+    },
+    {
+      "id": "GP-HIGH-VALUE-RESIDUAL-R153-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-RESIDUAL-R153-20261123.md",
+      "status": "RECORDED_WITH_OPEN_GATES",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R153 tests a source-STEP seam perturbation, rather than another user process-start edit. Source circle vertices at axial37.171572875254/90mm become native markersY36/70.0002, span34.0002mm, in the qualified80×80/R0/t2/L200 eight-hole import. The differing native base reference prerequisite is not met; no Flycut producer replay. Arc geometric-min versus regenerated/native reference remains OPEN. CUA capture timeout and existing Pillow window-method dimension refusal1362×725 versus1364×726 are newly recorded; no invalidLead recreated. Check-lead red image remains OPEN.",
+      "raw": "debug_output/gp-high-value-residual-r153-20261123",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R153-RESIDUAL-HANDOFF.md"
+    },
+    {
+      "id": "GP-HIGH-VALUE-RESIDUAL-R152-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-RESIDUAL-R152-20261123.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R152 native-qualified unequal-size Arc/Square fixtures: first-row centers40/80mm, lower extents36/70mm. Both OFF→one8; Segment42 and36→rows1+2 / row3 / row4 (4+2+2). Square measured startsY36/80 (span44), lower nodesY36/70 (span34): lower-extent prediction distinguishes declared center/start/upper models, closing Square Segment bounded. Arc starts initially match lower extents; changing one user start toY89.9986 leaves grouping unchanged. Arc geometric-min versus regenerated/source-native start remains OPEN. Check-lead modal-time image blocker inherited, without replay.",
+      "raw": "debug_output/gp-high-value-residual-r152-20261123",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R152-RESIDUAL-HANDOFF.md"
+    },
+    {
+      "id": "GP-HIGH-VALUE-RESIDUAL-R151-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-RESIDUAL-R151-20261123.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R151 đo độc lập fixture Arc/Square có bốn hàng cách nhau40/50/55mm. SegmentOFF→một nhóm8;65→4+4;54.5→4+2+2;55→4+4, với membership theo từng hàng và Undo riêng. Kết quả phân biệt reset từ hàng còn lại với fixed bins/adjacent-gap và full-shape envelope đã dự đoán. Điểm đại diện hình học chính xác vẫn OPEN vì mỗi family dùng các lỗ cùng kích thước. H1 native capture vẫn timeout sau hai lần thử và một reset/fresh retry; không tạo lại invalid Lead. H2 đã đóng bounded, không replay.",
+      "raw": "debug_output/gp-high-value-residual-r151-20261123",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R151-RESIDUAL-HANDOFF.md"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R150-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R150-20261123.md",
+      "status": "RECORDED_BOUNDED_WITH_OPEN_GATES",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R148 matched deselected Check lead color control narrows invalid-red residual to modal-time/nonmodal error rendering. R149 independently measured Long+CornerOFF/ON at the same planar(40,100,-25), so avoidance construction stays OPEN. R150 asymmetric placement Reverse maps flat(-5,107,-40)→(5,93,-40), corner(40,100,-25)→(-40,100,-25), distance47.9479mm retained; GP-07-PART180 closes bounded. All four R150 producers individually undone; Move0/0 reopened, no restoration sentinel needed.",
+      "raw": "debug_output/gp-master-continuous-r150-20261123",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R150-RESIDUAL-HANDOFF.md"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R130-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R129-R130-20261123.md",
+      "status": "PARTIAL_VALIDATION_OUTCOME_OPEN",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R119-R121-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R119-R121-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-05-TYPE-FILTER",
+      "status": "TYPE_FILTERS_RECORDED_BOUNDED",
+      "full_gp05": "PARTIAL",
+      "selected_trials": 8,
+      "applied_trials": 4,
+      "no_op_trials": 4,
+      "undos": 4,
+      "images": 67,
+      "opened_this_continuation": 45,
+      "fallback_receipts": 51,
+      "after_images": 51,
+      "end_start_rollback": "DISCREPANCY_OPEN",
+      "first_slot_actual_geometry": "OPEN",
+      "pseudo_cutting": "QUALIFIED_TARGET_OPEN",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "report": "docs/graphic-process/native-evidence/GP-05-type-filter-20261119.md",
+      "index_sha256": "c8ed6d4f5bd1cb8169807f8b2998a32eceedd9a5a0cc65c7485981e5010a2cc8",
+      "native_capture": "UNVERIFIED inherited; zero new attempts/resets",
+      "cleanup": "VISIBLE_GAPS_UNDONE_PARAMS_RESTORED;END_START_DISCREPANCY_OPEN;HISTORY_DIFFERS;USER_INSTANCE_RETAINED",
+      "next": "GP-05 Clear microjoint: one planar hole, Clear and separate Undo/Redo; proposed, not run. Pseudo cutting still needs a qualified native target. Retain end-start-marker rollback discrepancy and other GP/PC residuals."
+    },
+    {
+      "id": "GP-02-LEAD",
+      "images": 108,
+      "derived_images": 1,
+      "status": "LEAD_AND_CHECK_CORES_RECORDED_BOUNDED",
+      "full_gp02": "PARTIAL",
+      "successful_flat_set_lead": 3,
+      "angle_set_lead_cancel": 3,
+      "check_calls": 4,
+      "check_undos": 2,
+      "check_redos": 1,
+      "imports": 2,
+      "import_undos": 2,
+      "fallback_receipts": 95,
+      "after_images": 89,
+      "sent_aftercapture_failures": 6,
+      "native_capture": "UNVERIFIED inheritedGP04",
+      "outside_positive_geometry": "OPEN",
+      "report": "docs/graphic-process/native-evidence/GP-02-lead-20261119.md",
+      "next": "Proposed GP-03 nonzero Compensation; all GP/PC residuals retained",
+      "agent_instance": 17332,
+      "cleanup": "VERIFIED_EXIT/noTubeKit/DRAW",
+      "untouched_lasertubecam": 22856
+    },
+    {
+      "id": "GP-09-MOVE",
+      "images": 66,
+      "derived_images": 1,
+      "status": "SIGNED_XY_AND_INCREMENTAL_CORE_RECORDED_BOUNDED",
+      "full_gp09": "PARTIAL",
+      "move_confirms": 3,
+      "move_undos": 3,
+      "edited_cancels": 1,
+      "imports": 1,
+      "import_undos": 1,
+      "fallback_attempts": 54,
+      "mouse_result_receipts": 52,
+      "escape_actions": 1,
+      "pre_input_refusals": 1,
+      "after_images": 52,
+      "after_capture_failures": 1,
+      "native_numeric_focus_actions_this_continuation": 8,
+      "native_close_requests": 1,
+      "report": "docs/graphic-process/native-evidence/GP-09-move-20261119.md",
+      "next": "Proposed GP-10 Bridge; GP-09 return-pass gaps retained",
+      "agent_instance": 25640,
+      "cleanup": "VERIFIED_EXIT/no TubeKit window or process",
+      "untouched_lasertubecam": 22856
+    },
+    {
+      "id": "GP-08-SURFACE-SQUARE",
+      "images": 45,
+      "status": "SURFACE_PAIR_AND_SQUARE_XY_RECORDED_BOUNDED",
+      "full_gp08": "PARTIAL",
+      "arc_successes": 2,
+      "verified_arc_undos": 2,
+      "square_successes": 2,
+      "verified_square_undos": 2,
+      "square_cancels": 1,
+      "imports": 2,
+      "import_undos": 2,
+      "fallback_actions": 43,
+      "mouse_result_receipts": 42,
+      "escape_actions": 1,
+      "after_images": 40,
+      "after_capture_failures": 3,
+      "surface_pair": "OFF/ON both16holes->2groups; effect not discriminated",
+      "square": "QUALIFIED_CORE_XY_CANCEL_UNDO_RECORDED_BOUNDED",
+      "report": "docs/graphic-process/native-evidence/GP-08-surface-square-20261119.md",
+      "next": "Proposed GP-09 Move core; GP-08 return-pass gaps retained",
+      "prior_integrity_block": "RESOLVED/user closed25416",
+      "new_agent_instance": 30492,
+      "cleanup": "VERIFIED_EXIT/no TubeKit window or process",
+      "untouched_lasertubecam": 22856
+    },
+    {
+      "id": "GP-08-BRANCHES",
+      "images": 58,
+      "status": "SPACING_AND_SEGMENT_RECORDED_BOUNDED / SURFACE_PAIR_INTERRUPTED",
+      "full_gp08": "PARTIAL",
+      "arc_successes": 5,
+      "verified_arc_undos": 4,
+      "arc_undo_attempts": 5,
+      "imports": 2,
+      "import_undos": 1,
+      "fallback_attempts": 43,
+      "sent_input_receipts": 42,
+      "after_images": 40,
+      "after_capture_failures": 2,
+      "access_denied_attempts": 1,
+      "native_numeric_inputs": 10,
+      "surface_on": "NOT_RUN",
+      "square": "FIXTURE_PREPARED_NATIVE_NOT_RUN",
+      "next": "User close empty PID25416; normal-integrity relaunch; fresh two-face OFF/ON, then Square; no old Undo",
+      "user_instance_crashed": 22932,
+      "retained_agent_instance": 25416,
+      "cleanup": "OPEN/integrity blocked",
+      "resume_recovery": {
+        "report": "docs/graphic-process/native-evidence/GP-08-resume-integrity-20261119.md",
+        "images": 2,
+        "native_close_requests": 1,
+        "observed_closed": false,
+        "same_pid": 25416,
+        "new_geometry_commands": 0,
+        "new_processes": 0,
+        "state": "HIGHER_INTEGRITY_USER_CLOSE_PENDING"
+      }
+    },
+    {
+      "id": "GP-08-ARC",
+      "images": 39,
+      "status": "ARC_XY_CORE_RECORDED_BOUNDED",
+      "full_gp08": "PARTIAL",
+      "arc_successes": 2,
+      "arc_undos": 2,
+      "command_cancels": 1,
+      "dialog_cancels": 1,
+      "fallback_inputs": 35,
+      "after_images": 33,
+      "after_capture_failures": 2,
+      "next": "GP-08 Arc Max interval around40mm, selected array, X; segment/surface/Square branches remain OPEN"
+    },
+    {
+      "id": "GP-07-REVERSE",
+      "images": 45,
+      "status": "DIRECT_AND_BATCH_CORES_RECORDED_BOUNDED",
+      "full_gp07": "PARTIAL",
+      "direction_successes": 5,
+      "direction_undos": 6,
+      "direction_redos": 1,
+      "command_cancels": 4,
+      "next": "Proposed GP-08 Arc flycut; GP-06/07 residuals retained"
+    },
+    {
+      "id": "GP-06-CORNER-MANUAL",
+      "images": 58,
+      "corner_confirms": 3,
+      "corner_unique_configurations": 2,
+      "corner_undos": 3,
+      "manual_pairs": 3,
+      "manual_undos": 3,
+      "status": "THREE_BRANCH_CORES_RECORDED_BOUNDED",
+      "full_gp06": "PARTIAL",
+      "next": "Proposed GP-07 Reverse; GP-06 residuals retained"
+    },
+    {
+      "id": "GP-03-COMPENSATION",
+      "images": 82,
+      "status": "AUTO_SHRINK_EXPAND_AND_CORNER_CORES_RECORDED_BOUNDED",
+      "full_gp03": "PARTIAL",
+      "measured_width_mm": {
+        "baseline": 12,
+        "auto2": 8,
+        "expand2": 16
+      },
+      "shrink": "VISUAL_ONLY",
+      "round_radius": "OPEN",
+      "auto_end_length_display_mm": [
+        200,
+        202,
+        200
+      ],
+      "compensate_confirms": 6,
+      "compensate_undos": 7,
+      "compensate_redos": 1,
+      "imports": 1,
+      "import_undos": 1,
+      "fallback_receipts": 71,
+      "after_images": 70,
+      "sent_aftercapture_failures": 1,
+      "unreceipted_pre_input_refusals": 1,
+      "native_capture": "UNVERIFIED inheritedGP04",
+      "report": "docs/graphic-process/native-evidence/GP-03-compensation-20261119.md",
+      "next": "Proposed GP-05 Microjoint; all GP/PC residuals retained",
+      "agent_instance": 24056,
+      "cleanup": "VERIFIED_EXIT/noTubeKit/DRAW",
+      "untouched_lasertubecam": 22856
+    },
+    {
+      "id": "GP-05-MICROJOINT",
+      "status": "MANUAL_PICK_WIDTH_AND_ROLLBACK_RECORDED_BOUNDED",
+      "full_gp05": "PARTIAL",
+      "images": 47,
+      "measured_gap_widths_mm": [
+        2,
+        4
+      ],
+      "manual_picks": 3,
+      "manual_undos": 4,
+      "manual_redos": 1,
+      "fallback_receipts": 35,
+      "actions": {
+        "click": 31,
+        "escape": 3,
+        "popup-click": 1
+      },
+      "after_images": 34,
+      "sent_aftercapture_failures": 1,
+      "native_capture": "UNVERIFIED: 3 timeouts / one reset; no further capture attempts",
+      "report": "docs/graphic-process/native-evidence/GP-05-microjoint-20261119.md",
+      "next": "GP-05 Batch Count: native count/distribution on the known 64mm rectangular contour; then Interval, retaining all GP/PC residuals",
+      "existing_instance": 23776,
+      "cleanup": "ALL_OWN_GAPS_UNDONE;USER_PART_AND_INSTANCE_RETAINED;PARAM2/OFF_AND_FRAMING_RESTORED;HISTORY_DIFFERS",
+      "untouched_lasertubecam": 22856
+    },
+    {
+      "id": "GP-05-BATCH",
+      "status": "COUNT_DISTRIBUTION_AND_INTERVAL_SPACING_RECORDED_BOUNDED",
+      "full_gp05": "PARTIAL",
+      "images": 104,
+      "derived_images": 1,
+      "selected_trials": 7,
+      "undos": 7,
+      "empty_selection_confirms": 3,
+      "first_slot_actual_geometry": "OPEN",
+      "report": "docs/graphic-process/native-evidence/GP-05-batch-20261119.md",
+      "next": "GP-05 start-slot behavior: matched auto-start OFF/ON and width; inspect native start/closure or 2D representation, no algorithm prerequisite",
+      "fallback_receipts": 84,
+      "native_capture": "UNVERIFIED inherited previous GP-05; zero new capture attempts/resets",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "cleanup": "OWN_GEOMETRY_START_FRAMING_PARAMS_RESTORED;HISTORY_DIFFERS;USER_INSTANCE_RETAINED",
+      "evidence_qa": {
+        "path": "debug_output/gp05-batch-20261119/BATCH-QA.json",
+        "passed": 949,
+        "failed": 0,
+        "scope": "Offline evidence/document consistency only; no new app input or production test"
+      }
+    },
+    {
+      "id": "GP-05-START-SLOT",
+      "status": "AUTO_START_OFF_ON_AND_WIDTH_RECORDED_BOUNDED",
+      "full_gp05": "PARTIAL",
+      "images": 72,
+      "selected_trials": 6,
+      "undos": 6,
+      "empty_selection_confirms": 2,
+      "first_slot_actual_geometry": "OPEN",
+      "report": "docs/graphic-process/native-evidence/GP-05-start-slot-20261119.md",
+      "next": "GP-05 Interval: matched auto-start OFF/ON and width2 on the same 64mm contour; retain first-slot actual geometry OPEN and all other GP/PC residuals",
+      "fallback_receipts": 59,
+      "after_images": 56,
+      "sent_aftercapture_failures": 2,
+      "pre_input_refusals": 1,
+      "native_capture": "Main inherits UNVERIFIED; one new2D timeout, zero resets; 2D visual UNVERIFIED",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "cleanup": "OWN_GEOMETRY_START_FRAMING_PARAMS_RESTORED;HISTORY_DIFFERS;2D_WINDOW_CLOSED;USER_INSTANCE_RETAINED",
+      "evidence_qa": {
+        "path": "debug_output/gp05-start-slot-20261119/START-SLOT-QA.json",
+        "passed": 451,
+        "failed": 0,
+        "scope": "Offline evidence/document consistency; no production test"
+      }
+    },
+    {
+      "id": "GP-05-INTERVAL-WIDTH2",
+      "status": "INTERVAL_OFF_ON_WIDTH2_RECORDED_BOUNDED",
+      "full_gp05": "PARTIAL",
+      "images": 45,
+      "selected_trials": 4,
+      "undos": 4,
+      "empty_selection_confirms": 1,
+      "first_slot_actual_geometry": "OPEN",
+      "report": "docs/graphic-process/native-evidence/GP-05-interval-width2-20261119.md",
+      "next": "GP-05 Batch Size range: Smaller/Larger/Between and min/max equality around the 64mm trajectory length; proposed, not run. Retain first-slot actual geometry OPEN and all other GP/PC residuals",
+      "fallback_receipts": 34,
+      "after_images": 34,
+      "sent_aftercapture_failures": 0,
+      "pre_input_refusals": 0,
+      "native_capture": "UNVERIFIED inherited; zero new capture attempts/resets",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "cleanup": "OWN_GEOMETRY_START_FRAMING_ACTIVE_PARAMS_RESTORED;HIDDENCOUNT_UNTOUCHED;HISTORY_DIFFERS;USER_INSTANCE_RETAINED",
+      "evidence_qa": {
+        "path": "debug_output/gp05-interval-width2-20261119/INTERVAL-WIDTH2-QA.json",
+        "scope": "Offline evidence/document consistency; no production test",
+        "passed": 344,
+        "failed": 0
+      }
+    },
+    {
+      "id": "GP-05-SIZE-RANGE",
+      "status": "SIZE_RANGE_EQUALITY_RECORDED_BOUNDED",
+      "full_gp05": "PARTIAL",
+      "images": 80,
+      "selected_trials": 12,
+      "applied_trials": 8,
+      "no_op_trials": 4,
+      "undos": 8,
+      "empty_selection_confirms": 1,
+      "first_slot_actual_geometry": "OPEN",
+      "internal_tolerance": "OPEN",
+      "report": "docs/graphic-process/native-evidence/GP-05-size-range-20261119.md",
+      "next": "GP-05 Batch Type selection: Surface hole/Cutoff line OFF/ON with qualified targets; proposed, not run. Pseudo needs a qualified fixture. Retain first-slot actual geometry OPEN and all GP/PC residuals",
+      "fallback_receipts": 56,
+      "after_images": 56,
+      "sent_aftercapture_failures": 0,
+      "pre_input_refusals": 0,
+      "native_capture": "UNVERIFIED inherited; zero new capture attempts/resets",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "cleanup": "OWN_GEOMETRY_START_FRAMING_ACTIVE_PARAMS_RESTORED;HIDDENCOUNT_UNTOUCHED;HISTORY_DIFFERS;USER_INSTANCE_RETAINED",
+      "evidence_qa": {
+        "path": "debug_output/gp05-size-range-20261119/SIZE-RANGE-QA.json",
+        "scope": "Offline evidence/document consistency; no production test"
+      }
+    },
+    {
+      "id": "GP-13-G04-ARC-IN",
+      "status": "LINE_ARC_LEAD_IN_REPEAT_TOGGLE_TWO_UNDOS_RECORDED_BOUNDED",
+      "full_gp13": "PARTIAL",
+      "parameters": "inLine+arc90deg/6mm/r3,outN/A,Selected,Bottom view,hole5",
+      "commands": 2,
+      "command_undos": 2,
+      "own_edits_undone": 5,
+      "observed": "inside20 -> outside23 -> inside28; apparent arc and line change side; free-end marker/label follow; same apparent junction",
+      "viewport_restoration": "20=28;23=29;20=30;zero RGB differences per pair",
+      "images": 46,
+      "successful_fallback_receipts": 42,
+      "recorded_filename_failures": 1,
+      "fresh_log_lines": 12,
+      "comparisons": 21,
+      "zero_diff_comparisons": 12,
+      "report": "docs/graphic-process/native-evidence/GP-13-arc-in-20261120.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP13-ARC-IN-20261120.md",
+      "index_sha256": "76b88cc3c98e26bbeb9c0cba3ac109ad4ec24299abe97b7f92cbb30f0b6b73d7",
+      "native_capture": "prior UNVERIFIED; not retried in G04 or docs continuation",
+      "cleanup": "five own edits undone; entry Lead form values restored; final46 original eight-contour and two end ROIs match entry; gap4 retained; raw viewport/form/coarse ROI differences retained",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "created_or_closed_gui_processes": 0,
+      "qt_capability": "UNCHANGED",
+      "docs_continuation": {
+        "app_inputs_or_captures": 0,
+        "reopened_app_pngs": 9,
+        "reopened_derived_pngs": 1,
+        "reopened_manual_full_pngs": 2,
+        "manual_pages": [
+          35,
+          36
+        ],
+        "qa": "debug_output/gp13-arc-in-20261120/DOCS-COMPLETION-QA.json"
+      },
+      "remaining_gaps": [
+        "Line+arc Lead-out",
+        "mixed in+out",
+        "other angles/radii/targets/scopes",
+        "native geometry/length/radius/3D/flags",
+        "Redo/Clear/cache/disk"
+      ],
+      "next": "GP-13-G05: Line+arc Lead-out only, inN/A/out90deg/6mm/r3/Selected; two commands and per-step Undo; PROPOSED, NOT_RUN",
+      "last_app_input_boundary": "No input after46; next Undo is preexisting Manual microjoint: DO NOT RUN"
+    },
+    {
+      "id": "GP-13-G05-ARC-OUT",
+      "status": "LINE_ARC_LEAD_OUT_REPEAT_TOGGLE_MARKER_RETAINED_TWO_UNDOS_RECORDED_BOUNDED",
+      "full_gp13": "PARTIAL",
+      "parameters": "inN/A,outLine+arc90deg/6mm/r3,Selected,Top view,hole5",
+      "commands": 2,
+      "command_undos": 2,
+      "own_edits_undone": 5,
+      "observed": "inside19 -> outside23 -> inside28; arc+line change side; same apparent junction/marker position/label",
+      "viewport_restoration": "19=28;23=29;19=30;zero RGB differences per pair",
+      "marker_boundary": "Raw markerROI4RGBdiff at connector edge retained; label0diff; position visibly retained",
+      "images": 47,
+      "inherited_images": 33,
+      "continuation_images": 14,
+      "opened_app_pngs_continuation": 31,
+      "successful_fallback_receipts": 42,
+      "failed_fallback_receipts": 0,
+      "native_set_value_count": 2,
+      "continuation_fallback_inputs": 12,
+      "continuation_native_set_value": 1,
+      "fresh_log_lines": 12,
+      "comparisons": 22,
+      "zero_diff_comparisons": 18,
+      "report": "docs/graphic-process/native-evidence/GP-13-arc-out-20261120.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP13-ARC-OUT-20261120.md",
+      "index_sha256": "8619b4ca6d075bab25cb54b742e2ee2597d95d564f47d65b371ba728b5364bba",
+      "native_capture": "prior UNVERIFIED; not retried continuation",
+      "cleanup": "five own edits undone; fullform10=44/originalviewport01=47RGB0diff/gap4 retained; scratch08to43selection229diff retained",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "created_or_closed_gui_processes": 0,
+      "qt_capability": "UNCHANGED",
+      "remaining_gaps": [
+        "mixed in+out",
+        "other angles/radii/targets/scopes",
+        "native geometry/length/radius/3D/flags",
+        "Redo/Clear/cache/disk"
+      ],
+      "next": "GP-13-G06 — Lead-in và Lead-out đồng thời, bothLine+arc90°6mm/r3/Selected; hai commands/từng Undo. PROPOSED, NOT_RUN.",
+      "last_app_input_boundary": "No input after47; next Undo is preexisting Manual microjoint: DO NOT RUN"
+    },
+    {
+      "id": "GP-13-G06-MIXED",
+      "status": "CONCURRENT_LINE_ARC_LEADS_REPEAT_TOGGLE_TWO_UNDOS_RECORDED_BOUNDED",
+      "full_gp13": "PARTIAL",
+      "parameters": "bothLine+arc90deg/6mm/r3,Selected,Bottom view,hole5",
+      "commands": 2,
+      "command_undos": 2,
+      "own_edits_undone": 5,
+      "observed": "both inside20 -> both outside23 -> both inside28; arc+line change side; same apparent junction; marker/label follow Lead-in free end",
+      "viewport_restoration": "20=28;23=29;20=30;zero RGB differences per pair",
+      "images": 47,
+      "opened_app_pngs_live": 47,
+      "reopened_app_pngs_docs_completion": 12,
+      "successful_fallback_receipts": 42,
+      "failed_fallback_receipts": 0,
+      "native_set_value_count": 4,
+      "fresh_log_lines": 12,
+      "comparisons": 19,
+      "zero_diff_comparisons": 14,
+      "report": "docs/graphic-process/native-evidence/GP-13-mixed-20261120.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP13-MIXED-20261120.md",
+      "index_sha256": "adf0221f4a904f05de4367241b3be11d36038f719b8f10f23fbdf63fbea49756",
+      "native_capture": "prior UNVERIFIED; not retried",
+      "cleanup": "five own edits undone; originalviewport01=47RGB0diff/gap4 retained; form values restored; rawform13103diff/scratchviewport12875diff/selection229diff retained",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "created_or_closed_gui_processes": 0,
+      "qt_capability": "UNCHANGED",
+      "remaining_gaps": [
+        "unequal in/out or type",
+        "other angles/radii/targets/scopes",
+        "native geometry/length/radius/3D/flags",
+        "Redo/Clear/cache/disk"
+      ],
+      "docs_completion": {
+        "app_inputs_or_captures": 0,
+        "reopened_app_pngs": 12,
+        "reopened_derived_pngs": 1,
+        "reopened_manual_full_pngs": 2,
+        "qa": "debug_output/gp13-mixed-20261120/DOCS-COMPLETION-QA.json"
+      },
+      "next": "GP-13-G07 — Line Lead-in 45°/6 mm, Lead-out N/A/Selected; hai commands và từng Undo. PROPOSED, NOT_RUN.",
+      "last_app_input_boundary": "No input after47; next Undo is preexisting Manual microjoint: DO NOT RUN"
+    },
+    {
+      "id": "GP-13-G07-ANGLE45",
+      "status": "LINE_LEAD_IN_45_REPEAT_TOGGLE_TWO_UNDOS_RECORDED_BOUNDED",
+      "full_gp13": "PARTIAL",
+      "parameters": "Line-in45deg/6mm,outN/A,Selected,actual logTop view,hole5",
+      "commands": 2,
+      "command_undos": 2,
+      "own_edits_undone": 5,
+      "observed": "inside18 -> outside21 -> inside28; same apparent junction; marker/label follow freeendpoint lower-left -> lower-right in image",
+      "viewport_restoration": "18=28;21=29;18=30;zero RGB differences per pair",
+      "images": 45,
+      "opened_app_pngs_live": 45,
+      "successful_fallback_receipts": 40,
+      "failed_fallback_receipts": 0,
+      "native_set_value_count": 4,
+      "fresh_log_lines": 12,
+      "comparisons": 18,
+      "zero_diff_comparisons": 15,
+      "report": "docs/graphic-process/native-evidence/GP-13-angle45-20261120.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP13-ANGLE45-20261120.md",
+      "index_sha256": "fe1fafa1e76ddf42be0315ae9362338cf9b9173357daf2b8e2722695b39cb1e1",
+      "native_capture": "prior UNVERIFIED; not retried in G07",
+      "cleanup": "five own edits undone; fullform10=42/originalviewport01=45RGB0diff/gap4 retained; all-selection1817RGBdiff retained after cleanup Set lead Undo",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "created_or_closed_gui_processes": 0,
+      "qt_capability": "UNCHANGED",
+      "remaining_gaps": [
+        "45deg Lead-out and arc",
+        "other radii/unequal/targets/scopes",
+        "native geometry/angle/length/3D/flags",
+        "Redo/Clear/cache/disk"
+      ],
+      "next": "GP-13-G08 — Line Lead-out45°/6 mm, Lead-in N/A/Selected; hai commands/từng Undo. PROPOSED, NOT_RUN.",
+      "last_app_input_boundary": "No input after45; next Undo is preexisting Manual microjoint: DO NOT RUN"
+    },
+    {
+      "id": "GP-13-G08-ANGLE45-OUT",
+      "status": "LINE_LEAD_OUT_45_REPEAT_TOGGLE_MARKER_RETAINED_TWO_UNDOS_RECORDED_BOUNDED",
+      "full_gp13": "PARTIAL",
+      "parameters": "inN/A,outLine45deg/6mm,Selected,actual logTop view,hole5",
+      "commands": 2,
+      "command_undos": 2,
+      "own_edits_undone": 5,
+      "observed": "inside19 -> outside24 -> inside31; same apparent junction/root-marker/label position; free endpoint upper-left -> upper-right in image",
+      "viewport_restoration": "19=31;24=32;19=33;zero RGB differences per pair",
+      "images": 48,
+      "opened_app_pngs_live": 48,
+      "successful_fallback_receipts": 42,
+      "refused_before_input_receipts": 1,
+      "native_set_value_count": 4,
+      "fresh_log_lines": 12,
+      "comparisons": 20,
+      "zero_diff_comparisons": 12,
+      "report": "docs/graphic-process/native-evidence/GP-13-angle45-out-20261120.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP13-ANGLE45-OUT-20261120.md",
+      "index_sha256": "28858486b8531f1b9cc4e5ce9891fda6230f21c7370f1a537850a0a9b94099fd",
+      "native_capture": "prior UNVERIFIED; not retried G08",
+      "cleanup": "five own edits undone; originalarray+ends01=48/gap4 retained; controls restored45; rawviewport22005/form21551/selection1817 differences retained",
+      "existing_instance": 23776,
+      "untouched_lasertubecam": 22856,
+      "created_or_closed_gui_processes": 0,
+      "qt_capability": "UNCHANGED",
+      "remaining_gaps": [
+        "45deg arc",
+        "other radii/unequal/targets/scopes",
+        "native geometry/angle/length/3D/flags",
+        "Redo/Clear/cache/disk"
+      ],
+      "next": "GP-13-G09 — Line+arc Lead-in45°/6 mm/r3, Lead-out N/A/Selected; hai commands/từng Undo. PROPOSED, NOT_RUN.",
+      "last_app_input_boundary": "No input after48; next Undo is preexisting Manual microjoint: DO NOT RUN",
+      "docs_completion": {
+        "app_inputs_or_captures": 0,
+        "checks": 383,
+        "failed": 0,
+        "qa": "debug_output/gp13-angle45-out-20261120/DOCS-COMPLETION-QA.json"
+      }
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R56-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R56-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R101-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R101-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R139-R140-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R139-R140-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R147-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R147-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-HIGH-VALUE-R01-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-R01-20261123.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "H1 manual20→6 correction/recheck valid with control retained; invalid-red residualOPEN. H2 positiveDelete placements2→1/source0→1, nextNest recomputes unlocked scratch row2/source0/demand6 fixed; old lockedResults402/600 preserved; separate Undo nextNest→Delete→AutoNestA. H3 independent Arc/Square selected-subset results favor defined selected-first model; exact representative/boundary/remainderOPEN. All15 owned units undone; Nest6000/999, Arc200/.001/X/OFF60/SurfaceON and Square.1/X/OFF60/SurfaceON reopened. Register444:303recorded/91inherited/23OPEN/8BLOCKED/6N/A/13DEFERRED;115baselineIDs retained;17/36 W done. FullGP PARTIAL; Qt UNCHANGED."
+    },
+    {
+      "id": "GP-SURFACE-SORT60-R166-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-SURFACE-SORT60-R166-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-SURFACE-SORT60-R166-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R166-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": []
+    },
+    {
+      "id": "GP-RESIDUAL-R167-20261124",
+      "report": "docs/graphic-process/native-evidence/GP-RESIDUAL-R167-20261124.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-RESIDUAL-R167-20261124.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R167-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": [
+        "GP-05-VALIDATION"
+      ]
+    }
+  ],
+  "master_runs": [
+    {
+      "id": "GP-MASTER-W02-ARC45-MIXED",
+      "date": "2026-11-21",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-W00-W02-20261121.md",
+      "index": "debug_output/gp-master-execution-20261121/W02-INDEX.json",
+      "index_sha256": "9f14006ac69dbf2c6c4c3a84fa16449b3cebf2ed831731e749585309b5bb1207",
+      "status": "RECORDED_BOUNDED",
+      "app_pngs_opened": 78,
+      "qa_pass": 485,
+      "qa_fail": 0,
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-W15-COMPENSATION-20261121",
+      "date": "2026-11-21",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-W15-COMPENSATION-20261121.md",
+      "index": "debug_output/gp-master-w15-20261121/EVIDENCE-INDEX.json",
+      "index_sha256": "e967d88089d981e66232c11441537a19bcc8ddd514d2e90b52b4f4c7b825ed78",
+      "status": "BLOCKED_EVIDENCE",
+      "app_pngs_opened": 124,
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-W16-EXTENDED-20261121",
+      "date": "2026-11-21",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-W16-EXTENDED-20261121.md",
+      "index": "debug_output/gp-master-w16-20261121/EVIDENCE-INDEX.json",
+      "index_sha256": "e618ba1f7b00c262b0f2c31b2967b81100ab4cdf4e2694c1563a877e1b92fb65",
+      "status": "DONE_BOUNDED",
+      "app_pngs_opened": 77,
+      "qt_capability": "UNCHANGED",
+      "exact_boundary": "OPEN GP-04-EXACT-BOUNDARY/W34"
+    },
+    {
+      "id": "GP-MASTER-W20-MOVE-20261121",
+      "date": "2026-11-21",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-W20-MOVE-20261121.md",
+      "index": "debug_output/gp-master-w20-20261121/INDEX.json",
+      "status": "DONE_BOUNDED",
+      "images": 82,
+      "opened_app_pngs_this_resume": 62,
+      "inherited_app_pngs": 20,
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R07-20261121",
+      "date": "2026-11-21",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R07-20261121.md",
+      "status": "RECORDED_BOUNDED",
+      "app_pngs_opened": 98,
+      "positive_history_units": 11,
+      "active_positive_units": 0,
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R08-20261121",
+      "date": "2026-11-21",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R08-20261121.md",
+      "status": "BLOCKED_EVIDENCE",
+      "disk_round_trip": "NOT_OBSERVED",
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R31-R32-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R31-R32-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "current_run_pngs_opened": 20,
+      "inherited_pngs_reopened": 8,
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R39-R40-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R39-R40-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "current_run_pngs_opened": 39,
+      "qt_capability": "UNCHANGED"
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R41-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R41-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Catalog reconciliation; report distinguishes new trials from inherited evidence."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R42-R45-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R42-R45-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Catalog reconciliation; report distinguishes new trials from inherited evidence."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R46-R48-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R46-R48-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Catalog reconciliation; report distinguishes new trials from inherited evidence."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R49-R54-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R49-R54-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Catalog reconciliation; report distinguishes new trials from inherited evidence."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R55-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R55-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Catalog reconciliation; report distinguishes new trials from inherited evidence."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R56-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R56-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Catalog reconciliation; report distinguishes new trials from inherited evidence."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R57-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R57-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Actual report distinguishes live trials, inherited evidence, and recovery boundary."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R58-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R58-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Actual report distinguishes live trials, inherited evidence, and recovery boundary."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R59-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R59-20261122.md",
+      "status": "BLOCKED_EVIDENCE",
+      "qt_capability": "UNCHANGED",
+      "note": "Actual report distinguishes live trials, inherited evidence, and recovery boundary."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R60-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R60-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Native bounded observations; full function/survey remains PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R61-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R61-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Native bounded observations; full function/survey remains PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R62-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R62-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Native bounded observations; full function/survey remains PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R63-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R63-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native lower-bound trials; full survey PARTIAL. R55 eligibility reconciliation uses existing evidence, not rerun."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R64-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R64-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native lower-bound trials; full survey PARTIAL. R55 eligibility reconciliation uses existing evidence, not rerun."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R65-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R65-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native process/order/scope/history slice; full survey PARTIAL; limits in actual report."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R66-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R66-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native process/order/scope/history slice; full survey PARTIAL; limits in actual report."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R67-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R67-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native process/order/scope/history slice; full survey PARTIAL; limits in actual report."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R68-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R68-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native process/order/scope/history slice; full survey PARTIAL; limits in actual report."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R69-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R69-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "R69/R70 inherited; R70 boundary selection qualifier inR71/R73. R71-R73 new actual native cases; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R70-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R70-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "R69/R70 inherited; R70 boundary selection qualifier inR71/R73. R71-R73 new actual native cases; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R71-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R71-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "R69/R70 inherited; R70 boundary selection qualifier inR71/R73. R71-R73 new actual native cases; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R72-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R72-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "R69/R70 inherited; R70 boundary selection qualifier inR71/R73. R71-R73 new actual native cases; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R73-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R73-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "R69/R70 inherited; R70 boundary selection qualifier inR71/R73. R71-R73 new actual native cases; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R74-R75-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R74-R75-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R76-R78-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R76-R78-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R79-R80-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R79-R80-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R81-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R81-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R82-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R82-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R83-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R83-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R84-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R84-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R85-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R85-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R86-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R86-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R87-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R87-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Existing report reconciled into metadata, no new trial claimed."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R88-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R88-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native behavior run in current continuation; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R89-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R89-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native behavior run in current continuation; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R90-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R90-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native behavior run in current continuation; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R91-20261122",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R91-20261122.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native behavior run in current continuation; full survey PARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R126-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R126-R128-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Inherited producing evidence reconciled; selected originals reopened, no replay."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R127-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R126-R128-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Inherited producing evidence reconciled; selected originals reopened, no replay."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R128-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R126-R128-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "Inherited producer plus new selected-two Clear and owned history."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R129-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R129-R130-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "qt_capability": "UNCHANGED",
+      "note": "New native continuation; fullsurveyPARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R130-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R129-R130-20261123.md",
+      "status": "PARTIAL_OUTCOME_HISTORY_OPEN",
+      "qt_capability": "UNCHANGED",
+      "note": "New native continuation; fullsurveyPARTIAL."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R139-R140-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R139-R140-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "Two native contracts and two inherited row reconciliations; no product tests."
+    },
+    {
+      "id": "GP-MASTER-CONTINUOUS-R147-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R147-20261123.md",
+      "status": "RECORDED_BOUNDED",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "Original-marker40mm and four pair-only Max trials; effective metric/equality OPEN; all five owned Flycut units undone."
+    },
+    {
+      "id": "GP-HIGH-VALUE-R01-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-R01-20261123.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "H1 manual20→6 correction/recheck valid with control retained; invalid-red residualOPEN. H2 positiveDelete placements2→1/source0→1, nextNest recomputes unlocked scratch row2/source0/demand6 fixed; old lockedResults402/600 preserved; separate Undo nextNest→Delete→AutoNestA. H3 independent Arc/Square selected-subset results favor defined selected-first model; exact representative/boundary/remainderOPEN. All15 owned units undone; Nest6000/999, Arc200/.001/X/OFF60/SurfaceON and Square.1/X/OFF60/SurfaceON reopened. Register444:303recorded/91inherited/23OPEN/8BLOCKED/6N/A/13DEFERRED;115baselineIDs retained;17/36 W done. FullGP PARTIAL; Qt UNCHANGED."
+    },
+    {
+      "id": "GP-HIGH-VALUE-RESIDUAL-R151-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-HIGH-VALUE-RESIDUAL-R151-20261123.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R151 đo độc lập fixture Arc/Square có bốn hàng cách nhau40/50/55mm. SegmentOFF→một nhóm8;65→4+4;54.5→4+2+2;55→4+4, với membership theo từng hàng và Undo riêng. Kết quả phân biệt reset từ hàng còn lại với fixed bins/adjacent-gap và full-shape envelope đã dự đoán. Điểm đại diện hình học chính xác vẫn OPEN vì mỗi family dùng các lỗ cùng kích thước. H1 native capture vẫn timeout sau hai lần thử và một reset/fresh retry; không tạo lại invalid Lead. H2 đã đóng bounded, không replay.",
+      "raw": "debug_output/gp-high-value-residual-r151-20261123",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R151-RESIDUAL-HANDOFF.md"
+    },
+    {
+      "id": "GP-PRIORITY-R157-R159-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R157-R159-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R159-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R159-RESIDUAL-HANDOFF.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "new_bounded_closures": [
+        "GP-10-ELIGIBILITY",
+        "GP-12-ELIGIBILITY"
+      ],
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R157–R159 close GP-10-ELIGIBILITY and GP-12-ELIGIBILITY bounded: CircleD80/t2/L200 curved Bridge positive, plus curved Square/Arc Flycut positives, each Clear/Undo/producerUndo verified. Round Arc/Square forms omit Surface. New eligible adjacent-face Square6holes gives2groups for both SurfaceON/OFF; corner-spanning OFF throws native Value cannot be null/source. Surface and generic GP08 eligibility remain OPEN. R156 actual Rcorner avoidance retained; Accuracy remains OPEN.",
+      "raw": [
+        "debug_output/gp-priority-r157-20261123",
+        "debug_output/gp-priority-r158-20261123",
+        "debug_output/gp-priority-r159-20261123"
+      ]
+    },
+    {
+      "id": "GP-PRIORITY-R160-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R160-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R160-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R160-RESIDUAL-HANDOFF.md",
+      "status": "COMPLETED_BOUNDED_WITH_RESIDUALS",
+      "new_bounded_closures": [
+        "GP-01-BATCH-ACCURACY"
+      ],
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R160 closes GP-01-BATCH-ACCURACY bounded: native long edges20/20.05mm, Long then Near/avoidancesOFF,0.1 selects left midpoint(-6,70,-40),0.01 selects right(6,70.025,-40), reverse0.1 returns left. Comparator/equality/all-criteria semantics not inferred. Square and Arc native2D-qualified seam-adjacent six-hole arrays both give two groups and the same displayed route at SurfaceON/OFF. Both Surface IDs and generic GP08 eligibility remain OPEN; seam-spanning/partition discriminator still required.",
+      "raw": "debug_output/gp-priority-r160-20261123"
+    },
+    {
+      "id": "GP-PRIORITY-R161-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-PRIORITY-R161-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-PRIORITY-R161-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R161-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": [],
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R161 tests materially different native-qualified membership: continuous planar-R5-planar windows plus flat controls; then a four-face circumferential belt+witness in Y for Square and Arc. R5 ON retains no producer; OFF exposes native null-source exception, not replayed; same-fixture flat controls succeed. Belt ON/OFF both group only the same-face pair and leave other3 holes independent, with the same displayed routes. No new closure; both Surface IDs and generic GP08 eligibility remain OPEN. R160 Accuracy bounded closure retained.",
+      "raw": "debug_output/gp-priority-r161-20261123"
+    },
+    {
+      "id": "GP-SURFACE-DEFINITION-R162-20261123",
+      "report": "docs/graphic-process/native-evidence/GP-SURFACE-DEFINITION-R162-20261123.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-SURFACE-R162-20261123.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R162-RESIDUAL-HANDOFF.md",
+      "status": "SOURCE_DEFINITION_RECORDED_RUNTIME_OPEN",
+      "new_bounded_closures": [],
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R162 source audit finds a bounded OEM definition: manual72 Sort by face prioritizes same-face graphics within length segments to reduce rotations; release1.0.0.39284 explicitly links by-face Flycut results to face sorting. Current resources label Surface and persisted Arc/Square IsFlyByFace flags are confirmed. Native plane-selector menu observed; no per-contour FaceId, selector mapping or current Flycut tooltip binding verified. Source evidence qualifies an order-focused hypothesis, not current-build ON/OFF behavior. No new fixture/producer or bounded behavior closure; three GP08 focus IDs remain OPEN.",
+      "raw": "debug_output/gp-surface-definition-r162-20261123"
+    },
+    {
+      "id": "GP-RESIDUAL-R167-20261124",
+      "report": "docs/graphic-process/native-evidence/GP-RESIDUAL-R167-20261124.md",
+      "checkpoint": "docs/ui-inspire/CHECKPOINT-GP-RESIDUAL-R167-20261124.md",
+      "handoff": "docs/graphic-process/behavior-survey/handoff/R167-RESIDUAL-HANDOFF.md",
+      "status": "ASSESSED_WITH_RESIDUALS",
+      "new_bounded_closures": [
+        "GP-05-VALIDATION"
+      ],
+      "full_survey": "PARTIAL",
+      "qt_capability": "UNCHANGED",
+      "note": "R167 closes GP-05-VALIDATION bounded: width -1 is committed and retained on reopen; native AX records the Index-out-of-range exception; first subsequent Undo logs Move, not Batch set microjoint, above the independently established Move sentinel. Positive2 restored and its own unit undone. Two authorized sole-placement X clicks (including focused-button repeat) leave geometry/accounting unchanged; next Undo logs Auto nest. GP-11-REAPPLY retains only the unavailable empty-Result branch. Check-lead combined-message capture and generated-process metrology gates did not qualify; no invalid-lead or equivalent Flycut replay.",
+      "raw": "debug_output/gp-residual-r167-20261124"
+    }
+  ]
+}

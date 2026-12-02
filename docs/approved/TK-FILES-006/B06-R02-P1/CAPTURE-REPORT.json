@@ -1,0 +1,385 @@
+{
+  "candidate": "docs/drafts/tubekit/B06/R02",
+  "status": "PASS",
+  "steps": 161,
+  "results": [
+    {
+      "name": "state-files-menu",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-files-menu.png"
+    },
+    {
+      "name": "state-save",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-save.png"
+    },
+    {
+      "name": "state-open",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-open.png"
+    },
+    {
+      "name": "state-dirty",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-dirty.png"
+    },
+    {
+      "name": "state-dirty-save",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-dirty-save.png"
+    },
+    {
+      "name": "state-save-invalid",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-save-invalid.png"
+    },
+    {
+      "name": "state-open-retained",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-open-retained.png"
+    },
+    {
+      "name": "state-new-empty",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-new-empty.png"
+    },
+    {
+      "name": "state-export-current",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-current.png"
+    },
+    {
+      "name": "state-export-selected",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-selected.png"
+    },
+    {
+      "name": "state-export-all",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-all.png"
+    },
+    {
+      "name": "state-export-unchecked",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-unchecked.png"
+    },
+    {
+      "name": "state-export-invalid",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-invalid.png"
+    },
+    {
+      "name": "state-export-empty",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-empty.png"
+    },
+    {
+      "name": "state-export-stale",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-stale.png"
+    },
+    {
+      "name": "state-export-preview",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/state-export-preview.png"
+    },
+    {
+      "name": "selected-regression",
+      "status": "PASS",
+      "checks": 5,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/selected-regression.png"
+    },
+    {
+      "name": "scope-read-only",
+      "status": "PASS",
+      "checks": 31,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/scope-read-only.png"
+    },
+    {
+      "name": "dirty-cancel-clears-pending",
+      "status": "PASS",
+      "checks": 26,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/dirty-cancel-clears-pending.png"
+    },
+    {
+      "name": "save-new-open-retained",
+      "status": "PASS",
+      "checks": 24,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/save-new-open-retained.png"
+    },
+    {
+      "name": "dirty-discard-fixture",
+      "status": "PASS",
+      "checks": 12,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/dirty-discard-fixture.png"
+    },
+    {
+      "name": "snapshot-keeps-stale",
+      "status": "PASS",
+      "checks": 18,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/snapshot-keeps-stale.png"
+    },
+    {
+      "name": "invalid-and-unchecked",
+      "status": "PASS",
+      "checks": 21,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/invalid-and-unchecked.png"
+    },
+    {
+      "name": "empty-and-no-current",
+      "status": "PASS",
+      "checks": 14,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/empty-and-no-current.png"
+    },
+    {
+      "name": "open-cancel-does-not-restore",
+      "status": "PASS",
+      "checks": 10,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b06-r02-qa-20261110T070645368Z/open-cancel-does-not-restore.png"
+    }
+  ],
+  "visual_inspection": "ALL_SELECTED_PNGS_OPENED",
+  "source_app_verification": false,
+  "visual_method": "All16 state and9 flow-result PNGs actually opened at native1366×768 using view_image2026-11-10."
+}

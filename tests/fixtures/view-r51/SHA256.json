@@ -1,0 +1,13 @@
+{
+  "revision": "view-r51",
+  "status": "NOT_REPRODUCIBLE_NATIVE_FIXTURE",
+  "sourceCapture": {
+    "path": "debug_output/view-r51-tubekit/workspace.png",
+    "sha256": "DA789A325921D79BA6B2C771F464818C08F89E885C5C4C74F83EE52F38124B2C",
+    "context": "TubeKit PID19852/HWND134390, 1364x726 source frame"
+  },
+  "qtComparison": {
+    "status": "CONTEXT_MISMATCH",
+    "reason": "Native TubeKit geometry/placement fixture is unavailable; Qt uses OCCT/controller data and approved target uses schematic SVG."
+  }
+}

@@ -1,0 +1,766 @@
+{
+    "generatedAt":  "2026-11-14T14:49:37.4413881+07:00",
+    "status":  "T05_GREEN_G4_PARTIAL_OPEN",
+    "scope":  "Plan27 T05 headless raw paths/normals; no Qt/output release",
+    "approvedContract":  {
+                             "path":  "docs/reviews/qt-g4-job/G4-DRAFT.md",
+                             "sha256":  "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+                             "bytes":  16573
+                         },
+    "approvalDecision":  {
+                             "path":  "docs/decisions/2026-11-14-qt-g4-job.md",
+                             "sha256":  "79badcbbe7781bc442bdd6bd5c1e47cafa50f49c88f301c018365d2fd6aa7742",
+                             "bytes":  4559
+                         },
+    "preflight":  "docs/reviews/qt-g4-job/T05-INPUTS.json",
+    "source":  [
+                   {
+                       "path":  "src/toolpath/CamPathProducer.h",
+                       "sha256":  "f84537ef1be02d88233f3e1171d5fd160bfab1d7544b007818bfc9dd7bb9d4b5",
+                       "bytes":  1095
+                   },
+                   {
+                       "path":  "src/toolpath/CamPathBuilder.h",
+                       "sha256":  "a365a925ba90afce1cca6515ae6bcd7e792a3ef3b62bfd6571f7baed84681ba2",
+                       "bytes":  808
+                   },
+                   {
+                       "path":  "src/toolpath/CamPathProducer.cpp",
+                       "sha256":  "d809fd473b061ced280066c111de443ab4356ae1482f8a04c30bb680bbe7750a",
+                       "bytes":  7556
+                   },
+                   {
+                       "path":  "src/toolpath/CamChartPrimitives.cpp",
+                       "sha256":  "0418d8b32ff7c7d3459c26e3a19b4a64f6dbfd4b5e20a72aa9347762f9c10c40",
+                       "bytes":  7963
+                   },
+                   {
+                       "path":  "src/toolpath/CamEdgeProjection.cpp",
+                       "sha256":  "63f7132aed12fa008c6c2e7a65af034ec9bfbe5fcc5c585bb7d37e714933f11d",
+                       "bytes":  6194
+                   },
+                   {
+                       "path":  "src/toolpath/CMakeLists.txt",
+                       "sha256":  "007cd4accf324e7b185a3841248ed85edbec88eb28536acc37c4570c742d3f1a",
+                       "bytes":  473
+                   },
+                   {
+                       "path":  "src/recognition/RecognitionStage.cpp",
+                       "sha256":  "eed3094c5f2e22ff4ff844cb615b5fda602d874271e5f1de1ad006b50393a9bd",
+                       "bytes":  6625
+                   },
+                   {
+                       "path":  "src/geometry/occt/OcctTubeAnalyzer.cpp",
+                       "sha256":  "a49d32f013c18cf2e6e988f2c3a03748667c60b3434c6069736ada7d56d98467",
+                       "bytes":  32705
+                   },
+                   {
+                       "path":  "src/geometry/occt/OcctSourceCurves.cpp",
+                       "sha256":  "43d08a7bf9db63805e9067e8de7bf892411e9cb4956166bc527e648468ae2287",
+                       "bytes":  7105
+                   },
+                   {
+                       "path":  "tests/CMakeLists.txt",
+                       "sha256":  "4e7f79980918f5da62c3273dacdac1ea1a6887d9078799b844bc5b0d4d731962",
+                       "bytes":  11857
+                   },
+                   {
+                       "path":  "tests/g4_producer_fixtures.h",
+                       "sha256":  "4114b15bb9dc8db9919d40299a3589ee4763d971b3816c8582b044aa84c9a0a8",
+                       "bytes":  2369
+                   },
+                   {
+                       "path":  "tests/test_cam_path_producer.cpp",
+                       "sha256":  "56aca4f423485aaade34acb715cdf676337a5a0c2ded18fefcf44e860d5f2926",
+                       "bytes":  10619
+                   },
+                   {
+                       "path":  "tests/test_cam_producer_edges.cpp",
+                       "sha256":  "e133d1dd31c767a754027171d5a3f8624967711656fb88ca1877828d664b0dd8",
+                       "bytes":  8969
+                   },
+                   {
+                       "path":  "tests/test_cam_producer_sources.cpp",
+                       "sha256":  "3c23856b120627d9e22a28e1dbf2dd24f999a3e46f4a56066ee75a1ee9a5c3b5",
+                       "bytes":  5379
+                   }
+               ],
+    "testExecutables":  [
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe",
+                                "sha256":  "73cf23e8c6c5ab888fe560a42916730541ed3a6c1efae698061a40fa6b5534eb",
+                                "bytes":  5183488
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/core_tests.exe",
+                                "sha256":  "865d5f723a3181472cfe40141405df58af10350d4bb0beabdee9c30bb8810823",
+                                "bytes":  6721536
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/geometry_tests.exe",
+                                "sha256":  "96d1aa4311876e78f22e5da22f671947b7a899c27272d125aefaf8de0d2b3eef",
+                                "bytes":  2395136
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/recognition_tests.exe",
+                                "sha256":  "7e821a8214e47e7b5dd35e6996f342eeba6329c8316875a50dbdfb5fef5fcd90",
+                                "bytes":  2247680
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/toolpath_tests.exe",
+                                "sha256":  "a21b4a91124acaa181443adece03f86584ac205dbd89db4ced227993900edf2d",
+                                "bytes":  1712128
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/import_tests.exe",
+                                "sha256":  "24c876dbf70d43797a6864a2223cae402a7482c26033bfc145f8765fcea958bc",
+                                "bytes":  2379776
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/unwrap_tests.exe",
+                                "sha256":  "d9908e72f75e78080bf0be32a5f9be76d958a871c19d05cf3e51e5c27505ebf2",
+                                "bytes":  2263552
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe",
+                                "sha256":  "3a09d9f5244bd9db5f43e5923a85f85ab4169865e57b1c163aaa594d1f74e3bc",
+                                "bytes":  5388800
+                            },
+                            {
+                                "path":  "out/build/windows-cam/bin/Debug/pipeline_tests.exe",
+                                "sha256":  "036a64c9ca11e5c8a3307c9bc231d0776b50d2f99b934cef58de7a017514325b",
+                                "bytes":  2928640
+                            }
+                        ],
+    "preservedExecutables":  [
+                                 {
+                                     "path":  "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+                                     "sha256":  "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+                                     "bytes":  6262272
+                                 },
+                                 {
+                                     "path":  "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+                                     "sha256":  "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+                                     "bytes":  6215168
+                                 }
+                             ],
+    "selectedBaselineManifests":  [
+                                      {
+                                          "path":  "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+                                          "sha256":  "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+                                          "sha256":  "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+                                          "sha256":  "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+                                          "sha256":  "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+                                          "sha256":  "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+                                          "sha256":  "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+                                          "sha256":  "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+                                          "sha256":  "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+                                          "sha256":  "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+                                          "sha256":  "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+                                          "unchanged":  true
+                                      },
+                                      {
+                                          "path":  "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+                                          "sha256":  "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+                                          "unchanged":  true
+                                      }
+                                  ],
+    "productionGuardUnchanged":  [
+                                     {
+                                         "path":  "src/core/job_preview.h",
+                                         "sha256":  "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+                                         "bytes":  1432
+                                     },
+                                     {
+                                         "path":  "src/core/job_preview.cpp",
+                                         "sha256":  "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+                                         "bytes":  2507
+                                     },
+                                     {
+                                         "path":  "src/ui/dialogs/ResultExportDialog.cpp",
+                                         "sha256":  "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd",
+                                         "bytes":  7292
+                                     }
+                                 ],
+    "mutableDocuments":  [
+                             {
+                                 "path":  "docs/reviews/qt-g4-job/T05-NOTES.md",
+                                 "sha256":  "886a364b7323897c888af4425860339b0d5447191217948137159d30392610cd",
+                                 "bytes":  4623
+                             },
+                             {
+                                 "path":  "docs/reviews/qt-g4-job/T05-RESULTS.md",
+                                 "sha256":  "29af53a15fc3a77efe55a463b02f7f614cc4a71363b30ec2ffdb3068bbaeb1a4",
+                                 "bytes":  5946
+                             },
+                             {
+                                 "path":  "docs/plans/qt-cam/27-g4-job-production.md",
+                                 "sha256":  "a6b9b6e04c7ea2675ac911507f1d311f59ac85e68320ecb65296f7b572cbafa3",
+                                 "bytes":  42887
+                             },
+                             {
+                                 "path":  "docs/PROJECT_STATUS.md",
+                                 "sha256":  "3fd93d95b570bdf2cc57fb8e074bc544241c122426730a1b02f5155005ef6a36",
+                                 "bytes":  202315
+                             },
+                             {
+                                 "path":  "docs/QT_CAPABILITY_STATUS.md",
+                                 "sha256":  "4c45a7f9c17f969a5bdf38b88eddddbadb55c42f573f79f9f3d6314f382ac39f",
+                                 "bytes":  25484
+                             },
+                             {
+                                 "path":  "docs/ui-inspire/CURRENT.md",
+                                 "sha256":  "f1d69e1aaaeb27d31ccb494c498a73907ca8960b34df91bdbd11056861c10d28",
+                                 "bytes":  5810
+                             }
+                         ],
+    "observedBuild":  {
+                          "log":  "debug_output/g4-t05-final-build-a02.log",
+                          "occt":  "ON",
+                          "ui":  "ON",
+                          "targets":  [
+                                          "g4_geometry_tests",
+                                          "core_tests",
+                                          "geometry_tests",
+                                          "recognition_tests",
+                                          "toolpath_tests",
+                                          "import_tests",
+                                          "unwrap_tests",
+                                          "persistence_ui_tests",
+                                          "pipeline_tests"
+                                      ],
+                          "exitCode":  0,
+                          "machineMode":  "OFF",
+                          "tree":  "out/build/windows-cam",
+                          "productExecutableBuilt":  false
+                      },
+    "observedTests":  [
+                          {
+                              "target":  "g4_geometry_tests",
+                              "tests":  46,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-g4_geometry_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-g4_geometry_tests-a02.log"
+                          },
+                          {
+                              "target":  "core_tests",
+                              "tests":  271,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-core_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-core_tests-a02.log"
+                          },
+                          {
+                              "target":  "geometry_tests",
+                              "tests":  28,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-geometry_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-geometry_tests-a02.log"
+                          },
+                          {
+                              "target":  "recognition_tests",
+                              "tests":  3,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-recognition_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-recognition_tests-a02.log"
+                          },
+                          {
+                              "target":  "toolpath_tests",
+                              "tests":  7,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-toolpath_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-toolpath_tests-a02.log"
+                          },
+                          {
+                              "target":  "import_tests",
+                              "tests":  9,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-import_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-import_tests-a02.log"
+                          },
+                          {
+                              "target":  "unwrap_tests",
+                              "tests":  6,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-unwrap_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-unwrap_tests-a02.log"
+                          },
+                          {
+                              "target":  "persistence_ui_tests",
+                              "tests":  38,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-persistence_ui_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-persistence_ui_tests-a02.log"
+                          },
+                          {
+                              "target":  "pipeline_tests",
+                              "tests":  3,
+                              "failures":  0,
+                              "errors":  0,
+                              "exitCode":  0,
+                              "receipt":  "debug_output/g4-t05-final-pipeline_tests-a02.json",
+                              "log":  "debug_output/g4-t05-final-pipeline_tests-a02.log"
+                          }
+                      ],
+    "directTestsTotal":  411,
+    "focusedCtest":  {
+                         "overlapsDirect":  true,
+                         "exitCode":  0,
+                         "tests":  28,
+                         "failures":  0,
+                         "regex":  "^CamProducer\\.",
+                         "log":  "debug_output/g4-t05-final-ctest-a01.log"
+                     },
+    "tdd":  {
+                "additionalCoverage":  "actual Square/Rectangle Open and 3-profile transformed/tiled DXF pass; wrong layer2 fixture corrected to existing Engrave layer8",
+                "resume":  "5/24 fail",
+                "bootstrap":  "missing header compile RED",
+                "initialImplementation":  "4/20 fail",
+                "finalProducer":  "28/28 pass",
+                "stub":  "16/20 fail, 4 existing rejection cases pass",
+                "seamReview":  "reproduced periodic trim false-hole RED; fixed without relaxing source extraction completeness; raw exactly2 openings+2 ends and legacy pipeline3 pass",
+                "firstGreen":  "24/24 pass"
+            },
+    "receipts":  [
+                     {
+                         "path":  "debug_output/g4-t05-behavior-red-a01.json",
+                         "sha256":  "71acdff529d5a74c8acea988de575146ac0d787206aa58f421531e87c0db22d9",
+                         "bytes":  13401
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-behavior-red-a01.log",
+                         "sha256":  "654ea92ea524fe499a6cc771e57a9effa12f85308aeea3fa09484450eea6c2ea",
+                         "bytes":  13702
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-bootstrap-red-a01.log",
+                         "sha256":  "9a02dc1bdfd709d9f152ce01f3b9cd025c08dcfb7deaf5a9f3092ddfd54f8d65",
+                         "bytes":  6964
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-coverage-a01.json",
+                         "sha256":  "3d85866f553c009065855115f0a7d59b1136bcd452debdb07a174b101ffd5ee0",
+                         "bytes":  12410
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-coverage-a01.log",
+                         "sha256":  "bbfa071dfd6c5b2b983b51bb73916e88e30b7f996365cdd00dfa6928abcc6868",
+                         "bytes":  9796
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-coverage-build-a01.log",
+                         "sha256":  "e569a05ee6a5caf97d9bf5a1d9e79fd7d83a622655317dacb5c9127d2775e4fe",
+                         "bytes":  7028
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-build-a01.log",
+                         "sha256":  "3e20ae3c08bdf917e7d5dd78a9d4b26322cd5ef7d65f995e08ccb59075623440",
+                         "bytes":  25296
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-build-a02.log",
+                         "sha256":  "ce310b26dd4e93133fe7fae018006aaa62ae4a6178339dea414ab6c1bf0fc98a",
+                         "bytes":  25662
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-core_tests-a01.json",
+                         "sha256":  "5c64b277944b6ec527ef5e876de41e596f475e065e0747f3af86078b94d1d6aa",
+                         "bytes":  116648
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-core_tests-a01.log",
+                         "sha256":  "0a790ba714a4826da4c243c388f6a04a9549506189b915f0b4eb56af6d814794",
+                         "bytes":  75342
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-core_tests-a02.json",
+                         "sha256":  "42d5be3ac1d49ad5a07d922457cd841b662b94e32cc7110f0d2109e50ab67892",
+                         "bytes":  116598
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-core_tests-a02.log",
+                         "sha256":  "641ce4de65e425bf38127c9c720a7d3263a7b967896875324d575ee901e81513",
+                         "bytes":  75348
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-ctest-a01.log",
+                         "sha256":  "3caf3cf0468d47cea4d1d61c6d6470374491466b9692925e184494945ec6bb3b",
+                         "bytes":  11478
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-g4_geometry_tests-a01.json",
+                         "sha256":  "fd45e9d634ce16770cf12ed4ea1bc8fbf6ce5614c19fbb8b942ddfba6c9d5a13",
+                         "bytes":  19422
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-g4_geometry_tests-a01.log",
+                         "sha256":  "96e15a0fdcc847ceb825aa953f70d4418325b559158146ab8eee2f5c3c81aca0",
+                         "bytes":  13502
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-g4_geometry_tests-a02.json",
+                         "sha256":  "2d66391e4ee093df62c85d967c92387f7e79e25de4780fb57b0b60f225093f2a",
+                         "bytes":  19835
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-g4_geometry_tests-a02.log",
+                         "sha256":  "d8319b61832ac347775e3e9cd17745529218085312048e78ed5f5b6c1ba6167a",
+                         "bytes":  13816
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-geometry_tests-a01.json",
+                         "sha256":  "e1f701fcc31f0ec093d578f63ba08067aba66e228fad2e7e25bbb5dc6ce27c7e",
+                         "bytes":  12018
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-geometry_tests-a01.log",
+                         "sha256":  "53619227e31fd196b62753e4ca22580b10363d48c07639efba2f3e6e9af4a17c",
+                         "bytes":  7108
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-geometry_tests-a02.json",
+                         "sha256":  "85dfe5328a56ea3815226948116bcdb10524abd1382491dee46c5fd3a9a68980",
+                         "bytes":  12017
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-geometry_tests-a02.log",
+                         "sha256":  "e7279066cd09e29748bfc3abd853bb069555a9850132afef4a78b6de1fadd0f2",
+                         "bytes":  7108
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-import_tests-a01.json",
+                         "sha256":  "d44accdff908efa8666db040e51f82e5762fa071a3e440b6b2f31259e18d3e66",
+                         "bytes":  4389
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-import_tests-a01.log",
+                         "sha256":  "a80e701b4888efddb4be88f299524b40ddf87573920257d2dbd79184c52034a5",
+                         "bytes":  3208
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-import_tests-a02.json",
+                         "sha256":  "c42233b8b5f5fe74cf06c9215b11281031b6239a355b123a7142dffcd064e619",
+                         "bytes":  4394
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-import_tests-a02.log",
+                         "sha256":  "a85eea5897a7107a7d8bb465427c78f7a9d84b30f0424ffa6e7897135b563d1b",
+                         "bytes":  3208
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-persistence_ui_tests-a01.json",
+                         "sha256":  "7cbb9273e8e7d9f42ebf041aaeb563490dcd1f183a495fdd58f6bd0dfd4a3d63",
+                         "bytes":  18933
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-persistence_ui_tests-a01.log",
+                         "sha256":  "23f2d2093ba2599b7e31ff684814864d183b51633ae051b1ffafbda17b5fe4fe",
+                         "bytes":  22346
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-persistence_ui_tests-a02.json",
+                         "sha256":  "910cb08f2652cd5e195020d30fcf25f27934c6fd064a3f2e4d39cc29d4a17a35",
+                         "bytes":  18930
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-persistence_ui_tests-a02.log",
+                         "sha256":  "a42c364a1109bc02c17055476d192314623f3cab1c8a4c1bab68f78f05cea989",
+                         "bytes":  22338
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-pipeline_tests-a01.json",
+                         "sha256":  "896080ac4da4c0295a4a01ea5b3d326a6cdff5999249a9ba3345876132c185ab",
+                         "bytes":  2423
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-pipeline_tests-a01.log",
+                         "sha256":  "a74a27b6f9560409b4b94f48211f4e412831ec4c7b6c6fa17fc47a63c43ba067",
+                         "bytes":  2838
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-pipeline_tests-a02.json",
+                         "sha256":  "82c17b30b43acfb3c3fcfbf393744dc6f186db9dc174292a3fbe4b17b55f578b",
+                         "bytes":  1562
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-pipeline_tests-a02.log",
+                         "sha256":  "17a8eaa08f16632e781d6091c553bbd6b3f593b834eddf992921eea243fe0406",
+                         "bytes":  1504
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-recognition_tests-a01.json",
+                         "sha256":  "77176217c4c8058c6005e6c18a86b522a07bd3ccef34f383797bc67fb5e4afea",
+                         "bytes":  2045
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-recognition_tests-a01.log",
+                         "sha256":  "5c30b519190e864d715b845f88f25ec8d0ce19e02973da7ec30a9beb4513eb10",
+                         "bytes":  2036
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-recognition_tests-a02.json",
+                         "sha256":  "f672c0301c04fa992ce3b85a6126e9436f98cbda7aa85fef8af76a7bff0c0210",
+                         "bytes":  2045
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-recognition_tests-a02.log",
+                         "sha256":  "5c30b519190e864d715b845f88f25ec8d0ce19e02973da7ec30a9beb4513eb10",
+                         "bytes":  2036
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-toolpath_tests-a01.json",
+                         "sha256":  "6b48f8dfcf2d9f897749d2b7b2ccbf39702c26ab51b2c4d0d8e1e9b9482c9e56",
+                         "bytes":  3577
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-toolpath_tests-a01.log",
+                         "sha256":  "3d2cb1afa4ee5b5dacf4671e0aaf15717eee1d020f7dfe27805dc57e345d401a",
+                         "bytes":  2868
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-toolpath_tests-a02.json",
+                         "sha256":  "cd2b90152d44330010f33b87231cd4cbf3c8b7bd9e059955ecdc0fb8213951ac",
+                         "bytes":  3581
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-toolpath_tests-a02.log",
+                         "sha256":  "d23d88171e968154cde657a16341dbaf1aa67d816951e7951e87b06710102db5",
+                         "bytes":  2868
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-unwrap_tests-a01.json",
+                         "sha256":  "1378f353935d64e136484a7fb956fdbf516016b683c5e8d29fcfcd6ffe3c0845",
+                         "bytes":  2896
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-unwrap_tests-a01.log",
+                         "sha256":  "28dbd8739669cec4da906bf2b19ab2105105040f46c5ba31b668585f693b3658",
+                         "bytes":  2208
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-unwrap_tests-a02.json",
+                         "sha256":  "94606d2bc0b53f41813d5b557501142a2cc73122b1d60c84265dcc6ccdf67375",
+                         "bytes":  2896
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-final-unwrap_tests-a02.log",
+                         "sha256":  "28dbd8739669cec4da906bf2b19ab2105105040f46c5ba31b668585f693b3658",
+                         "bytes":  2208
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-first-green-a01.json",
+                         "sha256":  "c2cc9a0f8f3200ecddc18fe32aeef4de791a5b26f9b4ddffc3ee55aa6de8e652",
+                         "bytes":  10360
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-first-green-a01.log",
+                         "sha256":  "248ee426333bf86a287e75c6ea7a6986fac00a1029d2dd08bf8161d306ab8d47",
+                         "bytes":  7358
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-first-implementation-a01.json",
+                         "sha256":  "a8630443b897e29d451722d4de5e7b7cc073d2233f1de4eadac566cd78057deb",
+                         "bytes":  9914
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-first-implementation-a01.log",
+                         "sha256":  "9a426ac4258ae9af848311e6266aab17d04a2e6f76d3ecc211e6d1e8fb6488c6",
+                         "bytes":  8166
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-implementation-build-a01.log",
+                         "sha256":  "995e6d2ad861e64b197c046d1a718f680072bcd70157108fa55f00112b5880c0",
+                         "bytes":  7196
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-resume-red-a01.json",
+                         "sha256":  "33916916e2edfc7548aa3f85412b6e54674415d8dd5c0d6c6f30764b330282e2",
+                         "bytes":  11998
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-resume-red-a01.log",
+                         "sha256":  "e6592617f6a6997af3724aa0a6fb7c2776e6769476bbaeddd9c4f4ebeaa06195",
+                         "bytes":  10180
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-review-red-build-a01.log",
+                         "sha256":  "539241d13c69a1ad6edf35dcae7c128e1dc9c0e6541d7a575823bd0c040433e5",
+                         "bytes":  5330
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-count-a01.log",
+                         "sha256":  "6c3e08c4e128f2d539f562e22ffade1277a1fafb86f788f239ece53e69b052c4",
+                         "bytes":  2186
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-count-build-a01.log",
+                         "sha256":  "0a9e4f0da1c19a615d84ebfaecd7b8cbd503bca3fbf8bcb8ee86d48d73cdfd26",
+                         "bytes":  5212
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-diagnostic-a01.log",
+                         "sha256":  "c562efa76bbfd0511667e37218948967247f856917f5e6522ba59fdd6a79ad14",
+                         "bytes":  2102
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-diagnostic-build-a01.log",
+                         "sha256":  "612595f081d1a4d73de7ba588a892e2baefe9c8a782565dbb44c20469625e553",
+                         "bytes":  5226
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-fix-build-a01.log",
+                         "sha256":  "05d7dbb9aec3c8b1944467b74cdb8de90cb339fa3ec4c50cb140a0c6c88e7ef6",
+                         "bytes":  9532
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-green-a01.json",
+                         "sha256":  "ecd78851b868b5889d939f8faf545e3ee50be926858160659cd2e4d2131ed7bb",
+                         "bytes":  834
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-green-a01.log",
+                         "sha256":  "0dfb01b48216463ad9fb0b1f9ef26f44fbb82bbddab7e14d120a4d3a5392e30a",
+                         "bytes":  1130
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-pipeline-green-a01.json",
+                         "sha256":  "d5290380be722c2241196e8ea8e53eea11027a5521eb0e508d671240e6091981",
+                         "bytes":  1562
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-pipeline-green-a01.log",
+                         "sha256":  "930cadd2f5c9aec93d0451afab06c5723c78fed2263071eb5662bf2c34815566",
+                         "bytes":  1504
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-red-a01.json",
+                         "sha256":  "8d6aa83df6e5c47f9022c15fe65f42cf7c7fe8a9c011d74d393f40585b6e64ab",
+                         "bytes":  1179
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-red-a01.log",
+                         "sha256":  "06358e6e5277d017020e3721f6d12fb2b6eadebd88e1540282cfe31ff2921b10",
+                         "bytes":  1834
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-seam-red-build-a01.log",
+                         "sha256":  "612595f081d1a4d73de7ba588a892e2baefe9c8a782565dbb44c20469625e553",
+                         "bytes":  5226
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-source-budget-a01.json",
+                         "sha256":  "8f86fdc190da973858d5ddb5d071aa9b50eced54abd9e20675564fc17d866360",
+                         "bytes":  1608
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-source-budget-a01.log",
+                         "sha256":  "c8382faed6cb2bcd84a71bd9817348c186d9e8826a69fba537fe08c418668022",
+                         "bytes":  1562
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-source-budget-build-a01.log",
+                         "sha256":  "1d892f0492eb4b32e7898c7ce7b60049249d480e47b296769cd2a2d77e4bef59",
+                         "bytes":  5212
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-stub-build-a01.log",
+                         "sha256":  "e2213a00c950e0b2ec3311768d34961bffb0c7251ced6969b677a6fb69f31db7",
+                         "bytes":  7718
+                     },
+                     {
+                         "path":  "debug_output/g4-t05-validation-build-a01.log",
+                         "sha256":  "312b9dbc33cac048d1d2dd67a649d61d11423f52380ea135825c4fdc9cfd3150",
+                         "bytes":  5304
+                     }
+                 ],
+    "inlineReview":  {
+                         "independentReviewer":  false,
+                         "findingsFixed":  [
+                                               "source-plus-projection approximation budget",
+                                               "axis degeneracy on tiny Round",
+                                               "missing qualified missing-path error",
+                                               "periodic seam trim falsely recognized as extra hole"
+                                           ],
+                         "report":  "docs/reviews/qt-g4-job/T05-RESULTS.md"
+                     },
+    "processLifecycle":  {
+                             "userTubeKit":  "untouched; no launch/input/close",
+                             "createdShownGuiProcesses":  [
+
+                                                          ],
+                             "finalMatchingProcesses":  [
+
+                                                        ],
+                             "pendingBuildTestOrInput":  [
+
+                                                         ],
+                             "testProcesses":  "all direct and focused CTest processes returned exit0"
+                         },
+    "disk":  {
+                 "cleanup":  false,
+                 "finalFreeBytes":  1048711168,
+                 "preflightFreeBytes":  1141190656,
+                 "newTree":  false
+             },
+    "notClaimed":  [
+                       "T06 Craft producer",
+                       "T07 immutable operations",
+                       "T08 result consumer",
+                       "T09-T10 job codec/output",
+                       "T11-T12 Qt/final-binary acceptance",
+                       "R44/full-product/whole-CTest run",
+                       "native/visual/hardware acceptance"
+                   ],
+    "nextTask":  "T02 Craft source semantics preparation before T06 accepted Craft producer"
+}

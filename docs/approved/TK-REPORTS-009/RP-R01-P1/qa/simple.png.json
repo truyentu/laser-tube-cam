@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/reports-v1/R01/prototype.html?fixture=native&report=simple",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "assertText",
+      "selector": "#rp-preview",
+      "text": "Part info:",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-preview",
+      "text": "Tube info:",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-preview",
+      "text": "Nest list:",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#rp-save-template:disabled",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\50637f74-0608-43ab-8f7d-4d8ffe69c02b",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\reports-v1-20261113\\qa-a03\\simple.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

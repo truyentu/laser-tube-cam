@@ -1,373 +1,140 @@
 #include "OcctSurfaceMapper.h"
+#include <core/cam_surface.h>
 #include <core/tolerances.h>
-#include <cmath>
 #include <algorithm>
-
-#ifndef M_PI
-#define M_PI 3.14159265358979323846
-#endif
+#include <array>
+#include <cmath>
+#include <limits>
+#include <numbers>
+#include <stdexcept>
 
 namespace ltc {
-
-void OcctSurfaceMapper::setTubeProfile(const TubeProfile& profile) {
-    profile_ = profile;
-    if (profile_.isRectangular()) {
-        precomputeRectArcs();
+namespace {
+double wrapped(double s,double perimeter) {
+    double u=std::fmod(s,perimeter);return u<0?u+perimeter:u;
+}
+CamProfile surfaceProfile(const TubeProfile &profile,double seam) {
+    auto p=camProfileFor(profile,seam*180/std::numbers::pi);
+    // Mapping also serves detached cross-sections without thickness metadata;
+    // this placeholder is used only to evaluate a surface, never recognition.
+    if(p.wallMm<=0)p.wallMm=(profile.isRound()?2*profile.outerRadius:std::min(profile.width,profile.height))/4;
+    if(p.lengthMm<=0)p.lengthMm=1;
+    return p;
+}
+struct OpenProjection {double s=0,distance=std::numeric_limits<double>::infinity();CamFace face=CamFace::Left;};
+OpenProjection projectOpen(const CamProfile &p,const Vec3 &point) {
+    OpenProjection best;
+    for(auto face:{CamFace::Left,CamFace::Right,CamFace::Top,CamFace::Bottom,CamFace::Web}) {
+        const auto interval=camOpenFaceInterval(p,face);if(!interval)continue;
+        const double w=p.widthMm,h=p.heightMm;
+        double s=0;
+        if(camIsAngleLike(p.kind))s=face==CamFace::Left?h/2-point.y:h+point.z+w/2;
+        else if(camIsChannelLike(p.kind))s=face==CamFace::Left?point.y+h/2:
+            face==CamFace::Top?h+point.z+w/2:h+w+h/2-point.y;
+        else if(p.kind==CamProfileKind::FlatSteel)s=point.z+w/2;
+        else if(p.kind==CamProfileKind::TSteel)s=face==CamFace::Top?point.z+w/2:w+point.y+h/2;
+        else s=face==CamFace::Top?point.z+w/2:face==CamFace::Bottom?w+w/2-point.z:
+            2*w+point.y+(h-2*p.wallMm)/2;
+        s=std::clamp(s,interval->first,interval->second);
+        const auto value=evaluateCamStockSurface(p,{point.x,s},face);
+        if(value.isErr())continue;
+        const double distance=(value.value().position-point).lengthSq();
+        if(distance<best.distance)best={s,distance,face};
     }
+    return best;
 }
-
-void OcctSurfaceMapper::setSeamAngle(double angleDeg) {
-    seamAngleRad_ = angleDeg * M_PI / 180.0;
 }
-
-Vec2 OcctSurfaceMapper::to2D(const Vec3& point3D) const {
-    if (profile_.isRound()) return cylinderTo2D(point3D);
-    return rectTo2D(point3D);
-}
-
-Vec3 OcctSurfaceMapper::to3D(const Vec2& point2D) const {
-    if (profile_.isRound()) return cylinderTo3D(point2D);
-    return rectTo3D(point2D);
-}
-
-Vec3 OcctSurfaceMapper::surfaceNormal(const Vec3& point3D) const {
-    if (profile_.isRound()) {
-        Vec3 radial{0.0, point3D.y, point3D.z};
-        double len = radial.length();
-        return (len > 1e-15) ? radial / len : Vec3{0, 1, 0};
+void OcctSurfaceMapper::setTubeProfile(const TubeProfile &profile) {profile_=profile;}
+void OcctSurfaceMapper::setSeamAngle(double angleDeg) {seamAngleRad_=angleDeg*std::numbers::pi/180;}
+Vec2 OcctSurfaceMapper::to2D(const Vec3 &point) const {
+    if(profile_.isOpenProfile()) {
+        const auto p=surfaceProfile(profile_,seamAngleRad_);auto best=projectOpen(p,point);
+        if(!std::isfinite(best.distance))throw std::invalid_argument("No matching open steel face");
+        // Preserve the incident side of disjoint chart endpoints in the legacy
+        // scalar API. Explicit-face evaluation below is exact at the endpoint.
+        if(p.kind==CamProfileKind::HBeam && ((best.face==CamFace::Bottom && best.s==p.widthMm) ||
+            (best.face==CamFace::Web && best.s==2*p.widthMm)))best.s=std::nextafter(best.s,INFINITY);
+        if(p.kind==CamProfileKind::TSteel && best.face==CamFace::Web && best.s==p.widthMm)
+            best.s=std::nextafter(best.s,INFINITY);
+        return {point.x,best.s};
     }
-    // Rect: determine face from YZ position
-    double hw = halfW_;
-    double hh = halfH_;
-    double ay = std::abs(point3D.y);
-    double az = std::abs(point3D.z);
-
-    if (az <= hh && ay >= az) {
-        return (point3D.y > 0) ? Vec3{0, 1, 0} : Vec3{0, -1, 0};
+    if(profile_.isRound())return {point.x,wrapped(std::atan2(point.z,point.y)-seamAngleRad_,2*std::numbers::pi)*profile_.outerRadius};
+    const double w=profile_.width/2,h=profile_.height/2,perimeter=profile_.perimeter();
+    if(profile_.type==ProfileType::Ellipse) {
+        const double theta=wrapped(std::atan2(point.z/w,point.y/h),2*std::numbers::pi);
+        return {point.x,camEllipseArcLength(w,h,theta)};
     }
-    return (point3D.z > 0) ? Vec3{0, 0, 1} : Vec3{0, 0, -1};
-}
-
-std::vector<Vec2> OcctSurfaceMapper::batchTo2D(const std::vector<Vec3>& points) const {
-    std::vector<Vec2> result;
-    result.reserve(points.size());
-    for (const auto& p : points) result.push_back(to2D(p));
-    return result;
-}
-
-std::vector<Vec3> OcctSurfaceMapper::batchTo3D(const std::vector<Vec2>& points) const {
-    std::vector<Vec3> result;
-    result.reserve(points.size());
-    for (const auto& p : points) result.push_back(to3D(p));
-    return result;
-}
-
-double OcctSurfaceMapper::perimeter() const { return profile_.perimeter(); }
-double OcctSurfaceMapper::tubeLength() const { return profile_.length; }
-
-// --- Cylinder mapping ---
-// Coordinate convention: tube axis = X, cross-section in YZ plane
-// Angle measured from +Y axis toward +Z (right-hand around X)
-// Seam at seamAngleRad_
-
-Vec2 OcctSurfaceMapper::cylinderTo2D(const Vec3& p) const {
-    double R = profile_.outerRadius;
-    double angle = std::atan2(p.z, p.y);
-    angle -= seamAngleRad_;
-    while (angle < 0) angle += 2.0 * M_PI;
-    while (angle >= 2.0 * M_PI) angle -= 2.0 * M_PI;
-
-    return {p.x, angle * R};
-}
-
-Vec3 OcctSurfaceMapper::cylinderTo3D(const Vec2& p) const {
-    double R = profile_.outerRadius;
-    double angle = p.y / R + seamAngleRad_;
-
-    return {p.x, R * std::cos(angle), R * std::sin(angle)};
-}
-
-// --- Rectangular tube mapping ---
-// Cross-section layout (seam at bottom-left corner when seamAngle=0):
-// Unwrap order: bottom → right → top → left (with corners if cornerRadius > 0)
-// Y-axis in 2D = arc length around perimeter starting from seam
-
-void OcctSurfaceMapper::precomputeRectArcs() {
-    halfW_ = profile_.width / 2.0;
-    halfH_ = profile_.height / 2.0;
-    double r = profile_.cornerRadius;
-
-    segments_.clear();
-
-    if (r <= 0.0) {
-        // No corners: 4 flat faces
-        double w = profile_.width;
-        double h = profile_.height;
-        double arc = 0.0;
-
-        // Bottom: y=-halfH, z from -halfW to +halfW
-        segments_.push_back({arc, arc + w, false, 0});
-        arc += w;
-        // Right: z=+halfW, y from -halfH to +halfH
-        segments_.push_back({arc, arc + h, false, 1});
-        arc += h;
-        // Top: y=+halfH, z from +halfW to -halfW
-        segments_.push_back({arc, arc + w, false, 2});
-        arc += w;
-        // Left: z=-halfW, y from +halfH to -halfH
-        segments_.push_back({arc, arc + h, false, 3});
-    } else {
-        // With corners: 4 flat faces + 4 quarter-circle corners
-        double flatW = profile_.width - 2.0 * r;
-        double flatH = profile_.height - 2.0 * r;
-        double cornerArc = M_PI * r / 2.0;
-        double arc = 0.0;
-
-        // Bottom flat
-        segments_.push_back({arc, arc + flatW, false, 0});
-        arc += flatW;
-        // Bottom-right corner
-        segments_.push_back({arc, arc + cornerArc, true, 0});
-        arc += cornerArc;
-        // Right flat
-        segments_.push_back({arc, arc + flatH, false, 1});
-        arc += flatH;
-        // Top-right corner
-        segments_.push_back({arc, arc + cornerArc, true, 1});
-        arc += cornerArc;
-        // Top flat
-        segments_.push_back({arc, arc + flatW, false, 2});
-        arc += flatW;
-        // Top-left corner
-        segments_.push_back({arc, arc + cornerArc, true, 2});
-        arc += cornerArc;
-        // Left flat
-        segments_.push_back({arc, arc + flatH, false, 3});
-        arc += flatH;
-        // Bottom-left corner
-        segments_.push_back({arc, arc + cornerArc, true, 3});
+    const double r=profile_.type==ProfileType::Stadium?h:profile_.cornerRadius;
+    const double fw=2*(w-r),fh=2*(h-r),q=r*std::numbers::pi/2;
+    std::array<double,8> candidates{};
+    candidates[0]=std::clamp(point.z+w-r,0.,fw);
+    candidates[2]=fw+q+std::clamp(point.y+h-r,0.,fh);
+    candidates[4]=fw+fh+2*q+std::clamp(w-r-point.z,0.,fw);
+    candidates[6]=2*fw+fh+3*q+std::clamp(h-r-point.y,0.,fh);
+    const auto arc=[&](double v,double u){return r*std::clamp(std::atan2(v,u),0.,std::numbers::pi/2);};
+    candidates[1]=fw+arc(point.z-(w-r),-h+r-point.y);
+    candidates[3]=fw+fh+q+arc(point.y-(h-r),point.z-(w-r));
+    candidates[5]=2*fw+fh+2*q+arc(-(point.z+w-r),point.y-(h-r));
+    candidates[7]=2*fw+2*fh+3*q+arc(-(point.y+h-r),-(point.z+w-r));
+    double best=std::numeric_limits<double>::infinity(),s=0;
+    for(std::size_t i=0;i<candidates.size();++i) {
+        if(r==0 && i%2)continue;
+        const auto xyz=to3D({point.x,candidates[i]});const double distance=(xyz-point).lengthSq();
+        if(distance<best){best=distance;s=candidates[i];}
     }
+    return {point.x,wrapped(s,perimeter)};
 }
-
-Vec2 OcctSurfaceMapper::rectTo2D(const Vec3& p) const {
-    double hw = halfW_;
-    double hh = halfH_;
-    double r = profile_.cornerRadius;
-    double perim = profile_.perimeter();
-
-    double arcY = 0.0;
-
-    if (r <= 0.0) {
-        // No corners — classify by which face the point is on
-        double py = p.y;
-        double pz = p.z;
-
-        // Determine dominant face by proximity
-        double distBottom = std::abs(py - (-hh));
-        double distRight  = std::abs(pz - hw);
-        double distTop    = std::abs(py - hh);
-        double distLeft   = std::abs(pz - (-hw));
-
-        double minDist = std::min({distBottom, distRight, distTop, distLeft});
-
-        if (minDist == distBottom) {
-            // Bottom face: z goes from -hw to +hw
-            double t = (pz + hw) / profile_.width;
-            arcY = t * profile_.width;
-        } else if (minDist == distRight) {
-            // Right face: y goes from -hh to +hh
-            double t = (py + hh) / profile_.height;
-            arcY = profile_.width + t * profile_.height;
-        } else if (minDist == distTop) {
-            // Top face: z goes from +hw to -hw (reversed)
-            double t = (hw - pz) / profile_.width;
-            arcY = profile_.width + profile_.height + t * profile_.width;
-        } else {
-            // Left face: y goes from +hh to -hh (reversed)
-            double t = (hh - py) / profile_.height;
-            arcY = 2.0 * profile_.width + profile_.height + t * profile_.height;
-        }
-    } else {
-        // With corners — determine which segment
-        double py = p.y;
-        double pz = p.z;
-        double flatW = profile_.width - 2.0 * r;
-        double flatH = profile_.height - 2.0 * r;
-        double innerHW = hw - r;
-        double innerHH = hh - r;
-
-        // Check corners first (point in corner region if both |y|-innerHH > 0 and |z|-innerHW > 0)
-        bool inCornerY = std::abs(py) > innerHH;
-        bool inCornerZ = std::abs(pz) > innerHW;
-
-        if (inCornerY && inCornerZ) {
-            // Corner region — find which corner
-            double cy = (py > 0) ? innerHH : -innerHH;
-            double cz = (pz > 0) ? innerHW : -innerHW;
-            double angle = std::atan2(py - cy, pz - cz);
-
-            int cornerIdx;
-            double baseArc;
-            if (py < 0 && pz > 0) { cornerIdx = 0; baseArc = flatW; }
-            else if (py > 0 && pz > 0) { cornerIdx = 1; baseArc = flatW + M_PI * r / 2.0 + flatH; }
-            else if (py > 0 && pz < 0) { cornerIdx = 2; baseArc = flatW + M_PI * r + flatH + flatW; }
-            else { cornerIdx = 3; baseArc = flatW + 1.5 * M_PI * r + 2.0 * flatH + flatW; }
-
-            // Normalize angle within corner
-            double cornerAngle;
-            switch (cornerIdx) {
-                case 0: cornerAngle = std::atan2(-(py - (-innerHH)), pz - innerHW); break;
-                case 1: cornerAngle = std::atan2(pz - innerHW, py - innerHH); break;
-                case 2: cornerAngle = std::atan2(py - innerHH, -(pz - (-innerHW))); break;
-                default: cornerAngle = std::atan2(-(pz - (-innerHW)), -(py - (-innerHH))); break;
-            }
-            if (cornerAngle < 0) cornerAngle += 2.0 * M_PI;
-            cornerAngle = std::clamp(cornerAngle, 0.0, M_PI / 2.0);
-
-            arcY = baseArc + cornerAngle * r;
-        } else {
-            // Flat face
-            double distBottom = std::abs(py - (-hh));
-            double distRight  = std::abs(pz - hw);
-            double distTop    = std::abs(py - hh);
-            double distLeft   = std::abs(pz - (-hw));
-            double minDist = std::min({distBottom, distRight, distTop, distLeft});
-
-            double cornerArc = M_PI * r / 2.0;
-
-            if (minDist == distBottom) {
-                double t = (pz + innerHW) / flatW;
-                arcY = std::clamp(t, 0.0, 1.0) * flatW;
-            } else if (minDist == distRight) {
-                double t = (py + innerHH) / flatH;
-                arcY = flatW + cornerArc + std::clamp(t, 0.0, 1.0) * flatH;
-            } else if (minDist == distTop) {
-                double t = (innerHW - pz) / flatW;
-                arcY = flatW + cornerArc + flatH + cornerArc + std::clamp(t, 0.0, 1.0) * flatW;
-            } else {
-                double t = (innerHH - py) / flatH;
-                arcY = flatW + cornerArc + flatH + cornerArc + flatW + cornerArc + std::clamp(t, 0.0, 1.0) * flatH;
-            }
-        }
+Vec3 OcctSurfaceMapper::to3D(const Vec2 &point) const {
+    const auto p=surfaceProfile(profile_,seamAngleRad_);std::optional<CamFace> face;
+    if(camIsOpenProfile(p)) {
+        if(camIsAngleLike(p.kind))face=point.y<=p.heightMm?CamFace::Left:CamFace::Bottom;
+        else if(camIsChannelLike(p.kind))face=point.y<=p.heightMm?CamFace::Left:
+            point.y<=p.heightMm+p.widthMm?CamFace::Top:CamFace::Right;
+        else if(p.kind==CamProfileKind::FlatSteel)face=CamFace::Top;
+        else if(p.kind==CamProfileKind::TSteel)face=point.y<=p.widthMm?CamFace::Top:CamFace::Web;
+        else face=point.y<=p.widthMm?CamFace::Top:point.y<=2*p.widthMm?CamFace::Bottom:CamFace::Web;
+    } else if(camHasSharpCorners(p)) {
+        const double u=wrapped(point.y,profile_.perimeter());
+        face=u<p.widthMm?CamFace::Bottom:u<p.widthMm+p.heightMm?CamFace::Right:
+            u<2*p.widthMm+p.heightMm?CamFace::Top:CamFace::Left;
     }
-
-    // Wrap arcY to [0, perimeter)
-    while (arcY < 0) arcY += perim;
-    while (arcY >= perim) arcY -= perim;
-
-    return {p.x, arcY};
+    const auto out=evaluateCamStockSurface(p,{point.x,point.y},face);
+    if(out.isErr())throw std::invalid_argument(out.error().message);
+    return out.value().position;
 }
-
-Vec3 OcctSurfaceMapper::rectTo3D(const Vec2& p) const {
-    double hw = halfW_;
-    double hh = halfH_;
-    double r = profile_.cornerRadius;
-    double perim = profile_.perimeter();
-
-    double arcY = p.y;
-    while (arcY < 0) arcY += perim;
-    while (arcY >= perim) arcY -= perim;
-
-    double py = 0.0, pz = 0.0;
-
-    if (r <= 0.0) {
-        double w = profile_.width;
-        double h = profile_.height;
-
-        if (arcY < w) {
-            // Bottom face
-            pz = -hw + arcY;
-            py = -hh;
-        } else if (arcY < w + h) {
-            // Right face
-            pz = hw;
-            py = -hh + (arcY - w);
-        } else if (arcY < 2 * w + h) {
-            // Top face
-            pz = hw - (arcY - w - h);
-            py = hh;
-        } else {
-            // Left face
-            pz = -hw;
-            py = hh - (arcY - 2 * w - h);
-        }
-    } else {
-        double flatW = profile_.width - 2.0 * r;
-        double flatH = profile_.height - 2.0 * r;
-        double cornerArc = M_PI * r / 2.0;
-        double innerHW = hw - r;
-        double innerHH = hh - r;
-
-        double remaining = arcY;
-
-        // Bottom flat
-        if (remaining < flatW) {
-            pz = -innerHW + remaining;
-            py = -hh;
-            return {p.x, py, pz};
-        }
-        remaining -= flatW;
-
-        // Bottom-right corner
-        if (remaining < cornerArc) {
-            double angle = remaining / r;
-            pz = innerHW + r * std::sin(angle);
-            py = -innerHH - r * std::cos(angle);
-            return {p.x, py, pz};
-        }
-        remaining -= cornerArc;
-
-        // Right flat
-        if (remaining < flatH) {
-            pz = hw;
-            py = -innerHH + remaining;
-            return {p.x, py, pz};
-        }
-        remaining -= flatH;
-
-        // Top-right corner
-        if (remaining < cornerArc) {
-            double angle = remaining / r;
-            pz = innerHW + r * std::cos(angle);
-            py = innerHH + r * std::sin(angle);
-            return {p.x, py, pz};
-        }
-        remaining -= cornerArc;
-
-        // Top flat
-        if (remaining < flatW) {
-            pz = innerHW - remaining;
-            py = hh;
-            return {p.x, py, pz};
-        }
-        remaining -= flatW;
-
-        // Top-left corner
-        if (remaining < cornerArc) {
-            double angle = remaining / r;
-            pz = -innerHW - r * std::sin(angle);
-            py = innerHH + r * std::cos(angle);
-            return {p.x, py, pz};
-        }
-        remaining -= cornerArc;
-
-        // Left flat
-        if (remaining < flatH) {
-            pz = -hw;
-            py = innerHH - remaining;
-            return {p.x, py, pz};
-        }
-        remaining -= flatH;
-
-        // Bottom-left corner
-        {
-            double angle = remaining / r;
-            pz = -innerHW - r * std::cos(angle);
-            py = -innerHH - r * std::sin(angle);
-        }
+Vec3 OcctSurfaceMapper::to3D(const Vec2 &point,CamFace face) const {
+    const auto out=evaluateCamStockSurface(surfaceProfile(profile_,seamAngleRad_),{point.x,point.y},face);
+    if(out.isErr())throw std::invalid_argument(out.error().message);
+    return out.value().position;
+}
+Vec3 OcctSurfaceMapper::surfaceNormal(const Vec3 &point) const {
+    if(profile_.isOpenProfile()) {
+        const auto p=surfaceProfile(profile_,seamAngleRad_);const auto projection=projectOpen(p,point);
+        const auto value=evaluateCamStockSurface(p,{point.x,projection.s},projection.face);
+        if(value.isErr())throw std::invalid_argument(value.error().message);
+        return value.value().normal;
     }
-
-    return {p.x, py, pz};
+    if(profile_.isRound()) {const double len=std::hypot(point.y,point.z);return len>0?Vec3{0,point.y/len,point.z/len}:Vec3{0,1,0};}
+    if(profile_.type==ProfileType::Ellipse) {
+        Vec3 n{0,point.y/(profile_.height*profile_.height),point.z/(profile_.width*profile_.width)};
+        return n/n.length();
+    }
+    const double h=profile_.height/2,w=profile_.width/2;
+    const double r=profile_.type==ProfileType::Stadium?h:profile_.cornerRadius;
+    if(r>0) {
+        Vec3 n{0,point.y-std::clamp(point.y,-h+r,h-r),point.z-std::clamp(point.z,-w+r,w-r)};
+        if(n.length()>0)return n/n.length();
+    }
+    const std::array<double,4> distances{std::abs(point.y+h),std::abs(point.z-w),std::abs(point.y-h),std::abs(point.z+w)};
+    const std::array<Vec3,4> normals{{{0,-1,0},{0,0,1},{0,1,0},{0,0,-1}}};
+    return normals[std::distance(distances.begin(),std::min_element(distances.begin(),distances.end()))];
 }
-
-} // namespace ltc
+std::vector<Vec2> OcctSurfaceMapper::batchTo2D(const std::vector<Vec3> &points) const {
+    std::vector<Vec2> out;out.reserve(points.size());for(const auto &p:points)out.push_back(to2D(p));return out;
+}
+std::vector<Vec3> OcctSurfaceMapper::batchTo3D(const std::vector<Vec2> &points) const {
+    std::vector<Vec3> out;out.reserve(points.size());for(const auto &p:points)out.push_back(to3D(p));return out;
+}
+double OcctSurfaceMapper::perimeter() const {return profile_.perimeter();}
+double OcctSurfaceMapper::tubeLength() const {return profile_.length;}
+}

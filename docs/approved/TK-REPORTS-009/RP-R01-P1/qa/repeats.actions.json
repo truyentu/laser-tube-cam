@@ -1,0 +1,17 @@
+[
+  {
+    "type": "assertText",
+    "selector": "#rp-placed-total",
+    "text": "6"
+  },
+  {
+    "type": "assertText",
+    "selector": "#rp-stock-total",
+    "text": "3"
+  },
+  {
+    "type": "assertText",
+    "selector": "#rp-span-total",
+    "text": "606"
+  }
+]

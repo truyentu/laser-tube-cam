@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "survey_id": "SURFACE-R162",
+  "skill_version": "manual-survey/0.2.0",
+  "status": "PARTIAL",
+  "objective": "Find source-backed meaning of Flycut by surface and native membership observability before a new fixture",
+  "scope": {
+    "description": "Bounded Surface source audit and supported native membership observability; no new fixture/producer",
+    "manual_pages": [
+      13,
+      44,
+      45,
+      46,
+      72
+    ],
+    "text_search_pages": 77,
+    "text_search_hit_pages": [
+      4,
+      13,
+      44,
+      45,
+      46,
+      72
+    ],
+    "non_pdf_units": [
+      "release353",
+      "release505",
+      "labels-and-unbound-property",
+      "recipe-flags",
+      "native-select-menu-and-final-state"
+    ]
+  },
+  "created_at": "2026-11-23T14:37:20.480574+00:00",
+  "updated_at": "2026-11-23T14:49:07.971683+00:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "TubeKit.pdf",
+      "type": "pdf",
+      "revision": "UNKNOWN",
+      "path_or_url": "docs/raytools/TubeKit.pdf",
+      "resolved_path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\raytools\\TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+      "page_count": 77,
+      "authority": "OEM manual; edition/build correspondence UNKNOWN",
+      "role": "primary",
+      "exists": true
+    },
+    {
+      "source_id": "SRC-002",
+      "title": "更新日志.txt",
+      "type": "file",
+      "revision": "Snapshot 2026-11-23; installed executable 2.0.0.53437",
+      "path_or_url": "C:/RayToolSoftWare/TubeKit/更新日志.txt",
+      "resolved_path": "C:\\RayToolSoftWare\\TubeKit\\更新日志.txt",
+      "sha256": "b27efda4b8cf990dcb1401bc51e7cb8b490e63198025db248694f636af0ade55",
+      "page_count": null,
+      "authority": "Installed OEM text/XML; historical or resource/config scope only",
+      "role": "primary",
+      "exists": true
+    },
+    {
+      "source_id": "SRC-003",
+      "title": "CamLanguageTranslation.xml",
+      "type": "file",
+      "revision": "Snapshot 2026-11-23; installed executable 2.0.0.53437",
+      "path_or_url": "C:/RayToolSoftWare/TubeKit/System/CamLanguageTranslation.xml",
+      "resolved_path": "C:\\RayToolSoftWare\\TubeKit\\System\\CamLanguageTranslation.xml",
+      "sha256": "1dacdb68b5c3b40db3b28867eb53c991c9745d691a590d3a7494cc53ed14a1e3",
+      "page_count": null,
+      "authority": "Installed OEM text/XML; historical or resource/config scope only",
+      "role": "primary",
+      "exists": true
+    },
+    {
+      "source_id": "SRC-004",
+      "title": "TubeKitSystemParameter.xml",
+      "type": "file",
+      "revision": "Snapshot 2026-11-23; installed executable 2.0.0.53437",
+      "path_or_url": "C:/RayToolSoftWare/TubeKit/System/TubeKitSystemParameter.xml",
+      "resolved_path": "C:\\RayToolSoftWare\\TubeKit\\System\\TubeKitSystemParameter.xml",
+      "sha256": "72dc6e9e43c0023349c71f61f45f9fb08821a9a685d274ae0381df7f9e5625b1",
+      "page_count": null,
+      "authority": "Installed OEM text/XML; historical or resource/config scope only",
+      "role": "primary",
+      "exists": true
+    },
+    {
+      "source_id": "SRC-005",
+      "title": "Native TubeKit R162 observation",
+      "type": "file",
+      "revision": "2.0.0.53437 / 2026-11-23",
+      "path_or_url": "debug_output/gp-surface-definition-r162-20261123/INITIAL-NATIVE-WINDOWS.json",
+      "resolved_path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\gp-surface-definition-r162-20261123\\INITIAL-NATIVE-WINDOWS.json",
+      "sha256": "45eba56811b1215666a4c38c6d9da8bf7936a3ba50cca57048bb518100d2dbac",
+      "page_count": null,
+      "authority": "OBSERVED runtime inventory; corresponding screenshots separately hashed",
+      "role": "primary",
+      "exists": true
+    }
+  ],
+  "completed_source_audit": true,
+  "runtime_surface_semantics": "OPEN",
+  "membership_property": "OPEN: no per-contour FaceId verified",
+  "next_action": "Qualify existing native face selectors before considering order-focused ON/OFF trials; no new fixture qualified",
+  "qt_capability": "UNCHANGED",
+  "new_behavior_closures": []
+}

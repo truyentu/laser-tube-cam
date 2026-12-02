@@ -1,0 +1,1667 @@
+{
+  "generatedAt": "2026-11-14T01:35:37.596365+07:00",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+    "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+    "bytes": 6215168
+  },
+  "status": "SUPPORTED_SLICE_QA_REVIEWED; FULL_R5_G3_G4_OPEN",
+  "tests": {
+    "ctest": [
+      408,
+      408
+    ],
+    "core": [
+      239,
+      239
+    ],
+    "controllerDiskEdges": [
+      24,
+      24
+    ],
+    "atomic": [
+      7,
+      7
+    ],
+    "jobPreview": [
+      6,
+      6
+    ],
+    "helper": [
+      53,
+      53
+    ],
+    "baseline": [
+      11,
+      11
+    ],
+    "focusedCountsOverlapFullSuite": true
+  },
+  "regionalInspection": [
+    {
+      "state": "workflow-save",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-save.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-save-invalid",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-save-invalid.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-dirty",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-dirty.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-dirty-save",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-dirty-save.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-open-retained",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-open-retained.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "reports-file-menu",
+      "comparison": "debug_output\\r5-r42-visual-a06\\reports-file-menu.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-export-current",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-export-current.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-export-selected",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-export-selected.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-export-all",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-export-all.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-export-unchecked",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-export-unchecked.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-export-stale",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-export-stale.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workflow-export-preview",
+      "comparison": "debug_output\\r5-r42-visual-a06\\workflow-export-preview.png",
+      "modelOpened": true,
+      "regional": "VERIFIED_WITH_DECLARED_G0_DELTAS",
+      "wholeState": "CONTEXT_MISMATCH"
+    }
+  ],
+  "desktopInspection": [
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a01/01-empty.png",
+        "sha256": "5c2bab52d1b5c75fb0e0155fc182b627f6449ce0dc8a89f52c38f972338d4831",
+        "bytes": 53409
+      },
+      "modelOpened": true,
+      "pid": 15420,
+      "windowSize": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a01/02-fresh.png",
+        "sha256": "e207ef180cc7ff38c8a9223581a824fe25701d35fa8dbbfde67a55a51b818023",
+        "bytes": 44759
+      },
+      "modelOpened": true,
+      "pid": 15420,
+      "windowSize": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/01-empty.png",
+        "sha256": "e303ae52ae89a3b44a51f3f270ba9a86dca3a1e3a942b2db44dc782c053f119b",
+        "bytes": 47496
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/03-add.png",
+        "sha256": "3670327899dcfba63285c349195edb2fdf39e7b3a87d4dff3f4a4066c7aaf8a0",
+        "bytes": 2293
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        250,
+        159
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/04-standard.png",
+        "sha256": "1147898c6f2dd6d1d0cc808c481cb6cf157aa79212d60754c296d1f302b4edea",
+        "bytes": 11412
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        378
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/07-diameter.png",
+        "sha256": "2a893fe1a1298773fa41638b8e8c4e5cc7984604fc0dbcb131932c70f45c15d8",
+        "bytes": 6891
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        250
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/09-parameters.png",
+        "sha256": "ee08638de3c0f90bb576598d1aee657fb3319fff8b0a4f6fa92c879604bc79f5",
+        "bytes": 10890
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        410
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/10-created.png",
+        "sha256": "f70b4c07b3b1729c9fb3ea5a38c8faba66569c283d8cc15231264c016ad31fb6",
+        "bytes": 87921
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/11-files.png",
+        "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+        "bytes": 6988
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        250,
+        471
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/12-save-staged.png",
+        "sha256": "daf28867139e819286a827095ca2c9a75209ca1dda7f635bbeefdf7e88a89979",
+        "bytes": 11385
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        382
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/13-save-cancel.png",
+        "sha256": "4b8fc44114411145e2a7c1ce5cf7e65c68fdf947ba34f77fabc3a4cbf0a03e88",
+        "bytes": 88260
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/14-files-new.png",
+        "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+        "bytes": 6988
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        250,
+        471
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/15-dirty-new.png",
+        "sha256": "27eed58f04a45c4c5ab8606ece8524cc58c4b392cb927f72f53d9b4fbca578a9",
+        "bytes": 8091
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        430,
+        266
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/16-pending-save.png",
+        "sha256": "906e76e1883d6aebe747faf9eb049189c9ce7615cc8b56b8919a42d6f7e86804",
+        "bytes": 11737
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        382
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/17-pending-cancel.png",
+        "sha256": "83d2d7ed0854a7487df09327eef9d318990ae11df493d939cc3d9b6bd9e8942b",
+        "bytes": 88268
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/18-files-save.png",
+        "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+        "bytes": 6988
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        250,
+        471
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/19-direct-save.png",
+        "sha256": "daf28867139e819286a827095ca2c9a75209ca1dda7f635bbeefdf7e88a89979",
+        "bytes": 11385
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        382
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/20-saved.png",
+        "sha256": "bca8d8212ed06d5cece0d602783c037e35f60b40f99e5f747f295ecd04077271",
+        "bytes": 87990
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/21-files-open.png",
+        "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+        "bytes": 6988
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        250,
+        471
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/22-open-staged.png",
+        "sha256": "d0554f2c07a3361ba1d978373735cde270343492029bbb575fe2d4bfa0c60ce6",
+        "bytes": 9357
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        292
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/23-open-cancel.png",
+        "sha256": "aff5a74ed8a0119bbf3e1b0c423f5fa7c5443b174bb0c8b1b6022da6c53075a5",
+        "bytes": 87970
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/24-files-reopen.png",
+        "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+        "bytes": 6988
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        250,
+        471
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/25-open-ready.png",
+        "sha256": "d0554f2c07a3361ba1d978373735cde270343492029bbb575fe2d4bfa0c60ce6",
+        "bytes": 9357
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        620,
+        292
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    },
+    {
+      "image": {
+        "path": "debug_output/r5-r42-desktop-a02/26-opened.png",
+        "sha256": "55090f32b2884091121159e701f3f3e5ec50013c80cf6f4b5c60df983cf81717",
+        "bytes": 87818
+      },
+      "modelOpened": true,
+      "pid": 23912,
+      "windowSize": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "viewportParity": "NOT_NORMALIZED",
+      "DPI": "NOT_RECORDED; no desktop DPR parity claim"
+    }
+  ],
+  "desktopActions": [
+    {
+      "path": "debug_output/r5-r42-desktop-a01/02-fresh.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": false
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/01-empty.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": false
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/03-add.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/04-standard.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": false
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/07-diameter.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": false
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/09-parameters.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/10-created.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/11-files.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/12-save-staged.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/13-save-cancel.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/14-files-new.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/15-dirty-new.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/16-pending-save.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/17-pending-cancel.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/18-files-save.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/19-direct-save.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/20-saved.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/21-files-open.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/22-open-staged.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/23-open-cancel.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/24-files-reopen.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/25-open-ready.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": true
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/26-opened.png.json.action.json",
+      "inputStatus": "SENT_NOT_YET_VERIFIED",
+      "afterCaptured": false
+    }
+  ],
+  "restartInspection": [
+    {
+      "run": "r5-r42-save-a06",
+      "modelOpened": true,
+      "currentStaleVisible": false,
+      "transport": "app-owned diagnostic; separate process",
+      "persistedStaleFixture": false
+    },
+    {
+      "run": "r5-r42-open-a06",
+      "modelOpened": true,
+      "currentStaleVisible": false,
+      "transport": "app-owned diagnostic; separate process",
+      "persistedStaleFixture": false
+    },
+    {
+      "run": "r5-r42-stale-open-a06",
+      "modelOpened": true,
+      "currentStaleVisible": false,
+      "transport": "app-owned diagnostic; separate process",
+      "persistedStaleFixture": true
+    },
+    {
+      "run": "r5-r42-stale-open-a07",
+      "modelOpened": true,
+      "currentStaleVisible": true,
+      "transport": "app-owned diagnostic; separate process",
+      "persistedStaleFixture": true
+    }
+  ],
+  "native": {
+    "status": "UNVERIFIED",
+    "captureTimeouts": 2,
+    "resets": 1,
+    "finalError": "failed to write kernel assets: The system cannot find the path specified. (os error 3)"
+  },
+  "processes": {
+    "closedAgentPids": [
+      15420,
+      23912
+    ],
+    "preservedUserPid": 19852,
+    "qtWindowsAndProcessesAbsent": true,
+    "activeBuildTestJob": false
+  },
+  "gates": {
+    "behavior": "PASS_SUPPORTED_SCOPE",
+    "baseline": "PASS",
+    "wholeWorkspace": "CONTEXT_MISMATCH",
+    "fontEquivalentIcon": "ACCEPTED_COSMETIC",
+    "G3": "OPEN_REMAINING_RUNTIME_SOURCE_PRODUCERS",
+    "G4": "OPEN_PRODUCTION_DISABLED"
+  },
+  "linksChecked": [
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "UI-MAP.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "../../../debug_output/qt-workspace-r02/r5-r42-save-a06/RUN.json"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "../../../debug_output/qt-workspace-r02/r5-r42-open-a06/RUN.json"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "../../../debug_output/qt-workspace-r02/r5-r42-stale-open-a07/RUN.json"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "EVIDENCE.json"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/PINS.json"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "target": "VISUAL-QA.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/PINS.json"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-save.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-save-invalid.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-dirty.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-dirty-save.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-open-retained.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/reports-file-menu.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-export-current.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-export-selected.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-export-all.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-export-unchecked.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-export-stale.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "../../../debug_output/r5-r42-visual-a06/workflow-export-preview.png"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "UI-MAP.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/T05-CONTROLLER-RESULTS.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/T05-CONTROLLER-RESULTS.md",
+      "target": "UI-MAP.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/T06-RESULTS.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/CODE-REVIEW.md",
+      "target": "VISUAL-QA.md"
+    },
+    {
+      "document": "docs/reviews/qt-r5-persistence/CODE-REVIEW.md",
+      "target": "REVIEW.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../reviews/qt-r5-persistence/REVIEW.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../reviews/qt-r5-persistence/EVIDENCE.json"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../plans/qt-cam/25-r5-g0-persistence.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../../OPEN-REPORTS-REVIEW.html"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../drafts/tubekit/reports-v1/review/RP-R01-P1/REVIEW.html"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../APPROVALS.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../approved-view/TK-REPORTS-009.html"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../ui-reference/tubekit/reports-v1-20261113/SOURCE-STUDY.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../ui-reference/tubekit/reports-v1-20261113/OBSERVATIONS.json"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../ui-reference/tubekit/REPORTS-EVIDENCE-GAPS.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../drafts/tubekit/reports-v1/review/RP-R01-P1/FINAL-QA.md"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../../debug_output/reports-v1-20261113/DELIVERY-AUDIT-a02.json"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../../debug_output/reports-v1-20261113/CHECKPOINT-AUDIT-a02.json"
+    },
+    {
+      "document": "docs/ui-inspire/CURRENT.md",
+      "target": "../QT_CAPABILITY_STATUS.md"
+    },
+    {
+      "document": "docs/plans/qt-cam/25-r5-g0-persistence.md",
+      "target": "../../reviews/qt-r5-persistence/REVIEW.md"
+    },
+    {
+      "document": "docs/plans/qt-cam/25-r5-g0-persistence.md",
+      "target": "../../reviews/qt-r5-persistence/T06-RESULTS.md"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-reports-file-menu/client.png",
+      "sha256": "afdaa6690b0a4160498762d0fcc9ad7b8bf57d2f82432d38203f33f03079ed1c",
+      "bytes": 99229
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-reports-file-menu/RUN.json",
+      "sha256": "14af01d1eaf2b8a7b777350c5f3d01545d458c3f5677c887a0d00d362132d7d7",
+      "bytes": 1054
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-dirty/client.png",
+      "sha256": "70971fceaa898759319fbcb4d51b57d898a96e1d8d92dc6cc2a73383018b61eb",
+      "bytes": 87186
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-dirty/RUN.json",
+      "sha256": "e4f9b3d0d1d2f9b09e6323610b7f9380e80df9481fa3400712b90535f03a3438",
+      "bytes": 783
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-dirty-save/client.png",
+      "sha256": "29c53228dd850ad00640a3440a0942f43b82f26aa01ab0689984a9dd2f311628",
+      "bytes": 82590
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-dirty-save/RUN.json",
+      "sha256": "a963246153d3c41323d0d20626f45888fe220fdc0dbd1eaf97662bd3bc385456",
+      "bytes": 787
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-all/client.png",
+      "sha256": "80eff9fd16945977815ed290b62df90922f945ca702b754b2cd1aaa6bb1335b8",
+      "bytes": 82517
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-all/RUN.json",
+      "sha256": "38dd0e7b783baed3f3d6baa764f165241ed6f6dbd963dc75fde67b2739fc85b5",
+      "bytes": 788
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-current/client.png",
+      "sha256": "c4ce857b605d071323bdfbf92507963680eff6113f0361bbe827501df1614246",
+      "bytes": 82547
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-current/RUN.json",
+      "sha256": "eb7e6305ead8a316f9703986763a2eeb6e5cdbc6c3a411a02e6e8d4d833c01b3",
+      "bytes": 792
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-preview/client.png",
+      "sha256": "8561a47835e14ffcb10db1087bfa9741123292e88283f9660b55f313f122244e",
+      "bytes": 81080
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-preview/RUN.json",
+      "sha256": "49ed6951480cfd0e756d1285677201cf756688c77f309a179b7ef8bf8c6b9ca2",
+      "bytes": 792
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-selected/client.png",
+      "sha256": "cf55091fb9a6ae0104c8b43a2bcccbf0801844ea68ba48ad4e2a4bd2e854cc2b",
+      "bytes": 82590
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-selected/RUN.json",
+      "sha256": "eee27b874bef7143dcd7eb233cfd65615fd5b3d95bf10332858705695f971163",
+      "bytes": 793
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-stale/client.png",
+      "sha256": "bd47f122d1ceeec3823e32becfaf66340faf82d43a48c289e0c0ac4efa56d49f",
+      "bytes": 71971
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-stale/RUN.json",
+      "sha256": "f3e3e52e79c966d61f08244b6a5194fca1ef2631f08a0a60d6c43103d329e9f4",
+      "bytes": 789
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-unchecked/client.png",
+      "sha256": "a6511944af01b420900a930d26ec0b6c2f25ac35b84a29d9d7b75cf5839acd5c",
+      "bytes": 81945
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-export-unchecked/RUN.json",
+      "sha256": "fe41bf1e9f0535bfae60966f6bc1cc3adeea92660384c43e5272e5822c37590b",
+      "bytes": 794
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-open-retained/client.png",
+      "sha256": "4eb6ffe25f5206b2dc53333e9b7d4eb6f32e6d993126d0632b7d80c9aee8880a",
+      "bytes": 83184
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-open-retained/RUN.json",
+      "sha256": "880cef2eaf6b4995c3ec243266fa9561334c7b7b98189d7828e36f2c0977ecf6",
+      "bytes": 791
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-save/client.png",
+      "sha256": "cc30208079361b08bf5cde5fa7ca410e495cb963b2ea875aba816e57868b527f",
+      "bytes": 82041
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-save/RUN.json",
+      "sha256": "23be16996c4c3a5409de0215ba8bf02d0299984a11dadfb2df5b9e7eaffca5b4",
+      "bytes": 782
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-save-invalid/client.png",
+      "sha256": "862f2214105ed074a2a50900d46eb43459e9b1491194cc453b199d3bc79beee2",
+      "bytes": 82208
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-a06-workflow-save-invalid/RUN.json",
+      "sha256": "778e511175fba5658ec4000fb83b88e4f906094298812b56f548d184f5d80f79",
+      "bytes": 790
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-open-a06/client.png",
+      "sha256": "5c40a329b76c851cb2a5d48c6baf86e7e2ecbfc6d22cea97ef9b08c363deea9e",
+      "bytes": 100195
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-open-a06/persistence.json",
+      "sha256": "9834faae270bb9300c850c6a8945b63ae47a0a08e97ebea8cb523f0818cf40b4",
+      "bytes": 513
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-open-a06/RUN.json",
+      "sha256": "f64c2eccc8dc2864b1fe486611e0a1f42268ec82a338aec691f058f67cb6fbbd",
+      "bytes": 1639
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-save-a06/client.png",
+      "sha256": "5c40a329b76c851cb2a5d48c6baf86e7e2ecbfc6d22cea97ef9b08c363deea9e",
+      "bytes": 100195
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-save-a06/persistence.json",
+      "sha256": "c21ea464163ab4d987a793d4c1259ba2dfecbdecb89fd88a6ad32bfb96b7a030",
+      "bytes": 513
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-save-a06/RUN.json",
+      "sha256": "38a972e1393817b717511b998ffbad51744aad1185e8574e06272ef498be329f",
+      "bytes": 1637
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-stale-open-a06/client.png",
+      "sha256": "b38aa5a9afa5f594753ce5bdf4808928c2b9b27a12204016a21ec2abcb388041",
+      "bytes": 100326
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-stale-open-a06/persistence.json",
+      "sha256": "fe718b7b57642642d6314684476ce62cfa19cb225587d09682b74550b36ced23",
+      "bytes": 509
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-stale-open-a06/RUN.json",
+      "sha256": "d48aa5ea5840e9b9f839619612da5a3aac7f98ded53c69bbb1cf788185d44a45",
+      "bytes": 1631
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-stale-open-a07/client.png",
+      "sha256": "648328cfa912f8dd63c23b5273cb0497a4aeaf2316b933688d55f297674c163b",
+      "bytes": 60528
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-stale-open-a07/persistence.json",
+      "sha256": "4b5cc07f5abc25cbbab8f8dfbcae59017fe6a89b1852a5ab743a1e0e76dd6b52",
+      "bytes": 517
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r5-r42-stale-open-a07/RUN.json",
+      "sha256": "08b338b5ff6929158c725039acc90353bfcaeea2ca9d257ab25adf8e06520d5a",
+      "bytes": 1647
+    },
+    {
+      "path": "debug_output/r5-r42-all-final-build.log",
+      "sha256": "5f5ebde75ce78d4a85593fcf4173b4ae57d5be54f7bc483489b8a576679db0f4",
+      "bytes": 13606
+    },
+    {
+      "path": "debug_output/r5-r42-baseline-verified-a02.log",
+      "sha256": "91f5be4ff93aa9d2e58875d7eb2997f1dde22851dce8cbd2f914fa88c17e1a8a",
+      "bytes": 2724
+    },
+    {
+      "path": "debug_output/r5-r42-core-final.log",
+      "sha256": "62c77d5bca097256497a95ba8f503e006836597cf4e58ae9bd0303d9ce197e16",
+      "bytes": 66336
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a01/01-empty.png",
+      "sha256": "5c2bab52d1b5c75fb0e0155fc182b627f6449ce0dc8a89f52c38f972338d4831",
+      "bytes": 53409
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a01/01-empty.png.json",
+      "sha256": "8409646bacac64c2197a7b8fe707fe44dae5c8be8df41dd4957811d93e39477f",
+      "bytes": 1106
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a01/02-fresh.png",
+      "sha256": "e207ef180cc7ff38c8a9223581a824fe25701d35fa8dbbfde67a55a51b818023",
+      "bytes": 44759
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a01/02-fresh.png.json",
+      "sha256": "f7a705aee011e6fee1946319f452ccc321864e4eaa2db427e9a202abb7ee3b38",
+      "bytes": 1104
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a01/02-fresh.png.json.action.json",
+      "sha256": "5faddbe4df3e631be1f618b096ca3deeb91b07986619bf99243ebbb24def3d13",
+      "bytes": 425
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/01-empty.png",
+      "sha256": "e303ae52ae89a3b44a51f3f270ba9a86dca3a1e3a942b2db44dc782c053f119b",
+      "bytes": 47496
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/01-empty.png.json",
+      "sha256": "f977ef339f55c71b4a734f586dc1803800b1a9825b8657c53991be444e4eeafa",
+      "bytes": 1107
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/01-empty.png.json.action.json",
+      "sha256": "a079a5551bc000c3d95de886a83f6759ca2868f0446604036d26a568a403ea7b",
+      "bytes": 426
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/03-add.png",
+      "sha256": "3670327899dcfba63285c349195edb2fdf39e7b3a87d4dff3f4a4066c7aaf8a0",
+      "bytes": 2293
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/03-add.png.json",
+      "sha256": "55dc1fd99743c5b18c7af16a2370fa908171c3fea3c89380582475fdb3a47edd",
+      "bytes": 1097
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/03-add.png.json.action.json",
+      "sha256": "658babf68a6dbb8e297f2345797a457d48fc8de10a350c645dee8b902bce63bb",
+      "bytes": 1571
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/04-standard.png",
+      "sha256": "1147898c6f2dd6d1d0cc808c481cb6cf157aa79212d60754c296d1f302b4edea",
+      "bytes": 11412
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/04-standard.png.json",
+      "sha256": "7547e4d3a6492f17ca83e80f677f8df119eee47bd2996d8e4456b9d052a1c90a",
+      "bytes": 1109
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/04-standard.png.json.action.json",
+      "sha256": "acb3fe2990d7c7cd46b4e5c28876c3af48b3b086759e78ff040b8f79f294e873",
+      "bytes": 421
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/07-diameter.png",
+      "sha256": "2a893fe1a1298773fa41638b8e8c4e5cc7984604fc0dbcb131932c70f45c15d8",
+      "bytes": 6891
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/07-diameter.png.json",
+      "sha256": "afecf53ec41528c1de98ef906d51693ba8493f1e3b96c28e7101fee42e6e6f4a",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/07-diameter.png.json.action.json",
+      "sha256": "ddf96c2195b81d2abc570ba6941b9f7ff2889df4046160a3fa7fa67eaa55dd45",
+      "bytes": 433
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/09-parameters.png",
+      "sha256": "ee08638de3c0f90bb576598d1aee657fb3319fff8b0a4f6fa92c879604bc79f5",
+      "bytes": 10890
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/09-parameters.png.json",
+      "sha256": "108cba2efa29cc26d6d529156c16ee17f61c211dd857c0e700fa73177f7901dc",
+      "bytes": 1119
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/09-parameters.png.json.action.json",
+      "sha256": "a1360d7bc624310f7ba0772f2c66395fe3c738785d886fb9b002a02ba3d74016",
+      "bytes": 1582
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/10-created.png",
+      "sha256": "f70b4c07b3b1729c9fb3ea5a38c8faba66569c283d8cc15231264c016ad31fb6",
+      "bytes": 87921
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/10-created.png.json",
+      "sha256": "6640b6ac7900e9fdfd58f450d3b67423d4b5c00e51663fcf9d74a000bdc4b7b7",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/10-created.png.json.action.json",
+      "sha256": "6cf2e4bba277aec68f10e820a58f2983972d1ebfbaef74bb5f71e443f330081f",
+      "bytes": 1564
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/11-files.png",
+      "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+      "bytes": 6988
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/11-files.png.json",
+      "sha256": "23bc1ea84cf72e5c162cbca922d9b4d2e279898f73780dd5dda0b4543d837aea",
+      "bytes": 1096
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/11-files.png.json.action.json",
+      "sha256": "dbf9dcc99859890268d22b7105ecc10e7ec085ac0f34d67dd89e6c809901ec36",
+      "bytes": 1576
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/12-save-staged.png",
+      "sha256": "daf28867139e819286a827095ca2c9a75209ca1dda7f635bbeefdf7e88a89979",
+      "bytes": 11385
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/12-save-staged.png.json",
+      "sha256": "9e1b26dbdd09bfc13dccc18821509b8839cde31b8b081435eadbaa7b3d8be8f9",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/12-save-staged.png.json.action.json",
+      "sha256": "a0c5aa901c69533440d6cdc4ff39e3369b1a2fcc182ee9a126997037f00c868f",
+      "bytes": 1588
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/13-save-cancel.png",
+      "sha256": "4b8fc44114411145e2a7c1ce5cf7e65c68fdf947ba34f77fabc3a4cbf0a03e88",
+      "bytes": 88260
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/13-save-cancel.png.json",
+      "sha256": "0d29974b1871784aee8b2eb33e632c020905b9b543317794bafd254a7da8683b",
+      "bytes": 1116
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/13-save-cancel.png.json.action.json",
+      "sha256": "ebf5fce16c318eab3620d5a596eacff48d3a2a72ba14e57ac985e94f283811c1",
+      "bytes": 1574
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/14-files-new.png",
+      "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+      "bytes": 6988
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/14-files-new.png.json",
+      "sha256": "43a82585fd8097c47a112da61c74225b765038f7222df7c181e8540e7a4f7e74",
+      "bytes": 1102
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/14-files-new.png.json.action.json",
+      "sha256": "d1a1ee04cbd8081038f0d1dc3bf203c69527051fd464825941b2eb924fc0df34",
+      "bytes": 1579
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/15-dirty-new.png",
+      "sha256": "27eed58f04a45c4c5ab8606ece8524cc58c4b392cb927f72f53d9b4fbca578a9",
+      "bytes": 8091
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/15-dirty-new.png.json",
+      "sha256": "018843343036c1003b622e7c6eae0696b787de5b3258719f3e86ac758191411b",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/15-dirty-new.png.json.action.json",
+      "sha256": "aa6e28cde2a80489e415b91a5901edad66f87131681abf3c78ab24018370852c",
+      "bytes": 1582
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/16-pending-save.png",
+      "sha256": "906e76e1883d6aebe747faf9eb049189c9ce7615cc8b56b8919a42d6f7e86804",
+      "bytes": 11737
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/16-pending-save.png.json",
+      "sha256": "8f50e7c173310367db1ec292603038486611da280dc6e0a95b8700ec5902cf5c",
+      "bytes": 1112
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/16-pending-save.png.json.action.json",
+      "sha256": "525e39c5da7b7f994d43a43f6fc9ccae03d4cfbaaf229e46c494a1807568c8b8",
+      "bytes": 1592
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/17-pending-cancel.png",
+      "sha256": "83d2d7ed0854a7487df09327eef9d318990ae11df493d939cc3d9b6bd9e8942b",
+      "bytes": 88268
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/17-pending-cancel.png.json",
+      "sha256": "1b24f8d97b14091830f9384f6708884f25bd0c9fc94b595a086cd2c8b1ea6d04",
+      "bytes": 1119
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/17-pending-cancel.png.json.action.json",
+      "sha256": "bd876bceaad2f3d90ded85942d9cd3a945f0e664a09a166606d242655ac5ed38",
+      "bytes": 1576
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/18-files-save.png",
+      "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+      "bytes": 6988
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/18-files-save.png.json",
+      "sha256": "cf7a3974352ded6531e1aa9dc51e1b1599d75edf673cedf61a6e520809c62c51",
+      "bytes": 1101
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/18-files-save.png.json.action.json",
+      "sha256": "6f87c289b0dfddf85cfcbbab58e1a5fb1fa0b211fa0970a7d8b0dd71cf5eb416",
+      "bytes": 1581
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/19-direct-save.png",
+      "sha256": "daf28867139e819286a827095ca2c9a75209ca1dda7f635bbeefdf7e88a89979",
+      "bytes": 11385
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/19-direct-save.png.json",
+      "sha256": "f19ce2b27aa5fb6ab46ff88441914d7acdb65b1e6e10310d9071049c9c9afd6d",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/19-direct-save.png.json.action.json",
+      "sha256": "ab5621231dc2773c2cf603abf9d703c6966b6b24033ec36070ffe9c5d7fca7c2",
+      "bytes": 1577
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/20-saved.png",
+      "sha256": "bca8d8212ed06d5cece0d602783c037e35f60b40f99e5f747f295ecd04077271",
+      "bytes": 87990
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/20-saved.png.json",
+      "sha256": "b58ba8163258c651455df7b2dfb455f0bcb5341d2e4b29de4f06d4410219a7a8",
+      "bytes": 1105
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/20-saved.png.json.action.json",
+      "sha256": "525766fa741a7053b482d7288919726a133df5559d26ff018b2d8e1da5fad256",
+      "bytes": 1569
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/21-files-open.png",
+      "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+      "bytes": 6988
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/21-files-open.png.json",
+      "sha256": "160b346290ecb8311b69df4ee07c753a122b5162f8a74bc79104b02326b28d8a",
+      "bytes": 1103
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/21-files-open.png.json.action.json",
+      "sha256": "84b06568a5a90f2ded536ad8200a86b42be8e6e95e995cf41f9fc038c22dc6b1",
+      "bytes": 1580
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/22-open-staged.png",
+      "sha256": "d0554f2c07a3361ba1d978373735cde270343492029bbb575fe2d4bfa0c60ce6",
+      "bytes": 9357
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/22-open-staged.png.json",
+      "sha256": "d054490ccc1a2efb1f7fb5821ad7a4d076a67acf19157fee5abd02954fd656a8",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/22-open-staged.png.json.action.json",
+      "sha256": "c1489a9765ecf3299a9ffc3699c7d52b147462132f4ce6e051a9eab413de819a",
+      "bytes": 1583
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/23-open-cancel.png",
+      "sha256": "aff5a74ed8a0119bbf3e1b0c423f5fa7c5443b174bb0c8b1b6022da6c53075a5",
+      "bytes": 87970
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/23-open-cancel.png.json",
+      "sha256": "6c96d37a4427dfa9c6a53ed3bd922694ff6cdbdd94774d1f601ec4b14eecd1cf",
+      "bytes": 1111
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/23-open-cancel.png.json.action.json",
+      "sha256": "f8680fc2acea8180cc158bb8e95fa21cd24665690b66d601feef7b266189a89e",
+      "bytes": 1576
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/24-files-reopen.png",
+      "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+      "bytes": 6988
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/24-files-reopen.png.json",
+      "sha256": "0a959108a7d65d9381b2d4da8843e0d59a3f994399feff9e41e2a9ef4ee95cc3",
+      "bytes": 1104
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/24-files-reopen.png.json.action.json",
+      "sha256": "2450c11a9e508a7b1d1de2fcbacf1fd7e16279a3546df4e5169a9785f517a6c2",
+      "bytes": 1581
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/25-open-ready.png",
+      "sha256": "d0554f2c07a3361ba1d978373735cde270343492029bbb575fe2d4bfa0c60ce6",
+      "bytes": 9357
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/25-open-ready.png.json",
+      "sha256": "4578a476f9e6f2929b4f4960f55435ed770889068649c5ed5580f6fbf3c2f7ba",
+      "bytes": 1110
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/25-open-ready.png.json.action.json",
+      "sha256": "a5ca32bec4f9ce2e43219c51f911aa150ccf9a584491a1a7450f4095e0db5762",
+      "bytes": 1579
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/26-opened.png",
+      "sha256": "55090f32b2884091121159e701f3f3e5ec50013c80cf6f4b5c60df983cf81717",
+      "bytes": 87818
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/26-opened.png.json",
+      "sha256": "e6197240b3b0c4b806c1bdd28d87786c1577f67b5d66708b83f3f009a6d768a5",
+      "bytes": 1108
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/26-opened.png.json.action.json",
+      "sha256": "4c84261010c6d4fa3854b4bd4cd6d6619e55b4246114b3e3bebb6fb2f82f6019",
+      "bytes": 426
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/LAUNCH.json",
+      "sha256": "432daed19f2f322f7d6fa0824834b2fd02bd2449d866c1a6ecd3036a1bd8d3ee",
+      "bytes": 444
+    },
+    {
+      "path": "debug_output/r5-r42-desktop-a02/tube-job.ltcp",
+      "sha256": "8d4b7e531f1d4afe6168665b880f3458881551077e08c9a92400c5ba090beb68",
+      "bytes": 4037
+    },
+    {
+      "path": "debug_output/r5-r42-final-processes.json",
+      "sha256": "92f58f35faa32cc09749248240ac445e042b28507a9787c032a703327df20fc4",
+      "bytes": 132
+    },
+    {
+      "path": "debug_output/r5-r42-full-ctest.log",
+      "sha256": "2fea5916d82ec5a719c5d88cf034b211542d615b4dd9907df39479069431d921",
+      "bytes": 165576
+    },
+    {
+      "path": "debug_output/r5-r42-helper-verified-a02.log",
+      "sha256": "3b625ecccdccd03924a2f9cc84c66268f10cb89e597ff67ef967e89868dee81e",
+      "bytes": 18650
+    },
+    {
+      "path": "debug_output/r5-r42-menu-final-build.log",
+      "sha256": "8c3f0d256129195279b98d4f26f31b3ef26b8811a932c2d243f2fb3f4c643959",
+      "bytes": 10160
+    },
+    {
+      "path": "debug_output/r5-r42-persistence-final.log",
+      "sha256": "f6a1e255dad94f43f238476d2a8b02b73eb104883063749ff41eabff2ee54f14",
+      "bytes": 9810
+    },
+    {
+      "path": "debug_output/r5-r42-restart-a02/authoring.ltcp",
+      "sha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+      "bytes": 7337
+    },
+    {
+      "path": "debug_output/r5-r42-restart-a02/stale.ltcp",
+      "sha256": "9f922c0f85761717e1e53728657f38c6cd60bcd8fb8e580cf9314deccc009d93",
+      "bytes": 7716
+    },
+    {
+      "path": "debug_output/r5-r42-restart-a03/stale-current.ltcp",
+      "sha256": "782c1cd3d3d58ace9e6f3b80e64b47d0469228b6b92342e24c7caec7bf90ead6",
+      "bytes": 7741
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/PINS.json",
+      "sha256": "bea566579e4df1939993f0b13b1625dd2431de7333a0cbac6ad0ee6d16c8cf93",
+      "bytes": 10785
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/reports-file-menu.png",
+      "sha256": "fc9da282cf8f2452b4dc8b0cfbf4e18b40870589b13b753bb411184e7864e583",
+      "bytes": 205562
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-dirty-save.png",
+      "sha256": "5cfd6e7dbeefb9729174ab6f1edb07a8d1bdc71e139dbf4d4a66d67f6902ea91",
+      "bytes": 180963
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-dirty.png",
+      "sha256": "40b82d14967e558ca5cda4d89173196ad0c6814542b08ba4f7abafdf66054e20",
+      "bytes": 186441
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-export-all.png",
+      "sha256": "f5f1983dcef75407da15df2dc07075b3b936fbacdfa0e21f1f12f89da53351c6",
+      "bytes": 181860
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-export-current.png",
+      "sha256": "140b9f6355a3e6cf301bbf6d11416b99888f424b057f36472df87bf46a07adf5",
+      "bytes": 182180
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-export-preview.png",
+      "sha256": "73f5436e48d2afdf4ef4be4581f1859c388df912c98c5b4174991796f565590b",
+      "bytes": 185923
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-export-selected.png",
+      "sha256": "a7cd486a22c41d8365a56ff157d398365b589a417363d821b3597ece4ef3b49e",
+      "bytes": 182470
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-export-stale.png",
+      "sha256": "b1254dc4ee2b0dacb395b4bd6bf3a5166002a9c50536b250e31be99c1ea75354",
+      "bytes": 172841
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-export-unchecked.png",
+      "sha256": "84dd923e7501dd9c2b7a63caa9a379694d73200d2a73aa9c95175c9032572112",
+      "bytes": 185240
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-open-retained.png",
+      "sha256": "482948fd62f67755b858e41091e9dbb2923ab2798e19f42732e5fe1cbecd484b",
+      "bytes": 177570
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-save-invalid.png",
+      "sha256": "cb8b1801db803c6e9bb1555ddfed9c3b38e6ca00c383d5849b3dea7184436bca",
+      "bytes": 180739
+    },
+    {
+      "path": "debug_output/r5-r42-visual-a06/workflow-save.png",
+      "sha256": "74003242cce43d023da2f54caf9878e0d0df951fd6b87562142591ecb10c84f8",
+      "bytes": 179479
+    },
+    {
+      "path": "debug_output/r5-t05-store-final-tests.log",
+      "sha256": "cbee980e24c866f2b7c70f798ff93d9f3807318b464fa113e55ff1d804f63740",
+      "bytes": 2998
+    },
+    {
+      "path": "debug_output/r5-t06-green-tests.log",
+      "sha256": "9162ab84a93ea4cc4cec8a2be680a61ffe18ff8daf0f8a7290a80ef8936d0d3d",
+      "bytes": 3010
+    },
+    {
+      "path": "docs/APPROVALS.md",
+      "sha256": "525f38f0b51e1cdeeed9591ae072b8dc5349e72e3df620273d9b3e8e1ee749a4",
+      "bytes": 21998
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "bytes": 35927
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/dirty-save.png",
+      "sha256": "1baf155c163d33af26a8ae702af7389623e90dd3b8e355560d982c1e79254f62",
+      "bytes": 87962
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/dirty.png",
+      "sha256": "a7326b997bebbd1c2402c2422921ce91c5e62c8214562780fd466e38740aaf27",
+      "bytes": 87217
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-all.png",
+      "sha256": "c9ec86d4adebeca82b33c473b41049a12bf834db0b9299ed01ce89aa690a1933",
+      "bytes": 89528
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-current.png",
+      "sha256": "5bfafc5ee52e9d7666fb59638bf48573b0bea7cbb828c1dc8b1a18be52e4ce6a",
+      "bytes": 89567
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-preview.png",
+      "sha256": "7f3748b603ccf3d8696db26137643485ae8c0c8b96e15bba34bb562b8b03c0dd",
+      "bytes": 93556
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-selected.png",
+      "sha256": "163662dc112aa844f98d0e42692ad09d65e323d5069477983d11ba9a9b6d2137",
+      "bytes": 89723
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-stale.png",
+      "sha256": "da412cf653c10f32fd39c39375b6546f01e901de6f040a488e42ba153b1b5432",
+      "bytes": 93611
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/export-unchecked.png",
+      "sha256": "75afd43611c574af0f34889f329fb2169568fc5b6770936cd1b3b0e6ed0d4b25",
+      "bytes": 92256
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/open.png",
+      "sha256": "7fc4af5ad2ed47049bbdc726db9692b0f4920740bd740faa9275323702a5964b",
+      "bytes": 84934
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/save-invalid.png",
+      "sha256": "d2b725311a1e7916c3c951b252e9a821633be5e542c63ccd84df168bd2971969",
+      "bytes": 88805
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/screens/save.png",
+      "sha256": "954f900da5071f6982b0f205e1de3674ec3ed2d23a0ae40a629ac3a2b3500c2d",
+      "bytes": 87469
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "bytes": 24054
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/ui/file-menu.png",
+      "sha256": "3ca83025ea7b5d7091f43e8cf43067761a34d8626bfa0a254110d3e57566e80e",
+      "bytes": 92901
+    },
+    {
+      "path": "docs/plans/qt-cam/25-r5-g0-persistence.md",
+      "sha256": "5c8a318595ed28f3d899d4da33d12e147943617a3e626c3e003b0236d41e1daa",
+      "bytes": 12185
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "01cf619b1a35267f6f501fb4bf72587b779a4fcc602762ad2c2e72a4503966e3",
+      "bytes": 189203
+    },
+    {
+      "path": "docs/QT_CAPABILITY_STATUS.md",
+      "sha256": "825c4f81ab31ee81462f3bf8fcdd18ccce1423bdf28a6cb94c3f419665f804be",
+      "bytes": 18820
+    },
+    {
+      "path": "docs/reviews/qt-r5-persistence/CODE-REVIEW.md",
+      "sha256": "1e04279a2d9a13ad9b03f29bc3367f5f850cdb40b62017b53a526ecc6b2fbea1",
+      "bytes": 3706
+    },
+    {
+      "path": "docs/reviews/qt-r5-persistence/REVIEW.md",
+      "sha256": "0287a14c35695fd7a3a9bbd3b9c501830480b3eb2edcd32dda59fae89b675962",
+      "bytes": 6545
+    },
+    {
+      "path": "docs/reviews/qt-r5-persistence/T05-CONTROLLER-RESULTS.md",
+      "sha256": "7745507fbadd2935ba5a4736c1b0a17752fcd2fd59a749cf15c9361708c447f1",
+      "bytes": 3701
+    },
+    {
+      "path": "docs/reviews/qt-r5-persistence/T06-RESULTS.md",
+      "sha256": "e52f3903ae8daf4893faf61d2fe8f5dcafca6fb25fcb9473891ccabe52d219c6",
+      "bytes": 1416
+    },
+    {
+      "path": "docs/reviews/qt-r5-persistence/UI-MAP.md",
+      "sha256": "517c500bf22923b5433dba4a9edc2fc577c06355e73d3b81cf26b6d7f713d07e",
+      "bytes": 2878
+    },
+    {
+      "path": "docs/reviews/qt-r5-persistence/VISUAL-QA.md",
+      "sha256": "f4894e97526454247bc6bf9b9f1de36b925851b08a64f71c47b5e2e6e16f93fe",
+      "bytes": 3919
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "b4a2f395276524b3d5ad16cf5f2ce603569f73827a5ef7c7c5918f4bdea2d4e1",
+      "bytes": 9423
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "bytes": 6215168
+    }
+  ]
+}

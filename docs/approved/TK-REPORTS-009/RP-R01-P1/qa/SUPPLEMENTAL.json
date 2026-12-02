@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Report entry reads actual all-result snapshot",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "All report controls are fully inside viewport",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Escape closes only scope notice and retains report scroll/template",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Shift Tab traps within report",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Tab wraps back to first report control",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Escape returns original workspace with same revisions/order/dirty/checks",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Focus returns to File opener",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Reopen after real fixture demand edit reads stale snapshot",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "name": "Root viewport has no unwanted overflow",
+      "pass": true,
+      "actual": true
+    }
+  ],
+  "agent_browser_pid": 22720,
+  "exitCode": null,
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\reports-v1-20261113\\qa-a03\\supplemental-profile"
+}

@@ -1,0 +1,20 @@
+{
+  "actor": "user",
+  "date": "2026-11-14",
+  "quote": "ok,duyệt,tiếp theo",
+  "screen_id": "QT-CRAFT-VIEWPORT-011",
+  "baseline_id": "CV-R01-P1",
+  "layout": true,
+  "layout_variant_ids": [
+    "CV-R01-raw", "CV-R01-start", "CV-R01-starts-off", "CV-R01-lead-line",
+    "CV-R01-lead-arc", "CV-R01-comp", "CV-R01-micro-count",
+    "CV-R01-micro-interval", "CV-R01-layers", "CV-R01-stale", "CV-R01-error",
+    "CV-R01-rectangle", "CV-R01-transformed", "CV-R01-workspace",
+    "CV-R01-result", "CV-R01-empty", "CV-R01-display-menu"
+  ],
+  "function_map": true,
+  "function_ids": ["CV-01", "CV-02", "CV-03", "CV-04", "CV-05", "CV-06", "CV-07", "CV-08"],
+  "scope": "Exact presented CV-R01-P1 Craft/Layer Viewport V1: 17 visual states and eight complete CV-01 through CV-08 contracts at English en-US client 1366x768/DPR1. Approves the proposed current-part read-only overlay representation inheriting B07/SL shell: committed start marker, separate lead roles, raw-versus-compensated reference, beam-off gap indication, assigned-layer styling, stable selection, explicit authoring boundary and stale/context isolation. Fonts and equivalent icons remain ACCEPTED_COSMETIC. This is UI/function design approval only; native TubeKit numeric solver parity, picked tools, physical placed Result paths, OCCT/Qt implementation, same-context binary QA, engine, machine and hardware acceptance remain separate T03-T06 gates. Native nonzero Compensation Apply and exact OEM displacement remain OPEN as documented in T01.",
+  "prepared_manifest": "docs/drafts/qt-craft-viewport/review/CV-R01-P1/REVIEW_SNAPSHOT.json",
+  "prepared_manifest_sha256": "308E8D5ED44B08580E3445891055D50360E707F06ECBBEB7BD70EB9A5E27A2E9"
+}

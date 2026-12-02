@@ -1,0 +1,732 @@
+{
+  "generatedAt": "2026-11-14T02:19:39.958310+07:00",
+  "status": "G3_SUPPORTED_RUNTIME_CLOSED; FULL_R5_G4_OPEN",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+    "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+    "bytes": 6262272
+  },
+  "r42Preserved": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+    "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+    "bytes": 6215168
+  },
+  "build": {
+    "configuration": "Debug",
+    "machine": "OFF",
+    "occt": "ON",
+    "allTargetExitCode": 0,
+    "persistenceTestsExitCode": 0
+  },
+  "tests": {
+    "ctest": [
+      422,
+      422
+    ],
+    "g3IncludedInCtest": [
+      14,
+      14
+    ],
+    "helper": [
+      54,
+      54
+    ],
+    "selectedBaselineIntegrity": [
+      11,
+      11
+    ],
+    "focusedCountsOverlapFullSuite": true
+  },
+  "logs": [
+    {
+      "path": "debug_output/g3-r43-final-build-a01.log",
+      "sha256": "c52855c175f453c31104ad7369c2cbac30c7e5ce6bf19f44635a527b98af188d",
+      "bytes": 15414
+    },
+    {
+      "path": "debug_output/g3-r43-final-tests-build-a01.log",
+      "sha256": "c733db7b7c2582a32bb21f46e755f17c9ed18a67476dc3fb1d3adb1d1b5e44e8",
+      "bytes": 5254
+    },
+    {
+      "path": "debug_output/g3-r43-full-ctest-a01.log",
+      "sha256": "f9faf0a643a04b8f1a42b9f1f13285ff5875df478f64ffdb510b3f6b65c63535",
+      "bytes": 171710
+    },
+    {
+      "path": "debug_output/g3-r43-helper-final-a01.log",
+      "sha256": "782bf9c55da7c5e99e8bb185d45d25bfec9eb61cee03e87166299891283060b0",
+      "bytes": 19006
+    },
+    {
+      "path": "debug_output/g3-r43-baseline-final-a01.log",
+      "sha256": "91f5be4ff93aa9d2e58875d7eb2997f1dde22851dce8cbd2f914fa88c17e1a8a",
+      "bytes": 2724
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "debug_output/g3-r43-fixture-ff051773-aa3c-4c49-9389-025c51b32ab5/mixed.ltcp",
+      "sha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+      "bytes": 137307
+    },
+    {
+      "path": "debug_output/g3-r43-binary-a01/mixed.ltcp",
+      "sha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+      "bytes": 137307
+    },
+    {
+      "path": "debug_output/g3-r43-binary-a01/stale.ltcp",
+      "sha256": "2a5e4b9701b4ab215d6108edf49a1b597e3a3cc39fd91dabe204a3fbba9ab373",
+      "bytes": 137524
+    },
+    {
+      "path": "debug_output/g3-r43-binary-a01/unsupported-rectangular-seam.ltcp",
+      "sha256": "6cc40c06d82d63b414cab34a9706265261e3ccd324febc44ae958519b688fa07",
+      "bytes": 138355
+    }
+  ],
+  "restartRuns": [
+    {
+      "attempt": "g3-r43-save-a01",
+      "pid": 16940,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-save-a01/RUN.json",
+        "sha256": "412a3bdf877774052108e114421243d0cf4589008ea584fb869ea9b9002f77ef",
+        "bytes": 2044
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-save-a01/layout.json",
+        "sha256": "85d260dbcb57dcd6866b55fc43c172bdf0642aeead12bb88b410cf56c10bd0fc",
+        "bytes": 82748
+      },
+      "receipt": {
+        "bytesWritten": true,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-save",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": false,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "seed": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-fixture-ff051773-aa3c-4c49-9389-025c51b32ab5/mixed.ltcp",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-save-a01/client.png",
+          "sha256": "c0bf7b9ea5d74e8738642a57472be5f1db38b416dfa8d4a5c080120d78d3ad32",
+          "bytes": 72165,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-open-a01",
+      "pid": 8444,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-open-a01/RUN.json",
+        "sha256": "0795961d54dadd9ee88a12e6ab1aa4ec2528596204b1360c829981cb1abe9434",
+        "bytes": 1811
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-open-a01/layout.json",
+        "sha256": "fd49afe2651ce3f4df4d7c17931657c5dbba449fbb38b46e6750f780f2e1853c",
+        "bytes": 82747
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": true,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-open-a01/client.png",
+          "sha256": "c0bf7b9ea5d74e8738642a57472be5f1db38b416dfa8d4a5c080120d78d3ad32",
+          "bytes": 72165,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-stale-save-a01",
+      "pid": 9828,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-stale-save-a01/RUN.json",
+        "sha256": "b80ed02a31bc6f6fd8e7624ef2cee2eea34feb4b4e50135af5b96bc278fe936a",
+        "bytes": 2084
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-stale-save-a01/layout.json",
+        "sha256": "3e3b03fce7b7dd0709580e73f2d12d6c103b38786aeea7479677a234f0254082",
+        "bytes": 82178
+      },
+      "receipt": {
+        "bytesWritten": true,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "liveDemandChangedBeforeSave": true,
+        "mode": "persistence-save",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/stale.ltcp",
+        "projectRead": false,
+        "projectSha256": "2a5e4b9701b4ab215d6108edf49a1b597e3a3cc39fd91dabe204a3fbba9ab373",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "seed": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-fixture-ff051773-aa3c-4c49-9389-025c51b32ab5/mixed.ltcp",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-stale-save-a01/client.png",
+          "sha256": "009c534329de9553031f8e6c49eea3e91fc4111c6fc515fa79a0a5f72382edf7",
+          "bytes": 67410,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-stale-open-a01",
+      "pid": 6084,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-stale-open-a01/RUN.json",
+        "sha256": "2e5de2f0fb6dc603eacbf0be8675470d1ce2a2be643e3ec33ef8846c5cced94b",
+        "bytes": 1811
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-stale-open-a01/layout.json",
+        "sha256": "2ceebdabf116a23e8c892b60b8f0b0fd5807238c8fd5de28f8a4fe7da501d42b",
+        "bytes": 82178
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/stale.ltcp",
+        "projectRead": true,
+        "projectSha256": "2a5e4b9701b4ab215d6108edf49a1b597e3a3cc39fd91dabe204a3fbba9ab373",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-stale-open-a01/client.png",
+          "sha256": "009c534329de9553031f8e6c49eea3e91fc4111c6fc515fa79a0a5f72382edf7",
+          "bytes": 67410,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-part3-a01",
+      "pid": 2792,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part3-a01/RUN.json",
+        "sha256": "b9f14889a51bf807d92a0e56d20ed9ac21ca4bc1428c3375c5a3d3bf58956449",
+        "bytes": 1848
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part3-a01/layout.json",
+        "sha256": "761943de6e3dd2b46b647e68191623ce1124fac89185f0ed82dc4bdb77464f19",
+        "bytes": 83043
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": true,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "selectedSource": "part-3",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-part3-a01/client.png",
+          "sha256": "59a4d92ccfbde67c599ed4ba9e266dd4d3a58a44c4d788f28f63a7ca45b98dfc",
+          "bytes": 135121,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-part4-a01",
+      "pid": 23104,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part4-a01/RUN.json",
+        "sha256": "505eb5ce4dee5be33d779ebd32fae78e535a069fd31aa266240d36a01cea3f5d",
+        "bytes": 1849
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part4-a01/layout.json",
+        "sha256": "4f6cf4357682624011fd312eb2d3caa9d1882941046228ec60cecd015c921d94",
+        "bytes": 83035
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": true,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "selectedSource": "part-4",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-part4-a01/client.png",
+          "sha256": "db9efdc22b327e9fa2561e1dd3e7f68ee831882600512fa7383f8d365b9a229c",
+          "bytes": 70206,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-part5-a01",
+      "pid": 1928,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part5-a01/RUN.json",
+        "sha256": "2a84c33620f023d08a462a1c4ae835c72b198588793b9eb8d81fd35960623d03",
+        "bytes": 1848
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part5-a01/layout.json",
+        "sha256": "b3d645f9ddbaa58553850d99032f2fc3eeaa6c2ccafc077916d3e6984c31915a",
+        "bytes": 83034
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": true,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "selectedSource": "part-5",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-part5-a01/client.png",
+          "sha256": "b9a5356092f4d8a0a3ad6a56c10d85bb5db140c57751bc71a2883c765672eed0",
+          "bytes": 69850,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-part6-a01",
+      "pid": 22868,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part6-a01/RUN.json",
+        "sha256": "3d85301913b105cb1e7061489bcbb9be8e1832c73c8770d31ce9b1cdea79afea",
+        "bytes": 1849
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part6-a01/layout.json",
+        "sha256": "94068d668b20607aeb08bb8dc51f6c2def9f3abf803dd5495dbf86cf44a2d3dd",
+        "bytes": 84206
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": true,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "selectedSource": "part-6",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-part6-a01/client.png",
+          "sha256": "b0f056a64d4b9181e390451e354c977730758598325ae90e5dc03d91d7f71611",
+          "bytes": 136176,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-part2-a01",
+      "pid": 18028,
+      "harnessExitCode": 0,
+      "expectedRejection": false,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part2-a01/RUN.json",
+        "sha256": "42ecaaa286bd9c5375e872f207448d8ecaaf666609bb904a13abd1a7c4f29952",
+        "bytes": 1849
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part2-a01/layout.json",
+        "sha256": "445e84c90316a3fdbdf6033880953ccd0d61658c14e2e2368ef1fa61d68938a1",
+        "bytes": 83036
+      },
+      "receipt": {
+        "bytesWritten": false,
+        "dirty": false,
+        "error": "",
+        "generation": "2",
+        "hasToolpaths": false,
+        "mode": "persistence-open",
+        "parts": 6,
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "projectRead": true,
+        "projectSha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+        "results": 7,
+        "scenario": "g3-mixed-sources",
+        "selectedSource": "part-2",
+        "success": true,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-part2-a01/client.png",
+          "sha256": "2a7016a66b1f8954d9a2730d963f8d42469738503a16694b4918eb2e34572c0f",
+          "bytes": 115170,
+          "modelOpened": true
+        }
+      ]
+    },
+    {
+      "attempt": "g3-r43-reject-a01",
+      "pid": 748,
+      "harnessExitCode": 1,
+      "expectedRejection": true,
+      "run": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-reject-a01/RUN.json",
+        "sha256": "5d1b7b469adf03f95d49c5c95d37f9de81e17971ece5ec41bf3752dfefb86616",
+        "bytes": 1661
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-reject-a01/layout.json",
+        "sha256": "5b02e653798dd2050cee9d0bcb362f521f119d7003a06dc80df5085b3cbcb8fa",
+        "bytes": 79640
+      },
+      "receipt": {
+        "error": "Nonzero rectangular seam has no verified angular adapter",
+        "mode": "persistence-open",
+        "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/unsupported-rectangular-seam.ltcp",
+        "scenario": "g3-mixed-sources",
+        "success": false,
+        "transport": "app-owned Qt dialog driver; no desktop input"
+      },
+      "images": [
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-reject-a01/client.png",
+          "sha256": "780513ee8c7f109ee6ef9a04147f6bb06db1e245c309886596a6eeb9941b7d82",
+          "bytes": 55654,
+          "modelOpened": true
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/g3-r43-reject-a01/openSnapshotDialog.png",
+          "sha256": "66083f20b243751a3a9cb7cb09c0fe83952b40d3eeb59fc432c1882896694460",
+          "bytes": 13402,
+          "modelOpened": true
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "screen": "TK-MAIN-001",
+      "baseline": {
+        "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+        "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+        "bytes": 31723
+      },
+      "reference": {
+        "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/part-context.png",
+        "sha256": "d63aa0d91fcdbe58b60ebaba2ba5cbf25daa68c07c4eefec0d2ef2f7bffb6950",
+        "bytes": 76466
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-part3-a01/client.png",
+        "sha256": "59a4d92ccfbde67c599ed4ba9e266dd4d3a58a44c4d788f28f63a7ca45b98dfc",
+        "bytes": 135121
+      },
+      "comparison": {
+        "path": "debug_output/g3-r43-binary-a01/source-comparison.png",
+        "sha256": "98f8a5a9e4fe2bb01ca9c83d25b23b430dde51825710c448a815326e0dac1491",
+        "bytes": 231265
+      },
+      "wholeState": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "regional": "Inherited ribbon/panel/Results columns retained; real source geometry checked separately",
+      "modelOpenedOriginals": true,
+      "modelOpenedComparison": true
+    },
+    {
+      "screen": "TK-FLOW-007",
+      "baseline": {
+        "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+        "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+        "bytes": 30752
+      },
+      "reference": {
+        "path": "docs/approved/TK-FLOW-007/B07-R01-P1/screens/nested.png",
+        "sha256": "3ed69f288ef18b6da3b2314081864801c96ed7047d79f6feac1c07b961da9e05",
+        "bytes": 87588
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/g3-r43-open-a01/client.png",
+        "sha256": "c0bf7b9ea5d74e8738642a57472be5f1db38b416dfa8d4a5c080120d78d3ad32",
+        "bytes": 72165
+      },
+      "comparison": {
+        "path": "debug_output/g3-r43-binary-a01/result-comparison.png",
+        "sha256": "65dd736ef1a981cbfd20b4d932a333072452ad3b1779cac66a76ab0c8d5365cd",
+        "bytes": 166361
+      },
+      "wholeState": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "regional": "Inherited ribbon/panel/Results columns retained; real source geometry checked separately",
+      "modelOpenedOriginals": true,
+      "modelOpenedComparison": true
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "src/pipeline/SourceGeometry.h",
+      "sha256": "1ad0dae7a541b818f8653832a6ab3debb167085870f5f33f13e613f97c21c88b",
+      "bytes": 303
+    },
+    {
+      "path": "src/pipeline/SourceGeometry.cpp",
+      "sha256": "25281c76b09b767e46627273f57ffe1bbde913b3580f37eb7cd6824240d9c1d1",
+      "bytes": 3578
+    },
+    {
+      "path": "src/pipeline/CMakeLists.txt",
+      "sha256": "edad26b4ebc9e6e486ce977820068302659e190dda6d26073d18e01e9e089ce6",
+      "bytes": 514
+    },
+    {
+      "path": "src/geometry/api/ITubeAnalyzer.h",
+      "sha256": "686c4ee0aaa95896a4eb389295220c513c034b949b6a03b4808f0b07953f5a95",
+      "bytes": 2021
+    },
+    {
+      "path": "src/geometry/occt/OcctTubeAnalyzer.cpp",
+      "sha256": "95cae5202d5b28d5a0ae7da80bb8884acfba41fb935a416d86a217686555bce2",
+      "bytes": 32149
+    },
+    {
+      "path": "src/geometry/occt/OcctPartBuilder.cpp",
+      "sha256": "c52a7e60c7ceb841c10c7d06da970a579da3c412abec980fa0b225eb10e3fca8",
+      "bytes": 6515
+    },
+    {
+      "path": "src/geometry/occt/OcctSurfaceMapper.cpp",
+      "sha256": "99577dd8b183faf6ad8b0bdd336acb8ca4936b6ff59fe95ff4212880d5c87415",
+      "bytes": 12313
+    },
+    {
+      "path": "src/import/StepImportStage.h",
+      "sha256": "a3d7f9f30bed479bc676a6dfdb1624768fcc993b6a6c6161bee360e386fc562c",
+      "bytes": 757
+    },
+    {
+      "path": "src/import/StepImportStage.cpp",
+      "sha256": "2125bd2dc7761bb3205e8f733a427de2cc60c2a44df430f6fe345dd3275a6311",
+      "bytes": 1900
+    },
+    {
+      "path": "src/wrapping/DxfWrapStage.cpp",
+      "sha256": "4ec14d40993e56a4258d8e157d4078ec1826c313e820cb54a78e14a6792dc838",
+      "bytes": 5650
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "cf461a5b2c36c3926eb5ef877f427790bf2f21afb62629229969d2110c71c419",
+      "bytes": 52003
+    },
+    {
+      "path": "src/ui/PortableProjectRestore.cpp",
+      "sha256": "c6f3a959e73821015c894140cf7f28429cbdc2df63f64b556b8af398516a4586",
+      "bytes": 8314
+    },
+    {
+      "path": "src/ui/ProjectPersistence.cpp",
+      "sha256": "121bdfef0f97e40733f7565fdfcfb7caf486e0429bbc8e330043b2991f344eb0",
+      "bytes": 4581
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "sha256": "25fd2d1c8939b3d5306e75e86502c655d4ab6276088bfd291d41fa91ed1f3542",
+      "bytes": 3969
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "9339e638f716f3ba47bca6dce71e7699f6efe242f80792c2b853bbfab573cb15",
+      "bytes": 61467
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "7078cfb8f57c28134aedd888bcc1f77bc5f6bd9b195b01ada0823414b65be859",
+      "bytes": 113799
+    },
+    {
+      "path": "src/ui/dialogs/ImportDialog.cpp",
+      "sha256": "98bd0d1bd39be0c537c77bc4ceb9321102f2b14e568b348db014d53782742402",
+      "bytes": 18968
+    },
+    {
+      "path": "src/ui/PersistenceDiagnostics.cpp",
+      "sha256": "0b217980543dedc7d52edc6004be9acd61f47f84d5f1cdd000ea94062045600f",
+      "bytes": 5527
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "e10b79dd53d16ae2cb8b32a6b2b5f6097d400c4643ccfa016bb86cdd69aa2bf8",
+      "bytes": 22205
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "sha256": "5a78129a79e34a088e0af6bfce490cd58a155a8984f33362ba7cf40d84422380",
+      "bytes": 5501
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "1c35ad198476b4d870d6694cd7145ef1d4d1f2c6a87538366ef8b1273774cc54",
+      "bytes": 10651
+    },
+    {
+      "path": "tests/test_g3_reconstruction.cpp",
+      "sha256": "804298a39e1c936a2ca3daec1781621acfee50208632346df369a40f5d6c4d63",
+      "bytes": 20950
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "7566b3d496a1659650f86b4f3564eaaad4a6bebff2cc5d0aad52ddac96666d04",
+      "bytes": 9764
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "73436786ae5d08dfd31fddff5b3536d9c5be50b302686be81a0f49994ca2be4f",
+      "bytes": 7538
+    }
+  ],
+  "inspection": {
+    "actualPngCount": 11,
+    "selectedReferenceCount": 2,
+    "comparisonSheetCount": 2,
+    "appOwnedCapture": "QWidget render + actual OCCT framebuffer, client1366x768/DPR1",
+    "nativeCUA": "NOT_ATTEMPTED_THIS_RUN; historical R42 issue remains UNVERIFIED",
+    "desktopGDI": "NOT_REPEATED_THIS_RUN; R42 interactive File evidence retains R42 hash",
+    "failure": "Final R43 rejects unsupported rectangular seam, displays error; populated-live selection preservation verified by G3Unsupported test",
+    "stale": "Real controller demand edit before Save; separate-process Open visibly Stale and playback unavailable; contextExportCurrent disabled in layout receipt"
+  },
+  "remaining": [
+    "Advanced-authoring unsupported geometry: Ellipse/Stadium/angled ends/rounded parametric corners/marking-hole solids/nonzero rectangular seam/unsupported import adapters/arbitrary CAD recognition",
+    "G4/full cam-job codec, normal/arc/units/power/path producer and actual consumer offset-once acceptance",
+    "Full workspace same-fixture parity; native transport; physical output disabled"
+  ],
+  "processes": {
+    "preExisting": [
+      {
+        "pid": 19852,
+        "name": "TubeKit.exe",
+        "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+        "touched": false
+      }
+    ],
+    "agentCreatedPids": [
+      16940,
+      8444,
+      9828,
+      6084,
+      2792,
+      23104,
+      1928,
+      22868,
+      18028,
+      748
+    ],
+    "allAgentCreatedPidsAbsent": true,
+    "finalInventory": {
+      "path": "debug_output/g3-r43-binary-a01/final-process-inventory.json",
+      "sha256": "92f58f35faa32cc09749248240ac445e042b28507a9787c032a703327df20fc4",
+      "entries": [
+        {
+          "ProcessId": 19852,
+          "Name": "TubeKit.exe",
+          "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+        }
+      ]
+    },
+    "idleBuildWorker": {
+      "pid": 9272,
+      "observed": "orphaned MSBuild nodeReuse worker, no window",
+      "outcome": "exited before cleanup command ran; no termination performed"
+    },
+    "verifiedAt": "2026-11-14T02:24:15.266921+07:00"
+  }
+}

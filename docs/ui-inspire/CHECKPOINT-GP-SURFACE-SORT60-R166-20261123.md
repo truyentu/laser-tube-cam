@@ -1,0 +1,17 @@
+# GP R166 Surface ON / Sort60 checkpoint
+
+Updated:23-Nov-2026 Asia/Bangkok. Research only. User requested SurfaceON with external Sort60.
+
+444 questions:309 RECORDED_BOUNDED/91 inherited/17 OPEN/8 BLOCKED_EVIDENCE/6 N/A/13 DEFERRED;115 baseline IDs retained;25 exact residuals. Full GP PARTIAL; master EXECUTING;18/36 packages DONE_BOUNDED; Qt UNCHANGED.
+
+R166 tests Arc SurfaceON with external Sort60, fixed accuracy0.001/Max200/Y/SegmentON60 and explicit raw SortY. It produces four groups of four in displayed order Bottom-low,Bottom-high,Right-low,Right-high; native2D membership/start markers/visible routes match stored ON100(R163) and OFF60/100(R165). Sort60 is read back after the producer. No external-length or Surface discriminator observed in this bounded case; no universal independence/internal algorithm inferred. No new Square trial, geometry fixture or coverage-row closure; three focus gates stay OPEN.
+
+[R166 report](../graphic-process/native-evidence/GP-SURFACE-SORT60-R166-20261123.md) · [25 residuals](../graphic-process/behavior-survey/handoff/R166-RESIDUAL-HANDOFF.md) · [Research QA](../../debug_output/gp-surface-sort60-r166-20261123/DOC-EVIDENCE-QA.json)
+
+R166/053: original gp08-arc-array-r0-20261119 active,80x80/R0/t2/L200/eight circles/two ends; no selection/menu/modal/pick/retained own unit. All5 established task history units individually undone; protected next R corner adjust/lower history untouched. Sort100 reopened043,Cancel044; Arc0.001/Max200/X/SegmentOFF60/SurfaceON reopened051,Cancel052. Restoration Confirm049 reports requirements-not-met/Cancel and creates no established own history unit; no Undo sent for that failure. Square/Batch/Bridge unchanged; inherited Lead/Profile obligations separate. Sort menu Face042 matches starting Face010; no broader UI-state rollback claimed. Square2/6,Arc4/4/sourcechecksOFF; old locked Results402/600,Count1/two placements/remnants0/198 preserved. Pre-existing unsaved user TubeKit PID18940/main16779300/exact C:/RayToolSoftWare/TubeKit/TubeKit.exe retained for workspace preservation/continuation; no agent-created app. Guarded Pillow main1364x726/window[23,-12,1387,714],editor1188x732; native screenshots/client/DPI/monitor inherited UNVERIFIED. Last input052;053 capture-only. No Save/Export/Delete/kill/discard/product/helper/algorithm/security/approved/prepared change or product build/test.
+
+## Resume boundary
+
+The planned SurfaceON/external60 branch is assessed; the existing two-face order hypothesis now has no observed discriminator across stored ON/OFF and60/100 trials. Do not repeat these arrays or sweep more lengths without a distinct source-backed prediction. Arc Surface, Square Surface and generic eligibility remain OPEN. Before another producer, qualify a different cross-face path/partition condition or supported native membership/process property; no next fixture is yet qualified. Use read-only source/property review first, retain25 residual gates and keep research separate from implementation.
+
+Fresh inventory/capture/view required. No approval pending. All51 PNGs in this batch opened; absent007/011 are after-capture failures reconciled by008/012 without replay. Native2D027 partial repaint resolved by capture028. First006 Open and010 Face menu inputs were sent; failure text does not establish no input. No own unit retained, all5 undone; no Undo for failed restoration049. Source/hash/receipt/count/link QA is separate from native capture parity or product acceptance. One-shot synchronization must not be replayed.

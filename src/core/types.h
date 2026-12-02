@@ -31,7 +31,17 @@ enum class SurfaceType {
 enum class ProfileType {
     Round,
     Rectangular,
-    Square
+    Square,
+    Ellipse,
+    Stadium,
+    Angle,
+    Channel,
+    HBeam,
+    HotRolledAngle,
+    HotRolledChannel,
+    FlatSteel,
+    CSteel,
+    TSteel
 };
 
 enum class FeatureType {
@@ -51,12 +61,14 @@ enum class FeatureType {
 
 enum class FeatureOrigin {
     FromSTEP,
-    FromDXF
+    FromDXF,
+    Drawn
 };
 
 enum class ImportSource {
     STEP,
     DXF,
+    Drawn,   // part vẽ parametric (PartDrawSpec) thay vì import file
     None
 };
 

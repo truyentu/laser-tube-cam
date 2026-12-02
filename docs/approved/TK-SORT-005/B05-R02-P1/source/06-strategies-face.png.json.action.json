@@ -1,0 +1,13 @@
+{
+  "status": "REFUSED_OR_FAILED",
+  "action": "popup-click",
+  "source": "debug_output/tubekit-b05-live-r02/06-strategies-face.png.json",
+  "source_sha256": "07631510a4f20434680efe70b01141842ada45129ac1cb4e04bd85da4b59a73a",
+  "caller_attests_image_viewed": true,
+  "point": [
+    1098,
+    254
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "error": "Expected one visible TubeKit window named 'Sort by face'; found 0"
+}

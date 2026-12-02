@@ -1,0 +1,87 @@
+{
+  "scope": "Fixed RGB crop diagnostic only; no automated visual acceptance.",
+  "before_executable_sha256": "18dc5f97c50dca2131766769e7b53b1af779c7aa3b5b1f12008e4cbb25582822",
+  "final_executable_sha256": "37b6b86b3bb090de5b23cf72874dec9b1721b1b22bfa38f7603f3e149cedc9b5",
+  "regions": {
+    "checkedRadio": {
+      "bounds": [
+        39,
+        149,
+        52,
+        162
+      ],
+      "before": {
+        "meanChannelDifference": 0.17357001972386588,
+        "maxChannelDifference": 2
+      },
+      "final": {
+        "meanChannelDifference": 0.17357001972386588,
+        "maxChannelDifference": 2
+      }
+    },
+    "uncheckedRadio": {
+      "bounds": [
+        180,
+        149,
+        193,
+        162
+      ],
+      "before": {
+        "meanChannelDifference": 0.126232741617357,
+        "maxChannelDifference": 1
+      },
+      "final": {
+        "meanChannelDifference": 0.126232741617357,
+        "maxChannelDifference": 1
+      }
+    },
+    "targetChevron": {
+      "bounds": [
+        606,
+        229,
+        617,
+        239
+      ],
+      "before": {
+        "meanChannelDifference": 1.3666666666666667,
+        "maxChannelDifference": 12
+      },
+      "final": {
+        "meanChannelDifference": 0.6727272727272727,
+        "maxChannelDifference": 8
+      }
+    },
+    "countCaption": {
+      "bounds": [
+        41,
+        282,
+        133,
+        295
+      ],
+      "before": {
+        "meanChannelDifference": 3.387402452619844,
+        "maxChannelDifference": 37
+      },
+      "final": {
+        "meanChannelDifference": 3.387402452619844,
+        "maxChannelDifference": 37
+      }
+    },
+    "dialogTitle": {
+      "bounds": [
+        21,
+        28,
+        281,
+        56
+      ],
+      "before": {
+        "meanChannelDifference": 5.047710622710623,
+        "maxChannelDifference": 187
+      },
+      "final": {
+        "meanChannelDifference": 3.7366300366300367,
+        "maxChannelDifference": 165
+      }
+    }
+  }
+}

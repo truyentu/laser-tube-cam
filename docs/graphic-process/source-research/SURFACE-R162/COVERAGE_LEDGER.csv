@@ -1,0 +1,11 @@
+source_id,unit_id,chapter,section,pdf_page,printed_page,batch_id,page_type,text_status,image_status,ocr_status,relevance,evidence_ids,review_status,reviewer,notes
+SRC-001,P013,TubeKit manual,Import context,13,13,R162,procedure,READ,IMAGE_REVIEWED,NOT_USED,CONTEXT,E-SURFACE-009,REVIEWED,Codex,Text and full-page image opened; current-build binding not inferred
+SRC-001,P044,TubeKit manual,Flycut,44,44,R162,procedure,READ,IMAGE_REVIEWED,NOT_USED,CONTEXT,E-SURFACE-006,REVIEWED,Codex,Text and full-page image opened; current-build binding not inferred
+SRC-001,P045,TubeKit manual,Flycut,45,45,R162,procedure,READ,IMAGE_REVIEWED,NOT_USED,CONTEXT,E-SURFACE-007,REVIEWED,Codex,Text and full-page image opened; current-build binding not inferred
+SRC-001,P046,TubeKit manual,Flycut,46,46,R162,procedure,READ,IMAGE_REVIEWED,NOT_USED,CONTEXT,E-SURFACE-008,REVIEWED,Codex,Text and full-page image opened; current-build binding not inferred
+SRC-001,P072,TubeKit manual,Sort by face,72,72,R162,procedure,READ,IMAGE_REVIEWED,NOT_USED,PRIMARY,E-SURFACE-001,REVIEWED,Codex,Text and full-page image opened; current-build binding not inferred
+SRC-002,release353,Installed OEM/native,release353,line353,N/A,R162,text,READ,NOT_APPLICABLE,NOT_USED,PRIMARY,E-SURFACE-002,REVIEWED,Codex,Bounded direct evidence only
+SRC-002,release505,Installed OEM/native,release505,line505,N/A,R162,text,READ,NOT_APPLICABLE,NOT_USED,PRIMARY,E-SURFACE-010,REVIEWED,Codex,Bounded direct evidence only
+SRC-003,labels,Installed OEM/native,labels,IDs-and-lines,N/A,R162,text,READ,NOT_APPLICABLE,NOT_USED,PRIMARY,E-SURFACE-003,UNVERIFIED,Codex,Resources directly read; runtime tooltip/property binding OPEN
+SRC-004,recipe,Installed OEM/native,recipe,IsFlyByFace-nodes,N/A,R162,text,READ,NOT_APPLICABLE,NOT_USED,PRIMARY,E-SURFACE-004,REVIEWED,Codex,Bounded direct evidence only
+SRC-005,native,Installed OEM/native,native,screens015-and024,N/A,R162,ui,READ,IMAGE_REVIEWED,NOT_USED,PRIMARY,E-SURFACE-005;E-SURFACE-011,REVIEWED,Codex,Bounded direct evidence only

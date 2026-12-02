@@ -1,0 +1,495 @@
+[
+  {
+    "id": "workspace",
+    "query": "",
+    "actions": [],
+    "source": null,
+    "note": "Exact B07 selected shell, only review badge changed"
+  },
+  {
+    "id": "file-menu",
+    "query": "report=file-menu",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#menu-content",
+        "text": "Nesting report"
+      },
+      {
+        "type": "assertText",
+        "selector": "#menu-content",
+        "text": "Quotation config para"
+      }
+    ],
+    "source": "003-file-menu",
+    "note": "B07 menu adaptation adds2entries"
+  },
+  {
+    "id": "simple",
+    "query": "fixture=native&report=simple",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "Part info:"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "Tube info:"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "Nest list:"
+      },
+      {
+        "type": "waitFor",
+        "selector": "#rp-save-template:disabled"
+      }
+    ],
+    "source": "007-report-maximized",
+    "note": "Simple native fixture layout, target unknowns/adaptations explicit"
+  },
+  {
+    "id": "detailed",
+    "query": "fixture=native&report=detailed",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "Nest summary:"
+      }
+    ],
+    "source": "008-detailed-top",
+    "note": "Detailed adds Summary before Nest list"
+  },
+  {
+    "id": "detailed-summary",
+    "query": "fixture=native&report=detailed-summary",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-summary-section",
+        "text": "6.733%"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-summary-section",
+        "text": "5.033%"
+      }
+    ],
+    "source": "010-detailed-summary-right",
+    "note": "Regional summary columns; no native grand total claim"
+  },
+  {
+    "id": "simple-list",
+    "query": "fixture=native&report=simple-list",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-list-section",
+        "text": "Same-part count"
+      }
+    ],
+    "source": "013-simple-list",
+    "note": "List consolidated by source ID adaptation"
+  },
+  {
+    "id": "detailed-list",
+    "query": "fixture=native&report=detailed-list",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-list-section",
+        "text": "6000"
+      }
+    ],
+    "source": "011-detailed-list-page2",
+    "note": "Detailed list; source different scroll offset"
+  },
+  {
+    "id": "native-totals",
+    "query": "fixture=native&report=simple-totals",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-placed-total",
+        "text": "6"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-stock-total",
+        "text": "3"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-span-total",
+        "text": "906"
+      }
+    ],
+    "source": "010-detailed-summary-right",
+    "note": "Proposed totals reconcile native visible rows"
+  },
+  {
+    "id": "shared",
+    "query": "fixture=shared&report=simple-totals",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-span-total",
+        "text": "302"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-stock-total",
+        "text": "1"
+      }
+    ],
+    "source": "019-report-closed",
+    "note": "Target shared-stock arithmetic, source context only"
+  },
+  {
+    "id": "repeats",
+    "query": "fixture=repeats&report=simple-totals",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-placed-total",
+        "text": "6"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-stock-total",
+        "text": "3"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-span-total",
+        "text": "606"
+      }
+    ],
+    "source": null,
+    "note": "PROPOSED repeats>1 native OPEN"
+  },
+  {
+    "id": "weighted",
+    "query": "fixture=weighted&report=simple-totals",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-totals-section",
+        "text": "8.03%"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-stock-total",
+        "text": "4"
+      }
+    ],
+    "source": null,
+    "note": "PROPOSED weighted totals"
+  },
+  {
+    "id": "empty",
+    "query": "fixture=empty&report=simple",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "No nesting report available"
+      }
+    ],
+    "source": null,
+    "note": "PROPOSED no-result behavior, exact empty Main excluded"
+  },
+  {
+    "id": "stale",
+    "query": "fixture=stale&report=simple",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "stale results"
+      }
+    ],
+    "source": null,
+    "note": "PROPOSED stale gate; no numerical report"
+  },
+  {
+    "id": "no-current",
+    "query": "fixture=no-current&report=simple",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-status",
+        "text": "3 stocks · 6 placed parts"
+      }
+    ],
+    "source": null,
+    "note": "PROPOSED fixed All results even no current"
+  },
+  {
+    "id": "checked",
+    "query": "fixture=checked&report=simple",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-status",
+        "text": "3 stocks · 6 placed parts"
+      }
+    ],
+    "source": "024-report-checked-recovered",
+    "note": "current1/checked0 still All; native fixture-bounded evidence"
+  },
+  {
+    "id": "quotation",
+    "query": "fixture=native&report=quotation",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "Pricing is not available"
+      }
+    ],
+    "source": "017-pricing-config",
+    "note": "Visible destination replaced with scoped reason, editable pricing deferred"
+  },
+  {
+    "id": "output",
+    "query": "fixture=native&report=output",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "creates no PDF file"
+      }
+    ],
+    "source": "007-report-maximized",
+    "note": "Visible output reason; no file/printing producer"
+  },
+  {
+    "id": "simple-right",
+    "query": "fixture=native&report=simple-right",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-preview",
+        "text": "Part length (mm)"
+      }
+    ],
+    "source": "014-simple-part-tube-right",
+    "note": "Right edge columns readable via native-style horizontal scroll"
+  },
+  {
+    "id": "summary-right",
+    "query": "fixture=native&report=detailed-summary-right",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-summary-section",
+        "text": "Not available"
+      }
+    ],
+    "source": "010-detailed-summary-right",
+    "note": "Right edge unknown Cutting length/Price columns retained"
+  },
+  {
+    "id": "list-right",
+    "query": "fixture=native&report=simple-list-right",
+    "actions": [
+      {
+        "type": "assertText",
+        "selector": "#rp-list-section",
+        "text": "Thumbnail"
+      }
+    ],
+    "source": "013-simple-list",
+    "note": "Right edge thumbnail column and source counts"
+  },
+  {
+    "id": "roundtrip",
+    "query": "",
+    "actions": [
+      {
+        "type": "click",
+        "selector": "#tool-file"
+      },
+      {
+        "type": "click",
+        "selector": "#file-report"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-detailed"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-simple"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-simple"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-quotation"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-close"
+      },
+      {
+        "type": "assertText",
+        "selector": "#status",
+        "text": "workspace unchanged"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#rp-window"
+      }
+    ],
+    "source": null,
+    "note": "Open/templates/no-op/notice/Close preserves B07 workspace"
+  },
+  {
+    "id": "deferred-actions",
+    "query": "fixture=native&report=simple",
+    "actions": [
+      {
+        "type": "click",
+        "selector": "#rp-import-template"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "Custom template import"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-export-template"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "Template file export"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-save-as"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "Custom template editing"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-excel"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "creates no workbook"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-pdf"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "creates no PDF file"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-print"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "No print job"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-quotation"
+      },
+      {
+        "type": "assertText",
+        "selector": "#rp-notice-reason",
+        "text": "No prices were changed"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-notice-close"
+      },
+      {
+        "type": "click",
+        "selector": "#rp-close"
+      },
+      {
+        "type": "assertText",
+        "selector": "#status",
+        "text": "workspace unchanged"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#rp-window"
+      }
+    ],
+    "source": null,
+    "note": "All7deferred controls reason/return; no mutation"
+  },
+  {
+    "id": "busy",
+    "query": "",
+    "actions": [
+      {
+        "type": "click",
+        "selector": "#sim-play"
+      },
+      {
+        "type": "waitFor",
+        "selector": "#tool-file:disabled"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#rp-window"
+      },
+      {
+        "type": "click",
+        "selector": "#sim-stop"
+      }
+    ],
+    "source": null,
+    "note": "Busy playback prevents entry; no new report snapshot"
+  }
+]

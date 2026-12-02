@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-11T03:20:36+07:00",
+  "trigger": "User reloaded Visual Studio Code and requested a fresh check",
+  "status": "SCREENSHOT_TIMEOUT_PERSISTS",
+  "target": "laser-tube-cam-ui-r02.exe / laser_asking",
+  "selection": "Fresh list_windows, exact executable/main title, unique returned match; fresh selection again before one retry",
+  "screenshot_attempts": [
+    {"elapsed_ms": 5646, "error": "window capture timed out: timed out waiting on channel"},
+    {"elapsed_ms": 5639, "error": "window capture timed out: timed out waiting on channel"}
+  ],
+  "accessibility": {"status": "RETURNED", "elapsed_ms": 669, "title": "laser_asking", "tree_returned": true},
+  "native_screenshot_produced": false,
+  "conclusion": "VS Code reload did not resolve the screenshot failure; lower-level capture/helper cause remains unconfirmed",
+  "new_app_launch": false,
+  "document_input": false,
+  "source_build_or_security_changes": false
+}

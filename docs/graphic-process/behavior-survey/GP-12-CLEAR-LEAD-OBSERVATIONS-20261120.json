@@ -1,0 +1,2486 @@
+{
+  "schema_version": 1,
+  "id": "GP-12-CLEAR-LEAD",
+  "survey_date": "2026-11-20",
+  "recorded_at": "2026-11-20T12:07:15.035783+07:00",
+  "status": "CLEAR_LEAD_REMOVES_OUT_PRESERVES_IN_MICROJOINT_UNDO_RECORDED_BOUNDED",
+  "full_behavior": "GP-12/GP-02/GP-05 PARTIAL",
+  "sources": [
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\raytools\\TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02\\fixtures\\gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": [
+    {
+      "physical_page": 35,
+      "printed_page": 35,
+      "section": "2.3.2",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-035.png",
+      "image_sha256": "6988d4eb26353d3cdd46c54dc6d980a1ecf3d9a023e0c34f71a60239e9631f2d",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-035.txt",
+      "text_sha256": "d2a7cae1523c063bdbf4163aaf94a1375eb40a911b9e7c15f549ba79df36791b"
+    },
+    {
+      "physical_page": 36,
+      "printed_page": 36,
+      "section": "2.3.2",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-036.png",
+      "image_sha256": "410d72f99a313d59efc4ccd1ee0673862bb51177b869335c3bb16bee9b3c877b",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-036.txt",
+      "text_sha256": "c07a718aaab8b1e26eccd4da6387763d1c84050532870445cfabae6d4df60879"
+    },
+    {
+      "physical_page": 40,
+      "printed_page": 40,
+      "section": "2.3.5",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.png",
+      "image_sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.txt",
+      "text_sha256": "58d11630db6ce76b7630ce9101533003ada5440425c49721fc3ce8cecffa1631"
+    },
+    {
+      "physical_page": 48,
+      "printed_page": 48,
+      "section": "2.3.12",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.png",
+      "image_sha256": "d9938133cd5e1cd9895e55cfccbbd618875f99bdb9d579f7af9bc6f17d7812db",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.txt",
+      "text_sha256": "56bedebc00c60e29e21abee07500540f5aa470e63d28016918efb219cb1591ba"
+    }
+  ],
+  "manual_inspection": "Text and all four full-page images opened earlier in this same survey turn, before context compaction",
+  "context": {
+    "exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "image_size": [
+      1364,
+      726
+    ],
+    "dpi": "NOT_FRESHLY_MEASURED",
+    "build": "2.0.0.53437 inherited; About not reopened",
+    "fixture": "Reused rectangular80x80/R0/t2/L200; eight12x20holes/two ends; no import",
+    "selection": "Only hole5 selected for Set lead and Clear; checksOFF, Results empty, RenderingOFF",
+    "preserved": "Preexisting hole4 manual gap; not selected, cleared or undone"
+  },
+  "parameters": {
+    "entry": "In/out Line90deg/3mm, All, cutoffOFF/holeON, two position flagsOFF",
+    "trial": "Selected; inLine90deg/6mm; outLine45deg/4mm; cutoffOFF/holeON; two position flagsOFF",
+    "microjoint": "Manual2mm; auto modify start point OFF; bottom-edge placement after Set lead",
+    "units": "mm/degrees; parameter inputs only, no fresh endpoint metrology"
+  },
+  "findings": [
+    {
+      "level": "MANUAL",
+      "statement": "Manual48 shows separate lead-in/lead-out Clear entries; does not establish coexistence retention"
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Visible Clear lead immediately below Clear leadin logs Command: Delete lead-out; no extra dialog/warning",
+      "images": [
+        "19",
+        "20"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "After Esc21 diagonal Lead-out gone; horizontal Lead-in and bottom Microjoint gap retained; unselected hole4 gap retained",
+      "images": [
+        "17",
+        "21"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "One actual Undo22 logs Undo: Delete lead-out and restores diagonal; Lead-in/gap/control4 retained",
+      "images": [
+        "22"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Red pick marker present17 is absent21/22; 3 raw green-pixel differences retained, not full target equality",
+      "images": [
+        "17",
+        "21",
+        "22"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/01-entry.png",
+      "sha256": "4e7a7282111c63382de7419988574289734ac4617a526f3ae8aea436ccf046c1",
+      "captured_at": 1795150431.125831,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/02-resume.png",
+      "sha256": "4e7a7282111c63382de7419988574289734ac4617a526f3ae8aea436ccf046c1",
+      "captured_at": 1795150550.4291432,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/03-zoom1.png",
+      "sha256": "eed1b9038e0b093481eff7a01e54770d87af83782b649337561e897af2290146",
+      "captured_at": 1795150561.457827,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/04-zoom2.png",
+      "sha256": "9a35527caa9532eef129910beed7a06af08454644ae0a5e1b9ddb57c0f4da11f",
+      "captured_at": 1795150568.9793785,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/05-select5.png",
+      "sha256": "0c54fc911c7dca930472f4dc0cb3dcfe646d8231e234ff103414f241a6e1370e",
+      "captured_at": 1795150578.7196178,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/06-lead-entry.png",
+      "sha256": "47d18ab2f00b112e531afa3c8287c2b7064ba1504f21a11e0ba2c7f3fe493c03",
+      "captured_at": 1795150590.9312675,
+      "window": {
+        "hwnd": 3084500,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/07-in6.png",
+      "sha256": "38858b4daa763a9a674f7c43816929f2815ce217669748f41ae2f798ec651c82",
+      "captured_at": 1795150602.913112,
+      "window": {
+        "hwnd": 3084500,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/08-out45.png",
+      "sha256": "36cf20839f80cd206d6d7d1e0927e32e6a54a62008e49f163a16ea5dfde5236b",
+      "captured_at": 1795150616.6219995,
+      "window": {
+        "hwnd": 3084500,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/09-out4.png",
+      "sha256": "964846b553deed41e2fdd0caf4ca556b75c0b42d1cd6e98dfe2429dd69889f23",
+      "captured_at": 1795150628.740558,
+      "window": {
+        "hwnd": 3084500,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/10-scope-menu.png",
+      "sha256": "02f5f9e665f51674347a510f1e6bdc4db89faf702bd47a06d8740029062ed39b",
+      "captured_at": 1795150639.0339053,
+      "window": {
+        "hwnd": 3084500,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/11-selected-params.png",
+      "sha256": "c464db3d7ad4f7da9857fcb5ddb34eebdc811463ae237b58af19c9693f1148bc",
+      "captured_at": 1795150649.1524105,
+      "window": {
+        "hwnd": 3084500,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/12-set-both.png",
+      "sha256": "490cd7f45e57f31034852a2f44ce5f40f9806dfe122eb474ed19d38ee51d0876",
+      "captured_at": 1795150659.9820406,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/13-both-solid.png",
+      "sha256": "897c4c186b88324099061e2de525159e049bf3f2e693bb3ce9f6e645577f7964",
+      "captured_at": 1795150670.6903987,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/14-microjoint-params.png",
+      "sha256": "a2e4e001e38a98aad26eeaed8dd53289c316b0a0c1a2e8b66ca17938442785bb",
+      "captured_at": 1795150681.1230483,
+      "window": {
+        "hwnd": 8982834,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        317,
+        217
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/15-place-mode.png",
+      "sha256": "6288d910dbf2b5bb4563c6678b4d372b492059dfca8afe6229871482ae71d312",
+      "captured_at": 1795150691.9404619,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/16-microjoint-placed.png",
+      "sha256": "ba99df4550ffc66080e8a237e8af0cfe46c943d55d23d0b7cfb22899beed8abb",
+      "captured_at": 1795150703.3339813,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/17-both-gap-solid.png",
+      "sha256": "1c4445d75c175deb4d43659ab21dd21697def04fadb6d86956a09899dcfded5e",
+      "captured_at": 1795150714.4222786,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/18-select5-process.png",
+      "sha256": "c7c410b285ce16c4d1495eedb4edb260239db4ec53fcecce29059e161d1abca5",
+      "captured_at": 1795150725.7777207,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/19-clear-menu.png",
+      "sha256": "c0fedaa4b8da4f13e56d1c6a58581408e9d887573193e2b5400e8f245a08b8aa",
+      "captured_at": 1795150736.7431817,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/20-clear-lead.png",
+      "sha256": "031a6da3ac8a84c1ac522a5a34c9f3c8ea41361f00cf37eece7dc5cf6e34f8bb",
+      "captured_at": 1795150749.2459261,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/21-after-solid.png",
+      "sha256": "88f9a029983c29789ada7ff50589b85f0d4de153f564a680270468b53b2b95f0",
+      "captured_at": 1795150759.917977,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/22-undo-clear.png",
+      "sha256": "063e36ab25ed05ce78ef6e1dc69aad40d08d30c1f970439a8fc3632c0b992bfd",
+      "captured_at": 1795150773.9368854,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/23-undo-microjoint.png",
+      "sha256": "8de8a3270a79f354ca022f791359af7b3cdda34787943554623240654e49ed49",
+      "captured_at": 1795150786.1894763,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/24-undo-setlead.png",
+      "sha256": "aafe11b2105e3457a67ca58b3820bdfd8ba2d184869a76793e7b8a691998b585",
+      "captured_at": 1795150796.6887412,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/25-restore-open.png",
+      "sha256": "2c40fda112a446114f1f6bd9ae0e99d7e5b26161f2f29e3c4727a2bd9793ab8f",
+      "captured_at": 1795150811.0678325,
+      "window": {
+        "hwnd": 17238866,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/26-restore-in3.png",
+      "sha256": "e4e8439c33b66ce92a7dec1ac6705db02be0ed46b5a054ff3df92b03bf35f396",
+      "captured_at": 1795150825.5325162,
+      "window": {
+        "hwnd": 17238866,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/27-restore-out90.png",
+      "sha256": "cb262d547e669b360e3ceda87e74365c78c062eb236de640aa88a8b7fc5e4cd9",
+      "captured_at": 1795150839.5153294,
+      "window": {
+        "hwnd": 17238866,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/28-restore-out3.png",
+      "sha256": "44ac0c1db5f58dda7de3b7f0ec9512fa8a7555dad369e9263e7c7562d94e9393",
+      "captured_at": 1795150852.5468614,
+      "window": {
+        "hwnd": 17238866,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/29-restore-scope-menu.png",
+      "sha256": "416a2fa7a0d7de357de7fd256f6357a6eceb01b0837bed1626d3c6f28196a84d",
+      "captured_at": 1795150864.9164252,
+      "window": {
+        "hwnd": 17238866,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/30-restore-all-params.png",
+      "sha256": "2d9b1032a70b6f0119b60fa36e46032858fb7b053dd3f33d33ada92bd866ec62",
+      "captured_at": 1795150876.3420238,
+      "window": {
+        "hwnd": 17238866,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/31-restore-application.png",
+      "sha256": "8cd746d9c48814f7ee91ad103e3bcdadd8bf4da0fac64d19ca78c2961c7e73c9",
+      "captured_at": 1795150887.33244,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/32-undo-restore.png",
+      "sha256": "be14f18fd88789ec9b4f114038b8e8d23cbb94e7c7bee5a3fb79851dafd92ed9",
+      "captured_at": 1795150898.8191833,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/33-entry-params-verified.png",
+      "sha256": "47d18ab2f00b112e531afa3c8287c2b7064ba1504f21a11e0ba2c7f3fe493c03",
+      "captured_at": 1795150909.8174765,
+      "window": {
+        "hwnd": 6359054,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Lead",
+        "rect": [
+          515,
+          53,
+          850,
+          674
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/34-cancel-clean.png",
+      "sha256": "302a06e3477985efcd092cb7bbdcaaae125a0a27224359bd18f9215e87212ade",
+      "captured_at": 1795150921.0668323,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/35-zoomback1.png",
+      "sha256": "f45bb5c4205c04044b7943f104a621a0780fa9fa05f95926e4943b2cc3c6f79e",
+      "captured_at": 1795150929.950373,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-lead-20261120/36-final.png",
+      "sha256": "a741fde7f5683d4a7a28b13d5100daa8aadae6520e643ca9545aa0c9d7cda929",
+      "captured_at": 1795150942.9564872,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    }
+  ],
+  "transport": {
+    "receipt_count": 24,
+    "receipt_statuses": {
+      "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED": 24
+    },
+    "actions": {
+      "click": 18,
+      "popup-click": 3,
+      "escape": 3
+    },
+    "receipts": [
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/04-zoom2.png.json.action.json",
+        "sha256": "9e3d11439106309a1b22260b7428f63e0b3f9a07fcc7088f6b5d5deafce9140c",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/05-select5.png.json.action.json",
+        "sha256": "48c5ed1cdcecb366cd336e377f3325fc28cbf043459379d949c38395a724b7d9",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/09-out4.png.json.action.json",
+        "sha256": "1281d18bba969547b1ee59896b20136aff75ac6ca5322e2cc1ddcbf3c1796736",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/10-scope-menu.png.json.action.json",
+        "sha256": "a295d924d1e8375938d194eed4197fbbc871e26c2a92a385406bd6e1c4b2b931",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/11-selected-params.png.json.action.json",
+        "sha256": "bb1981a511921a86872e4c98fbcb200c08cbfa7384c10e971aa74a126c692cf1",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/12-set-both.png.json.action.json",
+        "sha256": "d41cc827600e7f03358e77f322e1f120727abcf92217913d8a6a52c51a40550c",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/13-both-solid.png.json.action.json",
+        "sha256": "28001c393bc3db492893c628e8a56c1de0f7b35de7aa8809d337f791ed6c9212",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/14-microjoint-params.png.json.action.json",
+        "sha256": "85efe3c04749bce6babfc3df70da19b0de6409c6dbe1d38b05fed3cff5dcd7a9",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/15-place-mode.png.json.action.json",
+        "sha256": "6fb7aa91c9d8f4def46ff6bcde1e5128bfda1a15883281da1f2a1fd14ee40346",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/16-microjoint-placed.png.json.action.json",
+        "sha256": "96d88075f25e88fcab2ffa19e9108fea0c37c1b9fe76330fa755ca0393f937f6",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/17-both-gap-solid.png.json.action.json",
+        "sha256": "60fa6898f394221d2d8404df71530da6e10d393ba36868e11998f83caf8316db",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/18-select5-process.png.json.action.json",
+        "sha256": "9cc55b6ce433ee793256115429d2a05fe1c26c5e87ebcefb56671cfd566849f5",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/19-clear-menu.png.json.action.json",
+        "sha256": "190582d319018f9689d4a746cf31a4397a8b564c1e3760cd51e0c286c2ac3e34",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/20-clear-lead.png.json.action.json",
+        "sha256": "e4fe8b290b06c02ce6c4c75acd1637258e4f3428c723d5cccbeab568b1a155b2",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/21-after-solid.png.json.action.json",
+        "sha256": "33d6454fac38fbab3cdbbdd7243bbfaf6b871215e94ee678925d824a299c1714",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/22-undo-clear.png.json.action.json",
+        "sha256": "467ceb3ed260edfceedaf080f9d90b540071356d6b84b7ad0b35f8d7e24b2807",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/23-undo-microjoint.png.json.action.json",
+        "sha256": "99225f8616e2f8edee9e7a5a9a06b43c618fce2c6c93984d4677276311a80db7",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/24-undo-setlead.png.json.action.json",
+        "sha256": "798daea2b1f81496973cd2ce689ba3a4b9096a68973a0bae8d90fb7fde81edda",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/28-restore-out3.png.json.action.json",
+        "sha256": "65cf74b9daf4832476c1bb7c1cf082848cb060efb93efd871ef845b5204280ec",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/29-restore-scope-menu.png.json.action.json",
+        "sha256": "2221111c071db56061cca48e0693890602b6e9c9255d06d64e6c8ee3577939cc",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/30-restore-all-params.png.json.action.json",
+        "sha256": "342dade06f6151eeecf47a499ee7a1412f7bd2d251c221a592b09346c633c56a",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/31-restore-application.png.json.action.json",
+        "sha256": "65e5da15d964910b24c014a919d2765cb6779bc11101cd18c38eb8bf4fdfa052",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/32-undo-restore.png.json.action.json",
+        "sha256": "32d82ab40755b954b9c2e5ce7851f345e512ac3a966ec50858a2459d760c62a6",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      },
+      {
+        "path": "debug_output/gp12-clear-lead-20261120/33-entry-params-verified.png.json.action.json",
+        "sha256": "7a8258b0eeb0c5481048d6fcf3ea4d471b69dd35ca89b2b8c680b06c978e73fc",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED"
+      }
+    ],
+    "native_input_actions": {
+      "scroll": 4,
+      "set_value": 6
+    },
+    "native_capture": "Inherited UNVERIFIED; not retried in this case; fallback foreground screen capture succeeded",
+    "recovery": "JS global sky binding undefined on one inventory call; initialized supported package and fresh unique inventory; no input sent by failed call",
+    "capture_refusals": 0,
+    "aftercapture_failures": 0,
+    "input_replays": 0,
+    "helper_security_changed": false
+  },
+  "restoration": {
+    "own_edits_undone": 4,
+    "undo_images": [
+      "22",
+      "23",
+      "24",
+      "32"
+    ],
+    "form_restore_application": "All params restore Confirm31 adds temporary lead; Undo32 removes exactly this application",
+    "verified_form": "33-entry-params-verified.png, matches entry06 form body RGB",
+    "final": "36-final.png",
+    "no_input_after_final": true,
+    "next_undo": "Preexisting Manual microjoint; DO NOT RUN",
+    "retained": "UserTubeKit23776 for next survey; preexisting R51PID22856 untouched; no process created/closed",
+    "disk": "No Save/Export/import; no user file deleted; session/history not disk equality"
+  },
+  "raster_checks": {
+    "control4_04_13": {
+      "a": "04-zoom2.png",
+      "b": "13-both-solid.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_17": {
+      "a": "04-zoom2.png",
+      "b": "17-both-gap-solid.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_21": {
+      "a": "04-zoom2.png",
+      "b": "21-after-solid.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_22": {
+      "a": "04-zoom2.png",
+      "b": "22-undo-clear.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_23": {
+      "a": "04-zoom2.png",
+      "b": "23-undo-microjoint.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_24": {
+      "a": "04-zoom2.png",
+      "b": "24-undo-setlead.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_31": {
+      "a": "04-zoom2.png",
+      "b": "31-restore-application.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 822,
+      "changed_pixels": 31,
+      "difference_bbox_xyxy": [
+        575,
+        385,
+        598,
+        392
+      ]
+    },
+    "control4_04_32": {
+      "a": "04-zoom2.png",
+      "b": "32-undo-restore.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "control4_04_34": {
+      "a": "04-zoom2.png",
+      "b": "34-cancel-clean.png",
+      "roi_xyxy": [
+        490,
+        299,
+        619,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 791,
+      "green_pixels_b": 791,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "out_removed": {
+      "a": "17-both-gap-solid.png",
+      "b": "21-after-solid.png",
+      "roi_xyxy": [
+        910,
+        392,
+        935,
+        417
+      ],
+      "mode": "green",
+      "green_pixels_a": 41,
+      "green_pixels_b": 0,
+      "changed_pixels": 41,
+      "difference_bbox_xyxy": [
+        914,
+        392,
+        935,
+        413
+      ]
+    },
+    "out_restored": {
+      "a": "17-both-gap-solid.png",
+      "b": "22-undo-clear.png",
+      "roi_xyxy": [
+        910,
+        392,
+        935,
+        417
+      ],
+      "mode": "green",
+      "green_pixels_a": 41,
+      "green_pixels_b": 41,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "in_preserved_clear": {
+      "a": "17-both-gap-solid.png",
+      "b": "21-after-solid.png",
+      "roi_xyxy": [
+        889,
+        386,
+        936,
+        391
+      ],
+      "mode": "green",
+      "green_pixels_a": 48,
+      "green_pixels_b": 46,
+      "changed_pixels": 2,
+      "difference_bbox_xyxy": [
+        935,
+        389,
+        936,
+        391
+      ]
+    },
+    "in_preserved_undo": {
+      "a": "17-both-gap-solid.png",
+      "b": "22-undo-clear.png",
+      "roi_xyxy": [
+        889,
+        386,
+        936,
+        391
+      ],
+      "mode": "green",
+      "green_pixels_a": 48,
+      "green_pixels_b": 48,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "in_horizontal_core": {
+      "a": "17-both-gap-solid.png",
+      "b": "21-after-solid.png",
+      "roi_xyxy": [
+        889,
+        388,
+        935,
+        389
+      ],
+      "mode": "green",
+      "green_pixels_a": 45,
+      "green_pixels_b": 45,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "gap_preserved_clear_raw": {
+      "a": "17-both-gap-solid.png",
+      "b": "21-after-solid.png",
+      "roi_xyxy": [
+        836,
+        470,
+        937,
+        477
+      ],
+      "mode": "green",
+      "green_pixels_a": 81,
+      "green_pixels_b": 84,
+      "changed_pixels": 3,
+      "difference_bbox_xyxy": [
+        887,
+        473,
+        890,
+        474
+      ]
+    },
+    "gap_preserved_undo": {
+      "a": "21-after-solid.png",
+      "b": "22-undo-clear.png",
+      "roi_xyxy": [
+        836,
+        470,
+        937,
+        477
+      ],
+      "mode": "green",
+      "green_pixels_a": 84,
+      "green_pixels_b": 84,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "target_before_undo_raw": {
+      "a": "17-both-gap-solid.png",
+      "b": "22-undo-clear.png",
+      "roi_xyxy": [
+        832,
+        300,
+        957,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 824,
+      "green_pixels_b": 827,
+      "changed_pixels": 3,
+      "difference_bbox_xyxy": [
+        887,
+        473,
+        890,
+        474
+      ]
+    },
+    "target_clean": {
+      "a": "04-zoom2.png",
+      "b": "24-undo-setlead.png",
+      "roi_xyxy": [
+        832,
+        300,
+        957,
+        479
+      ],
+      "mode": "green",
+      "green_pixels_a": 737,
+      "green_pixels_b": 737,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "cleanup_viewport": {
+      "a": "24-undo-setlead.png",
+      "b": "34-cancel-clean.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1337,
+        599
+      ],
+      "mode": "green",
+      "green_pixels_a": 1583,
+      "green_pixels_b": 1583,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "entry_final_viewport": {
+      "a": "02-resume.png",
+      "b": "36-final.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1337,
+        599
+      ],
+      "mode": "green",
+      "green_pixels_a": 2327,
+      "green_pixels_b": 2230,
+      "changed_pixels": 97,
+      "difference_bbox_xyxy": [
+        853,
+        300,
+        880,
+        318
+      ]
+    },
+    "entry_restored_form": {
+      "a": "06-lead-entry.png",
+      "b": "33-entry-params-verified.png",
+      "roi_xyxy": [
+        8,
+        31,
+        328,
+        583
+      ],
+      "mode": "RGB",
+      "green_pixels_a": 0,
+      "green_pixels_b": 0,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "form_in": {
+      "a": "06-lead-entry.png",
+      "b": "33-entry-params-verified.png",
+      "roi_xyxy": [
+        14,
+        46,
+        218,
+        151
+      ],
+      "mode": "RGB",
+      "green_pixels_a": 0,
+      "green_pixels_b": 0,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "form_out": {
+      "a": "06-lead-entry.png",
+      "b": "33-entry-params-verified.png",
+      "roi_xyxy": [
+        14,
+        460,
+        219,
+        566
+      ],
+      "mode": "RGB",
+      "green_pixels_a": 0,
+      "green_pixels_b": 0,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "form_scope": {
+      "a": "06-lead-entry.png",
+      "b": "33-entry-params-verified.png",
+      "roi_xyxy": [
+        14,
+        347,
+        219,
+        435
+      ],
+      "mode": "RGB",
+      "green_pixels_a": 0,
+      "green_pixels_b": 0,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "form_position": {
+      "a": "06-lead-entry.png",
+      "b": "33-entry-params-verified.png",
+      "roi_xyxy": [
+        14,
+        190,
+        320,
+        328
+      ],
+      "mode": "RGB",
+      "green_pixels_a": 0,
+      "green_pixels_b": 0,
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    }
+  },
+  "green_rows_at_y473": {
+    "04": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "13": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "17": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "21": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "22": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "23": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "24": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "32": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ],
+    "34": [
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936
+    ]
+  },
+  "visual_log_transcript": [
+    "(11/20 11:57:36) Command: Set lead",
+    "(11/20 11:58:08) Command: Microjoint",
+    "(11/20 11:58:31) Command: Cancel microjoint",
+    "(11/20 11:59:05) Command: Delete lead-out",
+    "(11/20 11:59:30) Undo: Delete lead-out",
+    "(11/20 11:59:42) Undo: Manual microjoint",
+    "(11/20 11:59:53) Undo: Set lead",
+    "(11/20 12:01:24) Command: Set lead",
+    "(11/20 12:01:35) Undo: Set lead"
+  ],
+  "entry_log_prefix_preserved": true,
+  "derived_comparison": {
+    "path": "debug_output/gp12-clear-lead-20261120/comparison.png",
+    "sha256": "bd77e80c8dc09d02f469ab20ec0ae4e56cfb99c3c4a2d17bacff9df8277eda5b",
+    "visually_opened": true
+  },
+  "evidence_qa": "PASS (offline saved-evidence only); production build/tests NOT_RUN",
+  "remaining": [
+    "Six other visible Clear branches: intersecting hole, weldseam compensation, cutoff, arc flycut, square hole flycut, move",
+    "Clear lead: arc/Line+arc, alternate application order, repeated/no-match/empty, multiselect/whole-part/checked/nest/source sharing",
+    "Exact physical endpoints/remap/metadata/cache/NC/SaveOpen; internal algorithm deferred",
+    "Full GP-12/GP-02/GP-05 remain PARTIAL; Qt capabilities unchanged"
+  ],
+  "next_proposed": "GP-12 — Clear cutoff trên fixture có Grid cutoff: xác minh contour/grouping bị gỡ hoặc khôi phục và một Undo. Chưa chạy."
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <file alias="layer-chevron.png">resources/layer-chevron.png</file>
+        <file alias="layer-chevron@2x.png">resources/layer-chevron@2x.png</file>
+        <file alias="layer-chevron-disabled.png">resources/layer-chevron-disabled.png</file>
+        <file alias="layer-chevron-disabled@2x.png">resources/layer-chevron-disabled@2x.png</file>
+        <file alias="layer-radio-checked.png">resources/layer-radio-checked.png</file>
+        <file alias="layer-radio-checked@2x.png">resources/layer-radio-checked@2x.png</file>
+        <file alias="layer-radio-unchecked.png">resources/layer-radio-unchecked.png</file>
+        <file alias="layer-radio-unchecked@2x.png">resources/layer-radio-unchecked@2x.png</file>
+        <file>resources/icons/Select.png</file>
+        <file>resources/icons/Show.png</file>
+        <file>resources/icons/Zoom.png</file>
+        <file>resources/icons/Measure.png</file>
+        <file>resources/icons/CaiJian.png</file>
+        <file>resources/icons/Pline.png</file>
+        <file>resources/icons/ArcDetection.png</file>
+        <file>resources/icons/returnEdit.png</file>
+        <file>resources/icons/StartPt.png</file>
+        <file>resources/icons/LeadLine.png</file>
+        <file>resources/icons/Direction.png</file>
+        <file>resources/icons/FlyCutting.png</file>
+        <file>resources/icons/Group.png</file>
+        <file>resources/icons/Compensate.png</file>
+        <file>resources/icons/CutType.png</file>
+        <file>resources/icons/Bridg.png</file>
+        <file>resources/icons/Org.png</file>
+        <file>resources/icons/cutln.png</file>
+        <file>resources/icons/guoqie.png</file>
+        <file>resources/icons/CutMore.png</file>
+        <file>resources/icons/HotLine.png</file>
+        <file>resources/icons/SetUp.png</file>
+        <file>resources/icons/clear.png</file>
+        <file>resources/icons/nesting.png</file>
+        <file>resources/icons/Sort.png</file>
+        <file>resources/icons/start.png</file>
+        <file>resources/icons/Output.png</file>
+        <file>resources/icons/Progress.png</file>
+        <file>resources/icons/Tongji.png</file>
+        <file>resources/icons/Import.png</file>
+        <file>resources/icons/CutYin.png</file>
+        <file>resources/icons/CutYang.png</file>
+        <file>resources/icons/weilian.png</file>
+        <file>resources/icons/Layer.png</file>
+        <file>resources/icons/about.png</file>
+        <file>resources/icons/pc_section.png</file>
+        <file>resources/icons/pc_curve.png</file>
+        <file>resources/icons/pc_anticoll.png</file>
+        <file>resources/icons/pc_edit.png</file>
+        <file>resources/icons/pc_clear.png</file>
+        <file>resources/icons/pc_intersect.png</file>
+        <file>resources/icons/pc_weld.png</file>
+    </qresource>
+
+    <qresource prefix="/approved-icons">
+        <file alias="bridge-large.png">resources/approved-icons/bridge-large.png</file>
+        <file alias="bridge-small.png">resources/approved-icons/bridge-small.png</file>
+        <file alias="clear-large.png">resources/approved-icons/clear-large.png</file>
+        <file alias="clear-small.png">resources/approved-icons/clear-small.png</file>
+        <file alias="collision-large.png">resources/approved-icons/collision-large.png</file>
+        <file alias="collision-small.png">resources/approved-icons/collision-small.png</file>
+        <file alias="comp-large.png">resources/approved-icons/comp-large.png</file>
+        <file alias="comp-small.png">resources/approved-icons/comp-small.png</file>
+        <file alias="curve-large.png">resources/approved-icons/curve-large.png</file>
+        <file alias="curve-small.png">resources/approved-icons/curve-small.png</file>
+        <file alias="cutoff-large.png">resources/approved-icons/cutoff-large.png</file>
+        <file alias="cutoff-small.png">resources/approved-icons/cutoff-small.png</file>
+        <file alias="display-large.png">resources/approved-icons/display-large.png</file>
+        <file alias="display-small.png">resources/approved-icons/display-small.png</file>
+        <file alias="draw-large.png">resources/approved-icons/draw-large.png</file>
+        <file alias="draw-small.png">resources/approved-icons/draw-small.png</file>
+        <file alias="edit-large.png">resources/approved-icons/edit-large.png</file>
+        <file alias="edit-small.png">resources/approved-icons/edit-small.png</file>
+        <file alias="file-large.png">resources/approved-icons/file-large.png</file>
+        <file alias="file-small.png">resources/approved-icons/file-small.png</file>
+        <file alias="fly-large.png">resources/approved-icons/fly-large.png</file>
+        <file alias="fly-small.png">resources/approved-icons/fly-small.png</file>
+        <file alias="help-large.png">resources/approved-icons/help-large.png</file>
+        <file alias="help-small.png">resources/approved-icons/help-small.png</file>
+        <file alias="hole-large.png">resources/approved-icons/hole-large.png</file>
+        <file alias="hole-small.png">resources/approved-icons/hole-small.png</file>
+        <file alias="import-large.png">resources/approved-icons/import-large.png</file>
+        <file alias="import-small.png">resources/approved-icons/import-small.png</file>
+        <file alias="inner-large.png">resources/approved-icons/inner-large.png</file>
+        <file alias="inner-small.png">resources/approved-icons/inner-small.png</file>
+        <file alias="lead-large.png">resources/approved-icons/lead-large.png</file>
+        <file alias="lead-small.png">resources/approved-icons/lead-small.png</file>
+        <file alias="measure-large.png">resources/approved-icons/measure-large.png</file>
+        <file alias="measure-small.png">resources/approved-icons/measure-small.png</file>
+        <file alias="micro-large.png">resources/approved-icons/micro-large.png</file>
+        <file alias="micro-small.png">resources/approved-icons/micro-small.png</file>
+        <file alias="move-large.png">resources/approved-icons/move-large.png</file>
+        <file alias="move-small.png">resources/approved-icons/move-small.png</file>
+        <file alias="nest-large.png">resources/approved-icons/nest-large.png</file>
+        <file alias="nest-small.png">resources/approved-icons/nest-small.png</file>
+        <file alias="process-large.png">resources/approved-icons/process-large.png</file>
+        <file alias="process-small.png">resources/approved-icons/process-small.png</file>
+        <file alias="quick-large.png">resources/approved-icons/quick-large.png</file>
+        <file alias="quick-small.png">resources/approved-icons/quick-small.png</file>
+        <file alias="railing-large.png">resources/approved-icons/railing-large.png</file>
+        <file alias="railing-small.png">resources/approved-icons/railing-small.png</file>
+        <file alias="reverse-large.png">resources/approved-icons/reverse-large.png</file>
+        <file alias="reverse-small.png">resources/approved-icons/reverse-small.png</file>
+        <file alias="section-large.png">resources/approved-icons/section-large.png</file>
+        <file alias="section-small.png">resources/approved-icons/section-small.png</file>
+        <file alias="select-large.png">resources/approved-icons/select-large.png</file>
+        <file alias="select-small.png">resources/approved-icons/select-small.png</file>
+        <file alias="sort-large.png">resources/approved-icons/sort-large.png</file>
+        <file alias="sort-small.png">resources/approved-icons/sort-small.png</file>
+        <file alias="stair-large.png">resources/approved-icons/stair-large.png</file>
+        <file alias="stair-small.png">resources/approved-icons/stair-small.png</file>
+        <file alias="standard-large.png">resources/approved-icons/standard-large.png</file>
+        <file alias="standard-small.png">resources/approved-icons/standard-small.png</file>
+        <file alias="start-large.png">resources/approved-icons/start-large.png</file>
+        <file alias="start-small.png">resources/approved-icons/start-small.png</file>
+        <file alias="view-large.png">resources/approved-icons/view-large.png</file>
+        <file alias="view-small.png">resources/approved-icons/view-small.png</file>
+        <file alias="weld-large.png">resources/approved-icons/weld-large.png</file>
+        <file alias="weld-small.png">resources/approved-icons/weld-small.png</file>
+        <file alias="wrap-large.png">resources/approved-icons/wrap-large.png</file>
+        <file alias="wrap-small.png">resources/approved-icons/wrap-small.png</file>
+    </qresource>
+</RCC>

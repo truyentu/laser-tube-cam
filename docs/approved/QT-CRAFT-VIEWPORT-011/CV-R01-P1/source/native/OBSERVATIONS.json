@@ -1,0 +1,265 @@
+{
+  "date": "2026-11-14",
+  "classification": "OBSERVED bounded visual effects",
+  "executable": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+  "pid": 19852,
+  "fixture": {
+    "profile": "Rectangle 80x80 R5",
+    "thickness_mm": 2,
+    "length_mm": 200,
+    "cutoffs": 2,
+    "ownership": "Agent-added unsaved part in user-owned instance; existing three parts/three Results retained"
+  },
+  "native_transport": "UNVERIFIED: sky initialize os error 3; one reset already exhausted",
+  "fallback": "Pillow/GDI capture + guarded app-scoped input worked after user restored minimized window",
+  "open": [
+    "D50 numeric entry: keypad foreign-hit refusal before digit input",
+    "Nonzero native compensation not executed; use manual38",
+    "Exact OEM gap count/width/lead geometry/start displacement not numerically verified",
+    "Picked tools and exact source application build not checked"
+  ],
+  "images": [
+    {
+      "image": "01-main.png",
+      "sha256": "0CED11ED63524F8367F250E3EDAA4DDC8A3BDA0051163ABBA33945BA8E70042C",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "01-main.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "18-square-created.png",
+      "sha256": "3CE516217C725959DBE5E28624333066FACDF0713E7A9395CA501661A372F5E1",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "18-square-created.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "20-start-dialog.png",
+      "sha256": "F1783E709D1922240239AF17867084277D7C331957FFF6392E77C21EA4549BCE",
+      "dimensions": [
+        576,
+        550
+      ],
+      "visually_opened": true,
+      "sidecar": "20-start-dialog.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "21-start-all.png",
+      "sha256": "E8DBF76EA821E79AF248D6E21D2580118B011785700139BDF98529F47134F7D9",
+      "dimensions": [
+        576,
+        550
+      ],
+      "visually_opened": true,
+      "sidecar": "21-start-all.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "22-start-applied.png",
+      "sha256": "8173150AD5FA1D8AD9E7325EA2471E763C938CB719C5D2B8F9B99C6409FD30F2",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "22-start-applied.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "23-lead-dialog.png",
+      "sha256": "F47690D4833DE14E3B1D81FFE91FFF6F8AEEB775F6F2ED5EC27C9978CD71B3CC",
+      "dimensions": [
+        335,
+        621
+      ],
+      "visually_opened": true,
+      "sidecar": "23-lead-dialog.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "24-lead-applied.png",
+      "sha256": "6FD3E9855CB764E6E0C7786A67062DF7A6F770A548859A65EF7E8B6C43A4A5BB",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "24-lead-applied.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "25-comp-dialog.png",
+      "sha256": "5D00CD15B5EC4D6FDE15E70FC08EF22A5498383F8AD049B2B029D59EE5ACC6AB",
+      "dimensions": [
+        406,
+        390
+      ],
+      "visually_opened": true,
+      "sidecar": "25-comp-dialog.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "26-comp-cancel.png",
+      "sha256": "6FD3E9855CB764E6E0C7786A67062DF7A6F770A548859A65EF7E8B6C43A4A5BB",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "26-comp-cancel.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "28-micro-dialog.png",
+      "sha256": "AEDE417B6DE8918541A183E4BB4F67BA7B1E940B3032638594C96FBEA482C194",
+      "dimensions": [
+        632,
+        478
+      ],
+      "visually_opened": true,
+      "sidecar": "28-micro-dialog.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "29-micro-all.png",
+      "sha256": "D1B26FC8764E033E61CEFD382CFD5180DF80DEB0BC351B7CD0BA25543A145881",
+      "dimensions": [
+        632,
+        478
+      ],
+      "visually_opened": true,
+      "sidecar": "29-micro-all.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "30-micro-count-applied.png",
+      "sha256": "4E31905E7B7313D58D7BA622D6DA21ADA14D4D69FEB5574368EF67878640481F",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "30-micro-count-applied.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "31-display-menu.png",
+      "sha256": "BAF2D496A2F1D12D181E5BCD52C18B6D6F54253FE03BA385F97ED9D2C6C85824",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "31-display-menu.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "32-processing-path-on.png",
+      "sha256": "32B1F4D4FE94ED4DE08EE4C5FD7BECDFDA0478ECEFC6488969E5134FC7B96055",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "32-processing-path-on.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "35-display-menu.png",
+      "sha256": "718C7979DE88FE5C173D2880D01EE24DF6DD6FBAF9451399C87B7ED940AB0E84",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "35-display-menu.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "36-wireframe.png",
+      "sha256": "969A6C6D2D0493A4152F790E129B65BF204989BB4476EC4432C1BFDFDB936705",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "36-wireframe.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "37-selected.png",
+      "sha256": "D6BA6A81AF7D0C550BF54FCAF88A04FC01A56FCE90BB6C51A171D5A9DFB1DC8B",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "37-selected.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "40-micro-selected.png",
+      "sha256": "4707EF8477530498DF23B3AB694AE1BF0C38397AD0429845DACD2E3F87154016",
+      "dimensions": [
+        632,
+        478
+      ],
+      "visually_opened": true,
+      "sidecar": "40-micro-selected.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "41-micro-interval.png",
+      "sha256": "BEAB6B2F7A8ADB908112B140937BF16B04330BA2CC0110DBE840978053AF3756",
+      "dimensions": [
+        632,
+        478
+      ],
+      "visually_opened": true,
+      "sidecar": "41-micro-interval.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "42-micro-interval-applied.png",
+      "sha256": "7770234D79A4EF82B5CE2EBC01E55E5ABF7742340CDF14C4B580A2D8FBF132FC",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "42-micro-interval-applied.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "43-interval-deselected.png",
+      "sha256": "BBB1986862C4F58D85B119D3A5E0B04DE9566CD0B840F3C942627933EE74FF27",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "43-interval-deselected.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    },
+    {
+      "image": "49-final-source.png",
+      "sha256": "9B5515FFEE0B39D5B14B4626B72B7D0AFA2892F4512A3EAF486D5A5F0D10FC54",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true,
+      "sidecar": "49-final-source.png.json",
+      "method": "Pillow.ImageGrab.screen"
+    }
+  ]
+}

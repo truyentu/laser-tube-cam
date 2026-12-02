@@ -1,0 +1,50 @@
+[
+  {
+    "type": "click",
+    "selector": "#tool-add"
+  },
+  {
+    "type": "waitFor",
+    "selector": "#ad-add-popup"
+  },
+  {
+    "type": "click",
+    "selector": "[data-popup-act=\"draw\"]"
+  },
+  {
+    "type": "waitFor",
+    "selector": "#ad-draw-window"
+  },
+  {
+    "type": "click",
+    "selector": "#ad-rb-main"
+  },
+  {
+    "type": "click",
+    "selector": "[data-main-pick=\"rect\"]"
+  },
+  {
+    "type": "click",
+    "selector": "#ad-para-apply"
+  },
+  {
+    "type": "click",
+    "selector": "#ad-rb-branch"
+  },
+  {
+    "type": "click",
+    "selector": "[data-branch-pick=\"rect\"]"
+  },
+  {
+    "type": "click",
+    "selector": "#ad-para-apply"
+  },
+  {
+    "type": "click",
+    "selector": "#ad-rb-confirm"
+  },
+  {
+    "type": "waitFor",
+    "selector": "#ad-reedit-drawn"
+  }
+]

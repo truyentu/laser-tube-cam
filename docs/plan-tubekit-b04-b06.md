@@ -1,0 +1,12 @@
+# B04–B06 — Nest, Sort/Simulation, Files/Export review plan
+
+User2026-11-09 approved B03 then authorized B04 Nest → B05 Sort/Simulation → B06 Files/Export. Execute inline using existing inspire workflow; no agents. Product remains English en-US1366×768; no Qt/CAM implementation. Earlier approved packages/source pins immutable.
+
+- [ ] Verify/freeze exact B03 CRAFT-R01-P1:18 states/10 contracts; retain all source/solver/key-input limits. Update current authority/checkpoint.
+- [ ] Read relevant TubeKit manual text and actual page images. Inspect running app using authorized TubeKit-only fallback; freshly capture → open image → separate one input → inspect result. Capture dialogs/default values/options, Cancel and feasible fixture results. No app/OS/dependency changes or machine action.
+- [ ] Record source identity/build/manual pages/images/hashes and OBSERVED/MANUAL/PROPOSED/OPEN separately. Keep current in-memory parts; do not save over user files. Native file dialogs may be inspected and canceled; target .ltcp is a product decision, not an OEM format.
+- [ ] Author a small connected HTML review with separate scoped B04 Nest, B05 Sort/Simulation and B06 Files/Export states/contracts. Fixture placement/sequence/playback and generated file previews are explicitly demonstrations, no solver/controller. Parts vs placements, demand vs stock/result repeats, tail vs remnant and Nest vs Sort remain distinct. User starts each step; no automatic pipeline.
+- [ ] Render each target state1366×768, open every selected PNG, compare with actual/manual images. Exercise selected/all, invalid/insufficient stock, Apply/Cancel, order/playback/Stop and file dirty/cancel/export boundaries as applicable. Mark unavailable source/testing explicitly.
+- [ ] Prepare3 immutable snapshots with SPEC/function/data/navigation/source/target/verification files. Publish each as NOT_REVIEWED, keep B01–B03 approval scope. Verify all old/new hashes/inventories/links and packaged entry/viewers/flows; present separate review scopes.
+
+Files: docs/ui-reference/tubekit/B04-B06-source and B04-B06-manual; docs/drafts/tubekit/B04-B06/R01 shared authoring; per-batch review snapshots B04/NEST, B05/SORT, B06/FILES; tools/*tubekit-b04-b06*.mjs; registry/entry/status/coverage/roadmap. Reuse frame/vector icons and capture/project helpers. CAM/Machine separate, manual user steps, .ltcp primary output and internal-only G-code preview/test per ADR-002/003. Full TubeKit parity not implied.

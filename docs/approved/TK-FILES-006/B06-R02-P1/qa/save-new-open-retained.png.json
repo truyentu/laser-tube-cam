@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B06/R02/prototype.html?state=sort-applied",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-new",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#save-next",
+      "text": "New project",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#filename",
+      "value": "source.review.json",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-title",
+      "text": "Empty CAM workspace",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-open",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#open-saved",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#open-preview",
+      "text": "2 results",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 4 → 1 → 2 → 3",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "3.367%",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#demand-0",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#result-check-0:not(:checked)",
+      "timeout_ms": 900,
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#demand-0",
+      "value": "4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-open",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#discard-changes",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#open-saved",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#demand-0",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 4 → 1 → 2 → 3",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\0f2d5efb-a8bb-43d8-8c34-957a6e7b31e3",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b06-r02-qa-20261110T070645368Z\\save-new-open-retained.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

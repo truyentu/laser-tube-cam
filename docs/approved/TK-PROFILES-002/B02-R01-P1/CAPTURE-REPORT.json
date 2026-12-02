@@ -1,0 +1,375 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "profile-flow",
+      "status": "PASS",
+      "checks": 38,
+      "failed": [],
+      "errors": [],
+      "image": "debug_output/tubekit-b02-qa-20261108T232006013Z/profile-flow.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-flow",
+      "status": "PASS",
+      "checks": 32,
+      "failed": [],
+      "errors": [],
+      "image": "debug_output/tubekit-b02-qa-20261108T232006013Z/import-flow.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "stadium-flow",
+      "status": "PASS",
+      "checks": 9,
+      "failed": [],
+      "errors": [],
+      "image": "debug_output/tubekit-b02-qa-20261108T232006013Z/stadium-flow.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "ellipse-flow",
+      "status": "PASS",
+      "checks": 11,
+      "failed": [],
+      "errors": [],
+      "image": "debug_output/tubekit-b02-qa-20261108T232006013Z/ellipse-flow.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "chooser",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/chooser.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "square-section",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/square-section.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "square-ends",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/square-ends.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "rectangle-section",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/rectangle-section.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "rectangle-ends",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/rectangle-ends.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "ellipse-section",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/ellipse-section.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "ellipse-ends",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/ellipse-ends.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "stadium-section",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/stadium-section.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "stadium-ends",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/stadium-ends.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "stadium-created",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/stadium-created.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "profile-error",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/profile-error.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "ends-error",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/ends-error.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-empty",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/import-empty.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-preview",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/import-preview.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-auto-error",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/import-auto-error.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-section-error",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/import-section-error.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-options",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/import-options.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "import-validation",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/import-validation.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    },
+    {
+      "name": "imported",
+      "status": "PASS",
+      "checks": 0,
+      "failed": [],
+      "errors": [],
+      "image": "docs/drafts/tubekit/B02/R01/screens-v2/imported.png",
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      }
+    }
+  ],
+  "actions": 90,
+  "model_visual_inspection": "See VERIFICATION.md; not established by this script"
+}

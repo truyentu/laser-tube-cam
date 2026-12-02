@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T17:11:05.005375+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "8212b477dda88fbb3f0da67db010557109207f2403e07d4741ce935243d0d37b"
+  },
+  "states": [
+    {
+      "state": "desktop-05-new",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-05-new.png",
+        "sha256": "bc5144b7eb647dc197832888e8c0595e965c3fa6f8a504e8e2040a685727d957"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-05-new.png.json",
+        "sha256": "1569b6a55c0a644433593ad1e76578f53166e6cd9b44733c42dd9a98ab161c70"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-06-select-menu",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-06-select-menu.png",
+        "sha256": "66d191be8fa7ab3f502252652863e2ead29efb813f42926ea9ea57d61daca2a2"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-06-select-menu.png.json",
+        "sha256": "ff2d7846425760a7597a8c7ecf3dcfb4edbc1d917ea42dc2797c2192e123840b"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-07-select-cancel",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-07-select-cancel.png",
+        "sha256": "bc5144b7eb647dc197832888e8c0595e965c3fa6f8a504e8e2040a685727d957"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-07-select-cancel.png.json",
+        "sha256": "29873fc5d10e93818f0b123a0c457846fab1bdc7a8d4ff53fdba5d6c2095ec74"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-08-sort-menu",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-08-sort-menu.png",
+        "sha256": "edf515353639a27a55e3dac5c86dbab9b2933c3109617aa69acd0c26be5aa915"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-08-sort-menu.png.json",
+        "sha256": "060d70ae86b9875da6ac91278f2f15c4d952c3e9ec0ff9dde1ebf42aef175e32"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-09-sort-cancel",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-09-sort-cancel.png",
+        "sha256": "b7016437b5f1046d277100ef4caee2168dcd0eca8d37db8710aee7c2ccfa8e53"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-09-sort-cancel.png.json",
+        "sha256": "4e31e6a372b4ca5f09ae2eeffd2818ee02bdad09f87c96b0b276512b5fd949d9"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-10-editor",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-10-editor.png",
+        "sha256": "6dfb253f923e00f94ed2a5eddc6040c2db888d030fe05c38ad5a3f98a0cbf3da"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-10-editor.png.json",
+        "sha256": "5a93838d3afd160d550a61454f919e2766c00e273988d2f2dd2d227bb3118c27"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-11-editor-cancel",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-11-editor-cancel.png",
+        "sha256": "b7016437b5f1046d277100ef4caee2168dcd0eca8d37db8710aee7c2ccfa8e53"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-11-editor-cancel.png.json",
+        "sha256": "8da1d3f6a66fa467b9d2ec3ad7710c67d8225963c2ddf5e2ca834244325678de"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-13-after-shortcut",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-13-after-shortcut.png",
+        "sha256": "eeeff9cd7d5e5431ce672770d564f7d6969b1eb0af9e77211d53a0196fb6d2a4"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-13-after-shortcut.png.json",
+        "sha256": "62098d10cbcd3a8691a45dcc8bc66c168ea601006f78f748c8c7d6db313cdd4d"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-14-file-menu",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-14-file-menu.png",
+        "sha256": "a1d1295a08c560d9fd3882f2a143c29dfc94909a49054df5050dc7d57f3d1924"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-14-file-menu.png.json",
+        "sha256": "7e5950c153ce5ec55b4722870aadaf8d0dd0e89cc5e4b95e20e5311d1590dbd5"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-15-dxf-open",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-15-dxf-open.png",
+        "sha256": "110f9d6064b411adaccbb34e1fbc5e272dae8bdc4b5d37cc3d6e9f7bc08d9048"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-15-dxf-open.png.json",
+        "sha256": "335724216832bb6d7567addce02b9b50e9b19ed5123b5e439b02538d2682bf44"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-16-filename-focus",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-16-filename-focus.png",
+        "sha256": "110f9d6064b411adaccbb34e1fbc5e272dae8bdc4b5d37cc3d6e9f7bc08d9048"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-16-filename-focus.png.json",
+        "sha256": "d67b3668be3538946ebfd6bd020980a8faa82b58dba6391e879c930c44abf7e4"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-17-filename",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-17-filename.png",
+        "sha256": "42db3c344106937d3c22f1678f58626be5f00f01b5da942078222f4146483464"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-17-filename.png.json",
+        "sha256": "a6e039adc87d91bae4673ea0372cd806f1003c417b44afa4351cdfb91647ca54"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-18-imported",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-18-imported.png",
+        "sha256": "4afc2c57b781289f40585ee28cfaac49b6d50d745b3ce16162581662fd92072e"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-18-imported.png.json",
+        "sha256": "be21e5ae7d4960322845e844dc78cca7ed0121dea8fc6567ffe4d641f0ea9f8d"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-19-select-menu",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-19-select-menu.png",
+        "sha256": "a0c039702fa3484296c9fea2d66e46806935eabdd632a2f2cfee71c2ddf8282f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-19-select-menu.png.json",
+        "sha256": "4604ba74e797fec314c18967f61449f4db7d314a093ad24fd5bdb845f6d2735f"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-20-selected",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-20-selected.png",
+        "sha256": "1e5ea9b567f2e7ab4cc663927d2cc6d0a941a0a22e8871157816ce13ecaa64bd"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-20-selected.png.json",
+        "sha256": "aa223a52ba0f46b8c4c6cf0e34e870ccebac3b274dcac2cc432ce58506a57d40"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-21-process-menu",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-21-process-menu.png",
+        "sha256": "e24e9bf4ec1f7a7bc1f9481cbfa942e5b6d62318520203b68a1f7ce8036239d9"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-21-process-menu.png.json",
+        "sha256": "68338218011a41cb9bddc396e8fb58a8484241a827fc2247cc977eeece5c5072"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-22-assign-selected",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-22-assign-selected.png",
+        "sha256": "2ceb702056072c25f4e92e704375150c49c284dcf2281a0da41f68b5e93825b6"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-22-assign-selected.png.json",
+        "sha256": "a2e2248a8e35c5863b2f258e9ffae3f4095b2693eaab341098f1177d91b20742"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-23-assign-all",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-23-assign-all.png",
+        "sha256": "ea4d543d8154adc8b801c775a8554fbf8cbf98b13940864d70cc3467ed2929d2"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-23-assign-all.png.json",
+        "sha256": "2c541155f30f8a198e473faefaeb58a846852ebe75d92cc2005b5d8efe5fadcb"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-24-targets",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-24-targets.png",
+        "sha256": "c32961b5e59ee2fc00fb3d801adccbf1c4bd5cbe650116025b9fb4db010ec8d2"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-24-targets.png.json",
+        "sha256": "92aa789df8791f78574ffbc57288bc42ed6317f10523fad766a67b27e0788fc4"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-25-l2-preview",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-25-l2-preview.png",
+        "sha256": "0c80c092515c6b1f72c1b7747d6fb4aae987c31ad0497b0757bb0d8a0326415d"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-25-l2-preview.png.json",
+        "sha256": "ef365cb1c6e34de5a06373fc9c607607b9fc1a0bb42be73a0909d108d29c539b"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-26-l2-applied",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-26-l2-applied.png",
+        "sha256": "f489c75fb1587109045dd4ab5c48a9efb19341596b3ce8fb6990cc6ebd23c69c"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-26-l2-applied.png.json",
+        "sha256": "5384aba28cfd9fc306c75aa97f4ad8495460177c2d7bb90184103c9cfdf2d1d4"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-27-process-reopen",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-27-process-reopen.png",
+        "sha256": "347f9300c14e04fe7d19302b55b753deab6476086c2edacc61f6865e1d7248c1"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-27-process-reopen.png.json",
+        "sha256": "d511a29252d7afd2e5bf97a4edd3be1afdd14b3d39ff0391c752230bdebcb368"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-28-assign-reopen",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-28-assign-reopen.png",
+        "sha256": "a4dba72c03973d78aba892db5dc1ff6aefca456c2bd1e4ab8d3410784c73b259"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-28-assign-reopen.png.json",
+        "sha256": "058a0316b2c6d7dd62d4e73f4741adbde7b098c91b9153c5ed51a4732d77d9f5"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-29-assign-cancel",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-29-assign-cancel.png",
+        "sha256": "26b105ba9e1e9b422e03174612c4df324dd21089850b527447c282fad78fafcd"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-29-assign-cancel.png.json",
+        "sha256": "bdb286449a72990a15b48a1148ebfb268d733100b0aa0e5378e0210b5ed6540e"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-30-unchecked",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-30-unchecked.png",
+        "sha256": "39ed605db2f9583bbc8848fe0f33ae67a7d676a90d565c0d03603b475ad6758b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-30-unchecked.png.json",
+        "sha256": "67703157e5a02bad325040074737abcaeb83d9148ba2bad8f32eea3b9568563c"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    },
+    {
+      "state": "desktop-31-checked",
+      "actual": {
+        "path": "debug_output/qt-shell-r05/desktop-31-checked.png",
+        "sha256": "f65cb196a10b805f1d6a9bc607449d6a84c1d580cff40a07cbfe462bb067a418"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-shell-r05/desktop-31-checked.png.json",
+        "sha256": "680503411c7808914680142056f7f9edb8687d3a2549cce58734bb8673d020f0"
+      },
+      "inspection": "Actual original PNG opened with image tool in this run"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/qt-shell-r05/desktop-05-new.png.json.action.json",
+      "sha256": "d4e21d0003df17053ebdb26d296fe555b42a7851dfc7b1814d812560674ac3ab"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-06-select-menu.png.json.action.json",
+      "sha256": "31ee5109138899a99b36ab205e64f42ea52f44bac5be1d3e7497964c33d9fbe4"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-07-select-cancel.png.json.action.json",
+      "sha256": "836e08df8279d72f6ce439997cda68a45989e91595fd0abb9230a5693e2ad757"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-08-sort-menu.png.json.action.json",
+      "sha256": "70dcf343800425d287bcb1bc50baa151cb9a64d7a21a89a94822ffdbe4abdaed"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-09-sort-cancel.png.json.action.json",
+      "sha256": "acb0be59a8076793a37eb8c074f2d924a2628fdf98378ca83e44627e0d32389c"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-10-editor.png.json.action.json",
+      "sha256": "4cbdab5a37ed3f70a499a61ee691b80c018cef892beb469d1d189dd11b78a123"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-13-after-shortcut.png.json.action.json",
+      "sha256": "6b2ed89b942f1c3491c824a44d66bcc32ed0860535f21c9ca3d195739861458a"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-14-file-menu.png.json.action.json",
+      "sha256": "d3f392bd0e5ae3ad64a0644fb341eab69cd6fe6edd2d367e8cdd9a9700657f9d"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-15-dxf-open.png.json.action.json",
+      "sha256": "c6c62187ad76a253b143e4c802b9d0ec1049bb95d9ab3a0f27c500bc85cf288e"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-17-filename.png.json.action.json",
+      "sha256": "69e48f0f12f680b00766676987dc750fb61b932c5700f66369eb8f30822068e7"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-18-imported.png.json.action.json",
+      "sha256": "460b466977b4c43522966fae5306f0464f8b2058080942dc115f6ccc2cceffea"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-19-select-menu.png.json.action.json",
+      "sha256": "6d6053c53842c29b157e152713d0e155da5fb43dff019106eef508380b3dcc8e"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-20-selected.png.json.action.json",
+      "sha256": "c4e0dafa1dc6603bdca002252386724b08c8d70fc47d409509a308166fc0a820"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-21-process-menu.png.json.action.json",
+      "sha256": "11a5acd397ec4ec14bffb1ff79aa540e5973d6d6c5f9f075c962bec5f5ed4ac1"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-22-assign-selected.png.json.action.json",
+      "sha256": "f092f9f7f4b16b24c8ffff132a270a553fb56e1cf3d7ca581a8f7428571a6061"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-23-assign-all.png.json.action.json",
+      "sha256": "bfe6c52751c51fb34b5257e5e37711f1ee28fa6ac69ac699c70c7cb423910f53"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-24-targets.png.json.action.json",
+      "sha256": "b8b65da21a9eda2f870c9867af77a035c1b1517c98840b29f755115cceb4f2f5"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-25-l2-preview.png.json.action.json",
+      "sha256": "5ff268d02b47c6e73a759bd5bd9feca777ebf11a0f8b524e68395700ae268c34"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-26-l2-applied.png.json.action.json",
+      "sha256": "2b229a363027bcbd3cc905c17aea045b31cb6df38787feef19c5db67434bdde7"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-27-process-reopen.png.json.action.json",
+      "sha256": "b499525fe9c60a2435ad05521ee4d8d6a06c3b2f45c1580138417ab345d171bf"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-28-assign-reopen.png.json.action.json",
+      "sha256": "2beeea18dd030fc421254181fb66b5bee4781cae79398d012a3251c09aad3c54"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-29-assign-cancel.png.json.action.json",
+      "sha256": "200230daafd930a31edee1e877f46a773841fc53c5d5a7cda7bde564728e8ded"
+    },
+    {
+      "path": "debug_output/qt-shell-r05/desktop-30-unchecked.png.json.action.json",
+      "sha256": "be6a2b1a0c4eca5d5f6d6708a43d42250698e8ea8a456294be4549463689ebf6"
+    }
+  ],
+  "nativeActions": {
+    "path": "debug_output/qt-shell-r05/NATIVE-ACTIONS.json",
+    "sha256": "8de066b1e556908c8ef0427ab00bdccdd2f94a9d4b89332e9ad36657bf3a4037"
+  },
+  "fixture": {
+    "path": "debug_output/qt-layers-desktop-r01/triangle-host-readable.dxf",
+    "sha256": "2a0395ee3fd154ad2a8bf9761baafcd981be7053dae5cf9dfbf9238cf9acefaa"
+  },
+  "counts": {
+    "actual_pngs": 26,
+    "guarded_receipts": 23,
+    "native_literal_text_actions": 1,
+    "native_shortcuts": 1,
+    "native_launch_actions": 1,
+    "missing_after_png_numbers": [
+      12
+    ],
+    "counts_are_not_scenarios": true
+  },
+  "verified": [
+    "Select/Sort menus open; Escape closes",
+    "Project layers8/Cancel returns clean empty main",
+    "QA DXF1L1hole/Craft0; footer Select all creates actual1selection",
+    "Selected1/All1/L1 no-op disabledApply;8targets;L2 preview1change",
+    "ApplyL1toL2 preserves1selection and viewL1;Craft0to1",
+    "Reopen BeforeL2/pendingL1;Cancel retainsL2/Craft1",
+    "New Library checkbox toggles off/on through native input, preserving selection/binding/Craft1"
+  ],
+  "not_repeated": [
+    "Selected0/filter/stale/locked and postApply no-op/disabled-click desktop branches; normalized/test evidence separate",
+    "Multiple-part sorting/result checks require production adapters"
+  ],
+  "recovery": [
+    "Ctrl+O did not open dialog; capture12 missing, freshmain13/Filemenu14/legacyDXF15 recovered without replay. No guard/security changes."
+  ],
+  "final_observed_at": "2026-11-12T00:08:44.520322+07:00",
+  "final_state": "Dirty agent QAtriangle;1checkedpart/demand1;1holeL2;1selected;viewL1;Craft1;0results;identityexpanded;stopped/no modal/job/previewdata. App left open; no input after31.",
+  "visualScope": "Desktop native frame is not normalized1366x768client; compare normalized captures separately.",
+  "native_screenshot_timeout": "NOT_FIXED; Pillow/GDI used",
+  "engineAcceptance": "NOT_CLAIMED"
+}

@@ -1,0 +1,648 @@
+{
+  "generatedAt": "2026-11-14T13:31:09.104440+07:00",
+  "status": "T03_GREEN_G4_PARTIAL_OPEN",
+  "scope": "Plan27 T03 core implementation and tests only",
+  "approvedContract": {
+    "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+    "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+    "bytes": 16573
+  },
+  "approvalDecision": "docs/decisions/2026-11-14-qt-g4-job.md",
+  "source": [
+    {
+      "path": "src/core/cam_path.h",
+      "sha256": "449069e08ea8220628e21918d8b313452857e749f1f151d0f7154557cfe9a905",
+      "bytes": 801
+    },
+    {
+      "path": "src/core/cam_surface.h",
+      "sha256": "858520b0ac2c502f3d6d538aa2a3a00e9350a0883cae90c7ed102b75c5288dc0",
+      "bytes": 499
+    },
+    {
+      "path": "src/core/cam_surface.cpp",
+      "sha256": "4fd62411239595a2cb73e04a98049a29e1dcc2e9abe551a3f23583a19ae4d44f",
+      "bytes": 6245
+    },
+    {
+      "path": "src/core/cam_path_validation.h",
+      "sha256": "a8f3af963c4fcd3fe2bef4a32c69b801bd66775a56af5d5210528ce5724e919e",
+      "bytes": 298
+    },
+    {
+      "path": "src/core/cam_path_validation.cpp",
+      "sha256": "3ea669d4e5d9a398a230d5a4ecd43df66c5901456c1030cde26a5b37e8b204e9",
+      "bytes": 6558
+    },
+    {
+      "path": "src/core/tolerances.h",
+      "sha256": "a2d398024c551574b7f131c14b96ccf6bfe7eb9f7e1492b568ddbd3f0a80819e",
+      "bytes": 2226
+    },
+    {
+      "path": "src/core/CMakeLists.txt",
+      "sha256": "6a36629f8a292dd879651fd0c3e10cc80acce2ff6529162aaa8401a49f882497",
+      "bytes": 701
+    },
+    {
+      "path": "tests/g4_path_fixtures.h",
+      "sha256": "131fc7a75df30701c55d46ae8ff4d4fd0effec4cdba13b16aa041bec3e46723d",
+      "bytes": 876
+    },
+    {
+      "path": "tests/test_cam_surface.cpp",
+      "sha256": "fbffdcce556d3583cfb02817f7794c0d8170ad451771951b57a5189b1f00d023",
+      "bytes": 7687
+    },
+    {
+      "path": "tests/test_cam_path.cpp",
+      "sha256": "d4bb55970a8e0bb90ea8fa3f906fe3a74e7066fa854d604cf072581163f8589d",
+      "bytes": 6993
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "c5c76b194c54f25ceac9a7ffd30b4e93944870b9943f31365ff0d8d3eb569839",
+      "bytes": 10698
+    }
+  ],
+  "mutableDocuments": [
+    {
+      "path": "docs/reviews/qt-g4-job/T03-RESULTS.md",
+      "sha256": "8d346567a2915fb467807fbfc795ca6879a4df8f3af65003e2298654a4c4e201",
+      "bytes": 5998
+    },
+    {
+      "path": "docs/plans/qt-cam/27-g4-job-production.md",
+      "sha256": "a71c52bb63506abbee9f33b2eb8855c7287bb09ce10513eb2ab9eefeeee5d5df",
+      "bytes": 40954
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "b65fe2b2577c5d0dbd38e42692097da53ba847740439cd4c6e6a41b866034a9b",
+      "bytes": 5135
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "eaf01fd2a3a043e44cc36dd45f484f3e85fb5959766f29e1a160503b9543a5f0",
+      "bytes": 197816
+    },
+    {
+      "path": "docs/QT_CAPABILITY_STATUS.md",
+      "sha256": "6ba4ab54dfeff085c54d96ba202b20a350a0ef0eece9aab59695404123adf85b",
+      "bytes": 23025
+    }
+  ],
+  "oldSourcePinsChangedIntentionally": [
+    "src/core/tolerances.h",
+    "tests/CMakeLists.txt"
+  ],
+  "binariesUnchanged": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "bytes": 6262272
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "bytes": 6215168
+    }
+  ],
+  "observedTests": {
+    "behaviorRed": {
+      "tests": 30,
+      "failures": 28,
+      "disabled": 0,
+      "errors": 0,
+      "exitCodeObserved": 1,
+      "report": "debug_output/g4-t03-behavior-red-a01.json"
+    },
+    "firstGreen": {
+      "tests": 30,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "exitCodeObserved": 0,
+      "report": "debug_output/g4-t03-green-a01.json"
+    },
+    "edgeRed": {
+      "tests": 2,
+      "failures": 2,
+      "disabled": 0,
+      "errors": 0,
+      "exitCodeObserved": 1,
+      "report": "debug_output/g4-t03-edge-red-a01.json"
+    },
+    "cornerGreen": {
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "exitCodeObserved": 0,
+      "report": "debug_output/g4-t03-corner-green-a01.json"
+    },
+    "finalCore": {
+      "tests": 271,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "exitCodeObserved": 0,
+      "report": "debug_output/g4-t03-final-core-a01.json"
+    },
+    "finalFocusedCtest": {
+      "tests": 32,
+      "failures": 0,
+      "exitCodeObserved": 0,
+      "report": "debug_output/g4-t03-final-focused-a01.xml",
+      "overlapsWith": "finalCore"
+    }
+  },
+  "receipts": [
+    {
+      "path": "debug_output/g4-t03-behavior-red-a01.json",
+      "sha256": "202874ea459923f948daa96abab014a4ade470c0b77cbec2ecc476d588d625a2",
+      "bytes": 37048
+    },
+    {
+      "path": "debug_output/g4-t03-behavior-red-a01.log",
+      "sha256": "6bb8afd0607320203a7ecb46dcec13af6142febb2e891385bac8bba3bea5ae8e",
+      "bytes": 47086
+    },
+    {
+      "path": "debug_output/g4-t03-bootstrap-red-a01.log",
+      "sha256": "43a78f1ac9ab83239e52b9126b661ceaa80964be076327a2d5215076987bf793",
+      "bytes": 4334
+    },
+    {
+      "path": "debug_output/g4-t03-corner-green-a01.json",
+      "sha256": "c12222cda75d703da3013661ef415ea47159f708964f563c27773c319fd7f8e4",
+      "bytes": 816
+    },
+    {
+      "path": "debug_output/g4-t03-corner-green-a01.log",
+      "sha256": "ac793683fd99ef530bacd769ac53e38bd62ec8e101d8e7f1d0145bc5e5c0feb4",
+      "bytes": 1416
+    },
+    {
+      "path": "debug_output/g4-t03-corner-green-build-a01.log",
+      "sha256": "39a087d916569e11e3218d663965b25fec34cbc7144a1f64f658c331075e37e1",
+      "bytes": 1478
+    },
+    {
+      "path": "debug_output/g4-t03-edge-red-a01.json",
+      "sha256": "de37e991ee571ab49d8317a93fa496126cfb528d4048779f207ff528217d8c3f",
+      "bytes": 2271
+    },
+    {
+      "path": "debug_output/g4-t03-edge-red-a01.log",
+      "sha256": "e35f20ba5501331ae67d8730bb0a61c5f453a09ecd1ba890b09ed4a004663c65",
+      "bytes": 3414
+    },
+    {
+      "path": "debug_output/g4-t03-edge-red-build-a01.log",
+      "sha256": "9e6b2bd14f733554a2fc9499dcf97ce6fc4ea1ff2cdf15b7a7aca27bca2bfea1",
+      "bytes": 1574
+    },
+    {
+      "path": "debug_output/g4-t03-evidence-a01.py",
+      "sha256": "57a64ed6d3db3261ffb82137fa82272d50e7e38ea25c69b043de6cb30a8a3fd3",
+      "bytes": 7739
+    },
+    {
+      "path": "debug_output/g4-t03-final-build-a01.log",
+      "sha256": "592b6fbfae19e8930b5ef086a1b4a831cae633e058b3a1ccee62288527e12fcb",
+      "bytes": 1494
+    },
+    {
+      "path": "debug_output/g4-t03-final-core-a01.json",
+      "sha256": "a36eb5ddf4588d3ae825019c743dfde3c21ac4e6238e73713036620a059e934f",
+      "bytes": 116527
+    },
+    {
+      "path": "debug_output/g4-t03-final-core-a01.log",
+      "sha256": "5c6441864e74c67e1a734889696ded85bc5abe70b5e5ccf5d1323f2167ca5e5e",
+      "bytes": 75278
+    },
+    {
+      "path": "debug_output/g4-t03-final-focused-a01.log",
+      "sha256": "4be75817fa5ace1868f0ca43911da0d7e4d904ae5a07d80610e771932660b49b",
+      "bytes": 11650
+    },
+    {
+      "path": "debug_output/g4-t03-final-focused-a01.xml",
+      "sha256": "7dac1218482debdc62e9889fafc676508456a4a4361f00aadd9c13a192a9d707",
+      "bytes": 28570
+    },
+    {
+      "path": "debug_output/g4-t03-final-inventory-a01.json",
+      "sha256": "84b1c14e68260082e3e79edff0a78f4ebf1942cfd6c593246044ec2149cbb87d",
+      "bytes": 11
+    },
+    {
+      "path": "debug_output/g4-t03-green-a01.json",
+      "sha256": "2846d4d92886a24d3c354f94a32ca508c101caf7bb40a12fb8f543b2f1b3975a",
+      "bytes": 12705
+    },
+    {
+      "path": "debug_output/g4-t03-green-a01.log",
+      "sha256": "a1e3d85d27daea4078e8c7ebb1dfa469fd846bb27c507f397b2860952e99a5b4",
+      "bytes": 9222
+    },
+    {
+      "path": "debug_output/g4-t03-green-build-a01.log",
+      "sha256": "12ed07f9e6160499111e47f8b50c69232f615aec21077b0a6f4440166abacd40",
+      "bytes": 1876
+    },
+    {
+      "path": "debug_output/g4-t03-stub-build-a01.log",
+      "sha256": "7a59730caf2f131ed4845750ab36301a31289711c82b186ab280a25a885cfd49",
+      "bytes": 3526
+    }
+  ],
+  "checks": [
+    {
+      "name": "old_source_pins_only_scoped_changes",
+      "passed": true,
+      "detail": [
+        "src/core/tolerances.h",
+        "tests/CMakeLists.txt"
+      ]
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+        "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+        "bytes": 17274
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+        "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+        "bytes": 18768
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+        "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+        "bytes": 29507
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+        "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+        "bytes": 30414
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+        "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+        "bytes": 25665
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+        "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+        "bytes": 35927
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+        "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+        "bytes": 31723
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+        "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+        "bytes": 29372
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+        "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+        "bytes": 30752
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+        "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+        "bytes": 20415
+      }
+    },
+    {
+      "name": "baseline_manifest_unchanged:docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "passed": true,
+      "detail": {
+        "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+        "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+        "bytes": 24054
+      }
+    },
+    {
+      "name": "approved_contract_unchanged",
+      "passed": true,
+      "detail": {
+        "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+        "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+        "bytes": 16573
+      }
+    },
+    {
+      "name": "currentBinary_unchanged",
+      "passed": true,
+      "detail": {
+        "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+        "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+        "bytes": 6262272
+      }
+    },
+    {
+      "name": "preservedBinary_unchanged",
+      "passed": true,
+      "detail": {
+        "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+        "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+        "bytes": 6215168
+      }
+    },
+    {
+      "name": "behaviorRed_report",
+      "passed": true,
+      "detail": {
+        "tests": 30,
+        "failures": 28,
+        "disabled": 0,
+        "errors": 0,
+        "exitCodeObserved": 1,
+        "report": "debug_output/g4-t03-behavior-red-a01.json"
+      }
+    },
+    {
+      "name": "firstGreen_report",
+      "passed": true,
+      "detail": {
+        "tests": 30,
+        "failures": 0,
+        "disabled": 0,
+        "errors": 0,
+        "exitCodeObserved": 0,
+        "report": "debug_output/g4-t03-green-a01.json"
+      }
+    },
+    {
+      "name": "edgeRed_report",
+      "passed": true,
+      "detail": {
+        "tests": 2,
+        "failures": 2,
+        "disabled": 0,
+        "errors": 0,
+        "exitCodeObserved": 1,
+        "report": "debug_output/g4-t03-edge-red-a01.json"
+      }
+    },
+    {
+      "name": "cornerGreen_report",
+      "passed": true,
+      "detail": {
+        "tests": 1,
+        "failures": 0,
+        "disabled": 0,
+        "errors": 0,
+        "exitCodeObserved": 0,
+        "report": "debug_output/g4-t03-corner-green-a01.json"
+      }
+    },
+    {
+      "name": "finalCore_report",
+      "passed": true,
+      "detail": {
+        "tests": 271,
+        "failures": 0,
+        "disabled": 0,
+        "errors": 0,
+        "exitCodeObserved": 0,
+        "report": "debug_output/g4-t03-final-core-a01.json"
+      }
+    },
+    {
+      "name": "focused_ctest",
+      "passed": true,
+      "detail": {
+        "name": "(empty)",
+        "tests": "32",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "1",
+        "timestamp": "2026-11-14T13:25:36"
+      }
+    },
+    {
+      "name": "production_guard_regression",
+      "passed": true,
+      "detail": "6/6 JobExport cases; output remains fenced"
+    },
+    {
+      "name": "headless_no_throw:src/core/cam_path.h",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "headless_no_throw:src/core/cam_surface.h",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "headless_no_throw:src/core/cam_surface.cpp",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "headless_no_throw:src/core/cam_path_validation.h",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "headless_no_throw:src/core/cam_path_validation.cpp",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "file_size:src/core/cam_path.h",
+      "passed": true,
+      "detail": {
+        "lines": 35,
+        "exclusiveLimit": 100
+      }
+    },
+    {
+      "name": "file_size:src/core/cam_surface.h",
+      "passed": true,
+      "detail": {
+        "lines": 17,
+        "exclusiveLimit": 100
+      }
+    },
+    {
+      "name": "file_size:src/core/cam_surface.cpp",
+      "passed": true,
+      "detail": {
+        "lines": 113,
+        "exclusiveLimit": 300
+      }
+    },
+    {
+      "name": "file_size:src/core/cam_path_validation.h",
+      "passed": true,
+      "detail": {
+        "lines": 10,
+        "exclusiveLimit": 100
+      }
+    },
+    {
+      "name": "file_size:src/core/cam_path_validation.cpp",
+      "passed": true,
+      "detail": {
+        "lines": 123,
+        "exclusiveLimit": 300
+      }
+    },
+    {
+      "name": "file_size:tests/g4_path_fixtures.h",
+      "passed": true,
+      "detail": {
+        "lines": 34,
+        "exclusiveLimit": 100
+      }
+    },
+    {
+      "name": "file_size:tests/test_cam_surface.cpp",
+      "passed": true,
+      "detail": {
+        "lines": 174,
+        "exclusiveLimit": 400
+      }
+    },
+    {
+      "name": "file_size:tests/test_cam_path.cpp",
+      "passed": true,
+      "detail": {
+        "lines": 164,
+        "exclusiveLimit": 400
+      }
+    },
+    {
+      "name": "core_tests_headless_project_refs",
+      "passed": true,
+      "detail": [
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\ZERO_CHECK.vcxproj",
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\src\\core\\core.vcxproj",
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\_deps\\googletest-build\\googletest\\gtest.vcxproj",
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\_deps\\googletest-build\\googletest\\gtest_main.vcxproj",
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\src\\io\\io.vcxproj"
+      ]
+    },
+    {
+      "name": "cache:BUILD_MACHINE_MODE:BOOL",
+      "passed": true,
+      "detail": "OFF"
+    },
+    {
+      "name": "cache:USE_OCCT:BOOL",
+      "passed": true,
+      "detail": "ON"
+    },
+    {
+      "name": "cache:LTC_UI_OUTPUT_NAME:STRING",
+      "passed": true,
+      "detail": "laser-tube-cam-ui-r43"
+    },
+    {
+      "name": "final_build_no_compiler_warning_error",
+      "passed": true,
+      "detail": "Observed build exit0; target core_tests, Debug, existing windows-cam tree"
+    },
+    {
+      "name": "final_process_inventory_empty",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "observedBuildExits": {
+    "bootstrapRed": 1,
+    "stubs": 0,
+    "firstGreen": 0,
+    "edgeRedTestsBuild": 0,
+    "cornerFixBuild": 0,
+    "finalBuild": 0
+  },
+  "commands": {
+    "build": "cmake --build out/build/windows-cam --config Debug --target core_tests",
+    "focused": "ctest --test-dir out/build/windows-cam -C Debug -R '^Cam(Surface|Path)\\.' --output-on-failure --output-junit debug_output/g4-t03-final-focused-a01.xml",
+    "fullCore": "out/build/windows-cam/bin/Debug/core_tests.exe --gtest_output=json:debug_output/g4-t03-final-core-a01.json"
+  },
+  "processLifecycle": {
+    "preflightMatchingProjectProcesses": [],
+    "createdGuiProcesses": [],
+    "finalMatchingProjectProcesses": [],
+    "pendingWork": [],
+    "userTubeKit": "not inventoried or used; no input, close or launch"
+  },
+  "disk": {
+    "preflightFreeBytes": 1726758912,
+    "finalFreeBytes": 1580756992,
+    "buildTree": "out/build/windows-cam",
+    "newTree": false,
+    "cleanup": false
+  },
+  "inlineReview": {
+    "report": "docs/reviews/qt-g4-job/T03-RESULTS.md",
+    "independentReviewer": false,
+    "functionsUnder50Lines": "manually inspected",
+    "findingsFixedWithObservedRedGreen": [
+      "sub-tolerance rounded feature coercion",
+      "undefined radial direction for tiny arc endpoints at center"
+    ]
+  },
+  "notClaimed": [
+    "raw/Craft source producers",
+    "job consumer",
+    "full job codec/export",
+    "R44 binary",
+    "full product regression",
+    "native/visual acceptance",
+    "hardware acceptance"
+  ],
+  "nextTask": "Plan27 T04: analytic source curves and qualified source provenance"
+}

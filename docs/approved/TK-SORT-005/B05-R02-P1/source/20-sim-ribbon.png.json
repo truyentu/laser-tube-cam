@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794276801.703664,
+  "window": {
+    "hwnd": 263684,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      -8,
+      -8,
+      1374,
+      736
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b05-live-r02/20-sim-ribbon.png",
+  "image_size": [
+    1382,
+    744
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "4f4ce74bd3a07a47a3327fea77f77ae9b26b44b2a8cd170e2b0d465954eaf596",
+  "variance": [
+    11655.218738167598,
+    11567.9847744789,
+    12149.159077163786
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 2229446,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1016,
+        131,
+        1223,
+        230
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 12846442,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1016,
+        131,
+        1228,
+        235
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null
+}

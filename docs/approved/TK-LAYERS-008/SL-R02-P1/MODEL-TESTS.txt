@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: review fixture model is present
+ok 1 - review fixture model is present
+  ---
+  duration_ms: 3.87
+  type: 'test'
+  ...
+# Subtest: A01 eight unique stable IDs and protected roles start clean
+ok 2 - A01 eight unique stable IDs and protected roles start clean
+  ---
+  duration_ms: 1.9913
+  type: 'test'
+  ...
+# Subtest: A02 metadata preserves IDs, assignments and freshness
+ok 3 - A02 metadata preserves IDs, assignments and freshness
+  ---
+  duration_ms: 3.5341
+  type: 'test'
+  ...
+# Subtest: A03 rejects name ""
+ok 4 - A03 rejects name ""
+  ---
+  duration_ms: 0.9961
+  type: 'test'
+  ...
+# Subtest: A03 rejects name "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ok 5 - A03 rejects name "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ---
+  duration_ms: 1.7893
+  type: 'test'
+  ...
+# Subtest: A03 rejects name "a\\nb"
+ok 6 - A03 rejects name "a\\nb"
+  ---
+  duration_ms: 0.5722
+  type: 'test'
+  ...
+# Subtest: A03 rejects color "\#123"
+ok 7 - A03 rejects color "\#123"
+  ---
+  duration_ms: 0.522
+  type: 'test'
+  ...
+# Subtest: A03 rejects intent "invalid"
+ok 8 - A03 rejects intent "invalid"
+  ---
+  duration_ms: 0.4131
+  type: 'test'
+  ...
+# Subtest: A03 protected intent and catalogue identity cannot change
+ok 9 - A03 protected intent and catalogue identity cannot change
+  ---
+  duration_ms: 0.937
+  type: 'test'
+  ...
+# Subtest: A04 unchanged canonical values are a no-op
+ok 10 - A04 unchanged canonical values are a no-op
+  ---
+  duration_ms: 1.2441
+  type: 'test'
+  ...
+# Subtest: A05 view selection is clean and Create uses L1
+ok 11 - A05 view selection is clean and Create uses L1
+  ---
+  duration_ms: 0.5774
+  type: 'test'
+  ...
+# Subtest: A06 selected part identity is distinct despite same c1
+ok 12 - A06 selected part identity is distinct despite same c1
+  ---
+  duration_ms: 2.7351
+  type: 'test'
+  ...
+# Subtest: A07 all current part with Hole filter ignores checks
+ok 13 - A07 all current part with Hole filter ignores checks
+  ---
+  duration_ms: 1.0434
+  type: 'test'
+  ...
+# Subtest: A08 empty, filter-empty and already assigned do not mutate
+ok 14 - A08 empty, filter-empty and already assigned do not mutate
+  ---
+  duration_ms: 1.3287
+  type: 'test'
+  ...
+# Subtest: A09 result/empty contexts cannot assign, editor can inspect
+ok 15 - A09 result/empty contexts cannot assign, editor can inspect
+  ---
+  duration_ms: 0.6668
+  type: 'test'
+  ...
+# Subtest: A10 mixed layers show exact matched/changed counts
+ok 16 - A10 mixed layers show exact matched/changed counts
+  ---
+  duration_ms: 0.3807
+  type: 'test'
+  ...
+# Subtest: A11 late target rejects atomically
+ok 17 - A11 late target rejects atomically
+  ---
+  duration_ms: 0.4667
+  type: 'test'
+  ...
+# Subtest: A11 late cross-part rejects atomically
+ok 18 - A11 late cross-part rejects atomically
+  ---
+  duration_ms: 0.2521
+  type: 'test'
+  ...
+# Subtest: A11 late epoch rejects atomically
+ok 19 - A11 late epoch rejects atomically
+  ---
+  duration_ms: 0.1995
+  type: 'test'
+  ...
+# Subtest: A11 late context rejects atomically
+ok 20 - A11 late context rejects atomically
+  ---
+  duration_ms: 0.1904
+  type: 'test'
+  ...
+# Subtest: A11 late selection rejects atomically
+ok 21 - A11 late selection rejects atomically
+  ---
+  duration_ms: 0.2042
+  type: 'test'
+  ...
+# Subtest: A11 late generation rejects atomically
+ok 22 - A11 late generation rejects atomically
+  ---
+  duration_ms: 0.1946
+  type: 'test'
+  ...
+# Subtest: A11 late content rejects atomically
+ok 23 - A11 late content rejects atomically
+  ---
+  duration_ms: 0.1692
+  type: 'test'
+  ...
+# Subtest: A11 late busy rejects atomically
+ok 24 - A11 late busy rejects atomically
+  ---
+  duration_ms: 0.1688
+  type: 'test'
+  ...
+# Subtest: A12 shared intent resets suggestions and deduplicates parts
+ok 25 - A12 shared intent resets suggestions and deduplicates parts
+  ---
+  duration_ms: 1.332
+  type: 'test'
+  ...
+# Subtest: A13 unused suggestions dirty content without stale results
+ok 26 - A13 unused suggestions dirty content without stale results
+  ---
+  duration_ms: 0.6229
+  type: 'test'
+  ...
+# Subtest: A14 missing required fields are unavailable and never fall back
+ok 27 - A14 missing required fields are unavailable and never fall back
+  ---
+  duration_ms: 0.887
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric NaN
+ok 28 - A15 invalid positive numeric NaN
+  ---
+  duration_ms: 0.4974
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric Infinity
+ok 29 - A15 invalid positive numeric Infinity
+  ---
+  duration_ms: 0.2659
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric 1,000
+ok 30 - A15 invalid positive numeric 1,000
+  ---
+  duration_ms: 0.2444
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric 100 W
+ok 31 - A15 invalid positive numeric 100 W
+  ---
+  duration_ms: 0.3153
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric 20x
+ok 32 - A15 invalid positive numeric 20x
+  ---
+  duration_ms: 0.3037
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric 0
+ok 33 - A15 invalid positive numeric 0
+  ---
+  duration_ms: 0.2771
+  type: 'test'
+  ...
+# Subtest: A15 invalid positive numeric -1
+ok 34 - A15 invalid positive numeric -1
+  ---
+  duration_ms: 0.2361
+  type: 'test'
+  ...
+# Subtest: A15 power zero/negative time reject but explicit zero time persists
+ok 35 - A15 power zero/negative time reject but explicit zero time persists
+  ---
+  duration_ms: 0.9381
+  type: 'test'
+  ...
+# Subtest: A16 valid engrave suggestions still require real engine capability
+ok 36 - A16 valid engrave suggestions still require real engine capability
+  ---
+  duration_ms: 0.3216
+  type: 'test'
+  ...
+# Subtest: A17 suggestions-only conservatively stale used results without auto stages
+ok 37 - A17 suggestions-only conservatively stale used results without auto stages
+  ---
+  duration_ms: 0.5719
+  type: 'test'
+  ...
+# Subtest: A18 abandoned editor/Assign drafts preserve all project state
+ok 38 - A18 abandoned editor/Assign drafts preserve all project state
+  ---
+  duration_ms: 0.3222
+  type: 'test'
+  ...
+# Subtest: A19 marking OFF/default/explicit/acknowledged fallback append atomically
+ok 39 - A19 marking OFF/default/explicit/acknowledged fallback append atomically
+  ---
+  duration_ms: 0.71
+  type: 'test'
+  ...
+# Subtest: A20 mixed segments and unknown target reject even when recognition OFF
+ok 40 - A20 mixed segments and unknown target reject even when recognition OFF
+  ---
+  duration_ms: 0.5175
+  type: 'test'
+  ...
+# Subtest: A21 stale lock blocks Nest/export/playback; Save preserves stale
+ok 41 - A21 stale lock blocks Nest/export/playback; Save preserves stale
+  ---
+  duration_ms: 0.7052
+  type: 'test'
+  ...
+# Subtest: A22 multirow edit increments each affected part once with reason set
+ok 42 - A22 multirow edit increments each affected part once with reason set
+  ---
+  duration_ms: 0.5464
+  type: 'test'
+  ...
+# Subtest: A23 snapshot keeps unset vs zero and stale, clears transient workspace
+ok 43 - A23 snapshot keeps unset vs zero and stale, clears transient workspace
+  ---
+  duration_ms: 1.8997
+  type: 'test'
+  ...
+# Subtest: A23 invalid duplicate snapshot leaves current state
+ok 44 - A23 invalid duplicate snapshot leaves current state
+  ---
+  duration_ms: 0.738
+  type: 'test'
+  ...
+# Subtest: A23 invalid dangling snapshot leaves current state
+ok 45 - A23 invalid dangling snapshot leaves current state
+  ---
+  duration_ms: 0.5879
+  type: 'test'
+  ...
+# Subtest: A23 invalid epoch snapshot leaves current state
+ok 46 - A23 invalid epoch snapshot leaves current state
+  ---
+  duration_ms: 1.7027
+  type: 'test'
+  ...
+# Subtest: A23 invalid nonfinite snapshot leaves current state
+ok 47 - A23 invalid nonfinite snapshot leaves current state
+  ---
+  duration_ms: 0.5442
+  type: 'test'
+  ...
+# Subtest: A24 replacing document invalidates editor captured generation
+ok 48 - A24 replacing document invalidates editor captured generation
+  ---
+  duration_ms: 0.4063
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.9517

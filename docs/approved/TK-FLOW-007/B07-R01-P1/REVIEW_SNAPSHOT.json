@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-FLOW-007",
+  "baseline_id": "TK-FLOW-007-B07-R01-P1",
+  "name": "B07 · Integrated workflow",
+  "created_at": "2026-11-10T12:11:37.658Z",
+  "approval": "NOT_REVIEWED",
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "TK-W01",
+      "title": "Stable part / placement contour identity",
+      "trigger": "Part/result selection and Sort",
+      "input": "Part ID, result UID, placement key, part contour ID",
+      "condition": "Stopped",
+      "result": "Context changes preserve document; sort changes ordinal labels while source/placement identity stays fixed.",
+      "cancel": "Staged manual Cancel preserves previous order.",
+      "data_effect": "Review-only identities; rebuild assigns new result UID.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "08-part-activated.png;25-final-result-context.png;B05 stable geometry"
+    },
+    {
+      "id": "TK-W02",
+      "title": "Atomic Nest and eligible locked results",
+      "trigger": "Demand edit → explicit Nest Confirm",
+      "input": "Demand pieces, placements×repeats, Craft revision, checked scope",
+      "condition": "Valid stock; eligible locked rows",
+      "result": "Retain revision-compatible locked rows. Reject locked excess demand or stale Craft before changing any result.",
+      "cancel": "Error/Cancel preserves all prior rows and order.",
+      "data_effect": "No over-allocation hidden by max(0); new target guard, no native solver claim.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "25-final-result-context.png context only;B04N03/N06"
+    },
+    {
+      "id": "TK-W03",
+      "title": "Compensation ownership and stale propagation",
+      "trigger": "Current part → Compensation → Apply",
+      "input": "Selected/all current-part cutoff metadata, mode, offset mm≥0",
+      "condition": "Part context; stopped; matching nonempty scope",
+      "result": "Update chosen contours/revision; retain demand and existing rows; affected results become stale. Result-directed Craft excluded.",
+      "cancel": "Invalid/no-selection/no-filter/Cancel commits nothing.",
+      "data_effect": "Part Craft metadata and captured result revision; no geometry offset.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "21-part-compensate.png;24-resumed-cancel.png;manualPDF38"
+    },
+    {
+      "id": "TK-W04",
+      "title": "Snapshot retains Craft, stock and order",
+      "trigger": "Save snapshot / Open retained",
+      "input": "*.review.json basename; local model",
+      "condition": "Explicit Retain/Open confirmation",
+      "result": "Restore demand/results/Craft/revisions/placement keys/order/stale; clear transient checks/selection/playback.",
+      "cancel": "Cancel Save clears pending New/Open. Invalid name preserves prior document.",
+      "data_effect": "Tab-only deep copy. New proposed extension beyond B06E02 exclusions; reload loses it.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "25-final-result-context.png context only;B06E01/E02"
+    },
+    {
+      "id": "TK-W05",
+      "title": "Explicit stage handoff and readable export",
+      "trigger": "Nest → separate Sort/Simulation → Export",
+      "input": "Current/checked/all fresh nonempty results; *.ltcp requested name",
+      "condition": "Stopped; no staged manual order; fresh results",
+      "result": "Show exact scoped counts/repeats/order/stock/spacing/tail/remnant and captured Compensation intent. No automatic stages.",
+      "cancel": "Stale/empty/unchecked/name errors stay open; Done/Cancel is read-only.",
+      "data_effect": "Human-readable summary only; no serializer/parser/toolpath/disk/machine action.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "25-final-result-context.png context only;B05/B06"
+    },
+    {
+      "id": "TK-W06",
+      "title": "Append / Cancel across document contexts",
+      "trigger": "Create Circle or choose recognized STEP review fixture",
+      "input": "Staged dimensions/end values or static import options",
+      "condition": "Valid staged data; explicit final Next/Open",
+      "result": "Append one unique part ID, keep old library/results, make new part current and mark old results stale.",
+      "cancel": "Wizard Back retains staging; Cancel/invalid/empty import preserves committed model.",
+      "data_effect": "One shared local document; no CAD/STEP parser or auto-processing.",
+      "evidence": "PROPOSED B07 integration rule; source and baseline context remain distinct.",
+      "source": "15–19 wizard;14-add-menu.png import context;B02I04/P24"
+    }
+  ],
+  "sources": [
+    {
+      "id": "TK-MANUAL",
+      "path": "raytools/TubeKit.pdf",
+      "revision": "UNKNOWN edition/build match",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "TK-LIVE-B07",
+      "path": "ui-reference/tubekit/B07-source/OBSERVATIONS.json",
+      "revision": "Actual native B07 source2026-11-10",
+      "sha256": "73052C607F85892AD913C84DFD2CDD00BB0504A85E5C55E5CA877CE785D7F1F8"
+    },
+    {
+      "id": "TK-BASELINES-B07",
+      "path": "drafts/tubekit/B07/R01/BASELINE-AUDIT.json",
+      "revision": "Eight selected baseline manifests/contract audit",
+      "sha256": "03BB18A16D94D7036B7CAC5A5F240399F18F81939FCADA89570336F569A77F57"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "BASELINE-AUDIT.json",
+      "sha256": "03BB18A16D94D7036B7CAC5A5F240399F18F81939FCADA89570336F569A77F57"
+    },
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "95474B5117851E813E980B0056A6BEB41D45B3EB0DF14F396B9C67B300F1B343"
+    },
+    {
+      "path": "CODE-AUDIT.json",
+      "sha256": "2082850109701F341BD43733CD5E3CDAE2982650DC15FE81E43D8291F838C059"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "flow.js",
+      "sha256": "53A7F1DFC854FF1C1F96F630957D6D8461984FABD25196090DC5A34959FA27AF"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "EBAAAF0F02FBD70ABADD009084014D991F6294B0AC1E77803C63BC83386EA3EA"
+    },
+    {
+      "path": "handoff-tubekit-cam-implementation.md",
+      "sha256": "863EC0AA50AAB4D2ED67883E92EF6A62E62366C976ED020F94C662A4D3C6E55D"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "1D7C28A95665F1D3E4EFF43E2A2885277C14E08F4CD0ED900EFDF729F636494D"
+    },
+    {
+      "path": "qa/circle-to-export.png",
+      "sha256": "69D232CA4461FF42124FA58064D05FB5A2F1F5A3DB007CE9DD81ED8B587A8822"
+    },
+    {
+      "path": "qa/circle-to-export.png.json",
+      "sha256": "8FE37C064429F38CED944021ED729AAEF66EF96C9D7FAFE4A1B87028D448A70D"
+    },
+    {
+      "path": "qa/craft-scope-cancel.png",
+      "sha256": "E580422E535917A1F1E1846255F763CB80D2A7E49DDE31644B84BFA1716C30BA"
+    },
+    {
+      "path": "qa/craft-scope-cancel.png.json",
+      "sha256": "84F54906E03608139AA1E0624BF17827B02E89067443F4D6E50C881BC8FAE573"
+    },
+    {
+      "path": "qa/current-checks-view-separate.png",
+      "sha256": "B98ADF79396AA84F47C12905F4EDEB7CD5B5018CEF040F5DD1A1B3CF4D0A38F8"
+    },
+    {
+      "path": "qa/current-checks-view-separate.png.json",
+      "sha256": "DA71A31F884E00B82D3D3E4DF52160558F7FA9BFE7BDC119BCC2D30F690B9365"
+    },
+    {
+      "path": "qa/import-append-isolation.png",
+      "sha256": "009A949C2AF646C5D2FB1978CBBE2293543F8173BE750DF05DF71D43D2EC370B"
+    },
+    {
+      "path": "qa/import-append-isolation.png.json",
+      "sha256": "9FECC41C32271353C8C6D5649B7A07A52275755829A5F515E0FCB3322B2EA0E4"
+    },
+    {
+      "path": "qa/locked-craft-revision.png",
+      "sha256": "FC606688AD465A10226051CA2472F079F5CB14CE54D74A57220B42FE08A5EFA2"
+    },
+    {
+      "path": "qa/locked-craft-revision.png.json",
+      "sha256": "D33E78AF23C5D2E9FD26ACCC2095D0E2119F42460E1E7E8F545225DEE5A3E69F"
+    },
+    {
+      "path": "qa/locked-demand-guard.png",
+      "sha256": "531F6ABE72B963696743C20D86E53D5A3A41B0BE0D5DA3E5C7BD6963ADACE6B3"
+    },
+    {
+      "path": "qa/locked-demand-guard.png.json",
+      "sha256": "D010E7EA02984D02D400FC96C4FD6AC9F25594A0027B54F9782D9922592E4F9F"
+    },
+    {
+      "path": "qa/pending-cancel-after-craft.png",
+      "sha256": "6FF2AB6AA29F3AD665A3CE9B6D0AB1A5D706DE7BC87C177A9FDF5586883B6121"
+    },
+    {
+      "path": "qa/pending-cancel-after-craft.png.json",
+      "sha256": "3271C508BA06C83F0B40A096B525951647AD1024D73B71740367D0BB24C79132"
+    },
+    {
+      "path": "qa/snapshot-retains-craft-and-order.png",
+      "sha256": "C7FC59D5338388A7B5DEDE5AF503370917D0055B84D3EBD868F15B7E2738A9E7"
+    },
+    {
+      "path": "qa/snapshot-retains-craft-and-order.png.json",
+      "sha256": "2D99D64E0A1BFC81EE7A301F0DCA5A4C9230CE00E099D2752046D0DC364F6528"
+    },
+    {
+      "path": "qa/stable-identity-after-sort.png",
+      "sha256": "4F5BC518535833B8F0BCB99C41E365BA9BCED31A26C728DA10354A640B09615C"
+    },
+    {
+      "path": "qa/stable-identity-after-sort.png.json",
+      "sha256": "7AAD5EF807BE0A080491C4B5469F0C7F9FA4E6E2D5EC341181FCBF149DEBC468"
+    },
+    {
+      "path": "qa/wizard-cancel-isolation.png",
+      "sha256": "52B56436A93CACB2CBC9F4C3191E0A493EE9A683F2FC4D3DBF7C0C934743465B"
+    },
+    {
+      "path": "qa/wizard-cancel-isolation.png.json",
+      "sha256": "73EC5E4E4E176CD664F09D629618FC92982CA444B5B903F7A0C5E6B081076B4A"
+    },
+    {
+      "path": "review-tubekit-b07-workflow-contracts.md",
+      "sha256": "C8BE0F2AC705DFB50C54FEB64B2FE021EE946A72A6EED01D95502C4D9D362E98"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "18F858D271561F5C1C4766AF147AB2B2581DDEFD8CB1609B9FCF08062F37C135"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "8603438612DA10ADB6B983C8009706D06CCFA60CBED22E8B03725FA683D27497"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens/add-menu.png",
+      "sha256": "EB9B8927C4C6B1189412119E4836C1A99046369F9440A6F049CB520304FDA101"
+    },
+    {
+      "path": "screens/add-menu.png.json",
+      "sha256": "0A20E063CE9E8C84639B792AF2697E2594AF82BFF9A0FF14D9684EE6D7C19C0C"
+    },
+    {
+      "path": "screens/chooser.png",
+      "sha256": "7AA37B0E0F04D78EB9B5BE5A4ADC15ED1E5150D25171F266F30CBF47862BF8A0"
+    },
+    {
+      "path": "screens/chooser.png.json",
+      "sha256": "65B33426984BE226B38DBF1E073B31DF6540A2BFD58125635932F5BDA1D182B6"
+    },
+    {
+      "path": "screens/circle-created.png",
+      "sha256": "715DD28662F6494D74B930C254140E780238A2852908962BB783B896D361C239"
+    },
+    {
+      "path": "screens/circle-created.png.json",
+      "sha256": "99746D1FDA2F6E1ED6CDD9F7268A007450A2B3FC4DD5A1F0160FA43FFCAE4D8B"
+    },
+    {
+      "path": "screens/compensation.png",
+      "sha256": "98A079B8001ECE17D4AEB06F98082E7A33D372DFD48994318E376A656B3BF498"
+    },
+    {
+      "path": "screens/compensation.png.json",
+      "sha256": "479408220003A5DF6840CC447C4198E2A0A0A4451225C5029E731B2DA9EEC004"
+    },
+    {
+      "path": "screens/craft-stale.png",
+      "sha256": "90374BA7B80C73B2E721EEDA8C3BE18BFDB58BBC130C17D1B035900EDCC8DE98"
+    },
+    {
+      "path": "screens/craft-stale.png.json",
+      "sha256": "409E001A93AC4F25BA7828B15950BD889641AED5C8D9C3FF1E74805CB1170EF1"
+    },
+    {
+      "path": "screens/crafted.png",
+      "sha256": "AB937D37D2A5EF9BF67D422F490F10DD5702FBE5B9E77033596F68C04D28B300"
+    },
+    {
+      "path": "screens/crafted.png.json",
+      "sha256": "34F3ADE0B7AFF47963B3E55A933D35022F068FF6028CA49E69E57DF1271DDCCC"
+    },
+    {
+      "path": "screens/diameter-error.png",
+      "sha256": "FEAF5491D959934051034A6AEC58F9C41E4E53224E665B37302C67A9FA500E21"
+    },
+    {
+      "path": "screens/diameter-error.png.json",
+      "sha256": "84524CD5FFA6F78EF02DF6D2CFB40DA44C55CA2DDC18F2E4A1BA28486B2B7044"
+    },
+    {
+      "path": "screens/diameter.png",
+      "sha256": "3C7E6E961474C9B628BF930927DA284A1E60E4D9BA6DC8D0ADD4C780797524B2"
+    },
+    {
+      "path": "screens/diameter.png.json",
+      "sha256": "DA05FF60B6467FD3E4B5BC1F3C849A0A5359CFFE936354A5FB298A1376C3EB09"
+    },
+    {
+      "path": "screens/dirty.png",
+      "sha256": "93943B3BC237EC4B7FF9A4CB762F7AFB96CDBD45C0F6E15C4475AF93684E3FF0"
+    },
+    {
+      "path": "screens/dirty.png.json",
+      "sha256": "54F23A94B2253C7CDE2D868ABE180D44BBBC41986AA58F6E4F7C92B2F9A22BD4"
+    },
+    {
+      "path": "screens/display-menu.png",
+      "sha256": "C251A155FE0DBF118A9403E09BA01B5A472D06C107B35C44AC03C659B849DD6C"
+    },
+    {
+      "path": "screens/display-menu.png.json",
+      "sha256": "39D1757E0509CFD51B676B6255CFF7B4F1145D3310E8D1498BBB52A5E5D1900A"
+    },
+    {
+      "path": "screens/export-preview.png",
+      "sha256": "E548DD87D83DBE8043AE7EFC3382E4D49DABAA920B345B48ECDB560A84FD36EA"
+    },
+    {
+      "path": "screens/export-preview.png.json",
+      "sha256": "FEA6C0FCAA74A4876329B08A1541A55B099446FD1FE7EBD8E956349499012B8B"
+    },
+    {
+      "path": "screens/import-bridge.png",
+      "sha256": "C7152862B1326F6199FE64AEBE8F2A076B4ED1404C1A730238FBC12F818EDAD6"
+    },
+    {
+      "path": "screens/import-bridge.png.json",
+      "sha256": "18B498214EC010CE6925E882786725A2BE3D0AEDED8CE7BBAA5DA84BB0762FDC"
+    },
+    {
+      "path": "screens/layer.png",
+      "sha256": "2B4F5986219F93430FF13D93A3B0D7DD9F983BC4AC3DD0287F241B272192EB44"
+    },
+    {
+      "path": "screens/layer.png.json",
+      "sha256": "607C518CAEED64F7584835B5DFBEF1CF5A8C8C61343AC8F081EE3C9375898085"
+    },
+    {
+      "path": "screens/locked-demand.png",
+      "sha256": "2806576C02AB0C5FD3F00265B76EE2CEFB9938C7BDF87AA659B305F1CB6DD5F6"
+    },
+    {
+      "path": "screens/locked-demand.png.json",
+      "sha256": "58DED80E65466FB6256C6141AA04F1499D1348CDF420F90B3D2FF459D83D8F7F"
+    },
+    {
+      "path": "screens/locked-stale.png",
+      "sha256": "6439B3159FDCE1439FF59D93CCDCF79CD3A8E682AA37010F79B11865405956E5"
+    },
+    {
+      "path": "screens/locked-stale.png.json",
+      "sha256": "583A33D6E6FE99BC2C341A7A350D1E57A6D9488347CEF35BAB3B5BEA80FFA443"
+    },
+    {
+      "path": "screens/nested.png",
+      "sha256": "3ED69F288EF18B6DA3B2314081864801C96ED7047D79F6FEAC1C07B961DA9E05"
+    },
+    {
+      "path": "screens/nested.png.json",
+      "sha256": "B5A440435546CD6361DC0B2973BE2BDF3FC011A0F9C63834637A1A1935CA65A4"
+    },
+    {
+      "path": "screens/notice.png",
+      "sha256": "EEF2937BD7503124EE8092207C1CC1A6FEE0A687CAF05A3A1DF96927A2C35FDB"
+    },
+    {
+      "path": "screens/notice.png.json",
+      "sha256": "D17F15B6ABE2D31C98BC41EC72F3F5E9B190923DE63F65081AD57D1FB0AE8A8E"
+    },
+    {
+      "path": "screens/parameter-error.png",
+      "sha256": "7C940905097E995E741A2D609021B9123CC356EF2BDA9C1FEED05B60923E7BCC"
+    },
+    {
+      "path": "screens/parameter-error.png.json",
+      "sha256": "2F6ED5DE15F266AE9B4471F703D67BD585C483C2C9AD8AB75711F60033B094CC"
+    },
+    {
+      "path": "screens/parameters.png",
+      "sha256": "7AC8038A510BAAE6568CB9DB3C4EB202D5FEF9EC5F807607B07193840E4A3B35"
+    },
+    {
+      "path": "screens/parameters.png.json",
+      "sha256": "8089A0965086352141DB94D908622C5AFD0A9848CA9EEA94E0005060C990F6A0"
+    },
+    {
+      "path": "screens/part-context.png",
+      "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950"
+    },
+    {
+      "path": "screens/part-context.png.json",
+      "sha256": "A15E13171592D80A1EF97525A1CBFBE8CE80B5390862D40EB52FFB7851B8FB2D"
+    },
+    {
+      "path": "screens/retained.png",
+      "sha256": "A4EDB23D6E5FCED6FAA72EEF5FF465DE50B34CB7C8D6C186DB2DE0BF425BE163"
+    },
+    {
+      "path": "screens/retained.png.json",
+      "sha256": "2F38A672A4DDE311432CFFD2BEA5C792AB863EBF4B7C3077FCCB253DCB921EDD"
+    },
+    {
+      "path": "screens/selected.png",
+      "sha256": "76DBE650918528C220556CC93A83B7B731C4F8DC427B1DDE097E872131BD530B"
+    },
+    {
+      "path": "screens/selected.png.json",
+      "sha256": "27C7B29B07671FC2E16548DBAD2E74DDEBBE1ED88907B9D41FFAE709C87BA913"
+    },
+    {
+      "path": "screens/view-menu.png",
+      "sha256": "FC0656247C18C64E902D7E533A5128971C4BB71289DA2ADB91CCE8AAACC599FA"
+    },
+    {
+      "path": "screens/view-menu.png.json",
+      "sha256": "B613BE4C7320DA12537EB393845D9C40A5893C33DD91FDCC0C06B6593C537A6D"
+    },
+    {
+      "path": "screens/workspace.png",
+      "sha256": "3ED69F288EF18B6DA3B2314081864801C96ED7047D79F6FEAC1C07B961DA9E05"
+    },
+    {
+      "path": "screens/workspace.png.json",
+      "sha256": "5C512EDB9E72345A106D7EF3224604C6306C448E6935B74281B7C03D25EE5F13"
+    },
+    {
+      "path": "source/01-ready.png",
+      "sha256": "3200518C7448A7298AF83EE05F206658BE33AAD2B0894F523347C7EA2FF9198A"
+    },
+    {
+      "path": "source/01-ready.png.json",
+      "sha256": "F370AA773F21E6F10142768C99B772A8DB08FC20715255C12EFF0FB9AAA6D013"
+    },
+    {
+      "path": "source/02-before-context.png",
+      "sha256": "D27DD4B243CF766136DC4B52E3D2C6981A166E7D86A553EA354FDDF06B19634F"
+    },
+    {
+      "path": "source/02-before-context.png.json",
+      "sha256": "CD8A744800A17DD2573271555FF2BC5CC768B103440FC07FFFE5BC981CF98770"
+    },
+    {
+      "path": "source/02-before-context.png.json.action.json",
+      "sha256": "79ED34671F99F7F174BDAE6DAB7DC7EEFF0A26A75386F924708F3F8CEAE794B1"
+    },
+    {
+      "path": "source/03-part-context.png",
+      "sha256": "E8B211887E0FED00EF4A41C49F7C0BD123152B2D5E78B02A6B1E8152D94B6E59"
+    },
+    {
+      "path": "source/03-part-context.png.json",
+      "sha256": "91DDAE4CF294E64F073E06E806596B75F50F45A577A25F218AC558F7BE791E99"
+    },
+    {
+      "path": "source/03-part-context.png.json.action.json",
+      "sha256": "7C9E1E6E98BE3AAD76BACDF2D5D387586A2910DFD67D9F9F27B7DD7D48757E2B"
+    },
+    {
+      "path": "source/04-display-menu.png",
+      "sha256": "BCCDE348180A1C46FBFED61AA62C425C6DE1E8E817237DEF8B6E5E10F09AAC1D"
+    },
+    {
+      "path": "source/04-display-menu.png.json",
+      "sha256": "57A736DA27035767A8A027CDF476F6DE19BDC05AC5A8D970C21F1204A3B151D8"
+    },
+    {
+      "path": "source/04-display-menu.png.json.action.json",
+      "sha256": "3025834771241CA4E4165DD9C251EB7A747D722E0D03E08ED594BF2E4EBDF4FB"
+    },
+    {
+      "path": "source/05-serial-hidden.png",
+      "sha256": "07C155CF53E41045B1954D4C2F7E878663876437E8090764B3A09196DD56F0AE"
+    },
+    {
+      "path": "source/05-serial-hidden.png.json",
+      "sha256": "F884AEBBEBD517D016A6B18AC92DF5081521B32B0BA9E97FC502E445B879CA4C"
+    },
+    {
+      "path": "source/05-serial-hidden.png.json.action.json",
+      "sha256": "AB45A7204A64097EB6A57566752A0CAE762632F1D7DBD08E8EAEA90D24343A86"
+    },
+    {
+      "path": "source/06-display-restore-menu.png",
+      "sha256": "3DDC442E8FEA10EAC34C483B9DEFAD8B9CAAA2AEB3FE48B234031418B75DC84D"
+    },
+    {
+      "path": "source/06-display-restore-menu.png.json",
+      "sha256": "D0B7A17793DDBA3F22294056A377553DC8C39AF93BE38594CF36B18137EE12A9"
+    },
+    {
+      "path": "source/06-display-restore-menu.png.json.action.json",
+      "sha256": "05BC0448F1F9D70C7203E527829E3CB146E46FCAC94A63A3946C08FC254C6F0C"
+    },
+    {
+      "path": "source/07-serial-restored.png",
+      "sha256": "BF0428A60F43C95D1EC3133DBDCF279CBEE216908B0DE808183BDECE6E1D2192"
+    },
+    {
+      "path": "source/07-serial-restored.png.json",
+      "sha256": "EE5DE8AF3450969257EF7832D14515E1D77E6F8ABCEF5428D48EE95DB8091B8C"
+    },
+    {
+      "path": "source/07-serial-restored.png.json.action.json",
+      "sha256": "38D334F467A87BF27029492CD2A89D3506D25B4279F8A77B56DDCFCD30F3EF20"
+    },
+    {
+      "path": "source/08-part-activated.png",
+      "sha256": "58F5E5F9CBDB1182DB454B024ED951255447C32ABD1BEC9105EDF8D32F3090FE"
+    },
+    {
+      "path": "source/08-part-activated.png.json",
+      "sha256": "8AA67F5E8184C17E55486CABEE33BBE34FC2ADDD771DFD784C8EF2D54934F664"
+    },
+    {
+      "path": "source/08-part-activated.png.json.action.json",
+      "sha256": "77B1D9EFF1EB0D85C211F9AB010D5021169F30FAE5271BCEA0639F719BAFC8A3"
+    },
+    {
+      "path": "source/09-select-menu.png",
+      "sha256": "413E55549E584F9FDF81F3FFEDE4FDA217489BFAFD58D2EEB30CBF06FBF94067"
+    },
+    {
+      "path": "source/09-select-menu.png.json",
+      "sha256": "D2602AD1D114CDCE5EF5ED0EED5E3769EFE6645770DCDF907FC07A9ED7FD35DC"
+    },
+    {
+      "path": "source/09-select-menu.png.json.action.json",
+      "sha256": "ABFAD5F1A4363CD45B7A2BE8FDDE6533F6C0AE8B4649F58BB1FEBEDBD3A61A18"
+    },
+    {
+      "path": "source/10-select-all-part.png",
+      "sha256": "FD1C9EB976DFE127F54CBDCADD5B5F8C178ABFEC1BF6D62E5C365ED602EDB969"
+    },
+    {
+      "path": "source/10-select-all-part.png.json",
+      "sha256": "A43B65496237B274476028CEB6B2E5E56BA96B0B8885C961FA92318FFE79E5C1"
+    },
+    {
+      "path": "source/10-select-all-part.png.json.action.json",
+      "sha256": "D8FE766FB1DD953860B174534BD4D38FCC63F360D3B2734399A1C19C40EC4B34"
+    },
+    {
+      "path": "source/11-background-clear.png",
+      "sha256": "5430544877B11B086C5CF13C10E70614EB4146C70941E84EDD803891ADD5DB76"
+    },
+    {
+      "path": "source/11-background-clear.png.json",
+      "sha256": "C7291C70E26A8B5193B271C29E6C795941F6F0DA14E0E316F0E48B894D66FD78"
+    },
+    {
+      "path": "source/11-background-clear.png.json.action.json",
+      "sha256": "B24C1EAC93128D21C4962F01771FF6366CEC99832E05B7FE2CEB2DB13BC7A9DE"
+    },
+    {
+      "path": "source/12-view-menu.png",
+      "sha256": "B2A62B517DBBEB49A8743B4EE19278636C1A7C88679FFFF8CD44069A30A6B1F2"
+    },
+    {
+      "path": "source/12-view-menu.png.json",
+      "sha256": "6F66A5D7CB3C0F2C6F00E42C141E45E3C39B632AA994DA6DDF8F534E899C01D3"
+    },
+    {
+      "path": "source/12-view-menu.png.json.action.json",
+      "sha256": "6E85FC1B1B3D96D84CB05C345692299233D39B8C5611E029DC0514F78AE89654"
+    },
+    {
+      "path": "source/13-view-cancel.png",
+      "sha256": "D388BF837CAA6C83A83138DA9B6B3EA8680C2494D9BDD1E2B4B5F64A7EB2D066"
+    },
+    {
+      "path": "source/13-view-cancel.png.json",
+      "sha256": "89D5689E91A0EA4FFAE66575A3A20BD131E143CDAA0C3D5C4EDF44F051D8593D"
+    },
+    {
+      "path": "source/13-view-cancel.png.json.action.json",
+      "sha256": "8CB8FF0ED5D8CDC91C54F7B297463FF8EC049D3C7A46767E0DED8F1CC7B6B071"
+    },
+    {
+      "path": "source/14-add-menu.png",
+      "sha256": "7EBECB5030F4951F2EE0440E3EED784540A538EE265478089FC2EF6F7205719F"
+    },
+    {
+      "path": "source/14-add-menu.png.json",
+      "sha256": "029EF2D6D8F60ECF81509D0E0849BEBB785E7AF92901ACB3C51245AC57D8BAE8"
+    },
+    {
+      "path": "source/14-add-menu.png.json.action.json",
+      "sha256": "6F3012714A3F3FDDD426B3E6D315C0606711C11BC91360145B2DCA4B853A1C2E"
+    },
+    {
+      "path": "source/15-chooser.png",
+      "sha256": "D69C48AD195A05A4DC0D9E149E76A2DA19AC72529B6FBC68ECB037BE5FCB171A"
+    },
+    {
+      "path": "source/15-chooser.png.json",
+      "sha256": "DA00C2BFC06860FB906366EF7B092E3ED8D6656E012FBF9789145B22C9A61A67"
+    },
+    {
+      "path": "source/15-chooser.png.json.action.json",
+      "sha256": "4ACD0CB38EE8BD88116F55A4484D1AB8238B69780D4E04C360D058E66DD72B7D"
+    },
+    {
+      "path": "source/16-circle-diameter.png",
+      "sha256": "A2F1311D8538E99C34A2F3223EAFE920668525E07F23F477D9FE8971B8FC7B52"
+    },
+    {
+      "path": "source/16-circle-diameter.png.json",
+      "sha256": "B3E29F3CBA67477B614D580431732BC2FDEDA53CC428A0775D9F0666E9AD54B7"
+    },
+    {
+      "path": "source/16-circle-diameter.png.json.action.json",
+      "sha256": "63BCD6DF267B268A97E34F3AEC3DAED96387D85F7C11FF13275F7F31F2472303"
+    },
+    {
+      "path": "source/17-circle-parameters.png",
+      "sha256": "F5FA6A711EBDA1AF546C22558359BBD7DBE0090EE7A104637C523E8022443739"
+    },
+    {
+      "path": "source/17-circle-parameters.png.json",
+      "sha256": "8A1CDC5BF538C294A69C89D874940B95B824488CBBA1968FF503910613E51158"
+    },
+    {
+      "path": "source/17-circle-parameters.png.json.action.json",
+      "sha256": "69CD08170472B580A8FEDC941D1DA94658187EC199492624F0C7D435F0F6C13E"
+    },
+    {
+      "path": "source/18-back-diameter.png",
+      "sha256": "ABFBCF261A24219C7997E8584DCDFFE329C16A2F542CA2D3F8467F1960EE83EB"
+    },
+    {
+      "path": "source/18-back-diameter.png.json",
+      "sha256": "1F5466B7A10D1B1DBB10FC738DAD0B02F27EC905CFC9238D5907EB23C677A771"
+    },
+    {
+      "path": "source/18-back-diameter.png.json.action.json",
+      "sha256": "B73CFAFABFC098E510AD3241BF46D9C8782E1A9AC35855A1B42A3B7E2DC571A4"
+    },
+    {
+      "path": "source/19-wizard-cancel.png",
+      "sha256": "53D4CA5ED7A2E1CA4D4FFB5E2D87D5427351AFAB695F00672BF27FA08332F678"
+    },
+    {
+      "path": "source/19-wizard-cancel.png.json",
+      "sha256": "3AE4EE33D142EFDB55CA42CF026F980C928E2B4C35F9FD60491A5E68D1D20D3F"
+    },
+    {
+      "path": "source/19-wizard-cancel.png.json.action.json",
+      "sha256": "A881CEAE3917BB33ECF4D119CBE1118BC4542D6D0B75B4100FC408FAF379287D"
+    },
+    {
+      "path": "source/21-part-compensate.png",
+      "sha256": "5D00CD15B5EC4D6FDE15E70FC08EF22A5498383F8AD049B2B029D59EE5ACC6AB"
+    },
+    {
+      "path": "source/21-part-compensate.png.json",
+      "sha256": "45F1D090744FEE72084E8C1484AFE4353595AFC38CDAD86EE632C516D0ABF6F7"
+    },
+    {
+      "path": "source/23-resumed-compensate.png",
+      "sha256": "51858D7F3DAF10D3353F37CE66B47A7A2EC2C7D511DDE4E6EAED93D31DF82612"
+    },
+    {
+      "path": "source/23-resumed-compensate.png.json",
+      "sha256": "A21B9C7D05BD019F7E1BC1B269E16C7E92F327FA631F028D78B2D91215D4D6B6"
+    },
+    {
+      "path": "source/23-resumed-compensate.png.json.action.json",
+      "sha256": "0CABCF6FDCA62C4B38C8ED35245A37C9BEA8E0DC8A0E3D03255ECD8B6311B59B"
+    },
+    {
+      "path": "source/24-resumed-cancel.png",
+      "sha256": "95268EA76985121A2D4069C1BC5F9664CECFC64BF5BF93A57953F62FD6EF4A8A"
+    },
+    {
+      "path": "source/24-resumed-cancel.png.json",
+      "sha256": "D3340F513A4ADDDFE655B9A8F3EC3521336E62BE3CF462ACCA90A1C5710CA980"
+    },
+    {
+      "path": "source/24-resumed-cancel.png.json.action.json",
+      "sha256": "34C3FB338E6BDE53998A8ADAEC9C37E47CFB5BFDD985916DA83F81021B26E3B0"
+    },
+    {
+      "path": "source/25-final-result-context.png",
+      "sha256": "AE468CF17EC116B231580B41EA19C482BD090306EF9F9C4FEC1708B11310E65D"
+    },
+    {
+      "path": "source/25-final-result-context.png.json",
+      "sha256": "B1090FF80A7B03906558E9B1C9DE627C59313F2F7DF83F4279193E5994FA51DC"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-005.png",
+      "sha256": "8D9FB3DE41398D26F0E7EFBA617A99A2322AE85F108BCC90832AE1D798A431F8"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-005.png.json",
+      "sha256": "C45930AE82950C4886BDEBFEE8115B868AF8BB88F7B16E351471CA8430E2FE9A"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-005.txt",
+      "sha256": "6B139590959B88133BBACCFF1A2B40E167AEEBD4ACC93CC139223F133D8BC648"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-013.png",
+      "sha256": "88DAC424FAD0A28DF87560C86A507962A5C65BBF54E73FCB675BC80DC4C2F1AA"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-013.png.json",
+      "sha256": "052A9F0053DEACB620A0946999623171D07FDB8FF5A4B8E298974F41153A162E"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-013.txt",
+      "sha256": "02E3751D150CFC78C28D55184FD75F554629081D8492C1514EF1D6D407810377"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-038.png",
+      "sha256": "83E538AFE8B6264F2B895609C48FDE2ED8FF597D64AF7A346CFD97D830411202"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-038.png.json",
+      "sha256": "F144D65A3C82D7975818129D12E06B6C586EE4C6E306E1854F4FF8BDA9CE9902"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-038.txt",
+      "sha256": "CA0D482BB8C5DE5C6AD8F593051B9ABC7176E867944078DA82EE566B2DBDAB91"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-077.png",
+      "sha256": "769084560487765FA5F752C7E47062C4312DE4DCF39E198332347D6233BAA341"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-077.png.json",
+      "sha256": "471F7492F74048F7D6D736674BF61DDC66C9209826C2442624075EDD388DA0C6"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-077.txt",
+      "sha256": "E7AFC742B291351D2D3820951ED532231E60A03850527FD5EF2C95B1F68E14BB"
+    },
+    {
+      "path": "source/OBSERVATIONS.json",
+      "sha256": "73052C607F85892AD913C84DFD2CDD00BB0504A85E5C55E5CA877CE785D7F1F8"
+    },
+    {
+      "path": "source/SOURCE-STUDY.md",
+      "sha256": "F11F1D160F35E6B74FA4F6AFF65249F6E6C0F832598E8CB3CA114E18130502A7"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "17F4B740F7840F8670B5F38024C79E9A1A0C5FB01A7EEAF775FE9E4514288ED4"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "286666402B96B2B3241275C6B02495B79D81C44B91D0F5E7A93D8B2F137D4C07"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "12727286356E7EB982DB127F4E0ED0854255773A7A74B06F24E6ADBFDB90CABC"
+    }
+  ]
+}

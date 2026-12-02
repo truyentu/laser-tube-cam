@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794192723.0993838,
+  "window": {
+    "hwnd": 5244588,
+    "pid": 11636,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      -8,
+      -8,
+      1374,
+      736
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b03/12-micro-menu-fresh.png",
+  "image_size": [
+    1382,
+    744
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "7ce21a560b0f0ec22ec00a7ff95816460a58d9094cdc9fc4d4979c65bbdc58ec",
+  "variance": [
+    13554.352875874447,
+    13482.172215999048,
+    13601.772046432372
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 5572602,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        758,
+        85,
+        927,
+        113
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 4065156,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        758,
+        85,
+        932,
+        118
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null
+}

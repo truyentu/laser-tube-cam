@@ -1,0 +1,818 @@
+[
+  {
+    "state": "raw",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=raw",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\9e231c43-65e8-4588-8f65-388dba0fff9d",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\raw.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "start",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=start",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\30812dc4-59d0-4a8f-92f9-988e8ac80c5b",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\start.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "starts-off",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=starts-off",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\ead7058e-7bc1-4484-941c-d42ffb6ced29",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\starts-off.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "lead-line",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=lead-line",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\e5d684c1-ae2a-4c27-a119-a39c27467bc1",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\lead-line.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "lead-arc",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=lead-arc",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\5f4d1f21-5044-4c7b-97a3-ff84efe528b4",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\lead-arc.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "comp",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=comp",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\7d71622c-c1a0-423a-9c29-03d83361d576",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\comp.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "micro-count",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=micro-count",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\db4b3665-ac93-4366-a4bb-8a744285727c",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\micro-count.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "micro-interval",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=micro-interval",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\59331c28-680f-4e65-ad76-7342f9c6ffa5",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\micro-interval.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "layers",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=layers",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "1 selected",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\c0e85129-98d6-4fec-8214-ca0258e70520",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\layers.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "stale",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=stale",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\98f34f6e-73d4-4083-bbb5-6191b8e2c4b0",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\stale.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "error",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=error",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      },
+      {
+        "type": "waitFor",
+        "selector": "#cv-error-dialog",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#cv-error-dialog [role=alert]",
+        "text": "Joint count must be a positive integer",
+        "status": "PASS"
+      },
+      {
+        "type": "assertValue",
+        "selector": "#cv-joint-count",
+        "value": "1.5",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\42ca4784-4924-421f-8e2e-6575fe6984e3",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\error.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "rectangle",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=rectangle",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\7caf1dd1-b5ad-4940-9427-1100d995be20",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\rectangle.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "transformed",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=transformed",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#parts-list",
+        "text": "g4-line-arc-circle",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\f86a78b6-d6cf-4d8f-91c7-628f425602c7",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\transformed.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "workspace",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=workspace",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\9f722b62-a91d-4a81-976e-79c8651c4b88",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\workspace.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "result",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=result",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\0cd9995e-a289-46f4-8830-e4259d4b4015",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\result.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "empty",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=empty",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\943b46fa-f5e6-4738-9c16-5f5ad54c4c83",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\empty.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "display-menu",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=display-menu",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\e4be1549-c525-4f9c-94b3-96700a9f1057",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\display-menu.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "error-dismissed",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=error-dismissed",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "html[data-ready=true]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\8c30f920-27b1-4ac2-a9cf-03d398b5ceb7",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\error-dismissed.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "workflow-checks",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/workflow-demo.html",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1450,
+      "height": 1100,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1450,
+      "innerHeight": 1100,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1435,
+      "scrollHeight": 1178,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1450,
+      "height": 1100
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "#run-checks",
+        "status": "PASS"
+      },
+      {
+        "type": "click",
+        "selector": "#run-checks",
+        "status": "PASS"
+      },
+      {
+        "type": "waitFor",
+        "selector": "#checks[data-complete]",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#checks",
+        "text": "ALL 10 PASS",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\64123fd3-df1c-499f-abe0-2bc96ef4bda9",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\workflow-checks-final.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  },
+  {
+    "state": "error-cancel",
+    "status": "PASS",
+    "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=error",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "requested_viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1
+    },
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 768
+    },
+    "full": false,
+    "checks": [
+      {
+        "type": "waitFor",
+        "selector": "#cv-error-cancel",
+        "status": "PASS"
+      },
+      {
+        "type": "click",
+        "selector": "#cv-error-cancel",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#message",
+        "text": "Committed CAM geometry",
+        "status": "PASS"
+      },
+      {
+        "type": "assertText",
+        "selector": "#selection-summary",
+        "text": "2 source contours",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\e340040a-cf1f-4f53-92d9-79b669585ddb",
+    "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\error-cancel-check-final.png",
+    "model_visual_inspection": "NOT_RECORDED"
+  }
+]

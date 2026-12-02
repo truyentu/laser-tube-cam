@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B04/R02/prototype.html?state=loaded",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#part-check-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#scope",
+      "value": "checked",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#lock-0",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#demand-0",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#scope",
+      "value": "checked",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results tr:nth-child(1) td:nth-child(3)",
+      "text": "1",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results tr:nth-child(2) td:nth-child(3)",
+      "text": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results tr:nth-child(2) td:nth-child(5)",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results tr:nth-child(2) td:nth-child(6)",
+      "text": "3.367%",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\299d0206-0261-4376-a6ef-c4d3c28a8871",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b04-r02-boundaries-20261109T164214858Z\\native-span-and-locked-rebuild.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

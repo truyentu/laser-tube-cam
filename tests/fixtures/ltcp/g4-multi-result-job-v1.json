@@ -1,0 +1,305 @@
+{
+  "formatVersion": "2.0",
+  "kind": "cam-job",
+  "jobSchema": "1.0",
+  "frame": "part-local-x-right-handed-v1",
+  "curveSpace": "developed-xs-mm-v1",
+  "normalLaw": "stock-outward-v1",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "feedrate": "mm/min",
+    "power": "W",
+    "pierceTime": "ms",
+    "estimatedTime": "s"
+  },
+  "generator": {
+    "name": "laser_asking-cam",
+    "version": "0.1.0",
+    "engineSignature": "g4-job-assembly-v1"
+  },
+  "capabilities": {
+    "required": [
+      "cam-job/chart-path-v1",
+      "cam-job/surface-normal-v1",
+      "cam-job/arc-chart-v1",
+      "cam-job/placement-once-v1"
+    ]
+  },
+  "job": {
+    "scope": "All",
+    "projectId": "project-1",
+    "layerRevision": 0,
+    "producerSignature": "g4-job-assembly-v1",
+    "layers": [
+      {
+        "id": "layer-01",
+        "name": "Default Cut",
+        "intent": "cut",
+        "color": "#00FF00",
+        "suggested": {
+          "feedMmMin": null,
+          "powerW": null,
+          "pierceMs": null
+        }
+      }
+    ],
+    "sources": [
+      {
+        "captured": {
+          "partId": "part-a",
+          "topologyEpoch": 1,
+          "geometryRevision": 0,
+          "craftRevision": 0,
+          "profile": {
+            "kind": "circle",
+            "diameterMm": 50.0,
+            "widthMm": 0.0,
+            "heightMm": 0.0,
+            "cornerRadiusMm": 0.0,
+            "lengthMm": 300.0,
+            "wallMm": 2.0,
+            "seamAngleDeg": 0.0,
+            "beginMiterDeg": 0.0,
+            "beginBevelDeg": 0.0,
+            "endMiterDeg": 0.0,
+            "endBevelDeg": 0.0
+          },
+          "craft": {
+            "epoch": 1,
+            "contours": {},
+            "lastApplied": {}
+          },
+          "contours": [
+            {
+              "partId": "part-a",
+              "epoch": 1,
+              "localId": "1",
+              "kind": "cutoff",
+              "layerId": "layer-01",
+              "enabled": true
+            }
+          ]
+        },
+        "kind": "parametric",
+        "sourceDigest": null
+      }
+    ],
+    "paths": [
+      {
+        "partId": "part-a",
+        "stamp": {
+          "partId": "part-a",
+          "topologyEpoch": 1,
+          "geometryRevision": 0,
+          "craftRevision": 0,
+          "demand": 1,
+          "contourIds": [
+            "1"
+          ]
+        },
+        "layerRevision": 0,
+        "producerSignature": "g4-raw-chart-v1/bounded-xyz-v1",
+        "profile": {
+          "kind": "circle",
+          "diameterMm": 50.0,
+          "widthMm": 0.0,
+          "heightMm": 0.0,
+          "cornerRadiusMm": 0.0,
+          "lengthMm": 300.0,
+          "wallMm": 2.0,
+          "seamAngleDeg": 0.0,
+          "beginMiterDeg": 0.0,
+          "beginBevelDeg": 0.0,
+          "endMiterDeg": 0.0,
+          "endBevelDeg": 0.0
+        },
+        "sourceDigest": null,
+        "paths": [
+          {
+            "contour": {
+              "partId": "part-a",
+              "epoch": 1,
+              "localId": "1"
+            },
+            "layerId": "layer-01",
+            "intent": "cut",
+            "closed": true,
+            "segments": [
+              {
+                "curve": {
+                  "type": "line-chart",
+                  "start": {
+                    "chart": {
+                      "xMm": 10.0,
+                      "sMm": 0
+                    },
+                    "normalLocal": {
+                      "x": 0.0,
+                      "y": 1.0,
+                      "z": 0.0
+                    },
+                    "face": null
+                  },
+                  "end": {
+                    "chart": {
+                      "xMm": 10.0,
+                      "sMm": 157.07963267948966
+                    },
+                    "normalLocal": {
+                      "x": 0.0,
+                      "y": 1.0,
+                      "z": -2.4492935982947064e-16
+                    },
+                    "face": null
+                  }
+                },
+                "role": "Cut",
+                "sourceKey": "source:1",
+                "approximationBoundMm": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "result-a",
+        "partIds": [
+          "part-a"
+        ],
+        "order": [
+          {
+            "placementId": "p1",
+            "partId": "part-a",
+            "epoch": 1,
+            "localId": "1"
+          },
+          {
+            "placementId": "p0",
+            "partId": "part-a",
+            "epoch": 1,
+            "localId": "1"
+          }
+        ],
+        "locked": false,
+        "staleReasons": [],
+        "stock": {
+          "name": "Stock",
+          "repeats": 2,
+          "lengthMm": 1000.0,
+          "gapMm": 2.0,
+          "reservedTailMm": 100.0,
+          "usedSpanMm": 602.0
+        },
+        "placements": [
+          {
+            "id": "p0",
+            "partId": "part-a",
+            "contourIds": [
+              "1"
+            ],
+            "lengthMm": 300.0,
+            "offsetMm": 0.0,
+            "rotationDeg": 90.0
+          },
+          {
+            "id": "p1",
+            "partId": "part-a",
+            "contourIds": [
+              "1"
+            ],
+            "lengthMm": 300.0,
+            "offsetMm": 302.0,
+            "rotationDeg": 90.0
+          }
+        ],
+        "inputStamps": [
+          {
+            "partId": "part-a",
+            "topologyEpoch": 1,
+            "geometryRevision": 0,
+            "craftRevision": 0,
+            "demand": 1,
+            "contourIds": [
+              "1"
+            ]
+          }
+        ],
+        "sectionPartId": "part-a",
+        "sectionKey": "circle-50-2",
+        "engineSignature": "bounded-v1",
+        "layerRevision": 0
+      },
+      {
+        "id": "result-b",
+        "partIds": [
+          "part-a"
+        ],
+        "order": [
+          {
+            "placementId": "p1",
+            "partId": "part-a",
+            "epoch": 1,
+            "localId": "1"
+          },
+          {
+            "placementId": "p0",
+            "partId": "part-a",
+            "epoch": 1,
+            "localId": "1"
+          }
+        ],
+        "locked": false,
+        "staleReasons": [],
+        "stock": {
+          "name": "Stock",
+          "repeats": 2,
+          "lengthMm": 1000.0,
+          "gapMm": 2.0,
+          "reservedTailMm": 100.0,
+          "usedSpanMm": 602.0
+        },
+        "placements": [
+          {
+            "id": "p0",
+            "partId": "part-a",
+            "contourIds": [
+              "1"
+            ],
+            "lengthMm": 300.0,
+            "offsetMm": 0.0,
+            "rotationDeg": 90.0
+          },
+          {
+            "id": "p1",
+            "partId": "part-a",
+            "contourIds": [
+              "1"
+            ],
+            "lengthMm": 300.0,
+            "offsetMm": 302.0,
+            "rotationDeg": 90.0
+          }
+        ],
+        "inputStamps": [
+          {
+            "partId": "part-a",
+            "topologyEpoch": 1,
+            "geometryRevision": 0,
+            "craftRevision": 0,
+            "demand": 1,
+            "contourIds": [
+              "1"
+            ]
+          }
+        ],
+        "sectionPartId": "part-a",
+        "sectionKey": "circle-50-2",
+        "engineSignature": "bounded-v1",
+        "layerRevision": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "popup-click",
+  "source": "debug_output/tubekit-b05-live-r02/27-selected-ribbon.png.json",
+  "source_sha256": "7d03bd858065f233c6f370e2626e1b267679386d1ebe78374c18d9b34a1ec691",
+  "caller_attests_image_viewed": true,
+  "point": [
+    1094,
+    168
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794276904.3647518,
+    "window": {
+      "hwnd": 263684,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "EmpowerTubekit",
+      "rect": [
+        -8,
+        -8,
+        1374,
+        736
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b05-live-r02/28-selected-simulation.png",
+    "image_size": [
+      1382,
+      744
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "24fa86bd7641422addd1441d497f088671b3bd39df4c7c3afb5c8d40c5936180",
+    "variance": [
+      11361.66905291654,
+      11224.526815231993,
+      11827.057680146841
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

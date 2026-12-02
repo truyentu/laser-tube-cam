@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 2,
+  "status": "COMPLETE",
+  "wave": "WAVE-1B",
+  "review": "R53",
+  "updatedAt": "2026-11-24T00:00:00+07:00",
+  "authority": [
+    "docs/plans/qt-cam/CODEX-WAVE1B-RUNBOOK.md",
+    "docs/plans/qt-cam/33-wave1b-open-profile-steel-spec.md",
+    "docs/plans/qt-cam/33-wave1b-open-profile-steel.md"
+  ],
+  "machine": {
+    "mode": "OFF",
+    "axes": "XYZA",
+    "headTilt": false,
+    "normalConstraint": "abs(normalLocal.x) < 1e-9",
+    "openCutoffs": "closed=false; non-periodic sMm; no modulo-wrap across free tips"
+  },
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe",
+    "sha256": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+    "bytes": 9083904
+  },
+  "protectedBinaries": {
+    "r51": {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe",
+      "sha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "bytes": 8371200
+    },
+    "pcR01": {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe",
+      "sha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "bytes": 8505344
+    },
+    "r52": {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe",
+      "sha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+      "bytes": 8679936
+    }
+  },
+  "standardPartDialog": {
+    "cppSha256": "07849092A42DE7198F53C96E2E82233CC57031564A309E83611679AE4EB33A4D",
+    "hSha256": "CBA4A40EA1F89B963E1C388977FB123E4AD886F9DCCB2A1D571683F4857C3783",
+    "byteIdentical": true
+  },
+  "tests": [
+    {
+      "name": "windows-cam CTest entries",
+      "passed": 779,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1b-m6-cam-ctest.log",
+        "sha256": "7CB4CEB1D97283A5EC0E5B326CDDE8BEAF0A7FAD9414B9218D922D77723296F7",
+        "bytes": 328964
+      }
+    },
+    {
+      "name": "windows-core CTest entries",
+      "passed": 444,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1b-m6-core-ctest.log",
+        "sha256": "B23D47FA0049E0499D5523BA64BC64E736EDCAE5C3C1F32555EB0B6B57E5B79D",
+        "bytes": 173950
+      }
+    },
+    {
+      "name": "Python tools unittest",
+      "passed": 111,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1b-m6-python-final.log",
+        "sha256": "EE074F4FB02CBC79E8385E18B131CEBAF50F6A39D338573113F880C24D4B0B33",
+        "bytes": 37982
+      }
+    },
+    {
+      "name": "Selected approved baselines",
+      "passed": 15,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1b-m6-baselines-final.log",
+        "sha256": "B2AA2B6C1125D1B3A22DEB6E155E0234F47880D70CF7AE70D12D12B1D15CC725",
+        "bytes": 3590
+      }
+    }
+  ],
+  "gate": {
+    "verifyStatus": "VERIFIED_PASS",
+    "verifyLog": {
+      "path": "debug_output/wave1b-m6-verify-final.log",
+      "sha256": "1163B70428D617B1CA8FE2E7182B9E15D235CCC3EBC38417AF21F3E71B648472",
+      "bytes": 43902
+    },
+    "supervisorAdvisories": [],
+    "supervisorBlock": null,
+    "completeStatus": "DONE",
+    "completeLog": {
+      "path": "debug_output/wave1b-m6-complete-final.log",
+      "sha256": "D79998E088016803C246D8F6FF7FE1571F22F78DC4DA2019F5EFBE3615007777",
+      "bytes": 294
+    }
+  },
+  "captureMatrix": {
+    "path": "debug_output/wave1b-r53/CAPTURE-MATRIX.json",
+    "states": [
+      {
+        "id": "wave1b-angle-section",
+        "directory": "debug_output/wave1b-r53/wave1b-angle-section",
+        "diagnostic": {
+          "state": "wave1b-angle-section",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-section/client.png",
+            "sha256": "C69ECAD18411D676747FFD974223BD894D7C99B1DB7718CD823A4379C5BA4E3E",
+            "bytes": 51495,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-section/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-section/profileSteelDialog.png",
+            "sha256": "60DD2CB8F22D4B288D0AFEC91867163D4C9EE08600656A007CD709EBE7080990",
+            "bytes": 9845,
+            "width": 620,
+            "height": 408,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-channel-section",
+        "directory": "debug_output/wave1b-r53/wave1b-channel-section",
+        "diagnostic": {
+          "state": "wave1b-channel-section",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-section/client.png",
+            "sha256": "98290E6599928611ADE7FD8DC3265ACE42A0E715E9A736EEF5424C33FD0D7E2C",
+            "bytes": 51657,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-section/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-section/profileSteelDialog.png",
+            "sha256": "5637186781B9AE6632494126DF1451243914E510D331E86D8DA5CAE1CC18F527",
+            "bytes": 9887,
+            "width": 620,
+            "height": 408,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-hbeam-section",
+        "directory": "debug_output/wave1b-r53/wave1b-hbeam-section",
+        "diagnostic": {
+          "state": "wave1b-hbeam-section",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-section/client.png",
+            "sha256": "46D239F0C9DB97707AF4941A12B8426A27238F328E372D124A6CCA70A0952AF7",
+            "bytes": 51062,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-section/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-section/profileSteelDialog.png",
+            "sha256": "02FA4C83CDF5EB6BAC733093DF44DB966BDBCF9AC5DFE7693F632DC1AD6B7972",
+            "bytes": 9432,
+            "width": 620,
+            "height": 408,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-angle-ends",
+        "directory": "debug_output/wave1b-r53/wave1b-angle-ends",
+        "diagnostic": {
+          "state": "wave1b-angle-ends",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-ends/client.png",
+            "sha256": "12F8C2A5500ECC18BCED8835C859ED5BC99AD1A20113955F25093AA0CD1CD7E3",
+            "bytes": 49339,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-ends/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-ends/profileSteelDialog.png",
+            "sha256": "C2E59FC40C7E47C1F0BCCF780C62A75BFE0A449848933F0A6920A22B71FC632D",
+            "bytes": 8047,
+            "width": 620,
+            "height": 408,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-angle-invalid",
+        "directory": "debug_output/wave1b-r53/wave1b-angle-invalid",
+        "diagnostic": {
+          "state": "wave1b-angle-invalid",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-invalid/client.png",
+            "sha256": "50A142B1DFFC4F4D54C43E4CBA339C68846D3D6CC82A7D291C7849C45F30E7CF",
+            "bytes": 53056,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-invalid/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-invalid/profileSteelDialog.png",
+            "sha256": "3CB62E6D2AC58405F485EB9BEB103FC4FE463F464F79EE7B1EC646AFADBF8D62",
+            "bytes": 11341,
+            "width": 620,
+            "height": 408,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-angle-created",
+        "directory": "debug_output/wave1b-r53/wave1b-angle-created",
+        "diagnostic": {
+          "contours": 2,
+          "state": "wave1b-angle-created",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "viewer": {
+            "available": true,
+            "context": "1/1/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 112147.02023045979,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-created/client.png",
+            "sha256": "205BA280B99B3E277D5DD4E02783BF0D02F66243FBC066C4D26209E42802D463",
+            "bytes": 59722,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-created/occt-framebuffer.png",
+            "sha256": "866231D0D4A524C05C4DD68F29B581B6FC18A7C5FC8AA36E6A08F99C25BEB2E6",
+            "bytes": 8815,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-channel-created",
+        "directory": "debug_output/wave1b-r53/wave1b-channel-created",
+        "diagnostic": {
+          "contours": 2,
+          "state": "wave1b-channel-created",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "viewer": {
+            "available": true,
+            "context": "1/1/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 149448.3974930381,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-created/client.png",
+            "sha256": "D8B3DA07A50CC5211FC3907029CCDC5A3C840F238F991FFA688D3819218101D8",
+            "bytes": 64530,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-created/occt-framebuffer.png",
+            "sha256": "CFB986EE63DE67A4E0C2F1A115EB25FF3F60E7EBE524FFED43BEB708B2898CAE",
+            "bytes": 12490,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-hbeam-created",
+        "directory": "debug_output/wave1b-r53/wave1b-hbeam-created",
+        "diagnostic": {
+          "contours": 6,
+          "state": "wave1b-hbeam-created",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "viewer": {
+            "available": true,
+            "context": "1/1/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 425092.0367320317,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-created/client.png",
+            "sha256": "05EE3F4929AC54C1929A9BE9662044A65A8A891994AA85183782E76870ADED3E",
+            "bytes": 70824,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-created/occt-framebuffer.png",
+            "sha256": "85BBF8A33E9009BE4D23C0D59B26E35FCC21F9660284E9F650F65F4E72381BF3",
+            "bytes": 16280,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-angle-differentiated",
+        "directory": "debug_output/wave1b-r53/wave1b-angle-differentiated",
+        "diagnostic": {
+          "contours": 6,
+          "layer2Contours": 2,
+          "state": "wave1b-angle-differentiated",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "viewer": {
+            "available": true,
+            "context": "1/2/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 112147.02023045979,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-differentiated/client.png",
+            "sha256": "64A79063B25C5234D39BE6BD8A1355E9782CC9D272330251CDFB0CEBBA59C033",
+            "bytes": 64297,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-differentiated/occt-framebuffer.png",
+            "sha256": "07A19AD5DAB1C9D4B23673139AD2B201FF090FB989DE965AF090067B2FF3BBF9",
+            "bytes": 8862,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-channel-differentiated",
+        "directory": "debug_output/wave1b-r53/wave1b-channel-differentiated",
+        "diagnostic": {
+          "contours": 10,
+          "layer2Contours": 4,
+          "state": "wave1b-channel-differentiated",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "viewer": {
+            "available": true,
+            "context": "1/2/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 149448.3974930381,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-differentiated/client.png",
+            "sha256": "C1D2563391A43D4E27D4A2EF43B11480D2E587D72B7E615B543081DC51641F30",
+            "bytes": 69290,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-channel-differentiated/occt-framebuffer.png",
+            "sha256": "B67B1FF0C4EB62BB3484201476816A8EDEBBB0D60967B5660E61EA6F9A8F5332",
+            "bytes": 12578,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-hbeam-differentiated",
+        "directory": "debug_output/wave1b-r53/wave1b-hbeam-differentiated",
+        "diagnostic": {
+          "contours": 14,
+          "layer2Contours": 4,
+          "state": "wave1b-hbeam-differentiated",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "viewer": {
+            "available": true,
+            "context": "1/2/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 425092.0367320317,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-differentiated/client.png",
+            "sha256": "B2855153D0026CA01CD9835692E9691160EB3DD45D9222933AD2221AEC82CA4D",
+            "bytes": 73528,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-hbeam-differentiated/occt-framebuffer.png",
+            "sha256": "1342C28CDE53148934B5807C73912AAFA127B1315344E833F493D83DFC411E6D",
+            "bytes": 16252,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-angle-undo",
+        "directory": "debug_output/wave1b-r53/wave1b-angle-undo",
+        "diagnostic": {
+          "contours": 2,
+          "layer2Contours": 2,
+          "state": "wave1b-angle-undo",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate",
+          "undoRestored": true,
+          "viewer": {
+            "available": true,
+            "context": "2/3/0/part-1/",
+            "measuring": false,
+            "overlayCount": 0,
+            "sectionEdgeCount": 0,
+            "sourceBodyVolumeMm3": 112147.02023045979,
+            "travelLinkCount": 0
+          }
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-undo/client.png",
+            "sha256": "75B2A1449D87F1944BE3F1BD279C7672FE13861F9CAB03D82BD9CDF192D3ABD3",
+            "bytes": 60980,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-angle-undo/occt-framebuffer.png",
+            "sha256": "866231D0D4A524C05C4DD68F29B581B6FC18A7C5FC8AA36E6A08F99C25BEB2E6",
+            "bytes": 8815,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-labels-recommendation",
+        "directory": "debug_output/wave1b-r53/wave1b-labels-recommendation",
+        "diagnostic": {
+          "stagingUnchanged": true,
+          "state": "wave1b-labels-recommendation",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-labels-recommendation/client.png",
+            "sha256": "489FCD44196E14BEC2D96B4AA86279FACFCFC2D74D646E6ADF5C715D47795526",
+            "bytes": 61438,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-labels-recommendation/manageProcessLabelsDialog.png",
+            "sha256": "A4E48C5BE18BCDBD0EB5C758CF4DF7D8CEE6393793F6F0F710E32773D62ACB83",
+            "bytes": 24099,
+            "width": 704,
+            "height": 640,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-labels-recommendation/occt-framebuffer.png",
+            "sha256": "85BBF8A33E9009BE4D23C0D59B26E35FCC21F9660284E9F650F65F4E72381BF3",
+            "bytes": 16280,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-labels-custom",
+        "directory": "debug_output/wave1b-r53/wave1b-labels-custom",
+        "diagnostic": {
+          "stagingUnchanged": true,
+          "state": "wave1b-labels-custom",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-labels-custom/client.png",
+            "sha256": "423C7589333BD4CBCC6DB606C5938628EF3047D834AAE2F05708174A053CBE93",
+            "bytes": 60682,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-labels-custom/manageProcessLabelsDialog.png",
+            "sha256": "E8BBAFCCA44B07AB041D136645FEB48E14D78A91C6E8955795C284871786EDFC",
+            "bytes": 23230,
+            "width": 704,
+            "height": 640,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-labels-custom/occt-framebuffer.png",
+            "sha256": "85BBF8A33E9009BE4D23C0D59B26E35FCC21F9660284E9F650F65F4E72381BF3",
+            "bytes": 16280,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-import-angle",
+        "directory": "debug_output/wave1b-r53/wave1b-import-angle",
+        "diagnostic": {
+          "manualAxisIndex": 0,
+          "sectionSteel": true,
+          "state": "wave1b-import-angle",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-angle/client.png",
+            "sha256": "1C101659493F774BC4B021CC440327A892407A0C367587A87ECC8E4FE99EAF2A",
+            "bytes": 47261,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-angle/importDialog-importPreviewViewer-occt.png",
+            "sha256": "37A442F5EC950FD826C9895AAD463E7D0965F3C660221E75BB3D32CA2054684B",
+            "bytes": 7020,
+            "width": 464,
+            "height": 506,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-angle/importDialog.png",
+            "sha256": "0F908EB575819A8241E61E05597BD9D05B4FB9C03BC5CA6ECAD1F82F099F3A70",
+            "bytes": 27114,
+            "width": 1034,
+            "height": 708,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-angle/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-import-channel",
+        "directory": "debug_output/wave1b-r53/wave1b-import-channel",
+        "diagnostic": {
+          "manualAxisIndex": 0,
+          "sectionSteel": true,
+          "state": "wave1b-import-channel",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-channel/client.png",
+            "sha256": "D5E483D41B1EC4DA63F0271E2332F8A4DADFF71C4B4619E28F0161745A3D4243",
+            "bytes": 51765,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-channel/importDialog-importPreviewViewer-occt.png",
+            "sha256": "DE245DBDB0C529782AD54014E8C3C339E6231414E35DA2CD53D50F1737AADC1A",
+            "bytes": 8361,
+            "width": 464,
+            "height": 506,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-channel/importDialog.png",
+            "sha256": "81E517EA0DE7531BAFD828D731C0F50B64E8B6232CDB080BE34167CBC022AAFB",
+            "bytes": 31634,
+            "width": 1034,
+            "height": 708,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-channel/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-import-hbeam",
+        "directory": "debug_output/wave1b-r53/wave1b-import-hbeam",
+        "diagnostic": {
+          "manualAxisIndex": 0,
+          "sectionSteel": true,
+          "state": "wave1b-import-hbeam",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-hbeam/client.png",
+            "sha256": "C1190E2F32E2F892FB7F8FC0B637988289300018988212F7D2529324DD5F88E8",
+            "bytes": 55112,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-hbeam/importDialog-importPreviewViewer-occt.png",
+            "sha256": "ABAF5A5870FB47082D9488926B0FA0C07F0DE2686146E22538815FE81217BFEF",
+            "bytes": 12321,
+            "width": 464,
+            "height": 506,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-hbeam/importDialog.png",
+            "sha256": "C500C430666AA752E03EC45F3022CD1E4FA599D10FDEA9FC8368C969B35BA678",
+            "bytes": 34756,
+            "width": 1034,
+            "height": 708,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-import-hbeam/occt-framebuffer.png",
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0",
+            "bytes": 2575,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-chain",
+        "directory": "debug_output/wave1b-r53/wave1b-chain",
+        "diagnostic": {
+          "diskCycles": 3,
+          "evaluatedPoints": 639,
+          "normalXMax": 0,
+          "parts": 3,
+          "projectSemanticsEqual": true,
+          "results": 3,
+          "state": "wave1b-chain",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-chain/client.png",
+            "sha256": "81B5E2F6B36AB5D7452D9FB90C3B9DBF2387D44428F7D00662842A02D2C94239",
+            "bytes": 88649,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-chain/occt-framebuffer.png",
+            "sha256": "B94B46788E2C55266CC62FF45347435229146A35F6E1834C7021108D2757B3F1",
+            "bytes": 11152,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-chain/resultExportDialog.png",
+            "sha256": "DA455466F1695E5AD5FD5AE16CA3EDC70E9C3BDAC40E83D67FA9421EB09B09E4",
+            "bytes": 27165,
+            "width": 820,
+            "height": 488,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      },
+      {
+        "id": "wave1b-process-menu",
+        "directory": "debug_output/wave1b-r53/wave1b-process-menu",
+        "diagnostic": {
+          "state": "wave1b-process-menu",
+          "success": true,
+          "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+        },
+        "captures": [
+          {
+            "path": "debug_output/wave1b-r53/wave1b-process-menu/client.png",
+            "sha256": "035D67320E9446EBE28AA058839BF45EE3AD60129C459B9620C2CD8B2E5E0AAE",
+            "bytes": 62282,
+            "width": 1366,
+            "height": 768,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-process-menu/occt-framebuffer.png",
+            "sha256": "866231D0D4A524C05C4DD68F29B581B6FC18A7C5FC8AA36E6A08F99C25BEB2E6",
+            "bytes": 8815,
+            "width": 1035,
+            "height": 462,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          },
+          {
+            "path": "debug_output/wave1b-r53/wave1b-process-menu/wave1bProcessMenu.png",
+            "sha256": "B8818AFA5F5F157B1C692F06DC0E437A4FF74F4041CDD7824E0E2839877CA71A",
+            "bytes": 1693,
+            "width": 189,
+            "height": 72,
+            "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX"
+          }
+        ],
+        "processFinal": "EXITED; matrix-run2 completed and final inventory contained no agent r53 process"
+      }
+    ],
+    "viewport": [
+      1366,
+      768
+    ],
+    "devicePixelRatio": 1,
+    "visualInspection": "All app-owned PNGs and exact r53 helper PNGs listed here were opened and reviewed by Codex",
+    "comparison": "B07 shell, B02 Import, native AP-01/CF-02; fixture geometry differs, so full-state parity is CONTEXT_MISMATCH; approved cosmetic font/raster/icon deltas accepted per 2026-11-12 decision"
+  },
+  "nativeDesktop": {
+    "helper": "tools/qt_desktop.py --review-build r53",
+    "capture": {
+      "path": "debug_output/wave1b-r53/desktop-review-import-angle/native-import-angle.png",
+      "sha256": "5763E351FDC18E5E8F63712FC6CE8E57C955A9E82C2D4EC76F76974AB6CE10B4",
+      "bytes": 25530
+    },
+    "afterEscape": {
+      "path": "debug_output/wave1b-r53/desktop-review-import-angle/native-import-angle-after-escape.png",
+      "sha256": "FC9D76002634E654F0A938AA9E74ADEC2CEFB55E77FF1AF31BD2F262AC900C22",
+      "bytes": 41610
+    },
+    "processesBefore": {
+      "path": "debug_output/wave1b-r53/processes-before-desktop.json",
+      "sha256": "EF47E73C0437C57F33F74D1C3285E7E6DA524FE3F8AEAAED711FDCDE9DC4406E",
+      "bytes": 161
+    },
+    "processesAfter": {
+      "path": "debug_output/wave1b-r53/processes-after-desktop.json",
+      "sha256": "EF47E73C0437C57F33F74D1C3285E7E6DA524FE3F8AEAAED711FDCDE9DC4406E",
+      "bytes": 161
+    },
+    "agentR53Remaining": 0,
+    "userTubeKitPid": 13132,
+    "userTubeKitUntouched": true,
+    "finalProcessInventory": {
+      "path": "debug_output/wave1b-r53/final-process-inventory.json",
+      "sha256": "9DD6197D957206685F349F2896BDC95CD6991B97EA5EE8EB6ECA7C7657F1A2EE",
+      "bytes": 994
+    }
+  },
+  "chain": {
+    "diskCycles": 3,
+    "evaluatedPoints": 639,
+    "normalXMax": 0,
+    "parts": 3,
+    "projectSemanticsEqual": true,
+    "results": 3,
+    "state": "wave1b-chain",
+    "success": true,
+    "transport": "Actual Qt production dialogs/actions and OCCT; desktop capture separate"
+  },
+  "build": {
+    "windowsCam": "exit 0",
+    "windowsCore": "exit 0",
+    "coreBuildLog": {
+      "path": "debug_output/wave1b-m6-core-build.log",
+      "sha256": "193FB3293B206A202C6A94A9F082397EBB10EA127946B2F2097662FACBC9E0A9",
+      "bytes": 17196
+    }
+  },
+  "remaining": [
+    "Arbitrary CAD/STEP variants, advanced Nest collision/common-line, picked tools, machine/hardware acceptance remain outside Wave 1B.",
+    "Native OEM full fixture parity is not claimed; selected controls/workflow and actual production geometry are verified."
+  ],
+  "waveComplete": true,
+  "references": {
+    "shell": {
+      "baseline": "TK-MAIN-001-B07-R01-P1",
+      "manifestSha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4",
+      "screen": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/part-context.png",
+      "screenSha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950"
+    },
+    "import": {
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "manifestSha256": "7E073EDDFC7CD83F17711E42A5849872E17032C333F1A20DA4EECFD46BC6BFF8",
+      "screen": "docs/approved/TK-IMPORT-001/B02-R01-P1/screens-v2/import-preview.png",
+      "screenSha256": "E5D6F24B3F003ED93984B6DF6FA2559A126D76CB69CB966B045C497EC9F7D465"
+    },
+    "nativeMeaning": [
+      "debug_output/full-survey-ap-01/18-angle.png",
+      "debug_output/full-survey-ap-01/20-channel.png",
+      "debug_output/full-survey-ap-01/24-hsteel.png",
+      "debug_output/full-survey-cf-02/12-manage.png",
+      "debug_output/full-survey-cf-02/13-custom.png",
+      "debug_output/full-survey-cf-02/15-differentiate.png"
+    ]
+  }
+}

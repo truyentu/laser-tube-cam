@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=crafted",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#result-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#dialog-content",
+      "text": "Rebuild stale",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#export-current",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "stale",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "stale Craft revision",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#lock-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "0 unplaced / 3 requested",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#export-current",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Craft revision: 1",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "0.15",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Used span: 304 mm",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\170f4d80-3788-496b-9287-ef63f7bf62b6",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120308492Z\\locked-craft-revision.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

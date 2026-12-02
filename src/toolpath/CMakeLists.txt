@@ -2,6 +2,10 @@ add_library(toolpath STATIC
     ToolpathStage.cpp
     DirectionAssigner.cpp
     StartPointSelector.cpp
+    CamPathProducer.cpp
+    CamChartPrimitives.cpp
+    CamEdgeProjection.cpp
+    CamContourPointPicker.cpp
 )
 
 target_include_directories(toolpath PUBLIC

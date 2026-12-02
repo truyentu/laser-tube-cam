@@ -1,0 +1,19 @@
+# GP priority R160 checkpoint
+
+Updated:23-Nov-2026, Asia/Bangkok. Scope: manual/native TubeKit behavior survey. User requested four focus gaps; one closed bounded, three retain exact gates.
+
+444 questions:309 RECORDED_BOUNDED/91 inherited/17 OPEN/8 BLOCKED_EVIDENCE/6 N/A/13 DEFERRED;115 baseline IDs retained;25 exact residuals. Full GP PARTIAL; master EXECUTING;18/36 packages DONE_BOUNDED; Qt UNCHANGED.
+
+R160 closes GP-01-BATCH-ACCURACY bounded: native long edges20/20.05mm, Long then Near/avoidancesOFF,0.1 selects left midpoint(-6,70,-40),0.01 selects right(6,70.025,-40), reverse0.1 returns left. Comparator/equality/all-criteria semantics not inferred. Square and Arc native2D-qualified seam-adjacent six-hole arrays both give two groups and the same displayed route at SurfaceON/OFF. Both Surface IDs and generic GP08 eligibility remain OPEN; seam-spanning/partition discriminator still required.
+
+[R160 report](../graphic-process/native-evidence/GP-PRIORITY-R160-20261123.md) · [focus plan](../graphic-process/plans/2026-11-23-gp-priority-behavior-r03.md) · [25 residuals](../graphic-process/behavior-survey/handoff/R160-RESIDUAL-HANDOFF.md) · [Research QA](../../debug_output/gp-priority-r160-20261123/DOC-EVIDENCE-QA.json)
+
+R160/173: original gp08-square-array-r0-20261119 active,80x80/R0/t2/L200/eight holes/two ends; no selection/modal/pick/owned edit. All14 established owned units individually undone; protected lower Rcorner/failedBridge/failedConner/DrawAngle/negative/import untouched. Batch baseline reopened171: Selected/accuracy0.1/cutoffOFF/angle90/holeON/Near-only/orderFar,Near,Long,MaxZ/CornerON/verticesON. Square0.1/X/segmentOFF60/SurfaceON reopened122; Arc0.001/Max200/X/segmentOFF60/SurfaceON reopened153; all Cancel. Bridge unchanged; inherited Lead/Profile obligations unchanged. Square2/6, Arc4/4 and source checksOFF; locked Results402/600/Count1/two placements/remnant0/198 preserved. Existing unsaved user TubeKit18940/main16779300/exact C:/RayToolSoftWare/TubeKit/TubeKit.exe retained for workspace preservation/continuation. Guarded Pillow1364x726/window[23,-12,1387,714]; native capture/client/DPI/monitor UNVERIFIED. DRAW exited; no agent-created app remains. No input after173, Save/Export/Delete/kill/product/helper/algorithm/security/approved/prepared change or product build/test.
+
+Next: Three focus IDs remain OPEN: Arc Surface, Square Surface and GP08 eligibility. Require a genuinely different native membership/path-partition discriminator with explicit predictions or an existing supported process property. Do not repeat seam-adjacent X arrays, equivalent adjacent-face/round cases, corner exceptions, Near-only Accuracy sweeps, normalized Arc-anchor references or blocked modal-time Check-lead. Accuracy effect is bounded, exact comparator/equality is not recovered. Preserve25 residual gates; research does not authorize implementation.
+
+## Evidence/restart boundary
+
+163 raw PNGs captured; each successful after-frame was emitted for inspection. Decisive Accuracy035/045/053 and right-edge024 reopened after continuation; Surface099/109/114/133/140/145 and rollback/readback/final frames directly inspected. Hash QA is not a substitute for visual review. All14 established owned units undone; initial coarse no-op was not a Batch unit. Guard failures and sent-input/failed-after-capture are recorded in the report; no mutation replay. Manual34/45/46 text and full images inspected.
+
+Read current status/registry/plan/handoff, fresh inventory→capture→view, reuse suitable existing TubeKit. No old handles/snapshots/input coordinates. No Save/Export/Delete/kill permission is implied. Protected lower history and inherited Lead/Profile obligations remain. No pending command or approval. Offline fixture generators/sync script are one-shot history, not resume instructions. Qt/product/approved packages unchanged.

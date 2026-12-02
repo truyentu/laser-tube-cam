@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-LAYERS-008",
+  "title": "Settings / Layers V1 · SL-R02-P1",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "SL-01",
+      "title": "Edit project layers",
+      "trigger": "Titlebar Project layers",
+      "input": "Catalogue row name/color/intent and SL-03 suggestions",
+      "units": "See SL-03",
+      "precondition": "Stopped/not busy; captured generation/content token matches. No current part required.",
+      "result": "Atomic Apply all changed rows and close; content revision once; deduplicated affected-part Craft revision for process edits.",
+      "cancel": "Cancel/close/Escape discards complete draft including edits on other rows.",
+      "error": "Invalid/protected field or context token mismatch keeps dialog open and commits nothing. No-op disabled.",
+      "data_effect": "CamProject catalogue; name/color metadata separated from process edits.",
+      "evidence": "PROPOSED target adaptation; native source09-15 is mapping context only.",
+      "condition": "Stopped/not busy; captured generation/content token matches. No current part required.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "SL-02",
+      "title": "Assign contour layer",
+      "trigger": "Process → Assign layer…",
+      "input": "Captured current PartId/epoch/selection; Selected or All current-part contours; geometry filter All/Cutoff/Hole/Mark; target LayerId (initial L1)",
+      "units": "Counts are unique contour references, not placements/repeats",
+      "precondition": "Stopped/not busy; current Part context; current inventory; full references and captured selection/context/document token valid.",
+      "result": "Preview matched/changed counts, Mixed before state and affected results; Apply changes only differing target refs atomically and closes.",
+      "cancel": "Cancel/close/Escape preserves bindings, selection and revisions.",
+      "error": "No targets/already assigned disables Apply; cross-part/unknown layer/epoch or context change rejects whole request. Result/no-part context disabled.",
+      "data_effect": "Part ContourRef->LayerId; geometry/kind/demand/order/locks preserved; affected results stale.",
+      "evidence": "PROPOSED whole-contour simplification; manual55-56 describes segment layers; B07 identity and per-part Craft boundaries preserved.",
+      "condition": "Stopped/not busy; current Part context; current inventory; full references and captured selection/context/document token valid.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "SL-03",
+      "title": "Optional preview suggestions",
+      "trigger": "Suggestions section in SL-01",
+      "input": "Optional feedrate, power, pierceTime; intent change clears staged values",
+      "units": {
+        "feedrate": "mm/min",
+        "power": "W",
+        "pierceTime": "ms"
+      },
+      "precondition": "Same draft/Apply/token as SL-01; valid incomplete suggestions may persist.",
+      "result": "Assigned-layer-only resolution; Cut requires3fields; Engrave feedrate/power and no piercing. Missing fields/capability means unavailable preview.",
+      "cancel": "Shared editor Cancel discards all changes.",
+      "error": "Nonfinite/partial/invalid unit numeric or nonpositive feed/power/negative time rejects commit; Engrave pierceTime must be unset.",
+      "data_effect": "Optional project suggestions, no real recipe or implicit CAM execution; conservative affected-part Craft revision.",
+      "evidence": "PROPOSED ADR-002/003 adaptation; recipe editor not observed in surveyed native states.",
+      "condition": "Same draft/Apply/token as SL-01; valid incomplete suggestions may persist.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "SL-04",
+      "title": "Settings ownership and view-only swatch",
+      "trigger": "Settings summary / Single-click swatch",
+      "input": "View LayerId only; fixed unit/language summary",
+      "units": {
+        "length": "mm",
+        "angle": "deg",
+        "language": "en-US"
+      },
+      "precondition": "Swatch stopped per existing workspace guards; editor guards via SL-01.",
+      "result": "Swatch changes WorkspaceState only; no assignment/default/dirty/stale. Summary read-only.",
+      "cancel": "Editor Cancel returns prior context; no pending destination or draft survives New/Open.",
+      "error": "Invalid LayerId/busy rejects input; dirty New/Open follows B06/B07 Save/Discard/Cancel.",
+      "data_effect": "View state versus project process data kept separate.",
+      "evidence": "APPROVED B07 TK-F10 view-only behavior; new settings entry/summary PROPOSED.",
+      "condition": "Swatch stopped per existing workspace guards; editor guards via SL-01.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    }
+  ],
+  "variants": [
+    {
+      "id": "SL-workspace",
+      "page": "Project layers",
+      "state": "workspace",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/b07-part-context.png",
+        "page": "source/b07-part-context.png",
+        "label": "APPROVED target B07 part-context · shell only; exact empty Main excluded",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=workspace",
+        "image": "qa/screens-r02/workspace.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-empty",
+      "page": "Project layers",
+      "state": "empty",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/b07-part-context.png",
+        "page": "source/b07-part-context.png",
+        "label": "APPROVED target B07 part-context · shell only; exact empty Main excluded",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=empty",
+        "image": "qa/extra-r02/empty.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-editor",
+      "page": "Project layers",
+      "state": "editor",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=editor",
+        "image": "qa/screens-r02/editor.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-metadata",
+      "page": "Project layers",
+      "state": "metadata",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=metadata",
+        "image": "qa/screens-r02/metadata.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-invalid",
+      "page": "Project layers",
+      "state": "invalid",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=invalid",
+        "image": "qa/screens-r02/invalid.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-assign",
+      "page": "Assign / invalidation",
+      "state": "assign",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-056.png",
+        "page": "source/manual-056.png",
+        "label": "MANUAL · physical/printed 56 · segment technology",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=assign",
+        "image": "qa/screens-r02/assign.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-all",
+      "page": "Assign / invalidation",
+      "state": "all",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-056.png",
+        "page": "source/manual-056.png",
+        "label": "MANUAL · physical/printed 56 · segment technology",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=all",
+        "image": "qa/screens-r02/all.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-mixed",
+      "page": "Assign / invalidation",
+      "state": "mixed",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-056.png",
+        "page": "source/manual-056.png",
+        "label": "MANUAL · physical/printed 56 · segment technology",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=mixed",
+        "image": "qa/screens-r02/mixed.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-no-selection",
+      "page": "Assign / invalidation",
+      "state": "no-selection",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-056.png",
+        "page": "source/manual-056.png",
+        "label": "MANUAL · physical/printed 56 · segment technology",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=no-selection",
+        "image": "qa/screens-r02/no-selection.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-suggestions",
+      "page": "Project layers",
+      "state": "suggestions",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=suggestions",
+        "image": "qa/screens-r02/suggestions.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-intent",
+      "page": "Project layers",
+      "state": "intent",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=intent",
+        "image": "qa/screens-r02/intent.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-engrave",
+      "page": "Project layers",
+      "state": "engrave",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=engrave",
+        "image": "qa/screens-r02/engrave.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-result",
+      "page": "Project layers",
+      "state": "result",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/native-layers-09.png",
+        "page": "source/native-layers-09.png",
+        "label": "OBSERVED native frame 09 · feature mapping context only",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=result",
+        "image": "qa/screens-r02/result.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-stale",
+      "page": "Assign / invalidation",
+      "state": "stale",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-056.png",
+        "page": "source/manual-056.png",
+        "label": "MANUAL · physical/printed 56 · segment technology",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=stale",
+        "image": "qa/screens-r02/stale.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-import",
+      "page": "Import mapping",
+      "state": "import",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-013.png",
+        "page": "source/manual-013.png",
+        "label": "MANUAL · physical/printed 13 · marking option",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=import",
+        "image": "qa/screens-r02/import.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-import-blocked",
+      "page": "Import mapping",
+      "state": "import-blocked",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/manual-013.png",
+        "page": "source/manual-013.png",
+        "label": "MANUAL · physical/printed 13 · marking option",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-blocked",
+        "image": "qa/screens-r02/import-blocked.png"
+      },
+      "function_ids": [
+        "SL-02",
+        "SL-04"
+      ],
+      "hotspots": []
+    },
+    {
+      "id": "SL-dirty",
+      "page": "Project layers",
+      "state": "dirty",
+      "language": "en-US",
+      "profile": "V1 · 8 fixed layers",
+      "source": {
+        "image": "source/b07-part-context.png",
+        "page": "source/b07-part-context.png",
+        "label": "APPROVED target B07 part-context · shell only; exact empty Main excluded",
+        "note": "No exact native counterpart for the proposed target state. Whole-contour editor, suggestions, validation and invalidation are target adaptations; source cardinality/persistence remain OPEN. R02 inherits B07 shell; see FIDELITY.html for scoped comparison."
+      },
+      "draft": {
+        "html": "prototype.html?state=dirty",
+        "image": "qa/screens-r02/dirty.png"
+      },
+      "function_ids": [
+        "SL-01",
+        "SL-03",
+        "SL-04"
+      ],
+      "hotspots": []
+    }
+  ],
+  "data": [
+    {
+      "key": "catalogue / contour bindings",
+      "origin": "CamProject / PartDefinition proposal",
+      "unit": "LayerId, mm/min, W, ms",
+      "ownership": "Project content; stable IDs, atomic commands"
+    },
+    {
+      "key": "active view / selection / checks",
+      "origin": "Workspace fixture",
+      "ownership": "Transient view state; swatch does not assign"
+    },
+    {
+      "key": "preview suggestions / geometry",
+      "origin": "Explicitly labeled fixture; no real engine",
+      "ownership": "Suggestions are not actual machine recipes"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "TK-MAIN-001",
+      "to": "TK-LAYERS-008",
+      "status": "PROPOSED Settings/Assign delta on inherited B07 shell; B07 selected approval remains effective"
+    }
+  ],
+  "open_items": [
+    "Native selected-contour assignment, metadata/recipe editor, validation/persistence and edition/build match OPEN",
+    "Whole-contour V1 differs from manual segment layers; mixed-segment import rejected",
+    "Real engine power W vs legacy W/% and capability consumption unresolved",
+    "Qt migration / technical G0 / normal-arc / real file I/O not implemented or accepted"
+  ]
+}

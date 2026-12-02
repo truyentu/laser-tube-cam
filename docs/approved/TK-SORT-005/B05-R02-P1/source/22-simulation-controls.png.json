@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794276826.7521904,
+  "window": {
+    "hwnd": 263684,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      -8,
+      -8,
+      1374,
+      736
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b05-live-r02/22-simulation-controls.png",
+  "image_size": [
+    1382,
+    744
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "01a6a4554cba85c8be5f260734c58498e6ba8a54bff0628f5dd6d2e22764456d",
+  "variance": [
+    11400.369936310177,
+    11358.156060486463,
+    11856.057492010419
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 2294982,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1016,
+        131,
+        1255,
+        230
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 1247218,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1016,
+        131,
+        1260,
+        235
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null
+}

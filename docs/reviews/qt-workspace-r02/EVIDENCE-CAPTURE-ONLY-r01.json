@@ -1,0 +1,95 @@
+{
+  "created_at": "2026-11-10T18:16:21.064124+00:00",
+  "baseline_id": "TK-LAYERS-008-SL-R02-P1",
+  "baseline_sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+  "executable": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+  "executable_sha256": "3f35bd5dbae265f774da7a85a4d2a567be2bf3b5b8f8269cdec3b7b11490385a",
+  "method": "App-owned QWidget::grab + actual OCCT ToPixMap + Qt child overlays; no native frame/desktop occlusion",
+  "visual_gate": "AWAITING_IMAGE_INSPECTION",
+  "states": [
+    {
+      "state": "empty",
+      "attempt": "final-r01-empty",
+      "actual": "debug_output/qt-workspace-r02/final-r01-empty/client.png",
+      "actual_sha256": "dd6e9c993ad264dd2f6637996758406e47953ca092cfd9efc70cdab9d88e5a40",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+      "reference_sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997",
+      "run": {
+        "started_at": "2026-11-10T18:15:44.849135+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "sha256": "3f35bd5dbae265f774da7a85a4d2a567be2bf3b5b8f8269cdec3b7b11490385a",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "empty",
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "exit_code": 0,
+        "completed_at": "2026-11-10T18:16:02.381023+00:00"
+      },
+      "checks_passed": 22,
+      "geometry_status": "PASS",
+      "visual_status": "AWAITING_IMAGE_INSPECTION",
+      "full_state": "CONTEXT_MISMATCH",
+      "fixture": "Empty normal document; opt-in rows/OCCT tube only for part/result, no solver or document edits"
+    },
+    {
+      "state": "part",
+      "attempt": "final-r01-part",
+      "actual": "debug_output/qt-workspace-r02/final-r01-part/client.png",
+      "actual_sha256": "35afc02754739dc076bad89471b638c26cd0ef2c9089c898de3b673c8a720da7",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+      "reference_sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997",
+      "run": {
+        "started_at": "2026-11-10T18:16:04.250791+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "sha256": "3f35bd5dbae265f774da7a85a4d2a567be2bf3b5b8f8269cdec3b7b11490385a",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "part",
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "exit_code": 0,
+        "completed_at": "2026-11-10T18:16:14.037782+00:00"
+      },
+      "checks_passed": 22,
+      "geometry_status": "PASS",
+      "visual_status": "AWAITING_IMAGE_INSPECTION",
+      "full_state": "CONTEXT_MISMATCH",
+      "fixture": "Empty normal document; opt-in rows/OCCT tube only for part/result, no solver or document edits"
+    },
+    {
+      "state": "result",
+      "attempt": "final-r01-result",
+      "actual": "debug_output/qt-workspace-r02/final-r01-result/client.png",
+      "actual_sha256": "d12f8752710063a2ebabd20b6cc6913be02320a657320fce8b89e5d631367087",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/result.png",
+      "reference_sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543",
+      "run": {
+        "started_at": "2026-11-10T18:16:14.722605+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "sha256": "3f35bd5dbae265f774da7a85a4d2a567be2bf3b5b8f8269cdec3b7b11490385a",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "result",
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "exit_code": 0,
+        "completed_at": "2026-11-10T18:16:20.838936+00:00"
+      },
+      "checks_passed": 22,
+      "geometry_status": "PASS",
+      "visual_status": "AWAITING_IMAGE_INSPECTION",
+      "full_state": "CONTEXT_MISMATCH",
+      "fixture": "Empty normal document; opt-in rows/OCCT tube only for part/result, no solver or document edits"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 add_library(ordering STATIC
     OrderingStage.cpp
+    ResultOrderOptimizer.cpp
 )
 
 target_include_directories(ordering PUBLIC

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794293525.340005,
+  "window": {
+    "hwnd": 5900098,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "Select folder",
+    "rect": [
+      0,
+      0,
+      683,
+      480
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b06-live-r02/23-parts-folder-dialog.png",
+  "image_size": [
+    683,
+    480
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "c1cbcf1bc4d7ab28c7ed1bf67887479debdc213cc0398b3fd40eee9ffa9de4b7",
+  "variance": [
+    1850.9204713584738,
+    1758.5363128514566,
+    1588.817725710336
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [],
+  "filename_control": null,
+  "filename_focused": false
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=comp",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "waitFor",
+      "selector": "html[data-ready=true]",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#selection-summary",
+      "text": "2 source contours",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\7d71622c-c1a0-423a-9c29-03d83361d576",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\comp.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

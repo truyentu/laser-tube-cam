@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b04-live-r02/15-auto-result.png.json",
+  "source_sha256": "b9d9c5a45ca5abae413d20a35e3de567846d22ccc2280463cf6b761405021298",
+  "caller_attests_image_viewed": true,
+  "point": [
+    197,
+    162
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794241553.3446844,
+    "window": {
+      "hwnd": 591126,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Create nesting tube",
+      "rect": [
+        425,
+        160,
+        940,
+        568
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b04-live-r02/16-manual-stock.png",
+    "image_size": [
+      515,
+      408
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "4593271a3aa0c8490ba5ad594035b25b325827cdbf2a77ad208d97ae340ab044",
+    "variance": [
+      901.4092492068629,
+      838.4738433027004,
+      676.3346912231714
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

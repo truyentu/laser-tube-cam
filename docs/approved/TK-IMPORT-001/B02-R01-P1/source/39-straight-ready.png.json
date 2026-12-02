@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794179127.5132957,
+  "window": {
+    "hwnd": 5507042,
+    "pid": 11636,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "Open",
+    "rect": [
+      159,
+      7,
+      1191,
+      713
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b02/39-straight-ready.png",
+  "image_size": [
+    1032,
+    706
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "f52ac5e9be4effa37913de04599478337c65ff6f62db27da43270922c42870c4",
+  "variance": [
+    1265.180076092723,
+    1191.8049558767111,
+    1116.0232515902949
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [],
+  "filename_control": {
+    "hwnd": 1968368,
+    "pid": 11636,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "",
+    "rect": [
+      366,
+      653,
+      588,
+      666
+    ],
+    "visible": true,
+    "iconic": false,
+    "class_name": "Edit",
+    "control_id": 1148,
+    "root": 5507042,
+    "enabled": true
+  }
+}

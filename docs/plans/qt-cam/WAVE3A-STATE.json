@@ -1,0 +1,400 @@
+{
+  "wave_id": "WAVE-3A",
+  "title": "Smart Draw (Draw part Extrude/Cut/Tree/Re-edit) & DXF Surface Wrapping (Add wrapping part) (r56)",
+  "spec_path": "docs/plans/qt-cam/36-wave3a-smart-draw-and-wrapping-spec.md",
+  "plan_path": "docs/plans/qt-cam/36-wave3a-smart-draw-and-wrapping.md",
+  "cmake_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+  "ctest_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+  "node_exe": "C:/Program Files/nodejs/node.exe",
+  "python_exe": "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+  "build_dir": "out/build/windows-cam",
+  "core_build_dir": "out/build/windows-core",
+  "configuration": "Debug",
+  "max_status_lines": 150,
+  "max_debug_attempts": 4,
+  "supervisor_inbox": "docs/plans/qt-cam/SUPERVISOR-INBOX.json",
+  "audit_log_path": "debug_output/wave3a-baseline/gate-events.jsonl",
+  "pinned_binaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r54.exe": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r55.exe": "856C18EBEFFB21E9980118F9653597ED9D596CE084446DFF78C779BE98025873"
+  },
+  "hard_constraints": [
+    "4-AXIS VERTICAL/NORMAL CUTTING HEAD ONLY: every SurfaceNode and CamEvaluatedPoint MUST keep |normal.x| < 1e-9 everywhere; BUILD_MACHINE_MODE=OFF; NEVER implement 5-axis bevel head tilt.",
+    "Zero OCCT leak into src/core/ or src/io/ headers; keep all OpenCascade headers strictly inside src/geometry/occt/ and #ifdef LTC_HAS_OCCT blocks in TubeViewerWidget.cpp.",
+    "Preserve 100% byte-identical docs/approved/**, StandardPartDialog.h/.cpp (B02), and historical binaries r51, pc-r01, r52, r53, r54, and r55.",
+    "Omit new authoring fields (authoredInSmartDraw, smartFeatures, hasEndCutoffs) in LtcpAuthoring Writer when false/empty so all existing golden .ltcp fixtures remain byte-identical.",
+    "Separate Pending Preview (translucent green 3D cutter) from Committed Feature Tree in DrawPartDialog: switching tools or clicking Confirm ignores unapplied previews; editor Undo invalidates stale solid caches.",
+    "NEVER run git commands (not installed), NEVER delete any file or directory without explicit user approval, and NEVER write UTF-8 BOM into JSON files.",
+    "Keep docs/PROJECT_STATUS.md and docs/QT_CAPABILITY_STATUS.md strictly under 150 lines."
+  ],
+  "milestones": [
+    {
+      "id": "W3A-M1",
+      "title": "Smart Draw Domain Schema, Feature Validation & Backward-Compatible .ltcp G3/G4 Codec",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/smart_draw.h",
+        "src/core/smart_draw.cpp",
+        "src/core/part_draw_spec.h",
+        "src/core/cam_part.h",
+        "src/io/LtcpAuthoring.cpp"
+      ],
+      "required_file_substrings": {
+        "src/core/smart_draw.h": [
+          "SmartBranchHole",
+          "SmartSharpVGroove",
+          "SmartPlaneCut",
+          "SmartArcEnd"
+        ],
+        "src/io/LtcpAuthoring.cpp": [
+          "authoredInSmartDraw",
+          "smartFeatures"
+        ]
+      },
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T05:11:42+00:00",
+      "summary": "SmartDrawFeature schema, validation (<=256 cap, normal/angle bounds), CamProject guards, and backward-compatible LtcpAuthoring codec verified: core_tests 381/381 PASS on both windows-cam and windows-core.",
+      "completed_at": "2026-11-25T05:38:53+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W3A-M2",
+      "title": "OCCT Sequential Extrusion Cut / V-Groove / Pipe Cope Engine & 4-Axis Extraction",
+      "status": "DONE",
+      "build_targets": [
+        "geometry_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/geometry_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/geometry/occt/OcctPartBuilder.h",
+        "src/geometry/occt/OcctPartBuilder.cpp",
+        "src/pipeline/SourceGeometry.cpp"
+      ],
+      "required_file_substrings": {
+        "src/geometry/occt/OcctPartBuilder.h": [
+          "buildSmartFeatureCutter",
+          "buildSolidShape"
+        ]
+      },
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T05:38:53+00:00",
+      "summary": "OCCT sequential feature cut engine (BranchHole, SharpVGroove, PlaneCut, ArcEnd, Mark) + 4-axis extraction across all 8 profiles verified: geometry_tests 39/39, g4_geometry_tests 153/153, core_tests 381/381 PASS on windows-cam and windows-core.",
+      "completed_at": "2026-11-25T07:00:34+00:00",
+      "verification_steps": [
+        {
+          "step": "build:geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:geometry_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W3A-M3",
+      "title": "DXF Surface Wrapping Producer (Add wrapping part) & Controller Authoring/Re-Edit APIs",
+      "status": "DONE",
+      "build_targets": [
+        "g4_geometry_tests",
+        "persistence_ui_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        },
+        {
+          "name": "persistence_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/DocumentController.h",
+        "src/ui/DocumentController.cpp",
+        "src/ui/PortableProjectCapture.cpp",
+        "src/ui/PortableProjectRestore.cpp"
+      ],
+      "required_file_substrings": {
+        "src/ui/DocumentController.h": [
+          "createSmartDrawnPart",
+          "updateSmartDrawnPart",
+          "createWrappingPart"
+        ]
+      },
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T07:00:34+00:00",
+      "summary": "WrappingPartSpec + createWrappingPart across 5 closed profiles with synthesized end cutoffs, createSmartDrawnPart + updateSmartDrawnPart with locked-Result guard/Mark Layer 8/Undo-Redo, and 3-cycle .ltcp G3/G4 verified: g4_geometry_tests 155/155, persistence_ui_tests 43/43 PASS.",
+      "completed_at": "2026-11-25T08:25:28+00:00",
+      "verification_steps": [
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:persistence_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:persistence_ui_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W3A-M4",
+      "title": "Qt Authoring Dialogs: DrawPartDialog (Smart Draw + 3D Green Cutter Preview) & WrappingPartDialog",
+      "status": "DONE",
+      "build_targets": [
+        "layer_ui_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/dialogs/WrappingPartDialog.h",
+        "src/ui/dialogs/WrappingPartDialog.cpp",
+        "src/ui/dialogs/DrawPartDialog.h",
+        "src/ui/dialogs/DrawPartDialog.cpp",
+        "tests/test_smart_draw_ui.cpp"
+      ],
+      "required_file_substrings": {
+        "src/ui/TubeViewerWidget.h": [
+          "displaySmartDrawPreview"
+        ],
+        "src/ui/dialogs/DrawPartDialog.cpp": [
+          "drawResourceTree",
+          "drawApplyBtn",
+          "drawConfirmBtn"
+        ],
+        "src/ui/dialogs/WrappingPartDialog.cpp": [
+          "wrappingPartDialog",
+          "wrapDxfSizeLabel"
+        ]
+      },
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T08:25:28+00:00",
+      "summary": "DrawPartDialog (1180x700, Resource tree + Copy/Delete/Hide, Undo/Redo, 3D green cutter preview) and WrappingPartDialog (520x396, 3-step wizard, live DXF bounds) implemented and verified: layer_ui_tests 215/215, import_ui_tests 8/8, windows-core 479/479 PASS.",
+      "completed_at": "2026-11-25T09:31:53+00:00",
+      "verification_steps": [
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W3A-M5",
+      "title": "MainWindow Authoring Menu, Part Card Pen Edit Re-Entry & 3-Cycle .ltcp G3/G4 Integration",
+      "status": "DONE",
+      "build_targets": [
+        "layer_ui_tests",
+        "persistence_ui_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        },
+        {
+          "name": "persistence_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/PartsListWidget.h",
+        "src/ui/PartsListWidget.cpp",
+        "src/ui/MainWindow.cpp",
+        "tests/test_smart_draw_ui.cpp",
+        "tests/test_g3_reconstruction.cpp"
+      ],
+      "required_file_substrings": {
+        "src/ui/PartsListWidget.cpp": [
+          "editDrawnPart-"
+        ],
+        "src/ui/MainWindow.cpp": [
+          "Add wrapping part...",
+          "Draw part..."
+        ]
+      },
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T09:31:53+00:00",
+      "summary": "MainWindow 6-choice authoring menu (250x276), PartsListWidget pen Edit re-entry button (editDrawnPart-<id>), and end-to-end Draw/Wrap -> Craft -> Common-line Nest -> Face Sort -> 3-cycle G3 -> G4 verified: layer_ui_tests 219/219, persistence_ui_tests 44/44, g4_geometry_tests 155/155 PASS.",
+      "completed_at": "2026-11-25T10:24:11+00:00",
+      "verification_steps": [
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:persistence_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:persistence_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W3A-M6",
+      "title": "Side-by-Side Build (r56), Full CTest Regression, 15/15 Baselines & Visual QA Closure",
+      "status": "DONE",
+      "build_targets": [
+        "ALL_BUILD"
+      ],
+      "test_commands": [
+        {
+          "name": "full_windows_cam_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-cam"
+        },
+        {
+          "name": "full_windows_core_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-core"
+        },
+        {
+          "name": "python_tools_tests",
+          "kind": "python_unittest"
+        }
+      ],
+      "required_files": [
+        "src/ui/Wave3ADiagnostics.h",
+        "src/ui/Wave3ADiagnostics.cpp",
+        "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r56.exe",
+        "docs/reviews/qt-wave3a/R56-VERIFICATION.md",
+        "docs/reviews/qt-wave3a/R56-EVIDENCE.json"
+      ],
+      "required_file_substrings": {
+        "src/ui/Wave3ADiagnostics.cpp": [
+          "wave3a-draw-vgroove-preview",
+          "wave3a-draw-arc-end-preview",
+          "wave3a-wrap-dialog-loaded"
+        ]
+      },
+      "evidence_markdown": "docs/reviews/qt-wave3a/R56-VERIFICATION.md",
+      "evidence_json": "docs/reviews/qt-wave3a/R56-EVIDENCE.json",
+      "require_full_regression": true,
+      "require_baseline_verify": true,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T10:24:11+00:00",
+      "summary": "Side-by-side laser-tube-cam-ui-r56.exe (SHA-256 596B26F719CC61DC4C62BEDE9AD89B4871262D9E4BDB7DAFD9824F0F124C2F5A) built and visually inspected across 8 wave3a-* production states + desktop-02.png; CAM CTest 863/863, Core CTest 479/479, Python 114/114, Baselines 15/15 PASS; all 6 historical binaries unchanged.",
+      "completed_at": "2026-11-25T11:46:45+00:00",
+      "verification_steps": [
+        {
+          "step": "build:ALL_BUILD",
+          "rc": 0
+        },
+        {
+          "step": "build:windows-core",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_cam_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_core_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:python_tools_tests",
+          "rc": 0
+        },
+        {
+          "step": "baseline_verify",
+          "rc": 0
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-11-25T11:46:45+00:00"
+}

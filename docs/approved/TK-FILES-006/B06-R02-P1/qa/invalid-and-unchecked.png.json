@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B06/R02/prototype.html?state=export-current",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "fill",
+      "selector": "#filename",
+      "value": "folder/name.ltcp",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "no path",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#filename",
+      "value": "wrong.epf",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": ".ltcp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#filename",
+      "value": "valid.ltcp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#export-scope",
+      "value": "selected",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "at least one",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "2 placements",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-export",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#export-scope",
+      "value": "all",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-export",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#export-scope",
+      "value": "current",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\135de4c4-86d2-445f-8c7b-0d746fdf978d",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b06-r02-qa-20261110T070645368Z\\invalid-and-unchecked.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

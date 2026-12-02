@@ -1,5 +1,7 @@
 # Laser Tube Cutting CAM — Implementation Roadmap
 
+> Cập nhật authority 2026-11-09: nội dung bên dưới là kế hoạch triển khai lịch sử, có phần scope/baseline đã thay đổi. Giữ quyết định hiện hành trong [DECISIONS.md](DECISIONS.md), đặc biệt ADR-002/003 về CAM/Machine riêng, workflow thủ công và output chính .ltcp; dùng [PROJECT_STATUS.md](PROJECT_STATUS.md) cho trạng thái kiểm chứng hiện tại. Workflow app/manual → HTML review → approval → handoff được theo dõi tại [TubeKit Inspire roadmap](ROADMAP-tubekit-inspire.md). Các spec cũ không tự tạo approval cho UI mới.
+
 Master document quy định cách triển khai project từ spec design → implementation plans → code.
 
 ---

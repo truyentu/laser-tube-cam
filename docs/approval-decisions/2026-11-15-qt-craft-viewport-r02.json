@@ -1,0 +1,42 @@
+{
+  "actor": "user",
+  "date": "2026-11-15",
+  "quote": "ok,duyệt,tiếp theo",
+  "screen_id": "QT-CRAFT-VIEWPORT-011",
+  "baseline_id": "CV-R02-P1",
+  "layout": true,
+  "layout_variant_ids": [
+    "CV-R02-raw",
+    "CV-R02-start",
+    "CV-R02-starts-off",
+    "CV-R02-lead-line",
+    "CV-R02-lead-arc",
+    "CV-R02-comp",
+    "CV-R02-micro-count",
+    "CV-R02-micro-interval",
+    "CV-R02-layers",
+    "CV-R02-stale",
+    "CV-R02-error",
+    "CV-R02-rectangle",
+    "CV-R02-transformed",
+    "CV-R02-workspace",
+    "CV-R02-result",
+    "CV-R02-empty",
+    "CV-R02-display-menu",
+    "CV-R02-error-dismissed"
+  ],
+  "function_map": true,
+  "function_ids": [
+    "CV-01",
+    "CV-02",
+    "CV-03",
+    "CV-04",
+    "CV-05",
+    "CV-06",
+    "CV-07",
+    "CV-08"
+  ],
+  "scope": "Exact presented CV-R02-P1: 18 states and eight CV-01..08 contracts, English client 1366x768/DPR1. Selects the supported-fixture target inheriting CV-R01/B07/SL: F02-B actual two-contour DXF hole/L2 plus open mark/L8, independent F01 cutoffs/L1, actual F04 analytic DXF loops and one wrap transform, existing Microjoint dialog inline rejection with Apply/Cancel and error-dismissed retained scene. Existing Manual stock control restored in context. Font/equivalent icons ACCEPTED_COSMETIC. This is design/function target approval, not Qt implementation or M4 acceptance. Actual final-binary same-context comparison and rejected-Apply prior-valid-scene/revision/Cancel QA remain required. Picked tools, physical placed Result CAM, timing, native numeric solver parity and Machine/hardware remain outside V1.",
+  "prepared_manifest": "docs/drafts/qt-craft-viewport/R02/review/CV-R02-P1/REVIEW_SNAPSHOT.json",
+  "prepared_manifest_sha256": "46155DDC6C8C566F23A08996D03C9DFB0E5BEE0CD56B4F15D2661A52CB5189E3"
+}

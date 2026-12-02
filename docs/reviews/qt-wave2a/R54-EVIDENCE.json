@@ -1,0 +1,888 @@
+{
+  "schemaVersion": 2,
+  "status": "COMPLETE",
+  "wave": "WAVE-2A",
+  "review": "R54",
+  "updatedAt": "2026-11-24T20:10:01.027435+00:00",
+  "authority": [
+    {
+      "path": "docs/plans/qt-cam/34-wave2a-graphic-process-core-spec.md",
+      "sha256": "97C016B0639FB43075415590513933CD2B0E2BAE7B36C75F25E2F44B868C1488",
+      "bytes": 22963
+    },
+    {
+      "path": "docs/plans/qt-cam/34-wave2a-graphic-process-core.md",
+      "sha256": "32AEA4A005E53D2B56299BA9ABFD1366C57BB7A16148CA1E56DAF8D56E5CA5C4",
+      "bytes": 17961
+    },
+    {
+      "path": "docs/plans/qt-cam/CODEX-WAVE2A-RUNBOOK.md",
+      "sha256": "C540086F6B6F4ED7DE3BBA2A4EFBDF0368FC63DB82345C961412FA11315B07C4",
+      "bytes": 6061
+    }
+  ],
+  "scope": [
+    "GP-01",
+    "GP-02",
+    "GP-03",
+    "GP-04",
+    "GP-05",
+    "GP-07",
+    "GP-09",
+    "GP-12",
+    "GP-13"
+  ],
+  "machine": {
+    "axes": "XYZA",
+    "mode": "OFF",
+    "headTilt": false,
+    "normalConstraint": "abs(normalLocal.x) < 1e-9; abs(length(normalLocal)-1) < 1e-6",
+    "evidenceMeaning": "Regression tests assert radial normals; no measured global max is claimed."
+  },
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r54.exe",
+    "sha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+    "bytes": 9789440
+  },
+  "protectedBinaries": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe",
+      "sha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "bytes": 8371200
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe",
+      "sha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "bytes": 8505344
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe",
+      "sha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+      "bytes": 8679936
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe",
+      "sha256": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+      "bytes": 9083904
+    }
+  ],
+  "standardPartDialog": {
+    "cpp": {
+      "path": "src/ui/dialogs/StandardPartDialog.cpp",
+      "sha256": "07849092A42DE7198F53C96E2E82233CC57031564A309E83611679AE4EB33A4D",
+      "bytes": 18471
+    },
+    "header": {
+      "path": "src/ui/dialogs/StandardPartDialog.h",
+      "sha256": "CBA4A40EA1F89B963E1C388977FB123E4AD886F9DCCB2A1D571683F4857C3783",
+      "bytes": 1028
+    }
+  },
+  "tests": [
+    {
+      "name": "test:full_windows_cam_ctest",
+      "passed": 811,
+      "failed": 0,
+      "gateLog": {
+        "path": "debug_output/wave2a-r54/m6-verify-pathqa.log",
+        "sha256": "6EED817E4CFEF1883B51BB23471F304FABEF184A6416330E3EFFAE04E944BC81",
+        "bytes": 50072
+      }
+    },
+    {
+      "name": "test:full_windows_core_ctest",
+      "passed": 451,
+      "failed": 0,
+      "gateLog": {
+        "path": "debug_output/wave2a-r54/m6-verify-pathqa.log",
+        "sha256": "6EED817E4CFEF1883B51BB23471F304FABEF184A6416330E3EFFAE04E944BC81",
+        "bytes": 50072
+      }
+    },
+    {
+      "name": "test:python_tools_tests",
+      "passed": 112,
+      "failed": 0,
+      "gateLog": {
+        "path": "debug_output/wave2a-r54/m6-verify-pathqa.log",
+        "sha256": "6EED817E4CFEF1883B51BB23471F304FABEF184A6416330E3EFFAE04E944BC81",
+        "bytes": 50072
+      }
+    },
+    {
+      "name": "baseline_verify",
+      "passed": 15,
+      "failed": 0,
+      "gateLog": {
+        "path": "debug_output/wave2a-r54/m6-verify-pathqa.log",
+        "sha256": "6EED817E4CFEF1883B51BB23471F304FABEF184A6416330E3EFFAE04E944BC81",
+        "bytes": 50072
+      }
+    }
+  ],
+  "captures": [
+    {
+      "id": "m6-pathqa-01",
+      "state": "wave2a-comp-extended-dialog",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-01/basicCraftDialog.png",
+          "sha256": "80B34F7481460A91FCE4FAA892958E39EE1AEB54DE139270F6DDC5D6329A8E99",
+          "bytes": 16213
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-01/client.png",
+          "sha256": "E191B1D60DF0E7F1C45FF819ED8783AF519E5C69931E76426079402248691B57",
+          "bytes": 69270
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-01/layout.json",
+          "sha256": "6558E8059DFD364374E0C90E9935011BBFD860003343222586F7FC1631E0365E",
+          "bytes": 141480
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-01/occt-framebuffer.png",
+          "sha256": "22CFD485E359A674F101FA079C714A6D422F97536836A574B2FF49AB1B6C23E9",
+          "bytes": 30700
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-01/RUN.json",
+          "sha256": "90AF0EB828110311A652A7C16775890F890FAF4666388352BA330BD3451E972A",
+          "bytes": 1125
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-01/wave2a.json",
+          "sha256": "D2FA49C4C7EEF4603E3E88F72592B22C40A521A6C9074B5D6820200FEB4CD8A2",
+          "bytes": 297
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Compensation 620x444: Round / extended enabled / Max visible; distance unit and Apply/Cancel readable. Plan34-authorized lower Style controls.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-02",
+      "state": "wave2a-oblique-max",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-02/client.png",
+          "sha256": "9086DDD28D4A2763787F3011AE3516C59975FD5D4100BFB427E83DC9CAC57D04",
+          "bytes": 60029
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-02/layout.json",
+          "sha256": "AFE1E92DB0B19FF82C580A1BBE2F157B0E557A083567E76B496FA09996BE1793",
+          "bytes": 75717
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-02/occt-framebuffer.png",
+          "sha256": "62A37AADB9F1625A02102D6777DACDE747CA621A8A33C86AE74C5B316290DCF2",
+          "bytes": 5139
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-02/RUN.json",
+          "sha256": "246FD99C22561CD606F810C5738211FB957737DE083D95769CF686BC7D65BD64",
+          "bytes": 226596
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-02/wave2a.json",
+          "sha256": "FB472925E5CB292B8229CAD3A975448AF184AE77469D33F103E4869BF1CC7FB2",
+          "bytes": 279925
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Oblique Max: green union boundary and white original; path-only display exposes both without solid highlight.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-03",
+      "state": "wave2a-oblique-min",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-03/client.png",
+          "sha256": "144F977CDDCD399EEF05F1527E48E0DC3B6B0042E40DC05AE8F65BC6D2041E21",
+          "bytes": 59815
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-03/layout.json",
+          "sha256": "B0CA1C61F04BCF1C8A8998A84086A82FAE30E291A0DC01F4339A1358F05375C9",
+          "bytes": 75717
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-03/occt-framebuffer.png",
+          "sha256": "BD02D731CB1DFDC68C34DECA8A3EE9B46386709D9E0137B14B66632CED59C27A",
+          "bytes": 4847
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-03/RUN.json",
+          "sha256": "D09435AF4FC9135C28B464336D0C9A0D0A0C9BAFFFE376E357C8F0A005868742",
+          "bytes": 200622
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-03/wave2a.json",
+          "sha256": "17A9E52519998F65B9AACD3384BBCD66FCF96BF7932BBB22B4EE559137F8E85F",
+          "bytes": 247696
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Oblique Min: green intersection lens and white original; path-only display exposes both without solid highlight.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-04",
+      "state": "wave2a-picked-start-overcut",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-04/client.png",
+          "sha256": "68413BDD29431629BA137EBC449945D4F37ADA472C91A86E90474D5E46564355",
+          "bytes": 58189
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-04/layout.json",
+          "sha256": "16C6280039F4ACCDE4B424F00847C668A9B249A2398C19BDEEDBB80C4CA95120",
+          "bytes": 76508
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-04/occt-framebuffer.png",
+          "sha256": "0C887FF0594FA0B76B8FCD354C0608155CF098424D8785170C6B902E7A27D002",
+          "bytes": 4613
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-04/RUN.json",
+          "sha256": "EDFD075C664F78DC03291FDDDD8CC99856EC4DCB52C13986631F16A15733F9B9",
+          "bytes": 5232
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-04/wave2a.json",
+          "sha256": "8E85D1D900345B34C21A61EADF35D30DB595B2C9DFE0282863A4FE8D0EBADD03",
+          "bytes": 5310
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "StartPick: readable instruction and Finish; committed white start marker, Overcut 3 mm. Path-only display.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-05",
+      "state": "wave2a-picked-microjoint",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-05/client.png",
+          "sha256": "BA586DC05334387F9DE83FFF64D6DA82FB6DC2918D268867E6C8A40E2FC01599",
+          "bytes": 59135
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-05/layout.json",
+          "sha256": "7A043C9A9EF8AD21F9455C08B8C4B42B6CB844CF41D293731AAA4C742344B1A2",
+          "bytes": 76505
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-05/occt-framebuffer.png",
+          "sha256": "5C3F16B4839CC4B3B2D39F8312D75083BA6DC1E03310A08AA43326ECDD135A22",
+          "bytes": 4607
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-05/RUN.json",
+          "sha256": "65994187DBC0594CEF1385A588068DA78E2FAFDEC432B4D621DD5D8AB9091E93",
+          "bytes": 5313
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-05/wave2a.json",
+          "sha256": "929B185E772C092B6CA2D83688E91046D58DE89D30712F9823D8A99FDA0B6523",
+          "bytes": 5394
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "MicrojointPick: Width / mm / Auto move start / Finish; small orange gap on selected contour, confirmed in diagnostic detail crop. Path-only display.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-06",
+      "state": "wave2a-lead-menu",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-06/client.png",
+          "sha256": "37AA802E95B1C015DE97B552FD28C2F3AC17458771E528CFAC05F97F94D27878",
+          "bytes": 95355
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-06/graphic-lead-menu.png",
+          "sha256": "91E770976C49300D760DC95BC389A75C62ECA10887E48B6CA15B682978B7ED7F",
+          "bytes": 1595
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-06/layout.json",
+          "sha256": "9FC979BC9B66B7F0DADBEB022F9D8DAEB3FF903F1032C0D7F945C6331EDBA3FA",
+          "bytes": 77558
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-06/occt-framebuffer.png",
+          "sha256": "22CFD485E359A674F101FA079C714A6D422F97536836A574B2FF49AB1B6C23E9",
+          "bytes": 30700
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-06/RUN.json",
+          "sha256": "A5BD858B06DBDA49BF628FDA37F23FA17996AD7D7D742D049941367335F56066",
+          "bytes": 1099
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-06/wave2a.json",
+          "sha256": "FE5138CA6BAC6D1DDC05FF8B55595B7878FD0A16AD78F1C729A77EB1A5084F77",
+          "bytes": 281
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Lead popup: four entries in required order, body/caret contract tested via defaultAction menu.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-07",
+      "state": "wave2a-clear-menu",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-07/client.png",
+          "sha256": "97B950321462E49484C7152528F0D29EEF34FFA6E4C71A3A1C0BC95D2689AED8",
+          "bytes": 96922
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-07/graphic-clear-menu.png",
+          "sha256": "802FA5F33410046311F3F78C0DEBB717644F772297A070DEC38D749C7A4A3E2D",
+          "bytes": 2366
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-07/layout.json",
+          "sha256": "DD6402F73D23C9B43E6C4E11CC12221DF6B8E5E38396709B8BFF50C9B7011DD9",
+          "bytes": 78148
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-07/occt-framebuffer.png",
+          "sha256": "22CFD485E359A674F101FA079C714A6D422F97536836A574B2FF49AB1B6C23E9",
+          "bytes": 30700
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-07/RUN.json",
+          "sha256": "2FE5C730DB69F885BA4EACB5269E7A65F9A47C0B863A6ED20637C919F72255E9",
+          "bytes": 1101
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-07/wave2a.json",
+          "sha256": "01326CCF149EC11090385C535947E8CCE5E93346A70C2F2A91DDD3E91330DBAF",
+          "bytes": 283
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Clear popup: eight independent entries in required order; selective clear/idempotence tested.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-08",
+      "state": "wave2a-move-dialog",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-08/client.png",
+          "sha256": "F0DF6DCEAE2EE8F009A8061797DC13199761FAC38D95AD8BB71E4A1ED4DC36E9",
+          "bytes": 60268
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-08/layout.json",
+          "sha256": "7EE4480D669366E27D300755A47F84F88C1CB8C23A007F27C830572BC238E572",
+          "bytes": 86804
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-08/moveGraphicDialog.png",
+          "sha256": "8A7A495D6A7F533958514DEA2C9A3594CA174F5D87058F6F473D49389D550AC6",
+          "bytes": 3338
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-08/occt-framebuffer.png",
+          "sha256": "0E0B263089D5A3131D022D3FDCE22B428DD29BF497A576FDF670E1F24D44E041",
+          "bytes": 5797
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-08/RUN.json",
+          "sha256": "79167BF1F9414D1DB5BB5903E5BFD5A557EC7E6B34F3E23D1A1131874235DEBE",
+          "bytes": 14158
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-08/wave2a.json",
+          "sha256": "B087A3237A2F1402DBF03C4BFA491ED90DC5D97AD0370F04E42E27EED4A1CFCD",
+          "bytes": 16737
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Move 380x230: reopened fields 0/0; Confirm/Cancel visible, X enabled for hole; prior (+12,-3) committed, green shifted hole beside white original.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    },
+    {
+      "id": "m6-pathqa-09",
+      "state": "wave2a-angle-outside-lead",
+      "success": true,
+      "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "artifacts": [
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-09/client.png",
+          "sha256": "C5157DB7032EB4C461B2B50F6D5CC95652E636915BFBEB7216582D876D88539A",
+          "bytes": 56181
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-09/layout.json",
+          "sha256": "DF4B168ED76E2E971EB89345D3326B7F4D197E04DD46960B03C8CE710F8774B6",
+          "bytes": 76522
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-09/occt-framebuffer.png",
+          "sha256": "9E26A9449BDDA3098362DADB9A69DC6D1624C42E8311ACCE5BA3930BE41F0433",
+          "bytes": 4216
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-09/RUN.json",
+          "sha256": "7395B4E36E80262915637528BF186EE889F32951064665F3D8328F3E1D2D3CF1",
+          "bytes": 7451
+        },
+        {
+          "path": "debug_output/wave2a-r54/m6-pathqa-09/wave2a.json",
+          "sha256": "EFDBA46F7D319D762FDBEB44B0A6FFFBABEB9EC4E627AD527692C53A1507D913",
+          "bytes": 8088
+        }
+      ],
+      "visualInspection": "OPENED_AND_REVIEWED_BY_CODEX",
+      "finding": "Angle outside lead: exterior red lead extensions visible; green open contour has no free-tip shortcut. Path-only display.",
+      "scope": "B07 shell/control hierarchy PASS; B03 frame/control scope with Plan34 deltas PASS; full schematic geometry CONTEXT_MISMATCH; font/raster/equivalent icons ACCEPTED_COSMETIC"
+    }
+  ],
+  "desktopCapture": {
+    "image": {
+      "path": "debug_output/wave2a-r54/desktop-r54-pathqa.png",
+      "sha256": "080450D214F2F190E2B02CF27AFDCCF4F71517F0A6671E0A7A112A5B111965A3",
+      "bytes": 47670
+    },
+    "sidecar": {
+      "path": "debug_output/wave2a-r54/desktop-r54-pathqa.png.json",
+      "sha256": "EF6C782F1CCBCEBB554E64163CD47D03B0BD3FF5FD7EA5754A326C69C83E785D",
+      "bytes": 1110
+    },
+    "executableSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+    "imageSize": [
+      1382,
+      744
+    ],
+    "guard": "PASS",
+    "inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+    "scope": "Clean main desktop, native window dimensions differ from normalized client 1366x768; no desktop interaction parity claim"
+  },
+  "baselineIntegrity": {
+    "status": "PASS",
+    "selected": [
+      {
+        "id": "TK-IMPORT-001",
+        "baselineId": "TK-IMPORT-001-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+          "sha256": "7E073EDDFC7CD83F17711E42A5849872E17032C333F1A20DA4EECFD46BC6BFF8",
+          "bytes": 17274
+        }
+      },
+      {
+        "id": "TK-PROFILES-002",
+        "baselineId": "TK-PROFILES-002-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+          "sha256": "EEDF910F5999B68DD2A569A44901AFCB516DD1E108E9AB0E9E32D4088688A4B0",
+          "bytes": 18768
+        }
+      },
+      {
+        "id": "TK-CRAFT-003",
+        "baselineId": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119F184563C663FBFC566EFC971889743625FAF026849BD8B3ADB305C0F0957",
+          "bytes": 29507
+        }
+      },
+      {
+        "id": "TK-NEST-004",
+        "baselineId": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74C220F4C9876A5F86A7D2DF4A70370DF3DF22B91D34092E766D3C5C0D19CB77",
+          "bytes": 30414
+        }
+      },
+      {
+        "id": "TK-SORT-005",
+        "baselineId": "TK-SORT-005-B05-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+          "sha256": "DA25513895ACA9560B3EB18E6AA3915E3605498C27D5B1A418D43C5AF28A9B27",
+          "bytes": 25665
+        }
+      },
+      {
+        "id": "TK-FILES-006",
+        "baselineId": "TK-FILES-006-B06-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+          "sha256": "FD79874B950F5F11096D21EB416D91B4FA06D05F496777E7A65228877216F539",
+          "bytes": 35927
+        }
+      },
+      {
+        "id": "TK-MAIN-001",
+        "baselineId": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4",
+          "bytes": 31723
+        }
+      },
+      {
+        "id": "TK-PART-001",
+        "baselineId": "TK-PART-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+          "sha256": "A06BBB02B0099910036560A5F6D7413B547771999DCADEC125553DC752095B37",
+          "bytes": 29372
+        }
+      },
+      {
+        "id": "TK-FLOW-007",
+        "baselineId": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744BF74C2B8664AA2D768D6410D65458FF53A9591D357334BBD271DCBDF5A10B",
+          "bytes": 30752
+        }
+      },
+      {
+        "id": "TK-LAYERS-008",
+        "baselineId": "TK-LAYERS-008-SL-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+          "sha256": "2266DB5FA5D11F031C61AE48F4723055C0325EC06C31E42077C1BF1220C0F010",
+          "bytes": 20415
+        }
+      },
+      {
+        "id": "TK-REPORTS-009",
+        "baselineId": "TK-REPORTS-009-RP-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+          "sha256": "FAE1520BD4F3DBDD25CB3A2B0939F9649E47D1CECDF87F340FDAC7B8A01952FB",
+          "bytes": 24054
+        }
+      },
+      {
+        "id": "QT-G4-EXPORT-010",
+        "baselineId": "G4-EXPORT-R01-P3",
+        "manifest": {
+          "path": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/BASELINE.json",
+          "sha256": "784F0A238A877A1544FF3802EE0A1A5B604C4F0E9E412BBBA5BFDBE4567D0DED",
+          "bytes": 20019
+        }
+      },
+      {
+        "id": "QT-CRAFT-VIEWPORT-011",
+        "baselineId": "CV-R02-P1",
+        "manifest": {
+          "path": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/BASELINE.json",
+          "sha256": "9069E1A76657E2E26A344B999F1F8384CA57690BE0E20EADCDA917DF9F287FE5",
+          "bytes": 27208
+        }
+      },
+      {
+        "id": "TK-VIEW-012",
+        "baselineId": "VW-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-VIEW-012/VW-R01-P1/BASELINE.json",
+          "sha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140",
+          "bytes": 27941
+        }
+      },
+      {
+        "id": "TK-MERGE-014",
+        "baselineId": "MM-R02-P2",
+        "manifest": {
+          "path": "docs/approved/TK-MERGE-014/MM-R02-P2/BASELINE.json",
+          "sha256": "AEC4202A4E350FCDE1F930CA37665F9BB1764AD1ECBD6225B6122FF0588247F9",
+          "bytes": 17666
+        }
+      }
+    ],
+    "visualReferences": [
+      {
+        "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/part-context.png",
+        "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950",
+        "bytes": 76466
+      },
+      {
+        "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/comp.png",
+        "sha256": "B85A81631EA425D65CE1566E33A0223153B74A40BDEA947825B6945300329B12",
+        "bytes": 89198
+      },
+      {
+        "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/start-tool.png",
+        "sha256": "C0492F3BD9E700F8B03EA7DA3DB4C20F054097F409EDD2F25CC77A6360C9F920",
+        "bytes": 77593
+      }
+    ]
+  },
+  "g3g4": {
+    "tests": [
+      "G3Wave2A.CraftFieldsRemainStableAcrossThreeDiskCyclesAndG4",
+      "CamCraftWave2A.ActualObliqueStepInnerWallSurvivesSourceSnapshot",
+      "CamCraftWave2A.ExtendedMiterIsRadialWallEnvelopeAndStraightEndIsUnchanged"
+    ],
+    "receipt": {
+      "path": "debug_output/wave2a-r54/g3-g4-receipt.log",
+      "sha256": "04C9C1248149B5831FA5934022A6602DB169A9D9A86FD03E850D79B0270D931B",
+      "bytes": 3862
+    },
+    "freshFullRegression": true,
+    "normalEvidence": "Tests assert exact zero or EXPECT_NEAR(normal.x,0,1e-12), plus abs(normalLocal.x)<1e-9 geometry assertions; no measured global normalXMax value"
+  },
+  "implementationSources": [
+    {
+      "path": "src/core/craft_intent.cpp",
+      "sha256": "898DF42DE22CC0B729F54A10479B464CB663816F586439BAB4A1E5BD18FAA77D",
+      "bytes": 19256
+    },
+    {
+      "path": "src/ui/Wave2ADiagnostics.cpp",
+      "sha256": "75CCF19E6E7725CDC261BBD30B1D65BB6E956BF3B369E6060C220D344308B20B",
+      "bytes": 12143
+    },
+    {
+      "path": "src/ui/dialogs/GraphicProcessDialogs.cpp",
+      "sha256": "71AAC432D90208DA2635CB3D7DB794074D33EAAFCC0DB8A4639A80D936BC4B46",
+      "bytes": 6340
+    },
+    {
+      "path": "tests/test_craft_intent.cpp",
+      "sha256": "B90AC5537840A5425F97BBB734ACC2222093F514FDC94D27E5ACA586949DFA6B",
+      "bytes": 9241
+    },
+    {
+      "path": "tests/test_wave2a_process_ui.cpp",
+      "sha256": "39DD7E47D4DA242980C6AB968B9CB13266DB96B949F75F8943BAB57603030FA4",
+      "bytes": 9041
+    },
+    {
+      "path": "tests/test_g3_reconstruction.cpp",
+      "sha256": "4A55E064F23A4FB4A4EF225C0775575C5B45BC43A182C2E6C437F2CAEE3406C8",
+      "bytes": 30076
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "sha256": "3FB36EC2179952A488BBF3381D99FF588AA0E5928A94FA28934DE4384432E738",
+      "bytes": 15445
+    }
+  ],
+  "visualDiagnosticCrop": {
+    "file": {
+      "path": "debug_output/wave2a-r54/microjoint-inspection-crop.png",
+      "sha256": "5D25E4FCF63ECA9E7DFC4FD2150AE863BFB0DE726C3F1A5FFD5D64AD999D3421",
+      "bytes": 20818
+    },
+    "source": {
+      "path": "debug_output/wave2a-r54/m6-pathqa-05/occt-framebuffer.png",
+      "sha256": "5C3F16B4839CC4B3B2D39F8312D75083BA6DC1E03310A08AA43326ECDD135A22",
+      "bytes": 4607
+    },
+    "sourceRect": [
+      300,
+      20,
+      450,
+      190
+    ],
+    "outputSize": [
+      600,
+      680
+    ],
+    "meaning": "Detail inspection only; unscaled full PNG remains the layout/viewport evidence"
+  },
+  "logsAndReceipts": [
+    {
+      "path": "debug_output/wave2a-r54/clear-red.log",
+      "sha256": "5D0B7EA164BCBA078E771EFEFF7850E156E8BFC85B5903D6A39A156999800FBE",
+      "bytes": 6310
+    },
+    {
+      "path": "debug_output/wave2a-r54/clear-green.log",
+      "sha256": "7D8C66B2319A7A398520A1D37E1230E9DED42C5AFBAEF1AFBF9345C155A356D8",
+      "bytes": 1648
+    },
+    {
+      "path": "debug_output/wave2a-r54/dialog-cancel-red.log",
+      "sha256": "6D06DB6D8BB7728742DE1F216F54D82D81152DB268911EA9307ECE32F34B0D2A",
+      "bytes": 938
+    },
+    {
+      "path": "debug_output/wave2a-r54/dialog-cancel-green.log",
+      "sha256": "6EAAC919410910E49B83B431C159A79EA05002E280A15CB2EF7F51188FAF7427",
+      "bytes": 1100
+    },
+    {
+      "path": "debug_output/wave2a-r54/multi-hole-red.log",
+      "sha256": "A7139562B3AEB7EAFC378565812DBF74BAB0F360111AD9FD3CD949C11D4D14AE",
+      "bytes": 994
+    },
+    {
+      "path": "debug_output/wave2a-r54/dialog-final-green.log",
+      "sha256": "3192C0F3F013EAB5FB0345361A9389E5C8828CE7149DBE35F4A78EF101B93995",
+      "bytes": 1292
+    },
+    {
+      "path": "debug_output/wave2a-r54/build-r54-pathqa.log",
+      "sha256": "8C5565352510F07C6D39D14BFE46DB40DAAB21429C85874207FBE410B3C87B9E",
+      "bytes": 12234
+    },
+    {
+      "path": "debug_output/wave2a-r54/m6-verify-pathqa.log",
+      "sha256": "6EED817E4CFEF1883B51BB23471F304FABEF184A6416330E3EFFAE04E944BC81",
+      "bytes": 50072
+    },
+    {
+      "path": "debug_output/wave2a-r54/m6-complete-pathqa.log",
+      "sha256": "5EC100C0AEC471349270204824FEAD6E532ACFE9FEDBF54A714212927BFABE8C",
+      "bytes": 6376
+    },
+    {
+      "path": "debug_output/wave2a-r54/g3-g4-receipt.log",
+      "sha256": "04C9C1248149B5831FA5934022A6602DB169A9D9A86FD03E850D79B0270D931B",
+      "bytes": 3862
+    },
+    {
+      "path": "debug_output/wave2a-r54/pathqa-processes-before.json",
+      "sha256": "5837B5287354F4F2CBB2ACAEEFE649C14A0FF11ED86AD2530BFE07479F8B9CC6",
+      "bytes": 132
+    },
+    {
+      "path": "debug_output/wave2a-r54/pathqa-processes-after.json",
+      "sha256": "5837B5287354F4F2CBB2ACAEEFE649C14A0FF11ED86AD2530BFE07479F8B9CC6",
+      "bytes": 132
+    },
+    {
+      "path": "debug_output/wave2a-r54/desktop-processes-before.json",
+      "sha256": "5837B5287354F4F2CBB2ACAEEFE649C14A0FF11ED86AD2530BFE07479F8B9CC6",
+      "bytes": 132
+    },
+    {
+      "path": "debug_output/wave2a-r54/desktop-processes-after.json",
+      "sha256": "5837B5287354F4F2CBB2ACAEEFE649C14A0FF11ED86AD2530BFE07479F8B9CC6",
+      "bytes": 132
+    },
+    {
+      "path": "debug_output/wave2a-r54/desktop-launch.json",
+      "sha256": "E136215C10DD361E896AF4622CCB6F6E6E0C3E781D492A2E72F9895A541F96B5",
+      "bytes": 363
+    },
+    {
+      "path": "debug_output/wave2a-r54/desktop-close.json",
+      "sha256": "95BDFEC82832B5AF3843075C195B264AB45169B225EBB455EE085ED7CD7F453B",
+      "bytes": 273
+    },
+    {
+      "path": "debug_output/wave2a-r54/ctest-windows-cam-pathqa.log",
+      "sha256": "B80EC59211B4E39F2B11A749911B84495571D3A1FA446C10E5C77E8C0C5F59AF",
+      "bytes": 1328114
+    },
+    {
+      "path": "debug_output/wave2a-r54/ctest-windows-core-pathqa.log",
+      "sha256": "B5B29B9AE43AEE9C806317D09D3AEBA04CB915DC5CF982D0D6D1707A8279A760",
+      "bytes": 727147
+    },
+    {
+      "path": "debug_output/wave2a-r54/gate-status-pathqa.json",
+      "sha256": "BB2C5A387E5BA5EEEC96332DC2B7B2AA0682C1F9FF1866BAEE4D0B854233D43F",
+      "bytes": 4288
+    },
+    {
+      "path": "debug_output/wave2a-r54/gate-next-pathqa.json",
+      "sha256": "98198F46AC88191D58FAEB8DEF44C290ED1D609074EAEB3FE14CD263E84151CF",
+      "bytes": 1548
+    }
+  ],
+  "processes": {
+    "agentQtTestRemaining": 0,
+    "inventory": {
+      "path": "debug_output/wave2a-r54/closure-processes-final.json",
+      "sha256": "83ECB6E2EC0B40F2CA77395A74E54FF2AFC724A069BE26E73B4A8ECDB934E1E4",
+      "bytes": 136
+    },
+    "userTubeKitPid": 13132,
+    "userTubeKitUntouched": true
+  },
+  "remaining": [
+    "Flycut/Bridge/Cutoff-Chop/Special producers remain OPEN outside Wave2A scope.",
+    "Full schematic fixture parity CONTEXT_MISMATCH; scoped shell/layout/workflow reviewed separately.",
+    "Hardware acceptance, machine postprocessor/deployment and arbitrary CAD remain separate gates."
+  ],
+  "waveComplete": true,
+  "state": {
+    "path": "docs/plans/qt-cam/WAVE2A-STATE.json",
+    "sha256": "81923F0B6195A931E3E2F36F987355B87D49D92B10EFADE66227D2BE1C6F5C65",
+    "bytes": 17798
+  }
+}

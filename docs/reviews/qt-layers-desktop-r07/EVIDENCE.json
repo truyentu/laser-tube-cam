@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T11:13:21.605668+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "18dc5f97c50dca2131766769e7b53b1af779c7aa3b5b1f12008e4cbb25582822"
+  },
+  "states": [
+    {
+      "state": "01-main",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/01-main.png",
+        "sha256": "7925a9e8d0bf579949ff4b622abc696a7876d8763f341e311cf307adabcde53d"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/01-main.png.json",
+        "sha256": "14220ce127797a861649b1e0ab5a2ff6fe393ab9e8e15042bd5330a267a3c668"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "02-editor",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/02-editor.png",
+        "sha256": "4e47c9636a85839e169ed7098cff0d35d238397149f7c56cae5add52bb0f8588"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/02-editor.png.json",
+        "sha256": "fcfc5966ab941680af4a7304da50ac4d4b941be66da8b8094303bb3bf8548682"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "03-name-focus",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/03-name-focus.png",
+        "sha256": "f66c3df2e3e16916d4309481e628dcfa30cd98a0bab916139c51e1c208aaec8f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/03-name-focus.png.json",
+        "sha256": "3e94e4381590769002313effb9fb7ee8b32ac3213a315f147a58ffa353b9a6aa"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "04-name-selected",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/04-name-selected.png",
+        "sha256": "1611ce8d8196377eb082234408beb88bc7daa3a6b5518da1365617b19dc67f2b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/04-name-selected.png.json",
+        "sha256": "3c334ae7bf8990dc135b5a8a6762859581fe0e446bc7e51b8c79c5384539c002"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "05-name-empty",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/05-name-empty.png",
+        "sha256": "704dccf4f3150120b35808d648252a76b6968f8c79e9f0aea97a6be342acf857"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/05-name-empty.png.json",
+        "sha256": "d681370a838d20926e6b0faeba3202128ea3d80b679a46438671d20876f1e76c"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "06-invalid",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/06-invalid.png",
+        "sha256": "4274acb63f98fc09b178f68f997fb9fe58752b377db95c043293ab4084fce5c5"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/06-invalid.png.json",
+        "sha256": "a4faecc0308534e1f5ff379bf29aea3262314ec021e3df77c4a87ec994110971"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "07-cancel",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/07-cancel.png",
+        "sha256": "f457502e304b13275a62e92dec8c955d65cb2c6730a3fff298ab6f7c0122fbf2"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/07-cancel.png.json",
+        "sha256": "b27bed23a5e856984499556d04b32a8f1e347ea3a506d9c09987019c3f97dce8"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "08-reopen",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/08-reopen.png",
+        "sha256": "4e47c9636a85839e169ed7098cff0d35d238397149f7c56cae5add52bb0f8588"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/08-reopen.png.json",
+        "sha256": "ca58a874615116032cdbb0682b28587c14ed22f56c9a82dbac4bfffb0ad3ea9c"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "09-engrave",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/09-engrave.png",
+        "sha256": "1e121fde1eb59a810517c1c54a158a95441bcd54dc2245382ed54eb72699175b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/09-engrave.png.json",
+        "sha256": "3edc724b2de6e40f538fc468de0f4f881afc4515a447f97b27b53dd21000b215"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "10-disabled-click",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/10-disabled-click.png",
+        "sha256": "1e121fde1eb59a810517c1c54a158a95441bcd54dc2245382ed54eb72699175b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/10-disabled-click.png.json",
+        "sha256": "edaa504543c0f7905d251200ac9ede83ff40599e3e7e43d9b17ec6333681cd3e"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "11-editor-cancel",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/11-editor-cancel.png",
+        "sha256": "bbf44f56b2f272c5c81f553ec5a9a0614af59c135adb573ab9db6cc35f861348"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/11-editor-cancel.png.json",
+        "sha256": "a975ae892d5ebc90ea6349cee5fdbb2a900c54f316d44f3cf7da85a7a6100a78"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "12-file-menu",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/12-file-menu.png",
+        "sha256": "b62815fb744cef16e03ed924b55659ae98da2e4e9acd5cc9379e18faa11fd162"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/12-file-menu.png.json",
+        "sha256": "3b871624cfcfc443c86cc98ad3384eee45a2407dfef5963523038f2b7910c712"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "13-open-dxf",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/13-open-dxf.png",
+        "sha256": "b6baf6e42037e83b300a2fa6b2f6edfa9c463ed0661b661b737a7accbd031e82"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/13-open-dxf.png.json",
+        "sha256": "61f87e2f82d7cce440b2d1a657cd7fd73187e7fbd1b2ddb671b99290570d28be"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "14-filename",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/14-filename.png",
+        "sha256": "f9594e8e4f4eb1d64f45221c02488dad1fdd467be251ab0870172277633307f5"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/14-filename.png.json",
+        "sha256": "be538ad5421c1b50d25a9f91d179ca20a41776996715c2857bfa932804b22b0c"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "16-fresh-open",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/16-fresh-open.png",
+        "sha256": "3abd81c01e368c7de0f5ee27a7225da3f8af7c76599c4d606959d8a201887671"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/16-fresh-open.png.json",
+        "sha256": "83c397cd3814d31ab697bef7c3c03392840088ffaad908dbd8338260294cd6dc"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "17-filename-verified",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/17-filename-verified.png",
+        "sha256": "4c3149da81e72039d66c0ce5c488db3ebb41b689c7056de2505ded202b314f6f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/17-filename-verified.png.json",
+        "sha256": "23128140242c83dfa0411c1400c0aeafdb737620b373ed469038549f0c3c403c"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "18-file-observe",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/18-file-observe.png",
+        "sha256": "fe9bb86dff0d15612aba1dbd12049cd3f54caa34b153f7c388c36fd2e2dd192f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/18-file-observe.png.json",
+        "sha256": "098e5a4bfcc14585976a75dfd4f532c24d7d8351317467fa7d8538d8f5661e1f"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "19-fixture-folder",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/19-fixture-folder.png",
+        "sha256": "eae011947078eea1a9e5e8d9e9a7049a7638d6ff1949cfec3df7d4429dcf5875"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/19-fixture-folder.png.json",
+        "sha256": "90308daf91f39593397b9e33d79a6f8d1c50b4dca628822f2aa6d60e9a696026"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "20-fixture-selected",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/20-fixture-selected.png",
+        "sha256": "5f98af4cd00002f6eda94e89cd2dec12a84fba03aab5037301f2f65ca2c2ba55"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/20-fixture-selected.png.json",
+        "sha256": "acb2b33a6331ba4e6d6ba6c0bef4f96667d18d82a078c589b7e710b34211f254"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "21-imported",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/21-imported.png",
+        "sha256": "128d02d89a4f787b2926aca8b65c4b18856377796b0f9face8be7b0122022469"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/21-imported.png.json",
+        "sha256": "295a0a67c137951ce48bd09208ae9c2407b034c407b359d01aadf8416324a1fb"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "22-maximized",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/22-maximized.png",
+        "sha256": "6b9c9cb8bd5eb4bf7224321848adb24619ded86d4302a0fa773e5f8574b140dd"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/22-maximized.png.json",
+        "sha256": "44fa0ed20f989cb28ac9cbd872359e1d7751b2f22c9a0fb66d9ef690ffe1cbc8"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "24-process-context",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/24-process-context.png",
+        "sha256": "541c13a3336d5df6d512a1cdb56be6255272a60f30edec77448f52cf9af8140f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/24-process-context.png.json",
+        "sha256": "c6ef081673afcd42df6e779035e3db9b4d0eed757522a58b6601345d8ba3a741"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "25-assign-selected",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/25-assign-selected.png",
+        "sha256": "ffb5e61dcb5de0806f687975daf1a4f9fdd690e821f57702f8ddc5d4163bd324"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/25-assign-selected.png.json",
+        "sha256": "696cf9ab30a2dbf290b29eee938efe7d31752a18d0bb7d49e32cb1fef3a49265"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "26-all",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/26-all.png",
+        "sha256": "eaf464a727b26c6505f5aad1c6ca9f24b7d6b2dba8f0787d0ccccca040358e0b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/26-all.png.json",
+        "sha256": "deb76fcac1725e68c4b50d36a2288d48e5763726cbd792258965a4039813edcf"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "27-targets",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/27-targets.png",
+        "sha256": "d2108ce2fe1ab09f72c6090a24745ace7c3b687d00f0a196a20b4d049ad6936f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/27-targets.png.json",
+        "sha256": "c4f8adb87bdc94176568f72d22fe0044bd988bb306f666847c3bd26f90a7c868"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "28-l2-preview",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/28-l2-preview.png",
+        "sha256": "f8f9aee941e6cfe2404d8e10b7585ff8f6584d1b64128479ee17dbcf651ac845"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/28-l2-preview.png.json",
+        "sha256": "4385e644f4eb18896937ddccbce8c36ba0b3acc8ed780865e7112abb366ac7a9"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "29-pending-cancel",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/29-pending-cancel.png",
+        "sha256": "1899a98d642dbb6c2cad0eeb1a6850fd6b295b54cdd6b01b2caf2252e4353fac"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/29-pending-cancel.png.json",
+        "sha256": "51fd899b58e9ddae1cdeb021012e7abf18d2b007541f3556415faf756e3ac135"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "30-process-reopen",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/30-process-reopen.png",
+        "sha256": "57ae0d600a7620a0711360524478aefc006691c8ebfd5a5808284d3ee826fbb0"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/30-process-reopen.png.json",
+        "sha256": "bde27faabfb11e1c4e217da85024af028ff5af4e049d1d6b8be15025b7edd971"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "31-assign-reopen",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/31-assign-reopen.png",
+        "sha256": "ffb5e61dcb5de0806f687975daf1a4f9fdd690e821f57702f8ddc5d4163bd324"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/31-assign-reopen.png.json",
+        "sha256": "a034cb94b589701946493300bf3573f79fee861050d1f845f9649b8dfdb654da"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "32-resume-assign",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/32-resume-assign.png",
+        "sha256": "ffb5e61dcb5de0806f687975daf1a4f9fdd690e821f57702f8ddc5d4163bd324"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/32-resume-assign.png.json",
+        "sha256": "8f1f4a786cba4220133814f1eac0d6cf37a1399af8b119a0a4c5436bd3f7783b"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "33-all",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/33-all.png",
+        "sha256": "eaf464a727b26c6505f5aad1c6ca9f24b7d6b2dba8f0787d0ccccca040358e0b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/33-all.png.json",
+        "sha256": "8e2b11318d8f6c0430220537c318a3284009ad1d4a4dd7fce8ef8f79b2a47463"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "34-targets",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/34-targets.png",
+        "sha256": "d2108ce2fe1ab09f72c6090a24745ace7c3b687d00f0a196a20b4d049ad6936f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/34-targets.png.json",
+        "sha256": "96c8e20c13b8e023d50e4d0e1feb27ac6df5103a872084d265ebf762b7d8cd10"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "35-target-l2",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/35-target-l2.png",
+        "sha256": "f8f9aee941e6cfe2404d8e10b7585ff8f6584d1b64128479ee17dbcf651ac845"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/35-target-l2.png.json",
+        "sha256": "2d0142d3e4efc733c79be5a9f790445dd789cd5269eafabde996c2ee908aa490"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "36-applied-main",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/36-applied-main.png",
+        "sha256": "2d7bb3b33f666b6354ae4fb12080ca73a1c6bd8a7b96bc5da55780df16a92909"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/36-applied-main.png.json",
+        "sha256": "fbe2b81af4427b2ebb99b8477dcbc834448e605ff6e3a7866b2f9c827738a7f3"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "37-process-menu",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/37-process-menu.png",
+        "sha256": "3931d73fec2d6355ee3d232e3092763834c398043c98bcd33586956e09b445d8"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/37-process-menu.png.json",
+        "sha256": "c6c85643ce79db28475edd01728f1a986eaf0942296e667551406f6ef948f4e2"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "38-reopened",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/38-reopened.png",
+        "sha256": "ffb5e61dcb5de0806f687975daf1a4f9fdd690e821f57702f8ddc5d4163bd324"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/38-reopened.png.json",
+        "sha256": "304453278b4897173cf6e47aff9e309bfd69aa890650efa411beae7314b9299e"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "39-all-before-l2",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/39-all-before-l2.png",
+        "sha256": "f668ecaca11cab12b906a2948891ddd6afca842a9595cfd3fbd7ba26fa78bc7b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/39-all-before-l2.png.json",
+        "sha256": "5fbf64a3f1d009b1268bdf8b81d6fc8f19cd489460fe6019af095c3f014ffae7"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "40-targets",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/40-targets.png",
+        "sha256": "d2108ce2fe1ab09f72c6090a24745ace7c3b687d00f0a196a20b4d049ad6936f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/40-targets.png.json",
+        "sha256": "ea32c88a75ea929168f2a5c65cd0ce6fe5da88af4186fa1acb039a3b32f97b20"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "41-no-op",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/41-no-op.png",
+        "sha256": "24887225b51acc574ce0c0dba780925b2e92df47f9d034aea0b3236b9f451b08"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/41-no-op.png.json",
+        "sha256": "a33ac02a9a07a670c8ae2ebef3e6ed91d37f341469fc2e7ad02014aba8d20079"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "42-disabled-click",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/42-disabled-click.png",
+        "sha256": "24887225b51acc574ce0c0dba780925b2e92df47f9d034aea0b3236b9f451b08"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/42-disabled-click.png.json",
+        "sha256": "c518df4fff735e9d220fe363866a24aad76bde6680fe729f997d152e4321c4f0"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    },
+    {
+      "state": "43-final-main",
+      "actual": {
+        "path": "debug_output/qt-layers-desktop-r07/43-final-main.png",
+        "sha256": "d3fdd9cf61372a295d5a95f7af8f36ad34d1aad3c35adf3303e1f0d51c7b90f1"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-layers-desktop-r07/43-final-main.png.json",
+        "sha256": "d0dfdebc9fe7d996be0ae260b2c92ae03823d49862d8a84d72570ce14f47c790"
+      },
+      "visual_inspection": "Opened during this QA run; see retained checkpoint/history and FINDINGS.md"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/qt-layers-desktop-r07/01-main.png.json.action.json",
+      "sha256": "577cbbc60360ea7592a2af33bc76abc28224ab6a3dc7ef21e7ce28bff968b808"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/02-editor.png.json.action.json",
+      "sha256": "a1bcb437ecd5811a8297ef5edfea64c3d733c4c13798b4a602dc1a71cc6a5b80"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/05-name-empty.png.json.action.json",
+      "sha256": "350614eb8ce3a3b135374c6bed25e84890ff1224b76e9c47739d3be289f1cfd5"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/06-invalid.png.json.action.json",
+      "sha256": "3d87e738825259f7de8df83ffec0be0988c8dbae77e62ca165a9c2f94223e47d"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/07-cancel.png.json.action.json",
+      "sha256": "388f2a06306e660ec8eb079daf3cbdee2bf30d8ef3ee8e2879b2263d6e166cf0"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/08-reopen.png.json.action.json",
+      "sha256": "cbfd0551b71e3162124c1e9ee13f4fa933b0183a6871da63d21921f1fee567ff"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/09-engrave.png.json.action.json",
+      "sha256": "cd8e0b090ccaae8053017dfb9b8514fb7043c79c093a39dc31841bf878b59da1"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/10-disabled-click.png.json.action.json",
+      "sha256": "1087c974e2c20654edad3114a72abee2b8961a3406880e9ce2f094a9a32b57b3"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/11-editor-cancel.png.json.action.json",
+      "sha256": "dcaa403f62f81233c3cc853cf7a6ad0e960d1d9d437f86d0a8429894edcdfcf6"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/12-file-menu.png.json.action.json",
+      "sha256": "23dab680149363323bc6dc14616974557f57a3abd34fc8e4f1cc462db44b02d7"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/14-filename.png.json.action.json",
+      "sha256": "7312837346684f32309ec82aeffe9d05de57355ae43be9c97be5067459832d82"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/18-file-observe.png.json.action.json",
+      "sha256": "8c83bcf63b17fa7a7805fe203b1dc4a81a0747a1546c35fcb0dbd0a1121d339c"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/19-fixture-folder.png.json.action.json",
+      "sha256": "8732de46a6d34e0421f23a08e8f6bbb0d87020a29b125836b5f46a058d3d9ea8"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/20-fixture-selected.png.json.action.json",
+      "sha256": "25ce4c3d499c27dfe2635bbda90805ba73b6f0d64b90c4472c54c1681857f486"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/21-imported.png.json.action.json",
+      "sha256": "74324e36a17a92c59dace87054de87ff70ce4cb52e4db9fe872a6933b48bb5c8"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/22-maximized.png.json.action.json",
+      "sha256": "7dade2e06f3d95aeb971c45e8f073c76d13d275616888e87f78864d8ad2efc66"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/24-process-context.png.json.action.json",
+      "sha256": "0e2d3eef9a0e6554233438f826da711c2577c548d886ef06e176a24858ba0c57"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/25-assign-selected.png.json.action.json",
+      "sha256": "d352e5097360f433d86d706ab4a69d3bcd99b996c0e4e203386dec61b79d9490"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/26-all.png.json.action.json",
+      "sha256": "30382f074e94be7c970262640acd9641e5203aa5b14201496532535926332819"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/27-targets.png.json.action.json",
+      "sha256": "42ee68fa78d7dcfd2fcb111349d8766464bacb989652fc7257d8958219b88d4d"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/28-l2-preview.png.json.action.json",
+      "sha256": "6b6e6bc05e9ac519900465c2a055ff42d46ca3e583d22c1cf9e299e9ec114390"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/29-pending-cancel.png.json.action.json",
+      "sha256": "825612fd7bda2bb5ac556703dc86eded711f487a87322037e5475838d6d6b3e6"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/30-process-reopen.png.json.action.json",
+      "sha256": "68eb480cd5f8296fe9ff90e606dee4a993dbd31bf85405c02cbe8c2cb0fd1dba"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/32-resume-assign.png.json.action.json",
+      "sha256": "eebec7385c74bc4ad1b61309b1b68d5b79786292929eb662df7de55b27f6361d"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/33-all.png.json.action.json",
+      "sha256": "39fcf71addc7524a2065099e29edf348194f47a9dc9686d219e82c0d5c74ed41"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/34-targets.png.json.action.json",
+      "sha256": "b61bbbc46270aa416c1e0c46e341d180ed09f7b23f1fd8a1b71b38527c1b2e3d"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/35-target-l2.png.json.action.json",
+      "sha256": "6df7a1e6422120f84cf214bc4727e7533b919cf407b3370d084b43623b8f8104"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/36-applied-main.png.json.action.json",
+      "sha256": "f6a4dd1e822feccf4aa8809e9db4dd0a7155e3ea95692d583b6517db3dfb219e"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/37-process-menu.png.json.action.json",
+      "sha256": "75a1dbcb0704453cf7d65cd6de72b6235527e00f2ab9c7b5ae595543ca8fe653"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/38-reopened.png.json.action.json",
+      "sha256": "f4aa98f4fc310cf0fc3625d47b23af4dec9b253c6375e4f2252a84a5888ca8c4"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/39-all-before-l2.png.json.action.json",
+      "sha256": "bc137a799808e0694ad33de5cae1ea28d78d1e70ab1533a5989df328c64b7ca4"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/40-targets.png.json.action.json",
+      "sha256": "9c3d8414ddaf6b82adf7435820467dcf5dab5e590a48dfbdd7cf8088ba5ff534"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/41-no-op.png.json.action.json",
+      "sha256": "60c39f729ff32c9cdea601ea5d04cb8e14b3de8880cc359bbea767c10d58997e"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r07/42-disabled-click.png.json.action.json",
+      "sha256": "43222c8a92242cbac7cb1607572ad5d4a04283662c6d8031d048d259b0720922"
+    }
+  ],
+  "fixture": {
+    "path": "debug_output/qt-layers-desktop-r01/triangle-host-readable.dxf",
+    "sha256": "2a0395ee3fd154ad2a8bf9761baafcd981be7053dae5cf9dfbf9238cf9acefaa"
+  },
+  "source": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "e5e5e3abddac52076a5373cb82f70221b3cd40ff16e5408aad4770b82a6d051f"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "481aeed9fcca2502f8f7b591477da1ecbe26256f549b306aa2e2de1e7c3bb08a"
+    }
+  ],
+  "counts": {
+    "actual_pngs": 41,
+    "guarded_receipts": 34,
+    "missing_after_png_numbers": [
+      15,
+      23
+    ],
+    "counts_are_not_scenarios": true
+  },
+  "final_observed_at": "2026-11-11T17:06:00.607988+07:00",
+  "final_state": "Dirty QA triangle; one checked part/demand1; contourL2; zero selected; viewL1; Craft1; zero results; stopped/no preview/no modal/job. Left running. No input after43.",
+  "native_screenshot_timeout": "NOT_FIXED",
+  "visual_acceptance": "Separate normalized comparison; desktop is not a1366x768client proof",
+  "review_documents": [
+    {
+      "path": "docs/reviews/qt-layers-desktop-r07/REVIEW.html",
+      "sha256": "12e5b6ec0fc55f44df9e295d5cc05f46ff6b0cf11d5286922235cb61b01224dc"
+    },
+    {
+      "path": "docs/reviews/qt-layers-desktop-r07/FINDINGS.md",
+      "sha256": "1320241fc950dc1048b24623c692311e97f7807c527e7764f1aea12fc264344a"
+    }
+  ],
+  "inspection_recorded_at": "2026-11-11T11:18:01.945150+00:00"
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-09",
+  "actor": "user",
+  "quote": "ok,duyệt UI R02 cơ bản nhưng R02 chưa cover hết toàn bộ UI đúng chứ ,tôi thấy còn rất nhiều function tiếp sau chưa có ?",
+  "interpretation": "Basic visual subset of previously reviewed R02; conservative exclusion of exact-source-missing empty and proposed errors; no function approval.",
+  "decisions": [
+    {
+      "decision": {
+        "actor": "user",
+        "date": "2026-11-09",
+        "quote": "ok,duyệt UI R02 cơ bản nhưng R02 chưa cover hết toàn bộ UI đúng chứ ,tôi thấy còn rất nhiều function tiếp sau chưa có ?",
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B01-R02-UI1",
+        "layout": true,
+        "function_map": false,
+        "function_ids": [],
+        "scope": "Basic visual layout only for states loaded, selected, add-menu; excludes empty, every function contract and all destination screens not included in these variants.",
+        "review_origin": "TK-MAIN-001-B01-R02-P1",
+        "approved_variant_ids": [
+          "main-loaded",
+          "main-selected",
+          "main-add-menu"
+        ],
+        "pending_layout_states": [
+          "empty"
+        ]
+      },
+      "manifest": "docs/drafts/tubekit/B01/review/MAIN-R02-UI1/REVIEW_SNAPSHOT.json",
+      "result": {
+        "status": "FROZEN",
+        "baseline_id": "TK-MAIN-001-B01-R02-UI1",
+        "directory": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\approved\\TK-MAIN-001\\B01-R02-UI1",
+        "registry": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\APPROVALS.md"
+      }
+    },
+    {
+      "decision": {
+        "actor": "user",
+        "date": "2026-11-09",
+        "quote": "ok,duyệt UI R02 cơ bản nhưng R02 chưa cover hết toàn bộ UI đúng chứ ,tôi thấy còn rất nhiều function tiếp sau chưa có ?",
+        "screen_id": "TK-PART-001",
+        "baseline_id": "TK-PART-001-B01-R02-UI1",
+        "layout": true,
+        "function_map": false,
+        "function_ids": [],
+        "scope": "Basic visual layout only for states chooser, diameter, parameters; excludes diameter-error, parameter-error, every function contract and all destination screens not included in these variants.",
+        "review_origin": "TK-PART-001-B01-R02-P1",
+        "approved_variant_ids": [
+          "part-chooser",
+          "part-diameter",
+          "part-parameters"
+        ],
+        "pending_layout_states": [
+          "diameter-error",
+          "parameter-error"
+        ]
+      },
+      "manifest": "docs/drafts/tubekit/B01/review/PART-R02-UI1/REVIEW_SNAPSHOT.json",
+      "result": {
+        "status": "FROZEN",
+        "baseline_id": "TK-PART-001-B01-R02-UI1",
+        "directory": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\approved\\TK-PART-001\\B01-R02-UI1",
+        "registry": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\APPROVALS.md"
+      }
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "errors": [],
+    "checked": [
+      {
+        "screen": "TK-MAIN-001",
+        "baseline": "TK-MAIN-001-B01-R02-UI1",
+        "artifacts": 51
+      },
+      {
+        "screen": "TK-PART-001",
+        "baseline": "TK-PART-001-B01-R02-UI1",
+        "artifacts": 51
+      }
+    ]
+  }
+}

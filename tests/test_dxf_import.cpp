@@ -6,6 +6,26 @@
 
 using namespace ltc;
 
+TEST(DxfSourceMapping, MixedSegmentKeysRejectBeforePurposeGrouping) {
+    class Reader : public IDxfReader {
+    public:
+      DxfImportResult import(const std::filesystem::path &) override {
+        DxfImportResult r; r.success=true;
+        for(int i=0;i<3;++i) {
+          DxfEntity e; e.layer=i==1?"MARK":"CUT";
+          const std::vector<Vec2> points{{0,0},{10,0},{5,8},{0,0}};
+          e.points={points[i],points[i+1]}; r.entities.push_back(e);
+        }
+        r.layerMap={{"CUT",DxfLayerPurpose::Cut},{"MARK",DxfLayerPurpose::Mark}};
+        return r;
+      }
+      DxfLayerPurpose classifyLayer(const std::string &) override {return DxfLayerPurpose::Unknown;}
+    } reader;
+    auto result=DxfImportStage{}.execute("unused.dxf",reader);
+    EXPECT_FALSE(result.success);
+    EXPECT_NE(result.errorMessage.find("MixedSegmentMappingUnsupported"),std::string::npos);
+}
+
 class DxfImportTest : public ::testing::Test {
 protected:
     std::filesystem::path testDir;

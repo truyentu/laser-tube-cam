@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "format": "inspire-1",
+  "screen_id": "TK-FILES-006",
+  "baseline_id": "TK-FILES-006-B06-R02-P1",
+  "name": "B06 Files / Export · R02 actual-app study",
+  "date": "2026-11-10",
+  "approval": {
+    "layout": "APPROVED",
+    "function_map": "APPROVED",
+    "decision": "ok,approved,chuyển sang next task là gì",
+    "scope": "B06 FILES-R02-P1 as presented: all16 English states and5 target function contracts TK-E01…TK-E05. Preserve SPEC limitations and declared adaptations: proposed New/Open/Save dirty Save/Discard/Cancel, tab-only .review.json deep-copy snapshot, independent current/checked selection, explicit filename/unchecked/empty/stale validation and read-only .ltcp review summary. Native current/all EPF file paths/hashes/logs observed; proprietary payload/membership/round-trip and EEDF generation/reimport remain OPEN. Native project dirty workflow not established. No LTCP serializer/parser/disk output, Qt/CAM implementation, CAD/Craft geometry, solver/hardware acceptance or B01 function approval.",
+    "actor": "user",
+    "destination_screen_layouts_approved": false,
+    "inherited_function_ids": []
+  },
+  "implementation_verified": false,
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "TK-E01",
+      "title": "New/Open dirty boundary",
+      "trigger": "Files → New or Open",
+      "input": "Unsaved local demand/results/order",
+      "condition": "Stopped",
+      "result": "Offer Save snapshot / Discard / Cancel; New creates empty tab state; Open offers fixture/retained snapshot",
+      "cancel": "Cancel either dirty or save dialog preserves document and clears pending destination",
+      "data_effect": "Page-local document only; no native project parser",
+      "evidence": "PROPOSED dirty transition; native project New/Open/Save not located on inspected surfaces. No absence/parity claim.",
+      "source": "02-file-ribbon.png context ONLY;46-final-ready.png;ADR-003"
+    },
+    {
+      "id": "TK-E02",
+      "title": "Retain/open review snapshot",
+      "trigger": "Files → Save; Retain snapshot; Open retained",
+      "input": "Filename *.review.json, no path",
+      "condition": "Valid demo name",
+      "result": "Retain demand/stock/order snapshot in same tab; clear dirty indicator; Open restores it",
+      "cancel": "Invalid filename keeps dialog; Cancel preserves state; reload loses snapshot",
+      "data_effect": "Deep copy of demand/results/stock/order/config/stale/current; clears transient checks/selection/playback on Open; excludes Craft/CAD/file bytes. Reload loses snapshot.",
+      "evidence": "PROPOSED tab-only deep copy; no native project Save or .review.json format claim.",
+      "source": "42-all-package-save-as.png context ONLY is export;ADR-003"
+    },
+    {
+      "id": "TK-E03",
+      "title": "Export current/checked/all results",
+      "trigger": "Export → choose scope/name → Build review preview",
+      "input": "*.ltcp name; current, checked or all result IDs",
+      "condition": "Stopped; fresh; at least one chosen nonempty result",
+      "result": "Show scope/count/placement repeats/order summary for selected result set",
+      "cancel": "Empty/no checked result/stale/invalid extension stays open, no commit; Cancel preserves document",
+      "data_effect": "Read-only review summary; no LTCP serialization or disk write",
+      "evidence": "OBSERVED current/selected/all menus, current EPF write, checked task-package Save As/Cancel and all task-package write; payload membership OPEN. Unified target scope/.ltcp/explicit unchecked error PROPOSED.",
+      "source": "09-result-export-scopes.png;18–20 current save;32-no-checked-export.png;34-current-vs-checked.png;36–44 package scopes;PDF73-75;ADR-002/003"
+    },
+    {
+      "id": "TK-E04",
+      "title": "Review export boundary and format meaning",
+      "trigger": "Inspect export preview; Done/Cancel",
+      "input": "Human-readable preview summary",
+      "condition": "Valid scoped result set",
+      "result": "Display requested .ltcp intent, exact scoped result counts/repeats/stock/spacing/tail/span/remnant/order; distinguish source .epf/.eedf",
+      "cancel": "Done/Cancel closes preview; no file or document mutation",
+      "data_effect": "No motion toolpaths/layers/normals output; downstream validation remains OPEN",
+      "evidence": "MANUAL formats; OBSERVED EPF files/log/hash only. Payload and round-trip OPEN; target summary PROPOSED.",
+      "source": "20-keyboard-save-result.png;44-all-package-saved.png;OBSERVATIONS.json;PDF73-75"
+    },
+    {
+      "id": "TK-E05",
+      "title": "Dialog Apply/Cancel and filename validation",
+      "trigger": "Confirm, Cancel, close, Escape",
+      "input": "Current staged form and pending New/Open intent",
+      "condition": "Dialog open",
+      "result": "Only explicit confirmation changes local demo state",
+      "cancel": "Cancel/close/Escape discards staging; failed validation keeps form and prior results; cancel save clears pending action",
+      "data_effect": "No incidental data commit, no external messages or machine operation",
+      "evidence": "OBSERVED native Save As/Select folder Cancel and dropdown Escape; target filename/errors/staging proposed. Physical Escape in HTML remains untested.",
+      "source": "07-task-cancel.png;28-folder-dropdown-closed.png;29-parts-export-cancel.png;39-selected-package-cancel.png"
+    }
+  ],
+  "approved_function_ids": [
+    "TK-E01",
+    "TK-E02",
+    "TK-E03",
+    "TK-E04",
+    "TK-E05"
+  ],
+  "unreviewed_function_ids": [],
+  "sources": [
+    {
+      "id": "TK-MANUAL",
+      "path": "raytools/TubeKit.pdf",
+      "revision": "UNKNOWN edition/build match",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "TK-LIVE-B06-R02",
+      "path": "ui-reference/tubekit/B06-R02-source/OBSERVATIONS.json",
+      "revision": "Actual Files/Export study2026-11-10",
+      "sha256": "9F01E7E0E04E7FD2775C8DA744C5C58BC9A6421D520AA3FA1B49EA52FD0FD657"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "1BC09BF8CCBC5DA68DD056D21ACAB5A7729FA1D36451E6AC4D32B18AA21C1BEC"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "9A1C78D90690B4A18242356A283FB494A317944EF21BAE87DC8BF43BFAD81AA9"
+    },
+    {
+      "path": "flow.js",
+      "sha256": "4D7CF1BC93C383726CBCDB07FECFB024A2D3BD72AD12391461F86FCC45D64761"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "A6CE241DC100F1BCBA1B9870097B08C62A73A89CF020E99CBA2E5ED54CE86A6E"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-073.png",
+      "sha256": "648D2BDBBDC3B4F294EA23189606F2702FFD26A7813F4C522F5FED6FBA6A8E8F"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-073.png.json",
+      "sha256": "FAACB6D7C4CF34840227F3AE40B8108DC8664C5DCC8100533E35FF2CA59F9267"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-073.txt",
+      "sha256": "09C1615A1EF496E407E4B1F4F42CB63B767C156ABC5E94E7BC4814FF518D7FF3"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-074.png",
+      "sha256": "A762DEE16896FE2C27D2D01B5FA8C705055A14BC6905A7E65E220BBC8C5499AB"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-074.png.json",
+      "sha256": "B84DF78C1674133879DCA86E9C7DDA25B4B4A7731DEF6D0515F52E9F31DDFF58"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-074.txt",
+      "sha256": "5928D8E7B8CF23123593B5E377666CBC3666942F6D45105FF56E4083D2BF3137"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-075.png",
+      "sha256": "74E55B984B99406923DF06DE59545707E2341F0D991F0C97AFB811632502DAD2"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-075.png.json",
+      "sha256": "CB13FEFBDFDC7D81BD865464A494ED52D6941AEBC39B687F357238080DA46C5D"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-075.txt",
+      "sha256": "580A70B275311C9D1DE9FD60E3466CE33E8CF0BD5795DAB06AC9FC1472D6ED43"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "497687EA84589BACF7CEA8A72CC9E50F4EE252346329154459B21518E39D5E56"
+    },
+    {
+      "path": "qa/dirty-cancel-clears-pending.png",
+      "sha256": "A69098558FE9DCB7507E75174244092149D5C2571A0F44FCD21389C53935D371"
+    },
+    {
+      "path": "qa/dirty-cancel-clears-pending.png.json",
+      "sha256": "2E5BF792F17A453BA4C7E73FE795F83AA029F965E8DD53D265A4CB4ADDF840BF"
+    },
+    {
+      "path": "qa/dirty-discard-fixture.png",
+      "sha256": "8C2D670B22EB3B6EBBCBEFF2706037A419D3F56B8ED8881B9DA4851EFD3B90B0"
+    },
+    {
+      "path": "qa/dirty-discard-fixture.png.json",
+      "sha256": "62DD7AAA178C45508578910D8A691C2B2B8D272F26C65E0A36B088EF5AFA448C"
+    },
+    {
+      "path": "qa/empty-and-no-current.png",
+      "sha256": "136D149C7D1F45F9BDE4E01FA201C7AD28135D63D434832E8B33D4AE06357B62"
+    },
+    {
+      "path": "qa/empty-and-no-current.png.json",
+      "sha256": "DA8918F10FD530892BE5FAE84C64621A30F8B830D03C09E7B7763236DE31628C"
+    },
+    {
+      "path": "qa/invalid-and-unchecked.png",
+      "sha256": "8891A9A097CA83B859E3C747A31D2710184AFF1CEBFA1241BA8E34AC3F79BF94"
+    },
+    {
+      "path": "qa/invalid-and-unchecked.png.json",
+      "sha256": "E79DF0361DC45CE13B34DE8755917DDD69046245A54B5690D88BBBCDABA1554E"
+    },
+    {
+      "path": "qa/open-cancel-does-not-restore.png",
+      "sha256": "8881DD953412653745CF90E049076669D3D8D93A93A5125EC73BD402492F994A"
+    },
+    {
+      "path": "qa/open-cancel-does-not-restore.png.json",
+      "sha256": "F65EF2C4081D9DF94F662258D6F219F860D6009274F77C292957E029F4E0EFE6"
+    },
+    {
+      "path": "qa/save-new-open-retained.png",
+      "sha256": "1E138A034CDE533707BA0113AEDE31E32537D4928433B1AD8193353A95711A7D"
+    },
+    {
+      "path": "qa/save-new-open-retained.png.json",
+      "sha256": "693217833FF53B7F6C988B9191BAF37567A4A14CDC8E1BF2A682B3389A4F5115"
+    },
+    {
+      "path": "qa/scope-read-only.png",
+      "sha256": "5611E852953D02962573B4EA597F12C1172A21D234D6490657004D8F876EB829"
+    },
+    {
+      "path": "qa/scope-read-only.png.json",
+      "sha256": "2944F16D7791732B4D06F00781A605FDA6B92D696AC79F935A86943E8E7181FF"
+    },
+    {
+      "path": "qa/selected-regression.png",
+      "sha256": "39085E955996F429E7B3E7567C5A250DF43F4B3CFABAB844E6D7F772778014FE"
+    },
+    {
+      "path": "qa/selected-regression.png.json",
+      "sha256": "9FFC00AF6BE476D7FBF365B09C02E6CA3EF45F810268B3006A629FC4A1232A98"
+    },
+    {
+      "path": "qa/snapshot-keeps-stale.png",
+      "sha256": "61F15894581044913772E2CA5DD5FF6FA15E198E88E51754DAC6F129191C16B4"
+    },
+    {
+      "path": "qa/snapshot-keeps-stale.png.json",
+      "sha256": "953A05F81F45B197D21E38422EF6F4C78317C950816F3C6E0F7AEF6EC87D25E3"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "1A286B720AB5DD3D8DAE61B972606F87BF4AE670FB53BEC591A615E3CBFFCF18"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "1B43FD46D19E03E60072678CD2834126203E3145035D611E1D65FB060F7EFB3D"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens/dirty-save.png",
+      "sha256": "1BAF155C163D33AF26A8AE702AF7389623E90DD3B8E355560D982C1E79254F62"
+    },
+    {
+      "path": "screens/dirty-save.png.json",
+      "sha256": "C3D567782227D8A4F07C58FAA5C5924FCA2D0D9EF0A75D921F9C6BD412E01FF2"
+    },
+    {
+      "path": "screens/dirty.png",
+      "sha256": "A7326B997BEBBD1C2402C2422921CE91C5E62C8214562780FD466E38740AAF27"
+    },
+    {
+      "path": "screens/dirty.png.json",
+      "sha256": "C43906B5D8AA70B0E2BA4E50E7DF51F9838A00927CF3A5C7CE3A3FA6D20D9AAB"
+    },
+    {
+      "path": "screens/export-all.png",
+      "sha256": "C9EC86D4ADEBECA82B33C473B41049A12BF834DB0B9299ED01CE89AA690A1933"
+    },
+    {
+      "path": "screens/export-all.png.json",
+      "sha256": "CB1761850FD66DFB66385ED5AF7E20686ACA1D549B996F6186A3081214A104E0"
+    },
+    {
+      "path": "screens/export-current.png",
+      "sha256": "5BFAFC5EE52E9D7666FB59638BF48573B0BEA7CBB828C1DC8B1A18BE52E4CE6A"
+    },
+    {
+      "path": "screens/export-current.png.json",
+      "sha256": "60C0476AAF01B500D68DA2D32DD801F9ED50252B959121685D71D75A4D28D99D"
+    },
+    {
+      "path": "screens/export-empty.png",
+      "sha256": "0124CAE3E534E634400DE63571247CFB73174117D7761C7374FDAC58DC892EEF"
+    },
+    {
+      "path": "screens/export-empty.png.json",
+      "sha256": "B8984A236E2A55F629A8DF22F1D28FBFCED0FD54326E2101D2D2D7FB0154AABE"
+    },
+    {
+      "path": "screens/export-invalid.png",
+      "sha256": "1D8FE3B57C9BFB351F69ED245D2CF57D34BB0618B0291FE8709B67445FA647DF"
+    },
+    {
+      "path": "screens/export-invalid.png.json",
+      "sha256": "A392BB9DD95FB70080F91D0846ADE8B1268832151A2A1AAAD0F1072CF853FFC8"
+    },
+    {
+      "path": "screens/export-preview.png",
+      "sha256": "7F3748B603CCF3D8696DB26137643485AE8C0C8B96E15BBA34BB562B8B03C0DD"
+    },
+    {
+      "path": "screens/export-preview.png.json",
+      "sha256": "B3E407376FEB96FE6E4650DF71E8BFFE4D060A2D34543F7C3DCA6ACABB38F1D2"
+    },
+    {
+      "path": "screens/export-selected.png",
+      "sha256": "163662DC112AA844F98D0E42692AD09D65E323D5069477983D11BA9A9B6D2137"
+    },
+    {
+      "path": "screens/export-selected.png.json",
+      "sha256": "14824E15A80F4DE9E74EB9FE9FA07F711B96F4700B83F7FEE3A3226A9722B6B7"
+    },
+    {
+      "path": "screens/export-stale.png",
+      "sha256": "DA412CF653C10F32FD39C39375B6546F01E901DE6F040A488E42BA153B1B5432"
+    },
+    {
+      "path": "screens/export-stale.png.json",
+      "sha256": "3747C3E0BF50514BF0B5C6BD7316EC51302A575B3EFF70708B9622FA88EED375"
+    },
+    {
+      "path": "screens/export-unchecked.png",
+      "sha256": "75AFD43611C574AF0F34889F329FB2169568FC5B6770936CD1B3B0E6ED0D4B25"
+    },
+    {
+      "path": "screens/export-unchecked.png.json",
+      "sha256": "1379CCF48A2D6D427FDCC6B8732574B2025990845F6C9F85893C3D9EE4BBB359"
+    },
+    {
+      "path": "screens/files-menu.png",
+      "sha256": "844FAB2A7F7AED3E4C6F8654AFAEFBEAD9F80A77CBBB3BEDF791ACB9C375F11E"
+    },
+    {
+      "path": "screens/files-menu.png.json",
+      "sha256": "29B58C0F93913DAF98D0AE1DC681CF1E9529562DD4DC9C185FF7B89D4C2DCF8B"
+    },
+    {
+      "path": "screens/new-empty.png",
+      "sha256": "7F6C70CCCD981C685DBC0BE5F9A4714CF05A7AAECE914B8739E573EF8E0E071E"
+    },
+    {
+      "path": "screens/new-empty.png.json",
+      "sha256": "DB1F80B8CEA4EBF4EBCC0F509017B73DF645482EEB0B42DE2D1DBB4BA4106517"
+    },
+    {
+      "path": "screens/open-retained.png",
+      "sha256": "5B9D8E9277EACEFCA5057D55D24C5F6333E81268F16F9FF3691FC08CF58DAC42"
+    },
+    {
+      "path": "screens/open-retained.png.json",
+      "sha256": "600E695AB8246778101137FE6D581A1A3A0C3B3851398D76DB29A50AE7E93CB6"
+    },
+    {
+      "path": "screens/open.png",
+      "sha256": "7FC4AF5AD2ED47049BBDC726DB9692B0F4920740BD740FAA9275323702A5964B"
+    },
+    {
+      "path": "screens/open.png.json",
+      "sha256": "7867339618828649CDD2ACE6F947923A706BF7381960A899BACD7CC13C343095"
+    },
+    {
+      "path": "screens/save-invalid.png",
+      "sha256": "D2B725311A1E7916C3C951B252E9A821633BE5E542C63CCD84DF168BD2971969"
+    },
+    {
+      "path": "screens/save-invalid.png.json",
+      "sha256": "43BAD8BA0D86684C240A7CCB4E2837FE64478A97C7674DA110D2BEA4B3B5EA60"
+    },
+    {
+      "path": "screens/save.png",
+      "sha256": "954F900DA5071F6982B0F205E1DE3674EC3ED2D23A0AE40A629AC3A2B3500C2D"
+    },
+    {
+      "path": "screens/save.png.json",
+      "sha256": "8D2C582EF13F9F051EF98C17B81272FAD1E5342E2D827A6322F17DBE8BAFEE22"
+    },
+    {
+      "path": "source/01-ready.png",
+      "sha256": "85CFF6B62076BEBFC32A76BC19F292BEDD5D29E29BD423E0705D5E6937C582DF"
+    },
+    {
+      "path": "source/01-ready.png.json",
+      "sha256": "9102DA859A5D6491831C9904EED53263E68F41128D5514F460C3EF048795715C"
+    },
+    {
+      "path": "source/01-ready.png.json.action.json",
+      "sha256": "0122B65A8D92D4F50CEF3FD4CDA97C0DB809FF162227FF666BB504E767C2E413"
+    },
+    {
+      "path": "source/02-file-ribbon.png",
+      "sha256": "84B81C9FCC8F5776E8F5D2B1EDB5DBDFBF3586B5A450942F466C12E894E26DB6"
+    },
+    {
+      "path": "source/02-file-ribbon.png.json",
+      "sha256": "867E71DB8450527E0C345343E1FCD7F38B4C7F68C5ADBABDF9FCB96D70B5CDAA"
+    },
+    {
+      "path": "source/02-file-ribbon.png.json.action.json",
+      "sha256": "FFDC666FAFCE13104C49ECFFE09464D7DB3FE431AACDBA9763DC6F80961A166D"
+    },
+    {
+      "path": "source/03-export-menu.png",
+      "sha256": "8BCADD948F4228001F1C9FBB54434B2AE1FA03916C06E6377D1183ECFCE7A930"
+    },
+    {
+      "path": "source/03-export-menu.png.json",
+      "sha256": "0134E0DAAD02A7146521A5D94F4D080BCB587A9383D7745AF29A787F67C69E9F"
+    },
+    {
+      "path": "source/03-export-menu.png.json.action.json",
+      "sha256": "AD7397A59EA5D268366F955BA5B96EFE28F81CFF4BF732EFC534FBBA863E766A"
+    },
+    {
+      "path": "source/04-task-save-as.png",
+      "sha256": "A5BCA02C99E15326CD5916F452E1BE16FD5BB52854BAFA2428B3069140E30EDE"
+    },
+    {
+      "path": "source/04-task-save-as.png.json",
+      "sha256": "E5275D53D863CE2AD09F3AAF4608D023A4A9C2A953EDADD8300990E6477A18CB"
+    },
+    {
+      "path": "source/04-task-save-as.png.json.action.json",
+      "sha256": "4BC1EB5F4CF475729594803A8B9A408F159272946A8B0EFAA0A36C98763ED406"
+    },
+    {
+      "path": "source/05-task-types.png",
+      "sha256": "75B8C548A22AB56EE233F8A61DEA89CE9903D20742D4D1BA56D4B6F7B10922E5"
+    },
+    {
+      "path": "source/05-task-types.png.json",
+      "sha256": "006653D59F1CC0D668D28927F1DC9F41E5AC571FE4CC0ECAEE842C226AEC76A1"
+    },
+    {
+      "path": "source/05-task-types.png.json.action.json",
+      "sha256": "DC8EE04DD6CBDCBEF0AB5859039404931526AD7B5299DABCB0930D1888E499C0"
+    },
+    {
+      "path": "source/06-task-types-closed.png",
+      "sha256": "BECE735C8DAD6C2BF2981D7C3C49707050FDD62A1E54A96B6BEF59A549D06EBA"
+    },
+    {
+      "path": "source/06-task-types-closed.png.json",
+      "sha256": "43F39C0E15B10C52F46E8D0EE09470D802478D9BB87BF34456467222385D345F"
+    },
+    {
+      "path": "source/06-task-types-closed.png.json.action.json",
+      "sha256": "2CEC4E985B18169F44EFA5DA80C33AFF4BBE94A72666A0C8A84697B2986B14FD"
+    },
+    {
+      "path": "source/07-task-cancel.png",
+      "sha256": "DAB8BB595F516417757CD73A0CE13313085E976C44A508B3987B642E8FAB10B0"
+    },
+    {
+      "path": "source/07-task-cancel.png.json",
+      "sha256": "1A9A78299EE239809911F058326A5BAD814448CF0EAA219E7E41728B67004768"
+    },
+    {
+      "path": "source/07-task-cancel.png.json.action.json",
+      "sha256": "67E01FDF3B637502796B6ABD59A1A7BEF9E91C38613A8429CD51E514DB1ABFFB"
+    },
+    {
+      "path": "source/08-result-menu.png",
+      "sha256": "4F0012761433D26904CA51A473FEFB00B46423904A0DD1950623DFF1E1A12F87"
+    },
+    {
+      "path": "source/08-result-menu.png.json",
+      "sha256": "08B0003EC0929A5B07FBAD2D25ADECF501187EB9F8ED8644C221059A7E66742B"
+    },
+    {
+      "path": "source/08-result-menu.png.json.action.json",
+      "sha256": "1520B1FA10BBFBF58C594534915FE2ADB72C470FD52C84646148F7A596E7CA4B"
+    },
+    {
+      "path": "source/09-result-export-scopes.png",
+      "sha256": "255EDAEF77ECA79A2567743CFDD1B333B3112C8DD7CDED896368DB75240E5AD3"
+    },
+    {
+      "path": "source/09-result-export-scopes.png.json",
+      "sha256": "C3AB60B126C40B61C5FBF8F46FD77A26C615DB3E54276614E1A4FF5A49C9CE15"
+    },
+    {
+      "path": "source/09-result-export-scopes.png.json.action.json",
+      "sha256": "4238717D0B189E1591FB081F92AB4A438BBCEB6898B9BC139DC608DDC10E9937"
+    },
+    {
+      "path": "source/10-current-result-save.png",
+      "sha256": "0B1B046EEB9354734BAFAFDC8179A4D24A219EB0B41FB9F9E48400276B6279E9"
+    },
+    {
+      "path": "source/10-current-result-save.png.json",
+      "sha256": "5214FB6780B88760E5A04F72F7064AF8E43792516EDB9C7B595B13CF98FBA2AA"
+    },
+    {
+      "path": "source/11-current-save-pinned.png",
+      "sha256": "0B1B046EEB9354734BAFAFDC8179A4D24A219EB0B41FB9F9E48400276B6279E9"
+    },
+    {
+      "path": "source/11-current-save-pinned.png.json",
+      "sha256": "03535AEE4E465925873D30AFF917D9E7EA62201D0457ECE3130DB9A52BDD4B81"
+    },
+    {
+      "path": "source/12-save-as-edit-observed.png",
+      "sha256": "0B1B046EEB9354734BAFAFDC8179A4D24A219EB0B41FB9F9E48400276B6279E9"
+    },
+    {
+      "path": "source/12-save-as-edit-observed.png.json",
+      "sha256": "68E7CC80A268A0AAF9C3218C0A3795F0B5C749D062FBFB8A65BDDDA4FBB4FE9E"
+    },
+    {
+      "path": "source/12-save-as-edit-observed.png.json.action.json",
+      "sha256": "BA3989E808327FEB2209853E24874E92184D1095170C2A54586BC4115DBBEAE4"
+    },
+    {
+      "path": "source/13-current-output-name.png",
+      "sha256": "9C5B06D09E170F8AA2AAFA89092929B9DD7E53AED323B57BD8D06530B9CC6D10"
+    },
+    {
+      "path": "source/13-current-output-name.png.json",
+      "sha256": "F2F59FB9F8D0295CA583EA299654129A7EDF98E2CC54B837E410D28FB82BF6A2"
+    },
+    {
+      "path": "source/13-current-output-name.png.json.action.json",
+      "sha256": "CA986A5114C3A2B765C2649B1AF945F7F2117FF5214DE6E2526B9B648CC8F31A"
+    },
+    {
+      "path": "source/14-current-file-saved.png",
+      "sha256": "059B032D25A15653CE7BAC19557FD9497D3420E849B2C50F770F23B3832B14F7"
+    },
+    {
+      "path": "source/14-current-file-saved.png.json",
+      "sha256": "497B66C0B9B20BD4F6A05C5BFFD6EDA478EFAC931225686AFF90C65BB8DD1082"
+    },
+    {
+      "path": "source/15-main-after-path-diagnostic.png",
+      "sha256": "319E00C1F16FFDE46AC51881CB9F7CA69174520128EF3FD0587B4BEDA6EFC0E9"
+    },
+    {
+      "path": "source/15-main-after-path-diagnostic.png.json",
+      "sha256": "442B3671FD7D99B82BFA77F9440B955554EDD62F625631DF73DEB8762AB53E2E"
+    },
+    {
+      "path": "source/15-main-after-path-diagnostic.png.json.action.json",
+      "sha256": "8AFE1D459A98A046C844BCBD6F5F8C0C72EEAB03E22301622363ECB149323A94"
+    },
+    {
+      "path": "source/16-result-menu-retry.png",
+      "sha256": "0E28643ED41975F4AE6D5CA7B5EB39881A1BF5FDA46C3610C6C4EAD9B50B2F83"
+    },
+    {
+      "path": "source/16-result-menu-retry.png.json",
+      "sha256": "6F5E793E44ACCDDE839063AEC7B048A2B740C8930161590C5BC6FC757A277EAC"
+    },
+    {
+      "path": "source/16-result-menu-retry.png.json.action.json",
+      "sha256": "B91EE06E670D0D111B78B17BFE287D16B5B5B5879452F2818EE828794AB2A627"
+    },
+    {
+      "path": "source/17-scopes-retry.png",
+      "sha256": "3D341D574ECE85EF0CD5EF40D2ACC08BBD55676FD148BE53430468BD614C0E23"
+    },
+    {
+      "path": "source/17-scopes-retry.png.json",
+      "sha256": "13185E464436CCEC42C3C97C0F8AFF4596FA0EBD8CEE8470823ECF8CAD60F9D8"
+    },
+    {
+      "path": "source/17-scopes-retry.png.json.action.json",
+      "sha256": "2E1E4E3A6A70910B7BCD9B284749B86A81ECE0B80623BF7FB37BE9749D7945E8"
+    },
+    {
+      "path": "source/18-current-focus-before-typing.png",
+      "sha256": "9BA32D4CC194A858086AAD386FF841A749D8B570778C1003784FAFF281D06DFF"
+    },
+    {
+      "path": "source/18-current-focus-before-typing.png.json",
+      "sha256": "E739DE2DE68081214EF4F3C71FF0CF38F872078D6204E48A0A15CCB639C9470F"
+    },
+    {
+      "path": "source/18-current-focus-before-typing.png.json.action.json",
+      "sha256": "CB1D23269D0B96C86F32800A35C27845151CCCD50A1C389C74A00673F3F3C1C4"
+    },
+    {
+      "path": "source/19-keyboard-output-name.png",
+      "sha256": "769D0AB6425537CD27FF535ECC4F9F705BC02F80B4CC7301F097602F9004362E"
+    },
+    {
+      "path": "source/19-keyboard-output-name.png.json",
+      "sha256": "F78DCF8B8A5A69722DCF30B081C86E99644587FF865781261C348631B41D026D"
+    },
+    {
+      "path": "source/19-keyboard-output-name.png.json.action.json",
+      "sha256": "F410251F0ABD260697D4D037C2E54D6471271A701483B34A422F8BC7D6ABE384"
+    },
+    {
+      "path": "source/20-keyboard-save-result.png",
+      "sha256": "621FEF24AD92C957712503C5EB7D870D8B1BB461CA375BF2900B2DA38214DC34"
+    },
+    {
+      "path": "source/20-keyboard-save-result.png.json",
+      "sha256": "014FE31C95806C01B5923C620CD9DB41E1606BD3EEAEE6FD9DDC29D9BC354439"
+    },
+    {
+      "path": "source/20-keyboard-save-result.png.json.action.json",
+      "sha256": "A698E7731269B1871493B4C07FADF6253F0EC228C65C2CF5155D2D3B4944C4B7"
+    },
+    {
+      "path": "source/21-part-menu.png",
+      "sha256": "43887098808E10C822BCB93A67759892FE8039F4334C023D5F8F978F7DC10F39"
+    },
+    {
+      "path": "source/21-part-menu.png.json",
+      "sha256": "2321BEF4906C75A9D8779AA338C82128E9D31C6197DDE3E5E0B77ACD60F4DED8"
+    },
+    {
+      "path": "source/21-part-menu.png.json.action.json",
+      "sha256": "3E8E9AD2DA50FBE87F5678574A9D0951170ABDE79481E02D879743E44A0D0FC0"
+    },
+    {
+      "path": "source/23-parts-folder-dialog.png",
+      "sha256": "C1CBCF1BC4D7AB28C7ED1BF67887479DEBDC213CC0398B3FD40EEE9FFA9DE4B7"
+    },
+    {
+      "path": "source/23-parts-folder-dialog.png.json",
+      "sha256": "7E3F84C8EA0ECE809B6A442FAA76F3DB42EAF0061169A7782BFC86632CD6BB9B"
+    },
+    {
+      "path": "source/23-parts-folder-dialog.png.json.action.json",
+      "sha256": "64D928B55B81085B106EF3ADFC6D20EAF5C6ADE4DF9DDF99C6C0032FF525887C"
+    },
+    {
+      "path": "source/24-parts-output-folder.png",
+      "sha256": "4F9DD67FAE71D3F10F40454F709478AE68E5B62281E4ABB5464B79B00C82DB79"
+    },
+    {
+      "path": "source/24-parts-output-folder.png.json",
+      "sha256": "3A47037602171160D41AEB48D620E238C5D2C0F409A402EE008038A12B65A567"
+    },
+    {
+      "path": "source/24-parts-output-folder.png.json.action.json",
+      "sha256": "176BFD2CA3B6931221065C687B5B5D217662814FD471B2D3BEEF54FA3B60655A"
+    },
+    {
+      "path": "source/25-parts-format-options.png",
+      "sha256": "C66D610EEF50AF2D897362539DC051F5E4609AE2D2807435BE6B01EFA92C0144"
+    },
+    {
+      "path": "source/25-parts-format-options.png.json",
+      "sha256": "53B95D7641A091ABAE74E3058408DEF3909D43DF66258A9AC7671032840D03A7"
+    },
+    {
+      "path": "source/27-folder-fresh.png",
+      "sha256": "C66D610EEF50AF2D897362539DC051F5E4609AE2D2807435BE6B01EFA92C0144"
+    },
+    {
+      "path": "source/27-folder-fresh.png.json",
+      "sha256": "AFE869322B162C689167114BC7F71206395B3F0C45F64503419CD8AC07556933"
+    },
+    {
+      "path": "source/27-folder-fresh.png.json.action.json",
+      "sha256": "B3F07816545C59054A9B17F8BA813EA4956C8FA189E250466E72AEC4F33E2C6D"
+    },
+    {
+      "path": "source/28-folder-dropdown-closed.png",
+      "sha256": "4108A6F711FED3264AB183CE71FC5CF7AED63A26F740AE75872B0C83B257C02D"
+    },
+    {
+      "path": "source/28-folder-dropdown-closed.png.json",
+      "sha256": "06B05209D3F3BB653EB1BAC1A41822B4B6ABFA5223FB571BCF70DE37984BEDEE"
+    },
+    {
+      "path": "source/28-folder-dropdown-closed.png.json.action.json",
+      "sha256": "15AA850080CF330BDEA3E98FABD82568055CA09D113D2C7161B3906271E5E677"
+    },
+    {
+      "path": "source/29-parts-export-cancel.png",
+      "sha256": "7CFD3ABE7E8D88595709E607AA27B7F2586AC002A18234EA0474310C074E021A"
+    },
+    {
+      "path": "source/29-parts-export-cancel.png.json",
+      "sha256": "068DA1DCEC7717C71CE0AE5B5A4F98F8D41C81DF0A41AE682A46ACAAB0E0712B"
+    },
+    {
+      "path": "source/29-parts-export-cancel.png.json.action.json",
+      "sha256": "BE06378AF55E47519DFB38AFA24961D2CD47461630F6D212F9682338763AB4EE"
+    },
+    {
+      "path": "source/30-results-selected-menu.png",
+      "sha256": "50D94E58EC8CBFA5636669E500D8885D84EDDF1BBF804BE57A3167FCB3E21DE0"
+    },
+    {
+      "path": "source/30-results-selected-menu.png.json",
+      "sha256": "AC3482BE1E600E9CAE3FD041FA447A1E5478BDCAC20984A8C90D570F0EF086BA"
+    },
+    {
+      "path": "source/30-results-selected-menu.png.json.action.json",
+      "sha256": "AB136EB2B8198C94A2C8FF684432D301D8A82472B060905B11CFD0877881661C"
+    },
+    {
+      "path": "source/31-selected-scopes.png",
+      "sha256": "2A573E19D011E878E54E39A1D345ED8F2A552EA6A5DF367154F80C0339AC2A08"
+    },
+    {
+      "path": "source/31-selected-scopes.png.json",
+      "sha256": "FC9C7CF41B538BF5A44C8A322597A44CFB10E28ABA131C7F95E1D38117272AE3"
+    },
+    {
+      "path": "source/31-selected-scopes.png.json.action.json",
+      "sha256": "5AAC50B8B86AE1A3A06879240D4B663985EC389DCC02882EF484FA4890612E34"
+    },
+    {
+      "path": "source/32-no-checked-export.png",
+      "sha256": "BD8A40A9836C29EFCFEC60EFC689AAD2CAFFCE6947B81EE8EF750343C0457001"
+    },
+    {
+      "path": "source/32-no-checked-export.png.json",
+      "sha256": "F1C07BCFE689933A9774991111571D556FDCF750844BA6603D6AE4651A27A2C1"
+    },
+    {
+      "path": "source/32-no-checked-export.png.json.action.json",
+      "sha256": "7DF60803CC0CC30E9950477CA2AEDD51BB728FFE5143C060DD4F29A351F8A163"
+    },
+    {
+      "path": "source/33-one-result-checked.png",
+      "sha256": "E10DC50944AF1BC61871A7A0ACEE3069E5DA7B7227F4B0DA7BD42028AE76ACE6"
+    },
+    {
+      "path": "source/33-one-result-checked.png.json",
+      "sha256": "E7206A7510F940F029BDA98D945CD0B18045EF1FD11F0831032987C336DDF5CB"
+    },
+    {
+      "path": "source/33-one-result-checked.png.json.action.json",
+      "sha256": "FE4A009712FDF8B6854AD0652EB7D49D51DB067A747DA64C704B6333331B319D"
+    },
+    {
+      "path": "source/34-current-vs-checked.png",
+      "sha256": "EDD6DE82390DF02BC8CE22DDC212A30CFBF597E04A75533FA686C8089E49DB22"
+    },
+    {
+      "path": "source/34-current-vs-checked.png.json",
+      "sha256": "21971DAE017AF70569E54C59219140ADCDD69197EEF0ADC68BF6C01F3A204756"
+    },
+    {
+      "path": "source/34-current-vs-checked.png.json.action.json",
+      "sha256": "662503DF886164DD1E4C7CD09118029874A528F94C886501DC761DBF3C35A602"
+    },
+    {
+      "path": "source/35-checked-task-menu.png",
+      "sha256": "51A427D796ADC13B0704415E6EB2EE0C832036C9F3A6E5AF0517AAD0D93F7900"
+    },
+    {
+      "path": "source/35-checked-task-menu.png.json",
+      "sha256": "A0EA6F987DFE5FAC15A22070C80B52746E639996FDDB67AEA415F6FA83A5BA3D"
+    },
+    {
+      "path": "source/35-checked-task-menu.png.json.action.json",
+      "sha256": "C2AE5D96EB12AC98A5BDBD3C9CAEBB00565EDF77C75A872B90F677CECB9500AC"
+    },
+    {
+      "path": "source/36-task-scopes.png",
+      "sha256": "9019FBA05B2EE3A6E0AD3FD323299CE3D0ECCCC6F457F9AE5F69A95B5C5D8C38"
+    },
+    {
+      "path": "source/36-task-scopes.png.json",
+      "sha256": "D5EB29E7D88F20181595D3AA2629956490E3A48863E8DB26A38650443F6DBD82"
+    },
+    {
+      "path": "source/36-task-scopes.png.json.action.json",
+      "sha256": "3250926E802C5DB9F793C3EB6D45F815A30F707A451FC8F0A4025F63FD06968E"
+    },
+    {
+      "path": "source/37-selected-package-save-as.png",
+      "sha256": "5A8D30708E9981D92D37AFFB86F1F2832CBE716D9497F112773FF793D038C924"
+    },
+    {
+      "path": "source/37-selected-package-save-as.png.json",
+      "sha256": "0422EDED334D19D9BF88885911FECA4B56A69A48003CF671A5487EA8A38E801E"
+    },
+    {
+      "path": "source/38-resumed-save-as.png",
+      "sha256": "5A8D30708E9981D92D37AFFB86F1F2832CBE716D9497F112773FF793D038C924"
+    },
+    {
+      "path": "source/38-resumed-save-as.png.json",
+      "sha256": "FC6C14D9584BC83319EB2D5B3CA95FF08C64B5298E6C56871C02C15764A1307C"
+    },
+    {
+      "path": "source/38-resumed-save-as.png.json.action.json",
+      "sha256": "11BE3204DCEB6905289EF932B9C80679A8FFAB64E5F9863D27FEA33D04BE20D2"
+    },
+    {
+      "path": "source/39-selected-package-cancel.png",
+      "sha256": "614C812309DD9C1DC0C676A8BD634D410F8F076DF0B344870C6501CC1E0C9105"
+    },
+    {
+      "path": "source/39-selected-package-cancel.png.json",
+      "sha256": "F01FD8243022F66A49BDCDA55072DB8A28C1A5D3BD2F131D8B867BB61014E0C3"
+    },
+    {
+      "path": "source/39-selected-package-cancel.png.json.action.json",
+      "sha256": "46AD3BD24D2E67AC8928B24AAF88CD8868569F88195D593CDDA815F51062327E"
+    },
+    {
+      "path": "source/40-all-package-context.png",
+      "sha256": "1F43F850D09F780997E837A21BABB599D457F4B222EABD1D941F0702CBD1F97E"
+    },
+    {
+      "path": "source/40-all-package-context.png.json",
+      "sha256": "03901C21E1C60E4038ACD6A3D35226D0840E5086DA35B0FDE042AEBBE4B87BE8"
+    },
+    {
+      "path": "source/40-all-package-context.png.json.action.json",
+      "sha256": "FD8CC88D7B847EAB5DF1A12419FA937D6A2C4D0C585A7526D80197699A750C56"
+    },
+    {
+      "path": "source/41-all-package-scopes.png",
+      "sha256": "EB2E912E76911A31D19F7F760FDD3E1D0CF56AF728AC3643D46B7EAC5EA8685A"
+    },
+    {
+      "path": "source/41-all-package-scopes.png.json",
+      "sha256": "CB4ABA4406054B6EE5FA55E3DDC92EBA3F8631AAA88DC82D3E37640386795741"
+    },
+    {
+      "path": "source/41-all-package-scopes.png.json.action.json",
+      "sha256": "93C575BC2C503421211528501F0D04ACFFB9011A7E2E5EE512371A80B641F320"
+    },
+    {
+      "path": "source/42-all-package-save-as.png",
+      "sha256": "5A8D30708E9981D92D37AFFB86F1F2832CBE716D9497F112773FF793D038C924"
+    },
+    {
+      "path": "source/42-all-package-save-as.png.json",
+      "sha256": "77FA26E9AAE88AFB2972611D42B5B6F4F7A553181FD6E0983400144C259B66AB"
+    },
+    {
+      "path": "source/42-all-package-save-as.png.json.action.json",
+      "sha256": "92A0F52791F17EA0E831C99F26973AAE9B8CB826DC6B4043A9D187DA9829D7DE"
+    },
+    {
+      "path": "source/43-all-package-filename.png",
+      "sha256": "E6606924DE2E0D910F47FC4DEF3812ED628C9CC19B9580782DE6E84D8C766FB4"
+    },
+    {
+      "path": "source/43-all-package-filename.png.json",
+      "sha256": "11247DE2B914F2836389B9BB9A0987653D7D86EED120C242E0B73BB7B75B3D0F"
+    },
+    {
+      "path": "source/43-all-package-filename.png.json.action.json",
+      "sha256": "94A2AF4419D0DFB79499DD221309007FA670D312757D4B6D25A24F95EF70587C"
+    },
+    {
+      "path": "source/44-all-package-saved.png",
+      "sha256": "92E6866A5497C959282E5AF42722C02E915029512FB21768F607F36B9E6F87CC"
+    },
+    {
+      "path": "source/44-all-package-saved.png.json",
+      "sha256": "9442A81394447ACDF4853AFFE8F0B6CE560589D4386AAAEB3224F27174B94847"
+    },
+    {
+      "path": "source/44-all-package-saved.png.json.action.json",
+      "sha256": "81E78ED117AE37A23F466CE0D764536EAF78032B0A5CA2FDA3D3D6327F2B9F0C"
+    },
+    {
+      "path": "source/45-unchecked-restored.png",
+      "sha256": "6892AC3F9F8F351C77A5C35D859FAC991D39A7710AFB5AC0A5E4C3C541905B20"
+    },
+    {
+      "path": "source/45-unchecked-restored.png.json",
+      "sha256": "7492BDA569760B17648A6A919C81DC24A6AC979D6BBA4EC885444D50F4B09C39"
+    },
+    {
+      "path": "source/45-unchecked-restored.png.json.action.json",
+      "sha256": "FD01E06B25FCD13B7FC8D79B4D78DE1C30DD5FBBC75AF9B8D68C0551A57B4021"
+    },
+    {
+      "path": "source/46-final-ready.png",
+      "sha256": "B22F938B8D9E37524B535C47BFC20C59F1FE86AA93846AD4AD4A037FA6D84FBD"
+    },
+    {
+      "path": "source/46-final-ready.png.json",
+      "sha256": "F373A3B1CBDF5B91FF6472CF90C815A1DB184BDF7D3363D52A897DF4C99AA2EC"
+    },
+    {
+      "path": "source/files/native-all-package.epf",
+      "sha256": "8266B92D3CF2E5F7B3E1CDE4CE37BD995084B70E93CCE4F1BD35FCD20B144CE7"
+    },
+    {
+      "path": "source/files/native-current-keyboard.epf",
+      "sha256": "6D8F1C1B827AEDC1C5E67B3F46C2085FF53F00B2CEB0ACBBB0D548935E177347"
+    },
+    {
+      "path": "source/files/unexpected-documents-current.epf",
+      "sha256": "1220C19913842CE5FE5FD93ABBC556B792CA8B80329EFD8707E969B600813120"
+    },
+    {
+      "path": "source/OBSERVATIONS.json",
+      "sha256": "9F01E7E0E04E7FD2775C8DA744C5C58BC9A6421D520AA3FA1B49EA52FD0FD657"
+    },
+    {
+      "path": "source/SOURCE-STUDY.md",
+      "sha256": "065AF986AB64B3F96804563DA1CA74E2B2D1F95D75E521FF264546BD51740B79"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "C1DDAEC966CCCFB3F4BB31C589C3CA7E86CD641DEAD19222ECB2CACA75CDE850"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "7389812B3AD22B201D710DF3D3B6468127D51D5DBF2AD2032045C5459F6817EA"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "E45C7AB4AD6B47D408F4843E33B909E4631687972201395081565010433736A0"
+    },
+    {
+      "path": "REVIEW_SNAPSHOT.json",
+      "sha256": "12D3B34D51092EE5E9135F19F3DF0DC685AB6F6C0BB9EEE8737F5768C86CB066"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "actor": "user",
+  "date": "2026-11-15",
+  "quote": "duyệt **UI và 6 contracts của VW-R01-P1** để  triển khai vào Qt",
+  "screen_id": "TK-VIEW-012",
+  "baseline_id": "VW-R01-P1",
+  "layout": true,
+  "layout_variant_ids": [
+    "VW-workspace",
+    "VW-select",
+    "VW-layer",
+    "VW-advanced",
+    "VW-invalid",
+    "VW-display",
+    "VW-theme",
+    "VW-language",
+    "VW-view",
+    "VW-front",
+    "VW-measure-ready",
+    "VW-measure-first",
+    "VW-measure-result",
+    "VW-empty"
+  ],
+  "function_map": true,
+  "function_ids": [
+    "VW-01",
+    "VW-02",
+    "VW-03",
+    "VW-04",
+    "VW-05",
+    "VW-06"
+  ],
+  "scope": "Exact VW-R01-P1: 14 UI states and VW-01..06 contracts for Select/Advanced/Display/View/Measure/appearance. Preserve B07/SL-R02/CV-R02 shell, English and eight layers. Compact Select/View popups and staged Advanced are approved deltas. Target path-length Advanced semantics and X-axis camera adaptation approved as target policies, not OEM numeric facts. Implement with real qualified Part/Result selection, available geometry producers and model-space measurement; unavailable pseudo/similar/Section/localization/physical Result dependencies remain explicit. HTML fixtures do not establish Qt implementation, same-context visual, numerical, engine or hardware acceptance. User explicitly authorizes Qt implementation.",
+  "prepared_manifest": "docs/drafts/tubekit-view/R01/review/VW-R01-P1/REVIEW_SNAPSHOT.json",
+  "prepared_manifest_sha256": "F075DF4398F540EC2B52FB5B0385746030CCE5F9AD08C2899BDAEE2B0C116DDF"
+}

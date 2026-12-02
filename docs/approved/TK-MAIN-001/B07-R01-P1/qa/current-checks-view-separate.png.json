@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=workspace",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#result-check-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#part-check-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#part-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-select",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#select-contours",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contour-1[data-contour-key=\"p0:c1\"]",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contour-2[data-contour-key=\"p0:c2\"]",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-display",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#display-serial",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-display",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#display-starts",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-view",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#view-top",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#layer-4",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#view-state",
+      "text": "Top schematic · Layer 4",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "3 requested",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#result-1",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "2 placements",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#export-current",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#export-scope",
+      "value": "selected",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "1 placements × 1 repeats",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Scope: selected",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\5fdefa27-3aee-4e0f-a026-1d9c447cf079",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120308492Z\\current-checks-view-separate.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

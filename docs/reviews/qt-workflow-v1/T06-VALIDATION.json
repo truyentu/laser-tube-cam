@@ -1,0 +1,1013 @@
+{
+  "task": "T06",
+  "status": "SUPPORTED_SCOPE_CLOSED",
+  "updated": "2026-11-13T05:57:42.131315+00:00",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r38.exe",
+    "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644"
+  },
+  "full_ctest": "263/263 PASS; t05-r38b-ctest.log",
+  "focused_ctest": "88/88 PASS; t06-focused-final.log",
+  "helpers": "49/49 PASS; t06-final-helper.log",
+  "baseline_integrity": "10 selected baselines PASS; t06-final-baselines.log",
+  "native_screenshot": "UNVERIFIED; prior FrameArrived timeout; not retried",
+  "cosmetic": "ACCEPTED_COSMETIC fonts and equivalent icons",
+  "full_workspace": "CONTEXT_MISMATCH; real OCCT and schematic reference are distinct",
+  "process": {
+    "created_pid": 16656,
+    "closed": "Native Alt+F4 once; subsequent GDI inventory [] and delayed CIM query absent",
+    "user_tubekit": 19852,
+    "tubekit": "untouched"
+  },
+  "desktop_images": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/01-selected-hole.png",
+      "sha256": "9e4aa028ebf8c9a435e83d26c50575af2bbb8178fc2f2eb4b685321ec3977dcf",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/01-selected-hole.png.json",
+        "sha256": "87540c0f1b302e1af4d22d973be818231ea028cd72e87e34fa7be30669e3261f"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/02-select-menu.png",
+      "sha256": "82200ff85defc32ab68a8c226c86d90469d69104d6c254885fb854c50ef3e472",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/02-select-menu.png.json",
+        "sha256": "e56d2f12932e9a8c6b4b978cae20359ad4b31219222842b333195b940da7b7c8"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/03-selected2.png",
+      "sha256": "a12edb06988ea94e523813855bc394861ee2a4c29544ecb2785f5d5a80c1ef2c",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/03-selected2.png.json",
+        "sha256": "2f1afb5b602a52e37a9d69f0c00d8e5279c7373095f07391d6edcc582c1f5479"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/04-process-menu.png",
+      "sha256": "353bdc8f34f1dd3f760e6da064f1ea4669e902a976f3c0bbb31d80f55269c8cf",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/04-process-menu.png.json",
+        "sha256": "6204ac81bda988e0c295a4c63ef86425eda566eca2a8a8d3ba7f242defac2993"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/05-assign-selected-noop.png",
+      "sha256": "aa3ac30a23686a30af3b6b258673f0db6e4d9fce1d774041e24aeaa2a87620d7",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/05-assign-selected-noop.png.json",
+        "sha256": "4d25fc78e7d7007a9c6e7f13f58314c48a46e8b1a7891f6e8e949647215848b7"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/06-targets.png",
+      "sha256": "d8ed945cc7a9e586e4e657fc947ca3a3045add8137c582d50cb0875d76d5d234",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/06-targets.png.json",
+        "sha256": "e553905ad5c5157bb0665dc0cd0bdc46e823b82698043822272caccdc8673f23"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/07-selected-change2.png",
+      "sha256": "35f531f2ef9ac3083e21d1674c4e465189540294850ba2b9265323bb8df054cf",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/07-selected-change2.png.json",
+        "sha256": "b64a6b80bf64c8289b2de1644d0cf41b3b218a8b598fc86f2ed2cf96bccf8ed7"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/08-assigned.png",
+      "sha256": "e0f669afd9eac50d6bb563acf30751352e59cf9f2fcc5ba113dd541709cd53c3",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/08-assigned.png.json",
+        "sha256": "e080ce9f28b2b0fb6d63489ba0f07e30ef8b0fb901d66d12e5fc6b81e1790344"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/09-process-reopen.png",
+      "sha256": "fd76eaecaa0f316fc41f82b9363c5daa0b8e60fe92e8dda03d3a9b4694f97d48",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/09-process-reopen.png.json",
+        "sha256": "2d01463aa54be887b58e5192c39710fa2a5764ce15bd8c93b03588528a0a8633"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/10-reopen-before-l2.png",
+      "sha256": "608b3347a59f52bc91cbfccad4970a0803ae980e7e77be3ec82c3b7c6f0c872e",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/10-reopen-before-l2.png.json",
+        "sha256": "d3d5d08a02301657e83021153b6c8006dc4a03726b84dca95e6705ee3d598156"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/11-all.png",
+      "sha256": "b5fec6377e6d09853989e3db1066e6539c0cf5bd3922de5daeaaab366e67ec0a",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/11-all.png.json",
+        "sha256": "03f517fa68f503ec685c96fe6b947430ca1e4f8907754b2822876f63056691db"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/12-cancel-retains.png",
+      "sha256": "d1b13089412a511260413640868cfdb37b09815a6c09784622f3eb8376f7994c",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/12-cancel-retains.png.json",
+        "sha256": "f1687852cf4835cc103750cb5671fdd606e19e1c8773ab8f97f4aabb491d229e"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/13-editor.png",
+      "sha256": "67b5e02ba027ac43b3ec1867845c74abfe69d9624fa58bc8804fc57b9b57e221",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/13-editor.png.json",
+        "sha256": "0718dcc0db52818fd9ba3282703c983efdb9eb923e03f6ed4601f5ea9d472d4c"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/14-name-focus.png",
+      "sha256": "d2db03796fa7f77a801557b63825bb36641a1028e1c79ea590ef8050da437e71",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/14-name-focus.png.json",
+        "sha256": "3cad7d64b555acfbf1610ced3c7c7496a78ce2e18946fd5a6272c6834d6d11d2"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/15-name-staged.png",
+      "sha256": "fd6c72cc05648a892c57b0edaaee3d0e16da2a7e344764b034c9dfc61227ef05",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/15-name-staged.png.json",
+        "sha256": "11c361e989dcdf32750591dcde43c54b38e64f846c74204f278d3fa9da7e0883"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/16-protected-l8.png",
+      "sha256": "6b48efe34a9dc69409dc3556181227f5cca9188063fa4f25af8380e34ba9c042",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/16-protected-l8.png.json",
+        "sha256": "c63dcb32610ad1e9f89ef225f0e04671784ed8a1b0c93b3240e5fbd69b42c0ff"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/17-editor-cancel.png",
+      "sha256": "a15d6c5b1fc840fbcc8e5acd5ccd15d10e3d776b53166f30e5c5845202421867",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/17-editor-cancel.png.json",
+        "sha256": "db0b01c3190d8011cccd316920d69a664b7a6339a0f02365dca53f0565f8d104"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/18-name-restored.png",
+      "sha256": "5794c2dcf4b85c14d7a678df1392d2bbf0673ff9b990d5171c3f3bfb9e8fc3bb",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/18-name-restored.png.json",
+        "sha256": "282f1006cfa631d3bb5d41217bd299a5b84b37fe7a3865c3040f00fd30b2f1a0"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/19-editor-escape.png",
+      "sha256": "972b7a6068472054dc54b8967e8953a839a09c3d69050c91fdb1608017ed787d",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/19-editor-escape.png.json",
+        "sha256": "a44963aa51778caa8c99d5542608f8d29aca4fef1b6cfc73a2979ad0406f992a"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/20-revision.png",
+      "sha256": "07daa9d99043776887a3b1abcf12933215b95c73c77ee02c6240975947792a04",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/20-revision.png.json",
+        "sha256": "53a0c7472ac7a46069827a458b468e8939deb07d33656961c47fc3b697271db5"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/21-other-part-unchanged.png",
+      "sha256": "e5157d36daefffe0463b12a06dfd5e652b56e01efa4496f56dabf89e8b71ee41",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/21-other-part-unchanged.png.json",
+        "sha256": "558fb4d22008bcf0d2b77c4e0a931eb1382447a2d846b783cdc8706a037b55ae"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    }
+  ],
+  "guarded_action_receipts": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/01-selected-hole.png.json.action.json",
+      "sha256": "c133a2239fc9697b7e69d41d6e0e8b9b369b22801b458ca1e825416b155e2e5c"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/02-select-menu.png.json.action.json",
+      "sha256": "ff44758fe33c498c3ca906f96387beff6fab128c32434a73bdfbf413e1864fef"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/03-selected2.png.json.action.json",
+      "sha256": "1d0cc4597d2a0bd31bd9418ba9cf51387eafa9f4b85537a104b1e2b465c0212c"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/04-process-menu.png.json.action.json",
+      "sha256": "7534a15b567d5fb5ea64bfab782a486b1c3ccb14bdc7f14febfb70cc9e67b3ec"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/05-assign-selected-noop.png.json.action.json",
+      "sha256": "ec378bbdd5ebb504208c6974a988a71d632208ec896d9cdd2650a23fc54067e3"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/06-targets.png.json.action.json",
+      "sha256": "4815be6b0050b54dfc51a2e8a5e7869bb2184da0c9f6daaf1e3f4214d82b9eab"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/07-selected-change2.png.json.action.json",
+      "sha256": "f176d8ee3f40ef7a192b81a3d1781d964f5eed9f8f04abf6d2c5f3228a0b7dce"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/08-assigned.png.json.action.json",
+      "sha256": "c5f54cff32a928666f35358493627fc4872dbc3a935cababbdb469e9cc41e832"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/09-process-reopen.png.json.action.json",
+      "sha256": "ecb5c1582231d748b5db12ebcf55202be2242e6220bff743feffa0387b0a6758"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/10-reopen-before-l2.png.json.action.json",
+      "sha256": "7cfd55cfc85e74cc4e842072e2d925b7a17943fdcf1fbf01b9664508666c228a"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/11-all.png.json.action.json",
+      "sha256": "913b83db1a1aa821f077f0683cef244020ba117ee50f866bf28a9f8ec7908dc4"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/12-cancel-retains.png.json.action.json",
+      "sha256": "0b7a3b42c335f5c28688e51cabafcc83239c44fc79488ea2bcc9aaba6ea9749a"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/13-editor.png.json.action.json",
+      "sha256": "90efd00632fb2d7be3632ee3a81257b097299899c8420332f9f23d6a1655fb5d"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/15-name-staged.png.json.action.json",
+      "sha256": "37c6c7bc087541dde1b687e692eb0ff165d371f18be6722d80f9b7b8b7b1b2c3"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/16-protected-l8.png.json.action.json",
+      "sha256": "2bd458a3638e2caafdf880d00571067e3cb578369f493dd7debe9426f4221737"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/17-editor-cancel.png.json.action.json",
+      "sha256": "9628a449d88fc4e5c1e584421bbdf2da3c39b114b32e545d1982c340f7197c56"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/18-name-restored.png.json.action.json",
+      "sha256": "08420c4b03f5f15fcfcf7847142bdd921f5d8c2065f9f08956fe212511abd2fd"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/19-editor-escape.png.json.action.json",
+      "sha256": "b04522024a38af6363e32c3a2d806496d19f09502c1fa5b6a0f2c0b127d82373"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-r38b-desktop/20-revision.png.json.action.json",
+      "sha256": "73fb58cec96f5e79deb96b4bb339b80c00a46eccb200f66a25d6aa2b6f9d89bc"
+    }
+  ],
+  "logs": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-build.log",
+      "sha256": "641834601e47be16a4f0971d2900d82cebad3e9f8cc3d8f93d3ccc431a5f4014"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-ctest.log",
+      "sha256": "47b20012ed201f6c4986a9b676d85f0f82a64cc3f50a1b92965d774bc5b0051f"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-focused-final.log",
+      "sha256": "680bbca8e26f16322901d2d0be4469260049f547f5295ca6a8895e7e54eeb251"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-final-helper.log",
+      "sha256": "6f1d46a149516d2f406943742b05b00689d845cf7e4fd97097ed95c40a9c4e2c"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-final-baselines.log",
+      "sha256": "a9b6763b4af61024cd7efbc3389672e6879b74786ca30802a25552a840de9f28"
+    }
+  ],
+  "regional_comparisons": [
+    {
+      "state": "editor",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\editor.png",
+      "reference_sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-editor\\client.png",
+      "actual_sha256": "da0d80aa39829b05b6a91742b93b8c98acf9e5753b4f0093e66ec7ad941f7989",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\editor.png",
+      "comparison_sha256": "27aca982fb9c1151f824f4d778e8214057f95cda1799f89958bdfb53b2dc50f5",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:34:32.747207+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-editor",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 3972,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:34:38.328062+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "invalid",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\invalid.png",
+      "reference_sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-invalid\\client.png",
+      "actual_sha256": "be944049fb3a85d37f6f73b5585436ccacc85267e52b0375993ee2ce05ae045b",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\invalid.png",
+      "comparison_sha256": "70efa0f849d2e1408df1e4176684b1a58a46bb0d9e33819eb30e3e5b69e2cfab",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:34:38.619933+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-invalid",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 17172,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:34:45.437327+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "engrave",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\engrave.png",
+      "reference_sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-engrave\\client.png",
+      "actual_sha256": "aea3ce4ff94f49585ba7b16a6b28d0968e738b499600d0b6a6fb5045f2e3dc9c",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\engrave.png",
+      "comparison_sha256": "edc040887877c3f59313c65306a5ffead83ba832a603554c0238fc4ca74fb01f",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:34:45.835573+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-engrave",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 1236,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:34:52.516992+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "assign",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\assign.png",
+      "reference_sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-assign\\client.png",
+      "actual_sha256": "e5815fe72a59e62e7c5727bff04b194ca297de7ef7bcca42d0933ccd7124aa4a",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\assign.png",
+      "comparison_sha256": "d03defc997c6ab3d0524e5f4bc6e7bd1c59a4a653072b3c318b8d3ce8a312c24",
+      "crop": [
+        360,
+        135,
+        646,
+        502
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:34:52.926942+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-assign",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 7592,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:34:59.133203+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "all",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\all.png",
+      "reference_sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-all\\client.png",
+      "actual_sha256": "3f738e88af7f4dd946d31cc61ec5750fba93905861c3ed3e7d528c764949de1f",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\all.png",
+      "comparison_sha256": "0c7663f9729fb48e5997094aa9aab7f199d79b59d62691ee0d242f25fb948c81",
+      "crop": [
+        360,
+        135,
+        646,
+        502
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:34:59.403352+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-all",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 14376,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:05.999245+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "mixed",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\mixed.png",
+      "reference_sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-mixed\\client.png",
+      "actual_sha256": "0a06502acc7842f06a04d9134224da884a725de90d537dc3c81d9750c099abee",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\mixed.png",
+      "comparison_sha256": "35d63ee09a6db2badb20f8b170ca2b5567425b170fdbc276325e4b5eb7324065",
+      "crop": [
+        360,
+        135,
+        646,
+        502
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:06.307545+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-mixed",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 1228,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:12.673932+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "no-selection",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\no-selection.png",
+      "reference_sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-no-selection\\client.png",
+      "actual_sha256": "fc73b9010430a2ebafa425e5639f535f7905375092072e570a88892f3a30eab2",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\no-selection.png",
+      "comparison_sha256": "aa4f675769627532e7f9bda5ead628035d7afab23da07f49713e96651b407d8f",
+      "crop": [
+        360,
+        135,
+        646,
+        502
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:12.965919+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-no-selection",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 7728,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:18.428002+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "metadata",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\metadata.png",
+      "reference_sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-metadata\\client.png",
+      "actual_sha256": "be939c429085aacc94a53baaf37d4176522b82e1824206f7655a4ea002cf57e1",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\metadata.png",
+      "comparison_sha256": "b1aa7c97eb7e02bdff642a5567365f59c9b48aecbf1c49d4df6d84a134403748",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:18.671434+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-metadata",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 16704,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:26.462248+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "suggestions",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\suggestions.png",
+      "reference_sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-suggestions\\client.png",
+      "actual_sha256": "9bb48bc91047463a095bea03b9e070446edabb6faf16348ad400cfb3c9d55880",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\suggestions.png",
+      "comparison_sha256": "845eda287b7624d6287d967ee45d7f4cdc0d6072a4dff7d4320ccf25ff0aeb25",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:26.797199+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-suggestions",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 420,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:33.269121+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "intent",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\intent.png",
+      "reference_sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-intent\\client.png",
+      "actual_sha256": "fd5a3e819a3f43aaef5f77a2e1492c004b490b2f27c5181bd3f1e45211b9b9ac",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\intent.png",
+      "comparison_sha256": "9faf7a51c6fbbdaa378322f03636e8e24c25a938fc6373e97935e04544ba552a",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:33.619798+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-intent",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 20060,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:40.463830+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "stale",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\stale.png",
+      "reference_sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-stale\\client.png",
+      "actual_sha256": "b69a6d6dcef38f0c7a31935409cb366906af2f1c93a128b0b9bbb41cdeddcf7e",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\stale.png",
+      "comparison_sha256": "b9dfb100bd736bc00ddb50cbd9a10c77255c8fe8e9541923dd817b35f4043a8a",
+      "crop": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:40.864378+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-stale",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 19816,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:46.488206+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "result",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\result.png",
+      "reference_sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-result\\client.png",
+      "actual_sha256": "b77083e9c1aaca93ba5b5fd64fecf58b10407c1dc4d155ea98d17ade6d257453",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\result.png",
+      "comparison_sha256": "10c106539486c324fe8e9a24b91b41d6bda4901b9778a649a30be6e4063192cf",
+      "crop": [
+        191,
+        54,
+        984,
+        665
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:35:53.949970+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-result",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 5760,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:35:59.797744+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "workspace",
+      "reference": "docs\\approved\\TK-LAYERS-008\\SL-R02-P1\\qa\\screens-r02\\workspace.png",
+      "reference_sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997",
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-layers-workspace\\client.png",
+      "actual_sha256": "46209d2b2222a7a80b86fccd0d2bc75b88cd632970273358efe5ee5551f1d467",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-layer-pairs\\workspace.png",
+      "comparison_sha256": "0b3c63f1ab09ab850a61c2baed4c04e07ac86b965f9496375156ca7febd41fbd",
+      "crop": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "run": {
+        "started_at": "2026-11-13T05:36:00.000382+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r38.exe",
+        "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-workspace",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 6956,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T05:36:07.031941+00:00"
+      },
+      "visual": "REQUIRES_INSPECTION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    }
+  ],
+  "state_dispositions": [
+    {
+      "id": "SL-workspace",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-workspace/client.png",
+        "sha256": "46209d2b2222a7a80b86fccd0d2bc75b88cd632970273358efe5ee5551f1d467"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-empty",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/extra-r02/empty.png",
+        "sha256": "a8cbbd757cf5c0262f06b950002d0048b21efd3a357e838c83c83e46d8f37dfb"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-extra-empty/client.png",
+        "sha256": "214937ce93bf0a0969bfc6732250fb7d1e584d7c9350ff3a56e157af46117122"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-editor",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-editor/client.png",
+        "sha256": "da0d80aa39829b05b6a91742b93b8c98acf9e5753b4f0093e66ec7ad941f7989"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-metadata",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/metadata.png",
+        "sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-metadata/client.png",
+        "sha256": "be939c429085aacc94a53baaf37d4176522b82e1824206f7655a4ea002cf57e1"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-invalid",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-invalid/client.png",
+        "sha256": "be944049fb3a85d37f6f73b5585436ccacc85267e52b0375993ee2ce05ae045b"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-assign",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-assign/client.png",
+        "sha256": "e5815fe72a59e62e7c5727bff04b194ca297de7ef7bcca42d0933ccd7124aa4a"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-all",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/all.png",
+        "sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-all/client.png",
+        "sha256": "3f738e88af7f4dd946d31cc61ec5750fba93905861c3ed3e7d528c764949de1f"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-mixed",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/mixed.png",
+        "sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-mixed/client.png",
+        "sha256": "0a06502acc7842f06a04d9134224da884a725de90d537dc3c81d9750c099abee"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-no-selection",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-no-selection/client.png",
+        "sha256": "fc73b9010430a2ebafa425e5639f535f7905375092072e570a88892f3a30eab2"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-suggestions",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/suggestions.png",
+        "sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-suggestions/client.png",
+        "sha256": "9bb48bc91047463a095bea03b9e070446edabb6faf16348ad400cfb3c9d55880"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-intent",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/intent.png",
+        "sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-intent/client.png",
+        "sha256": "fd5a3e819a3f43aaef5f77a2e1492c004b490b2f27c5181bd3f1e45211b9b9ac"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-engrave",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-engrave/client.png",
+        "sha256": "aea3ce4ff94f49585ba7b16a6b28d0968e738b499600d0b6a6fb5045f2e3dc9c"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-result",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/result.png",
+        "sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-result/client.png",
+        "sha256": "b77083e9c1aaca93ba5b5fd64fecf58b10407c1dc4d155ea98d17ade6d257453"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-stale",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/stale.png",
+        "sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-final-layers-stale/client.png",
+        "sha256": "b69a6d6dcef38f0c7a31935409cb366906af2f1c93a128b0b9bbb41cdeddcf7e"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED / full CONTEXT_MISMATCH"
+    },
+    {
+      "id": "SL-import",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/import.png",
+        "sha256": "de9704e9d0d107ba0f0a516f124935a86e8e29c460117d0707d0e8a6d051077f"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-extra-import-mapping/client.png",
+        "sha256": "781e72d1c49df2412d647ae055a4c91c8c5dfcee4bc9c156e73e58d7121463a9"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED; real DXF source differs from verified-mark HTML fixture"
+    },
+    {
+      "id": "SL-import-blocked",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/import-blocked.png",
+        "sha256": "cf7aa3134c0ffd09f93c3fb5a9291b5c613fc038cd3071d757be78de289d0fc6"
+      },
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/r38b-extra-import-blocked/client.png",
+        "sha256": "e02549544359ace1bbafec1db6fd2c154221fb0de9db92442ad4aebf04755b1b"
+      },
+      "disposition": "REGIONAL_UI_VERIFIED; real mixed-segment source; Cancel live verified"
+    },
+    {
+      "id": "SL-dirty",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/dirty.png",
+        "sha256": "68134dfe0d8de907ad0b8180a28c3972ccd38fda12363122afae8b5d1ceb7a11"
+      },
+      "actual": null,
+      "disposition": "T11_OWNER_OPEN; current dirty flag observed, destination dialog final-hash recheck remains T11"
+    }
+  ],
+  "verified": [
+    "Actual STEP source part-2/localIDs1,2 Selected2 L1->L2; reopen BeforeL2; All pendingL1 Cancel retains L2",
+    "Actual part-2 Craft revision1; switch to Circle part-1/same localIDs retains both L1 and Craft revision0",
+    "Editor staged Name change across row switch to protected L8; Cancel discards; reopen original name and disabled No changes; Escape closes",
+    "Real multipart controller integration test: A/B same section/localID1, C D80, mixed shared result, metadata/unused/process revisions and context fencing",
+    "88 focused tests and full263 cover atomic malformed input, empty/no-op/filter/context/generation guards and dedup revisions"
+  ],
+  "open": [
+    "SL-dirty destination final-hash QA belongs to T11",
+    "A12/A16 real assigned-layer preview producer unavailable; intent/revision semantics only",
+    "A19/A20 mapping model/UI tests and T05 live mixed/append evidence do not establish native marking or proprietary format parity",
+    "A21 downstream action integration belongs to T08/T10; A23/A24 session continuity belongs to T11; disk LTCP remains OPEN",
+    "Synthetic Hole/Mark in normalized fixture differs from real imported Hole desktop evidence"
+  ]
+}

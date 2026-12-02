@@ -1,0 +1,107 @@
+{
+  "scope": "Fixed crops, RGB absolute differences; diagnostics only, no threshold or automatic acceptance.",
+  "before_executable_sha256": "6797340e4a8bed862e4c1c34d30d41c6e7cf760fa92149d8f7abd717e7170d63",
+  "final_executable_sha256": "18dc5f97c50dca2131766769e7b53b1af779c7aa3b5b1f12008e4cbb25582822",
+  "regions": {
+    "checkedRadio": {
+      "bounds": [
+        39,
+        149,
+        52,
+        162
+      ],
+      "before": {
+        "maxChannelDifference": 22,
+        "meanChannelDifference": 3.282051282051282,
+        "pixelsDifferent": 112,
+        "totalPixels": 169
+      },
+      "final": {
+        "maxChannelDifference": 2,
+        "meanChannelDifference": 0.17357001972386588,
+        "pixelsDifferent": 48,
+        "totalPixels": 169
+      }
+    },
+    "uncheckedRadio": {
+      "bounds": [
+        180,
+        149,
+        193,
+        162
+      ],
+      "before": {
+        "maxChannelDifference": 7,
+        "meanChannelDifference": 1.1518737672583828,
+        "pixelsDifferent": 60,
+        "totalPixels": 169
+      },
+      "final": {
+        "maxChannelDifference": 1,
+        "meanChannelDifference": 0.126232741617357,
+        "pixelsDifferent": 32,
+        "totalPixels": 169
+      }
+    },
+    "targetChevron": {
+      "bounds": [
+        606,
+        229,
+        617,
+        239
+      ],
+      "before": {
+        "maxChannelDifference": 12,
+        "meanChannelDifference": 1.3666666666666667,
+        "pixelsDifferent": 32,
+        "totalPixels": 110
+      },
+      "final": {
+        "maxChannelDifference": 12,
+        "meanChannelDifference": 1.3666666666666667,
+        "pixelsDifferent": 32,
+        "totalPixels": 110
+      }
+    },
+    "countCaption": {
+      "bounds": [
+        41,
+        282,
+        133,
+        295
+      ],
+      "before": {
+        "maxChannelDifference": 82,
+        "meanChannelDifference": 7.231326644370123,
+        "pixelsDifferent": 445,
+        "totalPixels": 1196
+      },
+      "final": {
+        "maxChannelDifference": 37,
+        "meanChannelDifference": 3.387402452619844,
+        "pixelsDifferent": 375,
+        "totalPixels": 1196
+      }
+    },
+    "dialogTitle": {
+      "bounds": [
+        21,
+        28,
+        281,
+        56
+      ],
+      "before": {
+        "maxChannelDifference": 113,
+        "meanChannelDifference": 4.4573260073260075,
+        "pixelsDifferent": 1316,
+        "totalPixels": 7280
+      },
+      "final": {
+        "maxChannelDifference": 187,
+        "meanChannelDifference": 5.047710622710623,
+        "pixelsDifferent": 1103,
+        "totalPixels": 7280
+      }
+    }
+  }
+}

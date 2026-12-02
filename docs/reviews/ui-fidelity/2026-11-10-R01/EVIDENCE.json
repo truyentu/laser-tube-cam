@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-10T16:45:05.080Z",
+  "verification_status": "PASS",
+  "ui_verdict": "R01_SHELL_FIDELITY_FAIL",
+  "qt_verdict": "VISUAL_UNVERIFIED",
+  "selected_reference": {
+    "screen_id": "TK-MAIN-001",
+    "baseline_id": "TK-MAIN-001-B07-R01-P1",
+    "manifest": {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+    },
+    "state": "part-context",
+    "image": {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/part-context.png",
+      "sha256": "d63aa0d91fcdbe58b60ebaba2ba5cbf25daa68c07c4eefec0d2ef2f7bffb6950",
+      "width": 1366,
+      "height": 768
+    },
+    "visual_inspection": "OPENED_IN_MODEL_IMAGE_TOOL"
+  },
+  "candidate": {
+    "manifest": {
+      "path": "docs/drafts/tubekit/settings-layers-v1/review/SL-R01-P1/REVIEW_SNAPSHOT.json",
+      "sha256": "d10398cc4a19699990867973411fb058128e835a743e15e151317696a3aa0d52"
+    },
+    "approval": "NOT_REVIEWED",
+    "pinned_artifacts": 111,
+    "image": {
+      "path": "docs/drafts/tubekit/settings-layers-v1/review/SL-R01-P1/qa/screens-r02/workspace.png",
+      "sha256": "569f138fc10e0edf69fd5b4b14e5574346312d8f73b642ae7a72b352b258bc27",
+      "width": 1366,
+      "height": 768
+    },
+    "visual_inspection": "OPENED_IN_MODEL_IMAGE_TOOL",
+    "comparison_scope": "Shared shell only; different fixture/context, no full-scene same-state pixel claim"
+  },
+  "integrity": {
+    "selected_baselines": 9,
+    "selected_artifacts": 1321,
+    "protected_files": 3490,
+    "prior_prepared_snapshots": 31,
+    "source_artifacts": 99,
+    "unchanged": true,
+    "historical_input_changes": [
+      {
+        "path": "docs/plans/qt-cam/04-qt-bindings.md",
+        "historical_sha256": "8150a73507fac42e017445b66b4e7cac678860f71a88cf662389be4ab55e4f0a",
+        "current_sha256": "7b96a7ebffa4a571ab016b052a51eb119a4998c5983988ed5ef8739690f0a012",
+        "reason": "Intentional addition of mandatory UI fidelity gate; historical pin is preserved"
+      }
+    ]
+  },
+  "computer_use": {
+    "provider": "@oai/sky",
+    "inventory": "SUCCESS",
+    "executable": {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui.exe",
+      "sha256": "d2c480ad48dcd3bf160a4765f5ecf2c3e33931ebcee2dbef3fdf947a60ecc91e"
+    },
+    "binary_last_write": "2026-11-07T19:54:47.532Z",
+    "build_machine_mode": "OFF in current CMakeCache",
+    "launch": "EXISTING_BINARY_LAUNCHED",
+    "capture_attempts": 2,
+    "recovery": "Fresh list_windows/get_window before second attempt",
+    "error": "window capture timed out: timed out waiting on channel",
+    "usable_qt_screenshots": 0,
+    "ui_input_actions": 0,
+    "source_tubekit_actions": 0,
+    "window_left_open": true,
+    "build_run": false
+  },
+  "comparison_artifact": {
+    "screenshot": {
+      "path": "docs/reviews/ui-fidelity/2026-11-10-R01/COMPARISON.png",
+      "sha256": "5fe4e2bb09429b294a49929824f0c45a03af7db4384d074d521ea315924b37b0",
+      "width": 1600,
+      "height": 1000
+    },
+    "capture_report": {
+      "path": "docs/reviews/ui-fidelity/2026-11-10-R01/COMPARISON.png.json",
+      "sha256": "fe36df33f2fed9503cac2d7bc69751e6a472f83e450743023c483ed53c801226"
+    },
+    "actions": 6,
+    "status": "PASS",
+    "visual_inspection": "OPENED_IN_MODEL_IMAGE_TOOL",
+    "scope": "QA of comparison document only; not UI fidelity acceptance"
+  },
+  "document_pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "f6eb47b8e014dffca79af126df739c2179c93dcd481b333f187e1978dad59a68"
+    },
+    {
+      "path": "docs/ui-inspire/UI-FIDELITY.md",
+      "sha256": "750408179ff73e3a383995233458bed4d94b10952221fdbf7d99fc0cfd318dee"
+    },
+    {
+      "path": "docs/ui-inspire/WORKFLOW.md",
+      "sha256": "6332695fad0a82c742ea27990d0c0c92324587d45c90f843e64099219d8c0293"
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "83b0108ad34a00200b82c2313fa9fbd2656603c171ae678a0736b53870f6d996"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "4d599662bb130ccc4608ef831fcb43d4f7e69ba9002756ba92b343dc16741941"
+    },
+    {
+      "path": "docs/plans/qt-cam/04-qt-bindings.md",
+      "sha256": "7b96a7ebffa4a571ab016b052a51eb119a4998c5983988ed5ef8739690f0a012"
+    },
+    {
+      "path": "docs/handoff-tubekit-cam-implementation.md",
+      "sha256": "06e102733a7a1eb32be39a12a8c6d156089d5205a59273181bb894a9633b173d"
+    },
+    {
+      "path": "docs/plan-tubekit-settings-layers-v1.md",
+      "sha256": "4f7de6eb913279f307a3f48c9921a05663b59dcea7625c1af227e9dcbcef23f8"
+    },
+    {
+      "path": "docs/HANDOFF-SETTINGS-LAYERS-V1-R01.md",
+      "sha256": "f7ae79067326682dc118d365b9241c89c63212602b7457db69c1774f7ed00996"
+    },
+    {
+      "path": "docs/reviews/ui-fidelity/2026-11-10-R01/AUDIT.md",
+      "sha256": "0baab256889fe0845330bc8c3fddd7de6fc1c31ec855cebe7319e80759e6f590"
+    },
+    {
+      "path": "docs/reviews/ui-fidelity/2026-11-10-R01/COMPARISON.html",
+      "sha256": "9e59e293de485453bab50063dd73e0f4b714f850f38e4729208079320e0d26da"
+    },
+    {
+      "path": "OPEN-REVIEW.html",
+      "sha256": "e6c4b97a961347e032aa97464b505582eb41de46bfe97d828a9f89d95e500aa8"
+    },
+    {
+      "path": "docs/drafts/INDEX.html",
+      "sha256": "78524b2b084138fcb7dcf9518e5d9e45001fe1453f07630e1e30b8c6d6d324d0"
+    }
+  ],
+  "local_link_checks": 204,
+  "errors": [],
+  "remaining_work": [
+    "Build Settings/Layers R02 by inheriting B07 shell; preserve unchanged regions before full behavioral suite",
+    "Obtain usable same-state current Qt captures at recorded client size/DPI, compare each mapped slice before UI completion",
+    "Exact new Settings/Layers approval, Qt migration and real engine/I/O gates remain separate"
+  ]
+}

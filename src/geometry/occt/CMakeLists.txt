@@ -5,7 +5,13 @@ add_library(geometry_occt STATIC
     OcctSurfaceMapper.cpp
     OcctCurveOperations.cpp
     OcctTubeAnalyzer.cpp
+    OcctSourceCurves.cpp
     OcctStepReader.cpp
+    OcctPartBuilder.cpp
+    OcctSectionWires.cpp
+    OcctAxisCandidates.cpp
+    OcctClosedRecognition.cpp
+    OcctOpenProfileRecognition.cpp
     DxfReader.cpp
     GeometryFactoryImpl.cpp
 )
@@ -29,6 +35,7 @@ endif()
 # OpenCASCADE integration
 if(USE_OCCT)
     find_package(OpenCASCADE REQUIRED CONFIG)
+    include("${PROJECT_SOURCE_DIR}/cmake/RelocateOcctWindows.cmake")
 
     target_compile_definitions(geometry_occt PUBLIC LTC_HAS_OCCT=1)
 
@@ -56,5 +63,10 @@ if(USE_OCCT)
         TKDESTEP
         TKDE
         TKXSBase
+
+        # Primitives + Boolean + Fillet (part builder — draw part)
+        TKPrim
+        TKBO
+        TKFillet
     )
 endif()

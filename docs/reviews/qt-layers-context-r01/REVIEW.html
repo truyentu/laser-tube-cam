@@ -1,0 +1,24 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qt Settings/Layers · common context</title>
+<style>body{font:15px/1.6 "Segoe UI",sans-serif;background:#edf2f5;color:#253340;margin:24px}section{padding:16px;border:1px solid #b8cbd8;background:white;margin:20px 0}.scroll{overflow:auto}img{display:block;max-width:none}a{color:#176b99}.note{padding:12px;border-left:3px solid #b58b38;background:#fff6df}code{overflow-wrap:anywhere}</style>
+<h1>Settings/Layers · font và common fixture</h1><p>Đây là ảnh Qt thực tế trong project. R02 vẫn là design authority; implementation chưa được nghiệm thu.</p>
+<p class="note">Title/eyebrow và dữ liệu context đã được sửa. Pixel fidelity còn cần review. Schematic chỉ dùng cho capture so sánh; OCCT được chụp riêng. Các capability chưa có vẫn disabled.</p>
+<p><a href="FINDINGS.md">Findings</a> · <a href="EVIDENCE.json">Provenance</a> · <a href="DIAGNOSTICS.json">Font measurements</a> · <a href="DESKTOP.html">Final-hash desktop</a></p>
+<section><h2>editor</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/context-final01-editor/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/editor.png" alt="editor approved left Qt right"></div></section>
+<section><h2>engrave</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/context-final01-engrave/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/engrave.png" alt="engrave approved left Qt right"></div></section>
+<section><h2>invalid</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/context-final01-invalid/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/invalid.png" alt="invalid approved left Qt right"></div></section>
+<section><h2>assign</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/context-final01-assign/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/assign.png" alt="assign approved left Qt right"></div></section>
+<section><h2>no-selection</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/context-final01-no-selection/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/no-selection.png" alt="no-selection approved left Qt right"></div></section>
+<section><h2>workspace · same layer fixture</h2><p>Exact frozen workspace reference. Reference trái / Qt phải; cùng1366×768/DPR1.</p>
+<p><a href="workspace/workspace-full.png">Native-size full</a></p><div class="scroll"><img src="workspace/workspace-full.png" alt="workspace full"></div>
+<p><a href="workspace/workspace-context.png">Native-size context</a></p><div class="scroll"><img src="workspace/workspace-context.png" alt="workspace context"></div>
+<p><a href="workspace/workspace-scene.png">Native-size scene</a></p><div class="scroll"><img src="workspace/workspace-scene.png" alt="workspace scene"></div>
+<p><a href="../../../debug_output/qt-workspace-r02/context-final01-workspace-occt/client.png">Actual OCCT · cùng profile và layer context</a></p></section>
+<section><h2>workspace-result · same layer fixture</h2><p>Reference bổ sung: closed result rB, render từ frozen source; chưa phải state PNG được duyệt riêng.. Reference trái / Qt phải; cùng1366×768/DPR1.</p>
+<p><a href="workspace/workspace-result-full.png">Native-size full</a></p><div class="scroll"><img src="workspace/workspace-result-full.png" alt="workspace-result full"></div>
+<p><a href="workspace/workspace-result-context.png">Native-size context</a></p><div class="scroll"><img src="workspace/workspace-result-context.png" alt="workspace-result context"></div>
+<p><a href="workspace/workspace-result-scene.png">Native-size scene</a></p><div class="scroll"><img src="workspace/workspace-result-scene.png" alt="workspace-result scene"></div>
+<p><a href="../../../debug_output/qt-workspace-r02/context-final01-workspace-result-occt/client.png">Actual OCCT · cùng profile và layer context</a></p></section>
+<section><p>assign-eyebrow: R02 / old37b6 / final, nearest-neighbor2×.</p><div class="scroll"><img src="details/assign-eyebrow.png" alt="assign-eyebrow"></div></section>
+<section><p>assign-title: R02 / old37b6 / final, nearest-neighbor2×.</p><div class="scroll"><img src="details/assign-title.png" alt="assign-title"></div></section>
+<section><p>editor-eyebrow: R02 / old37b6 / final, nearest-neighbor2×.</p><div class="scroll"><img src="details/editor-eyebrow.png" alt="editor-eyebrow"></div></section>
+<section><p>editor-title: R02 / old37b6 / final, nearest-neighbor2×.</p><div class="scroll"><img src="details/editor-title.png" alt="editor-title"></div></section>

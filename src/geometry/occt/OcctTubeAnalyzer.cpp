@@ -1,10 +1,13 @@
 #include "OcctTubeAnalyzer.h"
+#include "OcctClosedRecognition.h"
+#include "OcctOpenProfileRecognition.h"
 #include <core/tolerances.h>
 
 #ifdef LTC_HAS_OCCT
 #include <BRep_Tool.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepAdaptor_Curve.hxx>
+#include <Adaptor3d_Curve.hxx>
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRepBuilderAPI_Transform.hxx>
 #include <BRepTools_WireExplorer.hxx>
@@ -28,22 +31,53 @@
 #include <TopoDS_Wire.hxx>
 #include <TopoDS_Edge.hxx>
 #include <Bnd_Box.hxx>
+#include <core/tolerances.h>
 #include <gp_Cylinder.hxx>
 #include <gp_Pln.hxx>
+#include <gp_Quaternion.hxx>
+#include <gp_Elips.hxx>
+#include <numbers>
 #include <cmath>
 #include <algorithm>
 #endif
 
 namespace ltc {
 
+void OcctTubeAnalyzer::setProfileSteelMode(bool enabled) {
+    if(profileSteelMode_==enabled)return;
+    profileSteelMode_=enabled;recognitionError_.clear();
+#ifdef LTC_HAS_OCCT
+    if(!originalShape_.IsNull())shape_=originalShape_;
+    normalized_=false;indexed_=false;classified_=false;faceClasses_.clear();
+#endif
+}
+
+void OcctTubeAnalyzer::setOnlyOuterWall(bool enabled) {
+    if(onlyOuterWall_==enabled)return;
+    onlyOuterWall_=enabled;recognitionError_.clear();
+#ifdef LTC_HAS_OCCT
+    if(!originalShape_.IsNull())shape_=originalShape_;
+    normalized_=false;indexed_=false;classified_=false;faceClasses_.clear();
+#endif
+}
+
 #ifdef LTC_HAS_OCCT
 
 void OcctTubeAnalyzer::setShape(const TopoDS_Shape& shape) {
     shape_ = shape;
+    originalShape_=shape;manualAxisIndex_=-1;classified_=false;faceClasses_.clear();
     indexed_ = false;
     normalized_ = false;
+    axisHint_ = 0;  // Reset hint
     faceMap_.Clear();
     wireMap_.Clear();
+}
+
+void OcctTubeAnalyzer::setAxisHint(char axis) {
+    axisHint_ = axis;  // 'X', 'Y', 'Z', or 0 for Auto
+    if(!originalShape_.IsNull())shape_=originalShape_;
+    indexed_=false;classified_=false;faceClasses_.clear();manualAxisIndex_=-1;
+    normalized_ = false;  // Force re-normalize with new hint
 }
 
 void OcctTubeAnalyzer::buildIndex() {
@@ -51,6 +85,11 @@ void OcctTubeAnalyzer::buildIndex() {
 
     faceMap_.Clear();
     wireMap_.Clear();
+
+    // TopExp::MapShapes ném Standard_NullObject nếu shape null. Analyzer chưa
+    // setShape() là trạng thái hợp lệ (vừa khởi tạo), nên thoát êm với index rỗng
+    // để tầng trên thấy "không có face" thay vì nhận exception.
+    if (shape_.IsNull()) return;
 
     // Index faces
     TopExp::MapShapes(shape_, TopAbs_FACE, faceMap_);
@@ -76,73 +115,70 @@ void OcctTubeAnalyzer::buildIndex() {
 }
 
 void OcctTubeAnalyzer::normalizeOrientation() {
-    if (normalized_ || shape_.IsNull()) return;
-
-    // Find largest cylindrical face to determine tube axis
-    TopTools_IndexedMapOfShape tempFaceMap;
-    TopExp::MapShapes(shape_, TopAbs_FACE, tempFaceMap);
-
-    double bestArea = 0;
-    gp_Ax1 tubeAxis;
-    gp_Pnt tubeOrigin;
-    bool found = false;
-
-    for (int i = 1; i <= tempFaceMap.Extent(); i++) {
-        const TopoDS_Face& face = TopoDS::Face(tempFaceMap(i));
-        BRepAdaptor_Surface surf(face);
-        if (surf.GetType() == GeomAbs_Cylinder) {
-            GProp_GProps props;
-            BRepGProp::SurfaceProperties(face, props);
-            double area = props.Mass();
-            if (area > bestArea) {
-                bestArea = area;
-                gp_Cylinder cyl = surf.Cylinder();
-                tubeAxis = cyl.Axis();
-                tubeOrigin = cyl.Axis().Location();
-                found = true;
+    if(normalized_ || shape_.IsNull())return;
+    const auto axes=candidateAxes();if(axes.empty())return;
+    Vec3 chosen=axes.front();
+    if(manualAxisIndex_>=0)chosen=axes[static_cast<std::size_t>(manualAxisIndex_)%axes.size()];
+    else if(axisHint_!=0)chosen=axisHint_=='X'?Vec3{1,0,0}:axisHint_=='Y'?Vec3{0,1,0}:Vec3{0,0,1};
+    gp_Dir from(chosen.x,chosen.y,chosen.z),to(1,0,0);
+    if(from.Dot(to)<1-tol::parallel) {
+        gp_Trsf turn;turn.SetRotation(gp_Quaternion(from,to));
+        shape_=BRepBuilderAPI_Transform(shape_,turn,true).Shape();
+    }
+    // Axis alignment leaves an arbitrary roll. Recover the transverse frame
+    // from the section itself: widest longitudinal wall normal -> Y, or the
+    // analytic ellipse major axis -> Z. This also handles exchanged Y/Z.
+    double planeArea=0,ellipseRadius=0,rollAngle=0;
+    for(TopExp_Explorer e(shape_,TopAbs_FACE);e.More();e.Next()) {
+        const auto face=TopoDS::Face(e.Current());BRepAdaptor_Surface surface(face);
+        if(surface.GetType()==GeomAbs_SurfaceOfExtrusion && std::abs(surface.Direction().X())>1-tol::parallel) {
+            const auto basis=surface.BasisCurve();
+            if(basis->GetType()==GeomAbs_Ellipse && basis->Ellipse().MajorRadius()>ellipseRadius) {
+                const auto ellipse=basis->Ellipse();ellipseRadius=ellipse.MajorRadius();
+                const auto major=ellipse.XAxis().Direction();rollAngle=std::atan2(major.Y(),major.Z());
             }
         }
-    }
-
-    if (!found) { normalized_ = true; return; }
-
-    // Check if already aligned to X axis
-    gp_Dir tubeDir = tubeAxis.Direction();
-    if (std::abs(tubeDir.X()) > 0.999) {
-        // Already X-aligned, just translate origin to X=0
-        if (tubeOrigin.Distance(gp_Pnt(0, 0, 0)) > 0.01) {
-            gp_Trsf trsf;
-            trsf.SetTranslation(gp_Vec(tubeOrigin, gp_Pnt(0, 0, 0)));
-            BRepBuilderAPI_Transform xform(shape_, trsf, true);
-            shape_ = xform.Shape();
-            indexed_ = false;
+        if(surface.GetType()==GeomAbs_Plane && ellipseRadius==0) {
+            const auto n=surface.Plane().Axis().Direction();
+            if(std::abs(n.X())>tol::parallel)continue;
+            GProp_GProps area;BRepGProp::SurfaceProperties(face,area);
+            if(area.Mass()>planeArea){planeArea=area.Mass();rollAngle=-std::atan2(n.Z(),n.Y());}
         }
-        normalized_ = true;
-        return;
     }
-
-    // Build coordinate system from detected tube axis
-    // Tube axis direction → becomes X
-    gp_Dir xDir = tubeDir;
-    // Find perpendicular direction for Y
-    gp_Dir yDir;
-    if (std::abs(xDir.Z()) < 0.9) {
-        yDir = gp_Dir(0, 0, 1).Crossed(xDir);
-    } else {
-        yDir = gp_Dir(0, 1, 0).Crossed(xDir);
+    rollAngle=std::remainder(rollAngle,std::numbers::pi);
+    if(std::abs(rollAngle)>tol::angleDeg*std::numbers::pi/180) {
+        gp_Trsf roll;roll.SetRotation(gp_Ax1(gp_Pnt(0,0,0),gp_Dir(1,0,0)),rollAngle);
+        shape_=BRepBuilderAPI_Transform(shape_,roll,true).Shape();
     }
+    // Cylinder fillet axes are offset from the centerline. Center the whole
+    // transverse envelope, never translate a corner's axis to the tube origin.
+    Bnd_Box box;box.SetGap(0);BRepBndLib::AddOptimal(shape_,box,false,false);
+    double x0,y0,z0,x1,y1,z1;box.Get(x0,y0,z0,x1,y1,z1);
+    gp_Trsf shift;shift.SetTranslation(gp_Vec(-x0,-(y0+y1)/2,-(z0+z1)/2));
+    shape_=BRepBuilderAPI_Transform(shape_,shift,true).Shape();
+    indexed_=false;classified_=false;faceClasses_.clear();normalized_=true;
+}
+void OcctTubeAnalyzer::shiftMinXToOrigin() {
+    if (shape_.IsNull()) return;
 
-    gp_Ax3 fromSystem(tubeOrigin, xDir, yDir);
-    gp_Ax3 toSystem(gp_Pnt(0, 0, 0), gp_Dir(1, 0, 0), gp_Dir(0, 1, 0));
+    Bnd_Box box;
+    box.SetGap(0.0);
+    // AddOptimal() chứ không phải Add(): Add() lấy bbox từ tessellation nếu shape
+    // đã được triangulate, cho kết quả phồng tới vài mm — đo thực tế trên ống D51
+    // thấy lệch 2mm so với geometry thật. Sai số đó dịch cả datum X nên vượt xa
+    // tol::chordCut. AddOptimal() tính từ curve/surface gốc.
+    BRepBndLib::AddOptimal(shape_, box);
+    if (box.IsVoid()) return;
 
-    gp_Trsf trsf;
-    trsf.SetDisplacement(fromSystem, toSystem);
+    double xmin, ymin, zmin, xmax, ymax, zmax;
+    box.Get(xmin, ymin, zmin, xmax, ymax, zmax);
+    if (std::abs(xmin) < tol::gapClose) return;
 
-    BRepBuilderAPI_Transform xform(shape_, trsf, true);
+    gp_Trsf shift;
+    shift.SetTranslation(gp_Vec(-xmin, 0.0, 0.0));
+    BRepBuilderAPI_Transform xform(shape_, shift, true);
     shape_ = xform.Shape();
-
     indexed_ = false;
-    normalized_ = true;
 }
 
 bool OcctTubeAnalyzer::loadFromFile(const std::filesystem::path& path) {
@@ -151,106 +187,28 @@ bool OcctTubeAnalyzer::loadFromFile(const std::filesystem::path& path) {
     if (status != IFSelect_RetDone) return false;
 
     reader.TransferRoots();
-    shape_ = reader.OneShape();
-    indexed_ = false;
+    setShape(reader.OneShape());
     return !shape_.IsNull();
 }
 
 std::optional<TubeInfo> OcctTubeAnalyzer::analyzeTube() {
-    if (shape_.IsNull()) return std::nullopt;
-    buildIndex();
-
-    TubeInfo info;
-
-    // Find largest cylindrical face → main tube
-    double bestArea = 0;
-    gp_Cylinder bestCyl;
-    bool foundCyl = false;
-
-    for (int i = 1; i <= faceMap_.Extent(); i++) {
-        const TopoDS_Face& face = TopoDS::Face(faceMap_(i));
-        BRepAdaptor_Surface surf(face);
-
-        if (surf.GetType() == GeomAbs_Cylinder) {
-            GProp_GProps props;
-            BRepGProp::SurfaceProperties(face, props);
-            double area = props.Mass();
-
-            if (area > bestArea) {
-                bestArea = area;
-                bestCyl = surf.Cylinder();
-                foundCyl = true;
-            }
-        }
-    }
-
-    if (foundCyl) {
-        info.profileType = ProfileType::Round;
-        info.mainCylinder.radius = bestCyl.Radius();
-        info.mainCylinder.axis = {bestCyl.Axis().Direction().X(),
-                                   bestCyl.Axis().Direction().Y(),
-                                   bestCyl.Axis().Direction().Z()};
-        info.mainCylinder.origin = {bestCyl.Axis().Location().X(),
-                                     bestCyl.Axis().Location().Y(),
-                                     bestCyl.Axis().Location().Z()};
-
-        // Compute tube length from bounding box along axis
-        Bnd_Box bbox;
-        BRepBndLib::Add(shape_, bbox);
-        double xmin, ymin, zmin, xmax, ymax, zmax;
-        bbox.Get(xmin, ymin, zmin, xmax, ymax, zmax);
-
-        // Length along tube axis (assume X axis aligned)
-        gp_Dir axDir = bestCyl.Axis().Direction();
-        if (std::abs(axDir.X()) > 0.9) {
-            info.length = xmax - xmin;
-        } else if (std::abs(axDir.Y()) > 0.9) {
-            info.length = ymax - ymin;
-        } else {
-            info.length = zmax - zmin;
-        }
-
-        info.startPoint = {xmin, 0, 0};
-        info.endPoint = {xmax, 0, 0};
+    if(shape_.IsNull())return {};
+    normalizeOrientation();recognitionError_.clear();
+    if(profileSteelMode_) {
+        if(auto info=recognizeOcctOpenProfile(shape_)){indexed_=false;classified_=false;faceClasses_.clear();buildIndex();return info;}
+        recognitionError_=recognizeOcctClosedSection(shape_,onlyOuterWall_)?"Closed tube requires turning off Profile / section steel":
+            "Cannot identify a verified Angle / Channel / HBeam section on the selected axis";
     } else {
-        // Check for rectangular tube (4 large planar faces)
-        int planarCount = 0;
-        double maxWidth = 0, maxHeight = 0;
-        for (int i = 1; i <= faceMap_.Extent(); i++) {
-            const TopoDS_Face& face = TopoDS::Face(faceMap_(i));
-            BRepAdaptor_Surface surf(face);
-            if (surf.GetType() == GeomAbs_Plane) {
-                planarCount++;
-                Bnd_Box fbox;
-                BRepBndLib::Add(face, fbox);
-                double fxmin, fymin, fzmin, fxmax, fymax, fzmax;
-                fbox.Get(fxmin, fymin, fzmin, fxmax, fymax, fzmax);
-                double w = fzmax - fzmin;
-                double h = fymax - fymin;
-                maxWidth = std::max(maxWidth, w);
-                maxHeight = std::max(maxHeight, h);
-            }
-        }
-        if (planarCount >= 4) {
-            info.profileType = ProfileType::Rectangular;
-            info.width = maxWidth;
-            info.height = maxHeight;
-
-            Bnd_Box bbox;
-            BRepBndLib::Add(shape_, bbox);
-            double xmin, ymin, zmin, xmax, ymax, zmax;
-            bbox.Get(xmin, ymin, zmin, xmax, ymax, zmax);
-            info.length = xmax - xmin;
-        } else {
-            return std::nullopt;
-        }
+        if(auto info=recognizeOcctClosedSection(shape_,onlyOuterWall_)){buildIndex();return info;}
+        auto probe=shape_;
+        recognitionError_=recognizeOcctOpenProfile(probe)?"Open section requires Profile / section steel option":
+            "Cannot identify a verified hollow closed tube on the selected axis";
     }
-
-    return info;
+    return {};
 }
-
 std::vector<FaceInfo> OcctTubeAnalyzer::getFaces() {
     buildIndex();
+    classifyFaces();
     std::vector<FaceInfo> result;
 
     for (int i = 1; i <= faceMap_.Extent(); i++) {
@@ -275,25 +233,8 @@ std::vector<FaceInfo> OcctTubeAnalyzer::getFaces() {
         fi.bbox.min = {xmin, ymin, zmin};
         fi.bbox.max = {xmax, ymax, zmax};
 
-        // Check if main tube face (largest cylindrical)
-        if (fi.surfaceType == SurfaceType::Cylindrical) {
-            GProp_GProps props;
-            BRepGProp::SurfaceProperties(face, props);
-            fi.isMainTubeFace = (props.Mass() > 100.0);  // heuristic
-
-            // Determine outer vs inner by normal direction
-            Standard_Real uMid = (surf.FirstUParameter() + surf.LastUParameter()) / 2.0;
-            Standard_Real vMid = (surf.FirstVParameter() + surf.LastVParameter()) / 2.0;
-            gp_Pnt pt;
-            gp_Vec du, dv;
-            surf.D1(uMid, vMid, pt, du, dv);
-            gp_Vec normal = du.Crossed(dv);
-            if (face.Orientation() == TopAbs_REVERSED) normal.Reverse();
-            // Radial vector from X-axis (tube axis after normalize)
-            gp_Vec radial(0, pt.Y(), pt.Z());
-            fi.isOuterSurface = (radial.Magnitude() > 1e-10 && normal.Dot(radial) > 0);
-        }
-
+        fi.isMainTubeFace=faceClasses_[i]==FaceClass::OuterTube || faceClasses_[i]==FaceClass::InnerTube;
+        fi.isOuterSurface=faceClasses_[i]==FaceClass::OuterTube;
         result.push_back(fi);
     }
     return result;
@@ -319,6 +260,18 @@ std::vector<WireLoopInfo> OcctTubeAnalyzer::getInnerLoops(int faceId) {
 
         // Skip outer wire — only collect inner wires (holes)
         if (wire.IsSame(outerWire)) continue;
+
+        // A periodic face's trim wire can be classified as inner after a hole
+        // crosses its seam. Repeated seam edges are parameter-domain closure,
+        // not a physical cut loop; boundary-edge recognition handles that hole.
+        bool containsSeam = false;
+        for (TopExp_Explorer edges(wire, TopAbs_EDGE); edges.More(); edges.Next()) {
+            if (BRep_Tool::IsClosed(TopoDS::Edge(edges.Current()), face)) {
+                containsSeam = true;
+                break;
+            }
+        }
+        if (containsSeam) continue;
 
         int wireIdx = wireMap_.FindIndex(wire);
         if (wireIdx < 1) {
@@ -385,6 +338,7 @@ std::vector<Vec3> OcctTubeAnalyzer::discretizeLoop(int loopId, double chordError
             }
         }
     }
+
     return points;
 }
 
@@ -402,6 +356,30 @@ SurfaceType OcctTubeAnalyzer::getSurfaceType(int faceId) {
         case GeomAbs_BSplineSurface: return SurfaceType::BSpline;
         default:               return SurfaceType::Other;
     }
+}
+
+std::vector<Vec3> OcctTubeAnalyzer::innerWallLoop(int loopId,double chordError) {
+    if(onlyOuterWall_)return {};
+    buildIndex();classifyFaces();
+    if(loopId<1||loopId>wireMap_.Extent())return {};
+    TopTools_IndexedMapOfShape walls,edges;
+    for(TopExp_Explorer e(wireMap_(loopId),TopAbs_EDGE);e.More();e.Next()) {
+        if(!edgeFaceMap_.Contains(e.Current()))continue;
+        for(const auto &face:edgeFaceMap_.FindFromKey(e.Current())) {
+            const auto c=faceClasses_[faceMap_.FindIndex(face)];
+            if(c==FaceClass::HoleWall||c==FaceClass::CutFace)walls.Add(face);
+        }
+    }
+    for(int w=1;w<=walls.Extent();++w)for(TopExp_Explorer e(walls(w),TopAbs_EDGE);e.More();e.Next()) {
+        if(!edgeFaceMap_.Contains(e.Current()))continue;
+        for(const auto &f:edgeFaceMap_.FindFromKey(e.Current()))
+            if(faceClasses_[faceMap_.FindIndex(f)]==FaceClass::InnerTube)edges.Add(e.Current());
+    }
+    std::vector<TopoDS_Edge> list;
+    for(int i=1;i<=edges.Extent();++i)list.push_back(TopoDS::Edge(edges(i)));
+    const auto loops=chainEdgesIntoLoops(list);
+    if(loops.size()!=1)return {}; // ambiguous/missing bore must not fabricate an envelope
+    const int id=wireMap_.Add(loops.front());return discretizeLoop(id,chordError);
 }
 
 std::pair<int, int> OcctTubeAnalyzer::getAdjacentFaces(int edgeId) {
@@ -442,108 +420,88 @@ bool OcctTubeAnalyzer::healTopology(double tolerance) {
 }
 
 void OcctTubeAnalyzer::classifyFaces() {
-    if (classified_) return;
-    buildIndex();
-
-    // Find main tube: largest cylindrical face by area
-    double bestArea = 0;
-    double tubeRadius = 0;
-    for (int i = 1; i <= faceMap_.Extent(); i++) {
-        const TopoDS_Face& face = TopoDS::Face(faceMap_(i));
-        BRepAdaptor_Surface surf(face);
-        if (surf.GetType() == GeomAbs_Cylinder) {
-            GProp_GProps props;
-            BRepGProp::SurfaceProperties(face, props);
-            double area = props.Mass();
-            if (area > bestArea) {
-                bestArea = area;
-                tubeRadius = surf.Cylinder().Radius();
+    if(classified_ || shape_.IsNull())return;
+    buildIndex();faceClasses_.clear();
+    Bnd_Box box;box.SetGap(0);BRepBndLib::AddOptimal(shape_,box,false,false);
+    double x0,y0,z0,x1,y1,z1;box.Get(x0,y0,z0,x1,y1,z1);detectedLength_=x1-x0;
+    const double endZone=std::min(5.,detectedLength_*.05);
+    const bool hasSolids=TopExp_Explorer(shape_,TopAbs_SOLID).More();
+    const double spanY = y1 - y0;
+    const double spanZ = z1 - z0;
+    const double outerHalfMax = 0.5 * std::max(spanY, spanZ);
+    bool hasOuterBoundingPlane = false;
+    for(int i=1;i<=faceMap_.Extent();++i) {
+        const auto f=TopoDS::Face(faceMap_(i));BRepAdaptor_Surface s(f);
+        if(s.GetType()!=GeomAbs_Plane)continue;
+        gp_Pnt p;gp_Vec du,dv;
+        s.D1((s.FirstUParameter()+s.LastUParameter())/2,(s.FirstVParameter()+s.LastVParameter())/2,p,du,dv);
+        auto n=du.Crossed(dv);if(f.Orientation()==TopAbs_REVERSED)n.Reverse();
+        if(n.Magnitude()<=tol::parallel)continue;
+        n/=n.Magnitude();
+        if(std::abs(n.X())>tol::parallel)continue;
+        const double dOut=n.Y()*p.Y()+n.Z()*p.Z();
+        if(dOut>0 && ( (std::abs(n.Y())>1-tol::parallel && std::abs(std::abs(p.Y())-0.5*spanY)<=tol::gapClose*4.0) ||
+                       (std::abs(n.Z())>1-tol::parallel && std::abs(std::abs(p.Z())-0.5*spanZ)<=tol::gapClose*4.0) )) {
+            hasOuterBoundingPlane=true;break;
+        }
+    }
+    bool hasClosedPeriodicTubeWall=false;
+    for(int i=1;i<=faceMap_.Extent();++i) {
+        BRepAdaptor_Surface s(TopoDS::Face(faceMap_(i)));
+        if(s.GetType()==GeomAbs_SurfaceOfExtrusion && std::abs(s.Direction().X())>1-tol::parallel &&
+           s.BasisCurve()->GetType()==GeomAbs_Ellipse) {
+            hasClosedPeriodicTubeWall=true;break;
+        }
+        if(!hasOuterBoundingPlane && s.GetType()==GeomAbs_Cylinder &&
+           std::abs(s.Cylinder().Axis().Direction().X())>1-tol::parallel) {
+            const gp_Pnt loc=s.Cylinder().Location();
+            if(std::hypot(loc.Y(),loc.Z())<=tol::gapClose*4.0 &&
+               std::abs(s.Cylinder().Radius()-outerHalfMax)<=tol::gapClose*4.0) {
+                hasClosedPeriodicTubeWall=true;break;
             }
         }
     }
-    detectedRadius_ = tubeRadius;
-
-    // Compute tube length from bounding box
-    Bnd_Box shapeBbox;
-    BRepBndLib::Add(shape_, shapeBbox);
-    double xmin, ymin, zmin, xmax, ymax, zmax;
-    shapeBbox.Get(xmin, ymin, zmin, xmax, ymax, zmax);
-    detectedLength_ = xmax - xmin;
-
-    // Classify each face
-    const double radiusTol = tol::gapClose;
-    const double axisTol = 1.0 - tol::parallel;
-    const double endTol = std::min(5.0, detectedLength_ * 0.05);
-
-    for (int i = 1; i <= faceMap_.Extent(); i++) {
-        const TopoDS_Face& face = TopoDS::Face(faceMap_(i));
-        BRepAdaptor_Surface surf(face);
-
-        switch (surf.GetType()) {
-        case GeomAbs_Cylinder: {
-            gp_Cylinder cyl = surf.Cylinder();
-            gp_Dir cylAxis = cyl.Axis().Direction();
-            double cylRadius = cyl.Radius();
-
-            // Check if same axis as tube (X after normalize)
-            double axisDot = std::abs(cylAxis.X());
-
-            if (axisDot > axisTol && std::abs(cylRadius - tubeRadius) < radiusTol) {
-                // Same cylinder as tube — check normal direction
-                Standard_Real uMid = (surf.FirstUParameter() + surf.LastUParameter()) / 2.0;
-                Standard_Real vMid = (surf.FirstVParameter() + surf.LastVParameter()) / 2.0;
-                gp_Pnt pt;
-                gp_Vec du, dv;
-                surf.D1(uMid, vMid, pt, du, dv);
-                gp_Vec normal = du.Crossed(dv);
-                if (face.Orientation() == TopAbs_REVERSED) normal.Reverse();
-
-                // Radial vector from X-axis
-                gp_Vec radial(0, pt.Y(), pt.Z());
-                if (radial.Magnitude() > 1e-10) {
-                    faceClasses_[i] = (normal.Dot(radial) > 0)
-                        ? FaceClass::OuterTube : FaceClass::InnerTube;
-                } else {
-                    faceClasses_[i] = FaceClass::OuterTube;
+    for(int i=1;i<=faceMap_.Extent();++i) {
+        const auto face=TopoDS::Face(faceMap_(i));BRepAdaptor_Surface surface(face);
+        gp_Pnt point;gp_Vec du,dv;
+        surface.D1((surface.FirstUParameter()+surface.LastUParameter())/2,
+            (surface.FirstVParameter()+surface.LastVParameter())/2,point,du,dv);
+        auto normal=du.Crossed(dv);if(face.Orientation()==TopAbs_REVERSED)normal.Reverse();
+        const double magnitude=normal.Magnitude();
+        if(magnitude<=tol::parallel){faceClasses_[i]=FaceClass::Other;continue;}
+        normal/=magnitude;
+        bool axial=false;
+        if(surface.GetType()==GeomAbs_Cylinder) {
+            axial=std::abs(surface.Cylinder().Axis().Direction().X())>1-tol::parallel;
+            if(!axial){faceClasses_[i]=FaceClass::HoleWall;continue;}
+        } else if(surface.GetType()==GeomAbs_Plane) {
+            if(std::abs(normal.X())<=tol::parallel) {
+                if(hasClosedPeriodicTubeWall) {
+                    faceClasses_[i]=FaceClass::HoleWall;continue;
                 }
-            } else if (axisDot < 0.1) {
-                // Axis perpendicular to tube → radial hole wall
-                faceClasses_[i] = FaceClass::HoleWall;
-            } else {
-                faceClasses_[i] = FaceClass::Other;
-            }
-            break;
-        }
-        case GeomAbs_Plane: {
-            gp_Pln plane = surf.Plane();
-            gp_Dir planeNormal = plane.Axis().Direction();
-
-            if (std::abs(planeNormal.X()) > 0.9) {
-                // Normal ≈ tube axis → potential end cap
-                Bnd_Box fbox;
-                BRepBndLib::Add(face, fbox);
-                double fxmin, fymin, fzmin, fxmax, fymax, fzmax;
-                fbox.Get(fxmin, fymin, fzmin, fxmax, fymax, fzmax);
-                double faceCenterX = (fxmin + fxmax) / 2.0;
-
-                if (faceCenterX < xmin + endTol || faceCenterX > xmax - endTol) {
-                    faceClasses_[i] = FaceClass::EndCap;
-                } else {
-                    faceClasses_[i] = FaceClass::CutFace;
+                Bnd_Box fbox;fbox.SetGap(0);BRepBndLib::AddOptimal(face,fbox,false,false);
+                double fx0,fy0,fz0,fx1,fy1,fz1;fbox.Get(fx0,fy0,fz0,fx1,fy1,fz1);
+                double tMin=1e30,tMax=-1e30;
+                for(double cy:{fy0,fy1})for(double cz:{fz0,fz1}) {
+                    const double t=-normal.Z()*cy+normal.Y()*cz;
+                    tMin=std::min(tMin,t);tMax=std::max(tMax,t);
                 }
-            } else {
-                faceClasses_[i] = FaceClass::CutFace;
+                if(fx0>x0+endZone && fx1<x1-endZone && (tMin>tol::coincident || tMax<-tol::coincident)) {
+                    faceClasses_[i]=FaceClass::HoleWall;continue;
+                }
+                axial=true;
             }
-            break;
-        }
-        default:
-            faceClasses_[i] = FaceClass::Other;
-            break;
-        }
+        } else axial=std::abs(normal.X())<=tol::parallel && (surface.GetType()==GeomAbs_SurfaceOfExtrusion || surface.GetType()==GeomAbs_BSplineSurface);
+        if(axial)faceClasses_[i]=(onlyOuterWall_&&!hasSolids)||normal.Y()*point.Y()+normal.Z()*point.Z()>0?FaceClass::OuterTube:FaceClass::InnerTube;
+        else if(surface.GetType()==GeomAbs_Plane) {
+            Bnd_Box bounds;BRepBndLib::AddOptimal(face,bounds,false,false);
+            double a,b,c,d,e,f;bounds.Get(a,b,c,d,e,f);
+            const double center=(a+d)/2;
+            faceClasses_[i]=center<x0+endZone || center>x1-endZone?FaceClass::EndCap:FaceClass::CutFace;
+        } else faceClasses_[i]=FaceClass::Other;
     }
-    classified_ = true;
+    classified_=true;
 }
-
 std::vector<TopoDS_Edge> OcctTubeAnalyzer::findCutBoundaryEdges() {
     std::vector<TopoDS_Edge> result;
 
@@ -553,6 +511,17 @@ std::vector<TopoDS_Edge> OcctTubeAnalyzer::findCutBoundaryEdges() {
     for (int i = 1; i <= localEdgeFaceMap.Extent(); i++) {
         TopoDS_Edge edge = TopoDS::Edge(localEdgeFaceMap.FindKey(i));
         const TopTools_ListOfShape& faces = localEdgeFaceMap.FindFromIndex(i);
+
+        // Free boundary edges on single-skin shell outer wall when onlyOuterWall_ is active
+        if (onlyOuterWall_ && faces.Extent() == 1) {
+            TopoDS_Face f1 = TopoDS::Face(faces.First());
+            if (BRep_Tool::IsClosed(edge, f1) || BRep_Tool::Degenerated(edge)) continue;
+            const int id1 = faceMap_.FindIndex(f1);
+            if (id1 >= 1 && faceClasses_[id1] == FaceClass::OuterTube) {
+                result.push_back(edge);
+            }
+            continue;
+        }
 
         // Guard: exactly 2 adjacent faces
         if (faces.Extent() != 2) continue;
@@ -688,7 +657,9 @@ std::vector<TopoDS_Wire> OcctTubeAnalyzer::chainEdgesIntoLoops(
         }
 
         // Check if closed
-        if (currentPt.Distance(startPt) < tol::gapClose && chain.size() >= 3) {
+        // A complete CAD ellipse/circle can be a single closed edge. Edge
+        // count is not a polygon vertex count; closure is geometric here.
+        if (currentPt.Distance(startPt) < tol::gapClose) {
             BRepBuilderAPI_MakeWire wireBuilder;
             for (const auto& e : chain) wireBuilder.Add(e);
             if (wireBuilder.IsDone()) {
@@ -700,6 +671,9 @@ std::vector<TopoDS_Wire> OcctTubeAnalyzer::chainEdgesIntoLoops(
 }
 
 std::vector<CutLoopInfo> OcctTubeAnalyzer::getCutLoops() {
+    // An uninitialized analyzer has no geometry to classify or bound.
+    if (shape_.IsNull()) return {};
+
     buildIndex();
     classifyFaces();
 
@@ -733,6 +707,11 @@ std::vector<CutLoopInfo> OcctTubeAnalyzer::getCutLoops() {
     return result;
 }
 
+int OcctTubeAnalyzer::getShapeHandle() const {
+    // Return handle to normalized shape (1 = primary shape)
+    return shape_.IsNull() ? -1 : 1;
+}
+
 #else
 // Stub implementations when OCCT not available
 
@@ -745,6 +724,9 @@ SurfaceType OcctTubeAnalyzer::getSurfaceType(int) { return SurfaceType::Other; }
 std::pair<int, int> OcctTubeAnalyzer::getAdjacentFaces(int) { return {-1, -1}; }
 bool OcctTubeAnalyzer::healTopology(double) { return true; }
 std::vector<CutLoopInfo> OcctTubeAnalyzer::getCutLoops() { return {}; }
+std::vector<Vec3> OcctTubeAnalyzer::innerWallLoop(int,double) { return {}; }
+int OcctTubeAnalyzer::getShapeHandle() const { return -1; }
+void OcctTubeAnalyzer::setAxisHint(char) {}
 
 #endif
 

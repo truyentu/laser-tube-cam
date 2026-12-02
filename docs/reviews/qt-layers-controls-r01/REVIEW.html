@@ -1,0 +1,38 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Qt Layers control fidelity R01</title>
+<style>body{font:14px Segoe UI,sans-serif;background:#e9eef2;color:#253340;margin:24px}h1{font-size:25px}a{color:#17638d}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{padding:18px;background:white;margin:18px 0;border:1px solid #bdcbd5}figure{margin:0;min-width:0}img{display:block;width:100%;height:auto}figcaption{padding:8px;background:#eef3f6}p{line-height:1.6}button{padding:6px 10px;margin-right:8px}.native .pair{display:flex;overflow:auto}.native figure{flex:none}.native img{width:auto}@media(max-width:900px){.pair{grid-template-columns:1fr}}</style>
+<h1>Settings/Layers — Qt control fidelity R01</h1>
+<p>Exact target: TK-LAYERS-008-SL-R02-P1. Actual Debug/Machine OFF, client1366×768/DPR1.
+This viewer compares existing Qt implementation with the frozen target; it does not grant design/engine acceptance.</p>
+<p><a href="FINDINGS.md">Findings and limits</a> · <a href="EVIDENCE.json">Hashes/provenance</a></p>
+<p><b>Strict whole-dialog visual FAIL remains; full workspace CONTEXT_MISMATCH.</b> <a href="../qt-layers-desktop-r02/REVIEW.html">Fresh desktop QA</a></p><button onclick="document.body.classList.toggle('native')">Fit / native pixels</button>
+<section><h2>editor</h2>
+<p><a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png">Approved full PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-editor/client.png">Actual Qt client PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-editor/layout.json">Geometry/fonts</a></p>
+<div class="pair"><figure><figcaption>Approved R02 — crop aid</figcaption><a href="reference-crops/editor.png"><img src="reference-crops/editor.png" alt="Approved editor"></a></figure>
+<figure><figcaption>Actual Qt control-r02 — dialog grab</figcaption><a href="../../../debug_output/qt-workspace-r02/control-r02-editor/projectLayersDialog.png"><img src="../../../debug_output/qt-workspace-r02/control-r02-editor/projectLayersDialog.png" alt="Qt editor"></a></figure></div>
+<p><a href="pairs/editor.png">Native-size pair</a>. Full-state CONTEXT_MISMATCH; native glyph/artwork rasterization differences are recorded in findings.</p></section><section><h2>engrave</h2>
+<p><a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png">Approved full PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-engrave/client.png">Actual Qt client PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-engrave/layout.json">Geometry/fonts</a></p>
+<div class="pair"><figure><figcaption>Approved R02 — crop aid</figcaption><a href="reference-crops/engrave.png"><img src="reference-crops/engrave.png" alt="Approved engrave"></a></figure>
+<figure><figcaption>Actual Qt control-r02 — dialog grab</figcaption><a href="../../../debug_output/qt-workspace-r02/control-r02-engrave/projectLayersDialog.png"><img src="../../../debug_output/qt-workspace-r02/control-r02-engrave/projectLayersDialog.png" alt="Qt engrave"></a></figure></div>
+<p><a href="pairs/engrave.png">Native-size pair</a>. Full-state CONTEXT_MISMATCH; native glyph/artwork rasterization differences are recorded in findings.</p></section><section><h2>invalid</h2>
+<p><a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png">Approved full PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-invalid/client.png">Actual Qt client PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-invalid/layout.json">Geometry/fonts</a></p>
+<div class="pair"><figure><figcaption>Approved R02 — crop aid</figcaption><a href="reference-crops/invalid.png"><img src="reference-crops/invalid.png" alt="Approved invalid"></a></figure>
+<figure><figcaption>Actual Qt control-r02 — dialog grab</figcaption><a href="../../../debug_output/qt-workspace-r02/control-r02-invalid/projectLayersDialog.png"><img src="../../../debug_output/qt-workspace-r02/control-r02-invalid/projectLayersDialog.png" alt="Qt invalid"></a></figure></div>
+<p><a href="pairs/invalid.png">Native-size pair</a>. Full-state CONTEXT_MISMATCH; native glyph/artwork rasterization differences are recorded in findings.</p></section><section><h2>assign</h2>
+<p><a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png">Approved full PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-assign/client.png">Actual Qt client PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-assign/layout.json">Geometry/fonts</a></p>
+<div class="pair"><figure><figcaption>Approved R02 — crop aid</figcaption><a href="reference-crops/assign.png"><img src="reference-crops/assign.png" alt="Approved assign"></a></figure>
+<figure><figcaption>Actual Qt control-r02 — dialog grab</figcaption><a href="../../../debug_output/qt-workspace-r02/control-r02-assign/assignLayerDialog.png"><img src="../../../debug_output/qt-workspace-r02/control-r02-assign/assignLayerDialog.png" alt="Qt assign"></a></figure></div>
+<p><a href="pairs/assign.png">Native-size pair</a>. Full-state CONTEXT_MISMATCH; native glyph/artwork rasterization differences are recorded in findings.</p></section><section><h2>no-selection</h2>
+<p><a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png">Approved full PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-no-selection/client.png">Actual Qt client PNG</a> ·
+<a href="../../../debug_output/qt-workspace-r02/control-r02-no-selection/layout.json">Geometry/fonts</a></p>
+<div class="pair"><figure><figcaption>Approved R02 — crop aid</figcaption><a href="reference-crops/no-selection.png"><img src="reference-crops/no-selection.png" alt="Approved no-selection"></a></figure>
+<figure><figcaption>Actual Qt control-r02 — dialog grab</figcaption><a href="../../../debug_output/qt-workspace-r02/control-r02-no-selection/assignLayerDialog.png"><img src="../../../debug_output/qt-workspace-r02/control-r02-no-selection/assignLayerDialog.png" alt="Qt no-selection"></a></figure></div>
+<p><a href="pairs/no-selection.png">Native-size pair</a>. Full-state CONTEXT_MISMATCH; native glyph/artwork rasterization differences are recorded in findings.</p></section></html>

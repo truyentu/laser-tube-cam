@@ -1,0 +1,240 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B02/R01/prototype.html?state=loaded",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "waitFor",
+      "selector": "#tube-scene",
+      "timeout_ms": 500,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-standard",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "[data-profile=\"Square\"]",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-0",
+      "value": "80",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-0",
+      "value": "0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#diameter-error",
+      "text": "Proposed validation",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#parameters-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-0",
+      "value": "60",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "6",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#part-length",
+      "value": "300",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#left-x-axis",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#left-x-angle",
+      "value": "15",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-back",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-0",
+      "value": "60",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#part-length",
+      "value": "300",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#left-x-angle",
+      "value": "15",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#wall-thickness",
+      "value": "30",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#parameter-error",
+      "text": "half",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#wall-thickness",
+      "value": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#parameters-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Square 60",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-standard",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "[data-profile=\"Rectangle\"]",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Square 60",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#end-0",
+      "timeout_ms": 500,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-spec",
+      "text": "60 × 60 · r6",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\e1255433-0adc-4079-9755-6213d5fc7501",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02-qa-20261108T232006013Z\\profile-flow.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

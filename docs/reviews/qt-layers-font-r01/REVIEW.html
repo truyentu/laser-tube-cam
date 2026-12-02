@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qt Settings/Layers · font R01</title><style>body{font:15px/1.6 "Segoe UI",sans-serif;background:#edf2f5;color:#253340;margin:24px}section{background:white;border:1px solid #b8cbd8;padding:16px;margin:22px 0}.scroll{overflow:auto}img{display:block;max-width:none}a{color:#176b99}code{overflow-wrap:anywhere}.note{border-left:3px solid #b58b38;padding:12px;background:#fff6df}</style>
+<h1>Settings/Layers · Qt heading và chevron</h1>
+<p>Exact approved R02 trái / actual final Qt phải. Native-size dialog, client1366×768/DPR1. Heading render trên RGB riêng; chữ nhỏ giữ grayscale; chevron sinh từ vector.</p>
+<p class="note"><b>Implementation chưa được nghiệm thu. Strict whole-dialog fidelity còn font/edge cần review. Full workspace: CONTEXT_MISMATCH.</b> Build/tests và visual được kiểm riêng.</p>
+<p><a href="FINDINGS.md">Findings</a> · <a href="EVIDENCE.json">Hashes/provenance</a> · <a href="DIAGNOSTICS.json">Diagnostic crops</a> · <a href="../qt-layers-desktop-r08/REVIEW.html">Final-binary desktop smoke</a></p>
+<section><h2>editor</h2><p>R02 trái / Qt phải · <a href="pairs/editor.png">Native-size pair</a> · <a href="../../../debug_output/qt-workspace-r02/font-final-r01-editor/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png">Exact reference</a></p><div class="scroll"><img src="pairs/editor.png" alt="editor R02 left Qt right"></div></section>
+<section><h2>engrave</h2><p>R02 trái / Qt phải · <a href="pairs/engrave.png">Native-size pair</a> · <a href="../../../debug_output/qt-workspace-r02/font-final-r01-engrave/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png">Exact reference</a></p><div class="scroll"><img src="pairs/engrave.png" alt="engrave R02 left Qt right"></div></section>
+<section><h2>invalid</h2><p>R02 trái / Qt phải · <a href="pairs/invalid.png">Native-size pair</a> · <a href="../../../debug_output/qt-workspace-r02/font-final-r01-invalid/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png">Exact reference</a></p><div class="scroll"><img src="pairs/invalid.png" alt="invalid R02 left Qt right"></div></section>
+<section><h2>assign</h2><p>R02 trái / Qt phải · <a href="pairs/assign.png">Native-size pair</a> · <a href="../../../debug_output/qt-workspace-r02/font-final-r01-assign/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png">Exact reference</a></p><div class="scroll"><img src="pairs/assign.png" alt="assign R02 left Qt right"></div></section>
+<section><h2>no-selection</h2><p>R02 trái / Qt phải · <a href="pairs/no-selection.png">Native-size pair</a> · <a href="../../../debug_output/qt-workspace-r02/font-final-r01-no-selection/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png">Exact reference</a></p><div class="scroll"><img src="pairs/no-selection.png" alt="no-selection R02 left Qt right"></div></section>
+<section><h2>Edge ×4</h2><p>Nearest-neighbor: reference trái / binary18dc trước giữa / final37b6 phải. Diagnostic only.</p>
+<p>checkedRadio</p><div class="scroll"><img src="details/checkedRadio.png" alt="checkedRadio reference before final"></div>
+<p>uncheckedRadio</p><div class="scroll"><img src="details/uncheckedRadio.png" alt="uncheckedRadio reference before final"></div>
+<p>targetChevron</p><div class="scroll"><img src="details/targetChevron.png" alt="targetChevron reference before final"></div>
+<p>countCaption</p><div class="scroll"><img src="details/countCaption.png" alt="countCaption reference before final"></div>
+<p>dialogTitle</p><div class="scroll"><img src="details/dialogTitle.png" alt="dialogTitle reference before final"></div>
+</section><section><h2>Shell context</h2><p>Reference trên / Qt dưới. R02 schematic và actual CAD/capabilities khác nhau; ảnh result dùng workspace reference cho chrome only. Không phải full-state PASS.</p>
+<h3>workspace</h3><p><a href="../../../debug_output/qt-workspace-r02/font-final-r01-workspace/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png">R02 workspace context</a></p>
+<div class="scroll"><img src="shell/workspace-ribbon.png" alt="workspace ribbon R02 above Qt below"></div>
+<div class="scroll"><img src="shell/workspace-bottom.png" alt="workspace bottom R02 above Qt below"></div>
+<div class="scroll"><img src="shell/workspace-layers.png" alt="workspace layers R02 above Qt below"></div>
+<h3>workspace-result</h3><p><a href="../../../debug_output/qt-workspace-r02/font-final-r01-workspace-result/client.png">Actual full client</a> · <a href="../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png">R02 workspace context</a></p>
+<div class="scroll"><img src="shell/workspace-result-ribbon.png" alt="workspace-result ribbon R02 above Qt below"></div>
+<div class="scroll"><img src="shell/workspace-result-bottom.png" alt="workspace-result bottom R02 above Qt below"></div>
+<div class="scroll"><img src="shell/workspace-result-layers.png" alt="workspace-result layers R02 above Qt below"></div>
+</section></html>

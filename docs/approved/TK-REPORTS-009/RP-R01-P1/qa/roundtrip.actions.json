@@ -1,0 +1,43 @@
+[
+  {
+    "type": "click",
+    "selector": "#tool-file"
+  },
+  {
+    "type": "click",
+    "selector": "#file-report"
+  },
+  {
+    "type": "click",
+    "selector": "#rp-detailed"
+  },
+  {
+    "type": "click",
+    "selector": "#rp-simple"
+  },
+  {
+    "type": "click",
+    "selector": "#rp-simple"
+  },
+  {
+    "type": "click",
+    "selector": "#rp-quotation"
+  },
+  {
+    "type": "click",
+    "selector": "#rp-notice-close"
+  },
+  {
+    "type": "click",
+    "selector": "#rp-close"
+  },
+  {
+    "type": "assertText",
+    "selector": "#status",
+    "text": "workspace unchanged"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#rp-window"
+  }
+]

@@ -13,6 +13,7 @@ class OcctStepReader : public IStepReader {
 public:
     StepImportResult import(const std::filesystem::path& path) override;
     void transferToAnalyzer(ITubeAnalyzer& analyzer, int solidIndex) override;
+    void transferToAnalyzerWithIslands(ITubeAnalyzer& analyzer, int solidIndex) override;
 
 #ifdef LTC_HAS_OCCT
 private:

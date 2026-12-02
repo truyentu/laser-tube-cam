@@ -1,0 +1,14 @@
+{
+  "status": "REFUSED_OR_FAILED",
+  "action": "click",
+  "source": "debug_output/tubekit-b06-live-r02/21-part-menu.png.json",
+  "source_sha256": "43887098808e10c822bcb93a67759892fe8039f4334c023d5f8f978f7dc10f39",
+  "caller_attests_image_viewed": true,
+  "point": [
+    120,
+    160
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "error": "Expected one visible TubeKit window named 'Save As'; found 0"
+}

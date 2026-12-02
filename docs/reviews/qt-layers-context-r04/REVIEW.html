@@ -1,0 +1,18 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qt · font/glyph R04</title><style>body{font:15px/1.6 "Segoe UI",sans-serif;background:#edf2f5;color:#253340;margin:24px}section{background:white;border:1px solid #b8cbd8;padding:16px;margin:22px 0}.scroll{overflow:auto}img{display:block;max-width:none}a{color:#176b99}.note{background:#fff6df;padding:12px}code{overflow-wrap:anywhere}</style>
+<h1>Settings/Layers · chữ nhỏ và glyph library</h1><p>Qt đã sửa trực tiếp theo approved R02; implementation acceptance vẫn mở.</p><p><a href="FINDINGS.md">Findings</a> · <a href="EVIDENCE.json">Evidence</a> · <a href="DESKTOP.html">App thật</a></p>
+<p class="note">Context dùng vertical hinting và draw origin cục bộ theo probe. Glyph library dùng font fallback đúng frozen browser: Microsoft YaHei và Cambria Math. Unsupported capabilities vẫn disabled. Metrics chỉ chẩn đoán; strict whole-dialog/full-workspace visual gate còn FAIL cho residual trong findings.</p>
+<section><h2>workspace</h2><p>Exact frozen workspace. Triplets: R02 / prior0c9 / Qt mới.</p>
+<div class="scroll"><img src="workspace/workspace-context.png" alt="workspace context"></div><br>
+<div class="scroll"><img src="workspace/workspace-toolbar.png" alt="workspace toolbar"></div><br>
+<div class="scroll"><img src="workspace/workspace-full.png" alt="workspace full"></div><br>
+<p><a href="../../../debug_output/qt-workspace-r02/edge-final03-workspace-occt/client.png">Actual OCCT full client</a></p></section>
+<section><h2>workspace-result</h2><p>Supplementary closed-rB rendering of unchanged frozen source; not newly approved PNG. Triplets: R02 / prior0c9 / Qt mới.</p>
+<div class="scroll"><img src="workspace/workspace-result-context.png" alt="workspace-result context"></div><br>
+<div class="scroll"><img src="workspace/workspace-result-toolbar.png" alt="workspace-result toolbar"></div><br>
+<div class="scroll"><img src="workspace/workspace-result-full.png" alt="workspace-result full"></div><br>
+<p><a href="../../../debug_output/qt-workspace-r02/edge-final03-workspace-result-occt/client.png">Actual OCCT full client</a></p></section>
+<section><h2>editor</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/edge-final03-editor/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/editor.png" alt="editor approved actual"></div></section>
+<section><h2>engrave</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/edge-final03-engrave/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/engrave.png" alt="engrave approved actual"></div></section>
+<section><h2>invalid</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/edge-final03-invalid/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/invalid.png" alt="invalid approved actual"></div></section>
+<section><h2>assign</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/edge-final03-assign/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/assign.png" alt="assign approved actual"></div></section>
+<section><h2>no-selection</h2><p>Exact R02 trái / actual Qt phải · <a href="../../../debug_output/qt-workspace-r02/edge-final03-no-selection/client.png">Actual full client</a></p><div class="scroll"><img src="pairs/no-selection.png" alt="no-selection approved actual"></div></section></html>

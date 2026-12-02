@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-11-14T16:31:14.507525+07:00",
+  "status": "T08_M3_GREEN",
+  "scope": "Job assembly and headless Results consumer; machine-neutral only; production fence retained",
+  "preflight": "docs/reviews/qt-g4-job/T08-INPUTS.json",
+  "tests": {
+    "focused": "14/14 CTest passed (13 CamJob core + 1 CamJobActual producer integration)",
+    "core_regression": "284/284 direct core tests passed",
+    "builds": [
+      "core_tests Debug exit0",
+      "g4_geometry_tests Debug exit0"
+    ],
+    "g4_geometry_regression": "106/106 direct g4_geometry_tests passed"
+  },
+  "oracles": [
+    "local x=10 + offset 302 -> x=312",
+    "Round normal +Y rotated 90 degrees -> +Z",
+    "repeats keep placement coordinates per stock instance",
+    "qualified part/contour identity prevents same-localId cross-part lookup",
+    "rectangle 0/180 and square multiples90; unsupported rotations reject",
+    "complete segment envelope including arc extrema is bounded by usable stock",
+    "analytic ChartArc remains stored; bounded consumer samples honor max segment/chord budgets"
+  ],
+  "code": [
+    {
+      "path": "src/core/cam_job.h",
+      "sha256": "11d159890382dc612623f2a1e31dc51ab8bcdbc4cf9d4bdf994c95c174ac29fd",
+      "bytes": 880
+    },
+    {
+      "path": "src/core/cam_job_assembly.h",
+      "sha256": "20174ab9669ed43c9186190117431a20792d26a9c69ef5382510fc3058af3adf",
+      "bytes": 416
+    },
+    {
+      "path": "src/core/cam_job_assembly.cpp",
+      "sha256": "90e56f267338a7bcb11741138c5e7784cebff19b570ad140dede28af5da396ca",
+      "bytes": 2222
+    },
+    {
+      "path": "src/core/cam_job_consumer.h",
+      "sha256": "62d5d7a917d0a2250a3d7ee0b9ff3d71b2512ff3f0439fd4ee2925befb58b20e",
+      "bytes": 214
+    },
+    {
+      "path": "src/core/cam_job_consumer.cpp",
+      "sha256": "570d0da2bf2cead343b78b0444446291be133b9058f3fb04a83766d964e537c0",
+      "bytes": 6219
+    },
+    {
+      "path": "src/core/cam_job_validation.cpp",
+      "sha256": "be472ec46da075ff6c8a9c4d7b9ad3d27c7bda9f5528d345bfd0fa5b16827c22",
+      "bytes": 5170
+    },
+    {
+      "path": "src/core/cam_job_path_checks.cpp",
+      "sha256": "8d9d3097fcf000c45d0ea8ab001b4d5e246c9d1f24922d290d3666a102db6fac",
+      "bytes": 8208
+    },
+    {
+      "path": "tests/test_cam_job_assembly.cpp",
+      "sha256": "02e1dd5c5fbf5272b74be36d74ddf2f800d233cb798b819297f1617b31c8ec45",
+      "bytes": 4615
+    },
+    {
+      "path": "tests/test_cam_job_consumer.cpp",
+      "sha256": "da9fe2487088666a8ab19040e1b251528887c67de6ba761dfcd37ddc64a9f302",
+      "bytes": 4824
+    },
+    {
+      "path": "tests/test_cam_job_actual.cpp",
+      "sha256": "77fcd4c105e989c2dccfbf5092a3e20034438975d7228a255863e7cf3d38d994",
+      "bytes": 1628
+    },
+    {
+      "path": "src/core/CMakeLists.txt",
+      "sha256": "82339328a01464824fecd7b4ac23c3949d239b7c40c6c7fc96955d5a5c50250f",
+      "bytes": 806
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "5eca9659edee4ef9cf4bc2399c0fc9302dd5a3fb8cb9683d61e4d248592867a0",
+      "bytes": 12647
+    }
+  ],
+  "preserved": [
+    "R43/R42 and approved/prepared packages unchanged",
+    "requireProductionJobCapabilities remains rejecting",
+    "TubeKit user PID19852 untouched"
+  ],
+  "limits": [
+    "No Qt product build or desktop/native/visual/hardware acceptance in T08",
+    "T08 consumer is reference/headless and does not release machine output"
+  ]
+}

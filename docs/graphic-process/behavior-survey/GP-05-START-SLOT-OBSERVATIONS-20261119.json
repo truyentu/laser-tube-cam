@@ -1,0 +1,2782 @@
+{
+  "schema_version": 1,
+  "id": "GP-05-START-SLOT",
+  "status": "AUTO_START_OFF_ON_AND_WIDTH_RECORDED_BOUNDED",
+  "full_behavior": "GP-05 PARTIAL",
+  "updated_at": "2026-11-19T12:27:00.592229+00:00",
+  "sources": [
+    {
+      "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/tubekit-b02/fixtures/gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": [
+    {
+      "page": 40,
+      "printed_page": 40,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.png",
+      "sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.txt",
+      "text_read": true,
+      "full_image_opened": true
+    },
+    {
+      "page": 41,
+      "printed_page": 41,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-041.png",
+      "sha256": "70e4d9630294d4ece5a0f58354d625b4147a3e5618d28f355b00497aab344110",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-041.txt",
+      "text_read": true,
+      "full_image_opened": true
+    }
+  ],
+  "images": [
+    {
+      "image": "debug_output/gp05-start-slot-20261119/01-entry.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/01-entry.png.json",
+      "sha256": "963e18ca2f6e501fdb855ef2a639431c099f605cdb82e5081e7c816c411ec39d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089481.5704234,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/02-zoom.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/02-zoom.png.json",
+      "sha256": "6465e8a6046689ace26f735e2d7dff5a06261c9a560a653fa000073a1c43283d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089507.0325866,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/03-baseline-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/03-baseline-detail.png.json",
+      "sha256": "b94914b1718fdc275ef79d6ca4e003bfff9f305fa7da42d14025aff40845149d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089522.7297854,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/04-baseline-large.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/04-baseline-large.png.json",
+      "sha256": "2ac47459d9b8017fb21eb0d6e788930083fdd545c450524d599397ed6ce51e61",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089540.0863051,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/05-selected.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/05-selected.png.json",
+      "sha256": "817407cd66226b3311ce0ac6cab41136e2f4bc0b46781f5f2588d8626f62485d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089557.2378116,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/06-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/06-menu.png.json",
+      "sha256": "d118bf4f68cf984471bde5a3d5b20399902795cc1f055ef5319422303813583b",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089572.7513306,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/07-batch-entry.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/07-batch-entry.png.json",
+      "sha256": "a1052dd38b35ea1b948a19280ccb14c90faba12d56fa3de538f064486de98a1a",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15207766,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089586.3177242,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/08-count-mode.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/08-count-mode.png.json",
+      "sha256": "4d130cc8ef117902886d00b32be8130eaed1c43e7692a852a43dc0ab413500ea",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15207766,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089607.0375113,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/09-count4-on.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/09-count4-on.png.json",
+      "sha256": "dbc78d9987fa7de397016368b1749f311d5bb4bd4c4c6b7a0c7da6c938dbbf96",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15207766,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089625.11173,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/10-count4-width1-off.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/10-count4-width1-off.png.json",
+      "sha256": "9f52970693bc45e1e212edc9a6a7ba02326b87d7773c5cb0f2d1740b7f3e1458",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 15207766,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089636.5550983,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/11-c4w1-off-applied.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/11-c4w1-off-applied.png.json",
+      "sha256": "a4b7b52474a42ac110f5af3e0d044869f38b68608a7f06564f3429db1f5c23a1",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089647.5706291,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/12-c4w1-off-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/12-c4w1-off-detail.png.json",
+      "sha256": "1baab52528d8fc62fc0e9cacfa7ef37c367b793408eb879d60604acee256c26e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089660.6729493,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/13-c4w1-off-undo.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/13-c4w1-off-undo.png.json",
+      "sha256": "19caf3e2a59b15c2392ea26be9c953bcfe6640a9671553b1d05c24ef4e6d09cd",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089682.680601,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/14-selected.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/14-selected.png.json",
+      "sha256": "515c9c6c74e8eaea173d72c89cfdf57a7a1afdaf427163261ef38590ee4dd9c1",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089694.8138776,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/15-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/15-menu.png.json",
+      "sha256": "d17a4001515a897858385c7622c3fe0d4e213951b054d11f2fb01496b9ab054f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089708.0492928,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/16-reopen-off.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/16-reopen-off.png.json",
+      "sha256": "ec2d2175d41065dff4885a19377c2aea38caa9856888960b05c2f7b2db711293",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 91948860,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089721.3279586,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/17-c4w1-on.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/17-c4w1-on.png.json",
+      "sha256": "e59145d3560442495fa5947fcb5082bb0a4c3c0575453ea611c548e1196cd006",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 91948860,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089733.8465164,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/18-c4w1-on-applied.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/18-c4w1-on-applied.png.json",
+      "sha256": "d394985190d9601c85f05ae891663e4f5aae0b2222e067742d5d0c0577920f2a",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089746.4785054,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/19-c4w1-on-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/19-c4w1-on-detail.png.json",
+      "sha256": "a8b9867ca59b8f2c5dbf03a9603fca18f85e00a1db296d0358b2ba66d299950e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089758.106544,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/20-c4w1-on-undo.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/20-c4w1-on-undo.png.json",
+      "sha256": "6b3fe0c503cc886c2f801c7ea21f74197dbfdfef9aec68e087c215d893923c60",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089778.747304,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/21-selected.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/21-selected.png.json",
+      "sha256": "8f60303ebf27b2458b55f8dd19219e85fdcbd638db2c0b62d491979871c0f461",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089791.5426102,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/22-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/22-menu.png.json",
+      "sha256": "5b19fc20a8ac0b3c90fa0f29f7b27255662fe565352f822a4466d0a8fe3931a4",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089804.5722013,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/23-reopen.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/23-reopen.png.json",
+      "sha256": "7759539344e6a08c8cefecd0d9fca895dad2d2d434f4e2e50d6a18773ffa4357",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 12389088,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089819.6805363,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/24-c4w2-on.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/24-c4w2-on.png.json",
+      "sha256": "3f473a2ba47b3a3fc76d34789e8f94c34e1671b12048bd85aed87c5fba4cc729",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 12389088,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089833.3788939,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/25-c4w2-on-applied.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/25-c4w2-on-applied.png.json",
+      "sha256": "fc0bb98d5a4721eacd22a205be4f883ff34c281086ff0cb893470bbd1e27c243",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089846.7533493,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/26-c4w2-on-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/26-c4w2-on-detail.png.json",
+      "sha256": "e321128162cdddc1f9535fce0e842427e4449fb037f87d423f4faa162cd9dd09",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089859.5065918,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/27-measure-start.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/27-measure-start.png.json",
+      "sha256": "fb40c610d49c795f93f4cb59aca2c56a607e9ae3e723bd6d549c7385fde56a28",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089876.1543655,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/28-start-old-probe.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/28-start-old-probe.png.json",
+      "sha256": "407cea5e0635be684339ec0ebb6d1bb35b045b89cea51d424573e67412a2da9e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089889.0707614,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/29-start-new-probe.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/29-start-new-probe.png.json",
+      "sha256": "14e69d8abb0a6f2dac9a4486463b3a7fd455e59bd97da015c566806c1f4f8801",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089902.9849925,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/30-c4w2-on-undo.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/30-c4w2-on-undo.png.json",
+      "sha256": "094bbda9f58b0a71908d41078a03217bac7563ffd08f69599669984ceccf8801",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089918.589991,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/32-recovery.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/32-recovery.png.json",
+      "sha256": "97d81aaff49d54cb9dc49607518376327017d592c69c6e39831d23884aebac68",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089943.1773355,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/33-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/33-menu.png.json",
+      "sha256": "8b18cbfa3cb9111cb1b835a62257c58bf0329e7ba1d8cb3939ec3ad43077ced8",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089965.1285203,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/34-c4w2-reopen.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/34-c4w2-reopen.png.json",
+      "sha256": "f745447aa92ffa25a1a44000b031f341c17fe5cc6f2b70f70a0f9631b40a6071",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 7343370,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089980.6144888,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/35-c4w2-off.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/35-c4w2-off.png.json",
+      "sha256": "c76af7afad789e57fb86b45e1644176a748325c7ec01e2b3c31cdff5a8a8783f",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 7343370,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795089993.5032835,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/36-c4w2-off-applied.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/36-c4w2-off-applied.png.json",
+      "sha256": "4d34f90403a6497c64866033795d46afdb2ccc6284a0eb00b268d3725e96afb3",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090007.2504678,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/37-c4w2-off-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/37-c4w2-off-detail.png.json",
+      "sha256": "4a6f2c1b1f82596c9cf0f1fe4a87b8275f6acc30b53b147a18c187213b303386",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090019.684565,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/38-c4w2-off-undo.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/38-c4w2-off-undo.png.json",
+      "sha256": "6e68df753d97dbe7776edd4fcb39c5da7db4982d7ea39a63edcab766bdcfa3c5",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090045.2994897,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/39-selected.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/39-selected.png.json",
+      "sha256": "3188b81969e356daca279e862629d43fc74200e21145fcb323535e8bd4dbae76",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090058.4352064,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/40-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/40-menu.png.json",
+      "sha256": "1b595d4ead766599fae83adb073fc9aee44a7d5d048e893d0b2fc91270ad2df2",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090071.5407617,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/41-reopen-off.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/41-reopen-off.png.json",
+      "sha256": "083e40398f33598ddf3a19eae114805bf6ea618f8803d50b651d8b63936cc172",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 6032606,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090088.6196582,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/42-c1w2-off.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/42-c1w2-off.png.json",
+      "sha256": "149319d03cacdf8799a89547ab9bf6e847ebc0c6cc834154845cc049d8f09721",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 6032606,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090103.4966893,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/43-c1w2-off-applied.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/43-c1w2-off-applied.png.json",
+      "sha256": "d843a5bf2bec8a4d977473c53a5a91ce4e6ce85b81528d0063670684b56ea4f9",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090116.3334475,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/44-c1w2-off-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/44-c1w2-off-detail.png.json",
+      "sha256": "cb1ed86f62fbb581c9d7985758ca3a70b785b41d510ce7160e4ce46703baf93f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090129.434776,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/45-measure-gap.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/45-measure-gap.png.json",
+      "sha256": "a53b37500d0dfc5294a6d482ee1b0b5de42af1509372891d9adae574af4e7695",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090143.292585,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/46-gap-end-a.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/46-gap-end-a.png.json",
+      "sha256": "d947d363d7f43bd3e305724f076a95bde37fead52bcf83d654192bc13e933797",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090157.8394175,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/48-measure-recovery.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/48-measure-recovery.png.json",
+      "sha256": "d947d363d7f43bd3e305724f076a95bde37fead52bcf83d654192bc13e933797",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090189.9396029,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/49-measure-cancel.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/49-measure-cancel.png.json",
+      "sha256": "0e6fb22b3a5a13cc26dd37ab135a85476560a438f767696bc6ed678dcff72d21",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090203.9339254,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/50-measure-restart.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/50-measure-restart.png.json",
+      "sha256": "69b00a13c9160d15ac1f5a49137f1094e2914cb3827c7d821301c3ab157ae512",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090220.0478513,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/51-gap-upper-probe.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/51-gap-upper-probe.png.json",
+      "sha256": "a7528074cb72a1347d1679cb30b661fa09f5b5be795babc6354badefd255bea0",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090232.9539614,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/52-gap-width-probe.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/52-gap-width-probe.png.json",
+      "sha256": "82bb1e2e8a4904be8184f52525c84a80f05be04149ccbb509ce3d21f8e0e7eb0",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090249.367683,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/53-c1w2-off-undo.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/53-c1w2-off-undo.png.json",
+      "sha256": "5107f00681865dddb1118201bda582d678ee7dd23cf34866c88b405c592ffb8e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090264.4430552,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/54-selected.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/54-selected.png.json",
+      "sha256": "f77cd9cfd42a6b9470a384cabc1ba79da5ea794d57b4067f1be1fec51aab92ee",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090278.7473576,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/55-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/55-menu.png.json",
+      "sha256": "6ce87a2f3fef761f8a7c267ef91fbff93a09e101705d52c9026fc08f511c1215",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090293.5878966,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/56-c1w2-off-reopen.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/56-c1w2-off-reopen.png.json",
+      "sha256": "e3ce8521d7bb8efb566bd9913c86323c2260a7affc0dd056a4be7c52366f9b36",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 19861728,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090307.233395,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/57-c1w2-on.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/57-c1w2-on.png.json",
+      "sha256": "99562aaf78606c00961d9ab13684aebf4bfd7ad8c1dd3126327f3b8684ba038e",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 19861728,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090321.5619128,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/58-c1w2-on-applied.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/58-c1w2-on-applied.png.json",
+      "sha256": "07b26978e4c20ccb09c68aac3c6ef264c1b55adf4fa28373c8420ae69701153f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090334.507163,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/59-c1w2-on-detail.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/59-c1w2-on-detail.png.json",
+      "sha256": "38f006e8ee149108ca42aacdb0e80b64af33851dd06b0c0147ea3f9d0735ebf7",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090348.2617455,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/64-main-return.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/64-main-return.png.json",
+      "sha256": "f0c27f5d18b763228d1e839c780fd3de5b476e01f0fe288ea6e618a87c9f746d",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090479.278694,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/65-c1w2-on-undo.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/65-c1w2-on-undo.png.json",
+      "sha256": "491d2252b667f1e18a1140005139375c6d1ed89d5281a70e454aa8bb0016b37f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090497.9652865,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/66-restore-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/66-restore-menu.png.json",
+      "sha256": "1f8284d6dc25817c99bc3c55fd2ab63a8c3cbac4daade480b9f97e85e742fc7f",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090520.1358612,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/67-restore-count.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/67-restore-count.png.json",
+      "sha256": "9c107598c49bede00a4a6a62898e3f3a01a9a699f5049a0eb6de3b52365e3f6e",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 17566078,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090535.9985254,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/68-count5-restore.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/68-count5-restore.png.json",
+      "sha256": "90bda20706f2e0a7f865ae42730b7c5a5c42b0048fc47043ef18c49f91823668",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 17566078,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090552.5657098,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/69-count5-width1-restore.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/69-count5-width1-restore.png.json",
+      "sha256": "d02dff7e326c51fddc9218653fcb1305378953c4a17661f9caad9581c8e17a1c",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 17566078,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090570.6354115,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/70-count-restored-no-selection.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/70-count-restored-no-selection.png.json",
+      "sha256": "2631c01f935b6b3f2e6a1ad07c594fac2c6ea63a32e9057fe720f478c1137a1e",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090583.551839,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/71-verify-menu.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/71-verify-menu.png.json",
+      "sha256": "1d01ae6292bbd49424a52a02c76d78309942fb66adb6709185092a3494259417",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090599.8328528,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/72-count5-width1-verified.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/72-count5-width1-verified.png.json",
+      "sha256": "aede417b6de8918541a183e4bb4f67ba7b1e940b3032638594c96fbea482c194",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 8981510,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090613.8466427,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/73-interval10-restored.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/73-interval10-restored.png.json",
+      "sha256": "beab6b2f7a8adb908112b140937bf16b04330ba2cc0110dbe840978053af3756",
+      "dimensions": [
+        632,
+        478
+      ],
+      "window": {
+        "hwnd": 8981510,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Batch set microjoint",
+        "rect": [
+          367,
+          125,
+          999,
+          603
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090627.6032395,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/74-parameters-restored.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/74-parameters-restored.png.json",
+      "sha256": "b54fe358e16a748cd26848ff7db3ccfc0fa956da6a2d17565e2859e08df6a7b1",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090643.3589919,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/75-zoom-restore1.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/75-zoom-restore1.png.json",
+      "sha256": "b9d30edb257a0b16830c5950570bd63a66b54494076f130ec2ec9587de469b67",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090661.1660872,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/75b-resume-before-restore.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/75b-resume-before-restore.png.json",
+      "sha256": "b9d30edb257a0b16830c5950570bd63a66b54494076f130ec2ec9587de469b67",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090805.6582417,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/76-zoom-restore2.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/76-zoom-restore2.png.json",
+      "sha256": "df68b34706685d88bf445b69a56dc47229cb06c6264ce3088c52557ac88a33e9",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090821.8649087,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    },
+    {
+      "image": "debug_output/gp05-start-slot-20261119/77-final-restored.png",
+      "sidecar": "debug_output/gp05-start-slot-20261119/77-final-restored.png.json",
+      "sha256": "30d38c867e4d7df2be1cc12acc8f292c22281d5c95a789527e2730b7e4809358",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795090846.743071,
+      "visually_opened": true,
+      "inspection_provenance": "Opened by model in this continuous survey; earlier views preserved in compaction handoff, key details/final reopened after resume"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/gp05-start-slot-20261119/04-baseline-large.png.json.action.json",
+      "sha256": "7005457371d54556ea5c790d9b62d2ceec3dfc9af147c5e94def27699b2ebe51",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/04-baseline-large.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/05-selected.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/05-selected.png.json.action.json",
+      "sha256": "9d0a8088bd02fed3e09c942f6013e15f14138c7e1f7962da382db8bd9c35dfe9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/05-selected.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/06-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/06-menu.png.json.action.json",
+      "sha256": "57efd1cfb84e239eb2cdb3639e64bd24edf2144563c244c93bfc043fc912d1fd",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/06-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/07-batch-entry.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/07-batch-entry.png.json.action.json",
+      "sha256": "4309c96f9632a97c961eca28c4de7022451037f49ddd6d863dcdb36ced916386",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/07-batch-entry.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/08-count-mode.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/09-count4-on.png.json.action.json",
+      "sha256": "32a2767d9d7c75aa97311e1c3009fba958aaf11656374135061af5689161a4f7",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/09-count4-on.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/10-count4-width1-off.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/10-count4-width1-off.png.json.action.json",
+      "sha256": "b79e205a91e6c273d7935d97b77d3fa45031893c5aeb344c820974fb8a221bf4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/10-count4-width1-off.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/11-c4w1-off-applied.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/11-c4w1-off-applied.png.json.action.json",
+      "sha256": "81d0e669caec3c638ee3027acd1413f8d7b1096868d75eab09db067205e48dd9",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/11-c4w1-off-applied.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/12-c4w1-off-detail.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/12-c4w1-off-detail.png.json.action.json",
+      "sha256": "d831ba238b73f5029c5fd07ae65680baa690ca275de282448a0a2623da751ed0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/12-c4w1-off-detail.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/13-c4w1-off-undo.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/13-c4w1-off-undo.png.json.action.json",
+      "sha256": "b3ac740acc8234d68af4ce011d1beefa61f46b013f86faa5542cfe4d9c3dabc8",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/13-c4w1-off-undo.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/14-selected.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/14-selected.png.json.action.json",
+      "sha256": "bb98c0e539573b917fb9a552fb578cc394778bfe1fe0e38f76eb9a20e4b2ceb2",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/14-selected.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/15-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/15-menu.png.json.action.json",
+      "sha256": "eac296fe118c0f47647083fbba0e5ee2d9464349708caf88ee9c6a6ee56495ed",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/15-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/16-reopen-off.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/16-reopen-off.png.json.action.json",
+      "sha256": "fed60055bd3ebe71b7fbcc449dcb98ad75af4b36e9deb1926140ef5680a0e55c",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/16-reopen-off.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/17-c4w1-on.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/17-c4w1-on.png.json.action.json",
+      "sha256": "4db832c315a9b12f7afa3ce830ddab5485f727ffaebe1abcab693e3b13a1c452",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/17-c4w1-on.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/18-c4w1-on-applied.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/18-c4w1-on-applied.png.json.action.json",
+      "sha256": "cf48ad3b870af1b81d06c55b7355408c36cf29eb7d68bd7f635cc09015821284",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/18-c4w1-on-applied.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/19-c4w1-on-detail.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/19-c4w1-on-detail.png.json.action.json",
+      "sha256": "454c8b96ed62aa8d628e88fc2773c6616066795e5e5e036bc59b603a1cf94ec0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/19-c4w1-on-detail.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/20-c4w1-on-undo.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/20-c4w1-on-undo.png.json.action.json",
+      "sha256": "90fdeb4d84c39f2f395195c4599fcb64cf46bc8094601471b0df168fece67f95",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/20-c4w1-on-undo.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/21-selected.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/21-selected.png.json.action.json",
+      "sha256": "8b77de0070a3896a24ca200712b380c256f2644650b014f814014ed8f514237a",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/21-selected.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/22-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/22-menu.png.json.action.json",
+      "sha256": "563e9d0bcad6d89df5e2b6a27c6a7f6ba4b0bec8a5389d2cffebf18dab5fca90",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/22-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/23-reopen.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/24-c4w2-on.png.json.action.json",
+      "sha256": "f425000e97cffc3201e62f63bfb8221947b2cd89fec70a8cdc8f8e104468c8bd",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/24-c4w2-on.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/25-c4w2-on-applied.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/25-c4w2-on-applied.png.json.action.json",
+      "sha256": "0f04d0fed1a94ad8f8e34564c43b2a1075608ad7451748239bc2665faf5d80bc",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/25-c4w2-on-applied.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/26-c4w2-on-detail.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/26-c4w2-on-detail.png.json.action.json",
+      "sha256": "2dc8736b9c1f83bdf139e4e8ccd639e3570acd5140daed5828d07d97e2416c42",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/26-c4w2-on-detail.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/27-measure-start.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/27-measure-start.png.json.action.json",
+      "sha256": "e56dddd983bdccddd6745a200e740c52566c0dc5d50a172b2ce341f373932af2",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/27-measure-start.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/28-start-old-probe.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/28-start-old-probe.png.json.action.json",
+      "sha256": "eb35a3a419169c99dda74453a97587d3c2281595528a338b369d4390d2a42f12",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/28-start-old-probe.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/29-start-new-probe.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/29-start-new-probe.png.json.action.json",
+      "sha256": "ce8304106c90d3dfa80f4008260f6f07288f649a1c0720ee2c5884aaa61c5eb0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/29-start-new-probe.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/30-c4w2-on-undo.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/30-c4w2-on-undo.png.json.action.json",
+      "sha256": "9de87611e094b91ec7ce9e482e90e534661c487a96521477cbb7f393979ad660",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp05-start-slot-20261119/30-c4w2-on-undo.png.json",
+      "after_image": null,
+      "inserted": 2,
+      "error": "Target appears occluded; screen capture refused"
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/32-recovery.png.json.action.json",
+      "sha256": "13f30efd8562b82ccf4d29d88a23479a2f22113494789a56377c21cbdfa900cd",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/32-recovery.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/33-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/33-menu.png.json.action.json",
+      "sha256": "242c38ca30b19729fe8ef9890abfaf6442f4c1142ce5e3ee8e60714f2312b821",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/33-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/34-c4w2-reopen.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/34-c4w2-reopen.png.json.action.json",
+      "sha256": "868a0725900df8d6fdd0a0deab4d897c1f0a018f9b7c5274a7dfb24c045616c9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/34-c4w2-reopen.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/35-c4w2-off.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/35-c4w2-off.png.json.action.json",
+      "sha256": "42c14ad5360289a311e6d9d48defe26085c1764f72caa535da014e23f7ae747a",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/35-c4w2-off.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/36-c4w2-off-applied.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/36-c4w2-off-applied.png.json.action.json",
+      "sha256": "dd291084af795eda38efd60a7ed8e841a2c5082b638b7cca572f604c134e0956",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/36-c4w2-off-applied.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/37-c4w2-off-detail.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/37-c4w2-off-detail.png.json.action.json",
+      "sha256": "32d2943e62c8588d62a928acfa6ab2ba0aab1c7ea7f180522797a7493306a1c1",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/37-c4w2-off-detail.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/38-c4w2-off-undo.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/38-c4w2-off-undo.png.json.action.json",
+      "sha256": "9dafe28989a2e428745d5e3d00dd4d225a310cd093f43de8064a7544dfb83af4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/38-c4w2-off-undo.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/39-selected.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/39-selected.png.json.action.json",
+      "sha256": "48a596f25540b5de064125f642666b8126d47c2deb4b82e367c8c0614f68c421",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/39-selected.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/40-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/40-menu.png.json.action.json",
+      "sha256": "e99eb5003b56f4a2475f233c0ea80c7bedc672f6f9734ef2c9424cdf1eed5cc5",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/40-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/41-reopen-off.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/42-c1w2-off.png.json.action.json",
+      "sha256": "bfcdc6e28b162b28999fbcdb247068d4b44a31f885ce5dadb0590b6dd44871fe",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/42-c1w2-off.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/43-c1w2-off-applied.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/43-c1w2-off-applied.png.json.action.json",
+      "sha256": "44674867eef33554c2937b35c0702bd74c319327aef52cd913855eee07fb17cd",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/43-c1w2-off-applied.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/44-c1w2-off-detail.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/44-c1w2-off-detail.png.json.action.json",
+      "sha256": "efceba6247e892275908cf9662b9ce53c6bdbf580fa6916e4131ece1784bc870",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/44-c1w2-off-detail.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/45-measure-gap.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/45-measure-gap.png.json.action.json",
+      "sha256": "e5915fa109af602e6021184c52004fe52a8a0ca60ab05dfd494391fe6f9af718",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/45-measure-gap.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/46-gap-end-a.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/46-gap-end-a.png.json.action.json",
+      "sha256": "6ffd5d7f058f33ef1713d1340bb499624e6fe52415d100db70be5d769863f6e0",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp05-start-slot-20261119/46-gap-end-a.png.json",
+      "after_image": null,
+      "inserted": null,
+      "error": "Another window owns foreground or action point"
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/48-measure-recovery.png.json.action.json",
+      "sha256": "759418e2441684a4110bb1590c524a419e348a1b6e2d20237c4c33ac59348ad3",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/48-measure-recovery.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/49-measure-cancel.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/49-measure-cancel.png.json.action.json",
+      "sha256": "c91f27c7852407362add1031efbb9d37e28c10a1677f1f28c0cf17a164c4c4df",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/49-measure-cancel.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/50-measure-restart.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/50-measure-restart.png.json.action.json",
+      "sha256": "bdf5a6836993140ae6b0fa198c174a308e7792fdf1c0f85c3f4c7b3072380203",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/50-measure-restart.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/51-gap-upper-probe.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/51-gap-upper-probe.png.json.action.json",
+      "sha256": "c0923c20d51cae29a3cec0d081ecc74d6cdb96b526abea1dc667a6fdbd5e2921",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/51-gap-upper-probe.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/52-gap-width-probe.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/52-gap-width-probe.png.json.action.json",
+      "sha256": "2a5fd6fb701f40ca7f39ec905030e46d068a3d95778fd5bd559a4be91aaf4f79",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/52-gap-width-probe.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/53-c1w2-off-undo.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/53-c1w2-off-undo.png.json.action.json",
+      "sha256": "86476719b2e257aaf2400fa5c60328dc2b47693a825bcd7d9523e7cd60b22fea",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/53-c1w2-off-undo.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/54-selected.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/54-selected.png.json.action.json",
+      "sha256": "af5b56167aa38caa6ed22b662ded91bcb0613691378b8f3a3711490308b8770c",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/54-selected.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/55-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/55-menu.png.json.action.json",
+      "sha256": "70235c17967491c4bed65e7df51e10f779c9912ee9cbc791cc331defb91f3218",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/55-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/56-c1w2-off-reopen.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/56-c1w2-off-reopen.png.json.action.json",
+      "sha256": "91c76c812633759ba89c8c8517b8800fdecb766c589f82f38661e3218fbe9ec3",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/56-c1w2-off-reopen.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/57-c1w2-on.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/57-c1w2-on.png.json.action.json",
+      "sha256": "124db9e258046ce8a25cb84b093553d9df44f58f9f215521bb27b8806914788e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/57-c1w2-on.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/58-c1w2-on-applied.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/58-c1w2-on-applied.png.json.action.json",
+      "sha256": "af9d72ce43e74497baf3f166f2e608bac3f2b86e6d2f4222b8c300af9ba9ed8f",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/58-c1w2-on-applied.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/59-c1w2-on-detail.png",
+      "inserted": null,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/59-c1w2-on-detail.png.json.action.json",
+      "sha256": "d85d0ca84a18b68d3c12949bdb36906027a6ec53ba3450b76021f60769dfbbfd",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp05-start-slot-20261119/59-c1w2-on-detail.png.json",
+      "after_image": null,
+      "inserted": 2,
+      "error": "Expected one visible TubeKit window named 'DRAW'; found 0"
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/64-main-return.png.json.action.json",
+      "sha256": "9a70846e3536309d7db65456068c396e59e64bd7b994498e12163aba475ffeb1",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/64-main-return.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/65-c1w2-on-undo.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/65-c1w2-on-undo.png.json.action.json",
+      "sha256": "ad5e42a2e00ee528eae1068955e4b4b0c95da1a39ffab8c956edf7d12aa25ca9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/65-c1w2-on-undo.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/66-restore-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/66-restore-menu.png.json.action.json",
+      "sha256": "ea7c7e79aac2e7c5d0c6eb256b5ea783be2fdfd9e1a3d4358ef0d7aca0a317d0",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/66-restore-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/67-restore-count.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/69-count5-width1-restore.png.json.action.json",
+      "sha256": "4856199fba8011d452769fb60fbfd183f47c2ef906e8fd72d26a76f39d7beaa6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/69-count5-width1-restore.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/70-count-restored-no-selection.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/70-count-restored-no-selection.png.json.action.json",
+      "sha256": "8d72e2703fd82acb7c72cc42e8724eda5102ec7eaa1075e6a3d3af19f58c4e7e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/70-count-restored-no-selection.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/71-verify-menu.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/71-verify-menu.png.json.action.json",
+      "sha256": "f121fb396f4a094da2579e623a9692004e1964345e8963b979ec4c46b3cddcc1",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/71-verify-menu.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/72-count5-width1-verified.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/72-count5-width1-verified.png.json.action.json",
+      "sha256": "785d78f81a54fbcf75e85eecfc5d96b210c546d78a611e3219d699d890a763c3",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/72-count5-width1-verified.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/73-interval10-restored.png",
+      "inserted": 2,
+      "error": null
+    },
+    {
+      "path": "debug_output/gp05-start-slot-20261119/73-interval10-restored.png.json.action.json",
+      "sha256": "d44cb7d251a8c5622ddc03d6bef5fb59fc609e8131d61341b543cd554033a86d",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp05-start-slot-20261119/73-interval10-restored.png.json",
+      "after_image": "debug_output/gp05-start-slot-20261119/74-parameters-restored.png",
+      "inserted": 2,
+      "error": null
+    }
+  ],
+  "action_counts": {
+    "click": 44,
+    "popup-click": 8,
+    "escape": 7
+  },
+  "selected_trials": 6,
+  "geometry_undos": 6,
+  "empty_selection_confirms": 2,
+  "cases": [
+    {
+      "id": "c4w1off",
+      "count": 4,
+      "width_mm": 1,
+      "auto_start": false,
+      "visible_open_gaps": 4,
+      "nominal_gap_intervals_s_mm": [
+        [
+          12,
+          13
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          51,
+          52
+        ]
+      ],
+      "marker_s_mm": 0,
+      "settings": "10-count4-width1-off.png",
+      "detail": "12-c4w1-off-detail.png",
+      "undo": "13-c4w1-off-undo.png"
+    },
+    {
+      "id": "c4w1on",
+      "count": 4,
+      "width_mm": 1,
+      "auto_start": true,
+      "visible_open_gaps": 3,
+      "nominal_gap_intervals_s_mm": [
+        [
+          16,
+          17
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          48,
+          49
+        ]
+      ],
+      "marker_s_mm": 1,
+      "settings": "17-c4w1-on.png",
+      "detail": "19-c4w1-on-detail.png",
+      "undo": "20-c4w1-on-undo.png"
+    },
+    {
+      "id": "c4w2on",
+      "count": 4,
+      "width_mm": 2,
+      "auto_start": true,
+      "visible_open_gaps": 3,
+      "nominal_gap_intervals_s_mm": [
+        [
+          16,
+          18
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          48,
+          50
+        ]
+      ],
+      "marker_s_mm": 2,
+      "settings": "24-c4w2-on.png",
+      "detail": "26-c4w2-on-detail.png",
+      "undo": "30-c4w2-on-undo.png"
+    },
+    {
+      "id": "c4w2off",
+      "count": 4,
+      "width_mm": 2,
+      "auto_start": false,
+      "visible_open_gaps": 4,
+      "nominal_gap_intervals_s_mm": [
+        [
+          11.2,
+          13.2
+        ],
+        [
+          24.4,
+          26.4
+        ],
+        [
+          37.6,
+          39.6
+        ],
+        [
+          50.8,
+          52.8
+        ]
+      ],
+      "marker_s_mm": 0,
+      "settings": "35-c4w2-off.png",
+      "detail": "37-c4w2-off-detail.png",
+      "undo": "38-c4w2-off-undo.png"
+    },
+    {
+      "id": "c1w2off",
+      "count": 1,
+      "width_mm": 2,
+      "auto_start": false,
+      "visible_open_gaps": 1,
+      "nominal_gap_intervals_s_mm": [
+        [
+          31,
+          33
+        ]
+      ],
+      "marker_s_mm": 0,
+      "settings": "42-c1w2-off.png",
+      "detail": "44-c1w2-off-detail.png",
+      "undo": "53-c1w2-off-undo.png"
+    },
+    {
+      "id": "c1w2on",
+      "count": 1,
+      "width_mm": 2,
+      "auto_start": true,
+      "visible_open_gaps": 0,
+      "nominal_gap_intervals_s_mm": [],
+      "marker_s_mm": 2,
+      "settings": "57-c1w2-on.png",
+      "detail": "59-c1w2-on-detail.png",
+      "undo": "65-c1w2-on-undo.png"
+    }
+  ],
+  "measurement": {
+    "perimeter_mm": 64,
+    "contour_size_mm": [
+      12,
+      20
+    ],
+    "old_start_xyz_mm": [
+      26,
+      40,
+      -40
+    ],
+    "frame": "Bottom view; U=-180 degrees",
+    "s_convention": "Old right midpoint, down right, left bottom, up left, right top, down to start",
+    "raster_coordinate_reporting_bound_mm": 0.1,
+    "raster_difference_bound_mm": 0.2,
+    "raw_runs": "debug_output/gp05-start-slot-20261119/raster-edge-runs.json",
+    "exclusions": [
+      "White start-marker runs on right are not gaps",
+      "Persistent cursor at upper-left affects edge samples in12/19/26",
+      "Single corner pixel at left/bottom is rasterization, not a gap"
+    ]
+  },
+  "inferred_fits": {
+    "off": "For tested cases cut=(64-N*w)/(N+1); pitch=cut+w",
+    "on": "Count4 visible gap starts at16,32,48 independent of width1/2",
+    "status": "INFERRED nominal fit only; not a general algorithm contract"
+  },
+  "native_probes": [
+    {
+      "case": "c4w2on",
+      "start": [
+        26,
+        40,
+        -40
+      ],
+      "end": [
+        26,
+        41.968,
+        -40
+      ],
+      "distance_mm": 1.968,
+      "limit": "cursor probe near marker, not exact gap endpoint",
+      "images": [
+        28,
+        29
+      ]
+    },
+    {
+      "case": "c1w2off",
+      "start": [
+        14,
+        38.9709,
+        -40
+      ],
+      "end": [
+        14,
+        41.0278,
+        -40
+      ],
+      "distance_mm": 2.0568,
+      "limit": "cursor probes near gap endpoints, not exact metrology",
+      "images": [
+        51,
+        52
+      ]
+    },
+    {
+      "case": "c1w2off-first-attempt",
+      "status": "INCOMPLETE_CANCELLED",
+      "images": [
+        46,
+        49
+      ],
+      "limit": "one start only, no completed distance"
+    }
+  ],
+  "first_slot_actual_geometry": "OPEN",
+  "nc_uncut_count": "OPEN",
+  "failures": [
+    {
+      "source": "30-c4w2-on-undo.png.json.action.json",
+      "kind": "SENT_AFTERCAPTURE_FAILED",
+      "recovery": "Fresh32 shows selected contour; no input replay"
+    },
+    {
+      "source": "46-gap-end-a.png.json.action.json",
+      "kind": "REFUSED_BEFORE_INPUT",
+      "recovery": "Exact native activation/fresh48; Esc49; restart50 and complete51-52"
+    },
+    {
+      "source": "59-c1w2-on-detail.png.json.action.json",
+      "kind": "SENT_AFTERCAPTURE_FAILED",
+      "recovery": "Expected DRAW wrong; fresh native inventory found2D editing; no replay"
+    },
+    {
+      "kind": "2D_VISUAL_UNVERIFIED",
+      "details": "Screen61/62 occlusion; one native2D capture timeout; window63 dimension1186x731 versus1188x732 refused; closed2D normally without editing"
+    }
+  ],
+  "native_capture": "Main inherits UNVERIFIED; one new2D timeout, zero resets; 2D visual UNVERIFIED",
+  "native_actions": {
+    "set_value": 5,
+    "scroll": 6,
+    "alt_f4": 1
+  },
+  "fallback_helper_sha256": "fd7681477fec1713bc2bd7156dad482ba28ed34d9aca28891a98b497412abd4b",
+  "cleanup": {
+    "final_image": "debug_output/gp05-start-slot-20261119/77-final-restored.png",
+    "geometry_start_framing": "RESTORED_AT_SCREENSHOT_LEVEL",
+    "parameters": "Count5 hidden; Interval10 active; width1; auto-startON restored69-74",
+    "display_processing": "OFF unchanged",
+    "history": "DIFFERS",
+    "created_processes": [],
+    "closed_processes": [],
+    "closed_owned_windows": [
+      "2D editing"
+    ],
+    "retained_user_tubekit_pid": 23776,
+    "untouched_lasertubecam_pid": 22856,
+    "no_save_export_clear_delete_import": true
+  },
+  "log_delta": "debug_output/gp05-start-slot-20261119/LOG-DELTA.txt",
+  "next": "GP-05 Interval: matched auto-start OFF/ON and width2 on the same 64mm contour; retain first-slot actual geometry OPEN and all other GP/PC residuals",
+  "prior_index": {
+    "path": "docs/graphic-process/behavior-survey/GP-05-BATCH-OBSERVATIONS-20261119.json",
+    "sha256": "5615d50170b146dd7d8ee13d3e1ef0e0d3230801e6d9c95dedbd979ed7dc7bae"
+  },
+  "scope": "Native behavior survey only; no Qt/producer/SDK/OCCT/approval change; production tests NOT_RUN"
+}

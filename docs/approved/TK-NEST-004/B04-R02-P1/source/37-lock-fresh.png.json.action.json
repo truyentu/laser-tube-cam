@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b04-live-r02/37-lock-fresh.png.json",
+  "source_sha256": "1aaf17cf739131b2643bb9a724a1df4c297b5b1f0128a3b1f0dfb4894e41f0d4",
+  "caller_attests_image_viewed": true,
+  "point": [
+    962,
+    68
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794242008.9922316,
+    "window": {
+      "hwnd": 853762,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Auto nesting para",
+      "rect": [
+        340,
+        93,
+        1026,
+        635
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b04-live-r02/38-rebuild-dialog.png",
+    "image_size": [
+      686,
+      542
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "9c03511a5c05e696b9081cfc4d654a8c0d5d80b92ffdc550aa0be95e43e28fe2",
+    "variance": [
+      877.1756646643742,
+      808.594735459394,
+      683.740398779483
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

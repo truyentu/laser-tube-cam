@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-11-14T14:18:57.635963+07:00",
+  "kind": "T05_PREFLIGHT_INPUTS",
+  "freeBytes": 1141190656,
+  "pins": [
+    {
+      "path": "src/toolpath/CMakeLists.txt",
+      "sha256": "38e82c74aa8d3d4357a910d3a360d9a314dfe292b9f5db629f1604b619e9f7d5",
+      "bytes": 396
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "0830efc5d65d8f0f5d417c973d188947317f012ea62c3d8bcb1c09b3294e180b",
+      "bytes": 11507
+    },
+    {
+      "path": "src/core/cam_path.h",
+      "sha256": "449069e08ea8220628e21918d8b313452857e749f1f151d0f7154557cfe9a905",
+      "bytes": 801
+    },
+    {
+      "path": "src/core/cam_surface.h",
+      "sha256": "858520b0ac2c502f3d6d538aa2a3a00e9350a0883cae90c7ed102b75c5288dc0",
+      "bytes": 499
+    },
+    {
+      "path": "src/core/cam_surface.cpp",
+      "sha256": "4fd62411239595a2cb73e04a98049a29e1dcc2e9abe551a3f23583a19ae4d44f",
+      "bytes": 6245
+    },
+    {
+      "path": "src/core/cam_path_validation.cpp",
+      "sha256": "3ea669d4e5d9a398a230d5a4ecd43df66c5901456c1030cde26a5b37e8b204e9",
+      "bytes": 6558
+    },
+    {
+      "path": "src/core/source_curve.h",
+      "sha256": "8fd1ac3504ceb89779bfcb67500ffff9b6c2f0ec5ff376f821512ea224dfed6d",
+      "bytes": 815
+    },
+    {
+      "path": "src/core/tolerances.h",
+      "sha256": "a2d398024c551574b7f131c14b96ccf6bfe7eb9f7e1492b568ddbd3f0a80819e",
+      "bytes": 2226
+    },
+    {
+      "path": "src/recognition/RecognitionStage.cpp",
+      "sha256": "14bc29bcd3cfb5edf71e5c4f39ac8264e42d96e21b9cd16a9f93937cd78a21f9",
+      "bytes": 6538
+    },
+    {
+      "path": "src/geometry/occt/OcctSourceCurves.cpp",
+      "sha256": "1ac37df808228625ada86746d6162761c3aaef4f4830d456df5637f7081b4d8b",
+      "bytes": 6974
+    },
+    {
+      "path": "src/geometry/occt/OcctSurfaceMapper.cpp",
+      "sha256": "99577dd8b183faf6ad8b0bdd336acb8ca4936b6ff59fe95ff4212880d5c87415",
+      "bytes": 12313
+    },
+    {
+      "path": "src/pipeline/SourceCurveProvenance.cpp",
+      "sha256": "8dd8a5189d3703d3c24d9572a5678a4dcfad70701ff0a4cbb968cd2da4126a2d",
+      "bytes": 2729
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "bytes": 2507
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "bytes": 16573
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "bytes": 6262272
+    }
+  ],
+  "matchingProcesses": []
+}

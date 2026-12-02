@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "TK-E01",
+      "title": "New/Open dirty boundary",
+      "trigger": "Files → New or Open",
+      "input": "Unsaved local demand/results/order",
+      "condition": "Stopped",
+      "result": "Offer Save snapshot / Discard / Cancel; New creates empty tab state; Open offers fixture/retained snapshot",
+      "cancel": "Cancel either dirty or save dialog preserves document and clears pending destination",
+      "data_effect": "Page-local document only; no native project parser",
+      "evidence": "PROPOSED dirty transition; native project New/Open/Save not located on inspected surfaces. No absence/parity claim.",
+      "source": "02-file-ribbon.png context ONLY;46-final-ready.png;ADR-003"
+    },
+    {
+      "id": "TK-E02",
+      "title": "Retain/open review snapshot",
+      "trigger": "Files → Save; Retain snapshot; Open retained",
+      "input": "Filename *.review.json, no path",
+      "condition": "Valid demo name",
+      "result": "Retain demand/stock/order snapshot in same tab; clear dirty indicator; Open restores it",
+      "cancel": "Invalid filename keeps dialog; Cancel preserves state; reload loses snapshot",
+      "data_effect": "Deep copy of demand/results/stock/order/config/stale/current; clears transient checks/selection/playback on Open; excludes Craft/CAD/file bytes. Reload loses snapshot.",
+      "evidence": "PROPOSED tab-only deep copy; no native project Save or .review.json format claim.",
+      "source": "42-all-package-save-as.png context ONLY is export;ADR-003"
+    },
+    {
+      "id": "TK-E03",
+      "title": "Export current/checked/all results",
+      "trigger": "Export → choose scope/name → Build review preview",
+      "input": "*.ltcp name; current, checked or all result IDs",
+      "condition": "Stopped; fresh; at least one chosen nonempty result",
+      "result": "Show scope/count/placement repeats/order summary for selected result set",
+      "cancel": "Empty/no checked result/stale/invalid extension stays open, no commit; Cancel preserves document",
+      "data_effect": "Read-only review summary; no LTCP serialization or disk write",
+      "evidence": "OBSERVED current/selected/all menus, current EPF write, checked task-package Save As/Cancel and all task-package write; payload membership OPEN. Unified target scope/.ltcp/explicit unchecked error PROPOSED.",
+      "source": "09-result-export-scopes.png;18–20 current save;32-no-checked-export.png;34-current-vs-checked.png;36–44 package scopes;PDF73-75;ADR-002/003"
+    },
+    {
+      "id": "TK-E04",
+      "title": "Review export boundary and format meaning",
+      "trigger": "Inspect export preview; Done/Cancel",
+      "input": "Human-readable preview summary",
+      "condition": "Valid scoped result set",
+      "result": "Display requested .ltcp intent, exact scoped result counts/repeats/stock/spacing/tail/span/remnant/order; distinguish source .epf/.eedf",
+      "cancel": "Done/Cancel closes preview; no file or document mutation",
+      "data_effect": "No motion toolpaths/layers/normals output; downstream validation remains OPEN",
+      "evidence": "MANUAL formats; OBSERVED EPF files/log/hash only. Payload and round-trip OPEN; target summary PROPOSED.",
+      "source": "20-keyboard-save-result.png;44-all-package-saved.png;OBSERVATIONS.json;PDF73-75"
+    },
+    {
+      "id": "TK-E05",
+      "title": "Dialog Apply/Cancel and filename validation",
+      "trigger": "Confirm, Cancel, close, Escape",
+      "input": "Current staged form and pending New/Open intent",
+      "condition": "Dialog open",
+      "result": "Only explicit confirmation changes local demo state",
+      "cancel": "Cancel/close/Escape discards staging; failed validation keeps form and prior results; cancel save clears pending action",
+      "data_effect": "No incidental data commit, no external messages or machine operation",
+      "evidence": "OBSERVED native Save As/Select folder Cancel and dropdown Escape; target filename/errors/staging proposed. Physical Escape in HTML remains untested.",
+      "source": "07-task-cancel.png;28-folder-dropdown-closed.png;29-parts-export-cancel.png;39-selected-package-cancel.png"
+    }
+  ]
+}

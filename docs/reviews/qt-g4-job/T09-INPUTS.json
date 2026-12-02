@@ -1,0 +1,126 @@
+{
+  "recordedAt": "2026-11-14T17:02:52.128192",
+  "note": "Recorded after T09 scaffold and first RED runs; these legacy/shared code files have not yet been edited in T09. No pristine workspace claim.",
+  "preserved": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "previousMatches": true
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "previousMatches": true
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "previousMatches": true
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "previousMatches": true
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.cpp",
+      "sha256": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd",
+      "previousMatches": true
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "previousMatches": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "src/io/LtcpAuthoring.cpp",
+      "sha256": "4385f2f3d50cf92bb62089bd9bc5faeb2fd13c5e85f57b263d2ee9b4c758e199"
+    },
+    {
+      "path": "src/io/LtcpAuthoring.h",
+      "sha256": "44097c178042031cd5630af0ea810e54d441d99d42e0ec93d1ef3789e493ac36"
+    },
+    {
+      "path": "src/io/LtcpFormat.h",
+      "sha256": "d35a1a9d7f5f8a2609c3effef014e690c269c078de53b74df592e8e73154e0d2"
+    },
+    {
+      "path": "src/io/LtcpReader.cpp",
+      "sha256": "29bd20e2a38b46774353a32ba32900f70d3f79926cc3b82b84c84030c66b52ac"
+    },
+    {
+      "path": "src/io/LtcpWriter.cpp",
+      "sha256": "806bb03a095549d76674060611ac0533047e88c56c773d11f9f70e19b9e34d98"
+    },
+    {
+      "path": "src/io/LtcpPreflight.cpp",
+      "sha256": "21889e77fee8d4b2efa4f4a5166403de9bc6459583b6254617c6792d4eb364ab"
+    },
+    {
+      "path": "src/core/cam_job_consumer.cpp",
+      "sha256": "570d0da2bf2cead343b78b0444446291be133b9058f3fb04a83766d964e537c0"
+    },
+    {
+      "path": "src/core/cam_job_consumer.h",
+      "sha256": "62d5d7a917d0a2250a3d7ee0b9ff3d71b2512ff3f0439fd4ee2925befb58b20e"
+    }
+  ],
+  "freeBytes": 1867923456
+}

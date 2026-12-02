@@ -1,0 +1,428 @@
+{
+  "wave_id": "WAVE-1A",
+  "title": "5 Closed Tube Profiles, 4-Axis Miter Ends, STEP Recognition & .ltcp G3/G4",
+  "spec_path": "docs/plans/qt-cam/32-wave1a-closed-tubes-and-miter-ends-spec.md",
+  "plan_path": "docs/plans/qt-cam/32-wave1a-closed-tubes-and-miter-ends.md",
+  "cmake_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+  "ctest_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+  "node_exe": "C:/Program Files/nodejs/node.exe",
+  "python_exe": "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+  "build_dir": "out/build/windows-cam",
+  "core_build_dir": "out/build/windows-core",
+  "configuration": "Debug",
+  "max_status_lines": 150,
+  "max_debug_attempts": 4,
+  "supervisor_inbox": "docs/plans/qt-cam/SUPERVISOR-INBOX.json",
+  "audit_log_path": "debug_output/wave1a-baseline/gate-events.jsonl",
+  "pinned_binaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317"
+  },
+  "updated_at": "2026-11-24T06:34:13+00:00",
+  "hard_constraints": [
+    "4-AXIS VERTICAL/NORMAL CUTTING HEAD ONLY: normalLocal MUST stay perpendicular to tube axis (+X); NEVER implement 5-axis bevel head tilt.",
+    "Open profile steel (Angle L / Channel U / H-beam) is deferred to Wave 1B; keep ImportOptions::isProfileSteel gated.",
+    "NEVER run git commands (git is not installed on this workstation).",
+    "NEVER delete any file or directory without explicit user approval.",
+    "NEVER modify docs/approved/ or overwrite laser-tube-cam-ui-r51.exe / laser-tube-cam-ui-pc-r01.exe.",
+    "Keep docs/PROJECT_STATUS.md and docs/QT_CAPABILITY_STATUS.md under 150 lines; do NOT prepend micro-logs."
+  ],
+  "milestones": [
+    {
+      "id": "W1A-M1",
+      "title": "Core Profiles, 4-Axis Miter Envelope & Chart Surface Math",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/types.h",
+        "src/core/tube_profile.h",
+        "src/core/tube_profile.cpp",
+        "src/core/part_draw_spec.h",
+        "src/core/cam_surface.cpp",
+        "src/core/cam_path_validation.cpp",
+        "src/core/cam_path_sampling.cpp",
+        "src/core/cam_job_consumer.cpp",
+        "tests/test_cam_surface.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 2,
+      "started_at": "2026-11-24T03:29:40+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T03:37:57+00:00",
+          "note": "First verify: 342/345 pass. Investigate two obsolete unsupported-profile assertions and R5 codec fixture validation without weakening geometry safety; add missing curvature/rotation RED checks via fresh incremental rebuild."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T03:40:47+00:00",
+          "note": "Compiler failure traced to nonstandard M_PI in cam_project.cpp; use C++20 std::numbers::pi. Applied ADV-01 by separating stock-surface evaluation from explicit material end-bound membership; RED logs cover missing helper, curvature and ellipse winding."
+        }
+      ],
+      "summary": "347/347 core tests PASS; five closed sections, exact ellipse arc length, transverse curvature/winding, normalized 4-axis miter envelope and explicit material membership; ADV-01 stock continuation applied; optional legacy manualAxisIndex codec.",
+      "completed_at": "2026-11-24T03:42:10+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1A-M2",
+      "title": "OCCT Hollow Solid Builder, 4-Axis Miter Cuts & Surface Mapper",
+      "status": "DONE",
+      "build_targets": [
+        "geometry_tests",
+        "unwrap_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "ctest_geometry_unwrap",
+          "kind": "ctest_regex",
+          "regex": "^(geometry_tests|unwrap_tests)$"
+        }
+      ],
+      "required_files": [
+        "src/geometry/occt/OcctSurfaceMapper.cpp",
+        "src/geometry/occt/OcctPartBuilder.cpp",
+        "tests/test_surface_mapper.cpp",
+        "tests/test_part_builder.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 2,
+      "started_at": "2026-11-24T03:42:10+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T03:50:31+00:00",
+          "note": "Build root cause: project Vec3 exposes lengthSq(), not lengthSquared(). Use the actual math_types.h API; remove now-unused cylinder-axis helper after wire-prism unification. RED runtime evidence recorded for mapper, miter and exact ellipse-wall volume."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T03:51:41+00:00",
+          "note": "Geometry/unwrap builds pass; geometry 30/32 and unwrap 6/6. Inspect exact mapper tangent/normal error and ellipse volume integration discrepancy; determine whether geometry or OCCT default integration precision is responsible before changing implementation."
+        }
+      ],
+      "summary": "Geometry 32/32 and unwrap 6/6 PASS; five exact hollow closed-section solids, radial holes, normalized 4-axis half-space miter cuts and crossing guard; shared smooth mapper with quadrant-safe elliptic arc integral; uniform ellipse wall independently verified by Gauss-Kronrod volume.",
+      "completed_at": "2026-11-24T03:57:17+00:00",
+      "verification_steps": [
+        {
+          "step": "build:geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:unwrap_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:ctest_geometry_unwrap",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1A-M3",
+      "title": "STEP Analyzer: Rounded/Sharp Rectangles, Stadium/Ellipse & Manual Axis",
+      "status": "DONE",
+      "build_targets": [
+        "recognition_tests",
+        "import_tests",
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "ctest_recognition_import",
+          "kind": "ctest_regex",
+          "regex": "^(recognition_tests|import_tests)$"
+        },
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/geometry/occt/OcctTubeAnalyzer.cpp",
+        "src/import/StepImportStage.cpp",
+        "tests/test_recognition.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 2,
+      "started_at": "2026-11-24T03:57:17+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T04:04:46+00:00",
+          "note": "First full build passes; recognition 6/7 and import PASS. Inspect exact failing STEP profile and bounds; retain native geometry wall validation. ADV-04 pending regression at hole station plus fallback probes."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T04:10:31+00:00",
+          "note": "Diagnostic: ellipse STEP uses ellipse basis on SurfaceOfExtrusion while trimmed edges are BSpline; add basis-curve recognition. ADV-05 RED reproduces arbitrary axial roll. Align dominant axial plane normal or ellipse major axis after axis normalization, and classifyFaces before getFaces."
+        }
+      ],
+      "summary": "Recognition 8/8, import 9/9, core 348/348 PASS; verified five hollow STEP profiles and uniform wall, deterministic manual axes, arbitrary axial-roll normalization, radial-hole station fallback, solid/open-section rejection. Ellipse STEP basis recognition and classifyFaces corrected per ADV-04/05.",
+      "completed_at": "2026-11-24T04:14:25+00:00",
+      "verification_steps": [
+        {
+          "step": "build:recognition_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:import_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:ctest_recognition_import",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1A-M4",
+      "title": "Parametric Source Producer, CAM Path Projection & Craft Pipeline",
+      "status": "DONE",
+      "build_targets": [
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/pipeline/SourceGeometry.cpp",
+        "src/toolpath/CamChartPrimitives.cpp",
+        "src/toolpath/CamEdgeProjection.cpp",
+        "src/toolpath/CamPathProducer.cpp",
+        "tests/test_cam_producer_sources.cpp",
+        "tests/test_cam_craft_sources.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 3,
+      "started_at": "2026-11-24T04:14:25+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T04:24:37+00:00",
+          "note": "First verify 116/120: miter envelope job consumer PASS. Inspect focused producer errors; periodic miter offset/leads remain expected RED per expanded ADV-02. Legacy unsupported-profile test must retain fail-closed coverage for invalid shapes rather than now-supported closed profiles."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T04:32:06+00:00",
+          "note": "121/122 PASS. Outer-only STEP and all producer/consumer tests pass; lead-only and retained-midpoint regressions pass. Combined Craft still fails; inspect contour ID and tiny partition span after collinear coalescing, preserving exact gap width rather than snapping geometry."
+        },
+        {
+          "attempt": 3,
+          "at": "2026-11-24T04:34:37+00:00",
+          "note": "Partition now keeps exact joint endpoints and explicitly bounds same-role sample joins. 121/122 persists; gather new exact error before next change. Record investigation in debug_output/wave1a-debug-W1A-M4.md and do not repeat prior strategy."
+        }
+      ],
+      "summary": "122/122 g4_geometry tests PASS: five closed-profile producers, miter end identity, compensated scrap-side leads, exact microjoint gaps, envelope placements and transverse normals.",
+      "completed_at": "2026-11-24T04:40:13+00:00",
+      "verification_steps": [
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1A-M5",
+      "title": "Portable .ltcp Save/Open (G3), Job Export (G4) & Qt UI Wiring",
+      "status": "DONE",
+      "build_targets": [
+        "persistence_ui_tests",
+        "import_ui_tests",
+        "layer_ui_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "persistence_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe"
+        },
+        {
+          "name": "import_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/import_ui_tests.exe"
+        },
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/DocumentController.cpp",
+        "src/ui/PortableProjectCapture.cpp",
+        "src/ui/PortableProjectRestore.cpp",
+        "src/ui/dialogs/StandardPartDialog.cpp",
+        "src/ui/dialogs/ImportDialog.cpp",
+        "src/ui/TubeViewerWidget.cpp",
+        "tests/test_g3_reconstruction.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 3,
+      "started_at": "2026-11-24T04:40:13+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T04:50:04+00:00",
+          "note": "First compile exposed a test harness error: snapshotCam is private. Exercise the public beginCamGeneration snapshot API then cancel; production authoring/envelope separation remains unchanged. ADV-06 now resolved by Supervisor."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T05:03:43+00:00",
+          "note": "35/39 persistence PASS; focused reproduction isolates remaining G4 Circle-only STEP gate and classifier wall bias exactly equal to classifier tolerance 1e-5. Sharp rectangle without healing fails at normal-wall probing; instrument ray failure before changing its sampling. Independent viewport RED confirms missing actual-body volume diagnostics/miter display path."
+        },
+        {
+          "attempt": 3,
+          "at": "2026-11-24T05:11:20+00:00",
+          "note": "38/39 persistence PASS; all 9 recognition tests now PASS including thick wall and open U/H. Remaining mixed-job failure is a valid stock safety rejection: automatic/outward compensation at offset zero crosses stock minimum. Use explicit inward compensation for this valid export fixture; keep stock guard. Focused wizard RED also reveals creation was never registered in history; add an atomic create history entry and allow undo to an unnamed pristine empty document to remain clean."
+        }
+      ],
+      "summary": "Persistence 39/39, import UI 7/7, layer/workflow 195/195 PASS; five-profile/miter wizard with atomic Cancel/Undo, Manual STEP cycle, true miter viewport/result solids, three stable G3 disk round trips and mixed G4 consumer; recognition 9/9 incl thick wall and L/U/H rejection.",
+      "completed_at": "2026-11-24T05:27:23+00:00",
+      "verification_steps": [
+        {
+          "step": "build:persistence_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:import_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:persistence_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:import_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1A-M6",
+      "title": "Side-by-Side Build (r52), Full CTest Regression, 15/15 Baselines & QA Closure",
+      "status": "DONE",
+      "build_targets": [
+        "ALL_BUILD"
+      ],
+      "test_commands": [
+        {
+          "name": "full_windows_cam_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-cam"
+        },
+        {
+          "name": "full_windows_core_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-core"
+        },
+        {
+          "name": "python_tools_tests",
+          "kind": "python_unittest"
+        }
+      ],
+      "required_files": [
+        "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe",
+        "docs/reviews/qt-wave1a/R52-VERIFICATION.md",
+        "docs/reviews/qt-wave1a/R52-EVIDENCE.json"
+      ],
+      "evidence_markdown": "docs/reviews/qt-wave1a/R52-VERIFICATION.md",
+      "evidence_json": "docs/reviews/qt-wave1a/R52-EVIDENCE.json",
+      "require_full_regression": true,
+      "require_baseline_verify": true,
+      "debug_attempts": 3,
+      "started_at": "2026-11-24T05:27:23+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T05:28:05+00:00",
+          "note": "Full Python tools RED is an inherited Windows cp1252 stdout failure in survey_gate Unicode JSON; rerun unchanged tests with PYTHONUTF8=1 and preserve that environment for Gate. No product behavior is changed."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T05:35:13+00:00",
+          "note": "Full windows-core CTest has one RED: legacy all-profile codec fixture mutates end angles but keeps a fresh placement at nominal L. The new guard correctly requires axialEnvelopeMaxMm. Preserve production validation; refresh the valid codec fixture placement span and stock accounting, then focused test and full regressions."
+        },
+        {
+          "attempt": 3,
+          "at": "2026-11-24T05:45:58+00:00",
+          "note": "Desktop chain RED is in the new diagnostic driver: exportWrite queues completeWrite with QTimer::singleShot(0), but driver reads G4 synchronously before that callback. Saved G3 and eventual G4 bytes exist. Wait for queued write before strict read-back, keep product dialog asynchronous. Preserve this candidate evidence and rerun final r52 captures after rebuild."
+        }
+      ],
+      "summary": "Final r52 2B6B64A4: CAM CTest 760/760, headless core 435/435, Python 110/110, baseline integrity 15/15 PASS; seven final-binary groups/19 reviewed captures, real Manual STEP desktop cycle/import, G3 semantic disk equality and G4 four-result consumer 5398 points with normalX=0; zero leftover agent Qt processes; historical binaries/approved packages preserved, Wave1B steel gated.",
+      "completed_at": "2026-11-24T06:34:13+00:00",
+      "verification_steps": [
+        {
+          "step": "build:ALL_BUILD",
+          "rc": 0
+        },
+        {
+          "step": "build:windows-core",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_cam_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_core_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:python_tools_tests",
+          "rc": 0
+        },
+        {
+          "step": "baseline_verify",
+          "rc": 0
+        }
+      ]
+    }
+  ]
+}

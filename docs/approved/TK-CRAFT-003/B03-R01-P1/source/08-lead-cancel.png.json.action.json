@@ -1,0 +1,13 @@
+{
+  "status": "REFUSED_OR_FAILED",
+  "action": "click",
+  "source": "debug_output/tubekit-b03/08-lead-cancel.png.json",
+  "source_sha256": "314d39340263636238f6d88e85b2f5d1cf68cfcbfb68f87b9e61c97a7148444b",
+  "caller_attests_image_viewed": true,
+  "point": [
+    664,
+    80
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "error": "Target appears occluded; screen capture refused"
+}

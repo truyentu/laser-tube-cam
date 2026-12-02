@@ -1,0 +1,495 @@
+{
+  "scope": "Measured geometry only; differences retained, no pixel/whole-state acceptance",
+  "reference": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/shell-r03/REPORT.json",
+    "sha256": "9f101d830bf4c93769d998d416cee675cb8dbd49b6b1134c9692db0197ec45b6"
+  },
+  "states": [
+    {
+      "state": "workspace",
+      "regions": [
+        {
+          "widget": "camTitleBar",
+          "reference_selector": ".titlebar",
+          "target": [
+            0,
+            0,
+            1366,
+            27
+          ],
+          "actual": [
+            0,
+            0,
+            1366,
+            27
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camRibbon",
+          "reference_selector": "#ribbon",
+          "target": [
+            0,
+            27,
+            1366,
+            105
+          ],
+          "actual": [
+            0,
+            27,
+            1366,
+            105
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camLibrary",
+          "reference_selector": ".parts-pane",
+          "target": [
+            0,
+            132,
+            296,
+            613
+          ],
+          "actual": [
+            0,
+            132,
+            296,
+            613
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camViewportRegion",
+          "reference_selector": "#viewport",
+          "target": [
+            299,
+            132,
+            1037,
+            464
+          ],
+          "actual": [
+            299,
+            132,
+            1037,
+            464
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camPlayback",
+          "reference_selector": ".sim-controls",
+          "target": [
+            310,
+            545,
+            1015,
+            43
+          ],
+          "actual": [
+            310,
+            545,
+            1015,
+            43
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camBottomPanes",
+          "reference_selector": ".flow-bottom",
+          "target": [
+            299,
+            600,
+            1037,
+            145
+          ],
+          "actual": [
+            299,
+            600,
+            1037,
+            145
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camResults",
+          "reference_selector": ".results-pane",
+          "target": [
+            299,
+            600,
+            674.05,
+            145
+          ],
+          "actual": [
+            299,
+            600,
+            674,
+            145
+          ],
+          "delta": [
+            0,
+            0,
+            -0.05,
+            0
+          ]
+        },
+        {
+          "widget": "camLog",
+          "reference_selector": ".flow-log",
+          "target": [
+            976.05,
+            600,
+            362.94,
+            145
+          ],
+          "actual": [
+            976,
+            600,
+            360,
+            145
+          ],
+          "delta": [
+            -0.05,
+            0,
+            -2.94,
+            0
+          ]
+        },
+        {
+          "widget": "camLayers",
+          "reference_selector": ".layers-pane",
+          "target": [
+            1339,
+            132,
+            27,
+            613
+          ],
+          "actual": [
+            1339,
+            132,
+            27,
+            613
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camStatus",
+          "reference_selector": ".flow-status",
+          "target": [
+            0,
+            745,
+            1366,
+            23
+          ],
+          "actual": [
+            0,
+            745,
+            1366,
+            23
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "reviewContext": {
+        "fullState": "CONTEXT_MISMATCH",
+        "presentationOnly": true,
+        "requestedState": "layers-workspace",
+        "scene": "Real OCCT D100/t2/L100 tube; schematic contour fixture NOT reproduced",
+        "solverRun": false
+      },
+      "results_headers": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ],
+      "visible_ribbon_buttons": 24,
+      "inside_ribbon": true
+    },
+    {
+      "state": "workspace-result",
+      "regions": [
+        {
+          "widget": "camTitleBar",
+          "reference_selector": ".titlebar",
+          "target": [
+            0,
+            0,
+            1366,
+            27
+          ],
+          "actual": [
+            0,
+            0,
+            1366,
+            27
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camRibbon",
+          "reference_selector": "#ribbon",
+          "target": [
+            0,
+            27,
+            1366,
+            105
+          ],
+          "actual": [
+            0,
+            27,
+            1366,
+            105
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camLibrary",
+          "reference_selector": ".parts-pane",
+          "target": [
+            0,
+            132,
+            296,
+            613
+          ],
+          "actual": [
+            0,
+            132,
+            296,
+            613
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camViewportRegion",
+          "reference_selector": "#viewport",
+          "target": [
+            299,
+            132,
+            1037,
+            464
+          ],
+          "actual": [
+            299,
+            132,
+            1037,
+            464
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camPlayback",
+          "reference_selector": ".sim-controls",
+          "target": [
+            310,
+            545,
+            1015,
+            43
+          ],
+          "actual": [
+            310,
+            545,
+            1015,
+            43
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camBottomPanes",
+          "reference_selector": ".flow-bottom",
+          "target": [
+            299,
+            600,
+            1037,
+            145
+          ],
+          "actual": [
+            299,
+            600,
+            1037,
+            145
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camResults",
+          "reference_selector": ".results-pane",
+          "target": [
+            299,
+            600,
+            674.05,
+            145
+          ],
+          "actual": [
+            299,
+            600,
+            674,
+            145
+          ],
+          "delta": [
+            0,
+            0,
+            -0.05,
+            0
+          ]
+        },
+        {
+          "widget": "camLog",
+          "reference_selector": ".flow-log",
+          "target": [
+            976.05,
+            600,
+            362.94,
+            145
+          ],
+          "actual": [
+            976,
+            600,
+            360,
+            145
+          ],
+          "delta": [
+            -0.05,
+            0,
+            -2.94,
+            0
+          ]
+        },
+        {
+          "widget": "camLayers",
+          "reference_selector": ".layers-pane",
+          "target": [
+            1339,
+            132,
+            27,
+            613
+          ],
+          "actual": [
+            1339,
+            132,
+            27,
+            613
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "widget": "camStatus",
+          "reference_selector": ".flow-status",
+          "target": [
+            0,
+            745,
+            1366,
+            23
+          ],
+          "actual": [
+            0,
+            745,
+            1366,
+            23
+          ],
+          "delta": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "reviewContext": {
+        "fullState": "CONTEXT_MISMATCH",
+        "presentationOnly": true,
+        "requestedState": "layers-workspace-result",
+        "scene": "Real OCCT D100/t2/L100 tube; schematic contour fixture NOT reproduced",
+        "solverRun": false
+      },
+      "results_headers": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ],
+      "visible_ribbon_buttons": 24,
+      "inside_ribbon": true
+    }
+  ]
+}

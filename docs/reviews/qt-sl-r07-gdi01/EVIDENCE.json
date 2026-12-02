@@ -1,0 +1,887 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-12T02:57:11.300138+07:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r07.exe",
+    "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7"
+  },
+  "states": [
+    {
+      "state": "02-main-reobserve",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/02-main-reobserve.png",
+        "sha256": "d6d32c1696b84c30868a4f62c9970daf4fbcc199125183248a669af95281e7a7"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/02-main-reobserve.png.json",
+        "sha256": "4befca4e210d59aa4ea67713d9dd66aedcb14e18e14d6640abd2de3aeec9290a"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "03-editor",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/03-editor.png",
+        "sha256": "383a740238d7be63f18d19000321f48388d317ff93ce7511d539c25c2c213197"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/03-editor.png.json",
+        "sha256": "dd07baaf9d23f12965a91f801efea423affb31340cee093c73faf11e342580f0"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        984,
+        665
+      ]
+    },
+    {
+      "state": "04-engrave",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/04-engrave.png",
+        "sha256": "a5265fd1394714035615263a443e5f1b0b72a2ab236f56781f78ab86ff6f66f1"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/04-engrave.png.json",
+        "sha256": "858f9687d91dedff28dc5e4e99a94932fc76e72d8a214b67f0fa91b08de6371c"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        984,
+        665
+      ]
+    },
+    {
+      "state": "05-disabled-noop",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/05-disabled-noop.png",
+        "sha256": "a5265fd1394714035615263a443e5f1b0b72a2ab236f56781f78ab86ff6f66f1"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/05-disabled-noop.png.json",
+        "sha256": "2b34d548a7214b6c51185ccf2f0db249f9a4cd787a49959a82453150c5295488"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        984,
+        665
+      ]
+    },
+    {
+      "state": "06-cancel",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/06-cancel.png",
+        "sha256": "b7000cb3f0e9478e81cbf020fe9af50290d3d0a35f6b174af72da1728ccc2c74"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/06-cancel.png.json",
+        "sha256": "c14b31c62e74d907d5b7ca62eabf3c68451e67bb87d79f43f7975be5fab8ad49"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "07-file-menu",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/07-file-menu.png",
+        "sha256": "93fc2c74968aa7761aa47362a07292515afb8cb61f273bbaa9f06f991cd15ece"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/07-file-menu.png.json",
+        "sha256": "ebc91fbe8c22a0ae67f7ffa013b7caea2db1070c4db2e11a29c9cfba10f98059"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "08-open-dxf",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/08-open-dxf.png",
+        "sha256": "2f2b9c36752d6877955c062568644e54363f0fc3900184f2e1e23a1d4abd85e8"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/08-open-dxf.png.json",
+        "sha256": "cd62ab9605de7bbe67a946cf3383eba258228a5e2e99aa1ef9529eb5e67e2e4b"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        683,
+        480
+      ]
+    },
+    {
+      "state": "09-open-refresh",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/09-open-refresh.png",
+        "sha256": "dc220247d8dd10e8f04b43ec42d8bc7723b6e5966ea37afa334fafecd7007dae"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/09-open-refresh.png.json",
+        "sha256": "9e693e55a17e18918cd52713d122ec612ff7b26f24a862cbd31c4c0f7effe02d"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        683,
+        480
+      ]
+    },
+    {
+      "state": "10-file-selected",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/10-file-selected.png",
+        "sha256": "af3c0610dc8eeb4a3eca16096daf82a568e1613ab8c9ae566a5a6999d7232f8a"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/10-file-selected.png.json",
+        "sha256": "7b0cb2ed92e838bef3ba11671d0eb59722c91934fae839c55d3150645f324702"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        683,
+        480
+      ]
+    },
+    {
+      "state": "11-imported",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/11-imported.png",
+        "sha256": "4dd2c6efa540ab43f45cdcc94b8d7fdf2117f462d8e514a1ed5184f113b8087e"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/11-imported.png.json",
+        "sha256": "007e3358bdde3da747e7cb8e1b6dd19982df90017ecf9fbe5a5c70e44d599473"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "12-process",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/12-process.png",
+        "sha256": "1869beb82fe46bd149008645966094c2f5455fef43b30ba7a4e6311e810e61e1"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/12-process.png.json",
+        "sha256": "36d2610e1605f98a9f81df771fd8919b34e302e9bcbd7e7b432a807abf06eab9"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "13-selected0",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/13-selected0.png",
+        "sha256": "5638f37a38ae25e16ec982513bf609583387c293db902ae1cea3a7285404010f"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/13-selected0.png.json",
+        "sha256": "988a017b4e8a2bcd36c9b9e7c0d6312f2ca037897bd1ff28a674b93cab559d4b"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "14-all-noop",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/14-all-noop.png",
+        "sha256": "35b334b17d52f41c29cbf1ae747921e5dde101d00235c7d59283aafa454967af"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/14-all-noop.png.json",
+        "sha256": "e5f51ae08d92a0c5f50f132b6fd2dea9f9dd96c8a0b238069bb235e04ec1de1d"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "16-filter-popup-recovery",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/16-filter-popup-recovery.png",
+        "sha256": "c8e0b961894d57031b3582bd20af45b4b3dc175e29d3cf253ff4207bdbce9702"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/16-filter-popup-recovery.png.json",
+        "sha256": "fc1224994e1584584ebf025dca10ae8505258c830b88cf6fca962f203e69e4ad"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        315,
+        64
+      ]
+    },
+    {
+      "state": "17-filter-zero",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/17-filter-zero.png",
+        "sha256": "cae1f897b3918f9f7e17cc1aff4e53d25ad4cd18479d299fa46a05945fb97729"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/17-filter-zero.png.json",
+        "sha256": "5d9ba7bc0a4de056aebcda34001c4c62fad441ba41f220e7950b2575c01f1b07"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "18-filter-choices",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/18-filter-choices.png",
+        "sha256": "39aa2dbf4988e47cb45842b0e0bf216bdd7116ffdf0ad6e2a233396f77530a5c"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/18-filter-choices.png.json",
+        "sha256": "b1d54ccfa0862d1e1e9428f868173cc8a589e1c95472d42ed85d6faa3ea193dd"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        315,
+        64
+      ]
+    },
+    {
+      "state": "19-filter-hole",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/19-filter-hole.png",
+        "sha256": "36343ba9eecb79ccb8b792c353a96cf3cce88572c2e2036c7e25156dd71c21e8"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/19-filter-hole.png.json",
+        "sha256": "12e0ac68dbb5752996a363d017c2d5c8e96e91902b110298545b19b9c8523d94"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "20-targets",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/20-targets.png",
+        "sha256": "d6a2ffc8c185d263ba20cd695f0e128601a758ab7a43904f7085ca7f3d6b398a"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/20-targets.png.json",
+        "sha256": "3ea1d095436746817cf31f32e66743b7b9a7a662998c0f74e37d53ff89fed580"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        263,
+        124
+      ]
+    },
+    {
+      "state": "21-pending-L2",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/21-pending-L2.png",
+        "sha256": "ea82dcdc59496aab5e78616ed31fa192d80049dfab50a82e706a83d1f36c00a9"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/21-pending-L2.png.json",
+        "sha256": "2b3ad4cc73a90056c4fa7ef03887766cc825b9101540afcf20f50ae7aa66a02a"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "22-pending-cancelled",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/22-pending-cancelled.png",
+        "sha256": "d8a009d4f0737128e39958f3b27b2eed6cead26f86c0dc2078c1596bf71b045e"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/22-pending-cancelled.png.json",
+        "sha256": "7b2ebd78664d754e1bd3e08ce0be75e622333b66ca223d3b6a446e1cc2ac89f6"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "23-unchecked",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/23-unchecked.png",
+        "sha256": "2d9edd391668e1c80c443b0e30a538415882d456b55f116b2f43fd343b15ba43"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/23-unchecked.png.json",
+        "sha256": "55f7e8c1e0bc091085891125fd939b848f6f2104327de1000607c3d462fdd9bf"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "24-checked",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/24-checked.png",
+        "sha256": "a1ea23a87654dff0343e5396540a045ca4562578c248c3e86e594a0b22fff6b5"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/24-checked.png.json",
+        "sha256": "9c9d2f5324f4dbc83c520cff01c0ac1f475b26c4d990e95d8224d491da932e2a"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "25-select-menu",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/25-select-menu.png",
+        "sha256": "6ee66e97230e687d87138963b3b595962e172a219b0aab80f1484eb534eb40be"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/25-select-menu.png.json",
+        "sha256": "5a0862fddefd8ecb2fdbd8ff6dbd1cb9333a603ecabcc2c12ee95cbc1b711e9d"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "26-selected1",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/26-selected1.png",
+        "sha256": "70deb85771b889768550936b41dddce1663cd01b08650ab35d7c63fd302d0e5b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/26-selected1.png.json",
+        "sha256": "ae6601840266d565215f6b409d4b60a8f1ca2e3d2b8934e6accada765cc99f9f"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "27-sort-menu",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/27-sort-menu.png",
+        "sha256": "08235018a015ea68dedd664fbc54ad631cfc8af24b75be9a9928b8787e1c4562"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/27-sort-menu.png.json",
+        "sha256": "17316ef6287a9e4238eddef1bd46aaedbb9083a2fd04f8c61df9aab996047905"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "28-sort-escaped",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/28-sort-escaped.png",
+        "sha256": "70deb85771b889768550936b41dddce1663cd01b08650ab35d7c63fd302d0e5b"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/28-sort-escaped.png.json",
+        "sha256": "87acee073a621c89d5cd154d16ddebc689378e468b4b35e0b18a1d274a661fce"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "29-process",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/29-process.png",
+        "sha256": "9f770014dde56ea3f16390d4c51c7db07a36776ffd1576f7038a64f7d180facc"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/29-process.png.json",
+        "sha256": "c66bfd784b3669fdfef503fad5cf301b615dfabcc7ab0f1555b42b2527256d66"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "30-selected1-assign",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/30-selected1-assign.png",
+        "sha256": "45d961fdb9c75a463308d7baa6a71683aed9389de4574b9e1c22d569f457fb96"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/30-selected1-assign.png.json",
+        "sha256": "a850de9fa32e13e71f13baa4146404180b206f859807fe25690ee21f98144096"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "31-targets",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/31-targets.png",
+        "sha256": "d6a2ffc8c185d263ba20cd695f0e128601a758ab7a43904f7085ca7f3d6b398a"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/31-targets.png.json",
+        "sha256": "f3627a57ad74db27b4ec5ff982365d3ec3c1aeb670f9862ec13ac1e2096730c2"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        263,
+        124
+      ]
+    },
+    {
+      "state": "32-selected1-pending-L2",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/32-selected1-pending-L2.png",
+        "sha256": "9bdf6dd06528b516cedf2954d61740b1b9b86950efb907380c20a0bc3cb5accb"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/32-selected1-pending-L2.png.json",
+        "sha256": "1028fb5c2d36e1013f7656501eee6b9d0be23171a5d2cf3ab2fc415e4295624a"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "33-applied",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/33-applied.png",
+        "sha256": "e5638f1efb3a3c6eb8953e00538b19a6a79195a9c9a994e974d522d268399469"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/33-applied.png.json",
+        "sha256": "4b09be431de4d1d3f74ee5de9b350b53d7b57aa9140f9fbb1d048bd3fc1e23ff"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "34-process",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/34-process.png",
+        "sha256": "9ea006140d541980384f8112ee02475a0fec6aa8b4cfc7bc81ac8c079bb1ddbd"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/34-process.png.json",
+        "sha256": "2b0a28f6b6469d25337dd956afa1c69768beabd56a9f8b45e7fd501a906fee66"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    },
+    {
+      "state": "35-reopen",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/35-reopen.png",
+        "sha256": "049a4d765b83d88937d052ebe9940dc7184db9b69fce5f596ff6acc93e48d181"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/35-reopen.png.json",
+        "sha256": "5c9d5a77039ed336f0177b775b371712aeda502eba58c8480a7cb3a642bc572c"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "36-targets",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/36-targets.png",
+        "sha256": "d6a2ffc8c185d263ba20cd695f0e128601a758ab7a43904f7085ca7f3d6b398a"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/36-targets.png.json",
+        "sha256": "aca2b579e969ae153a552d0875a24ceb3e2a6600416aa57592a4f213f5dfec53"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        263,
+        124
+      ]
+    },
+    {
+      "state": "37-postapply-noop",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/37-postapply-noop.png",
+        "sha256": "b140092ba4e41f060891b56ee6a6af911e35d79e6ac0d315f5950f6d9738234d"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/37-postapply-noop.png.json",
+        "sha256": "95ecd6ceabaa510e719bd2872d5f82df1ce7c877f366f999afd3c627bcc424bc"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "38-disabled-apply",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/38-disabled-apply.png",
+        "sha256": "b140092ba4e41f060891b56ee6a6af911e35d79e6ac0d315f5950f6d9738234d"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/38-disabled-apply.png.json",
+        "sha256": "d9bebcbb62c1e4992b79b769915774d14e130a93a3a5666e5290a175cbbac0e3"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        646,
+        502
+      ]
+    },
+    {
+      "state": "39-cancel-final",
+      "actual": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/39-cancel-final.png",
+        "sha256": "2407f33e2059a7920f9f6d1425f81816799e1b5dfb4ce8fddd91ef2a3d5f0982"
+      },
+      "snapshot": {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/39-cancel-final.png.json",
+        "sha256": "5fa510219b3af537f0c8943787a77493fc4b77e1972faa0c4f7f34403dfa4555"
+      },
+      "inspection": "Original full PNG opened through image tool in this run",
+      "window_size": [
+        1382,
+        744
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/02-main-reobserve.png.json.action.json",
+      "sha256": "1abbcbd9bf9ebaa5b1a667b6774c260cfc03238ef43681f14cd981d04cab6b1d"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/03-editor.png.json.action.json",
+      "sha256": "48d85216793813e6c12443b474b75e38a38a5bf0dd8fee4b9bc7b51477fc21c9"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/04-engrave.png.json.action.json",
+      "sha256": "a7908451ff97f0eee730c64746dfd9c9b8c88a96a5bbe5a756d0def2ee9fb10d"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/05-disabled-noop.png.json.action.json",
+      "sha256": "91379197c2e4effdbf166e606dbddc4529462edd6ba431b9394f8616c8cc3526"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/06-cancel.png.json.action.json",
+      "sha256": "fe2bd210e9cf92ddf0823e11e82881456c8ca205209b28a108ee61da090c0030"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/07-file-menu.png.json.action.json",
+      "sha256": "60e1f7149a48c82e2080569a72490e6a47263e7ad6b81ffad943baa5f313d5c9"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/08-open-dxf.png.json.action.json",
+      "sha256": "f35dc96a056f99b1dcabd26700a75a54127b66b50ae43b711426d033e6ca2f3c"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/09-open-refresh.png.json.action.json",
+      "sha256": "1bea375c411ce534110d2393b10f446f25639300e449f4d88b8881b416d91470"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/10-file-selected.png.json.action.json",
+      "sha256": "e90435b3f8d3089f2916ca951cf29d93d60f65770f3a4fe74b3250baf97c4ecc"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/11-imported.png.json.action.json",
+      "sha256": "7e3d2f5f8a03f642d60eb401fbeb30603f1c9afbf926c57fcca5fbbd5afbd3c7"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/12-process.png.json.action.json",
+      "sha256": "7c611c074b81a5c7015c6c881c4522458bee0c138391e6a28dd982ed6e24ff9a"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/13-selected0.png.json.action.json",
+      "sha256": "c298c4ba7b95bf39892f8633b409d959d5d6a9fc0631987027603797e8bff0a4"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/14-all-noop.png.json.action.json",
+      "sha256": "bc9b546c35821e1c80a9099abc5009d5e25d656bd99eea8e129629eab2ff1efb"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/16-filter-popup-recovery.png.json.action.json",
+      "sha256": "27d03e7c3cca37933adc923fcdaeacb79848e4503cd69afd40e3a68674bdadc7"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/17-filter-zero.png.json.action.json",
+      "sha256": "6190125615a76dcd913631885f4c24e802d7382d6605ff333c41b9a30e7b722f"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/18-filter-choices.png.json.action.json",
+      "sha256": "2ea388f47d1fa87b6663823bfe5a491f8a3edc3db06a00814358659e7ee4c897"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/19-filter-hole.png.json.action.json",
+      "sha256": "99986ecf3c095465edf0998f3404bd9fce3bd295ed9ab5f255fcb0b593f5368e"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/20-targets.png.json.action.json",
+      "sha256": "8e92b8aa77bbb0fdce36de5e4d71e2865e9d5c63adffbaeda93972f6330d5003"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/21-pending-L2.png.json.action.json",
+      "sha256": "1f713c5a7ca577ee8400c249a5f12976b8c029fb4b26d69e8c746a5a2c72940f"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/22-pending-cancelled.png.json.action.json",
+      "sha256": "0fc939afb73ffadb7ee08a8d513839baa6684aa3680e8aca22227baed7199ed0"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/23-unchecked.png.json.action.json",
+      "sha256": "7951157c098014e98eb4dc6c67a7bf6067d39a26cdf8ce53eeeabacb9bc4ea55"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/24-checked.png.json.action.json",
+      "sha256": "3862f7659b031819be08dfeaf6778e2f5b08c54ab84ef470f814caf162c2f02d"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/25-select-menu.png.json.action.json",
+      "sha256": "8f0b2d6a54d2fa832eaacdc920d8ee5b7efe526387d0b11e83a45602a6745870"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/26-selected1.png.json.action.json",
+      "sha256": "cc1253439a93912ed19fd405069002d19106eb6d975835dc73442f7212c685ba"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/27-sort-menu.png.json.action.json",
+      "sha256": "730c358c6c9436bc84c1c3b1e4155cdd00a9d6bb235357c0698589a7b28c1921"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/28-sort-escaped.png.json.action.json",
+      "sha256": "c5cf3bbfe50bc84eb036e8d649294088e9c5a1509fdcacd553f640accaac91a5"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/29-process.png.json.action.json",
+      "sha256": "96cbb8f4ad6b7421ff2982b0831c3ae66289e127c337da22d03040b9d8c934e0"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/30-selected1-assign.png.json.action.json",
+      "sha256": "99260fc7a314c948fdf501a27962c3d5596496ac5c443a303008bedb43a69a1e"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/31-targets.png.json.action.json",
+      "sha256": "7a18d4623deab19c493ed96ab20d49ef723fa5d6cbd540ce1321f4dc865ecbe0"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/32-selected1-pending-L2.png.json.action.json",
+      "sha256": "b01a2d0264b16295538855c7ed4679ad85355a434d0b877aab5d049fb3a352e8"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/33-applied.png.json.action.json",
+      "sha256": "fbc9da0ce74ba3bd20e0cd661a62fee4485402465011d85754d4802bfb86c555"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/34-process.png.json.action.json",
+      "sha256": "aa3b0db784a93025af83a67f2f641e57277aa2a329ca7d2b5999d48e2a2ed136"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/35-reopen.png.json.action.json",
+      "sha256": "1c75e59cdf66ce623a0af55085aa102e94c2fd3b173c9b282a0b8c4f5eb84aa2"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/36-targets.png.json.action.json",
+      "sha256": "720632e9141e2d486aeb76901030647d54a348e47d482ba71f51bae24f0c9e34"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/37-postapply-noop.png.json.action.json",
+      "sha256": "2a1897d85603389abd68c7aeb943b04b169a7320f3bfc77d9dac4943affaa344"
+    },
+    {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/38-disabled-apply.png.json.action.json",
+      "sha256": "7daf6a860baeb9c7d7ada68c21046e4d2c5c93d55611297e6b3c5e099f6d078a"
+    }
+  ],
+  "fixture": {
+    "path": "out/build/windows-cam/bin/Debug/plan18-r07-qa-triangle.dxf",
+    "sha256": "2a0395ee3fd154ad2a8bf9761baafcd981be7053dae5cf9dfbf9238cf9acefaa"
+  },
+  "recovery": {
+    "path": "debug_output/qt-sl-r07-gdi-20261112/RECOVERY.json",
+    "sha256": "be3e0e5585fdbda286b9913ce35537f5500b116143a67f91d5ac12b58f757af8"
+  },
+  "source_freeze": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "08ffb98992d060f316832b65e99c6207d7257008ec279332738231ac58e0dfa6"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "sha256": "2fda55787a0f3f0d4aecd96a567b0ea843cd439f74384b4640003f42865b57c1"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.cpp",
+      "sha256": "d75352bcd70fa98c6352ba2909af576841a754e6dfef4c3ddab1fc8045b8192e"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.h",
+      "sha256": "1896e94bc83acabf92bc84a18faa843ecf7310756f9b676c7bd83f6ce8d7f4b9"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "db702842dbe63d39be98c8d419bb612346bd75232a8b1fcc239440006fb207b6"
+    },
+    {
+      "path": "src/ui/LayerReviewScene.cpp",
+      "sha256": "32261f7958ec1ab96f39af0f579b3bae6072f3cea4c4c87b02ee7be277aad05a"
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "sha256": "149de05cb04c7f4bdcae5b5be75c32075c3c5ceabc2bd0c39487982760b80e3d"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.cpp",
+      "sha256": "c420ed606a527eb03fc43d417f5051aa249365421ae5003fd4a6ffa0d902ba85"
+    },
+    {
+      "path": "src/core/project_layers.cpp",
+      "sha256": "3ddfb3ab0fbb7588742e5fae311afad20ca3c72ab1e4a9a50ac68b253cdc9f86"
+    },
+    {
+      "path": "src/core/project_layers.h",
+      "sha256": "1e6f96f8abbe2ebe69650a04dcd2ed3a2bbfaab43f7f0775a297d6e51f0a4caf"
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "68bc3e986743dbbe22f5a7ab23f4ad29753e93601d912d5c2c58b4a806f80a6a"
+    },
+    {
+      "path": "tests/test_project_layers.cpp",
+      "sha256": "be143e902e796473c3367502ba6f1eda3fce8505654a06a799d73734e7d6779f"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "010f1ebdac60edcf449db28d54789db2711ebc604c34bf0dbbfd4fece2e6a293"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "11f8864ded9958e6355dc7d8c7eb7fa5e6a61543ec8856f5787c774c1e0eb976"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "52623f6ba50017674588c63c3c4e937f8a09cfa0388a33fcf376d283974f584e"
+    },
+    {
+      "path": "tools/QT_DESKTOP.md",
+      "sha256": "121e2660ffa26a6569d629ba04581d64a758134c86b3fe2d120c5df8fd7ce549"
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r07.exe",
+      "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7"
+    }
+  ],
+  "counts": {
+    "actual_pngs": 37,
+    "opened_actual_pngs": 37,
+    "guarded_receipts": 36,
+    "success_after_captures": 35,
+    "input_sent_after_capture_failed": 1,
+    "native_text_inputs": 0,
+    "agent_launches": 0
+  },
+  "verified": [
+    "8-layer editor; protected L8 intent and Pierce disabled; disabled No changes click; Cancel returns clean empty workspace",
+    "Read-only legacy DXF import by GDI file selection;1checked part/demand1/1holeL1/Craft0",
+    "Assign Selected0 =>0matches; All =>1match/L1no-op; Cutoff filter0/Hole filter1;8targets",
+    "Pending All/Hole targetL2 Cancel retains L1/Craft0",
+    "Library checked off/on retains0selected/L1/Craft0; Select all =>1selected",
+    "Sort menu opened/Escape closes without changing binding/selection/revision; no multipart sorting claim",
+    "Selected1 targetL2 Apply =>1holeL2/Craft1; demand1/selection1/viewL1/zeroresults retained",
+    "Reopen BeforeL2; targetL2 =>changed0/No changes; disabledApply click leaves identical dialog PNG; finalCancel retains L2/Craft1"
+  ],
+  "not_verified": [
+    "Desktop text edits/invalid numeric/name/color and pending editor row staging were not exercised; native text access denied and existing GDI helper has no typing API. R07 UI/core tests remain separate evidence.",
+    "Actual stale/locked/multipart result desktop flow: no producer/result in this fixture. Prior final-hash app-owned captures and core tests do not imply production desktop acceptance.",
+    "Sort ordering with2+parts, editor metadata Apply, process suggestion Apply and real preview are not established by this run.",
+    "No normalized1366x768client full visual comparison or engine/persistence acceptance; F01…F07 remain open."
+  ],
+  "final_observed_at": "2026-11-12T02:54:45.812722+07:00",
+  "final_state": "R07 left open, dirty agent QA plan18-r07-qa-triangle;1checkedpart/demand1/1holeL2/1selected/viewL1/Craft1/zeroresults/identityexpanded;stopped,no modal/job/previewdata. No input after39.",
+  "visualScope": "Native window1382x744 including frame; actual desktop work area differs from normalized1366x768client/DPR1. No resizing/masking or full visual PASS.",
+  "native_capture": "NOT_FIXED; not retested; native access denied before capture",
+  "gates": {
+    "desktop": "SUPPORTED_ASSIGN_CHECKS_PASS; REMAINING_MATRIX_PARTIAL",
+    "visual": "FAIL",
+    "full_v1": "OPEN",
+    "engine": "OPEN"
+  },
+  "browserReview": {
+    "receipt": {
+      "path": "debug_output/qt-sl-r07-gdi-20261112/BROWSER.json",
+      "sha256": "b3920a540a4a47aacf474b7d60e546c3f28cc3600c7ad6384ceb751f83ac8afe"
+    },
+    "screenshots": [
+      {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/browser-entry.png",
+        "sha256": "4566f0c093ab404e4d556d6aa7c623bf1b2be796a7914f46fdd5f059bd31a7da"
+      },
+      {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/browser-review.png",
+        "sha256": "8b305c32f83449aa5696c3e281140bab0dc3178ce3bbe3745b1a5a1693576301"
+      },
+      {
+        "path": "debug_output/qt-sl-r07-gdi-20261112/browser-desktop.png",
+        "sha256": "451a7927f22077e1b0d20139cfc54ff85046f053f35a9b74018b0df7aabb8d1c"
+      }
+    ],
+    "screenshotsOpened": 3,
+    "scope": "Review-page load/navigation only"
+  }
+}

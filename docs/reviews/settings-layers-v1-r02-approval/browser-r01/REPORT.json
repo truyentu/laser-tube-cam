@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-10T17:33:04.247Z",
+  "status": "FAIL",
+  "scope": "Approval labels, frozen references, representative states and local entry; no Qt acceptance",
+  "checks": [],
+  "screenshots": [],
+  "visual_inspection": "NOT_RECORDED",
+  "error": "Error: CDP timeout Page.enable\n    at Timeout._onTimeout (file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/tools/ui-review-browser.mjs:10:140)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+}

@@ -1,0 +1,13 @@
+{
+  "screen_id": "TK-REPORTS-009",
+  "baseline_id": "TK-REPORTS-009-RP-R01-P1",
+  "actor": "user",
+  "date": "2026-11-13",
+  "quote": "ok,đồng ý",
+  "context": "Direct reply to the final delivery of RP-R01-P1: 20 Reports review states, six contracts, exact review entry; next gate was approval of this package before Qt implementation.",
+  "snapshot_sha256": "DEC093782C5F85B8BD9BDCDF34756E9DF3DAE2A2B5FA247BF82EE43820DD2476",
+  "layout": true,
+  "function_map": true,
+  "function_ids": ["TK-R01", "TK-R02", "TK-R03", "TK-R04", "TK-R05", "TK-R06"],
+  "scope": "Approve the presented RP-R01-P1 target UI: all 20 English review variants and six target contracts TK-R01 through TK-R06, including declared All-results read-only scope, Simple/Detailed sections, quantity/shared-stock/repeats/weighted accounting, empty/stale/busy/invalid guards, unknown-value display, source-list consolidation/totals, and visible deferred-control notices. Preserve SPEC/DATA-CONTRACT/DELTAS and all source/producer limitations. This target-design decision does not establish native empty/stale/repeats/source-change parity, pricing/formula validation, functioning editable templates/Excel/PDF/printing output, Qt implementation acceptance, geometric CAM/disk/codec or hardware acceptance. Existing approvals remain effective."
+}

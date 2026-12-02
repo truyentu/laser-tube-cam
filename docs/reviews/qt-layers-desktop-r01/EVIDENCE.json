@@ -1,0 +1,1763 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-11T10:27:51.285108+07:00",
+  "scope": "Actual Qt desktop manual QA. Evidence inventory is not an automatic visual or engine acceptance test.",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "cf02d3c54cad8e9e63c1b31234172f59524655235c14e972a16dfc188044e233",
+    "machine_mode": "OFF",
+    "rebuilt_this_run": false
+  },
+  "captures": [
+    {
+      "path": "debug_output/qt-layers-desktop-r01/01-start.png",
+      "sha256": "ea62dc6588ece4bdc22d60c0e88feeffbcc3c528b71fc2aeada7d98e02c494c2",
+      "sidecar": "debug_output/qt-layers-desktop-r01/01-start.png.json",
+      "sidecar_sha256": "532d8bf5a1cbf5412f136e12ca6df7c81dda3bf682ac8d0cb4ff6fb03ccbbc3b",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344858.4880896,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/02-editor.png",
+      "sha256": "5fe35582ad3dd5ab283cb794e021274c334546aa1f81adfbddef90e041222ec5",
+      "sidecar": "debug_output/qt-layers-desktop-r01/02-editor.png.json",
+      "sidecar_sha256": "27ab988f8e653daf89939e870c1e05dc2e44c4180700827545a24481143f97fa",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344887.952848,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/03-engrave.png",
+      "sha256": "2ef7af0d0dea45b3eb76127e65f69b94b9cbc27c60237d877b370e6d5f62935d",
+      "sidecar": "debug_output/qt-layers-desktop-r01/03-engrave.png.json",
+      "sidecar_sha256": "ae22b6890be9e74bd2c776c8beb178e0ee37a7a9595dbe0dfe8729423dc28203",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344908.858241,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/04-layer2.png",
+      "sha256": "5fe35582ad3dd5ab283cb794e021274c334546aa1f81adfbddef90e041222ec5",
+      "sidecar": "debug_output/qt-layers-desktop-r01/04-layer2.png.json",
+      "sidecar_sha256": "59d56c9306eb16c6614a0f4ca5102838c24145d501d98dcd67c0b9f3a8cb6eda",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344946.7679675,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/05-name-focus.png",
+      "sha256": "6cd5683089f05f0e5c36d35cff95f272f19ef942e731b6ac1f4970efc933cbab",
+      "sidecar": "debug_output/qt-layers-desktop-r01/05-name-focus.png.json",
+      "sidecar_sha256": "0a2f5951998247af55069d66f0995857018612c05282bdf3142bb67784f319b2",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344962.799461,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/06-name-selected.png",
+      "sha256": "3437a51cc296e311873b5c7cfd5ad89a43ff26daf561d104541e5c1b26467fe2",
+      "sidecar": "debug_output/qt-layers-desktop-r01/06-name-selected.png.json",
+      "sidecar_sha256": "cb4525a78e7055deeeed0f68bee91b4fa9b62a92845268200e659b727e6d8cbb",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344979.1919882,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/07-name-blank.png",
+      "sha256": "2c3749b01a3e8bf93c7e68cf8cf33908e61dcdb613264f428433d5ce4908754a",
+      "sidecar": "debug_output/qt-layers-desktop-r01/07-name-blank.png.json",
+      "sidecar_sha256": "bed88d1b80e10b72fb4bfc70c0dad2e56ac9e1e38cbe649917964a9540f6e37b",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794344996.980735,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/08-invalid.png",
+      "sha256": "258e3e84204bc9849a9d88adeb3538998bb902f34adf8c78be85244be9c5b147",
+      "sidecar": "debug_output/qt-layers-desktop-r01/08-invalid.png.json",
+      "sidecar_sha256": "0750514b98240547de5ca194cabb01733ddcaee2b35a9e44db09f0ab659c07eb",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1574754,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345016.1321173,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/09-cancel.png",
+      "sha256": "9851d44cfb3f8433bd26bf74cbefd8b9fc725fd83e32dedba997650f8efcdf63",
+      "sidecar": "debug_output/qt-layers-desktop-r01/09-cancel.png.json",
+      "sidecar_sha256": "25f302b558360d5e531444313e465eba7788521bb222063b5720561a3bb8a7be",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345037.2944503,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/10-reopen-restored.png",
+      "sha256": "5fe35582ad3dd5ab283cb794e021274c334546aa1f81adfbddef90e041222ec5",
+      "sidecar": "debug_output/qt-layers-desktop-r01/10-reopen-restored.png.json",
+      "sidecar_sha256": "b6a21790e34246b60b6c788a8f5eb3d1bd2df614dc198cc3c99e607c9e6d0199",
+      "size": [
+        984,
+        665
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1050216,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Project layers",
+        "rect": [
+          156,
+          33,
+          1140,
+          698
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345064.1614618,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/11-editor-escaped.png",
+      "sha256": "ec810e5bce68082e51387f2dbe4c33e50bb73099714fbf6771ca25d1b0ecf4ae",
+      "sidecar": "debug_output/qt-layers-desktop-r01/11-editor-escaped.png.json",
+      "sidecar_sha256": "15e31837ccec6611068eda5294d5d67cacea5602b064f67610807ad794a074b4",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345087.0376582,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/12-after-shortcut.png",
+      "sha256": "756a6be9c8d1f020b624eb0f8aeef11c43c398c86ee5074495def38db92afdc5",
+      "sidecar": "debug_output/qt-layers-desktop-r01/12-after-shortcut.png.json",
+      "sidecar_sha256": "592ed719deb98234ea287f7cf6f05c7dac085e21a2ee184c517fdfaee440f8d3",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345211.5206225,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/13-file-menu.png",
+      "sha256": "c0c66c6a8aadee4a4b29523ae32b599a21ac077a976ca3837144f21ee2ccc128",
+      "sidecar": "debug_output/qt-layers-desktop-r01/13-file-menu.png.json",
+      "sidecar_sha256": "af30cfd9a583b45966333cedb20fe598c3e6be956c342fb5d65120fced8c0a15",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345245.955602,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/14-menu-pinned.png",
+      "sha256": "c5cd3981e376dbe39c1fa01ce79ac0411776ed8e4f2342435c56771c1b4311fb",
+      "sidecar": "debug_output/qt-layers-desktop-r01/14-menu-pinned.png.json",
+      "sidecar_sha256": "8c56b8bd5fbbe53d13ec1ab821a8aa74daae0b35453b6eec7eed8f79b6c8fbf9",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345336.0725431,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/15-after-popup-refusal.png",
+      "sha256": "bea845db834376f73656091a65eed82731008c97b4c764348b265ce31816573d",
+      "sidecar": "debug_output/qt-layers-desktop-r01/15-after-popup-refusal.png.json",
+      "sidecar_sha256": "9e21ce75da9357eb48b1ec1507dc1142fd1a103209e065deb9a271e911f81a20",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345378.731768,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/16-qt-menu-pinned.png",
+      "sha256": "0412e70e3fbb36392e67eae5e05e6c5be1eec669b310fe21480d91f7957a7688",
+      "sidecar": "debug_output/qt-layers-desktop-r01/16-qt-menu-pinned.png.json",
+      "sidecar_sha256": "a6f781d7e7675435bbfe1cf7e4dc64461476054d015db31369ee173390e9b4de",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345544.8940625,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/17-open-dxf.png",
+      "sha256": "3d00389f6f03acce628f887e89cf2aa2393ffc251ec013e1520a35dbb24b2f64",
+      "sidecar": "debug_output/qt-layers-desktop-r01/17-open-dxf.png.json",
+      "sidecar_sha256": "58a3d24c6be3377585354afc47208e8efa1b166cdd84949b2714e48f3d27a290",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345565.502472,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/18-filename-focus.png",
+      "sha256": "2c473c71fd9fb1feeef175dbeeac71f9d3ab043265534ed6e77bead115270eaa",
+      "sidecar": "debug_output/qt-layers-desktop-r01/18-filename-focus.png.json",
+      "sidecar_sha256": "4f7e25d27dc74365a9fcc438249040393b6c85c664990af2b6a5ba749a076273",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345594.6791685,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/19-resume-open-dxf.png",
+      "sha256": "2c473c71fd9fb1feeef175dbeeac71f9d3ab043265534ed6e77bead115270eaa",
+      "sidecar": "debug_output/qt-layers-desktop-r01/19-resume-open-dxf.png.json",
+      "sidecar_sha256": "df0cc2935419a01ac3383d80c99dbdb5d9b37d0d1ba940937effa0497cd03b51",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345889.6267843,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/20-fixture-path.png",
+      "sha256": "9d0afbcf40f16e83745fdb8ae85da5163b411d19e79aa7fd9244d3e6b47486ad",
+      "sidecar": "debug_output/qt-layers-desktop-r01/20-fixture-path.png.json",
+      "sidecar_sha256": "9beb9cc8301a521710e30eae3980dfdeef46ddeb3cd4dcaabb7b9f15ddbb60e7",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794345933.8421347,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/23-open-refresh.png",
+      "sha256": "b703101686635994f84b5a2c1493cfe4fbc40712e15171ec33b3e3ffc64bb702",
+      "sidecar": "debug_output/qt-layers-desktop-r01/23-open-refresh.png.json",
+      "sidecar_sha256": "121071bb9ef5820002145b8eb1ddd32e41ae6bd0ce080a70ea378385853efd89",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346106.9232361,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/25-open-warning.png",
+      "sha256": "2927b2e38874e6f60b59f1fb7c27c8b8dcf6a8ac9dcf36424aec4a2d02cbf049",
+      "sidecar": "debug_output/qt-layers-desktop-r01/25-open-warning.png.json",
+      "sidecar_sha256": "a56432886c67c13affa1eb0827f196585eeeeb8f78c70ee3b7c64b128c301526",
+      "size": [
+        427,
+        170
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 458842,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          461,
+          248,
+          888,
+          418
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346190.1803021,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/26-warning-closed.png",
+      "sha256": "b703101686635994f84b5a2c1493cfe4fbc40712e15171ec33b3e3ffc64bb702",
+      "sidecar": "debug_output/qt-layers-desktop-r01/26-warning-closed.png.json",
+      "sidecar_sha256": "93707c5d9254f1c59822a1d8d0aa36f5ebe02b5793152a755ae35ae862a4b527",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346216.0924237,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/27-host-fixture-path.png",
+      "sha256": "96bee1fae4d8eed1a0f553e7cda3dd95a2aaab62f8fb4c2760e037896f730df0",
+      "sidecar": "debug_output/qt-layers-desktop-r01/27-host-fixture-path.png.json",
+      "sidecar_sha256": "c2b4c2450f673d45ed5de971bbaac799497edc279bde42621521494520cd2eb1",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 3082238,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          8,
+          31,
+          691,
+          511
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346265.3418102,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/29-imported-refresh.png",
+      "sha256": "57594c6a0d86c8c4e0d3d65ec4aff2f7aaed8abd3bdd8aac7bf83922baf5912a",
+      "sidecar": "debug_output/qt-layers-desktop-r01/29-imported-refresh.png.json",
+      "sidecar_sha256": "24f597df69f846a544448e341a782ac263381007af113c2634ba911363fb623a",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346318.454883,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/30-process-menu.png",
+      "sha256": "a6b36be9d6f843b5e8263d7d527e19c7560d76c0c1d3a7b67516daf2ffa629fa",
+      "sidecar": "debug_output/qt-layers-desktop-r01/30-process-menu.png.json",
+      "sidecar_sha256": "5687e13dab6bad40a63470f5a7c0ec91333e22af723f90af5a88916c5f643f5c",
+      "size": [
+        1296,
+        703
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 329322,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          0,
+          0,
+          1296,
+          703
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346342.2475805,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/32-assign-no-selection.png",
+      "sha256": "86def427ce17b51d01fac82ac2080dac6dfde3a59d76708f165faeffc7ac9da1",
+      "sidecar": "debug_output/qt-layers-desktop-r01/32-assign-no-selection.png.json",
+      "sidecar_sha256": "923b4fb6d39f238e45b52f4a4977f57fca3f3de50d4147cdebb16d44360ac8c7",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 723088,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          325,
+          114,
+          971,
+          616
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346388.6466684,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/33-assign-all-noop.png",
+      "sha256": "1f5a9aa65f2487d8a7270ca7171f9cb4fdd7f67385994c8edd2e6ff28cb458c4",
+      "sidecar": "debug_output/qt-layers-desktop-r01/33-assign-all-noop.png.json",
+      "sidecar_sha256": "439c7cab6206e32f80687968512ae24a4d5520aeac84ca6c1af152727bba379c",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 723088,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          325,
+          114,
+          971,
+          616
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346408.247527,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/34-target-dropdown.png",
+      "sha256": "496702e2f64de833d41c5b1ee9b88812cbd4f5efd7c1ea40a3eec1f41908b090",
+      "sidecar": "debug_output/qt-layers-desktop-r01/34-target-dropdown.png.json",
+      "sidecar_sha256": "ea5f0ba6ad83fbbd251dbc2455e2343f7bccc61340fccf02f683faf8afd5e5f6",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 723088,
+        "pid": 5544,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          325,
+          114,
+          971,
+          616
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794346426.9658158,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/36-relaunched.png",
+      "sha256": "80976933aead55929df3d03f08233ff3a74de6d0096f04e3823fa5db9a3f4ef4",
+      "sidecar": "debug_output/qt-layers-desktop-r01/36-relaunched.png.json",
+      "sidecar_sha256": "9ca990f9abfc0ea179ce54a7a9cc2dda34cbc816df2b6da436fa6eaa9bac8a25",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367018.3989336,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/37-file-menu.png",
+      "sha256": "a21fab7e9874c2ce21e210681a83e7decdbba209677511e27f238b4a0df9b8c2",
+      "sidecar": "debug_output/qt-layers-desktop-r01/37-file-menu.png.json",
+      "sidecar_sha256": "519250289038adf4c78855e1d014179f87dd73252131a9dc625b9a0c00bd366a",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367045.274001,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/38-open-relaunched.png",
+      "sha256": "82f9e293e9cf61cd3b0aef75cbfab98fb5af14b4036701e863318683cc9cc7ae",
+      "sidecar": "debug_output/qt-layers-desktop-r01/38-open-relaunched.png.json",
+      "sidecar_sha256": "004e6a7e0c99308d3daf8214024617f4b9c02bdfcc581bb55799a9df40a54506",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263786,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          0,
+          23,
+          683,
+          503
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367067.2849395,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/39-file-focus.png",
+      "sha256": "fad02a9716760ae3005388fde540d9430086f479760f4a9715dc3ca4f7bae5a9",
+      "sidecar": "debug_output/qt-layers-desktop-r01/39-file-focus.png.json",
+      "sidecar_sha256": "b808ee9d59c1992b500d8d0aa579e4a7ab9c3865373c304839f80684a1c7e4c1",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263786,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          0,
+          23,
+          683,
+          503
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367087.287357,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/40-reimport-path.png",
+      "sha256": "c21f140751eaa1f98ffd9f40c3a43e65082834a7b1ef8ae284e945ec82cee80b",
+      "sidecar": "debug_output/qt-layers-desktop-r01/40-reimport-path.png.json",
+      "sidecar_sha256": "0c8985d09e1e032fe190b8fc02d547f4e2cf28007f021ce30b4eba7c938f005f",
+      "size": [
+        683,
+        480
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263786,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Open DXF File",
+        "rect": [
+          0,
+          23,
+          683,
+          503
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367108.821802,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/41-reimported.png",
+      "sha256": "f79c8629dbb1188ed4e4e783ffbf552add317468b0b631450d13d00e01b828d6",
+      "sidecar": "debug_output/qt-layers-desktop-r01/41-reimported.png.json",
+      "sidecar_sha256": "38800274fa471073715d5195d03a2c85cb9f17570a5ea6a3e9996efacfba96ea",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367132.9429762,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/42-process-menu.png",
+      "sha256": "0e2f359a80f5941aae74b57dfb475d64464aade56917154b1105130c049bfc92",
+      "sidecar": "debug_output/qt-layers-desktop-r01/42-process-menu.png.json",
+      "sidecar_sha256": "505af76e6962d799f6156226e278036224db8728f8c025eba437c5ec95e5583a",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367157.808223,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/43-assign-relaunched.png",
+      "sha256": "ca04756d22034f63706acf8778c073ef880b850fd6dfdc0d644b101f1f730d37",
+      "sidecar": "debug_output/qt-layers-desktop-r01/43-assign-relaunched.png.json",
+      "sidecar_sha256": "43ff73dbbb69fba86286ab19deeb831481f00c732fbf4202793946f60fc4bf39",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263914,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367183.641675,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/44-assign-all.png",
+      "sha256": "3d09756f24a3106a97d64f4c85614ed62f55494f163735bb3cd942d042677dcf",
+      "sidecar": "debug_output/qt-layers-desktop-r01/44-assign-all.png.json",
+      "sidecar_sha256": "f812efd837104de7f76c990c7cf46107de8b50fb88d5f2649cfd6e7f239b8c84",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263914,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367205.7158282,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/45-target-menu.png",
+      "sha256": "36c8f64ba8429d6034c6ceb7caa2835723501611277a9daef320d7f528320cff",
+      "sidecar": "debug_output/qt-layers-desktop-r01/45-target-menu.png.json",
+      "sidecar_sha256": "3371139c7b900dd82c1726c93ad0d1b2c751eca9615d98eb1618140100767b28",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263914,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367228.4403152,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/46-assign-l2-ready.png",
+      "sha256": "6ec27dbe8abeb2b8eff0ea56b9018e2592ad72f99a4b664901689d059be092f4",
+      "sidecar": "debug_output/qt-layers-desktop-r01/46-assign-l2-ready.png.json",
+      "sidecar_sha256": "7a3b2d44d107e11b28fd962226f5be35f6010cdb4a30133743a21252aeb6db72",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 263914,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367253.2424402,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/47-assigned-l2.png",
+      "sha256": "b32ad5a0d15acb4a92a875d9307e0e8b025b71b9c27fcfb7116c44c1197a4a7b",
+      "sidecar": "debug_output/qt-layers-desktop-r01/47-assigned-l2.png.json",
+      "sidecar_sha256": "4acb3dd1012c146996e39b16637197d2f0a7b45c7ca340b1b10f9457422e0947",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367276.0660446,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/48-reopen-process.png",
+      "sha256": "ad8b3438aa26c046ab21d08e3ade836c0234cd882bdc58a5549c6bdebc78f529",
+      "sidecar": "debug_output/qt-layers-desktop-r01/48-reopen-process.png.json",
+      "sidecar_sha256": "8c3c736832cc73f20255353d1ead6a582011a80f3d8cecde551f408b227212c1",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367301.498342,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/49-reopened-assign.png",
+      "sha256": "ca04756d22034f63706acf8778c073ef880b850fd6dfdc0d644b101f1f730d37",
+      "sidecar": "debug_output/qt-layers-desktop-r01/49-reopened-assign.png.json",
+      "sidecar_sha256": "deb216dfd681077b69f9616d1441cad2561151f3b5f10a6c571c98c0891a6c3a",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 525902,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367326.6613936,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/50-reopen-before-l2.png",
+      "sha256": "eb71d6a88cdf4b0daf9582c907deace92e2ccaea713e6c39270e9a09ec0d284e",
+      "sidecar": "debug_output/qt-layers-desktop-r01/50-reopen-before-l2.png.json",
+      "sidecar_sha256": "c52229386153156d045bfa125923579f73cd8e527ca84cf9ef660b7dabae6656",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 525902,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367351.088366,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/51-reopen-target-menu.png",
+      "sha256": "8eadebf2ad05fc5f4f300ccc2f37cbde10e1b0fbf4c3999f30d2271d1aeefdd6",
+      "sidecar": "debug_output/qt-layers-desktop-r01/51-reopen-target-menu.png.json",
+      "sidecar_sha256": "c373c37e603d62e397c1fcfcdd38cbf65809e7dbe6dc851bc9ed2f56c1c8dbee",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 525902,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367375.4162095,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/52-l2-noop.png",
+      "sha256": "919fb9ccc3f8e2231f0cd05cb035d9abea7838a3398e900a50d45aab06dd2e20",
+      "sidecar": "debug_output/qt-layers-desktop-r01/52-l2-noop.png.json",
+      "sidecar_sha256": "8c4b61fbd7de4da17efab84e1190cc05d134b8facaaffab7c71996370a9c2133",
+      "size": [
+        646,
+        502
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 525902,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "Assign contour layer",
+        "rect": [
+          360,
+          127,
+          1006,
+          629
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367398.861711,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/53-final-main.png",
+      "sha256": "c574d791cfa64d9be71243050e3471bcadc482b6002862bdd19c23af559d0d38",
+      "sidecar": "debug_output/qt-layers-desktop-r01/53-final-main.png.json",
+      "sidecar_sha256": "d03682330f60d7bea44425264ef9bcf3e9f5f38057f12b274e3208bc72234004",
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 67100,
+        "pid": 11428,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r02.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1794367425.1766684,
+      "model_image_opened": true,
+      "inspection_basis": "Individual view_image calls across this continued QA task; raw sidecar left unchanged"
+    }
+  ],
+  "capture_count": 47,
+  "action_receipts": [
+    {
+      "path": "debug_output/qt-layers-desktop-r01/01-start.png.json.action.json",
+      "sha256": "6782fd8b29451ae0596047da638d024ecc16e6994819e8cd4c72400f0c4ebb77",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/02-editor.png.json.action.json",
+      "sha256": "d2d1c6c167b0c4cb31f99b7e9d638cf6e9fd5526c29a4d9f4393d4f71e6eac59",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/03-engrave.png.json.action.json",
+      "sha256": "dcca02dcbc9998036c0e9852f7f96384178f510c8805d5844f4fcd4c4c34abf3",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/04-layer2.png.json.action.json",
+      "sha256": "8bc0745c469eb51f7a9c48fd5a3b5447004f3c246cce70ccc6f72407a89977db",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/07-name-blank.png.json.action.json",
+      "sha256": "933ec01f8a39c624d54252bad0d99136152edc0298aca480f31b5ebf28a6294e",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/08-invalid.png.json.action.json",
+      "sha256": "89031dfda15ebcf413fd306828f3521cf2a72246f573b91fba698af888ff64fe",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/09-cancel.png.json.action.json",
+      "sha256": "8aceadac159873292972a9697526bb151ba3841c33ff169476ecdedc8ac8f538",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/10-reopen-restored.png.json.action.json",
+      "sha256": "550280f7dc96f3c1990d7273bc897538501a1f33e5c2b5c90429ce8f2c906cfd",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/12-after-shortcut.png.json.action.json",
+      "sha256": "1f6b25484e29ffc56af203227b8e8cfa4ebf3b50c2de97f0b052448ab2640da1",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/14-menu-pinned.png.json.action.json",
+      "sha256": "36dfaf080fbad23d10d3cb57c93ac2a33b08a4b1d8156e79d43a6c7338622e13",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": null,
+      "error": "Another window owns foreground or action point"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/16-qt-menu-pinned.png.json.action.json",
+      "sha256": "102ddca3d46bf87c619396b8b9b1107feaae50c946c23f35560b21061cb25708",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/17-open-dxf.png.json.action.json",
+      "sha256": "76c7233689a1aeb3171612a2fe658508bb3cd0b72b0a3bd344351c6635f2b7d9",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/20-fixture-path.png.json.action.json",
+      "sha256": "93637c766bd1e660210430536314d031e180a411c546b526395c1d72bc55102e",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Windows did not grant target foreground; no input sent"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/23-open-refresh.png.json.action.json",
+      "sha256": "5ed724f0f08db1689b56cd0333be090f7e9720e01cb5f6e506d21d7490031bcf",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'Open DXF File'; found 2"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/25-open-warning.png.json.action.json",
+      "sha256": "c33b585f01072062db5fb602b960c82695a9cc3c0920635d9bbcce612504e593",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/27-host-fixture-path.png.json.action.json",
+      "sha256": "9fff0ced915852ace625cb02aa1d589ecada89e9184ba9026c29ee8238ea7f4e",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'laser_asking'; found 0"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/29-imported-refresh.png.json.action.json",
+      "sha256": "b06b4e84448322e3ee838a41fe1f6acb46921c328c8ad5f422567075f44341dd",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/30-process-menu.png.json.action.json",
+      "sha256": "b32c197f9bd1897b22fa82d6e59a5d869c10bb5a01b0aedaee206647e933354c",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'Assign layer'; found 0"
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/32-assign-no-selection.png.json.action.json",
+      "sha256": "7aab96892709b7aee279db5ea8ad414ee2d14c10b4deeff97330a9b8d5847061",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/33-assign-all-noop.png.json.action.json",
+      "sha256": "f185ca6b85436b396b2737db56d5b10e6798e4a75eff668c90ed05f3334cd3dd",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/36-relaunched.png.json.action.json",
+      "sha256": "6ebeba5c72cf44ed94ef4954a884f56ea3f77b0f7fbe9e8c9ae2ac569cecb3a6",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/37-file-menu.png.json.action.json",
+      "sha256": "346805f2493735fff473a38c886ec2329a88cdd12c5859668745eb43b0491fd7",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/38-open-relaunched.png.json.action.json",
+      "sha256": "4f8580eb7cf4389d040ad6dff775df36d838ee781203aedb9d53eea513277ee1",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/40-reimport-path.png.json.action.json",
+      "sha256": "45ba2708e211207f7577cc7da428842277d57f1fe9d7c3a9b80c008b5c9592a6",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/41-reimported.png.json.action.json",
+      "sha256": "053c60d0094c48a9a2180662dc36b9135be196f7782ae4394290921bd5f487d5",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/42-process-menu.png.json.action.json",
+      "sha256": "43987a6bdab51495ea3f95770d3d0b733602a5fc4679a1bfa5b8bc9320b82b7e",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/43-assign-relaunched.png.json.action.json",
+      "sha256": "6869bf3ce84997fbca73f0a2656b8c59447996123624b0873b48e2960a954901",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/44-assign-all.png.json.action.json",
+      "sha256": "d9d4b18536e7bb399518b34a4882b2d1c883dbe4fb1d9f9c88bb6a1c95bd8b2f",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/45-target-menu.png.json.action.json",
+      "sha256": "6f70b619f025a017e74bd679681882bbf569a824fc15245b18e97e8495c038d4",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/46-assign-l2-ready.png.json.action.json",
+      "sha256": "60d1b57d086059a6c6196b9ef2d6e0f818bd42990e9105ffe3dc160e93661df4",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/47-assigned-l2.png.json.action.json",
+      "sha256": "69def95cf36c49fcb4a44547d2a133f51134a789ded2fae805fa054c3f90e972",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/48-reopen-process.png.json.action.json",
+      "sha256": "6994475714a54fc4c64f0635c806dc92e5ebbc12879ee33b42cab157b40f1c60",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/49-reopened-assign.png.json.action.json",
+      "sha256": "7626f2ea4b92fab5aec2ca5ab7c196782b42c1f95a1caac05cb7ae15f53dbfd9",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/50-reopen-before-l2.png.json.action.json",
+      "sha256": "9984d377defdbcc8f209369903434232f30bbedd8189721b5f93a8808bc416f4",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/51-reopen-target-menu.png.json.action.json",
+      "sha256": "f77ce5c8de7fe35aead08ed575554a2386321436d698946b37d51daff8f627f5",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/qt-layers-desktop-r01/52-l2-noop.png.json.action.json",
+      "sha256": "1ea8763a018cee6f726da445ffb9c249c1f1451b8a865586dbf861b6dc4e27a4",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    }
+  ],
+  "action_receipt_count": 36,
+  "comparisons": [
+    {
+      "state": "editor",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+      "reference_sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1",
+      "actual": "debug_output/qt-layers-desktop-r01/02-editor.png",
+      "actual_sha256": "5fe35582ad3dd5ab283cb794e021274c334546aa1f81adfbddef90e041222ec5",
+      "derived_reference_crop": "docs/reviews/qt-layers-desktop-r01/derived/editor-approved-dialog.png",
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "crop_sha256": "c5f4fbe166d4b977e6d632ca094ec4debb645d306c2c54be61cc6cab32ffaa43",
+      "native_dialog_size": [
+        984,
+        665
+      ],
+      "note": "L2 editor; empty desktop versus populated reference context.",
+      "scoped_layout": "PASS",
+      "full_state": "CONTEXT_MISMATCH",
+      "typography": "DIFFERENCES_RECORDED_NOT_PIXEL_IDENTITY"
+    },
+    {
+      "state": "engrave",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+      "reference_sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed",
+      "actual": "debug_output/qt-layers-desktop-r01/03-engrave.png",
+      "actual_sha256": "2ef7af0d0dea45b3eb76127e65f69b94b9cbc27c60237d877b370e6d5f62935d",
+      "derived_reference_crop": "docs/reviews/qt-layers-desktop-r01/derived/engrave-approved-dialog.png",
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "crop_sha256": "b623e339d180012e7c03dd25506eb98d934ceb41345b9169f0718cfafc32e27b",
+      "native_dialog_size": [
+        984,
+        665
+      ],
+      "note": "L8 protected Engrave; disabled piercing and no-pierce notice.",
+      "scoped_layout": "PASS",
+      "full_state": "CONTEXT_MISMATCH",
+      "typography": "DIFFERENCES_RECORDED_NOT_PIXEL_IDENTITY"
+    },
+    {
+      "state": "invalid",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+      "reference_sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3",
+      "actual": "debug_output/qt-layers-desktop-r01/08-invalid.png",
+      "actual_sha256": "258e3e84204bc9849a9d88adeb3538998bb902f34adf8c78be85244be9c5b147",
+      "derived_reference_crop": "docs/reviews/qt-layers-desktop-r01/derived/invalid-approved-dialog.png",
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "crop_sha256": "802b0db1f4c143c852d926943362e40897ceb659993d3fe6b7b7e3f863109302",
+      "native_dialog_size": [
+        984,
+        665
+      ],
+      "note": "Empty-name validation. Before Apply copy differs; no atomicity issue observed.",
+      "scoped_layout": "PASS",
+      "full_state": "CONTEXT_MISMATCH",
+      "typography": "DIFFERENCES_RECORDED_NOT_PIXEL_IDENTITY"
+    },
+    {
+      "state": "no-selection",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+      "reference_sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6",
+      "actual": "debug_output/qt-layers-desktop-r01/32-assign-no-selection.png",
+      "actual_sha256": "86def427ce17b51d01fac82ac2080dac6dfde3a59d76708f165faeffc7ac9da1",
+      "derived_reference_crop": "docs/reviews/qt-layers-desktop-r01/derived/no-selection-approved-dialog.png",
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "crop_sha256": "5ca92448589afcdd6c926340c3b2c70fea5935d1376e27ba796352c9f466468b",
+      "native_dialog_size": [
+        646,
+        502
+      ],
+      "note": "0 matched/0 changes. Reference target L2; actual default L1.",
+      "scoped_layout": "PASS",
+      "full_state": "CONTEXT_MISMATCH",
+      "typography": "DIFFERENCES_RECORDED_NOT_PIXEL_IDENTITY"
+    },
+    {
+      "state": "assign",
+      "reference": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+      "reference_sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601",
+      "actual": "debug_output/qt-layers-desktop-r01/46-assign-l2-ready.png",
+      "actual_sha256": "6ec27dbe8abeb2b8eff0ea56b9018e2592ad72f99a4b664901689d059be092f4",
+      "derived_reference_crop": "docs/reviews/qt-layers-desktop-r01/derived/assign-approved-dialog.png",
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "crop_sha256": "c1ea5a4e5df5f3c163b8e0a33c86202c4992b59e7fc4d6018af1e4c9a4a75750",
+      "native_dialog_size": [
+        646,
+        502
+      ],
+      "note": "1 matched/1 change/Before L1. Actual All + one contour/no results; reference Selected + fixture results.",
+      "scoped_layout": "PASS",
+      "full_state": "CONTEXT_MISMATCH",
+      "typography": "DIFFERENCES_RECORDED_NOT_PIXEL_IDENTITY"
+    }
+  ],
+  "fixture": {
+    "path": "debug_output/qt-layers-desktop-r01/triangle-host-readable.dxf",
+    "bytes": 137,
+    "sha256": "2a0395ee3fd154ad2a8bf9761baafcd981be7053dae5cf9dfbf9238cf9acefaa",
+    "contours": 1
+  },
+  "helper_sources": [
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "481aeed9fcca2502f8f7b591477da1ecbe26256f549b306aa2e2de1e7c3bb08a"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "33dddb8122b8ea39a3b0719e3b54ac68e8edb211bd635201666a8afbf32c3f3b"
+    },
+    {
+      "path": "tools/tubekit_desktop.py",
+      "sha256": "16b1db0067d73042baaad35308c1139279074d93d675448c4ad576edd87de8e7"
+    }
+  ],
+  "verification": {
+    "helper_data_only_tests": "30/30 PASS; tool output retained in task",
+    "previous_product_ctests": "57/57 PASS; not rerun in desktop QA",
+    "scoped_layout": "PASS",
+    "typography": "DIFFERENCES_RECORDED",
+    "full_state": "CONTEXT_MISMATCH",
+    "native_capture": "NOT_FIXED",
+    "real_nest_stale_result_manual_qa": "NOT_RUN"
+  },
+  "final_observed": {
+    "image": "debug_output/qt-layers-desktop-r01/53-final-main.png",
+    "title": "laser_asking *",
+    "modal": false,
+    "dirty": true,
+    "layer": "L2",
+    "craft_revision": 1,
+    "selection_count": 0,
+    "demand": 1,
+    "part_checked": true,
+    "results": 0,
+    "view_only_layer": "L1",
+    "preview": "unavailable",
+    "input_after_image": false
+  },
+  "unchanged": [
+    "approved/prepared packages",
+    "product source",
+    "executable",
+    "TubeKit helper backend"
+  ],
+  "exclusions": [
+    "full-state visual acceptance",
+    "pixel identity",
+    "production geometry/Nest solver",
+    "persistence round-trip",
+    "machine recipe/hardware acceptance"
+  ]
+}

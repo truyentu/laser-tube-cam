@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=part-context",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-comp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#craft-scope",
+      "value": "selected",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "at least one",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "revision 0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-comp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#comp-offset",
+      "value": "-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "non-negative",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#comp-offset",
+      "value": "0.3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#comp-cutoffs",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "No matching",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "Compensation: none",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-comp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#craft-scope",
+      "value": "selected",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#comp-mode",
+      "value": "inward",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#comp-offset",
+      "value": "0.3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "c1 · Compensation: inward 0.3 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "c2 · Compensation: none",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\d9b25f0b-20e3-4604-bf46-4a52211c8ef6",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120542312Z\\craft-scope-cancel.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

@@ -1,0 +1,1364 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T19:25:19.606821+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r07.exe",
+    "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7"
+  },
+  "configuration": "Debug/MachineOFF",
+  "scope": "Plan18 M1–M5 supported Settings/Layers correction; candidate report is not design or engine acceptance",
+  "source": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "08ffb98992d060f316832b65e99c6207d7257008ec279332738231ac58e0dfa6"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "sha256": "2fda55787a0f3f0d4aecd96a567b0ea843cd439f74384b4640003f42865b57c1"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.cpp",
+      "sha256": "d75352bcd70fa98c6352ba2909af576841a754e6dfef4c3ddab1fc8045b8192e"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.h",
+      "sha256": "1896e94bc83acabf92bc84a18faa843ecf7310756f9b676c7bd83f6ce8d7f4b9"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "db702842dbe63d39be98c8d419bb612346bd75232a8b1fcc239440006fb207b6"
+    },
+    {
+      "path": "src/ui/LayerReviewScene.cpp",
+      "sha256": "32261f7958ec1ab96f39af0f579b3bae6072f3cea4c4c87b02ee7be277aad05a"
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "sha256": "149de05cb04c7f4bdcae5b5be75c32075c3c5ceabc2bd0c39487982760b80e3d"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.cpp",
+      "sha256": "c420ed606a527eb03fc43d417f5051aa249365421ae5003fd4a6ffa0d902ba85"
+    },
+    {
+      "path": "src/core/project_layers.cpp",
+      "sha256": "3ddfb3ab0fbb7588742e5fae311afad20ca3c72ab1e4a9a50ac68b253cdc9f86"
+    },
+    {
+      "path": "src/core/project_layers.h",
+      "sha256": "1e6f96f8abbe2ebe69650a04dcd2ed3a2bbfaab43f7f0775a297d6e51f0a4caf"
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "68bc3e986743dbbe22f5a7ab23f4ad29753e93601d912d5c2c58b4a806f80a6a"
+    },
+    {
+      "path": "tests/test_project_layers.cpp",
+      "sha256": "be143e902e796473c3367502ba6f1eda3fce8505654a06a799d73734e7d6779f"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "010f1ebdac60edcf449db28d54789db2711ebc604c34bf0dbbfd4fece2e6a293"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "11f8864ded9958e6355dc7d8c7eb7fa5e6a61543ec8856f5787c774c1e0eb976"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "52623f6ba50017674588c63c3c4e937f8a09cfa0388a33fcf376d283974f584e"
+    },
+    {
+      "path": "tools/QT_DESKTOP.md",
+      "sha256": "121e2660ffa26a6569d629ba04581d64a758134c86b3fe2d120c5df8fd7ce549"
+    }
+  ],
+  "checks": [
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/APPROVAL-INTEGRITY.log",
+      "sha256": "a9b6763b4af61024cd7efbc3389672e6879b74786ca30802a25552a840de9f28"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/candidate01-build.log",
+      "sha256": "8a6c2a80cd1ae2c5a8dec625f3d72d9e4a73d5e4f6a527dc64b7a625cdcc1b9a"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/candidate01-tests.log",
+      "sha256": "29db809a81c0403ce0a80642167f2089a3d0645b2bd200418830600dc3c59d97"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/empty-red-build.log",
+      "sha256": "3cb7b606b93c3dc77dc7b29c0628c743db8154eb3dff62549f187483a85248e4"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/empty-RED.log",
+      "sha256": "adce5fd98ff69cffa61c81bcf9d7ffc62af5f1b8447040901a549cf88a0ccdcd"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-all.log",
+      "sha256": "82f21de7ebe8ac086273e6080c4d194b13cf690c72fc520fd557b8382a6ff57e"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-assign.log",
+      "sha256": "256e2616f6aca8abe8379a8811493a8c6365c1178d56f0de1211ddac582fcf31"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-editor.log",
+      "sha256": "9dffe5f6b2776b4282f4ee0aefc80e1b81e3bff615532b5656cf81e349c74be6"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-empty-native.log",
+      "sha256": "8604333d4868c75482272abbe503d8fb34f2f51862b7bf62d735edfa0da84ffb"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-empty.log",
+      "sha256": "7c95a82ba7870b2cf71bfd81d36d56dbefe721445891318360c11b365813be59"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-engrave.log",
+      "sha256": "6cd8e11c47e8b4d6b15ddc9647e2f3f087e4b97590936b28b6c1c35247c07074"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-intent.log",
+      "sha256": "9a7f4cddfd63a10b04f93e47260fadae3fb2adb728dd9b859f677fdfef69408a"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-invalid.log",
+      "sha256": "28cce628bdc85334a8a876f4c63de83e103ca2cf3364b0a1ba37694f6f973a9a"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-metadata.log",
+      "sha256": "7d5be4fdaa2147707941a846075d8613bba97905267d841fa9df2d3e1d0f07db"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-mixed.log",
+      "sha256": "0ab07c277dbc3fe9624dfdfb5dbf730f407b9ee65b51686be750811737eec721"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-no-selection.log",
+      "sha256": "239a85be53f8fb787d12c7f726a04288888ccfe16f33a7b35c244d78a0a14f52"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-result.log",
+      "sha256": "ec81a71e33a574c6338fa945d7956c0f6d11ce0982ae0bad2e3aa5ea62277fdd"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-stale.log",
+      "sha256": "7c2d05045cae21486d7006dc5f114e863cb96df1143e3fb2657756e1d3db329a"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-suggestions.log",
+      "sha256": "fe1fee5b7d157925c65492be991b577c9bb33e2cb30823e78e007ce0e2075f87"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-workspace-occt.log",
+      "sha256": "61a8dfedb8456d93700161e5316e5a14a6afb5641d33f9bba338f7b93e1f0963"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-workspace-result-occt.log",
+      "sha256": "84e3ac2e4c00dd422d3d1a2ad0efe79d73dfb480100f57d419203163ede2fa7e"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-workspace-result.log",
+      "sha256": "2f0d0ad6f217afdfea96719dbe8b8c9dd646ac7aeca8a78456b151117a9ad67e"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-capture-workspace.log",
+      "sha256": "16a03f11460496f4b5e2c3830e921fe4aa044a8a2e103ac7201e5941f8010d7f"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/HELPER-GREEN.log",
+      "sha256": "6d4369288a54c00ba6928ce06326a273cb784a82a4a12881806e0c20473436ae"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/HELPER-RED.log",
+      "sha256": "90bb97ca847aa23c72add6f42e384fb73dfefba0f9368168497f502df668508f"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/m1-fields01-build.log",
+      "sha256": "d0e90175135a0edf115cf49299f7f03627ce8d9546e9b280fbd85f1986e9b40c"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/m1-fields01-configure.log",
+      "sha256": "c2993531211954773508cf87e53c54c873d97685e809ebb3830f69497a9bb04b"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/m23-red01-build.log",
+      "sha256": "df6284d15fa86981e4818c773aee3d426f0a5274bd02ff3cef1045ad4046e570"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/m23-red01-tests.log",
+      "sha256": "debf912b985145cda81872f7a6114b89c8d30543cbd957b78b3f02a077849b35"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/PROBE-0.log",
+      "sha256": "0508a021788c323ca93ccb620abbe120d89fc9d151d65edd6d6ca81583950630"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/PROBE-1.log",
+      "sha256": "5a97502bbe20c63cca27c5ef15daa4dd28bdbffee0ec0061781e840eddb2fd68"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/PROBE-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/PROBE-runtime02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/final01-CAPTURE-MATRIX.json",
+      "sha256": "0b8eb143e883f35130d06dc1a525adc22558a1f6670f0cd14adcf1bda6971bc3"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/DEPENDENCY-AUDIT.md",
+      "sha256": "236628b5f53327f4f8b879113796176a519fe07d6e6c47d6f277e77fe7ff0943"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/candidate01-BUILD.json",
+      "sha256": "17cdfd1180451fb908daa3ada96d5e01ab458b3a056bf558260b3945800abba6"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/CANDIDATE-SOURCE-FREEZE.json",
+      "sha256": "1b10c5e0b72581f8a61b542d63313ec2a45b3b252b53d4a3f71a8a62e9f04de9"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/FINAL-CAPTURE-AUDIT.json",
+      "sha256": "ce38e11431763881f2c6cf96183cca37c7a4f58b23fe1897c539ec7251a3dc2e"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/APPROVAL-INTEGRITY.log",
+      "sha256": "a9b6763b4af61024cd7efbc3389672e6879b74786ca30802a25552a840de9f28"
+    },
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/DESKTOP-BLOCKED.json",
+      "sha256": "62cdf9a24f8918b836ab0758abff5a3501a7fe4d89fe65b1b6fa209ea06baf6d"
+    }
+  ],
+  "states": [
+    {
+      "state": "editor",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-editor/client.png",
+          "sha256": "d95e98c570c134141533a585c5388cc5c80401a366da0c06a81493209fa93d66"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-editor/layout.json",
+          "sha256": "30b327fb1ca48011eebb4f79a612334051f26794185ef164971cc9c7a016ffa9"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-editor/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-editor/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-editor/projectLayersDialog.png",
+          "sha256": "51863166260c50fb3eae1dac64d990743b80b845a543627b88187ffbc5bfbe7e"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-editor/RUN.json",
+          "sha256": "9dffe5f6b2776b4282f4ee0aefc80e1b81e3bff615532b5656cf81e349c74be6"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-editor",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:21:59.128253+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:22:10.890573+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/editor.png",
+        "sha256": "f9817d799becd0e54230806d7b8d372de6704899cdfcdcd91d7ae5692cfd56b5"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "metadata",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-metadata/client.png",
+          "sha256": "c311b0b2bb3208ec8757576647236bf71ef636254c53ddca52d7c9ee9f9ef878"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-metadata/layout.json",
+          "sha256": "9063e1acab574dfeebaa531d6a1e7d4f84e77dfded18adc85e5e752290da0078"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-metadata/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-metadata/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-metadata/projectLayersDialog.png",
+          "sha256": "5fc50029b3c1a02164240d31cda3ed7a997370b578838813da57feb9ed44649e"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-metadata/RUN.json",
+          "sha256": "7d5be4fdaa2147707941a846075d8613bba97905267d841fa9df2d3e1d0f07db"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-metadata",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:22:11.486113+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:22:23.157473+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/metadata.png",
+        "sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/metadata.png",
+        "sha256": "a0dc84b602465de73b3e44ef83e3df19012aeb9a450e5859d5fd6391a8234a39"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "invalid",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-invalid/client.png",
+          "sha256": "14307d25485038648f2cf442a39321ad4ec651db812636c098d09152f2dedaa9"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-invalid/layout.json",
+          "sha256": "46e7c89bd9746b165c58ac1615018d89e7250ef9c24e69bb0cc586c525cfded3"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-invalid/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-invalid/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-invalid/projectLayersDialog.png",
+          "sha256": "2053a6371e24f06a94256e6f2a6cce086c21054551a57d9592122c1e0e104aae"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-invalid/RUN.json",
+          "sha256": "28cce628bdc85334a8a876f4c63de83e103ca2cf3364b0a1ba37694f6f973a9a"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-invalid",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:22:24.618231+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:22:35.893734+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/invalid.png",
+        "sha256": "99a458dab81fa4e77d17b9164b0f4cbe4df00ac9e747f78c5791a55716a06b23"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "assign",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-assign/assignLayerDialog.png",
+          "sha256": "bb50ad572584107f140775361abc70848d2afb11e892a423c1e14ec1bb57c195"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-assign/client.png",
+          "sha256": "73936663486d280cac90f725317a80fb499074394e6b4bdabdb260afdb02c47e"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-assign/layout.json",
+          "sha256": "54175b2638df0db88340441dae7c855a0f02003943036963f0a1a33a5a2ca904"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-assign/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-assign/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-assign/RUN.json",
+          "sha256": "256e2616f6aca8abe8379a8811493a8c6365c1178d56f0de1211ddac582fcf31"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-assign",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:22:36.497172+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:22:44.672829+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/assign.png",
+        "sha256": "2230d5a88bd7bb85bb98ed1089d4dbf8aca2eb4a3f640fd4fef62ca5151281c1"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "all",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-all/assignLayerDialog.png",
+          "sha256": "0d7b5254c32820d3b0c8575294af0108e9a4dfa5d2c6f336fe9450545d2a246c"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-all/client.png",
+          "sha256": "c721f7aff534471f02c8a30f63d55531644da2d9afd8725830d4eddd1c4cd47d"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-all/layout.json",
+          "sha256": "88246c9cc2a8055d8f562bb5f393990dd823bcac95a8f1567b5366251db944b7"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-all/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-all/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-all/RUN.json",
+          "sha256": "82f21de7ebe8ac086273e6080c4d194b13cf690c72fc520fd557b8382a6ff57e"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-all",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:22:45.154551+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:22:54.594131+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/all.png",
+        "sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/all.png",
+        "sha256": "637a7b7997a6e3f19837064b23d9e99f04da53108f5db91f993610b8ab057741"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "mixed",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-mixed/assignLayerDialog.png",
+          "sha256": "bb2da392a1340397b2037d9093eb1badbc3d3b95004badaaeaeb92d64d4cce1f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-mixed/client.png",
+          "sha256": "580a14643ecbd162656246dbb0e655d1a18f8f47d63285bd29b2791704b7422b"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-mixed/layout.json",
+          "sha256": "c1afa8e66527a5203b921a7abced542931a12f0fcc3edfab3a5273a8c944f62e"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-mixed/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-mixed/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-mixed/RUN.json",
+          "sha256": "0ab07c277dbc3fe9624dfdfb5dbf730f407b9ee65b51686be750811737eec721"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-mixed",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:22:55.155904+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:23:05.077952+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/mixed.png",
+        "sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/mixed.png",
+        "sha256": "8098e20e8cd23391ea97bc13a24868203ca0c15759c8cee79f5fba26fce1873c"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "no-selection",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-no-selection/assignLayerDialog.png",
+          "sha256": "356e2f2779fe211d0098c62463eaa984046895c156a72b70bc52972e436ce1f2"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-no-selection/client.png",
+          "sha256": "b97d37da68faf780ef3326c6fad139757fbe93bcd6b4676738849adf61026efa"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-no-selection/layout.json",
+          "sha256": "49dc638121697b5e4920b7ffe327ac6e3e65f372f168d8557ae49ba4cdd11671"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-no-selection/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-no-selection/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-no-selection/RUN.json",
+          "sha256": "239a85be53f8fb787d12c7f726a04288888ccfe16f33a7b35c244d78a0a14f52"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-no-selection",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:23:05.537752+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:23:15.303742+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/no-selection.png",
+        "sha256": "9eb391c11dfba720a0b8363e929e88dda071b2129bf0784a86fee5ed42d9a8e3"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "suggestions",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-suggestions/client.png",
+          "sha256": "a591af6496ac7e73dc9b9b1243a4c3e48b33ffd26dcb718bd56d8ee1b9132944"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-suggestions/layout.json",
+          "sha256": "18aa8d18cbe96c4d648601d7f1c5a34708578baa1473d974e77ca8d59eac49f2"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-suggestions/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-suggestions/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-suggestions/projectLayersDialog.png",
+          "sha256": "81f7ca230e0233f7d1081d3fa460ea068a003a661ac694a2974889a8e8cd9acb"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-suggestions/RUN.json",
+          "sha256": "fe1fee5b7d157925c65492be991b577c9bb33e2cb30823e78e007ce0e2075f87"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-suggestions",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:23:15.831312+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:23:24.669617+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/suggestions.png",
+        "sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/suggestions.png",
+        "sha256": "8168ef9a9b36ea7db54fa440a53d188580696720f012ac202e2eef10704f176a"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "intent",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-intent/client.png",
+          "sha256": "e17e38743fde64943f3a4ed4d2de54cb84a3d2c6c0988febcbff2182c9adda03"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-intent/layout.json",
+          "sha256": "bb9a5681a5e05a9a2629e7edb91d2be590abede367f73d5a78e498040bb59845"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-intent/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-intent/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-intent/projectLayersDialog.png",
+          "sha256": "c531601987a0cfb12a4536dcc932ccebc5f3cd453faf6ffc3371cea66b69f2fb"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-intent/RUN.json",
+          "sha256": "9a7f4cddfd63a10b04f93e47260fadae3fb2adb728dd9b859f677fdfef69408a"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-intent",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:23:25.185847+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:23:38.093273+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/intent.png",
+        "sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/intent.png",
+        "sha256": "48a8054910c4b7602eab4a8bdbd0eed967770ff73f96abdad0bf96f9118fb759"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "engrave",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-engrave/client.png",
+          "sha256": "3e7d4852938f858f4716375210166e32c9e546d53c668a6284def17b4c9d88e4"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-engrave/layout.json",
+          "sha256": "f3583407ebe4fb4f095b81d677358539ab5c43b024c49658a8206c2abcebb4b7"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-engrave/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-engrave/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-engrave/projectLayersDialog.png",
+          "sha256": "d42a5be2bfb7ede6901ace6e9383e152c0f17cd1abdbff3ad47a557ac0c5e553"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-engrave/RUN.json",
+          "sha256": "6cd8e11c47e8b4d6b15ddc9647e2f3f087e4b97590936b28b6c1c35247c07074"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-engrave",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:23:38.733625+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:23:47.338715+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/engrave.png",
+        "sha256": "eff0e0c0f77e67afec6f298ff13c974c2d92f5e5c04f72371bf56c58510ca853"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "result",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-result/client.png",
+          "sha256": "91420d7bebb5821065bdf327bef462a4bd3e4b10de2204ca30e752c4317393c1"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-result/layout.json",
+          "sha256": "d6c3926a3b0af1508485e36a3ddc76d03ae3a0b9d4e1b0763f55a56be26fc3a9"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-result/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-result/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-result/projectLayersDialog.png",
+          "sha256": "90a595f8a2b9088bc01bd86511cd057c054007ce2d1d15efe91417529a3b5278"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-result/RUN.json",
+          "sha256": "ec81a71e33a574c6338fa945d7956c0f6d11ce0982ae0bad2e3aa5ea62277fdd"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-result",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:23:48.044566+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:23:58.225672+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/result.png",
+        "sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/result.png",
+        "sha256": "8811903525286bb86929e939062268f39b841ea8c1d41037ebab3966ec4cc2aa"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "stale",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-stale/client.png",
+          "sha256": "be772dc9e1abb91f8a20eaa15de915d70549074371c5c994ffd48f467bc18207"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-stale/layout.json",
+          "sha256": "740479d1605cc0ff382ec0881a966e9f9af3281b4864331277eb47fc6576d5af"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-stale/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-stale/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-stale/RUN.json",
+          "sha256": "7c2d05045cae21486d7006dc5f114e863cb96df1143e3fb2657756e1d3db329a"
+        }
+      ],
+      "visual": "CONTEXT_MISMATCH; selected locked rA/A+Bstale/Cfresh confirmed, OCCT/status/log differ; Results fine raster FAIL",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-stale",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:23:58.929555+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:06.472387+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/stale.png",
+        "sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/stale.png",
+        "sha256": "f8b3a85145b44d4c8ee414323e2bc782f3fc772c190a3fdb8351dc9b63e641e0"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "workspace",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace/client.png",
+          "sha256": "8adf12ec5777c16927cb0b04b505c528b9ca5fd2e1cf7a046b7c2b6456e18598"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace/layout.json",
+          "sha256": "3c98dcc0524ff751181599665b88ebd6fb1a5e3d30698317cb5f8ebe431ea625"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace/RUN.json",
+          "sha256": "16a03f11460496f4b5e2c3830e921fe4aa044a8a2e103ac7201e5941f8010d7f"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-workspace",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:24:06.832387+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:13.804691+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/workspace.png",
+        "sha256": "4893e7737060fdb01103327d994420a4c4febd2fd65346b669adcee0860dd192"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    },
+    {
+      "state": "empty",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty/client.png",
+          "sha256": "74bf2f8cc077d5018d7d61c420e922f0e7e10c47d5a21a85aaa6296dcd55bfa6"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty/layout.json",
+          "sha256": "c2893ebf9c32beedcdad95d602064d2b6f6eb985b300d62cad870f3fe1a3d462"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty/occt-framebuffer.png",
+          "sha256": "81479b495bfc4b680150a93e0efcb881859cdf8cf5ec53a5551d488775b186a0"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty/RUN.json",
+          "sha256": "7c95a82ba7870b2cf71bfd81d36d56dbefe721445891318360c11b365813be59"
+        }
+      ],
+      "visual": "FAIL; inspected hierarchy/state retained, unresolved findings F01–F07 apply",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-empty-workspace",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:24:14.283933+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:21.338064+00:00"
+      },
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/extra-r02/empty.png",
+        "sha256": "a8cbbd757cf5c0262f06b950002d0048b21efd3a357e838c83c83e46d8f37dfb"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-sl-closure-r07/pairs/empty.png",
+        "sha256": "2e6e6b829aea405ce589e64a20e44b7c43157f7375975fb20035f0f49a33f3fa"
+      },
+      "inspection": "Actual full client and exact-reference pair opened through image tool in this execution"
+    }
+  ],
+  "workspaces": [
+    {
+      "state": "workspace-result",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result/client.png",
+          "sha256": "73f70f4ae14986119df75334f9cc9ca294f086736b8fa4fa6192338f4ed491fc"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result/layout.json",
+          "sha256": "8dba642ed1d8a118fbc36f79090fae2b3b30de1d331cc74d69cc1f89e90f7276"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result/RUN.json",
+          "sha256": "2f0d0ad6f217afdfea96719dbe8b8c9dd646ac7aeca8a78456b151117a9ad67e"
+        }
+      ],
+      "visual": "SUPPLEMENTARY; no new approved PNG or full-state acceptance",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-workspace-result",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:24:21.774989+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:30.217863+00:00"
+      },
+      "inspection": "Actual full client opened through image tool; OCCT framebuffers also opened for the two OCCT workspaces"
+    },
+    {
+      "state": "workspace-occt",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-occt/client.png",
+          "sha256": "237c2042f9aab95f57c779bfbad7b50a6186f770707f18381d0a431dcc281048"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-occt/layout.json",
+          "sha256": "767b35c2e1e41fe1ba98fa2974f997d2dddee7fad5f4725912e888d451e34749"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-occt/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-occt/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-occt/RUN.json",
+          "sha256": "61a8dfedb8456d93700161e5316e5a14a6afb5641d33f9bba338f7b93e1f0963"
+        }
+      ],
+      "visual": "SUPPLEMENTARY; no new approved PNG or full-state acceptance",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-workspace",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:24:30.751623+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:38.939531+00:00"
+      },
+      "inspection": "Actual full client opened through image tool; OCCT framebuffers also opened for the two OCCT workspaces"
+    },
+    {
+      "state": "workspace-result-occt",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result-occt/client.png",
+          "sha256": "c11a626b45e2f29d2480505a39c1002c4774f34b454adaadad34035f586135d1"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result-occt/layout.json",
+          "sha256": "7ca90f41ab2f344bb0ce3df9d07ec1b6b4985eb30060b3ea0591539013bc4cb2"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result-occt/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result-occt/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-workspace-result-occt/RUN.json",
+          "sha256": "84e3ac2e4c00dd422d3d1a2ad0efe79d73dfb480100f57d419203163ede2fa7e"
+        }
+      ],
+      "visual": "SUPPLEMENTARY; no new approved PNG or full-state acceptance",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "layers-workspace-result",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:24:39.345455+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:46.573490+00:00"
+      },
+      "inspection": "Actual full client opened through image tool; OCCT framebuffers also opened for the two OCCT workspaces"
+    },
+    {
+      "state": "empty-native",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty-native/client.png",
+          "sha256": "35345fb646c20ba2b71b8a13801ed20e2506f7af93443db0ec50d5559848be15"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty-native/layout.json",
+          "sha256": "34938845a3224189aac0b3b3f3ab49c5535055c3911e63d5e2e604123f1466cc"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty-native/occt-framebuffer.png",
+          "sha256": "81479b495bfc4b680150a93e0efcb881859cdf8cf5ec53a5551d488775b186a0"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty-native/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/r07-final01-empty-native/RUN.json",
+          "sha256": "8604333d4868c75482272abbe503d8fb34f2f51862b7bf62d735edfa0da84ffb"
+        }
+      ],
+      "visual": "SUPPLEMENTARY; no new approved PNG or full-state acceptance",
+      "context": {
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "empty",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "started_at": "2026-11-11T19:24:47.049644+00:00",
+        "capture_method": "App-owned QWidget/OCCT; not desktop capture",
+        "build": "Debug/MachineOFF; fixed r07 executable; prior binaries preserved",
+        "exit_code": 0,
+        "completed_at": "2026-11-11T19:24:53.388933+00:00"
+      },
+      "inspection": "Actual full client opened through image tool; OCCT framebuffers also opened for the two OCCT workspaces"
+    }
+  ],
+  "visualAssessment": "NEEDS_CHANGES; fine glyph/footer/raster residuals. Full workspace capability/status/scene differences declared; no global pixel tolerance",
+  "dependencies": [
+    "DEP-01",
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05"
+  ],
+  "acceptance": "OPEN",
+  "reviewDocuments": [
+    {
+      "path": "docs/reviews/qt-sl-closure-r07/REVIEW.html",
+      "sha256": "b9774857a8f9456946555e877a404adf0df744c30567234466f41c5059a4ceb4"
+    },
+    {
+      "path": "docs/reviews/qt-sl-closure-r07/FINDINGS.md",
+      "sha256": "b7e25beac9d88f223f322744786f9b9abbb81297641d6155140bd733e4f10481"
+    },
+    {
+      "path": "docs/reviews/qt-sl-closure-r07/DESKTOP.html",
+      "sha256": "ebcda794be56ae7b508d26ccc08a771d81341c4ef1d05492ffa317ebcc32e00c"
+    }
+  ],
+  "inspection": {
+    "actualClientsOpened": 18,
+    "exactPairsOpened": 14,
+    "occtFramebuffersOpened": 2,
+    "reviewer": "Inline primary agent; no agents",
+    "at": "2026-11-12T02:31:08.720183+07:00"
+  },
+  "desktopEvidence": {
+    "path": "docs/reviews/qt-sl-closure-r07/DESKTOP-EVIDENCE.json",
+    "sha256": "eac1f08e1da89726d678cfb592a9e965a85337b5f645e9934675a85f08b58f74"
+  },
+  "gates": {
+    "P": "COMPLETE prior coordination",
+    "V": "FAIL",
+    "B": "68/68 CTests;35/35 helper tests; desktop pending",
+    "D": "AUDIT_RECORDED; DEP-01…05 OPEN",
+    "R": "REVIEW_DELIVERED_WITH_DESKTOP_BLOCKER",
+    "A": "OPEN"
+  },
+  "browserReview": {
+    "receipt": {
+      "path": "debug_output/qt-sl-closure-r07-20261112/BROWSER-REVIEW.json",
+      "sha256": "614f713fa2feb9022f715dcf9ea027357cd8e7d42dfc18d44b97c818eae45892"
+    },
+    "screenshots": [
+      {
+        "path": "debug_output/qt-sl-closure-r07-20261112/browser-entry.png",
+        "sha256": "827dc74c35ec136dc6cbb041f7fde2cc51a31ad492f2280f58073dc0490d8aa9"
+      },
+      {
+        "path": "debug_output/qt-sl-closure-r07-20261112/browser-pairs.png",
+        "sha256": "da92c61b99161140b9afdcaac8d015a304b80c9e926793762bb8447eb4b80fcf"
+      },
+      {
+        "path": "debug_output/qt-sl-closure-r07-20261112/browser-desktop.png",
+        "sha256": "bb05af4321b498669d85248d63d906a79e1e576f8e14c2be8a273d007d762352"
+      }
+    ],
+    "screenshotsOpened": 3,
+    "scope": "Review navigation/images, not Qt visual or desktop acceptance"
+  },
+  "finalSourceDiff": {
+    "path": "debug_output/qt-sl-closure-r07-20261112/PRODUCT-final.diff",
+    "sha256": "f706e0a9cddf0fe0813e1787dfc75b7bb388e89e5a723b65e9d3a5dacfff3666"
+  }
+}

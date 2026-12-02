@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-PART-001",
+  "title": "B07 · Circle / pending functions",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "TK-F02",
+      "title": "Choose standard profile",
+      "trigger": "Single click Circle",
+      "input": "Circle branch; other four profiles remain separate approved B02 reference",
+      "condition": "Chooser open",
+      "result": "Open diameter page",
+      "cancel": "Back returns to chooser; deferred profiles show a review notice",
+      "data_effect": "Staged profile only",
+      "evidence": "OBSERVED chooser/Circle entry. Integrated branch does not duplicate B02 profiles.",
+      "source": "15-chooser.png;manualPDF13"
+    },
+    {
+      "id": "TK-F03",
+      "title": "Wizard Back / Cancel / close",
+      "trigger": "Back or Cancel; close/Escape",
+      "input": "No committed data",
+      "condition": "Wizard open",
+      "result": "Parameters Back → diameter; diameter Back → chooser; Cancel → main",
+      "cancel": "Original part/quantity/selection preserved; edited-value retention/reset and close/Escape are PROPOSED",
+      "data_effect": "Only staged values; Cancel creates no part",
+      "evidence": "OBSERVED unchanged-value Back/Cancel. Edited-value retention/target reset proposed.",
+      "source": "17-circle-parameters.png;18-back-diameter.png;19-wizard-cancel.png"
+    },
+    {
+      "id": "TK-F04",
+      "title": "Create local standard part",
+      "trigger": "Final Next on tube parameters",
+      "input": "Diameter, length, wall; active left/right end-axis and angle",
+      "condition": "Valid target inputs; no existing demo part",
+      "result": "Append one Circle fixture and make it current; demand1. Preserve prior parts/results, mark prior results stale. No automatic downstream stage.",
+      "cancel": "Proposed invalid inputs stay on page; existing part leads to notice and is preserved",
+      "data_effect": "Local document append, stable part ID; fixed two-contour illustration.",
+      "evidence": "No B07 source create; original B01 Circle creation observed earlier. B07 append/stale model PROPOSED.",
+      "source": "17-circle-parameters.png normal form context;B02P24 append adaptation"
+    },
+    {
+      "id": "TK-F13",
+      "title": "Circle diameter step",
+      "trigger": "Numeric entry → Next",
+      "input": "mm; observed 100; target finite >0",
+      "condition": "Circle selected",
+      "result": "Stage diameter and open parameters",
+      "cancel": "Proposed invalid value stays on diameter page; Back retains staging",
+      "data_effect": "No part committed",
+      "evidence": "OBSERVED100mm; finite positive validation PROPOSED.",
+      "source": "16-circle-diameter.png"
+    },
+    {
+      "id": "TK-F14",
+      "title": "Tube and end-surface parameters",
+      "trigger": "Edit length/wall; choose X/Z and angle",
+      "input": "Length/wall mm; X or Z and active angle per end in degrees",
+      "condition": "Diameter staged",
+      "result": "Back retains staged values. Positive finite length/wall<radius; active end angles strictly(-90,90); final Next commits.",
+      "cancel": "Target: L>0; 0<t<D/2; finite angles strictly between -90° and 90°",
+      "data_effect": "Numbers only: SVG does not scale or calculate angled ends",
+      "evidence": "OBSERVED L100/t2/Z0. Compact axis selector/validation/value retention PROPOSED, schematic geometry only.",
+      "source": "17-circle-parameters.png;18-back-diameter.png"
+    }
+  ],
+  "data": [
+    {
+      "key": "parts[].demand",
+      "origin": "Review fixture / explicit user edits",
+      "unit": "pieces",
+      "ownership": "Part library; distinct from placements and result repeats"
+    },
+    {
+      "key": "results[].placements / repeats",
+      "origin": "Explicit fixture Nest / manual place",
+      "unit": "part IDs / stock count",
+      "ownership": "Local result; no geometric nesting solver"
+    },
+    {
+      "key": "results[].tail / remnant",
+      "origin": "User reserved tail / length-only arithmetic",
+      "unit": "mm",
+      "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+    },
+    {
+      "key": "results[].order",
+      "origin": "Explicit Sort or fixed initial fixture order",
+      "unit": "contour IDs",
+      "ownership": "Current result; never inferred from geometry"
+    },
+    {
+      "key": "saved / dirty / stale",
+      "origin": "Explicit local actions",
+      "unit": "flags / tab-only snapshot",
+      "ownership": "No storage, serialization, file parser or machine I/O"
+    },
+    {
+      "key": "parts[].craft / revision",
+      "origin": "Explicit Compensation Apply",
+      "unit": "mm / revision integer",
+      "ownership": "Current part; copied into result when Nest, included in B07 retained snapshot"
+    },
+    {
+      "key": "result.uid / placementKeys / contour source mapping",
+      "origin": "Local fixture Nest / placement edits",
+      "unit": "review-only IDs",
+      "ownership": "Distinct from ordinal order; no production file schema"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Create/Import",
+      "to": "Current part → representative Compensation",
+      "status": "B07 new pending integration; B02/B03 approved references preserved"
+    },
+    {
+      "from": "Explicit Nest",
+      "to": "Current result → Sort/Simulation → Export",
+      "status": "B04/B05/B06 approved rules as context; W01…W06 new pending boundaries"
+    },
+    {
+      "from": "Main / Circle functions",
+      "to": "Separate B07 review subsets",
+      "status": "All14 NOT_REVIEWED; prior six basic layouts stay approved"
+    }
+  ],
+  "open_items": [
+    "Manual/build edition match UNKNOWN. Historical build2.0.0.53437; About not rechecked.",
+    "Native dirty/save/project parser, numeric bounds, active-layer process assignment, arbitrary view transforms and physical HTML keyboard remain OPEN.",
+    "B07 proposed deltas: demand0..9999 (latest B04 convention), globally stable part/result identity, per-part Craft revision, stale locked-result rejection, topology-order invalidation and snapshot including Craft metadata. These are new target review scope, not retroactive changes to frozen B01–B06.",
+    "Native Craft→Nest propagation/locked invalidation not tested; manualPDF38 recommends compensation before Nest due spacing/overlap risk. Review arithmetic/metadata is not a geometry/collision/CAM solver.",
+    "Integrated B07 uses Circle creation and one static STEP fixture plus Compensation as its representative Craft branch. Other approved B02/B03 parameter forms stay separate references; unsupported buttons explain scope. No full TubeKit parity claim.",
+    "No LTCP file writer/parser, disk persistence, production solver, Qt/CAM change or hardware operation. Prior B06 Documents EPF remains preserved; no B07 export experiments.",
+    "B07 integrated Simulation is result-only; part context shows its contour count with playback disabled. ManualPDF77 supports native part/result simulation; this is an explicit target limitation, not parity."
+  ],
+  "variants": [
+    {
+      "id": "part-chooser",
+      "page": "Circle",
+      "state": "chooser",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/15-chooser.png",
+        "page": "source/15-chooser.png",
+        "label": "OBSERVED · Standard part chooser",
+        "note": "Circle integrated; four other profile forms remain separate approved B02 scope."
+      },
+      "draft": {
+        "html": "prototype.html?state=chooser",
+        "image": "screens/chooser.png"
+      },
+      "function_ids": [
+        "TK-F02"
+      ],
+      "note": "Circle integrated; four other profile forms remain separate approved B02 scope."
+    },
+    {
+      "id": "part-diameter",
+      "page": "Circle",
+      "state": "diameter",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/16-circle-diameter.png",
+        "page": "source/16-circle-diameter.png",
+        "label": "OBSERVED · Circle diameter100",
+        "note": "Native dropdown/keypad becomes numeric HTML field; validation proposed."
+      },
+      "draft": {
+        "html": "prototype.html?state=diameter",
+        "image": "screens/diameter.png"
+      },
+      "function_ids": [
+        "TK-F13"
+      ],
+      "note": "Native dropdown/keypad becomes numeric HTML field; validation proposed."
+    },
+    {
+      "id": "part-parameters",
+      "page": "Circle",
+      "state": "parameters",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/17-circle-parameters.png",
+        "page": "source/17-circle-parameters.png",
+        "label": "OBSERVED · tube/end parameters",
+        "note": "Target compact active-axis selectors, staging/validation; no calculated end geometry."
+      },
+      "draft": {
+        "html": "prototype.html?state=parameters",
+        "image": "screens/parameters.png"
+      },
+      "function_ids": [
+        "TK-F14",
+        "TK-F03"
+      ],
+      "note": "Target compact active-axis selectors, staging/validation; no calculated end geometry."
+    },
+    {
+      "id": "part-diameter-error",
+      "page": "Circle",
+      "state": "diameter-error",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/16-circle-diameter.png",
+        "page": "source/16-circle-diameter.png",
+        "label": "CONTEXT ONLY · normal diameter form",
+        "note": "Proposed positive finite input error; no source invalid-input claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=diameter-error",
+        "image": "screens/diameter-error.png"
+      },
+      "function_ids": [
+        "TK-F13"
+      ],
+      "note": "Proposed positive finite input error; no source invalid-input claim."
+    },
+    {
+      "id": "part-parameter-error",
+      "page": "Circle",
+      "state": "parameter-error",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/17-circle-parameters.png",
+        "page": "source/17-circle-parameters.png",
+        "label": "CONTEXT ONLY · normal tube form",
+        "note": "Proposed wall/radius/angle validation, not native validation."
+      },
+      "draft": {
+        "html": "prototype.html?state=parameter-error",
+        "image": "screens/parameter-error.png"
+      },
+      "function_ids": [
+        "TK-F14"
+      ],
+      "note": "Proposed wall/radius/angle validation, not native validation."
+    },
+    {
+      "id": "part-circle-created",
+      "page": "Circle",
+      "state": "circle-created",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/19-wizard-cancel.png",
+        "page": "source/19-wizard-cancel.png",
+        "label": "CONTEXT ONLY · source after Cancel",
+        "note": "Target creation state is a local fixture; B07 native wizard canceled, no new part."
+      },
+      "draft": {
+        "html": "prototype.html?state=circle-created",
+        "image": "screens/circle-created.png"
+      },
+      "function_ids": [
+        "TK-F04"
+      ],
+      "note": "Target creation state is a local fixture; B07 native wizard canceled, no new part."
+    }
+  ]
+}

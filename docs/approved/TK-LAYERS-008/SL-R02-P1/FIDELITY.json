@@ -1,0 +1,414 @@
+{
+  "status": "PASS",
+  "scope": "Inherited shell only with explicit new Settings/Layers deltas",
+  "full_state": "CONTEXT_MISMATCH: R02 fixture has2parts/3sourcecontours/3results; B07 reference1part/2contours/2results",
+  "checked_at": "2026-11-10T17:02:53.340Z",
+  "baseline_id": "TK-MAIN-001-B07-R01-P1",
+  "baseline_manifest_sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+  "reference": {
+    "state": "part-context",
+    "file": "source/b07-part-context.png",
+    "sha256": "d63aa0d91fcdbe58b60ebaba2ba5cbf25daa68c07c4eefec0d2ef2f7bffb6950",
+    "client": [
+      1366,
+      768
+    ],
+    "dpr": 1
+  },
+  "actual": {
+    "state": "SL-workspace",
+    "file": "qa/screens-r02/workspace.png",
+    "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997",
+    "html_sha256": "3024def80485d664943fd9c1e6993474b91a7bc24df32b305a15caf6802e9c59",
+    "script_sha256": "1cb1c6c71ce07dc77e8d7b612ae9b00932380d4accb928a6067f7a2bb9afe6b3",
+    "client": [
+      1366,
+      768
+    ],
+    "dpr": 1
+  },
+  "opened_images": [
+    "source/b07-part-context.png",
+    "qa/shell-r03/b07.png",
+    "qa/shell-r03/r02.png",
+    "qa/screens-r02/workspace.png",
+    "qa/extra-r02/empty.png",
+    "qa/screens-r02/editor.png",
+    "qa/screens-r02/metadata.png",
+    "qa/screens-r02/invalid.png",
+    "qa/screens-r02/assign.png",
+    "qa/screens-r02/all.png",
+    "qa/screens-r02/mixed.png",
+    "qa/screens-r02/no-selection.png",
+    "qa/screens-r02/suggestions.png",
+    "qa/screens-r02/intent.png",
+    "qa/screens-r02/engrave.png",
+    "qa/screens-r02/result.png",
+    "qa/screens-r02/stale.png",
+    "qa/screens-r02/import.png",
+    "qa/screens-r02/import-blocked.png",
+    "qa/screens-r02/dirty.png"
+  ],
+  "checks": [
+    {
+      "label": "Inherited bytes prototype.css",
+      "status": "PASS",
+      "detail": "c61f148717d77571195106054b21fa6a48472ff1db7e66587431efcf5c574abd"
+    },
+    {
+      "label": "Inherited bytes flow.css",
+      "status": "PASS",
+      "detail": "c666592eb123576cdf5b0bf6a782ac5833dfec16e74fc317b952482b7b0e53ea"
+    },
+    {
+      "label": "Inherited bytes ribbon.js",
+      "status": "PASS",
+      "detail": "6c314889fac70c03df43eca6fda28021844f46b8743b7cd3f5e53db933232760"
+    },
+    {
+      "label": "B07 geometry #app",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          0,
+          1366,
+          768
+        ],
+        "actual": [
+          0,
+          0,
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .titlebar",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          0,
+          1366,
+          27
+        ],
+        "actual": [
+          0,
+          0,
+          1366,
+          27
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry #ribbon",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          27,
+          1366,
+          105
+        ],
+        "actual": [
+          0,
+          27,
+          1366,
+          105
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .workspace",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          132,
+          1366,
+          613
+        ],
+        "actual": [
+          0,
+          132,
+          1366,
+          613
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .parts-pane",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          132,
+          296,
+          613
+        ],
+        "actual": [
+          0,
+          132,
+          296,
+          613
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .part-tools",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          132,
+          295,
+          38
+        ],
+        "actual": [
+          0,
+          132,
+          295,
+          38
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry #viewport",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          299,
+          132,
+          1037,
+          464
+        ],
+        "actual": [
+          299,
+          132,
+          1037,
+          464
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .sim-controls",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          310,
+          545,
+          1015,
+          43
+        ],
+        "actual": [
+          310,
+          545,
+          1015,
+          43
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .flow-bottom",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          299,
+          600,
+          1037,
+          145
+        ],
+        "actual": [
+          299,
+          600,
+          1037,
+          145
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .results-pane",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          299,
+          600,
+          674.05,
+          145
+        ],
+        "actual": [
+          299,
+          600,
+          674.05,
+          145
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .flow-log",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          976.05,
+          600,
+          362.94,
+          145
+        ],
+        "actual": [
+          976.05,
+          600,
+          362.94,
+          145
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .layers-pane",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          1339,
+          132,
+          27,
+          613
+        ],
+        "actual": [
+          1339,
+          132,
+          27,
+          613
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .parts-footer",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          719,
+          295,
+          26
+        ],
+        "actual": [
+          0,
+          719,
+          295,
+          26
+        ]
+      }
+    },
+    {
+      "label": "B07 geometry .flow-status",
+      "status": "PASS",
+      "detail": {
+        "reference": [
+          0,
+          745,
+          1366,
+          23
+        ],
+        "actual": [
+          0,
+          745,
+          1366,
+          23
+        ]
+      }
+    },
+    {
+      "label": "All groups/order",
+      "status": "PASS",
+      "detail": [
+        "View",
+        "Part correction",
+        "Graphic process",
+        "Nest",
+        "Sort",
+        "Process",
+        "File",
+        "Help"
+      ]
+    },
+    {
+      "label": "All ribbon labels/icons/geometry",
+      "status": "PASS",
+      "detail": 24
+    },
+    {
+      "label": "Results columns/order",
+      "status": "PASS",
+      "detail": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ]
+    },
+    {
+      "label": "8 view swatches",
+      "status": "PASS"
+    },
+    {
+      "label": "Client1366x768 DPR1/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "label": "Regression detects R01",
+      "status": "PASS",
+      "detail": {
+        "old_groups": [],
+        "old_playback": null
+      }
+    }
+  ],
+  "findings": [
+    {
+      "region": "ribbon",
+      "result": "PASS",
+      "finding": "Same8groups, full button ID/label/order/SVG and geometry; Process enabled for new explicit Assign. Unsupported inherited tools remain disabled."
+    },
+    {
+      "region": "library",
+      "result": "PASS",
+      "finding": "296px, same toolbar/card/check/footer hierarchy. Additional fixture part and binding/readiness content account for vertical scroll."
+    },
+    {
+      "region": "center/playback",
+      "result": "PASS",
+      "finding": "Same viewport and playback rectangles, axis and strip; source-context Play unavailable, result/stale guard retained. Scene is different fixture, no exact scene/pixel claim."
+    },
+    {
+      "region": "Results/Log",
+      "result": "PASS",
+      "finding": "145px and65/35 panes,7same headers/order and active-row colors;3fixture rows and compact stale text change content-driven column widths."
+    },
+    {
+      "region": "layers",
+      "result": "PASS_WITH_PROPOSED_DELTA",
+      "finding": "Same27px strip and swatch styling;10→8 chosen by user, view-only."
+    },
+    {
+      "region": "dialogs",
+      "result": "PROPOSED_NOT_REVIEWED",
+      "finding": "Scoped R01 behavior/dialog adaptation, no native exact counterpart; CSS cannot restyle inherited shell."
+    }
+  ],
+  "permitted_deltas": [
+    "10→8 view swatches",
+    "Project layers replaces titlebar technical Review states button",
+    "Assign in existing Process menu",
+    "Scoped editor/Assign/import/dirty dialogs",
+    "Binding/readiness/stale information inside existing context/log/cells",
+    "Technical fixture tools moved to separate wrapper"
+  ],
+  "limits": [
+    "No global pixel score, masks, rewritten approved PNG or auto design approval",
+    "Supporting out-of-scope commands show a scope notice; not a replacement for B07 integrated functionality",
+    "Qt/native capture and product/engine acceptance remain UNVERIFIED"
+  ]
+}

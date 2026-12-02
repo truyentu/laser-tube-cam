@@ -1,0 +1,1939 @@
+{
+  "date": "2026-11-19",
+  "classification": "OBSERVED bounded Conner/Manual behavior",
+  "report": "../native-evidence/GP-06-corner-manual-20261119.md",
+  "images": [
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/01-baseline.png",
+      "sha256": "068e3a2ab1607438158b68ed2e1e5495ba0cd0730f93dd8e9f688349ccb57f5a",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/01-baseline.png.json",
+      "captured_at": "2026-11-19T01:11:49.156193+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/02-before-import.png",
+      "sha256": "cb12aa25696a1c0007da369dee1bda7ab9458300e1933b4ae3411bef12e4af05",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/02-before-import.png.json",
+      "captured_at": "2026-11-19T01:13:58.182754+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/03-add-menu.png",
+      "sha256": "911306378c15145f1383f0296eb7cd4a566cc7e92102973273fee2766bd2a4d8",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/03-add-menu.png.json",
+      "captured_at": "2026-11-19T01:14:11.706865+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/04-open.png",
+      "sha256": "bed4b3be1dae04fd7176e39171f358e23f4c95c5f29f830a26cb92177de98bb6",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/04-open.png.json",
+      "captured_at": "2026-11-19T01:14:24.191203+07:00",
+      "dimensions": [
+        1032,
+        706
+      ],
+      "window": {
+        "hwnd": 6360550,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          167,
+          101,
+          1199,
+          807
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/05-auto-preview.png",
+      "sha256": "fcb466f1afc0dcd501450e278dfe70347ee67447da14e13cd6c573ab92965556",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/05-auto-preview.png.json",
+      "captured_at": "2026-11-19T01:14:37.781268+07:00",
+      "dimensions": [
+        1032,
+        706
+      ],
+      "window": {
+        "hwnd": 6360550,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          167,
+          101,
+          1199,
+          807
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/06-Z-preview.png",
+      "sha256": "ddbe40a97e018ae3a85f682d7cec97a217896299e70dbb5a849d4861a1b66827",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/06-Z-preview.png.json",
+      "captured_at": "2026-11-19T01:14:54.022592+07:00",
+      "dimensions": [
+        1032,
+        706
+      ],
+      "window": {
+        "hwnd": 6360550,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          167,
+          101,
+          1199,
+          807
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/07-imported.png",
+      "sha256": "8f933eeecbc718d4fd878ab70ab25429cf2da64d1520463e7bf139d60322813c",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/07-imported.png.json",
+      "captured_at": "2026-11-19T01:15:26.778468+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/08-view-menu.png",
+      "sha256": "84ba39b571bd3cda7301a501046c6c480384f32b0d87e22309d6fe7931882124",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/08-view-menu.png.json",
+      "captured_at": "2026-11-19T01:15:40.870445+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/09-top-view.png",
+      "sha256": "f53e99169733edca123a3a964e35f051c4029c2b830a0fcae26fcd5d0b1ef6fc",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/09-top-view.png.json",
+      "captured_at": "2026-11-19T01:15:52.252143+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/10-corner-selected.png",
+      "sha256": "e0391940e3a37b772d6fbe064a6bd81b0cd76fd17bbd6af27985330492a13457",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/10-corner-selected.png.json",
+      "captured_at": "2026-11-19T01:16:04.219282+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/11-cutoff-menu.png",
+      "sha256": "22a406881a0407a6e54ca7abcc5778288b603ac640f6ac7fd06293371074af35",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/11-cutoff-menu.png.json",
+      "captured_at": "2026-11-19T01:16:16.042470+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/13-conner-form.png",
+      "sha256": "f33f8339426f4d99409de89b05b76d4ffcbda784f2d2c4509d36c81ce72ccd43",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/13-conner-form.png.json",
+      "captured_at": "2026-11-19T01:16:46.816526+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 7737630,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/14-conner-cancel.png",
+      "sha256": "99e7133a262aa9e729d7c225ee4f95489e9c2af144d145bcfe5eecaf21325180",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/14-conner-cancel.png.json",
+      "captured_at": "2026-11-19T01:16:59.889358+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/15-conner-reopen.png",
+      "sha256": "f33f8339426f4d99409de89b05b76d4ffcbda784f2d2c4509d36c81ce72ccd43",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/15-conner-reopen.png.json",
+      "captured_at": "2026-11-19T01:17:11.516618+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 5311848,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/16-single0-result.png",
+      "sha256": "daeb51b017c2d18b9fe3c55352ee12b4b31e3a79bd758cda0700a20a576eccfc",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/16-single0-result.png.json",
+      "captured_at": "2026-11-19T01:17:23.255166+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/17-single0-deselect.png",
+      "sha256": "4ed2eaec5b3fa4bd22ffe36ea318daff0bc362a05dd8d7266cfe5edb8cf998d1",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/17-single0-deselect.png.json",
+      "captured_at": "2026-11-19T01:17:38.356060+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/18-undo-single.png",
+      "sha256": "e84f44021bed47037548d3fe851f2af367393e0fce84e0ea2b6580ad3e9da1fb",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/18-undo-single.png.json",
+      "captured_at": "2026-11-19T01:17:54.777768+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/19-corner-reselected.png",
+      "sha256": "b53b7f79ca208c093c57bb426023ba2bc172f466c333abc4cd22de1859705e6a",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/19-corner-reselected.png.json",
+      "captured_at": "2026-11-19T01:18:10.891732+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/20-single-memory.png",
+      "sha256": "f33f8339426f4d99409de89b05b76d4ffcbda784f2d2c4509d36c81ce72ccd43",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/20-single-memory.png.json",
+      "captured_at": "2026-11-19T01:18:22.706555+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 58200130,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/21-double-selected.png",
+      "sha256": "986660fa9643a74ef4ddba0450e3e32ef51c782751b267b842e30a18b6cba327",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/21-double-selected.png.json",
+      "captured_at": "2026-11-19T01:18:35.921845+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 58200130,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/22-distance5-edit.png",
+      "sha256": "84ce3d9521171b9fe40c233bdfbddb68310d4da72e922c4a569ece6ac2a5d49f",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/22-distance5-edit.png.json",
+      "captured_at": "2026-11-19T01:18:49.239327+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 58200130,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/23-double5-ready.png",
+      "sha256": "72d28790c428a94fa25df88ac55cabf172647aa196c78baf45e9966173456112",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/23-double5-ready.png.json",
+      "captured_at": "2026-11-19T01:19:01.715204+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 58200130,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/24-double5-result.png",
+      "sha256": "93580aca22e8e70fed5bde630035d3679a5fed3eed859142bca888295beecee2",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/24-double5-result.png.json",
+      "captured_at": "2026-11-19T01:19:13.832842+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/25-double5-visible.png",
+      "sha256": "b3c347a7c2b07a9e45eb9e245f1f5bd333940b4b84c4a3560fd31c8950babdc8",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/25-double5-visible.png.json",
+      "captured_at": "2026-11-19T01:19:27.696679+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/26-view-menu.png",
+      "sha256": "dde854782ce106156afa962be7fe0b31046b77ba90808615eadb180b6d49d10e",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/26-view-menu.png.json",
+      "captured_at": "2026-11-19T01:19:42.639886+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/27-right-view.png",
+      "sha256": "4c71d2848ae1827b824e3684d064eaaca3dd211c3830e790f27a696c02caea70",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/27-right-view.png.json",
+      "captured_at": "2026-11-19T01:19:55.588196+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/28-undo-double.png",
+      "sha256": "0b39d9d71e97ee4410c307773594190d1ff150ae7b6c8e7eb0338b057b410de3",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/28-undo-double.png.json",
+      "captured_at": "2026-11-19T01:20:16.782233+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/29-corner-right-selected.png",
+      "sha256": "0f90faad6914af1db5574b67a5d3f72231ea8556ce785ef9361c10228b261568",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/29-corner-right-selected.png.json",
+      "captured_at": "2026-11-19T01:20:30.237639+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/30-double5-memory.png",
+      "sha256": "e3d702df18c750be13f9ba61737d8a19f80206649c0d130742c9c8e2d715c976",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/30-double5-memory.png.json",
+      "captured_at": "2026-11-19T01:20:43.583680+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 6819506,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/31-single-restore.png",
+      "sha256": "ad01ea8b4170cc7c0c2b648d4a9f88703cf39123b9a289e40dc1e21becf15370",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/31-single-restore.png.json",
+      "captured_at": "2026-11-19T01:21:03.930156+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 6819506,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/32-zero-edit.png",
+      "sha256": "0f1baffcc2b5b46dab07dd0ca714ccac0be863ef341ad64d1a582d60d4a11b43",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/32-zero-edit.png.json",
+      "captured_at": "2026-11-19T01:21:17.319300+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 6819506,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/33-initial-settings-ready.png",
+      "sha256": "5e2764a0d69ba9e06a7579e9f439e79e078360afba112ac007c7799ddbffbd3b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/33-initial-settings-ready.png.json",
+      "captured_at": "2026-11-19T01:21:34.319752+07:00",
+      "dimensions": [
+        525,
+        426
+      ],
+      "window": {
+        "hwnd": 6819506,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Conner cutoff",
+        "rect": [
+          420,
+          151,
+          945,
+          577
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/34-restore-confirm.png",
+      "sha256": "af0d9071e6bb6ba299fa0d0927f3cc558d7427a13233e1af0266e00ecb46caba",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/34-restore-confirm.png.json",
+      "captured_at": "2026-11-19T01:21:46.632713+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/35-undo-restore.png",
+      "sha256": "995f45da59a1d67b7289e7ae330347cabdc1d6976a11e72ef164dbe0ebe31a3b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/35-undo-restore.png.json",
+      "captured_at": "2026-11-19T01:21:59.475401+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/36-view-menu.png",
+      "sha256": "1aff34d6a6457e3d79cbf42ee363588649d84ae1c91d406cc51833a6154eca12",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/36-view-menu.png.json",
+      "captured_at": "2026-11-19T01:22:16.412499+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/37-manual-baseline.png",
+      "sha256": "d9db12c65d363039da8be6b4ddc4db228cf7f4fa8e7944d758660361039ea0a1",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/37-manual-baseline.png.json",
+      "captured_at": "2026-11-19T01:22:32.721614+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/38-flat-selected.png",
+      "sha256": "2a85ada0acc50a6fb20c5ddc46f3cbc675c1814250300edefc083a506a16c491",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/38-flat-selected.png.json",
+      "captured_at": "2026-11-19T01:22:49.233165+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/39-cutoff-menu.png",
+      "sha256": "a64c1034458df895d9702a93e1f0b4f429b8570a7e3665fa4b66b0c1f60e3ff4",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/39-cutoff-menu.png.json",
+      "captured_at": "2026-11-19T01:23:04.862555+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/40-manual-entered.png",
+      "sha256": "43fa356f8f6a59b77c6e735a47357b15ef4d4a35d79d08ab387a3b6e12113304",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/40-manual-entered.png.json",
+      "captured_at": "2026-11-19T01:23:25.079487+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/41-manual-first.png",
+      "sha256": "917e833d99066ee67cf153a85515ce61813101d48bf9c265af62ff836d976488",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/41-manual-first.png.json",
+      "captured_at": "2026-11-19T01:23:44.251501+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/42-manual-first-cancel.png",
+      "sha256": "b24b6f91993347e5c597c170aa460c57b3b07035c695e7251a498f8ca5944d1e",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/42-manual-first-cancel.png.json",
+      "captured_at": "2026-11-19T01:23:59.517254+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/43-manual-reenter.png",
+      "sha256": "cd1dd5cc4f985a52e334dadf84d9dddf497b01bd02fe853caeb85c8ea427b24f",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/43-manual-reenter.png.json",
+      "captured_at": "2026-11-19T01:24:16.528761+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/44-first-again.png",
+      "sha256": "cbbca0dac81da4e3130e1f0c07b2ee61f8ae2039aae4a1eb6b93145c15d61cd6",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/44-first-again.png.json",
+      "captured_at": "2026-11-19T01:24:32.017452+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/45-manual-second-result.png",
+      "sha256": "59f3e3e81ba996d60686f91ca7a7d3b63dbaef575f4be90f5a4aa0331b9b87fe",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/45-manual-second-result.png.json",
+      "captured_at": "2026-11-19T01:24:50.028185+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/46-manual-exit-keeps-line.png",
+      "sha256": "d291b86bb031c4c0d87919342a0a6c1e337473f0bfafbe76606767c43abccbb9",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/46-manual-exit-keeps-line.png.json",
+      "captured_at": "2026-11-19T01:25:09.111211+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/47-undo-manual.png",
+      "sha256": "bfb086f46e2f9429e02e723721ddf37b7d6b4720721a5255f80dcf8a27b62ce5",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/47-undo-manual.png.json",
+      "captured_at": "2026-11-19T01:25:23.940520+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/48-manual-multi-enter.png",
+      "sha256": "39623cb2b4bb06ddcfe0cf11071502686ddfd9018f628a0524fe3523f068f93b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/48-manual-multi-enter.png.json",
+      "captured_at": "2026-11-19T01:25:54.792639+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/49-multi-p1.png",
+      "sha256": "d9c739340404bc3ed2001d1bd4b3608a02907098a8e9385b0526a141ca280f00",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/49-multi-p1.png.json",
+      "captured_at": "2026-11-19T01:26:13.716146+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/50-multi-line1.png",
+      "sha256": "6e0e04b2b5b7a002db61feecb18d014086ac074a8a4d4d1c9e221a21b51e3c60",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/50-multi-line1.png.json",
+      "captured_at": "2026-11-19T01:26:32.549864+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/51-multi-p3.png",
+      "sha256": "3c9c3e8618d7c79d60ea628bb020d13227f95270cb2c89f259a947e08cea0564",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/51-multi-p3.png.json",
+      "captured_at": "2026-11-19T01:26:53.003679+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/52-multi-two-lines.png",
+      "sha256": "3874d492d23ce1cc809d40a2e2194831a088ce38dd2cc2de82c8e50b4a3d869b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/52-multi-two-lines.png.json",
+      "captured_at": "2026-11-19T01:27:10.789182+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/53-multi-exit.png",
+      "sha256": "454aea0705c51ca0e25a48ec8412eb134d1f5c118e9026ab3fcf3668aa3f9ad7",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/53-multi-exit.png.json",
+      "captured_at": "2026-11-19T01:27:25.737230+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/54-multi-undo1.png",
+      "sha256": "34e78428588f692ec2c3633218b2a1330706a95d9593031ba2974f55bec48d6b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/54-multi-undo1.png.json",
+      "captured_at": "2026-11-19T01:27:45.152333+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/55-multi-undo2.png",
+      "sha256": "051337c50d7e3c5ef50d87329700fa18254e2f11d40f0c3a75c3f04311d5b818",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/55-multi-undo2.png.json",
+      "captured_at": "2026-11-19T01:28:05.694776+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/56-restore-cutoff-menu.png",
+      "sha256": "be79e96d14ef5a9ba272b93b1aea6f7e43d01355af2520e8e89659e9ba57b39b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/56-restore-cutoff-menu.png.json",
+      "captured_at": "2026-11-19T01:28:29.941632+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/57-grid-label-restored.png",
+      "sha256": "082bf98ef0dade775dfa6a1f0e6930454a4d588d48e3dd682afdad1d9d5e295b",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/57-grid-label-restored.png.json",
+      "captured_at": "2026-11-19T01:28:44.937879+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/58-undo-import.png",
+      "sha256": "bf466168aca17db7fbd343056e6438d7c8672f87a029cee5f035b4c4abe21f90",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/58-undo-import.png.json",
+      "captured_at": "2026-11-19T01:29:08.525005+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp06-corner-manual-20261119/59-final.png",
+      "sha256": "078a94929f83714085f1227fe478b2eed6e3345321d38436e3b15d47e744a27f",
+      "sidecar": "debug_output/gp06-corner-manual-20261119/59-final.png.json",
+      "captured_at": "2026-11-19T01:29:37.898620+07:00",
+      "dimensions": [
+        1364,
+        726
+      ],
+      "window": {
+        "hwnd": 528096,
+        "pid": 22932,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          6,
+          0,
+          1370,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visually_opened": true
+    }
+  ],
+  "fallback_actions": [
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/02-before-import.png.json.action.json",
+      "sha256": "82856ac04f5ce7cf8b074fbf9fb520ef22264e3a4b7ffba2864d34f77ec2f107",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/03-add-menu.png.json.action.json",
+      "sha256": "3cecfbeabc31c49b6d00ac14b5f93c14fed4c13317e05dd9b6f9e604009d2132",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/04-open.png.json.action.json",
+      "sha256": "fd394a35b4e274eb111f5875290d875bfffdb2c2a11f5c0dbf3aeb38005f18f9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/05-auto-preview.png.json.action.json",
+      "sha256": "6c4f99931da00f7c32b8097fbaaffdbcedaa75a39d6542ebcf2bf8fc93aeb882",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/06-Z-preview.png.json.action.json",
+      "sha256": "b878e0cbc4c6814d3127c66fdefa5e372696a933a19475ae7ebebf2bec180815",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/07-imported.png.json.action.json",
+      "sha256": "0712cc7c1272d58ad5fef938176df6b03fba4433dc43ad7bedbfeded1f482777",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/08-view-menu.png.json.action.json",
+      "sha256": "5c967d96668f195046aa1a290b1dd3bb3da6fcb0d79dfec468d9ab2e5223f6d6",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/09-top-view.png.json.action.json",
+      "sha256": "0113325f7264ff6535dafefd13cab0aeb66a416d880c1430f788407e34e5cc89",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/10-corner-selected.png.json.action.json",
+      "sha256": "bac414e6ddf2ed205e907fc9c8cd51b0ea1bd4757032c983dcd5a316ba819363",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/11-cutoff-menu.png.json.action.json",
+      "sha256": "7b8866a2a720fff7f66e69d223b4110896ce0c1fd5f374e77dd87aacecd12d61",
+      "action": "popup-click",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/13-conner-form.png.json.action.json",
+      "sha256": "10f6be416f5ff4791d9cde6d907f4ae67464ab4101dd33cceb6d9ec8273fa8c6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/14-conner-cancel.png.json.action.json",
+      "sha256": "1905bf74fc0c1cce0292cc188f4fb1686c96fe1f77e2a9aa192a6590ba9dfe57",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/15-conner-reopen.png.json.action.json",
+      "sha256": "7bd310ea312f7d57df4bf678c25f245f11832687ffde6a32bcac782bc0977642",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/16-single0-result.png.json.action.json",
+      "sha256": "38f55a1eb7befb1545772c828fe51bdc16f1350868f310b6e1d411138cfbd2b2",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/17-single0-deselect.png.json.action.json",
+      "sha256": "b0a9fda78ec03c18bfdb02d0136fe43aec8c3e3f6f47cbcfb30752be355f8397",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/18-undo-single.png.json.action.json",
+      "sha256": "a85a0bb00345ddf1258863febfd897b4def62f660e163ef0253c092f52786259",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/19-corner-reselected.png.json.action.json",
+      "sha256": "3b686afd724f333be402efa2aa82588230c6903c17dc4cf471f9f95e68d82369",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/20-single-memory.png.json.action.json",
+      "sha256": "fb3d44577eb37a4938bb7b0f8048bb7268067251ec3a1981b45f660ce3e91176",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/23-double5-ready.png.json.action.json",
+      "sha256": "72a57e8eda21c1ca5487f1239734dd77f011af0956e33d733f47108bc182421f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/24-double5-result.png.json.action.json",
+      "sha256": "736e580fe572297c2ed9e1c3f6d5f91a91fd0d8ed86ac9fe6947f4770b0b5ad6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/25-double5-visible.png.json.action.json",
+      "sha256": "2af56f892a2269160cd09ae847a1fbb689d598f8e1190ab9ad71e776db904679",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/26-view-menu.png.json.action.json",
+      "sha256": "71fa409591fec90a5597f77a07c21520dca7270ede06ae1299901697bfbb9b17",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/27-right-view.png.json.action.json",
+      "sha256": "1029da420326892ae5f5a39158499af18ea11b0ce3e6b1609e3553b9c44bee5a",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/28-undo-double.png.json.action.json",
+      "sha256": "429f9fffa3d2c83ca72d7f765be19b2d9e50b09660ee7c5a4037084037f651d6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/29-corner-right-selected.png.json.action.json",
+      "sha256": "080b58ebd8ace68b468b429015ef188f0c8efc7d3183aaf5480b78ec6363cde5",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/30-double5-memory.png.json.action.json",
+      "sha256": "12373a38c6ec1cd0727d4d514dae2aa286f36d80022195833e632d609d08048e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/33-initial-settings-ready.png.json.action.json",
+      "sha256": "e0a4f26219b7f560016ed6ae06567f98cb216a903d4e383d6f64ad41c47c0df6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/34-restore-confirm.png.json.action.json",
+      "sha256": "bd103ed6b37cb53ae112f9f756a3110f559d4087b517921a459f6a5a37ad24fe",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/35-undo-restore.png.json.action.json",
+      "sha256": "6bac1df5469ecb74e5d2af4d955e3d496aa2b9458009179b27a9c253bdbb3c13",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/36-view-menu.png.json.action.json",
+      "sha256": "6282d782f55b75b067bbf079eba980e7f155c201ed163d9c4bbbf9785ccc696a",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/37-manual-baseline.png.json.action.json",
+      "sha256": "618d6e61ba82a0c89c782914e3523f360f0e306f05af9081bbf94ae8a80c66d5",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/38-flat-selected.png.json.action.json",
+      "sha256": "18cfbe4823e69fb6cee3f54926ca7de0dad386266ffe310aea00504fabbb898c",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/39-cutoff-menu.png.json.action.json",
+      "sha256": "9d5ab5cc5e3cdbfe4a26f763c7eba178486397c39849d42e3b151861ccf01f3f",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/40-manual-entered.png.json.action.json",
+      "sha256": "696c18acc5a69ba606cabffe35e50dbc75ec7e31924daf6ea63626adef4bd8d9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/41-manual-first.png.json.action.json",
+      "sha256": "71ee54aa8ae08f4c65166a9ba7d4a83c47c6a9649a8af555f52788b0395499af",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/42-manual-first-cancel.png.json.action.json",
+      "sha256": "93b55a9063ec830f2db79e1b5d7e130df0d04357cccfbcc97480bdb6166361e0",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/43-manual-reenter.png.json.action.json",
+      "sha256": "6cced125c69a53d92e719d73a51b4366c1703cffc5c8291b3103f7252a913592",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/44-first-again.png.json.action.json",
+      "sha256": "e780c7d752ecd5cc6a66aa59a451a4fb5da689d3e3e748c7d7387c6dacac6da9",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/45-manual-second-result.png.json.action.json",
+      "sha256": "6d135dd905ad96d982ead4a99033bfaeca131aefe7403faed70e00477d258585",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/46-manual-exit-keeps-line.png.json.action.json",
+      "sha256": "0cd13652e5d145c34d934fba6752e8ccb021ae094c76a9a41a50e688e27bc378",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/47-undo-manual.png.json.action.json",
+      "sha256": "5f55efd9ebf9d8f97b4953cff74ecdc5f0bf82dc30c88507b6d74981e8ac85b4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/48-manual-multi-enter.png.json.action.json",
+      "sha256": "ece9ca61e200da46dcc13a7daaa437a9299f1975758145b97f75621650fc626e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/49-multi-p1.png.json.action.json",
+      "sha256": "37bb9b0123aaba5911250bdc3c5c47e3ecb101c99cf8cc298c554f620bcc4037",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/50-multi-line1.png.json.action.json",
+      "sha256": "52d6cd568475f5eb131a12f496bfc6998307acaf99fd4dd97db4e2efba41fa4f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/51-multi-p3.png.json.action.json",
+      "sha256": "bfafad35e9bf7856c069f44147a12756f5e6057e7ca479bd398352e2f7cdc2df",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/52-multi-two-lines.png.json.action.json",
+      "sha256": "3488e2dacf9d319cf1e9d6fe454aa2ce1ba26e77fbbc550f14118bbdc0218d1f",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/53-multi-exit.png.json.action.json",
+      "sha256": "4d6e253db042f92fc2ddc6146a7fcaf4d6153594b28269613904e3c528a0e38d",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/54-multi-undo1.png.json.action.json",
+      "sha256": "3a0510885ca1c6c095d8110ad5ff7b3d1d35cb029194914b1dc9469fceea5400",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/55-multi-undo2.png.json.action.json",
+      "sha256": "c75ffbfd984c62da87793a27a3e593f4e13b99638eb3013f8b636e97e2276cb6",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/56-restore-cutoff-menu.png.json.action.json",
+      "sha256": "43ef59f2badac846213d96985919a72ba7e5fbcfde47883be3963f56f1b3c7ac",
+      "action": "popup-click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    },
+    {
+      "receipt": "debug_output/gp06-corner-manual-20261119/57-grid-label-restored.png.json.action.json",
+      "sha256": "fd8965b7b45432f18abef3bc3dc1808f27074836bafd272c06ba587b5917c6ea",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED"
+    }
+  ],
+  "native_inputs": [
+    {
+      "action": "set_value",
+      "field": "Distance between cutoff line and chamfer",
+      "value": "5",
+      "after": "22-distance5-edit.png"
+    },
+    {
+      "action": "Tab",
+      "after": "23-double5-ready.png"
+    },
+    {
+      "action": "set_value",
+      "field": "Distance between cutoff line and chamfer",
+      "value": "0",
+      "after": "32-zero-edit.png"
+    },
+    {
+      "action": "Tab",
+      "after": "33-initial-settings-ready.png"
+    }
+  ],
+  "fixture": {
+    "path": "debug_output/tubekit-b02/fixtures/gp06-corner-manual-r0-20261119.step",
+    "sha256": "621ea9e536a9db197dd252d7fe5cade4b73cea37c4201689e017468fcb7053e2",
+    "generator": "debug_output/gp06-corner-manual-20261119/create-fixture.tcl",
+    "purpose": "Diagnostic STEP only; not a Cutoff producer/algorithm PoC"
+  },
+  "corner_confirms": 3,
+  "corner_unique_configurations": 2,
+  "corner_undos": 3,
+  "manual_entries": 3,
+  "manual_completed_pairs": 3,
+  "manual_esc_exits": 3,
+  "manual_undos": 3,
+  "scratch_imports": 1,
+  "scratch_import_undos": 1,
+  "observations": [
+    {
+      "id": "C01",
+      "kind": "OBSERVED",
+      "result": "Cancel leaves corner contour without cyan chop paths",
+      "images": [
+        "13-conner-form.png",
+        "14-conner-cancel.png"
+      ]
+    },
+    {
+      "id": "C02",
+      "kind": "OBSERVED",
+      "result": "Coincide/Single0 cyan path at projected corner; start marker moves",
+      "images": [
+        "16-single0-result.png",
+        "17-single0-deselect.png",
+        "18-undo-single.png"
+      ]
+    },
+    {
+      "id": "C03",
+      "kind": "OBSERVED",
+      "result": "Coincide/Double5 inward cyan paths in both adjacent-face projections",
+      "images": [
+        "23-double5-ready.png",
+        "25-double5-visible.png",
+        "27-right-view.png",
+        "28-undo-double.png"
+      ]
+    },
+    {
+      "id": "C04",
+      "kind": "OBSERVED",
+      "result": "Confirmed Double5 survives geometry Undo; Single0 restored via third Confirm then Undo",
+      "images": [
+        "30-double5-memory.png",
+        "33-initial-settings-ready.png",
+        "34-restore-confirm.png",
+        "35-undo-restore.png"
+      ]
+    },
+    {
+      "id": "M01",
+      "kind": "OBSERVED",
+      "result": "No modal; first/second point prompts; Esc after first aborts incomplete pair",
+      "images": [
+        "40-manual-entered.png",
+        "41-manual-first.png",
+        "42-manual-first-cancel.png"
+      ]
+    },
+    {
+      "id": "M02",
+      "kind": "OBSERVED",
+      "result": "Second point commits diagonal immediately, prompt resets to first; Esc retains completed path; Undo removes it",
+      "images": [
+        "44-first-again.png",
+        "45-manual-second-result.png",
+        "46-manual-exit-keeps-line.png",
+        "47-undo-manual.png"
+      ]
+    },
+    {
+      "id": "M03",
+      "kind": "OBSERVED",
+      "result": "Two completed pairs in same mode; one Undo removes last line only, next removes first",
+      "images": [
+        "50-multi-line1.png",
+        "52-multi-two-lines.png",
+        "53-multi-exit.png",
+        "54-multi-undo1.png",
+        "55-multi-undo2.png"
+      ]
+    }
+  ],
+  "final": {
+    "image": "debug_output/gp06-corner-manual-20261119/59-final.png",
+    "sha256": "078a94929f83714085f1227fe478b2eed6e3345321d38436e3b15d47e744a27f",
+    "captured_at": "2026-11-19T01:29:37.898620+07:00",
+    "state": "Original two parts/current R5; checksOFF/no selection/menu/modal/mode; Results empty; SerialON/pathOFF; Grid label restored",
+    "no_input_after": "58-undo-import.png action;59-final is capture only",
+    "warning": "Next older Undo Add standard part belongs to original data: DO NOT UNDO"
+  },
+  "native_capture": "UNVERIFIED; inherited exhausted initial/retry/reset, not retried here",
+  "boundary": "Geometry coordinates/units by source construction; OEM endpoints not measured; no simulation/disk/Clear/Qt acceptance"
+}

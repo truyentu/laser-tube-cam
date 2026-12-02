@@ -1,0 +1,46 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "popup-click",
+  "source": "debug_output/tubekit-b03/06-lead-types.png.json",
+  "source_sha256": "5dca5cc3dc970aae9659db3fb00b59c4d097e9685f43c3a6d30e277719fe722a",
+  "caller_attests_image_viewed": true,
+  "point": [
+    163,
+    131
+  ],
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794192218.6970735,
+    "window": {
+      "hwnd": 4065526,
+      "pid": 11636,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Lead",
+      "rect": [
+        515,
+        53,
+        850,
+        674
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b03/07-lead-arc.png",
+    "image_size": [
+      335,
+      621
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "c27b0d8d9365ff5894bc7d3180db6457e160f79d42d63d77c8abfc0f5137d1ae",
+    "variance": [
+      917.6948940673541,
+      871.1703163307694,
+      708.5325353170664
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null
+  }
+}

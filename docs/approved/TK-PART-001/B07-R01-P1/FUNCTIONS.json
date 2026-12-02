@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "TK-F02",
+      "title": "Choose standard profile",
+      "trigger": "Single click Circle",
+      "input": "Circle branch; other four profiles remain separate approved B02 reference",
+      "condition": "Chooser open",
+      "result": "Open diameter page",
+      "cancel": "Back returns to chooser; deferred profiles show a review notice",
+      "data_effect": "Staged profile only",
+      "evidence": "OBSERVED chooser/Circle entry. Integrated branch does not duplicate B02 profiles.",
+      "source": "15-chooser.png;manualPDF13"
+    },
+    {
+      "id": "TK-F03",
+      "title": "Wizard Back / Cancel / close",
+      "trigger": "Back or Cancel; close/Escape",
+      "input": "No committed data",
+      "condition": "Wizard open",
+      "result": "Parameters Back → diameter; diameter Back → chooser; Cancel → main",
+      "cancel": "Original part/quantity/selection preserved; edited-value retention/reset and close/Escape are PROPOSED",
+      "data_effect": "Only staged values; Cancel creates no part",
+      "evidence": "OBSERVED unchanged-value Back/Cancel. Edited-value retention/target reset proposed.",
+      "source": "17-circle-parameters.png;18-back-diameter.png;19-wizard-cancel.png"
+    },
+    {
+      "id": "TK-F04",
+      "title": "Create local standard part",
+      "trigger": "Final Next on tube parameters",
+      "input": "Diameter, length, wall; active left/right end-axis and angle",
+      "condition": "Valid target inputs; no existing demo part",
+      "result": "Append one Circle fixture and make it current; demand1. Preserve prior parts/results, mark prior results stale. No automatic downstream stage.",
+      "cancel": "Proposed invalid inputs stay on page; existing part leads to notice and is preserved",
+      "data_effect": "Local document append, stable part ID; fixed two-contour illustration.",
+      "evidence": "No B07 source create; original B01 Circle creation observed earlier. B07 append/stale model PROPOSED.",
+      "source": "17-circle-parameters.png normal form context;B02P24 append adaptation"
+    },
+    {
+      "id": "TK-F13",
+      "title": "Circle diameter step",
+      "trigger": "Numeric entry → Next",
+      "input": "mm; observed 100; target finite >0",
+      "condition": "Circle selected",
+      "result": "Stage diameter and open parameters",
+      "cancel": "Proposed invalid value stays on diameter page; Back retains staging",
+      "data_effect": "No part committed",
+      "evidence": "OBSERVED100mm; finite positive validation PROPOSED.",
+      "source": "16-circle-diameter.png"
+    },
+    {
+      "id": "TK-F14",
+      "title": "Tube and end-surface parameters",
+      "trigger": "Edit length/wall; choose X/Z and angle",
+      "input": "Length/wall mm; X or Z and active angle per end in degrees",
+      "condition": "Diameter staged",
+      "result": "Back retains staged values. Positive finite length/wall<radius; active end angles strictly(-90,90); final Next commits.",
+      "cancel": "Target: L>0; 0<t<D/2; finite angles strictly between -90° and 90°",
+      "data_effect": "Numbers only: SVG does not scale or calculate angled ends",
+      "evidence": "OBSERVED L100/t2/Z0. Compact axis selector/validation/value retention PROPOSED, schematic geometry only.",
+      "source": "17-circle-parameters.png;18-back-diameter.png"
+    }
+  ]
+}

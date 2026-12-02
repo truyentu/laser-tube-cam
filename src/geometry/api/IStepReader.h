@@ -23,6 +23,9 @@ public:
 
     virtual StepImportResult import(const std::filesystem::path& path) = 0;
     virtual void transferToAnalyzer(ITubeAnalyzer& analyzer, int solidIndex) = 0;
+    virtual void transferToAnalyzerWithIslands(ITubeAnalyzer& analyzer, int solidIndex) {
+        transferToAnalyzer(analyzer, solidIndex);
+    }
 };
 
 } // namespace ltc

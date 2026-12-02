@@ -146,18 +146,20 @@ void MachineControlPanel::setupJogSection() {
 
     vl->addLayout(grid);
 
-    // Speed toggle
+    // Speed toggle (LOW/HIGH)
     connect(modeBadgeLow_, &QPushButton::clicked, this, [this]() {
         bool isLow = modeBadgeLow_->isChecked();
-        jogSpeed_ = isLow ? 200.0 : 1000.0;
+        jogSpeedLinear_ = isLow ? 500.0 : 5000.0;   // mm/min
+        jogSpeedRotary_ = isLow ? 360.0 : 3600.0;   // deg/min
         modeBadgeLow_->setText(isLow ? "LOW" : "HIGH");
     });
 
     // Jog connections (press=start, release=stop)
-    // X axis = 0, A axis = 3, Z axis = 2
+    // Axis 0=X, 2=Z (linear mm/min), Axis 3=A (rotary deg/min)
     auto connectJog = [this](QPushButton* btn, int axis, double dir) {
         connect(btn, &QPushButton::pressed, this, [this, axis, dir]() {
-            emit jogRequested(axis, dir * jogSpeed_);
+            double speed = (axis == 3) ? jogSpeedRotary_ : jogSpeedLinear_;
+            emit jogRequested(axis, dir * speed);
         });
         connect(btn, &QPushButton::released, this, [this, axis]() {
             emit jogStopRequested(axis);

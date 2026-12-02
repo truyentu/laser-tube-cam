@@ -1,0 +1,31 @@
+/* Overlay-only delta. Inherited shell CSS remains byte-identical. */
+.cv-wire,.cv-raw,.cv-lead,.cv-gap{fill:none;stroke-width:1.7;vector-effect:non-scaling-stroke}
+.cv-wire{stroke:var(--layer);cursor:pointer;pointer-events:stroke}
+.cv-wire.selected{stroke-dasharray:1 2;stroke-width:2.1}
+.cv-raw{stroke:white;opacity:.8;stroke-width:1;pointer-events:none}
+.cv-lead{stroke:#ff3e3e;stroke-width:2;pointer-events:none}.cv-lead.out{stroke-dasharray:4 3}
+.cv-gap{stroke:#ff9c36;stroke-width:3.2;stroke-dasharray:1 1;stroke-linecap:round;pointer-events:none}
+.cv-start{fill:white;stroke:#222;stroke-width:.5;pointer-events:none}
+.cv-serial{fill:white;font:20px Arial;pointer-events:none}.cv-serial.picked{fill:#d400dc}
+.cv-solid{fill:url(#cv-body);stroke:none;pointer-events:none;opacity:.85}
+.cv-hit{fill:none;stroke:transparent;stroke-width:10;pointer-events:stroke;cursor:pointer}
+#cv-reason{position:absolute;left:20px;bottom:64px;max-width:calc(100% - 40px);padding:5px 8px;color:#ddd;background:#252525c9;font-size:11px;pointer-events:none}
+#cv-legend{position:absolute;right:14px;bottom:64px;color:#aaa;font-size:10px;display:flex;gap:12px;pointer-events:none}
+#cv-legend span{border-left:18px solid var(--role);padding-left:4px}
+.cv-display{position:absolute;left:45px;top:106px;z-index:40;width:230px;padding:4px;background:#fafafa;border:1px solid #aaa;box-shadow:2px 3px 8px #0004}
+.cv-display label{display:flex;align-items:center;gap:9px;padding:7px;font-size:12px;cursor:pointer}.cv-display label:hover{background:#dfeaf7}
+#context-summary,#preview-status{overflow-wrap:anywhere}.cv-binding{cursor:pointer}
+.sim-controls button:disabled{color:#929292;background:#e9e9e9;cursor:default}
+
+/* R02 error placement: retain the existing Craft dialog, no viewport error toast. */
+#cv-error-dialog{position:fixed;inset:0;background:#0003;z-index:50;display:grid;place-items:center}
+.cv-craft-dialog{position:relative;box-sizing:border-box;width:800px;height:506px;background:#f0f0f0;border:1px solid #a6b4c3;color:#123b64;font:11px Arial}
+.cv-craft-dialog header{height:31px;box-sizing:border-box;border-bottom:1px solid #b3bcc5;padding:8px 10px}.cv-craft-dialog header button{float:right;border:0;background:none}
+.cv-craft-dialog h3{position:absolute;left:10px;top:40px;margin:0;color:#111;font-size:13px}.cv-error-subtitle{position:absolute;left:10px;top:57px}
+.cv-craft-dialog fieldset{position:absolute;margin:0;box-sizing:border-box;border:1px solid #bbb;padding:18px 9px 7px}.cv-craft-dialog legend{padding:0 5px}.cv-craft-dialog small{font-size:10px;color:#777}
+.cv-error-scope{left:10px;top:110px;width:383px;height:138px}.cv-error-filter{left:405px;top:110px;width:383px;height:82px}.cv-error-range{left:10px;top:260px;width:383px;height:140px}.cv-error-settings{left:405px;top:206px;width:383px;height:164px}
+.cv-craft-dialog label{display:block;height:28px}.cv-craft-dialog select{float:right;width:130px;height:23px;color:#123b64}.cv-error-scope select{display:block;float:none;width:100%;margin-top:6px}.cv-error-scope label{height:48px}.cv-craft-dialog input:not([type=checkbox]){width:84px;float:right;height:23px;box-sizing:border-box;border:1px solid #aaa;color:#123b64;padding:3px}.cv-craft-dialog p{margin:8px 0}.cv-craft-dialog input[type=checkbox]{margin:0;vertical-align:middle}
+.cv-craft-error{position:absolute;left:10px;right:10px;top:412px;height:33px;box-sizing:border-box;background:#ffebe2;border-left:3px solid #c65b36;padding:10px 6px;color:#9b3215}
+.cv-craft-dialog footer{position:absolute;left:1px;right:1px;bottom:0;height:48px;border-top:1px solid #aaa;display:flex;align-items:center;gap:9px;padding:0 14px;box-sizing:border-box}.cv-craft-dialog footer span{margin-right:auto}.cv-craft-dialog footer button{width:65px;height:27px;background:#fafafa;border:1px solid #aaa;color:#123b64}.cv-craft-dialog footer button:first-of-type{background:#e8f0fc;border-color:#7497c5}
+
+.cv-craft-dialog fieldset label{margin:0;gap:0;font-size:11px;position:relative}.cv-craft-dialog fieldset input[type=checkbox]{width:13px;height:13px;min-width:0;padding:0;float:none}.cv-craft-dialog fieldset label>input:not([type=checkbox]){position:absolute;left:252px;top:0;float:none}.cv-craft-dialog fieldset input:disabled{opacity:.5}.cv-craft-dialog fieldset small{white-space:nowrap}

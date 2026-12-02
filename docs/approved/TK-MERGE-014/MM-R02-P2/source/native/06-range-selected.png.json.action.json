@@ -1,0 +1,105 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/manual-merge-r02-native/06-range-selected.png.json",
+  "source_sha256": "c21430c74df8b0d13ad52b7bbd54f1f85050948177b5a5e467149060fa4fde4f",
+  "caller_attests_image_viewed": true,
+  "point": [
+    725,
+    461
+  ],
+  "button": "right",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794731040.5282066,
+    "window": {
+      "hwnd": 134390,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "EmpowerTubekit",
+      "rect": [
+        6,
+        0,
+        1370,
+        726
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/manual-merge-r02-native/07-context.png",
+    "image_size": [
+      1364,
+      726
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "323d07f2c760cbd88206fa0cf36d0ac5fd742b27f56713d2a1f648096c1e07f2",
+    "variance": [
+      13102.140772626628,
+      12985.52603933795,
+      12105.689331820324
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [
+      {
+        "hwnd": 11273580,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          731,
+          461,
+          920,
+          564
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      {
+        "hwnd": 1838842,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          731,
+          461,
+          925,
+          569
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      {
+        "hwnd": 179374340,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          731,
+          396,
+          1171,
+          461
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      {
+        "hwnd": 593694,
+        "pid": 19852,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          731,
+          396,
+          1176,
+          466
+        ],
+        "visible": true,
+        "iconic": false
+      }
+    ],
+    "filename_control": null,
+    "filename_focused": false
+  }
+}

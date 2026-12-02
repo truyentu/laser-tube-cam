@@ -1,0 +1,844 @@
+{
+  "survey_id": "GP-08-BRANCHES-20261119",
+  "updated_at": "2026-11-19T03:12:04.270370+07:00",
+  "status": "SPACING_AND_SEGMENT_RECORDED_BOUNDED / SURFACE_PAIR_INTERRUPTED",
+  "full_behavior": "GP-08 PARTIAL",
+  "images": [
+    {
+      "image": "debug_output/gp08-branches-20261119/01-baseline.png",
+      "sidecar": "debug_output/gp08-branches-20261119/01-baseline.png.json",
+      "sha256": "b0129008e203acf0bacb2656d1f88b248d378e6582c4fa374f4810347d9a1a35",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/02-add.png",
+      "sidecar": "debug_output/gp08-branches-20261119/02-add.png.json",
+      "sha256": "8d50f4a539577246bd5d0632e4bb115f89617d9042e3fc56d09bf739c8150010",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/03-open.png",
+      "sidecar": "debug_output/gp08-branches-20261119/03-open.png.json",
+      "sha256": "70618f2916b9aebb3b046f553dac53e8f95fbafdc8f9fe64710ed25e7a3a0008",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/04-arc-preview.png",
+      "sidecar": "debug_output/gp08-branches-20261119/04-arc-preview.png.json",
+      "sha256": "baf517b8f913a875d5b5e1f89789dbb9d25dbca1395120f5add1b856214bfa14",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/05-arc-Z.png",
+      "sidecar": "debug_output/gp08-branches-20261119/05-arc-Z.png.json",
+      "sha256": "94ea98b88cd2e7bc0692464b2358fdef724d938c61b743da765e9c78dda493b3",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/07-import-reobserve.png",
+      "sidecar": "debug_output/gp08-branches-20261119/07-import-reobserve.png.json",
+      "sha256": "c240bdacf601aadba1ad3a3d56c5709c3269b0cf1c135a921dc86333709d31e4",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/08-view.png",
+      "sidecar": "debug_output/gp08-branches-20261119/08-view.png.json",
+      "sha256": "73336ca859a11c52a7c7646c488ff5deee83dc950b11a7976b9ebf16a3481874",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/09-flat.png",
+      "sidecar": "debug_output/gp08-branches-20261119/09-flat.png.json",
+      "sha256": "23f7c3695fdbcdbbc281a41c71f73a5a380a8c479c5d0736df0623b2a9978ec4",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/10-select.png",
+      "sidecar": "debug_output/gp08-branches-20261119/10-select.png.json",
+      "sha256": "7bed2ec2f6605a8ec64ab4cce0a7cdd57d37e0b7fe63f5a76e11c0a0f739b207",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/11-selected.png",
+      "sidecar": "debug_output/gp08-branches-20261119/11-selected.png.json",
+      "sha256": "3449d7652c80aee2b3e4851b82990b618c64f2513911f7089d22a759953e983b",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/12-fly-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/12-fly-menu.png.json",
+      "sha256": "dc528a2922a4ed5c30778bbed8875996f7312c5875b58827e1bdf4f8348f7a57",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/13-arc-form.png",
+      "sidecar": "debug_output/gp08-branches-20261119/13-arc-form.png.json",
+      "sha256": "2ee3a556af8369373c9588822d9b4b8fac7627f3d5cdb2eac491b0e3aedefd73",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/14-max39999-edit.png",
+      "sidecar": "debug_output/gp08-branches-20261119/14-max39999-edit.png.json",
+      "sha256": "b92f4cd562c586e63ddc97fe8844e4dfeee0ab8cbebd22fdf508246c01dcc394",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/15-max39999-ready.png",
+      "sidecar": "debug_output/gp08-branches-20261119/15-max39999-ready.png.json",
+      "sha256": "9cdf238ccd8ae0a532d00fa8678b984fbe4fdb034deef1330976717abd83d1db",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/16-max39999-result.png",
+      "sidecar": "debug_output/gp08-branches-20261119/16-max39999-result.png.json",
+      "sha256": "f836cfd8088c862aa9f0a9737d7d3256289df6d3a6a78145d69b83a204c8b3c0",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/17-undo39999.png",
+      "sidecar": "debug_output/gp08-branches-20261119/17-undo39999.png.json",
+      "sha256": "248defc8dcfcca798c8fe23853cefea200ae39f80eb3d6360261236e821608cb",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/18-fly-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/18-fly-menu.png.json",
+      "sha256": "7105959eaf84c30f197b1ad9dfec07e26cffe30e398ed26917cea6421299d1f1",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/19-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/19-menu.png.json",
+      "sha256": "9d006659b51103200b1f625656e187f194ece73d0da2f5333b88414f4bf18eda",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/20-form40.png",
+      "sidecar": "debug_output/gp08-branches-20261119/20-form40.png.json",
+      "sha256": "3cb8bb5617b4ad1a7dfe895abd12860cd68a384009c99dee78cb1187efb656d8",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/21-max40-edit.png",
+      "sidecar": "debug_output/gp08-branches-20261119/21-max40-edit.png.json",
+      "sha256": "45a8b11b18d649008576428133dea689ea621aa578b73edca9ce133fa600f739",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/22-max40-ready.png",
+      "sidecar": "debug_output/gp08-branches-20261119/22-max40-ready.png.json",
+      "sha256": "e7d1fca6ec965b412605af2b43b63f1fe7e4f45f628bc6d4b52c37de9d5410db",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/23-max40-result.png",
+      "sidecar": "debug_output/gp08-branches-20261119/23-max40-result.png.json",
+      "sha256": "bbce35a0695e5e1fe69747c92d723350df528d2b496e26e9650c49935fda40f0",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/24-undo40.png",
+      "sidecar": "debug_output/gp08-branches-20261119/24-undo40.png.json",
+      "sha256": "98c40264b0b6fff0fae6e8fc00e81a002b18460a8a9b2b7ee5d5ee9d5879d4ec",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/25-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/25-menu.png.json",
+      "sha256": "f12df85352d55c0c9aeed4df1e1c8ee61c515102735d0bdbdec8773af92d53d1",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/26-form40001.png",
+      "sidecar": "debug_output/gp08-branches-20261119/26-form40001.png.json",
+      "sha256": "d38c3e2fd22d99c09c86edbd73efe0158f61735c9824ba142dcb9cb400a14ab4",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/27-max40001-edit.png",
+      "sidecar": "debug_output/gp08-branches-20261119/27-max40001-edit.png.json",
+      "sha256": "e4dccc830132899aebbce782af102d35d573e7a26055d9b1a1ad6f6f95f599d1",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/28-max40001-ready.png",
+      "sidecar": "debug_output/gp08-branches-20261119/28-max40001-ready.png.json",
+      "sha256": "c93a356ced7f1b921d35234e543ec60eebcbbd1395e279e52e46ffc10c76e3f2",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/29-max40001-result.png",
+      "sidecar": "debug_output/gp08-branches-20261119/29-max40001-result.png.json",
+      "sha256": "b8b7935f48fd2aa8fe1260210a9caa36359c126ee361c1c8c8e27b053d89724a",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/30-undo40001.png",
+      "sidecar": "debug_output/gp08-branches-20261119/30-undo40001.png.json",
+      "sha256": "ddab51d28f04fd741691d062ae089c7eefb30e1c52b622f8c4d4c78277891aee",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/31-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/31-menu.png.json",
+      "sha256": "70bb0a404d9efa2077f6aa229ae105b39fbd69bdd348c5bdf2c9287ec874ae5b",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/32-segment-form.png",
+      "sidecar": "debug_output/gp08-branches-20261119/32-segment-form.png.json",
+      "sha256": "97fd7251f5bd17c106022f9abf1199348fbf65f80a4d311799ae96b7d210e4ff",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/33-max50-edit.png",
+      "sidecar": "debug_output/gp08-branches-20261119/33-max50-edit.png.json",
+      "sha256": "dacc28db40f6bf5c77119aaa10525b668438692b478de5b62373e2e080f0da06",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/34-segment-ON.png",
+      "sidecar": "debug_output/gp08-branches-20261119/34-segment-ON.png.json",
+      "sha256": "686b30722cee80aca0f5504ede7ad78659a3233e6931445527968b1a31a41a7d",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/35-segment100-edit.png",
+      "sidecar": "debug_output/gp08-branches-20261119/35-segment100-edit.png.json",
+      "sha256": "47f2a20c72aca2d62562c6d9dc35daf9811ef6ebe08970e7500a144be95b50af",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/36-segment100-ready.png",
+      "sidecar": "debug_output/gp08-branches-20261119/36-segment100-ready.png.json",
+      "sha256": "d052d6c7b586aa2348d81353aa7dabf881d2517fc4ccbb963d8e220a71cce781",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/37-segment100-result.png",
+      "sidecar": "debug_output/gp08-branches-20261119/37-segment100-result.png.json",
+      "sha256": "3d7486bce1ec1819c5133176f69559aa0ca632fd4d090417ad02cab8452748ff",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/38-undo-segment.png",
+      "sidecar": "debug_output/gp08-branches-20261119/38-undo-segment.png.json",
+      "sha256": "504131803d8719fadf8c87aa1c9f70761e729daa38137042dac1fe30f5a156ce",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/39-undo-arc-import.png",
+      "sidecar": "debug_output/gp08-branches-20261119/39-undo-arc-import.png.json",
+      "sha256": "d3a611a14fed237c1b3edacbac57afd5342ce488040447333568784e2efcf770",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/40-preimport.png",
+      "sidecar": "debug_output/gp08-branches-20261119/40-preimport.png.json",
+      "sha256": "52ffea3e8de452187c6352f0603eed9ebe1e72d8329243b727ec0c7cb62f3252",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/41-add.png",
+      "sidecar": "debug_output/gp08-branches-20261119/41-add.png.json",
+      "sha256": "bcc9b1f87440c143a59f57d70da5515d4026914068217159200ca81446ef9842",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/42-open.png",
+      "sidecar": "debug_output/gp08-branches-20261119/42-open.png.json",
+      "sha256": "afa8f8a150ac8fb36d7cdf8dbac41b5617f58aa23c52ba80a6b943fe162a7b97",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/43-two-face-preview.png",
+      "sidecar": "debug_output/gp08-branches-20261119/43-two-face-preview.png.json",
+      "sha256": "0970450749b0d3c5f9824e2960f8b15c710ccf34443eee1617efd30ab1228c70",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/44-two-face-Z.png",
+      "sidecar": "debug_output/gp08-branches-20261119/44-two-face-Z.png.json",
+      "sha256": "720b954baff0c8230d59d9dc44f0235a5af2ca1cae34d1fa179939de354df498",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/46-two-face-reobserve.png",
+      "sidecar": "debug_output/gp08-branches-20261119/46-two-face-reobserve.png.json",
+      "sha256": "569d0a3cc9457f33cffcd5b96a1ab946c7a3963f6a5e37ef3d46c0600927ea6c",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/47-select-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/47-select-menu.png.json",
+      "sha256": "c955a3eca3cf73038b26a35371e49444fab42deb72cd03c30ab81421634f4a0f",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/48-two-face-selected.png",
+      "sidecar": "debug_output/gp08-branches-20261119/48-two-face-selected.png.json",
+      "sha256": "f466023255144bbcc626da71b997cc7d056f3d21360b27bc0b21c902f7731036",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/49-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/49-menu.png.json",
+      "sha256": "de446d4f6733b192cbc62e87e5a58c94399a3f21415a4ed39ea43f90f2a9367d",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/50-surface-form.png",
+      "sidecar": "debug_output/gp08-branches-20261119/50-surface-form.png.json",
+      "sha256": "5b55ebdadd3d6c6883fab5f59ae33cf6df3972c04403801ad3ad19b0458df5c9",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/51-segment200-edit.png",
+      "sidecar": "debug_output/gp08-branches-20261119/51-segment200-edit.png.json",
+      "sha256": "f6981093985290a9be68ba527e82fdd29e95dc0aafad022a699190fef2e30fc8",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/52-resume-modal.png",
+      "sidecar": "debug_output/gp08-branches-20261119/52-resume-modal.png.json",
+      "sha256": "f6981093985290a9be68ba527e82fdd29e95dc0aafad022a699190fef2e30fc8",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/53-segment-off.png",
+      "sidecar": "debug_output/gp08-branches-20261119/53-segment-off.png.json",
+      "sha256": "ebc69874f48c192be90bb459eacf598eab3eb374755f1a2a5132dc2a9b838f6e",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/54-surface-off-result.png",
+      "sidecar": "debug_output/gp08-branches-20261119/54-surface-off-result.png.json",
+      "sha256": "f8287df7cacaddf5c629ede35fc139cc51c024d2691a16cc02f59acf856ad285",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/55-view-menu.png",
+      "sidecar": "debug_output/gp08-branches-20261119/55-view-menu.png.json",
+      "sha256": "2af54388edea8c494a75f0c04ff097c2377f56ccd15fc99472bfc6380dacb195",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/56-surface-off-flat.png",
+      "sidecar": "debug_output/gp08-branches-20261119/56-surface-off-flat.png.json",
+      "sha256": "a95ac962bd02d2192b359dccff02ece6c8a72c1d91a29c3a4430f709be3c8957",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/57-surface-off-undo.png",
+      "sidecar": "debug_output/gp08-branches-20261119/57-surface-off-undo.png.json",
+      "sha256": "0be6b3c4a108b97fc568f82ce70f7631c893634c454fabd403372af802f84fe7",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/58-undo-settled.png",
+      "sidecar": "debug_output/gp08-branches-20261119/58-undo-settled.png.json",
+      "sha256": "0be6b3c4a108b97fc568f82ce70f7631c893634c454fabd403372af802f84fe7",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/59-relaunch.png",
+      "sidecar": "debug_output/gp08-branches-20261119/59-relaunch.png.json",
+      "sha256": "16e9b42ed2afbce0f1007b1e8ac4846c8bb0c0091485186306d6012f81eb79ee",
+      "visually_opened": true
+    },
+    {
+      "image": "debug_output/gp08-branches-20261119/61-higher-integrity-empty.png",
+      "sidecar": "debug_output/gp08-branches-20261119/61-higher-integrity-empty.png.json",
+      "sha256": "92030b5502d92d7396408d7f04ad29f9574ec9055659406562825452227a8140",
+      "visually_opened": true
+    }
+  ],
+  "fallback_actions": [
+    {
+      "receipt": "debug_output/gp08-branches-20261119/01-baseline.png.json.action.json",
+      "sha256": "d1b567273b9e1ea01a1ed23f1f72e5d9b1343d96837ac089e674799234485cf9",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/01-baseline.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/02-add.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/02-add.png.json.action.json",
+      "sha256": "a71d89412450ee55d0b1e83943b6b72828ae675ab9b1f030b279fe44e8f43d15",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/02-add.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/03-open.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/03-open.png.json.action.json",
+      "sha256": "e33390220d324948495eced8e9e1accb5d105a2878f78a4e0a2e3b37ff906e85",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/03-open.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/04-arc-preview.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/04-arc-preview.png.json.action.json",
+      "sha256": "c9ff91c60f5b5630aafb4ab17ea56de5019dcb4bdebdc2b33e1930f6197c4a7f",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/04-arc-preview.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/05-arc-Z.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/05-arc-Z.png.json.action.json",
+      "sha256": "5989a00840b553db263cae430cb133e3febdb83b76153dab74ad56fd948199a9",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp08-branches-20261119/05-arc-Z.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": null
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/07-import-reobserve.png.json.action.json",
+      "sha256": "26dc324da00b148b1b1c556a4bb081f2aeb612aea7c15cd81a8cf10452a9cadb",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/07-import-reobserve.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/08-view.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/08-view.png.json.action.json",
+      "sha256": "d4d030f9517c59df3dbbd786879756906461511860db392a28f31ae6b12ec003",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/08-view.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/09-flat.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/09-flat.png.json.action.json",
+      "sha256": "81ee2c2a435515575aa2505bb9237e3f8e1e40b7793e4620fa722b65ca540d07",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/09-flat.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/10-select.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/10-select.png.json.action.json",
+      "sha256": "367231d11fa99ce5f23538290edee10a8cfcc75e52814079b800320b753176e1",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/10-select.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/11-selected.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/11-selected.png.json.action.json",
+      "sha256": "d0c328bf01186e691958161d465e90debbee7f270758ce8a3ce56aadbc40ca64",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/11-selected.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/12-fly-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/12-fly-menu.png.json.action.json",
+      "sha256": "2f92d20b270c47453668815f422ceecaeb675bf01da3f11368033848a7f3e49e",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/12-fly-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/13-arc-form.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/15-max39999-ready.png.json.action.json",
+      "sha256": "e4687f561cf1805c1669c2120a6281eb50c7896255185760e1ba60a81868a6f4",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/15-max39999-ready.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/16-max39999-result.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/16-max39999-result.png.json.action.json",
+      "sha256": "9819822b095f1dd09d4fd062dedb6fdc876c7bbdbaff827d40272c90d2066a65",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/16-max39999-result.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/17-undo39999.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/17-undo39999.png.json.action.json",
+      "sha256": "8928efc9900b7a5f726ce790526e66cb60a3da8f79f7cb883933784b07f4927e",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/17-undo39999.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/18-fly-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/18-fly-menu.png.json.action.json",
+      "sha256": "28c0b095438905a7dcc407f322d2385807b154f75319e293c78ea95b3fe3bdf8",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/18-fly-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/19-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/19-menu.png.json.action.json",
+      "sha256": "f7accb10c3e2cc65f97e6e384ede7224f7f41f39d1c5ebf8a5fafcf2c46a1c11",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/19-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/20-form40.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/22-max40-ready.png.json.action.json",
+      "sha256": "8f399563f59f63400ec7dde0314e563e5e3f6ef124a197b95d6bc8a19bb1dde0",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/22-max40-ready.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/23-max40-result.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/23-max40-result.png.json.action.json",
+      "sha256": "223d4d1201c87627cddbf438aaae5c7c126b4fc73d1963556fcf321b637d4db8",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/23-max40-result.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/24-undo40.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/24-undo40.png.json.action.json",
+      "sha256": "713247dfd30d1adf637928ce2d3298a5a7bee3bcf463c073deda627945716550",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/24-undo40.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/25-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/25-menu.png.json.action.json",
+      "sha256": "e374dcfd4cf4768b3e06ad74c8abfe8b7e09cc2aecdf48a8753983cc828cd157",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/25-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/26-form40001.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/28-max40001-ready.png.json.action.json",
+      "sha256": "09b2383bd4422c59c2926c361233bf861f58c869cc65e5cd499aa3c2d5754913",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/28-max40001-ready.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/29-max40001-result.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/29-max40001-result.png.json.action.json",
+      "sha256": "4e45502dfd0176c3ae10c36eec9690e981297d334b7db63f3a892c03d74ee511",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/29-max40001-result.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/30-undo40001.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/30-undo40001.png.json.action.json",
+      "sha256": "7c71a17fffcef3441effe53aa617a35aa0b201d8bf06cc8cbeefe45c867c05d5",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/30-undo40001.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/31-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/31-menu.png.json.action.json",
+      "sha256": "7d4e20a12393d23e7b57fded506fbbcc85932d843490c1f3198a83098db3ed25",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/31-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/32-segment-form.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/33-max50-edit.png.json.action.json",
+      "sha256": "f2b91d9858e77dc1b902ce10d14eb657421936f3751bd15bfb625c451195425b",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/33-max50-edit.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/34-segment-ON.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/36-segment100-ready.png.json.action.json",
+      "sha256": "10a575b5031197b6722132f6d1220c6fcb5ec65e3d7b4069b219d56d80a715bf",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/36-segment100-ready.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/37-segment100-result.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/37-segment100-result.png.json.action.json",
+      "sha256": "52e6cdef4d79d4ff737683e716cbad3ebbf381265acd87d77bf0460d7f6c6735",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/37-segment100-result.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/38-undo-segment.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/38-undo-segment.png.json.action.json",
+      "sha256": "bf0396b610864db3200a0a05b8ba49369ec409d35ade61e4cd37289d2bfdf8b1",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/38-undo-segment.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/39-undo-arc-import.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/40-preimport.png.json.action.json",
+      "sha256": "a5611990aea87e6e9c8b97d3e002995d99bf8a75c580cc06a2276a81b796fa33",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/40-preimport.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/41-add.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/41-add.png.json.action.json",
+      "sha256": "20f591529a2c1a774f90c90a05b40ebc0d6f604f826e3e6fd424ec27dd72ce71",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/41-add.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/42-open.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/42-open.png.json.action.json",
+      "sha256": "d5b004b1698716f7fa98de26de59e2fc0f9dd3d77f3df86d0ca277c90061097a",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/42-open.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/43-two-face-preview.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/43-two-face-preview.png.json.action.json",
+      "sha256": "6e5524f4d5a6d1fc2b77df3382db96aae9e62bd502a6d5249ffa2f37a57b0ce8",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/43-two-face-preview.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/44-two-face-Z.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/44-two-face-Z.png.json.action.json",
+      "sha256": "6edc6bdd05869e9db9d4f414ba34a20f00db9af947ce4efa54bbe673b0252d6c",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp08-branches-20261119/44-two-face-Z.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": null
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/46-two-face-reobserve.png.json.action.json",
+      "sha256": "f233dddffc9a190176db5f528c898b52d3f3959f105b574a693aff8333f996b6",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/46-two-face-reobserve.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/47-select-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/47-select-menu.png.json.action.json",
+      "sha256": "0be1b88e980a34f88fc213d25b9cc7544737d44d9f984fefd42ca7ba23e7dff6",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/47-select-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/48-two-face-selected.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/48-two-face-selected.png.json.action.json",
+      "sha256": "391a6ac01e58a5a8859ff76733e233d0c6a43894d6c6a657bd02cb69d852a5b9",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/48-two-face-selected.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/49-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/49-menu.png.json.action.json",
+      "sha256": "f6fd9b65eb5a7d55f541332ed6131fee2db0ae1c82de7e54e3b6b8039776d7d3",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/49-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/50-surface-form.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/52-resume-modal.png.json.action.json",
+      "sha256": "131b8ad7df64951a4f71fb5c0334a0975e7ab5d77c3b58586af320e11aa93e4f",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/52-resume-modal.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/53-segment-off.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/53-segment-off.png.json.action.json",
+      "sha256": "2fc43dc818ddea414877bd46df6aed3407b99594dea0e305e33b5cfcd74c952e",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/53-segment-off.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/54-surface-off-result.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/54-surface-off-result.png.json.action.json",
+      "sha256": "023f69129985798498d42e45c716fdddf862f1c38bea9d8a596341dd8296a4f4",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/54-surface-off-result.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/55-view-menu.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/55-view-menu.png.json.action.json",
+      "sha256": "5379c0630994a05f48084062c52cf9f82f4e01b31bdff1075e931dff9137ce84",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/55-view-menu.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/56-surface-off-flat.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/56-surface-off-flat.png.json.action.json",
+      "sha256": "55dd8ad9e12da9a8e81e50425c54d6fe2f8ec19433fbd49f96ef51022820f403",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "source": "debug_output/gp08-branches-20261119/56-surface-off-flat.png.json",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": "debug_output/gp08-branches-20261119/57-surface-off-undo.png"
+    },
+    {
+      "receipt": "debug_output/gp08-branches-20261119/59-relaunch.png.json.action.json",
+      "sha256": "3dd5bee454965f4d5295c61c3564a105f9661e48d17d85052323da648130135c",
+      "status": "REFUSED_OR_FAILED",
+      "source": "debug_output/gp08-branches-20261119/59-relaunch.png.json",
+      "input_status": "NOT_REPORTED",
+      "after": null
+    }
+  ],
+  "native_numeric_inputs": [
+    {
+      "action": "set_value",
+      "field": "Max interval",
+      "value": "39.999",
+      "at": "2026-11-18T19:48:44.779Z"
+    },
+    {
+      "action": "press_key",
+      "key": "Tab",
+      "at": "2026-11-18T19:49:00.442Z"
+    },
+    {
+      "action": "set_value",
+      "field": "Max interval",
+      "value": "40",
+      "at": "2026-11-18T19:50:36.118Z"
+    },
+    {
+      "action": "press_key",
+      "key": "Tab",
+      "at": "2026-11-18T19:50:48.120Z"
+    },
+    {
+      "action": "set_value",
+      "field": "Max interval",
+      "value": "40.001",
+      "at": "2026-11-18T19:52:03.466Z"
+    },
+    {
+      "action": "press_key",
+      "key": "Tab",
+      "at": "2026-11-18T19:52:15.755Z"
+    },
+    {
+      "action": "set_value",
+      "field": "Max interval",
+      "value": "50",
+      "at": "2026-11-18T19:53:39.505Z"
+    },
+    {
+      "action": "set_value",
+      "field": "Segment length",
+      "value": "100",
+      "at": "2026-11-18T19:54:10.608Z"
+    },
+    {
+      "action": "press_key",
+      "key": "Tab",
+      "at": "2026-11-18T19:54:23.733Z"
+    },
+    {
+      "action": "set_value",
+      "field": "Segment length restore",
+      "value": "200",
+      "at": "2026-11-18T19:59:37.332Z"
+    }
+  ],
+  "native_window_activations": 1,
+  "fixtures": [
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp08-arc-array-r0-20261119.step",
+      "sha256": "5e921f889526867dff40afb9d89164c99f1b644a7ad0a2d012af3b057f02898b",
+      "native_qualified": true
+    },
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp08-arc-two-faces-r0-20261119.step",
+      "sha256": "d5702a1960179183333eba2d3aaa683c9cf4fa4d3e689c6525366e764a6e590a",
+      "native_qualified": true
+    },
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3",
+      "native_qualified": false
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "MAX39.999",
+      "ready": 15,
+      "result": 16,
+      "undo": 17,
+      "groups": 1
+    },
+    {
+      "id": "MAX40",
+      "ready": 22,
+      "result": 23,
+      "undo": 24,
+      "groups": 1
+    },
+    {
+      "id": "MAX40.001",
+      "ready": 28,
+      "result": 29,
+      "undo": 30,
+      "groups": 1
+    },
+    {
+      "id": "SEGMENT100",
+      "ready": 36,
+      "result": 37,
+      "undo": 38,
+      "groups": 2,
+      "hole_counts": [
+        6,
+        2
+      ]
+    },
+    {
+      "id": "SURFACE_OFF",
+      "ready": 53,
+      "result": 54,
+      "undo": 57,
+      "groups": 2,
+      "undo_visual": "UNVERIFIED; connectors retained in57/58, then crash"
+    },
+    {
+      "id": "SURFACE_ON",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SQUARE",
+      "status": "FIXTURE_PREPARED_NATIVE_NOT_RUN"
+    }
+  ],
+  "crash": {
+    "pid": 22932,
+    "event": "debug_output/gp08-branches-20261119/CRASH-EVENTS.json",
+    "exception": "System.AccessViolationException / AnyCAD Viewer finalizer",
+    "old_unsaved_session": "LOST; original R0/R5 not restored; scratch not cleaned by Undo"
+  },
+  "final": {
+    "image": "debug_output/gp08-branches-20261119/61-higher-integrity-empty.png",
+    "sha256": "92030b5502d92d7396408d7f04ad29f9574ec9055659406562825452227a8140",
+    "pid": 25416,
+    "hwnd": 17040800,
+    "state": "Empty workspace; higher integrity; input blocked",
+    "input_after_final": false
+  },
+  "next": "User close empty PID25416; normal-integrity relaunch; fresh two-face OFF/ON, then Square; no old Undo",
+  "no_production_helper_sdk_or_approval_change": true
+}

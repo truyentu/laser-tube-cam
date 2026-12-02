@@ -2,6 +2,7 @@ add_library(import STATIC
     StepImportStage.cpp
     DxfImportStage.cpp
     ContourBuilder.cpp
+    SourceEntityCurves.cpp
 )
 
 target_include_directories(import PUBLIC

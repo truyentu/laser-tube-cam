@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=workspace",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-add",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-import",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "Choose",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#choose-step",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#import-holes",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-note",
+      "text": "1 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-add",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-import",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#choose-step",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-note",
+      "text": "2 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#parts-list",
+      "text": "D50",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "Part p1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#dialog-content",
+      "text": "non-empty",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#result-1",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "STALE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\7fb5872a-77f6-469a-a327-aae1b002a531",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120745960Z\\import-append-isolation.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

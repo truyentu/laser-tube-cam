@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=workspace",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#contour-4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-add",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-standard",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#profile-circle",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#outside-diameter",
+      "value": "0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "positive",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#outside-diameter",
+      "value": "70",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#tube-wall",
+      "value": "50",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "smaller than radius",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#parts-list",
+      "text": "Circle D100",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "5798",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contour-4",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "2 placements",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-add",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-standard",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#profile-circle",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#outside-diameter",
+      "value": "100",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "0 unplaced / 3 requested",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\ec83d957-2940-4a14-92ba-023d5e57240c",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120308492Z\\wizard-cancel-isolation.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

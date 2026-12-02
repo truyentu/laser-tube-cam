@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-11-11T03:29:42.531Z",
+  "status": "PASS",
+  "scope": "Current source/capture hashes, retained successful build/test evidence, options and local links. Not a rerun of build/tests or visual/solver/hardware acceptance.",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "cf02d3c54cad8e9e63c1b31234172f59524655235c14e972a16dfc188044e233"
+  },
+  "source_files": 29,
+  "selected_state_captures": 12,
+  "normal_empty_shell_checks": 22,
+  "local_links_checked": 108,
+  "retained_evidence": [
+    {
+      "path": "debug_output/qt-workspace-r02/LAYERS-BUILD-r08.log",
+      "sha256": "6e236a47ed0edc1152354890cbf035b44f01efba225476dbb0497ffe778597c3"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/LAYERS-CTEST-r05.log",
+      "sha256": "856261d36256831dd5d2a4209a3651f015db81b630755885989687b865820d65"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/LAYERS-APPROVAL-INTEGRITY-r03.log",
+      "sha256": "ef4b8e652652829a3bcebeba399ca02868c4445408532d4e76cd756de80e9d35"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/layers-r08-empty/SHELL-CHECKS.json",
+      "sha256": "0eaf4c7a2554601c9ce9c53c48a979a8e93ca72ebac3d427c8304bb5d245cf7d"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/LAYERS-NORMAL-LAUNCH-r01.json",
+      "sha256": "9733fa108ff847c35ee6215ecdaba03076b3484d32e8bff298a9de5a34da4459"
+    }
+  ],
+  "visual_assessment": {
+    "findings": "docs/reviews/qt-layers-v1-r01/FINDINGS.md",
+    "scoped_layout": "PASS",
+    "full_state": "CONTEXT_MISMATCH",
+    "note": "Image inspection is recorded in FINDINGS; this script checks evidence bytes only."
+  },
+  "verifier_sha256": "6dcd9591aec2cdc8ebadaeff6181b6fd954b58afd87be9ef59c20bca1911b72e",
+  "errors": []
+}

@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B06/R02/prototype.html?state=nested",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#result-check-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-export",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#export-scope",
+      "value": "selected",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Scope: selected",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Results: 1",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Used span: 100 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Remnant: 5900 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "2 placements / stock",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#dirty-label",
+      "text": "Unsaved changes",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-export",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Scope: current",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "2 placements × 1 repeats",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Used span: 202 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Order: 1→2→3→4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-export",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#export-scope",
+      "value": "all",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Results: 2",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "1 placements × 1 repeats",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "2 placements × 1 repeats",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Stock: 6000 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "No file written",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "0 unplaced / 3 requested",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\5e78b1bc-0f7b-4df1-adf1-abc9ba3686c1",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b06-r02-qa-20261110T070645368Z\\scope-read-only.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

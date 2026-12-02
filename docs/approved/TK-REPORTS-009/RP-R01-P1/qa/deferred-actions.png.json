@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/reports-v1/R01/prototype.html?fixture=native&report=simple",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#rp-import-template",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "Custom template import",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-export-template",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "Template file export",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-save-as",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "Custom template editing",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-excel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "creates no workbook",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-pdf",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "creates no PDF file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-print",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "No print job",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-quotation",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#rp-notice-reason",
+      "text": "No prices were changed",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-notice-close",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#rp-close",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#status",
+      "text": "workspace unchanged",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#rp-window",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\bfc3cedf-04c3-43af-bcad-37ad5d7bc33a",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\reports-v1-20261113\\qa-a03\\deferred-actions.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

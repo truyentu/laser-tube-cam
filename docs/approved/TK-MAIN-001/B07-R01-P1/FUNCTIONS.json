@@ -1,0 +1,112 @@
+{
+  "functions": [
+    {
+      "id": "TK-F01",
+      "title": "Open Add menu / Standard Part",
+      "trigger": "Plus → Add standard part; empty library entry",
+      "input": "Entry choice",
+      "condition": "CAM workspace",
+      "result": "Open chooser; preserve current part/selection",
+      "cancel": "Menu close / chooser Cancel preserves context",
+      "data_effect": "No part created until final Next",
+      "evidence": "OBSERVED menus/wizard Cancel with existing results. Target Circle-only integration and staged defaults proposed.",
+      "source": "14-add-menu.png;15-chooser.png;19-wizard-cancel.png"
+    },
+    {
+      "id": "TK-F05",
+      "title": "Library checkbox and current part",
+      "trigger": "Checkbox / single-click part button / result button",
+      "input": "Current fixture / library boolean",
+      "condition": "Part loaded",
+      "result": "Library check changes Nest scope; part button activates part, result button activates stock. Checks/contour selection stay separate.",
+      "cancel": "Context change clears contour selection/progress; committed parts/results unchanged.",
+      "data_effect": "Preview context only",
+      "evidence": "OBSERVED source single-click card only selected; double-left08 activated part. Target single-click activation PROPOSED adaptation.",
+      "source": "03-part-context.png;08-part-activated.png;25-final-result-context.png"
+    },
+    {
+      "id": "TK-F06",
+      "title": "Select / clear contour",
+      "trigger": "Click end-contour hit area; background; Select menu",
+      "input": "Current-context local contour IDs with stable source/placement mapping",
+      "condition": "Current part exists",
+      "result": "Toggle selected set; Select all/Reverse/Deselect and background clear do not change demand or checkbox scope.",
+      "cancel": "Click-again toggle/all/clear and larger hit areas are PROPOSED",
+      "data_effect": "Selection only; library checkbox/quantity retained",
+      "evidence": "OBSERVED all/background clear; target toggle/Reverse semantics proposed.",
+      "source": "09-select-menu.png;10-select-all-part.png;11-background-clear.png"
+    },
+    {
+      "id": "TK-F07",
+      "title": "Requested part quantity",
+      "trigger": "Change Requested field",
+      "input": "Integer0..9999 pieces, proposed bounds from approved B04",
+      "condition": "Part exists",
+      "result": "Update part demand; existing results become stale, with no automatic rebuild.",
+      "cancel": "Reject invalid quantity, restore previous value",
+      "data_effect": "Demand differs from placements/stock repeats. Locked over-demand guard is new W02 scope.",
+      "evidence": "Source demand3 retained; numeric limits OPEN. Pending B01F07 revised from1..9999 to latest B04N01 convention.",
+      "source": "25-final-result-context.png context only;B04N01"
+    },
+    {
+      "id": "TK-F08",
+      "title": "Display overlays",
+      "trigger": "Display menu toggles",
+      "input": "Sequence numbers, starting points, axes",
+      "condition": "Workspace",
+      "result": "Toggle illustrated overlays",
+      "cancel": "Toggle again restores; part data retained",
+      "data_effect": "View preferences in this page only",
+      "evidence": "OBSERVED Serial off/on; path/axes menu labels observed. Other target overlays proposed.",
+      "source": "04-display-menu.png;05-serial-hidden.png;07-serial-restored.png"
+    },
+    {
+      "id": "TK-F09",
+      "title": "Preview view preset",
+      "trigger": "View → Isometric / Front / Fit",
+      "input": "Front/Rear/Left/Right/Top/Bottom/Full schematic preset",
+      "condition": "Part exists",
+      "result": "Change/reset fixed SVG presentation",
+      "cancel": "No geometry, quantity or selection mutation",
+      "data_effect": "View only, not CAD camera",
+      "evidence": "OBSERVED native menu/Cancel only; SVG transforms proposed, no CAD camera.",
+      "source": "12-view-menu.png;13-view-cancel.png"
+    },
+    {
+      "id": "TK-F10",
+      "title": "Active preview layer",
+      "trigger": "Click palette",
+      "input": "Layer 1–10",
+      "condition": "Workspace",
+      "result": "Change active layer status",
+      "cancel": "Choose another palette entry",
+      "data_effect": "Does not assign process or reassign contours",
+      "evidence": "PROPOSED view-layer indicator only; native process assignment not exercised.",
+      "source": "25-final-result-context.png context only"
+    },
+    {
+      "id": "TK-F11",
+      "title": "New review document with dirty boundary",
+      "trigger": "File → New preview",
+      "input": "Confirm / Cancel",
+      "condition": "Confirmation if local fixture exists",
+      "result": "Use Save snapshot / Discard / Cancel per approved B06. Explicit New after decision clears local document.",
+      "cancel": "Cancel dirty/save clears pending destination and preserves document.",
+      "data_effect": "In-page memory only, no files deleted",
+      "evidence": "Target dirty flow already accepted in B06; pending Main binding proposed. No native project New claim.",
+      "source": "25-final-result-context.png context only;B06E01"
+    },
+    {
+      "id": "TK-F12",
+      "title": "Deferred scope notice",
+      "trigger": "Click deferred entry or enabled ribbon tool",
+      "input": "Tool label",
+      "condition": "Review workspace",
+      "result": "Explain scope; preserve current context",
+      "cancel": "OK returns to context or chooser",
+      "data_effect": "No CAD/process/nesting/file effects",
+      "evidence": "Visible source entries; target deferred notice preserves document, proposed.",
+      "source": "14-add-menu.png context only"
+    }
+  ]
+}

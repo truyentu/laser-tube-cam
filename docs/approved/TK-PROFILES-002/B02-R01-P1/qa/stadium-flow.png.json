@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B02/R01/prototype.html?state=stadium-section",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-back",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-2",
+      "value": "20",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "60",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-2",
+      "value": "30",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Stadium 80 × 60",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\3994698b-7fab-4377-9906-f4b302d83d69",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02-qa-20261108T232006013Z\\stadium-flow.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

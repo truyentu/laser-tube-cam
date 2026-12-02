@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-15",
+  "status": "UNVERIFIED",
+  "runtime": "@oai/sky through node_repl",
+  "inventory": "list_windows succeeded; exact R46 and TubeKit identities returned",
+  "attempts": [
+    "Fresh R46 get_window_state: FrameArrived timed out",
+    "Fresh inventory and rebind, one retry: window capture timed out",
+    "One kernel reset/reinitialize, fresh inventory and rebind: FrameArrived timed out"
+  ],
+  "input": "No input sent to retained R46 or TubeKit",
+  "fallback": "Existing user-authorized exact R47 Pillow/GDI helper; fresh identity/image and one-action guards retained",
+  "securityChanges": false,
+  "nativeCaptureRepaired": false
+}

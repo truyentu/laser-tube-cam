@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794681840.2102787,
+  "window": {
+    "hwnd": 134390,
+    "pid": 19852,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      6,
+      0,
+      1370,
+      726
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/view-inspire-20261115/12-measure-first.png",
+  "image_size": [
+    1364,
+    726
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "8c6613396aa3783146e90c71fa07b9afbe389db492df858ed339df40f262c559",
+  "variance": [
+    13358.593312762752,
+    13227.727191832473,
+    13570.93356879601
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 179374340,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        620,
+        164,
+        800,
+        255
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 26673646,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        620,
+        164,
+        805,
+        260
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null,
+  "filename_focused": false
+}

@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-CRAFT-003",
+  "title": "B03 Craft · Starting Point / Lead / Compensation / Microjoint",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "TK-C01",
+      "title": "Contour selection and current-part scope",
+      "trigger": "Click contour; Select all / Clear selection",
+      "input": "Contour IDs, current part",
+      "condition": "Loaded fixture",
+      "result": "Toggle selected set without changing demand, parts or Results",
+      "cancel": "Background clears selection; no craft removal",
+      "data_effect": "Selection only; library selection vs contour selection distinct",
+      "evidence": "OBSERVED click contour1 dotted/purple; target toggle/all/clear and button hit area PROPOSED",
+      "source": "17-selected.png; R02 selection context"
+    },
+    {
+      "id": "TK-C02",
+      "title": "Place starting point",
+      "trigger": "Starting point → Place on contour; click contour",
+      "input": "Contour ID / eventual geometric point",
+      "condition": "Placement mode active",
+      "result": "Fixed illustrative start marker; subsequent clicks continue mode",
+      "cancel": "Exit / Escape / right-click ends mode, prior placed edits retained",
+      "data_effect": "Local per-contour start metadata",
+      "evidence": "MANUAL direct positioning/exits; source live manual mode NOT executed. HTML click maps to fixed schematic point, not actual coordinate picking; persistence on exit PROPOSED",
+      "source": "PDF34"
+    },
+    {
+      "id": "TK-C03",
+      "title": "Batch starting points",
+      "trigger": "Starting point → Batch; Apply",
+      "input": "Selected/all current part, accuracy mm, cutoff angle degrees, near/far/long-side/max-Z priority, avoidance flags",
+      "condition": "Matching graphics; proposed finite positive accuracy and angle0..360; enabled priority",
+      "result": "Commit metadata to matching contours; fixed near/far marker illustration",
+      "cancel": "Invalid/no selection/no match stays open, no commit; Cancel discards staged",
+      "data_effect": "Per-contour start intent only; no geometric solver",
+      "evidence": "OBSERVED dialog fields/Cancel; MANUAL near/far Y=0. Shared cutoff/hole priority list, target selected validation, Apply results, last-applied retention PROPOSED",
+      "source": "03-start-batch.png; PDF34"
+    },
+    {
+      "id": "TK-C04",
+      "title": "Lead-in and lead-out",
+      "trigger": "Lead; set type/angle/length/radius; Apply",
+      "input": "Independent None/Straight/Straight+Arc; mm/degrees",
+      "condition": "Active fields finite; length≥0, radius>0 for arc, angle0..360 proposed",
+      "result": "Commit lead metadata; fixed solid/dashed red illustrative lead markers",
+      "cancel": "Invalid keeps staged dialog, no change; Cancel preserves prior commit",
+      "data_effect": "Per-contour lead settings; zero length omits that illustrated lead",
+      "evidence": "OBSERVED Line/Line+arc/N/A,90°/3mm,conditional radius3mm,Cancel and later Confirm/log Set lead. Exact OEM trajectory OPEN; target validation and schematic effects PROPOSED",
+      "source": "05-lead.png / 06-lead-types.png / 07-lead-arc.png / 18-lead-selected.png / 19-lead-applied.png; PDF35/36"
+    },
+    {
+      "id": "TK-C05",
+      "title": "Lead position and application filters",
+      "trigger": "Toggle optional cutoff/hole position, choose scope/types",
+      "input": "Cutoff clockwise-from-Z angle; hole near/far/long-side/vertex; selected/all, cutoff/hole",
+      "condition": "Loaded current part, matching contour type",
+      "result": "Stage and commit intent only to matching contours",
+      "cancel": "No matching type or selected empty: explanatory proposed error, no commit",
+      "data_effect": "No hole/position solver; other current-part contours untouched",
+      "evidence": "OBSERVED control layout; MANUAL angle orientation and scope. Target current-part boundary, errors, preview behavior PROPOSED; outside-sheet/check-lead deferred",
+      "source": "05-lead.png; PDF36/37"
+    },
+    {
+      "id": "TK-C06",
+      "title": "Kerf compensation",
+      "trigger": "Compensation → distance/style/scope → Apply",
+      "input": "mm nonnegative finite; Automatic/Inward/Outward; cutoff/hole filters",
+      "condition": "Matching selected/all current-part contours",
+      "result": "Record inward for hole / outward for cutoff on Automatic; fixed white-original/green-offset illustration",
+      "cancel": "Invalid/no selection/no match commits nothing; Cancel preserves original",
+      "data_effect": "Per-contour offset intent only; no real offset/overlap calculation",
+      "evidence": "OBSERVED value0mm,Auto/Shrink/Expand,scope,extended/corner options and Cancel. MANUAL semantics; no source Apply. Extended/max/min/corner deferred. Half-kerf guidance is not target default",
+      "source": "09-comp.png; PDF37/38"
+    },
+    {
+      "id": "TK-C07",
+      "title": "Place microjoint",
+      "trigger": "Microjoints → Place on contour; click contour",
+      "input": "Contour ID; review-only width1mm",
+      "condition": "Placement mode active",
+      "result": "Store one illustrative joint per click; inspector counts clicks",
+      "cancel": "Exit / Escape / right-click stops mode; placed edits retained",
+      "data_effect": "Local microjoint metadata; single marker illustrates presence, not count/position",
+      "evidence": "MANUAL tool/exits; source manual mode not executed. Click mapping, width, counting and retaining edits on exit PROPOSED",
+      "source": "PDF40"
+    },
+    {
+      "id": "TK-C08",
+      "title": "Batch microjoint count or interval",
+      "trigger": "Microjoints → Batch; method, parameters; Apply",
+      "input": "Count positive integer or interval>0mm; uncut width>0mm; move-start flag",
+      "condition": "Matching contours; target finite checks",
+      "result": "Commit intent to matching contours; one orange presence marker, fixed start illustration",
+      "cancel": "Invalid stays open and commits nothing; Cancel discards staging",
+      "data_effect": "No interval-count/distribution/topology calculation",
+      "evidence": "OBSERVED count5,width1,interval10,auto-modify flag and Cancel. No source Apply; target envelope checks/effects PROPOSED",
+      "source": "13-micro-count.png / 15-micro-interval.png; PDF40/41"
+    },
+    {
+      "id": "TK-C09",
+      "title": "Microjoint type and path-length filters",
+      "trigger": "Set selected/all, cutoff/pseudo/hole, range min/max",
+      "input": "Contour trajectory length mm; below/above/between/any",
+      "condition": "Ordered nonnegative range when enabled; matching type/scope",
+      "result": "Apply only matching local contour records; optional review-only hole exercises filtering",
+      "cancel": "No match remains in dialog, no commit; Cancel leaves all records",
+      "data_effect": "Fixture lengths157.08/125.66mm; between includes endpoints as target proposal",
+      "evidence": "OBSERVED fields; MANUAL path length definition. Fixture numbers/range inclusivity PROPOSED; pseudo-cutoff absent; source hole effect OPEN",
+      "source": "13-micro-count.png / 15-micro-interval.png; PDF42"
+    },
+    {
+      "id": "TK-C10",
+      "title": "Apply / Cancel / tool exit boundaries",
+      "trigger": "Apply; Cancel; close; Escape; explicit Exit; right-click viewport",
+      "input": "Staged vs committed data; current selection",
+      "condition": "Form dialog or placement mode",
+      "result": "Apply explicitly commits scope; successful dialog closes; placement remains until exit",
+      "cancel": "Cancel/close/Escape discards current form only; placement exit keeps placed edits",
+      "data_effect": "Page-local state only; no disk, Nest or machine commands",
+      "evidence": "Source Cancel observed across all four dialogs, Lead Confirm. Target Escape/close equivalence, last-applied settings and placement exit retention PROPOSED. Button Cancel/Exit tested; physical Escape/right-click not exercised by DOM harness",
+      "source": "03/04,07/08,09/10,15/16,18/19; manual34/40"
+    }
+  ],
+  "data": [
+    {
+      "key": "selectedContourIds",
+      "origin": "User selection",
+      "unit": "Contour IDs",
+      "ownership": "Current part view; demand unchanged"
+    },
+    {
+      "key": "stagedCraft",
+      "origin": "Form input",
+      "unit": "mm/degrees/enums/flags",
+      "ownership": "Uncommitted until Apply; Cancel discards"
+    },
+    {
+      "key": "contours[].start/lead/comp/micro",
+      "origin": "Explicit Apply / placement clicks",
+      "unit": "Metadata only",
+      "ownership": "Page-local, no persistence; geometry is fixed illustration"
+    },
+    {
+      "key": "contour.pathLength",
+      "origin": "Review fixtures",
+      "unit": "mm along trajectory",
+      "ownership": "Filter demonstration only, not measured model geometry"
+    },
+    {
+      "key": "parts / demand / Results",
+      "origin": "B02 context",
+      "unit": "parts/mm",
+      "ownership": "Unchanged by Craft; Results not nested"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Selected/current part → Craft ribbon",
+      "to": "Direct placement menu or staged dialog",
+      "status": "B03 pending"
+    },
+    {
+      "from": "Apply matching scope",
+      "to": "Main with metadata/illustrative marks",
+      "status": "Local review only"
+    },
+    {
+      "from": "Cancel/close/Escape",
+      "to": "Main context, prior committed craft",
+      "status": "Target adaptation; physical key/right-click untested"
+    },
+    {
+      "from": "Craft → Nest → Sort/Simulation → Files/Export",
+      "to": "Following B04–B06",
+      "status": "Separate review, no automatic pipeline"
+    }
+  ],
+  "open_items": [
+    "Manual/build match UNKNOWN; source numeric editing/ranges/validation not observed.",
+    "Source direct placement and batch Starting Point/Compensation/Microjoint Apply results remain OPEN.",
+    "Target form ranges, error wording, staged retention, shared priority UI, fixture filters and illustrative marks are PROPOSED.",
+    "Extended/corner compensation, Reverse/Overcut/Clear, outside-sheet/interference checks and advanced Craft DEFERRED.",
+    "Fixed geometry/no CAD solver; interval count, offset/lead/joint trajectories and actual click coordinates not calculated.",
+    "Physical Escape/right-click and full keyboard navigation not exercised by existing DOM capture harness; Cancel/Exit button flows tested.",
+    "No target implementation, persistence, Nest, Sort, export or hardware acceptance. .ltcp and CAM/Machine separation remain decisions."
+  ],
+  "variants": [
+    {
+      "id": "selected",
+      "page": "Craft",
+      "state": "selected",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/17-selected.png",
+        "page": "source/17-selected.png",
+        "label": "OBSERVED · contour1 selection",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=selected",
+        "image": "screens-v3/selected.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Simplified part library plus target craft inspector; source native size differs."
+    },
+    {
+      "id": "start-menu",
+      "page": "Craft",
+      "state": "start-menu",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/02-start-menu.png",
+        "page": "source/02-start-menu.png",
+        "label": "OBSERVED · Starting point dropdown",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=start-menu",
+        "image": "screens-v3/start-menu.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Target groups direct/batch entries in a centered menu rather than a native split button."
+    },
+    {
+      "id": "start-batch",
+      "page": "Craft",
+      "state": "start-batch",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/03-start-batch.png",
+        "page": "source/03-start-batch.png",
+        "label": "OBSERVED · Batch set starting point",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=start-batch",
+        "image": "screens-v3/start-batch.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Normalize English and consolidate shared priority metadata; no OEM Apply result."
+    },
+    {
+      "id": "start-tool",
+      "page": "Craft",
+      "state": "start-tool",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "manual/TK-MANUAL-pdf-034.png",
+        "page": "manual/TK-MANUAL-pdf-034.png",
+        "label": "MANUAL · direct start placement",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=start-tool",
+        "image": "screens-v3/start-tool.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Current-build placement mode not exercised; target banner/Exit and fixed point are proposed."
+    },
+    {
+      "id": "start-applied",
+      "page": "Craft",
+      "state": "start-applied",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "manual/TK-MANUAL-pdf-034.png",
+        "page": "manual/TK-MANUAL-pdf-034.png",
+        "label": "MANUAL CONTEXT · near/far example",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=start-applied",
+        "image": "screens-v3/start-applied.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Target selected contour1 Far-end schematic result; source exact batch result missing."
+    },
+    {
+      "id": "lead-line",
+      "page": "Lead",
+      "state": "lead-line",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/05-lead.png",
+        "page": "source/05-lead.png",
+        "label": "OBSERVED · Lead Line",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=lead-line",
+        "image": "screens-v3/lead-line.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Group lead-in/out adjacently; direct HTML numbers, normalized English."
+    },
+    {
+      "id": "lead-arc",
+      "page": "Lead",
+      "state": "lead-arc",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/07-lead-arc.png",
+        "page": "source/07-lead-arc.png",
+        "label": "OBSERVED · Lead Line+arc",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=lead-arc",
+        "image": "screens-v3/lead-arc.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Arc radius conditional; target labels Straight+Arc."
+    },
+    {
+      "id": "lead-applied",
+      "page": "Lead",
+      "state": "lead-applied",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/19-lead-applied.png",
+        "page": "source/19-lead-applied.png",
+        "label": "OBSERVED · after Lead Confirm",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=lead-applied",
+        "image": "screens-v3/lead-applied.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "App Set lead log and small start marks; target red overlays exaggerated for review, not exact OEM geometry."
+    },
+    {
+      "id": "comp",
+      "page": "Compensation",
+      "state": "comp",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/09-comp.png",
+        "page": "source/09-comp.png",
+        "label": "OBSERVED · Compensation",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=comp",
+        "image": "screens-v3/comp.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Basic styles only; extended/corner options explicitly deferred."
+    },
+    {
+      "id": "comp-applied",
+      "page": "Compensation",
+      "state": "comp-applied",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "manual/TK-MANUAL-pdf-038.png",
+        "page": "manual/TK-MANUAL-pdf-038.png",
+        "label": "MANUAL CONTEXT · compensated example",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=comp-applied",
+        "image": "screens-v3/comp-applied.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "0.1mm is target fixture value; native Apply not tested; drawn gap has no physical scale."
+    },
+    {
+      "id": "micro-count",
+      "page": "Microjoint",
+      "state": "micro-count",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/13-micro-count.png",
+        "page": "source/13-micro-count.png",
+        "label": "OBSERVED · batch Microjoint by count",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=micro-count",
+        "image": "screens-v3/micro-count.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "English form; scope/filter split adapted."
+    },
+    {
+      "id": "micro-interval",
+      "page": "Microjoint",
+      "state": "micro-interval",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/15-micro-interval.png",
+        "page": "source/15-micro-interval.png",
+        "label": "OBSERVED · batch Microjoint by interval",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=micro-interval",
+        "image": "screens-v3/micro-interval.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Conditional count/interval input."
+    },
+    {
+      "id": "micro-tool",
+      "page": "Microjoint",
+      "state": "micro-tool",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "manual/TK-MANUAL-pdf-040.png",
+        "page": "manual/TK-MANUAL-pdf-040.png",
+        "label": "MANUAL · direct Microjoint mode",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=micro-tool",
+        "image": "screens-v3/micro-tool.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Actual mode not executed; target fixed click marker and explicit Exit proposed."
+    },
+    {
+      "id": "micro-applied",
+      "page": "Microjoint",
+      "state": "micro-applied",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "manual/TK-MANUAL-pdf-040.png",
+        "page": "manual/TK-MANUAL-pdf-040.png",
+        "label": "MANUAL CONTEXT · microjoint example",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=micro-applied",
+        "image": "screens-v3/micro-applied.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Target single orange presence mark; no source Apply result or computed distribution."
+    },
+    {
+      "id": "no-selection",
+      "page": "Craft",
+      "state": "no-selection",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/03-start-batch.png",
+        "page": "source/03-start-batch.png",
+        "label": "CONTEXT ONLY · normal native starting-point dialog",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=no-selection",
+        "image": "screens-v3/no-selection.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Proposed empty-selection error; OEM error not observed."
+    },
+    {
+      "id": "invalid-lead",
+      "page": "Craft",
+      "state": "invalid-lead",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/05-lead.png",
+        "page": "source/05-lead.png",
+        "label": "CONTEXT ONLY · normal native Lead",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=invalid-lead",
+        "image": "screens-v3/invalid-lead.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Proposed finite numeric/range error; OEM validation not observed."
+    },
+    {
+      "id": "invalid-micro",
+      "page": "Craft",
+      "state": "invalid-micro",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/13-micro-count.png",
+        "page": "source/13-micro-count.png",
+        "label": "CONTEXT ONLY · normal native Microjoint",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=invalid-micro",
+        "image": "screens-v3/invalid-micro.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Proposed integer/range validation; OEM error not observed."
+    },
+    {
+      "id": "filter-empty",
+      "page": "Craft",
+      "state": "filter-empty",
+      "language": "en-US",
+      "profile": "Circle D50/t2/L200 · CAM",
+      "source": {
+        "image": "source/13-micro-count.png",
+        "page": "source/13-micro-count.png",
+        "label": "CONTEXT ONLY · normal native Microjoint",
+        "note": "Actual image opened; distinguish OBSERVED, MANUAL and CONTEXT ONLY. See SOURCE-STUDY."
+      },
+      "draft": {
+        "html": "prototype.html?state=filter-empty",
+        "image": "screens-v3/filter-empty.png"
+      },
+      "function_ids": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "note": "Proposed no-match error with review-only hole fixture; no STEP hole claimed."
+    }
+  ]
+}

@@ -1,4 +1,46 @@
 #include <gtest/gtest.h>
+#include "g4_craft_fixtures.h"
+#include <core/cam_surface.h>
+
+TEST(CompensationWave2A, ShiftAndRoundAreAppliedBeforeOtherCraft) {
+    using namespace ltc::g4crafttest;
+    auto f=square();intent(f).move=ltc::MoveIntent{3,6};
+    intent(f).compensation=ltc::CompensationIntent{2,ltc::CompensationSide::Outward};
+    intent(f).compensation->corner=ltc::CompensationCorner::Round;
+    const auto r=ltc::applyCamCraft(f.part,f.raw);ASSERT_TRUE(r.isOk());
+    EXPECT_NEAR(start(r.value()).xMm,23,1e-9);
+    int arcs=0;for(const auto &s:r.value().paths[0].segments)if(std::holds_alternative<ltc::ChartArc>(s.curve))++arcs;
+    EXPECT_EQ(arcs,4);
+}
+
+TEST(CompensationWave2A, ObliqueWallEnvelopeUsesInnerProjectionAtZeroKerf) {
+    using namespace ltc;using namespace ltc::g4crafttest;
+    auto p=roundProfile();p.kind=CamProfileKind::Rectangle;p.widthMm=p.heightMm=80;p.wallMm=6;
+    for(int samples:{128,255,512}) {
+    std::vector<Vec2> polygon;
+    for(int i=0;i<samples;++i) {
+        const double a=i*2*std::numbers::pi/samples;
+        polygon.push_back({100+10*std::sqrt(2.)*std::cos(a),40+10*std::sin(a)});
+    }
+    std::vector<SourceCurveGeometry> curves;
+    for(std::size_t i=0;i<polygon.size();++i)curves.push_back(SourceLine2D{polygon[i],polygon[(i+1)%polygon.size()]});
+    auto f=fixture(curves,ContourKind::Hole,p);
+    for(auto v:polygon)f.raw.paths[0].innerWallProjection.push_back({v.x-6,v.y});
+    CompensationIntent c;c.allowExtended=true;
+    for(auto mode:{ExtendedCompensationMode::MaxCutting,ExtendedCompensationMode::MinCutting}) for(double kerf:{0.,.5}) {
+        SCOPED_TRACE("samples="+std::to_string(samples)+" kerf="+std::to_string(kerf)+" mode="+std::to_string(static_cast<int>(mode)));
+        c.distance=kerf;
+        c.extendedMode=mode;intent(f).compensation=c;
+        const auto r=applyCamCraft(f.part,f.raw);ASSERT_TRUE(r.isOk())<<r.error().message;
+        double lo=1e9,hi=-1e9;
+        for(const auto &s:r.value().paths[0].segments)for(auto n:{first(s.curve),last(s.curve)}) {
+            lo=std::min(lo,n.chart.xMm);hi=std::max(hi,n.chart.xMm);
+            EXPECT_LT(std::abs(n.normalLocal.x),1e-9);EXPECT_NEAR(n.normalLocal.length(),1,1e-6);
+        }
+        if(kerf==0)EXPECT_NEAR(hi-lo,20*std::sqrt(2.)+(mode==ExtendedCompensationMode::MaxCutting?6:-6),.05);
+    }
+    }
+}
 #include <compensation/CompensationStage.h>
 #include <geometry/api/GeometryFactory.h>
 #include <core/cut_side.h>

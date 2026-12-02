@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "TK-S01",
+      "title": "Sort along Y",
+      "trigger": "Sort → Sort along Y axis",
+      "input": "Current result and contour IDs",
+      "condition": "Nonempty, fresh current result; stopped",
+      "result": "Apply fixture natural ID order; no placement/demand change",
+      "cancel": "Unavailable context shows notice",
+      "data_effect": "Current result order only; no geometric sorting solver",
+      "evidence": "OBSERVED Y command/log on simple Circle; MANUAL Y/clockwise rule. Geometric result OPEN; natural-ID demo PROPOSED.",
+      "source": "03-strategies.png;04-sort-y-result.png;PDF71-72"
+    },
+    {
+      "id": "TK-S02",
+      "title": "Sort by face",
+      "trigger": "Sort → Sort by face → Confirm",
+      "input": "Positive finite segment length mm",
+      "condition": "Fresh nonempty current result; stopped",
+      "result": "Store face-sort intent/segment; fixture natural order",
+      "cancel": "Invalid stays open; Cancel/close/Escape preserves old order",
+      "data_effect": "Order metadata; no face grouping/S-path optimizer",
+      "evidence": "OBSERVED Fractional length100mm dialog and Confirm/log. Target Segment label/validation/natural fixture sequence PROPOSED; native face optimization OPEN.",
+      "source": "08-face-dialog.png;09-face-confirmed.png;PDF72"
+    },
+    {
+      "id": "TK-S03",
+      "title": "Manual sequence",
+      "trigger": "Manual sort; click contours; Finish order",
+      "input": "Unique contour IDs in desired order",
+      "condition": "Fresh current result; stopped",
+      "result": "Commit clicked order then append unclicked IDs in prior fixture ID order",
+      "cancel": "Cancel/Escape discards staged order. Target explicit Finish replaces right-click → End sort; native Back/cancel semantics OPEN.",
+      "data_effect": "Per-result order only, selection and placements distinct",
+      "evidence": "OBSERVED mode/color/number changes and right-click menu → End sort/log. Full custom order/cancel OPEN; target explicit controls/remaining-ID rule PROPOSED.",
+      "source": "13-manual-start.png;14-manual-picked.png;17-manual-right-finished.png;18-manual-end-sort.png;PDF72"
+    },
+    {
+      "id": "TK-S04",
+      "title": "Simulation selected/all and controls",
+      "trigger": "Simulate; Speed; seek; Stop",
+      "input": "Current order; selected contour IDs or all;1/2/4x;0..100%",
+      "condition": "Fresh nonempty result, no manual order in progress",
+      "result": "Animate schematic marker through current-order subset; disable editing while playing; Stop retains progress and document",
+      "cancel": "Stop ends timer; no Nest/order mutation; selection retained",
+      "data_effect": "Transient ordinal marker/timer only; static seek marks a contour ordinal, not a computed toolpath. Target retains stopped progress; native later slider was at left.",
+      "evidence": "OBSERVED all/current and selected4 starts, head/edit locks, speed-button input, seek response and Stop. Exact multipliers/timing and full paths OPEN; target timer/retained percentage PROPOSED.",
+      "source": "21-simulation-all.png;22-simulation-controls.png;23-speed-forward.png;24-seek-back.png;25-simulation-stopped.png;26-contour-selected.png;28-selected-simulation.png;29-selected-progress.png;PDF77"
+    },
+    {
+      "id": "TK-S05",
+      "title": "Keep Nest, Sort and playback separate",
+      "trigger": "Select result; edit demand; explicit next action",
+      "input": "Current result/stale/manual/playback flags",
+      "condition": "User starts each operation",
+      "result": "Stale results block Sort/Simulate/Export until explicit Nest; playback never regenerates Nest",
+      "cancel": "Canceled sorting preserves prior sequence",
+      "data_effect": "No automatic pipeline or machine commands",
+      "evidence": "ADR-003; OBSERVED demand/result metrics retained after Sort/Simulation/Stop. Stale and staged-manual safeguards PROPOSED.",
+      "source": "01-ready.png;18-manual-end-sort.png;25-simulation-stopped.png;ADR-003"
+    }
+  ]
+}

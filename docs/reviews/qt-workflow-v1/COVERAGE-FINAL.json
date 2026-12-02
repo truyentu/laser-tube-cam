@@ -1,0 +1,1855 @@
+{
+  "executable_sha256": "e90c55ea2f2c93a28a136dd2d911992dfc26cfee3e6b15c312bcba55ca599948",
+  "authority": "docs/APPROVALS.md",
+  "functions": [
+    {
+      "id": "TK-I01",
+      "title": "Open Import and choose file",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-IMPORT-001",
+        "baseline_id": "TK-IMPORT-001-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+          "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+        },
+        "title": "Open Import and choose file"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real file navigation/selection; T05 live STEP append and Cancel."
+    },
+    {
+      "id": "TK-I02",
+      "title": "Recognize section and extrusion direction",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-IMPORT-001",
+        "baseline_id": "TK-IMPORT-001-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+          "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+        },
+        "title": "Recognize section and extrusion direction"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Section/axis controls and actual supported-reader recognition; arbitrary/native geometry OPEN."
+    },
+    {
+      "id": "TK-I03",
+      "title": "Import options",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-IMPORT-001",
+        "baseline_id": "TK-IMPORT-001-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+          "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+        },
+        "title": "Import options"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Options, marking acknowledgement and atomic mapping; no marking inferred from names."
+    },
+    {
+      "id": "TK-I04",
+      "title": "Commit recognized import",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-IMPORT-001",
+        "baseline_id": "TK-IMPORT-001-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+          "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+        },
+        "title": "Commit recognized import"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real recognized STEP/DXF append with stable source identity; unsupported/mixed rejection atomic."
+    },
+    {
+      "id": "TK-I05",
+      "title": "Preview visibility and Cancel",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-IMPORT-001",
+        "baseline_id": "TK-IMPORT-001-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+          "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+        },
+        "title": "Preview visibility and Cancel"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real STEP Preview OFF/ON and Cancel; T05 receipts plus final normalized states."
+    },
+    {
+      "id": "TK-P21",
+      "title": "Choose standard profile",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PROFILES-002",
+        "baseline_id": "TK-PROFILES-002-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+          "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+        },
+        "title": "Choose standard profile"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Five profile chooser destinations present."
+    },
+    {
+      "id": "TK-P22",
+      "title": "Section input and radius",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PROFILES-002",
+        "baseline_id": "TK-PROFILES-002-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+          "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+        },
+        "title": "Section input and radius"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Section forms/validation staged; non-Circle producers OPEN."
+    },
+    {
+      "id": "TK-P23",
+      "title": "Tube and end-surface input",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PROFILES-002",
+        "baseline_id": "TK-PROFILES-002-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+          "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+        },
+        "title": "Tube and end-surface input"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "End forms/Back/Cancel staged; angled and non-Circle production geometry OPEN."
+    },
+    {
+      "id": "TK-P24",
+      "title": "Create additional standard part",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PROFILES-002",
+        "baseline_id": "TK-PROFILES-002-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+          "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+        },
+        "title": "Create additional standard part"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real Circle append supported; non-Circle Confirm explicitly unavailable."
+    },
+    {
+      "id": "TK-P25",
+      "title": "Wizard Back, Cancel and current part",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PROFILES-002",
+        "baseline_id": "TK-PROFILES-002-B02-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+          "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+        },
+        "title": "Wizard Back, Cancel and current part"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Wizard Back/Cancel/current source preserved; no automatic downstream stage."
+    },
+    {
+      "id": "TK-C01",
+      "title": "Contour selection and current-part scope",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Contour selection and current-part scope"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Source-owned contour selection and context/token fences."
+    },
+    {
+      "id": "TK-C02",
+      "title": "Place starting point",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Place starting point"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "UI_DESTINATION_VERIFIED / DEPENDENCY_OPEN",
+      "boundary": "Starting-point destination/reason present; real picked-point producer OPEN."
+    },
+    {
+      "id": "TK-C03",
+      "title": "Batch starting points",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Batch starting points"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Batch priorities/filter/Apply/Cancel intent; exact geometric starting-point producer OPEN."
+    },
+    {
+      "id": "TK-C04",
+      "title": "Lead-in and lead-out",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Lead-in and lead-out"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Lead in/out and conditional radius intent; trajectory producer OPEN."
+    },
+    {
+      "id": "TK-C05",
+      "title": "Lead position and application filters",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Lead position and application filters"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Position/current-source/filter metadata; exact geometric placement OPEN."
+    },
+    {
+      "id": "TK-C06",
+      "title": "Kerf compensation",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Kerf compensation"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Per-source Compensation intent/revision/stale; offset producer OPEN."
+    },
+    {
+      "id": "TK-C07",
+      "title": "Place microjoint",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Place microjoint"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "UI_DESTINATION_VERIFIED / DEPENDENCY_OPEN",
+      "boundary": "Microjoint destination/reason present; real picked-point producer OPEN."
+    },
+    {
+      "id": "TK-C08",
+      "title": "Batch microjoint count or interval",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Batch microjoint count or interval"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Count/interval dialogs and atomic intent; joint geometry OPEN."
+    },
+    {
+      "id": "TK-C09",
+      "title": "Microjoint type and path-length filters",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Microjoint type and path-length filters"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Type/path-length filters validated; pseudo-cutoff producer OPEN."
+    },
+    {
+      "id": "TK-C10",
+      "title": "Apply / Cancel / tool exit boundaries",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-CRAFT-003",
+        "baseline_id": "TK-CRAFT-003-B03-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+          "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+        },
+        "title": "Apply / Cancel / tool exit boundaries"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Apply/Cancel/Escape/invalid/no-op/context atomicity and revision dedup."
+    },
+    {
+      "id": "TK-N01",
+      "title": "Part demand and Nest scope",
+      "owner": "T08",
+      "authority": {
+        "screen_id": "TK-NEST-004",
+        "baseline_id": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+        },
+        "title": "Part demand and Nest scope"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/nest-dialog",
+        "matrix/shared-dialog",
+        "matrix/placement-menu",
+        "matrix/result-scene"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Demand/current/checked scope distinct, stable PartId."
+    },
+    {
+      "id": "TK-N02",
+      "title": "Stock length, availability, gap and reserved tail",
+      "owner": "T08",
+      "authority": {
+        "screen_id": "TK-NEST-004",
+        "baseline_id": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+        },
+        "title": "Stock length, availability, gap and reserved tail"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/nest-dialog",
+        "matrix/shared-dialog",
+        "matrix/placement-menu",
+        "matrix/result-scene"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Result-owned stock/availability/gap/tail; one length per compatible section."
+    },
+    {
+      "id": "TK-N03",
+      "title": "Confirm Auto Nest fixture",
+      "owner": "T08",
+      "authority": {
+        "screen_id": "TK-NEST-004",
+        "baseline_id": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+        },
+        "title": "Confirm Auto Nest fixture"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/nest-dialog",
+        "matrix/shared-dialog",
+        "matrix/placement-menu",
+        "matrix/result-scene"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Explicit atomic shared length-only Auto Nest; collision/arbitrary solids OPEN."
+    },
+    {
+      "id": "TK-N04",
+      "title": "Create manual stock",
+      "owner": "T08",
+      "authority": {
+        "screen_id": "TK-NEST-004",
+        "baseline_id": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+        },
+        "title": "Create manual stock"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/nest-dialog",
+        "matrix/shared-dialog",
+        "matrix/placement-menu",
+        "matrix/result-scene"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Manual stock Confirm/Cancel and independent result ownership."
+    },
+    {
+      "id": "TK-N05",
+      "title": "Place and adjust a fixture placement",
+      "owner": "T08",
+      "authority": {
+        "screen_id": "TK-NEST-004",
+        "baseline_id": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+        },
+        "title": "Place and adjust a fixture placement"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/nest-dialog",
+        "matrix/shared-dialog",
+        "matrix/placement-menu",
+        "matrix/result-scene"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Body/Pn placement menu, Earlier/Later/Remove/Place; rotation producer/UI remains separate."
+    },
+    {
+      "id": "TK-N06",
+      "title": "Result selection, repeats and rebuild locks",
+      "owner": "T04/T08",
+      "authority": {
+        "screen_id": "TK-NEST-004",
+        "baseline_id": "TK-NEST-004-B04-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+          "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+        },
+        "title": "Result selection, repeats and rebuild locks"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Current/checked/lock independent; repeats arithmetic verified in labelled diagnostic tests."
+    },
+    {
+      "id": "TK-S01",
+      "title": "Sort along Y",
+      "owner": "T09",
+      "authority": {
+        "screen_id": "TK-SORT-005",
+        "baseline_id": "TK-SORT-005-B05-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+          "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+        },
+        "title": "Sort along Y"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/sort-menu",
+        "matrix/manual-sort",
+        "matrix/review-playback"
+      ],
+      "disposition": "UI_DESTINATION_VERIFIED / DEPENDENCY_OPEN",
+      "boundary": "Y menu entry/reason retained; geometric Y producer unavailable."
+    },
+    {
+      "id": "TK-S02",
+      "title": "Sort by face",
+      "owner": "T09",
+      "authority": {
+        "screen_id": "TK-SORT-005",
+        "baseline_id": "TK-SORT-005-B05-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+          "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+        },
+        "title": "Sort by face"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/sort-menu",
+        "matrix/manual-sort",
+        "matrix/review-playback"
+      ],
+      "disposition": "UI_DESTINATION_VERIFIED / DEPENDENCY_OPEN",
+      "boundary": "Face form, validation and explicit unavailable result; geometric Face producer OPEN."
+    },
+    {
+      "id": "TK-S03",
+      "title": "Manual sequence",
+      "owner": "T09",
+      "authority": {
+        "screen_id": "TK-SORT-005",
+        "baseline_id": "TK-SORT-005-B05-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+          "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+        },
+        "title": "Manual sequence"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/sort-menu",
+        "matrix/manual-sort",
+        "matrix/review-playback"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real mouse Manual entry, inline unique picks, Finish and Cancel; stable permutation."
+    },
+    {
+      "id": "TK-S04",
+      "title": "Simulation selected/all and controls",
+      "owner": "T09",
+      "authority": {
+        "screen_id": "TK-SORT-005",
+        "baseline_id": "TK-SORT-005-B05-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+          "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+        },
+        "title": "Simulation selected/all and controls"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/sort-menu",
+        "matrix/manual-sort",
+        "matrix/review-playback"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Selected/all ordinal review, Play/Pause/Stop/1-2-4x/seek/restart; geometric timing OPEN."
+    },
+    {
+      "id": "TK-S05",
+      "title": "Keep Nest, Sort and playback separate",
+      "owner": "T09/T11",
+      "authority": {
+        "screen_id": "TK-SORT-005",
+        "baseline_id": "TK-SORT-005-B05-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+          "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+        },
+        "title": "Keep Nest, Sort and playback separate"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Explicit Nest, Manual order and review stages; no automatic chain."
+    },
+    {
+      "id": "TK-E01",
+      "title": "New/Open dirty boundary",
+      "owner": "T11",
+      "authority": {
+        "screen_id": "TK-FILES-006",
+        "baseline_id": "TK-FILES-006-B06-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+          "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+        },
+        "title": "New/Open dirty boundary"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/session-dirty",
+        "matrix/session-save",
+        "matrix/session-restore",
+        "matrix/sl-dirty"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Dirty New/Open Save/Discard/Cancel in session; disk project persistence OPEN."
+    },
+    {
+      "id": "TK-E02",
+      "title": "Retain/open review snapshot",
+      "owner": "T11",
+      "authority": {
+        "screen_id": "TK-FILES-006",
+        "baseline_id": "TK-FILES-006-B06-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+          "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+        },
+        "title": "Retain/open review snapshot"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/session-dirty",
+        "matrix/session-save",
+        "matrix/session-restore",
+        "matrix/sl-dirty"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Deep-copy retained snapshot, pinned dirty-Open destination; restart persistence OPEN."
+    },
+    {
+      "id": "TK-E03",
+      "title": "Export current/checked/all results",
+      "owner": "T10",
+      "authority": {
+        "screen_id": "TK-FILES-006",
+        "baseline_id": "TK-FILES-006-B06-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+          "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+        },
+        "title": "Export current/checked/all results"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/export-preview"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Current/Selected/All result-owned preview scopes and accounting; no disk export."
+    },
+    {
+      "id": "TK-E04",
+      "title": "Review export boundary and format meaning",
+      "owner": "T10",
+      "authority": {
+        "screen_id": "TK-FILES-006",
+        "baseline_id": "TK-FILES-006-B06-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+          "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+        },
+        "title": "Review export boundary and format meaning"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/export-preview"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Read-only LTCP review summary, Craft provenance, unavailable fields truthful; codec/G0 OPEN."
+    },
+    {
+      "id": "TK-E05",
+      "title": "Dialog Apply/Cancel and filename validation",
+      "owner": "T10/T11",
+      "authority": {
+        "screen_id": "TK-FILES-006",
+        "baseline_id": "TK-FILES-006-B06-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+          "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+        },
+        "title": "Dialog Apply/Cancel and filename validation"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Basename validation, invalid/stale/empty rejection, Done/Cancel no mutation."
+    },
+    {
+      "id": "TK-F01",
+      "title": "Open Add menu / Standard Part",
+      "owner": "T04/T05",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Open Add menu / Standard Part"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/add-menu"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Add menu/Standard part/Import and separate authoring notice."
+    },
+    {
+      "id": "TK-F05",
+      "title": "Library checkbox and current part",
+      "owner": "T04",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Library checkbox and current part"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/shell-source",
+        "matrix/shell-result",
+        "matrix/shell-empty",
+        "matrix/display-menu",
+        "matrix/view-menu"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Library current/check ownership and independent result checks."
+    },
+    {
+      "id": "TK-F06",
+      "title": "Select / clear contour",
+      "owner": "T04",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Select / clear contour"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/shell-source",
+        "matrix/shell-result",
+        "matrix/shell-empty",
+        "matrix/display-menu",
+        "matrix/view-menu"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Source/result contour selection and clearing, stable identity."
+    },
+    {
+      "id": "TK-F07",
+      "title": "Requested part quantity",
+      "owner": "T04/T05",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Requested part quantity"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/add-menu"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Demand0..9999; unplaced accounting/stale guards."
+    },
+    {
+      "id": "TK-F08",
+      "title": "Display overlays",
+      "owner": "T04",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Display overlays"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/shell-source",
+        "matrix/shell-result",
+        "matrix/shell-empty",
+        "matrix/display-menu",
+        "matrix/view-menu"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Display menu overlays and view-only transactions."
+    },
+    {
+      "id": "TK-F09",
+      "title": "Preview view preset",
+      "owner": "T04",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Preview view preset"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/shell-source",
+        "matrix/shell-result",
+        "matrix/shell-empty",
+        "matrix/display-menu",
+        "matrix/view-menu"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "View preset menu; no project mutation."
+    },
+    {
+      "id": "TK-F10",
+      "title": "Active preview layer",
+      "owner": "T04/T06",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Active preview layer"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Eight exclusive view-only swatches; no binding/default changes."
+    },
+    {
+      "id": "TK-F11",
+      "title": "New review document with dirty boundary",
+      "owner": "T11",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "New review document with dirty boundary"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/session-dirty",
+        "matrix/session-save",
+        "matrix/session-restore",
+        "matrix/sl-dirty"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Explicit dirty New boundary and clean empty session."
+    },
+    {
+      "id": "TK-F12",
+      "title": "Deferred scope notice",
+      "owner": "T04/T07",
+      "authority": {
+        "screen_id": "TK-MAIN-001",
+        "baseline_id": "TK-MAIN-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+          "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+        },
+        "title": "Deferred scope notice"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Deferred authoring destination explains capability and preserves context."
+    },
+    {
+      "id": "TK-F02",
+      "title": "Choose standard profile",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PART-001",
+        "baseline_id": "TK-PART-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+          "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+        },
+        "title": "Choose standard profile"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Circle chooser stages values; other profiles covered separately by B02 forms."
+    },
+    {
+      "id": "TK-F03",
+      "title": "Wizard Back / Cancel / close",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PART-001",
+        "baseline_id": "TK-PART-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+          "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+        },
+        "title": "Wizard Back / Cancel / close"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Back/Cancel/close/invalid are atomic."
+    },
+    {
+      "id": "TK-F04",
+      "title": "Create local standard part",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PART-001",
+        "baseline_id": "TK-PART-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+          "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+        },
+        "title": "Create local standard part"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real Circle source append preserves prior sources/results and does not chain."
+    },
+    {
+      "id": "TK-F13",
+      "title": "Circle diameter step",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PART-001",
+        "baseline_id": "TK-PART-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+          "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+        },
+        "title": "Circle diameter step"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Diameter step with validation and preserved draft."
+    },
+    {
+      "id": "TK-F14",
+      "title": "Tube and end-surface parameters",
+      "owner": "T05",
+      "authority": {
+        "screen_id": "TK-PART-001",
+        "baseline_id": "TK-PART-001-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+          "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+        },
+        "title": "Tube and end-surface parameters"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/circle-chooser",
+        "matrix/circle-parameters",
+        "matrix/import-options",
+        "matrix/profile-section",
+        "matrix/import-layer-map",
+        "matrix/sl-import-blocked"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Length/wall/axis/end fields; unsupported angled-end geometry explicitly gated."
+    },
+    {
+      "id": "TK-W01",
+      "title": "Stable part / placement contour identity",
+      "owner": "T08/T11",
+      "authority": {
+        "screen_id": "TK-FLOW-007",
+        "baseline_id": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+        },
+        "title": "Stable part / placement contour identity"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Source/placement/contour IDs distinct from visible order."
+    },
+    {
+      "id": "TK-W02",
+      "title": "Atomic Nest and eligible locked results",
+      "owner": "T08",
+      "authority": {
+        "screen_id": "TK-FLOW-007",
+        "baseline_id": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+        },
+        "title": "Atomic Nest and eligible locked results"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/nest-dialog",
+        "matrix/shared-dialog",
+        "matrix/placement-menu",
+        "matrix/result-scene"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Atomic compatible-section Nest, locked excess/stale guards."
+    },
+    {
+      "id": "TK-W03",
+      "title": "Compensation ownership and stale propagation",
+      "owner": "T07",
+      "authority": {
+        "screen_id": "TK-FLOW-007",
+        "baseline_id": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+        },
+        "title": "Compensation ownership and stale propagation"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/craft-start",
+        "matrix/craft-lead",
+        "matrix/craft-comp",
+        "matrix/craft-micro"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real Assign/Craft revisions and source-owned Compensation stale propagation."
+    },
+    {
+      "id": "TK-W04",
+      "title": "Snapshot retains Craft, stock and order",
+      "owner": "T07/T11",
+      "authority": {
+        "screen_id": "TK-FLOW-007",
+        "baseline_id": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+        },
+        "title": "Snapshot retains Craft, stock and order"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Session snapshot preserves Craft/layers/bindings/stock/order/revisions/stale."
+    },
+    {
+      "id": "TK-W05",
+      "title": "Explicit stage handoff and readable export",
+      "owner": "T07/T09/T10/T11",
+      "authority": {
+        "screen_id": "TK-FLOW-007",
+        "baseline_id": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+        },
+        "title": "Explicit stage handoff and readable export"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Continuous explicit authoring/Nest/Sort/review/export-preview chain; production producers OPEN."
+    },
+    {
+      "id": "TK-W06",
+      "title": "Append / Cancel across document contexts",
+      "owner": "T05/T11",
+      "authority": {
+        "screen_id": "TK-FLOW-007",
+        "baseline_id": "TK-FLOW-007-B07-R01-P1",
+        "manifest": {
+          "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+          "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+        },
+        "title": "Append / Cancel across document contexts"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Append and Cancel retain prior contexts; dirty destination copied before Save."
+    },
+    {
+      "id": "SL-01",
+      "title": "Edit project layers",
+      "owner": "T06",
+      "authority": {
+        "screen_id": "TK-LAYERS-008",
+        "baseline_id": "TK-LAYERS-008-SL-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+          "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+        },
+        "title": "Edit project layers"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/sl-editor",
+        "matrix/sl-metadata",
+        "matrix/sl-invalid",
+        "matrix/sl-assign",
+        "matrix/sl-all",
+        "matrix/sl-mixed",
+        "matrix/sl-no-selection",
+        "matrix/sl-suggestions",
+        "matrix/sl-intent",
+        "matrix/sl-engrave",
+        "matrix/sl-result"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Catalogue8, protected roles, optional fields, atomic editor/no-op/Cancel."
+    },
+    {
+      "id": "SL-02",
+      "title": "Assign contour layer",
+      "owner": "T06",
+      "authority": {
+        "screen_id": "TK-LAYERS-008",
+        "baseline_id": "TK-LAYERS-008-SL-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+          "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+        },
+        "title": "Assign contour layer"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [
+        "matrix/sl-editor",
+        "matrix/sl-metadata",
+        "matrix/sl-invalid",
+        "matrix/sl-assign",
+        "matrix/sl-all",
+        "matrix/sl-mixed",
+        "matrix/sl-no-selection",
+        "matrix/sl-suggestions",
+        "matrix/sl-intent",
+        "matrix/sl-engrave",
+        "matrix/sl-result"
+      ],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Current-source Selected/All/filter/counts/Mixed; cross-part/token fences."
+    },
+    {
+      "id": "SL-03",
+      "title": "Optional preview suggestions",
+      "owner": "T06/T07",
+      "authority": {
+        "screen_id": "TK-LAYERS-008",
+        "baseline_id": "TK-LAYERS-008-SL-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+          "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+        },
+        "title": "Optional preview suggestions"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Optional suggestion values/zero/unset/readiness fields; assigned physical preview producer OPEN."
+    },
+    {
+      "id": "SL-04",
+      "title": "Settings ownership and view-only swatch",
+      "owner": "T04/T06/T11",
+      "authority": {
+        "screen_id": "TK-LAYERS-008",
+        "baseline_id": "TK-LAYERS-008-SL-R02-P1",
+        "manifest": {
+          "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+          "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+        },
+        "title": "Settings ownership and view-only swatch"
+      },
+      "mapping_ledger": "docs/plans/qt-cam/basic-workflow-v1-coverage.md",
+      "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json",
+      "final_capture_ids": [],
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Fixed settings/view-only swatch and session ownership; disk persistence OPEN."
+    }
+  ],
+  "settings_states": [
+    {
+      "id": "SL-workspace",
+      "capture": "shell-source",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-shell-source-a05/client.png",
+        "sha256": "090cf1124c3dcd18250f405a215979a7220eb8cebaa81416998a3d159edebbf2"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-empty",
+      "capture": "shell-empty",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-shell-empty-a05/client.png",
+        "sha256": "ba697c28fc5fc2e9321478e83f773cf00c066adf06cf481b6e8043ae0cb002a6"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/extra-r02/empty.png",
+        "sha256": "a8cbbd757cf5c0262f06b950002d0048b21efd3a357e838c83c83e46d8f37dfb",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-editor",
+      "capture": "sl-editor",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-editor-a05/client.png",
+        "sha256": "a41f665dc5549791bdddb7e5fb17cdbd0b6df3e39ec95efd1a6e95324561b150"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-metadata",
+      "capture": "sl-metadata",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-metadata-a05/client.png",
+        "sha256": "08971dbb64928d935e30018138b248ec8b4941200b82bdf793096d455f8731a8"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/metadata.png",
+        "sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-invalid",
+      "capture": "sl-invalid",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-invalid-a05/client.png",
+        "sha256": "c48d531a915ce42595e708375c11bfdff247cd00ab7826cff24b56e9428c730c"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-assign",
+      "capture": "sl-assign",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-assign-a05/client.png",
+        "sha256": "c7a574279acaa5bdf54f3cc79b83e8b9402f1302932e0efb6151a220137f673e"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-all",
+      "capture": "sl-all",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-all-a05/client.png",
+        "sha256": "5b92c5a8bd25179ea27a75c2faf9b3db508863d5110e1f60abe5bd3fc686524b"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/all.png",
+        "sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-mixed",
+      "capture": "sl-mixed",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-mixed-a05/client.png",
+        "sha256": "80980ad34b8b74ba9f1adfe7a7db2ae84bacd307a4737f7d0c89b3a3ac70990f"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/mixed.png",
+        "sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-no-selection",
+      "capture": "sl-no-selection",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-no-selection-a05/client.png",
+        "sha256": "6b90b424d46b3e3c65fb0a9db01d4c284de374727eefd26d89ce4c216ae337ea"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-suggestions",
+      "capture": "sl-suggestions",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-suggestions-a05/client.png",
+        "sha256": "faa8d086505bfceacaf6d6b4a347277e02bfc02db6bb1d5040239f1850348a6c"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/suggestions.png",
+        "sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-intent",
+      "capture": "sl-intent",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-intent-a05/client.png",
+        "sha256": "b97f68ee551192eb65eb60ff0172fed62c2b020cf65705ccb8417eca4b552cd4"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/intent.png",
+        "sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-engrave",
+      "capture": "sl-engrave",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-engrave-a05/client.png",
+        "sha256": "090a9f2f16e7bdc0f3b8ecb957a7b2be75e1ff92881db78b9749c885946fa479"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-result",
+      "capture": "sl-result",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-result-a05/client.png",
+        "sha256": "e683259d80260ecfa15574bfdaf315de210b0254bfe26efff74faeea97643408"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/result.png",
+        "sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-stale",
+      "capture": "stale-result",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-stale-result-a05/client.png",
+        "sha256": "f62ceef68794b585e36a46758c215df30da6a91b84878dcf2e6e2302127d9716"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/stale.png",
+        "sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-import",
+      "capture": "import-layer-map",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-import-layer-map-a05/client.png",
+        "sha256": "fdd944b90fa3abab869a67174d1fcb9f14c6e9c2ab318f154b784c8d056c0512"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/import.png",
+        "sha256": "de9704e9d0d107ba0f0a516f124935a86e8e29c460117d0707d0e8a6d051077f",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-import-blocked",
+      "capture": "sl-import-blocked",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-import-blocked-a05/client.png",
+        "sha256": "924eb25a975eacb887cc432375d800d08d0140324b409d2d0b370a228ce72ed8"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/import-blocked.png",
+        "sha256": "cf7aa3134c0ffd09f93c3fb5a9291b5c613fc038cd3071d757be78de289d0fc6",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    },
+    {
+      "id": "SL-dirty",
+      "capture": "sl-dirty",
+      "regional_ui": "VERIFIED",
+      "actual": {
+        "path": "debug_output/qt-workspace-r02/workflow-r40-final-matrix-sl-dirty-a05/client.png",
+        "sha256": "d4f23c787b5f2d66a81bad71134b0f3aa8bdd82fec22710dc9c535f3f3cda439"
+      },
+      "full_workspace": "CONTEXT_MISMATCH",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/dirty.png",
+        "sha256": "68134dfe0d8de907ad0b8180a28c3972ccd38fda12363122afae8b5d1ceb7a11",
+        "size": [
+          1366,
+          768
+        ]
+      }
+    }
+  ],
+  "acceptances": [
+    {
+      "id": "A01",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Catalogue8/protected L1/L8 tests; normalized editor/Engrave; live editor8/L8. VERIFIED supported rules."
+    },
+    {
+      "id": "A02",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "MetadataOnlyAndNoOpKeepCraftAndResults; InvalidApplyStaysOpenAndValidMetadataCommitsOnce; real multipart integration metadata preserves freshness. VERIFIED."
+    },
+    {
+      "id": "A03",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Whole-catalogue validation, Unicode names, colors/intents and malformed numbers tests; invalid normalized state. VERIFIED."
+    },
+    {
+      "id": "A04",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "RowSwitchAndCancelDiscardWholeDraft; live Name staged, row switch, Cancel/reopen and Escape; disabled No changes. VERIFIED."
+    },
+    {
+      "id": "A05",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Create/default binding and view-only tests; live Circle defaultL1/no automatic stages. VERIFIED supported Create."
+    },
+    {
+      "id": "A06",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real controller A/B same section/localID1 regression; live STEP part-2 IDs1/2 changesL2/rev1, Circle part-1 IDs1/2 staysL1/rev0. VERIFIED."
+    },
+    {
+      "id": "A07",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "AllHoleFilterAndChangedContextCannotCommit; normalized All/Hole; live Selected2 and All2 using actual imported holes. VERIFIED."
+    },
+    {
+      "id": "A08",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Empty/no-op tests; normalized no-selection0/0/None; live initial Selected2/L1 changed0/disabled Apply. VERIFIED."
+    },
+    {
+      "id": "A09",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Result/no-part tests; normalized empty/editor and result inspection. VERIFIED supported context guards."
+    },
+    {
+      "id": "A10",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "MixedCountsFilterNoOpAndScopedIdentity; normalized Mixed3/changed2; live pending Assign Cancel retains bindings. Mixed-specific mutation remains controller/model evidence."
+    },
+    {
+      "id": "A11",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Generation/revision/context/selection/foreign/epoch/busy atomic tests plus new actual multipart context fence. VERIFIED."
+    },
+    {
+      "id": "A12",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Intent clearing/protected-role/dedup tests; normalized intent2parts/3results/1locked. Intent/revision VERIFIED; actual Engrave preview producer OPEN."
+    },
+    {
+      "id": "A13",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Unused L7 numeric/process edit in real multipart integration retains every source revision/freshness. VERIFIED."
+    },
+    {
+      "id": "A14",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "AssignedLayerPreviewResolvesOnlyOneLayerAndNeverUsesLegacyDefaults; unset/explicit0 tests and screenshots. VERIFIED guard; preview capability OPEN."
+    },
+    {
+      "id": "A15",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "EveryNumericFieldRejectsMalformedInputAtomically and optional0/unset tests. VERIFIED."
+    },
+    {
+      "id": "A16",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Engrave no-pierce/capability tests and disabled/unset native/normalized fields. UI/guard VERIFIED; real preview OPEN."
+    },
+    {
+      "id": "A17",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Real shared-result integration affected A/B stale, C unaffected; dedup per source. VERIFIED model/controller; no live shared-result generation inferred."
+    },
+    {
+      "id": "A18",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Live pendingL1 Assign Cancel preservesL2/revision1; editor Cancel restores original name; atomic invalid tests. VERIFIED."
+    },
+    {
+      "id": "A19",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "T05 real STEP append/Cancel and DXF mapping regression suite; ON/OFF/mapping/unsupported-key acknowledgement tested without claiming live marking. VERIFIED bounded adapter; arbitrary/native marking OPEN."
+    },
+    {
+      "id": "A20",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Live mixed-segment Import disabled/Cancel; unknown target and unsupported reader atomic tests. VERIFIED rejection boundary."
+    },
+    {
+      "id": "A21",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Final stale playback/export rejection and supported lock/Nest/result guards verified; T08 receipts, final desktop and final CTest. Production geometry OPEN."
+    },
+    {
+      "id": "A22",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Combined metadata/intent/suggestions reason union and real A/B process edit dedup tests. VERIFIED."
+    },
+    {
+      "id": "A23",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Final deep-copy session snapshot retains catalogue/Craft/bindings/order/accounting; continuous desktop restore verified. Disk LTCP/restart persistence OPEN."
+    },
+    {
+      "id": "A24",
+      "disposition": "BOUNDED_VERIFIED",
+      "boundary": "Fixed settings, dirty New Cancel and dirty Open Save pinned destination verified on final binary; discarded/new/open branches in tests and prior versioned desktop receipts. Disk persistence OPEN."
+    }
+  ],
+  "full_V1": "OPEN",
+  "final_evidence": "docs/reviews/qt-workflow-v1/EVIDENCE.json"
+}

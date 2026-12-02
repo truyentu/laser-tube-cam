@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-VIEW-012",
+  "baseline_id": "VW-R01-P1",
+  "name": "View group ? Select / Display / View / Measure",
+  "created_at": "2026-11-14T19:00:12.040Z",
+  "approval": "NOT_REVIEWED",
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "VW-01",
+      "title": "Selection menu / context",
+      "trigger": "Select → all/reverse/deselect, type, face, layer; background clear",
+      "input": "Current-context qualified contour refs; eight project LayerIds",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Selection set only. Type/face/layer replace selection; no match clears it. Round full cutoff has no single planar face. No library checkbox/quantity/Craft/result mutation.",
+      "cancel": "Escape closes menu; disabled pseudo/similar has no effect. Result refs must resolve uniquely before enabling.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "02-select-menu;19-select-layer;20-layer1-selected;21-selection-cleared;manual9;B07 F06",
+      "evidence": "Native layer1 selection/background clear OBSERVED; filter replacement/face whole-contour rules PROPOSED."
+    },
+    {
+      "id": "VW-02",
+      "title": "Advanced selection",
+      "trigger": "Select → Advanced → Confirm",
+      "input": "Type OR, layers OR, groups AND; empty group=any; finite 0≤min≤max mm; contour path length; strict smaller/larger, inclusive between; keep=union or clear=replace",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Atomic selection query against captured context/generation/content/Craft token; no document revisions. Preview/matched counts; valid empty match allowed.",
+      "cancel": "Cancel/×/Escape preserve full selection; invalid/race keep dialog open and preserve old selection.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "04-advanced-fresh;05-advanced-cancel",
+      "evidence": "Form/Cancel OBSERVED; metric, boolean composition, empty semantics, boundaries and race rule PROPOSED; OEM metric OPEN."
+    },
+    {
+      "id": "VW-03",
+      "title": "Display geometry overlays",
+      "trigger": "Display → toggle entry",
+      "input": "Rendering, Serial, Path starting, normals, processing arrows, travel path, Section, origin axes, unclosed highlight, lead highlight, layout part info",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "View preferences only; keep committed geometry/start/CAM/project bytes/revisions. Render actual normals/cut/beam-off data; missing/stale producer disables affected action with reason. Section is read-only profile/plane preview.",
+      "cancel": "Toggle again restores; Escape/outside closes; empty retains basic view preferences, unavailable geometry entries disabled.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "06-display-menu;manual9-10;CV-R02;Plan28 T01",
+      "evidence": "Four current entries implemented in R46. New source entries OBSERVED as labels; new visual/Section semantics PROPOSED; OEM exact Section behavior OPEN."
+    },
+    {
+      "id": "VW-04",
+      "title": "Camera presets / Fit / navigation",
+      "trigger": "View → Front/Rear/Left/Right/Top/Bottom/Full; Display → Adapt; viewport right-click Zoom → View all; MMB gestures",
+      "input": "Normalized project tube length +X, mm. Front looks into tube along X; Rear opposite; remaining orthographic views specified in DESIGN.",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Camera only; retain selection and document. Full=isometric orientation plus fit; Adapt/View all=fit while preserving orientation. MMB orbit, Ctrl+MMB pan, Shift+MMB axial rotation mapped to +X.",
+      "cancel": "Escape menus preserves prior camera. Block camera/measurement gesture overlap.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "08-view-menu;09-front-view;15-zoom-menu;28-final-full-view;manual10",
+      "evidence": "Native Front/full and Zoom submenu OBSERVED. Native tube axis Y versus target X adaptation explicit; six other camera directions/gesture mapping PROPOSED pending implementation QA."
+    },
+    {
+      "id": "VW-05",
+      "title": "Measure two model points",
+      "trigger": "Measure → pick start → pick end",
+      "input": "Actual model-space points in mm, source or placed Result context; finite coordinates and same captured generation/context. Euclidean 3D distance; signed end−start components.",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Transient rubber band/tooltip before end; completion logs start/end/distance/ΔXYZ and exits mode. No dimension edit, CAM update, save or project dirty flag.",
+      "cancel": "Escape/right-click cancels pending measurement; background/miss does not create a point; context/New/Open clears transient state; reject nonfinite/stale point.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "10-measure-open;12-measure-first;13-measure-second",
+      "evidence": "Two-point native log/result OBSERVED (80.0021mm, ΔX80/ΔY0/ΔZ−0.585). Target 200mm sample is fixture only; OCCT picking and numeric tests REQUIRED."
+    },
+    {
+      "id": "VW-06",
+      "title": "Appearance / language",
+      "trigger": "Display → Modify theme / Select language",
+      "input": "Light/Dark view preference; English en-US active",
+      "condition": "Stopped offline CAM workspace; geometry-dependent entries require available current-context data",
+      "result": "Keep source entries; eight-layer cardinality and English V1 remain. Other languages visibly unavailable with reason until a separate localization scope. Theme must preserve layout/control contrast.",
+      "cancel": "Escape/outside leaves preference unchanged; no restart/file writes in demo.",
+      "data_effect": "Session/view/selection state only; no document, Craft, Nest, Sort, files or hardware writes",
+      "source": "23-theme-menu;24-language-menu;SL-R02 contract",
+      "evidence": "Native two themes and visible multilingual list OBSERVED; lower clipped submenu and switching not tested. English-only target adaptation PROPOSED; no full multilingual claim."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ref-0",
+      "path": "approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4"
+    },
+    {
+      "id": "ref-1",
+      "path": "approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266DB5FA5D11F031C61AE48F4723055C0325EC06C31E42077C1BF1220C0F010"
+    },
+    {
+      "id": "ref-2",
+      "path": "approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/BASELINE.json",
+      "sha256": "9069E1A76657E2E26A344B999F1F8384CA57690BE0E20EADCDA917DF9F287FE5"
+    },
+    {
+      "id": "ref-3",
+      "path": "raytools/TubeKit.pdf",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "COVERAGE_LEDGER.csv",
+      "sha256": "C7EA9129E291F1D996BE2D7CA86AAD38B9214F530609E1D4662914F4C11E493F"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "33A669282DF608D8EB22924BEC569E4E84AD3E7B0E4E184095C3176446840FC9"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "C60F9B53F0724D65EC00969733651753CE4C47DB19A1CDB77C9AAFBECC1E9F84"
+    },
+    {
+      "path": "INHERITANCE.json",
+      "sha256": "12D8BE18CAF62C3C136A794AC4CA16DEF131A8EAFCA46B5BB687BCB136C35CBC"
+    },
+    {
+      "path": "layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "OBSERVATIONS.json",
+      "sha256": "4950CEB77BBD28BD780C7600251323A7D82C235972E1587C6A62356F02EFB0A1"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "452722D3F242FCF87FCBD566FCA717B2C28CF097B7ED1D6F868F1D431E4F5AC5"
+    },
+    {
+      "path": "QA-REPORT-r2.json",
+      "sha256": "F04D0A3D7036832C5E32E1F2D6BCADFECA085C0B09390E673832BC6B0DC0C581"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "60A1DF1ABE56BBAB4AAAC446F46CF903DE9BE21FC311A44043648C80B72CC0C5"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "BE8B18AC33506B43AD232206EDD0BC8459E944248CDA40DA958E8054A385B876"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens-r2/advanced.png",
+      "sha256": "DCB1621935763E95D916CA6BC936585886C306274F8AEA3D32BF3730EE50271C"
+    },
+    {
+      "path": "screens-r2/display.png",
+      "sha256": "FDEDE14983EDD7A116932D6B6FCA5EA2841B5BE82071CA2375B52E63A6B29445"
+    },
+    {
+      "path": "screens-r2/empty.png",
+      "sha256": "20825C4B319AB70B9D1B33E2201F43817E93AE6C4A47613968830540D65B1759"
+    },
+    {
+      "path": "screens-r2/front.png",
+      "sha256": "82F118A1D20BE077A751C535BF8EA5E59BF27DCCF436F70D0B70027153338A27"
+    },
+    {
+      "path": "screens-r2/invalid.png",
+      "sha256": "50E08DCC10DF3228F4D17DD3E24DA340F85FE32F7B7073AC1DD9676A9DD3A6B7"
+    },
+    {
+      "path": "screens-r2/language.png",
+      "sha256": "8FD59E047838782C88352DCCF271925BFD22B384C4FFC03BA2A17A3EA0DED015"
+    },
+    {
+      "path": "screens-r2/layer.png",
+      "sha256": "8033346C64C91561E67B5C5ECB5A92F8FA8252782198C3AB3A4BF4253AAF78A2"
+    },
+    {
+      "path": "screens-r2/measure-first.png",
+      "sha256": "9C8F68DF4F84DB875489DDDFDFA7B169AC985E8B35226AC56BE371C52A3D47BA"
+    },
+    {
+      "path": "screens-r2/measure-ready.png",
+      "sha256": "3DEBC7830D5BEEE4C4802E408617A9A3F48ACC8B66C468328C30AC757F94E976"
+    },
+    {
+      "path": "screens-r2/measure-result.png",
+      "sha256": "D22C262F7F34B6E7C569D9AF8FF0F753DB2951B2D44DAB7B66B58AB7D35EE808"
+    },
+    {
+      "path": "screens-r2/select.png",
+      "sha256": "4CD70AF33A991093FA7D81EC42AB0A84D5489C7AD0B380811AA71E5A2276C875"
+    },
+    {
+      "path": "screens-r2/theme.png",
+      "sha256": "8E57C3DA0096CE3198034227467D274935127F5209E36E22654A64194AAF9318"
+    },
+    {
+      "path": "screens-r2/view.png",
+      "sha256": "F7D485B72D33A3070C09D748C929A8D22F4BE1376E49934AE311BFDDDC3DE377"
+    },
+    {
+      "path": "screens-r2/workspace.png",
+      "sha256": "231E27CF3C305577BF08A781A9B71D64BA094F5E62941C10F8A86D78B23477A7"
+    },
+    {
+      "path": "source/manual/SOURCE_MAP.json",
+      "sha256": "F822E0E0F69B75B192CA73A69A3E32B4AC3847DD759D1C9257666CF9C1BA9CE8"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-009.png",
+      "sha256": "D66EC6540AF038A4081B3F71EE2B4815D0E08817201C625F6180CFF4995BC70B"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-009.png.json",
+      "sha256": "CEDCDF6BBC0F38FD6E3A9021ED8E118B086156A735BB6D150EE1E579C6CEA1EA"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-009.txt",
+      "sha256": "500C194E292A1CA3CB07C2B54A64BA7CCF5ED51A872F854C6372D818CA32D87A"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-010.png",
+      "sha256": "8622166D4711B5AA54F613359C7102BA29C78E057FF78AABC45CD1337A4E47CC"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-010.png.json",
+      "sha256": "680B8EF772DC37682960AE43CEC6CB9E591E975D47E36E93555935183379DF6B"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-010.txt",
+      "sha256": "DD8025C16C1329ECFEEC19C13E89685422D62E90C22538795D2311D4D2DDE0D5"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-011.png",
+      "sha256": "07EAD8A13DE0A3CD157204E20E9701501A04304FFF3582140342607948CC5D1E"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-011.png.json",
+      "sha256": "99CE465D0D2393046CBC81EAC1F0A2837F96AA0BB17D9C40FBB169798A935151"
+    },
+    {
+      "path": "source/manual/TK-MANUAL-pdf-011.txt",
+      "sha256": "96A74A9F3E46B49CBD3A07F480AD46EC3D9934A23AB5C85A74586510A727088F"
+    },
+    {
+      "path": "source/native/01-baseline.png",
+      "sha256": "44ACEB509702FC7370A83DBEFC7E892490BCC4BDA2C83364903BB2AD831D51FF"
+    },
+    {
+      "path": "source/native/01-baseline.png.json",
+      "sha256": "850C97686BA81D225CFAE097DF1974E49B94182E743AAFF25D455D4192E91F12"
+    },
+    {
+      "path": "source/native/01-baseline.png.json.action.json",
+      "sha256": "24C77464695622897C2ADE8B236794205E96CF1D54E946821BCE8E425BEAC870"
+    },
+    {
+      "path": "source/native/02-select-menu.png",
+      "sha256": "B8353CF6490661FEAC86885DF4E2CE74B6B36B147CFF053ED6D1389DBDA9BC64"
+    },
+    {
+      "path": "source/native/02-select-menu.png.json",
+      "sha256": "9717E8F96608199CC99BEBF1DAE83B5A1A8183C2A2F7F1C44AA4661BA046A8FD"
+    },
+    {
+      "path": "source/native/02-select-menu.png.json.action.json",
+      "sha256": "E4A8AD2219C010A47975D0214FA7A6F11F4CDBDF81B967566176B22EE59B7F85"
+    },
+    {
+      "path": "source/native/04-advanced-fresh.png",
+      "sha256": "18ED416F28EE01B22B9EC6D071329E8AE2BC558D78CD24C058EB58CA83ED9C91"
+    },
+    {
+      "path": "source/native/04-advanced-fresh.png.json",
+      "sha256": "29CFA6FEDA76B94DAFAC5E27C7B657FDA9E8CE059D6C2F590A574004E541CC6F"
+    },
+    {
+      "path": "source/native/04-advanced-fresh.png.json.action.json",
+      "sha256": "D92DDEA956482E35B4C9BD0555732B0EA4014D3A91CEE5AD27C58531E7AC1EE3"
+    },
+    {
+      "path": "source/native/05-advanced-cancel.png",
+      "sha256": "9017F5BF542B8DC6F91B9B76CF19FAB855812375D4F3D5B2FABA4D82A41132CE"
+    },
+    {
+      "path": "source/native/05-advanced-cancel.png.json",
+      "sha256": "38A7D93FB6978C2F7B177920D364131E7A53C251EDB21BE7D2CE5096A5D24929"
+    },
+    {
+      "path": "source/native/05-advanced-cancel.png.json.action.json",
+      "sha256": "517B582CCEF8FAADDF864CBE6B5411ED664F47A4B4B309A2949AB3BAB5C52C56"
+    },
+    {
+      "path": "source/native/06-display-menu.png",
+      "sha256": "B644A8390FB5A5317C828CE4F029171CCC2885FAEAB9F82FF51E6A902F464ADC"
+    },
+    {
+      "path": "source/native/06-display-menu.png.json",
+      "sha256": "394FF0179E5D2DB53F1ED6CB92077372DE4C555AB4171B74D5E9F213F3CA7CF4"
+    },
+    {
+      "path": "source/native/06-display-menu.png.json.action.json",
+      "sha256": "D43560A8AB0D79E3C0301F864E06035D4F8B741C61998327F9C6DE736C86F628"
+    },
+    {
+      "path": "source/native/07-display-cancel.png",
+      "sha256": "07DDBEE1679D742B5EBA29E55625F8FA23669D63D7525A46489B920538329747"
+    },
+    {
+      "path": "source/native/07-display-cancel.png.json",
+      "sha256": "BD34125B72081A58F2C82FC7204C54DF5256FEFCC248300CE08D1217F7BF802A"
+    },
+    {
+      "path": "source/native/07-display-cancel.png.json.action.json",
+      "sha256": "8A727D70DF86FE5B7A6772A0A7C0ACF87AA1180AABE8B44A1EAA4BFC6E318399"
+    },
+    {
+      "path": "source/native/08-view-menu.png",
+      "sha256": "094317C3CE33ACB8BF403986B1FA18BE79DB684398066106254EFC8650710ABA"
+    },
+    {
+      "path": "source/native/08-view-menu.png.json",
+      "sha256": "5D31F8404C264E6334466540275F5DB15803E44E593DC143BE57167A93A80F42"
+    },
+    {
+      "path": "source/native/08-view-menu.png.json.action.json",
+      "sha256": "C854D8C82842D4A8C0553459EF9652FF1C7D64B3DB343710D3395DD1D2C28029"
+    },
+    {
+      "path": "source/native/09-front-view.png",
+      "sha256": "8F9B6A1CE36B027E4FD59978802D967EA318FD93795A153DFFDF49CADD944894"
+    },
+    {
+      "path": "source/native/09-front-view.png.json",
+      "sha256": "D0F4EABB51735DE49EF6AA2E0223C5E84BACC1AADCA756BBA3DFC58B8136306F"
+    },
+    {
+      "path": "source/native/09-front-view.png.json.action.json",
+      "sha256": "19E8AF3DDD31337B2738B033BFC639F60AB920A377D33352DCC75FB9560F5053"
+    },
+    {
+      "path": "source/native/10-measure-open.png",
+      "sha256": "8C9193CB5BF3E7CD5E8C263835850351125448D63DE22C7D1204C0C46E9F2F87"
+    },
+    {
+      "path": "source/native/10-measure-open.png.json",
+      "sha256": "91CB94CC76818DB68C22458B645B0147408B0320B153A170075C2419FF17E2AB"
+    },
+    {
+      "path": "source/native/11-measure-settled.png",
+      "sha256": "C7C2281108728B5571CDF4E1B3996A79330129016D5B3C0FBC50930D3CA290B7"
+    },
+    {
+      "path": "source/native/11-measure-settled.png.json",
+      "sha256": "2E1F60FE66BA962ADA9F1E8B9A1658A79E881A91C0DAABDFA0E53807B4E6F064"
+    },
+    {
+      "path": "source/native/11-measure-settled.png.json.action.json",
+      "sha256": "AEBD866286AA81E9B11533DB35C179C41F1E9A4F7564B3EEC0B6F8DADA2EA8D1"
+    },
+    {
+      "path": "source/native/12-measure-first.png",
+      "sha256": "8C6613396AA3783146E90C71FA07B9AFBE389DB492DF858ED339DF40F262C559"
+    },
+    {
+      "path": "source/native/12-measure-first.png.json",
+      "sha256": "A113F0801BC99AF5AF5756A2B3D57E4C09711E10D5447A124ECB4630720B8651"
+    },
+    {
+      "path": "source/native/12-measure-first.png.json.action.json",
+      "sha256": "436E8EB79DD58835972B20F623E7052CD9623E32A2CE35C4B35C6A8F4297417C"
+    },
+    {
+      "path": "source/native/13-measure-second.png",
+      "sha256": "6BA0205B53DFD9B1A7F9918B71F4E44BF7206D7DB054CD8EF321D7741D3AC76B"
+    },
+    {
+      "path": "source/native/13-measure-second.png.json",
+      "sha256": "F3F986A946ED2ECEEF28114D9BB5FD16F3DACFC46577227CD967E3BE322A1DBA"
+    },
+    {
+      "path": "source/native/13-measure-second.png.json.action.json",
+      "sha256": "7F5C36EA0FE915A9437DFA42C9226FA852102732A3C5A3CBA560E9278E7842C6"
+    },
+    {
+      "path": "source/native/14-context-menu.png",
+      "sha256": "814419C181D75C03E31783DB39E27A44F958456FE2ADB80C1DDF2655EA82E0B9"
+    },
+    {
+      "path": "source/native/14-context-menu.png.json",
+      "sha256": "21C3AA0DCA2FEB84E24D77C621224D3A3A53B599F6BF24B5D11AE026969DECC4"
+    },
+    {
+      "path": "source/native/14-context-menu.png.json.action.json",
+      "sha256": "A36DD476CC2AC1BE6AFFF614C7A1C152D09E00D87C044D619D093B9D4643FDB4"
+    },
+    {
+      "path": "source/native/15-zoom-menu.png",
+      "sha256": "32344D4B3FC10A6B475B81CEBEB35FFCDECB0D8736FBB56DC1DEAE862A97829D"
+    },
+    {
+      "path": "source/native/15-zoom-menu.png.json",
+      "sha256": "393B3937DE99FF5451CCAE2746B756CC8BD1D7A041273B7DCBB7B3DEB121423E"
+    },
+    {
+      "path": "source/native/15-zoom-menu.png.json.action.json",
+      "sha256": "6F78D3918DBA9F27DCF9DAC745F9DE5583BEAC108A5D44FA0204FF0D68C00FBA"
+    },
+    {
+      "path": "source/native/16-context-close.png",
+      "sha256": "D5C7F95C9443089467D3DE6629B65C1E4801BCBFE248304FCE2145314D475921"
+    },
+    {
+      "path": "source/native/16-context-close.png.json",
+      "sha256": "FC7C18F9DE248E9447A3DC983072D8B8F07B368F2A481E61689A16D51A5BE22E"
+    },
+    {
+      "path": "source/native/16-context-close.png.json.action.json",
+      "sha256": "9DCD087714BDEFDD35D0F6F6423B73DC151D6D23A44AF55CA5CD057329034E3F"
+    },
+    {
+      "path": "source/native/17-context-closed.png",
+      "sha256": "6BA0205B53DFD9B1A7F9918B71F4E44BF7206D7DB054CD8EF321D7741D3AC76B"
+    },
+    {
+      "path": "source/native/17-context-closed.png.json",
+      "sha256": "631722208D24554CCECCD33C5BAB3D5D231207280D1160DF820A540468AA976B"
+    },
+    {
+      "path": "source/native/17-context-closed.png.json.action.json",
+      "sha256": "EBAB186FB8EE490FA82805CC2D17382156BD71A2FFF6987DA53BF4BEC9BDB622"
+    },
+    {
+      "path": "source/native/18-select-again.png",
+      "sha256": "41DB27FCA7D8B922A4B239B2E03DEEABD6E9795B928AA30B6125C7E50C9D0327"
+    },
+    {
+      "path": "source/native/18-select-again.png.json",
+      "sha256": "DDA40693E44BF8D87DF45024ABF6CAC8B1EF8E95F93C503648B7C73D608EB28F"
+    },
+    {
+      "path": "source/native/18-select-again.png.json.action.json",
+      "sha256": "EE457A5D663B18A4D76E933BEBF78CFE6EC0BD1CE2D020894506879801BBE691"
+    },
+    {
+      "path": "source/native/19-select-layer.png",
+      "sha256": "2FE3EBD164AD42D58F60A163C237E68FB36604A4541C825FB3379E93ED604E88"
+    },
+    {
+      "path": "source/native/19-select-layer.png.json",
+      "sha256": "89FFB7364E30E9168A0CEDA0836A36A496AB9CC5CE7CEBE2397AB8D34F6E2890"
+    },
+    {
+      "path": "source/native/19-select-layer.png.json.action.json",
+      "sha256": "E0480E1DA2AB9ED9C7D049A0C7D1A2234156E09A7ED9594F056C479029541D59"
+    },
+    {
+      "path": "source/native/20-layer1-selected.png",
+      "sha256": "5384A0E16649BA05F30629835ED03AA1E9DA5F9A17E0A17A5BFE62287FFC115F"
+    },
+    {
+      "path": "source/native/20-layer1-selected.png.json",
+      "sha256": "3CF43BC9E49E7914ABE7D7F5EC76AEEF9078268C80FF939DB68D6AF5329DFA45"
+    },
+    {
+      "path": "source/native/20-layer1-selected.png.json.action.json",
+      "sha256": "FB0F82F0664934A2F675378E08C11435675593ED2D7B6C350BACF20AC95C36CB"
+    },
+    {
+      "path": "source/native/21-selection-cleared.png",
+      "sha256": "6BA0205B53DFD9B1A7F9918B71F4E44BF7206D7DB054CD8EF321D7741D3AC76B"
+    },
+    {
+      "path": "source/native/21-selection-cleared.png.json",
+      "sha256": "E4EAEB4FB2C0950CCF4BACE829606B63077F8FD503264600ABADC3BEA105289F"
+    },
+    {
+      "path": "source/native/21-selection-cleared.png.json.action.json",
+      "sha256": "DBF626F37D994FB9A7C24152942D94E46292A1D129734D16CDDCB3AB9C2319DB"
+    },
+    {
+      "path": "source/native/22-display-again.png",
+      "sha256": "CC5F9A3DB4F32454E74578560C425618C600F7EA1C92D357472E2336A50819A7"
+    },
+    {
+      "path": "source/native/22-display-again.png.json",
+      "sha256": "BCA5C5867D7B5D9C48A9CCF0EC353B1700514ACC90C57F2EFD21DAD78BB7243C"
+    },
+    {
+      "path": "source/native/22-display-again.png.json.action.json",
+      "sha256": "E9ED8C174D4181989076E9FE684B1E05AB225EB42305D70E07A2C99868BC1FBC"
+    },
+    {
+      "path": "source/native/23-theme-menu.png",
+      "sha256": "3C4A380C0ABE2CD16EFC4A749F0BC763514FFC67258EEC5EA63B3C6C43C42363"
+    },
+    {
+      "path": "source/native/23-theme-menu.png.json",
+      "sha256": "7CCB673BA455E927B038455C28CA0CBB8ECB27CFE75060A531319039614F7509"
+    },
+    {
+      "path": "source/native/23-theme-menu.png.json.action.json",
+      "sha256": "6FAA26BF4E1F3E1BC81B2D8F531A433ACAB14E08C514549FEC536D8E2F8868A7"
+    },
+    {
+      "path": "source/native/24-language-menu.png",
+      "sha256": "8C6C9B69EE9126C39B2AAEADE83071CB3FCE33845A1EB24CCC73B6DC26902017"
+    },
+    {
+      "path": "source/native/24-language-menu.png.json",
+      "sha256": "FD6BC8F5E27D6ACEFFA78FF4EE8E836644700B5F879969CFE149C494DE3DF1DB"
+    },
+    {
+      "path": "source/native/24-language-menu.png.json.action.json",
+      "sha256": "558E1E8FD3375EA95EADD09D3EB27C68F39B61B6CF1A8791B77D8BD1615C1638"
+    },
+    {
+      "path": "source/native/25-language-close.png",
+      "sha256": "97FEC23BFA94BFA8DAAF9F8B1CB21E3C605BE9B03FA2DCFB9AB20184E296C147"
+    },
+    {
+      "path": "source/native/25-language-close.png.json",
+      "sha256": "95F0DDC1BC2FAD7A047126258126A5716560C9623C26AB140A8C6F801D145813"
+    },
+    {
+      "path": "source/native/25-language-close.png.json.action.json",
+      "sha256": "B5492AFAB06FEBA71B1BCA9BF053769A24B54BFCF17701D0266E83A3C09B675D"
+    },
+    {
+      "path": "source/native/26-display-closed.png",
+      "sha256": "F57624038945EE8B609B4059FC4E429F2DCCD26C85898FB9EE5DCD3FD4BE27D1"
+    },
+    {
+      "path": "source/native/26-display-closed.png.json",
+      "sha256": "D479C2E98076510B0184B9CDAECAA5908ED2CE4D5B8B565D9979E1B5545C30DC"
+    },
+    {
+      "path": "source/native/26-display-closed.png.json.action.json",
+      "sha256": "E5F266B382A8B7AAB0BF692322055B35C58FD1F48B7339F85FB63EB706FB7BA7"
+    },
+    {
+      "path": "source/native/27-view-restore-menu.png",
+      "sha256": "58FC8EB6BDD81D1468E029387954C23500EFFFF1AE8B61CF8E4D3A766AEB2713"
+    },
+    {
+      "path": "source/native/27-view-restore-menu.png.json",
+      "sha256": "537DFDA0FAA4C9973DBD069D9EF73404700115CD998409C909591E512CE88FFD"
+    },
+    {
+      "path": "source/native/27-view-restore-menu.png.json.action.json",
+      "sha256": "E27507DB030DFB8DD8C6D90A2341D10E00A9A22245069BF303B38BF4A767CE4C"
+    },
+    {
+      "path": "source/native/28-final-full-view.png",
+      "sha256": "EBDD50A18598FBD50AF5529D85375970CB59ADF450254272CD109C289CD053C5"
+    },
+    {
+      "path": "source/native/28-final-full-view.png.json",
+      "sha256": "3483B7CBC0376BE59DB4F9DA4056F74057005FC7523EB0C14D82CD1C4FD3A1FC"
+    },
+    {
+      "path": "source/native/29-qt-current.png",
+      "sha256": "B40F54DF3342980814AC47C2E34D489AD203753FA4AF13416D013EDEC2E0C0CB"
+    },
+    {
+      "path": "source/native/29-qt-current.png.json",
+      "sha256": "CDA1237E3AE83AE1C0C770A6B533757E2C34C7D7AC24921CBBC0864E36FC6544"
+    },
+    {
+      "path": "source/reference/raw.png",
+      "sha256": "AA27DC00A4226188546D813E315BC7ABA7859D1A4407C20B56B7925477859921"
+    },
+    {
+      "path": "source/reference/start.png",
+      "sha256": "E598DF7EFDA6E8C9DD35963A1E15500606BDEC7DBEB70943B9077DC4A7EA78A8"
+    },
+    {
+      "path": "SOURCE-STUDY.md",
+      "sha256": "3EA439C251CBE903AA078181B4D4C196AF5617DE3B817B76FDBEDC998FD60886"
+    },
+    {
+      "path": "SOURCE_MANIFEST.md",
+      "sha256": "2ED7E99D5D5079B220EF13C1FA5440857B84E307886A19297E23CD670B0A9B24"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "23B7DB90E43BAEEE6471253C1DB179DE37260105CC030ED0DC3AF472B9807246"
+    },
+    {
+      "path": "view.css",
+      "sha256": "565307F087EFDE534ADC0036943370B7318090EED1D37AA2511491412DF97A45"
+    },
+    {
+      "path": "view.js",
+      "sha256": "B316F940951D5F62DFD7D87F50E8B8C60044F2619631EF22F58817B0BB8A933D"
+    },
+    {
+      "path": "viewport.css",
+      "sha256": "BDBCAAA5DF2A07714CF34DDAC28D92ADA802EFC7C165ECC802BD9D1247309D27"
+    },
+    {
+      "path": "viewport.js",
+      "sha256": "28476D2C2F2D33B8C25053A66C2B0B6BC2F1AB27788E8813593C32509249835C"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "E4E93039E716C14A82D4BC7FC9C1FE7CF2FDF1B8BE5F92B613A9332E291C60EC"
+    },
+    {
+      "path": "workflow-checks-r2.png",
+      "sha256": "7E7EFCB7630C04A034627264CB0387D3223514D6CEEC528167EADE753CFBCEF4"
+    }
+  ]
+}

@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "id": "GP-12-CLEAR-MOVE",
+  "survey_date": "2026-11-20",
+  "recorded_at": "2026-11-20T13:25:14.624720+07:00",
+  "status": "CLEAR_MOVE_RESTORES_ORIGINAL_POSITION_SINGLE_UNDO_RECORDED_BOUNDED",
+  "full_behavior": "GP-12/GP-09 PARTIAL",
+  "sources": [
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\raytools\\TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02\\fixtures\\gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": [
+    {
+      "physical_page": 46,
+      "printed_page": 46,
+      "section": "2.3.9",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-046.png",
+      "image_sha256": "16e0e7892b433c0b360cec1abb29a8e445d123b195fdfde5b2a9595fdd1fc671",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-046.txt",
+      "text_sha256": "b267b902a75e125d834d8ac56b290c86fa79ea8843e1985f2a46d58c770d5d3c"
+    },
+    {
+      "physical_page": 48,
+      "printed_page": 48,
+      "section": "2.3.12",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.png",
+      "image_sha256": "d9938133cd5e1cd9895e55cfccbbd618875f99bdb9d579f7af9bc6f17d7812db",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.txt",
+      "text_sha256": "56bedebc00c60e29e21abee07500540f5aa470e63d28016918efb219cb1591ba"
+    }
+  ],
+  "context": {
+    "exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "image_size": [
+      1364,
+      726
+    ],
+    "client_dpi_monitor": "NOT_SEPARATELY_MEASURED",
+    "build": "2.0.0.53437 inherited; About not reopened",
+    "fixture": "Preexisting gp08-square-array-r0-20261119: rectangular80x80/R0/t2/L200;8 sharp12x20 rectangles/2ends",
+    "preserved": "Unselected preexisting Microjoint gap on hole4; no Undo of that edit",
+    "display": "Bottom view inherited/unchanged; Serial/start markers visible; checksOFF/Results empty",
+    "selection": "Only right-column second hole5 selected02; Move then reselect moved edge09. No whole-part/checkbox scope tested."
+  },
+  "parameters": {
+    "entry": "X0mm/Y0mm",
+    "trial": "X+3mm/Y+6mm; fresh AX06 and PNG06 before Confirm07",
+    "verified": "Reopen18 X0/Y0mm matches03 full-form hash; Cancel19; no additional Move"
+  },
+  "findings": [
+    {
+      "level": "MANUAL",
+      "statement": "Manual46 says Move translates selected graphic in X/Y; example3/6mm is not factory-default or frame proof. Manual48 describes specified-process Clear and visibly lists Clear move."
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "One selected closed contour5, Move07 X3/Y6; Esc08 shows shifted green path down-left in this Bottom view with white original outline. Eight hole serials remain, no new group.",
+      "images": [
+        "01",
+        "02",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Clear move11 on selected moved5, Esc12 returns target contour/start marker/serial to original raster; white original overlay disappears. Entire hole-array RGB01=12; no warning/modal.",
+      "images": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "One actual Undo13 logs Undo: Clear move and restores moved green contour plus white original overlay. Entire fixed viewport RGB08=13, zero differences.",
+      "images": [
+        "13"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Unselected gap4 and all other visible hole positions/serials retained. CleanupUndoMove14 restores original array; final20 target/array RGB equals01.",
+      "images": [
+        "01",
+        "08",
+        "12",
+        "13",
+        "14",
+        "20"
+      ]
+    },
+    {
+      "level": "OBSERVED",
+      "statement": "Post-cleanup click Move with no selection14 sent2/2 but opened no Move dialog; expected-title aftercapture failed. Fresh16 confirms main/no dialog. New qualification17 then Move18 opens reset0/0 form; Cancel19/Esc20. No input replay.",
+      "images": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "level": "OPEN",
+      "statement": "No new native mm coordinates measured. Raster bboxes report screen pixels, not physical dimensions or world axes. Earlier GP-09 quantitative evidence is separate; no coordinate values imported as current measurements."
+    }
+  ],
+  "images": [
+    {
+      "path": "debug_output/gp12-clear-move-20261120/01-entry.png",
+      "sha256": "06745b7899ae85c2add5dbce59b8f1656f294e0cef3b80b5314364cdcdb505bb",
+      "captured_at": 1795155381.1451912,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/02-hole5-selected.png",
+      "sha256": "4bbdbebc52e0664a91d0e10ad93fc94db32d68cc2077e6a4837003843fc34650",
+      "captured_at": 1795155410.3076327,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/03-move-form.png",
+      "sha256": "4e3ede43ce9897edbb02ab06917eb36ef5b3b370a63422bf4f0fc47e0f822698",
+      "captured_at": 1795155425.2626832,
+      "window": {
+        "hwnd": 16191394,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Move",
+        "rect": [
+          510,
+          203,
+          855,
+          525
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        345,
+        322
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/04-x3.png",
+      "sha256": "0f18f3f27582884e0223b23e7016e9a99291e13c5b464c4fe886064eb8ce4b6a",
+      "captured_at": 1795155443.5124528,
+      "window": {
+        "hwnd": 16191394,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Move",
+        "rect": [
+          510,
+          203,
+          855,
+          525
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        345,
+        322
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/05-x3-y6.png",
+      "sha256": "0d64794039404028b0d529ac19dcda3a797a3d12c657e3cdb490d37e8de14136",
+      "captured_at": 1795155455.779749,
+      "window": {
+        "hwnd": 16191394,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Move",
+        "rect": [
+          510,
+          203,
+          855,
+          525
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        345,
+        322
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/06-params-committed.png",
+      "sha256": "5e686e4a4038efa1c81e9430ba8d1960e640ac6146f76b565aaa5a9a399b51fb",
+      "captured_at": 1795155467.221324,
+      "window": {
+        "hwnd": 16191394,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Move",
+        "rect": [
+          510,
+          203,
+          855,
+          525
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        345,
+        322
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/07-moved-selected.png",
+      "sha256": "028c87f29d67d557d66b357fac649fa910fbbf3daa975bc8678f7de63215b832",
+      "captured_at": 1795155480.4434443,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/08-moved-solid.png",
+      "sha256": "7fe9a90b1686878890930a9ba608a6106a107e597c9144082375f5b47291eabb",
+      "captured_at": 1795155491.7629168,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/09-moved-selected.png",
+      "sha256": "c28e28c6bc56c4f06efc996b641d3fb16393eccf29fce7c195df9aad493c7a6d",
+      "captured_at": 1795155505.947506,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/10-clear-menu.png",
+      "sha256": "e6f1ad49db1275915d2266df2ad60bf769171c8597a70b411ed6a7bd33feb62b",
+      "captured_at": 1795155519.4302292,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/11-cleared-selected.png",
+      "sha256": "09d6d366cdcfb9b0266cf34130f306d4bfb55b1569383a50ef41ed1c7125714d",
+      "captured_at": 1795155531.4355593,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/12-cleared-solid.png",
+      "sha256": "1c08d411a7aa591fa8d0994d084df57ba02e20e9a237bfdee23f5d8b7ec5f6ab",
+      "captured_at": 1795155543.6007507,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/13-undo-clear.png",
+      "sha256": "8996df8363085f7d3ff4f981b037dd7a3d05f1f9eb7eda521e3c3e5e27766240",
+      "captured_at": 1795155558.4001744,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/14-cleanup-undo-move.png",
+      "sha256": "d3ce16a3464edabb88fd188ec82656160ff40816b3e0fa8fcc282df24a092088",
+      "captured_at": 1795155573.4813297,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/16-after-recheck-attempt.png",
+      "sha256": "aff3bc16f073f0193a71c791782a78fec14bc11c6e2b16843a86d88fded34639",
+      "captured_at": 1795155598.762241,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/17-select-recheck.png",
+      "sha256": "9da0f1d60f59a7a9b8e26d8ca9b42d383c7bd7cba98d0ae819da11f1390e06ce",
+      "captured_at": 1795155613.8032377,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/18-form-recheck.png",
+      "sha256": "4e3ede43ce9897edbb02ab06917eb36ef5b3b370a63422bf4f0fc47e0f822698",
+      "captured_at": 1795155630.6189575,
+      "window": {
+        "hwnd": 36833076,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Move",
+        "rect": [
+          510,
+          203,
+          855,
+          525
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        345,
+        322
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/19-cancel-recheck.png",
+      "sha256": "9da0f1d60f59a7a9b8e26d8ca9b42d383c7bd7cba98d0ae819da11f1390e06ce",
+      "captured_at": 1795155643.2757468,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    },
+    {
+      "path": "debug_output/gp12-clear-move-20261120/20-final-solid.png",
+      "sha256": "8f7dfe01bab4bbc3ca12721f6163d1760bd209b982053a53572b0851308a7cbc",
+      "captured_at": 1795155664.40315,
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "visually_opened": true
+    }
+  ],
+  "transport": {
+    "native_capture": "INHERITED_UNVERIFIED; no new screenshot retry/reset",
+    "native_inventory_accessibility": "Entry/form/final used; no activation/new geometry input",
+    "fallback": "Authorized exact-exe/PID/hash/snapshot/foreground/hit/freshness guards unchanged",
+    "receipt_count": 15,
+    "receipts": [
+      {
+        "path": "debug_output/gp12-clear-move-20261120/01-entry.png.json.action.json",
+        "sha256": "91067f6bcc46d61a7b3b0360d6c35d2abef718e5c0c47ff523cc8bd9eed7641e",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/02-hole5-selected.png.json.action.json",
+        "sha256": "e26d472e1dff2ce00492a156dd74911a781c33b184908f3f3d5937d07cef1f1e",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/06-params-committed.png.json.action.json",
+        "sha256": "0d57a549ff795deaec2166075289b76aaf6374bc7ff91b97bf8f16a29d8384c6",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/07-moved-selected.png.json.action.json",
+        "sha256": "cdc979f408d48dd493d3bf98f1e347be81892caae4d623dcedf7265348bbd93c",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": null,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/08-moved-solid.png.json.action.json",
+        "sha256": "bb9ddd079e0b32c16667e3b0bed1b7513e3fe5e65fef8303e75a3692439989fd",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/09-moved-selected.png.json.action.json",
+        "sha256": "15a817c4f2f0639a04bece51117a7b25c8b6f7efc351ad0d56c5a248a236394d",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/10-clear-menu.png.json.action.json",
+        "sha256": "edd47088f3a3f3a47e0db0068b04fbd0e8295f60cda2b6ab124be9018dcaef4f",
+        "action": "popup-click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/11-cleared-selected.png.json.action.json",
+        "sha256": "130ea2fdab0669d07b956fc493e11b926613cb559ad579e7879756f74cfd2623",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": null,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/12-cleared-solid.png.json.action.json",
+        "sha256": "80336b98763e35dd3597cfc6d75947290a51ad7dfc6848b38472413f8631f6ab",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/13-undo-clear.png.json.action.json",
+        "sha256": "a717bbb27b05149cf6c9c15dbd6b34da5bf75e492ae695cc18d86dd54c684ee2",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/14-cleanup-undo-move.png.json.action.json",
+        "sha256": "fe2c85323270a90d2b81f2f1ec28c2ba7866f752a9af61ec6cf0ab258ed44077",
+        "action": "click",
+        "status": "REFUSED_OR_FAILED",
+        "input_inserted": 2,
+        "error": "Expected one visible TubeKit window named 'Move'; found 0"
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/16-after-recheck-attempt.png.json.action.json",
+        "sha256": "aafe16a2f468dc479a47fc61056e2515b94a778d53a64cb576be8cc0b8068d3f",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/17-select-recheck.png.json.action.json",
+        "sha256": "4bdf6fb27c9fab69fb6fddcf16d28aa8e8387a923780beb2606c0af3331566da",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/18-form-recheck.png.json.action.json",
+        "sha256": "54139f7efcec859c1dc62defe781dc37e72dddbd811a12656f530dd32d1cce33",
+        "action": "click",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": 2,
+        "error": null
+      },
+      {
+        "path": "debug_output/gp12-clear-move-20261120/19-cancel-recheck.png.json.action.json",
+        "sha256": "f4a06ddc50238164b11403930356b0cfe7172cfa05e04a6285fd447bd947c4c1",
+        "action": "escape",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "input_inserted": null,
+        "error": null
+      }
+    ],
+    "receipt_statuses": {
+      "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED": 14,
+      "REFUSED_OR_FAILED": 1
+    },
+    "actions": {
+      "click": 11,
+      "escape": 3,
+      "popup-click": 1
+    },
+    "native_input_actions": [
+      {
+        "action": "sky.set_value X=3",
+        "after_image": "04",
+        "after_ax": "AX-x3.json"
+      },
+      {
+        "action": "sky.set_value Y=6",
+        "after_image": "05",
+        "after_ax": "AX-x3-y6.json"
+      },
+      {
+        "action": "sky.press_key Tab",
+        "after_image": "06",
+        "after_ax": "AX-params-confirm.json"
+      }
+    ],
+    "aftercapture_failures": 1,
+    "input_replays": 0,
+    "helper_or_security_changes": false,
+    "recovery": "Source14 sent2/2; expected Move modal absent; fresh inventory/main capture16, no repeat; select17 qualifies new context before open18"
+  },
+  "restoration": {
+    "own_edits_undone": 2,
+    "clear_undo": "13",
+    "move_cleanup": "14",
+    "parameters": "18 X0/Y0 matches03; Cancel19",
+    "final": "20-final-solid.png: original part/no selection/menu/modal; checksOFF/Results empty; original gap4 preserved",
+    "no_input_after_final": true,
+    "next_undo": "Preexisting Manual microjoint; DO NOT RUN",
+    "processes": "TubeKit23776 retained for ongoing survey; preexisting R51 PID22856 untouched; no GUI process created/closed",
+    "session_not_disk": "History/log/redo stack differ; no Save/Export/session or disk equality claim"
+  },
+  "raster_checks": {
+    "clear_restores_original_viewport": {
+      "a": "01-entry.png",
+      "b": "12-cleared-solid.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "RGB",
+      "changed_pixels": 310,
+      "difference_bbox_xyxy": [
+        856,
+        134,
+        923,
+        139
+      ]
+    },
+    "one_undo_restores_moved_viewport": {
+      "a": "08-moved-solid.png",
+      "b": "13-undo-clear.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "cleanup_restores_original_viewport": {
+      "a": "01-entry.png",
+      "b": "20-final-solid.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "mode": "RGB",
+      "changed_pixels": 310,
+      "difference_bbox_xyxy": [
+        856,
+        134,
+        923,
+        139
+      ]
+    },
+    "clear_restores_entire_hole_array": {
+      "a": "01-entry.png",
+      "b": "12-cleared-solid.png",
+      "roi_xyxy": [
+        750,
+        195,
+        905,
+        540
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "cleanup_restores_entire_hole_array": {
+      "a": "01-entry.png",
+      "b": "20-final-solid.png",
+      "roi_xyxy": [
+        750,
+        195,
+        905,
+        540
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "form_reset": {
+      "a": "03-move-form.png",
+      "b": "18-form-recheck.png",
+      "roi_xyxy": [
+        0,
+        0,
+        345,
+        322
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "move_changes_target": {
+      "a": "01-entry.png",
+      "b": "08-moved-solid.png",
+      "roi_xyxy": [
+        835,
+        290,
+        901,
+        365
+      ],
+      "mode": "green",
+      "changed_pixels": 400,
+      "difference_bbox_xyxy": [
+        846,
+        300,
+        880,
+        357
+      ]
+    },
+    "clear_restores_target": {
+      "a": "01-entry.png",
+      "b": "12-cleared-solid.png",
+      "roi_xyxy": [
+        835,
+        290,
+        901,
+        365
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "undo_restores_target": {
+      "a": "08-moved-solid.png",
+      "b": "13-undo-clear.png",
+      "roi_xyxy": [
+        835,
+        290,
+        901,
+        365
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "unselected_gap4_unchanged": {
+      "a": "01-entry.png",
+      "b": "08-moved-solid.png",
+      "roi_xyxy": [
+        760,
+        290,
+        815,
+        350
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "other_contours_above_unchanged": {
+      "a": "01-entry.png",
+      "b": "08-moved-solid.png",
+      "roi_xyxy": [
+        750,
+        200,
+        905,
+        280
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "other_contours_below_unchanged": {
+      "a": "01-entry.png",
+      "b": "08-moved-solid.png",
+      "roi_xyxy": [
+        750,
+        375,
+        905,
+        540
+      ],
+      "mode": "RGB",
+      "changed_pixels": 0,
+      "difference_bbox_xyxy": null
+    }
+  },
+  "target_raster": {
+    "01": {
+      "green": {
+        "pixels": 213,
+        "bbox_xyxy": [
+          853,
+          300,
+          880,
+          345
+        ]
+      },
+      "white": {
+        "pixels": 150,
+        "bbox_xyxy": [
+          876,
+          297,
+          893,
+          326
+        ]
+      }
+    },
+    "08": {
+      "green": {
+        "pixels": 199,
+        "bbox_xyxy": [
+          846,
+          313,
+          874,
+          357
+        ]
+      },
+      "white": {
+        "pixels": 287,
+        "bbox_xyxy": [
+          853,
+          301,
+          887,
+          344
+        ]
+      }
+    },
+    "12": {
+      "green": {
+        "pixels": 213,
+        "bbox_xyxy": [
+          853,
+          300,
+          880,
+          345
+        ]
+      },
+      "white": {
+        "pixels": 150,
+        "bbox_xyxy": [
+          876,
+          297,
+          893,
+          326
+        ]
+      }
+    },
+    "13": {
+      "green": {
+        "pixels": 199,
+        "bbox_xyxy": [
+          846,
+          313,
+          874,
+          357
+        ]
+      },
+      "white": {
+        "pixels": 287,
+        "bbox_xyxy": [
+          853,
+          301,
+          887,
+          344
+        ]
+      }
+    },
+    "20": {
+      "green": {
+        "pixels": 213,
+        "bbox_xyxy": [
+          853,
+          300,
+          880,
+          345
+        ]
+      },
+      "white": {
+        "pixels": 150,
+        "bbox_xyxy": [
+          876,
+          297,
+          893,
+          326
+        ]
+      }
+    }
+  },
+  "visual_log_transcript": [
+    "(11/20 13:17:57) Command: Move",
+    "(11/20 13:18:48) Command: Clear move",
+    "(11/20 13:19:15) Undo: Clear move",
+    "(11/20 13:19:30) Undo: Move"
+  ],
+  "entry_log_prefix_preserved": true,
+  "derived_comparison": {
+    "path": "debug_output/gp12-clear-move-20261120/comparison.png",
+    "sha256": "f74f04c5ea46d5d0e4cd3c3ec728a40ff8c4596e75728df427a645b3cdd6d3c3",
+    "visually_opened": true
+  },
+  "derived_top_boundary": {
+    "path": "debug_output/gp12-clear-move-20261120/top-boundary-detail.png",
+    "sha256": "8f6036b40794da05eb6e8fba25e958d28e1c73d97896926d35452ea08f4e6733",
+    "visually_opened": true
+  },
+  "evidence_qa": "PASS saved-evidence only; no production build/tests",
+  "remaining": [
+    "Two other visible Clear branches: intersecting hole, weldseam compensation",
+    "Move Clear: repeated accumulated Move, multiselect/whole-part/checked/empty/repeat/Redo/mixed processes/nest/shared-source and other faces/curved scopes",
+    "New native mm coordinate measurement, physical topology/internal IDs/cache/NC/SaveOpen/algorithm remain OPEN",
+    "Full GP-12/GP-09 remain PARTIAL; Qt capability unchanged"
+  ],
+  "next_proposed": "GP-12 — Clear intersecting hole: qualify một lỗ có Intersecting hole process, rồi kiểm Clear và một Undo. Chưa chạy."
+}

@@ -1,0 +1,436 @@
+{
+  "wave_id": "WAVE-2A",
+  "title": "Everyday Graphic Process, 3D Contour Picking & 4-Axis Wall-Thickness Compensation (r54)",
+  "spec_path": "docs/plans/qt-cam/34-wave2a-graphic-process-core-spec.md",
+  "plan_path": "docs/plans/qt-cam/34-wave2a-graphic-process-core.md",
+  "cmake_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+  "ctest_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+  "node_exe": "C:/Program Files/nodejs/node.exe",
+  "python_exe": "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+  "build_dir": "out/build/windows-cam",
+  "core_build_dir": "out/build/windows-core",
+  "configuration": "Debug",
+  "max_status_lines": 150,
+  "max_debug_attempts": 4,
+  "supervisor_inbox": "docs/plans/qt-cam/SUPERVISOR-INBOX.json",
+  "audit_log_path": "debug_output/wave2a-baseline/gate-events.jsonl",
+  "pinned_binaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC"
+  },
+  "updated_at": "2026-11-24T20:09:44+00:00",
+  "hard_constraints": [
+    "4-AXIS VERTICAL/NORMAL CUTTING HEAD ONLY: normalLocal MUST stay perpendicular to longitudinal axis (+X) with |normal.x| < 1e-9 everywhere; NEVER implement 5-axis bevel head tilt.",
+    "Preserve 100% of the 12-button Graphic process Ribbon shell (398x102) from B07 and outer frame dimensions/existing widget names of BasicCraftDialog & BasicCraftMenu from B03, plus StandardPartDialog (B02).",
+    "On ApprovedToolButton in Qt6, QAction::setMenu attaches the popup to button->defaultAction()->menu(), NOT button->menu() (which stays nullptr).",
+    "Every Craft mutation must push an atomic Undo/Redo snapshot; no-op commands (empty selection, repeated Clear on clean contour, matching CW/CCW) MUST NOT add dummy Undo entries.",
+    "NEVER run git commands (git is not installed on this workstation).",
+    "NEVER delete any file or directory without explicit user approval.",
+    "NEVER modify docs/approved/ or overwrite laser-tube-cam-ui-r51.exe, laser-tube-cam-ui-pc-r01.exe, laser-tube-cam-ui-r52.exe, or laser-tube-cam-ui-r53.exe.",
+    "Keep docs/PROJECT_STATUS.md and docs/QT_CAPABILITY_STATUS.md under 150 lines; do NOT prepend micro-logs."
+  ],
+  "milestones": [
+    {
+      "id": "W2A-M1",
+      "title": "Core CraftState Schema, Per-Process Clear & Backward-Compatible .ltcp Codec",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/craft_intent.h",
+        "src/core/craft_intent.cpp",
+        "src/io/LtcpAuthoring.cpp",
+        "tests/test_craft_intent.cpp",
+        "tests/test_r5_codec.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T14:11:28+00:00",
+      "summary": "M1 schema, selective Clear helpers, validation and backward-compatible LTCP round-trip pass (361 core tests).",
+      "completed_at": "2026-11-24T14:29:19+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2A-M2",
+      "title": "4-Axis Compensation Engine (Round/Sharp + GP-04 Wall-Thickness Max/Min) & Hole Move",
+      "status": "DONE",
+      "build_targets": [
+        "compensation_tests",
+        "g4_geometry_tests",
+        "recognition_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "compensation_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/compensation_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        },
+        {
+          "name": "recognition_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/recognition_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/compensation/CamCraftGeometry.h",
+        "src/compensation/CamCraftGeometry.cpp",
+        "src/compensation/CamCraftOffset.cpp",
+        "src/compensation/CamCraftProducer.cpp",
+        "tests/test_cam_craft_geometry.cpp",
+        "tests/test_cam_craft_sources.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 3,
+      "started_at": "2026-11-24T14:29:19+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T14:53:24+00:00",
+          "note": "Focused RED: STEP projection missing although bore topology exists; inspect getCutLoops vs face loop IDs and source copy boundary. Miter Max test returns zero shift; inspect explicit cutoffEnd and signed camEndBounds per face before adjusting envelope."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T14:58:46+00:00",
+          "note": "Topology pairing fixed and STEP Max/Min 0/0.5 pass. Reproduced advisory ADV-W2A-03 with 255-sample Min envelope at 0.5mm: short lens chord collapses. Apply kerf to outer/inner closed loops inside envelope as supervisor permits. Miter with nonzero kerf also needs preferred face only at ambiguous sharp-corner axial spans, not on shifted regular face spans."
+        },
+        {
+          "attempt": 3,
+          "at": "2026-11-24T15:00:22+00:00",
+          "note": "Density 255 Min+0.5 reproduced micro-chord failure; kerf-inside-envelope fix now passes STEP combinations. Remaining RED is strictly miter45 Min+0.5 periodic offset reversing a short edge near normal-transition connector. Diagnose local join and trim consumed offset spans rather than increasing tolerance."
+        }
+      ],
+      "summary": "Move, Round/Sharp, real STEP inner-wall Max/Min with zero and 0.5mm kerf, and miter envelope pass; 11 compensation, 132 geometry, 12 recognition tests; vertical 4-axis normals preserved.",
+      "completed_at": "2026-11-24T15:09:11+00:00",
+      "verification_steps": [
+        {
+          "step": "build:compensation_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:recognition_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:compensation_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:recognition_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2A-M3",
+      "title": "Reverse, Overcut/Gap/Seal, Outer/Inner Lead Flip, Outside Plate & Check Lead",
+      "status": "DONE",
+      "build_targets": [
+        "g4_geometry_tests",
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        },
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/compensation/CamCraftStart.cpp",
+        "src/compensation/CamCraftJoints.cpp",
+        "src/compensation/CamCraftLeads.cpp",
+        "src/compensation/CamCraftLeadValidation.cpp",
+        "tests/test_cam_craft_start.cpp",
+        "tests/test_cam_craft_edges.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T15:09:11+00:00",
+      "summary": "141 geometry and 359 core tests PASS; exact closure/Reverse/manual joints and leads; pre-closure reference resolves ADV-W2A-04; Gap/Overcut/Move-only/Reverse-only pass G4; canonical radial normals preserved.",
+      "completed_at": "2026-11-24T15:25:48+00:00",
+      "verification_steps": [
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2A-M4",
+      "title": "3D Contour-Point Solver & Interactive Viewport Picking (Place on contour)",
+      "status": "DONE",
+      "build_targets": [
+        "g4_geometry_tests",
+        "layer_ui_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        },
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/toolpath/CamContourPointPicker.h",
+        "src/toolpath/CamContourPointPicker.cpp",
+        "src/ui/TubeViewerWidget.h",
+        "src/ui/TubeViewerWidget.cpp",
+        "src/ui/dialogs/BasicCraftDialogs.cpp",
+        "tests/test_cam_viewport_ui.cpp",
+        "tests/test_cam_viewer_ui.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 1,
+      "started_at": "2026-11-24T15:25:48+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T15:50:19+00:00",
+          "note": "Solver edge failures: preserve existing MicrojointIntent.batchEnabled on manual append; clamp open endpoint ratio and retain near-endpoint projection within tolerance."
+        }
+      ],
+      "summary": "3D contour solver exact surface projection, open-endpoint canonical ratio, batch-preserving manual microjoints, and interactive Start/Microjoint picking with composition-frame references; g4_geometry_tests 146 PASS, layer_ui_tests 202 PASS.",
+      "completed_at": "2026-11-24T16:12:59+00:00",
+      "verification_steps": [
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2A-M5",
+      "title": "Qt Dialogs/Menus, Atomic Craft Undo/Redo & 3-Cycle .ltcp G3/G4 Persistence",
+      "status": "DONE",
+      "build_targets": [
+        "layer_ui_tests",
+        "persistence_ui_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        },
+        {
+          "name": "persistence_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/dialogs/GraphicProcessDialogs.h",
+        "src/ui/dialogs/GraphicProcessDialogs.cpp",
+        "src/ui/dialogs/BasicCraftDialogs.h",
+        "src/ui/dialogs/BasicCraftDialogs.cpp",
+        "src/ui/RibbonToolbar.cpp",
+        "src/ui/MainWindow.cpp",
+        "src/ui/CamGenerationFlow.cpp",
+        "tests/test_craft_ui.cpp",
+        "tests/test_g3_reconstruction.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 1,
+      "started_at": "2026-11-24T16:12:59+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T16:50:57+00:00",
+          "note": "M5 RED/GREEN: implemented Wave2A process dialogs and menu wiring; fixed LeadIn/LeadOut clear neutral type and disabled axial Move field for mixed selections. Targeted CraftProcessWave2AUi 3/3, G3 persistence 16/16, geometry Wave2A 66/66 pass."
+        }
+      ],
+      "summary": "Wave2A Qt dialogs/menus, atomic Clear/Move/Reverse/Closure/Lead adjustments with undo/redo, defaultAction menu safety, and persistence. Verified layer_ui_tests 205 PASS, persistence_ui_tests 41 PASS including G3Wave2A 3-cycle Save/Open + G4 vertical-normal export, g4_geometry_tests 146 PASS including STEP oblique Max/Min.",
+      "completed_at": "2026-11-24T17:43:49+00:00",
+      "verification_steps": [
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:persistence_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:persistence_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2A-M6",
+      "title": "Side-by-Side Build (r54), Full CTest Regression, 15/15 Baselines & Visual QA Closure",
+      "status": "DONE",
+      "build_targets": [
+        "ALL_BUILD"
+      ],
+      "test_commands": [
+        {
+          "name": "full_windows_cam_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-cam"
+        },
+        {
+          "name": "full_windows_core_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-core"
+        },
+        {
+          "name": "python_tools_tests",
+          "kind": "python_unittest"
+        }
+      ],
+      "required_files": [
+        "src/ui/Wave2ADiagnostics.h",
+        "src/ui/Wave2ADiagnostics.cpp",
+        "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r54.exe",
+        "docs/reviews/qt-wave2a/R54-VERIFICATION.md",
+        "docs/reviews/qt-wave2a/R54-EVIDENCE.json"
+      ],
+      "evidence_markdown": "docs/reviews/qt-wave2a/R54-VERIFICATION.md",
+      "evidence_json": "docs/reviews/qt-wave2a/R54-EVIDENCE.json",
+      "require_full_regression": true,
+      "require_baseline_verify": true,
+      "debug_attempts": 4,
+      "started_at": "2026-11-24T17:43:49+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T18:18:46+00:00",
+          "note": "Wave2A angle outside-lead capture: ProfileSteelDialog accepted but its real producer leaves workspace selection empty; select the first produced feature explicitly before applying outside-plate lead."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T18:20:37+00:00",
+          "note": "Wave2A Angle outside-lead capture: applying 8/6 mm to the default generated Angle lead is rejected by retained-material validation; keep the real Angle producer and show the production LeadOutsidePlateDialog staged values, while geometry behavior remains covered by M3/M5 tests."
+        },
+        {
+          "attempt": 3,
+          "at": "2026-11-24T18:25:47+00:00",
+          "note": "ADV-W2A-08 follow-up: Straight 5mm leads committed over selectAllFeatures still reject outside-plate on Angle contour 2; retain the all-contour lead commit, then select the first produced contour for the outside-plate/Outer-Inner visual state."
+        },
+        {
+          "attempt": 4,
+          "at": "2026-11-24T18:28:08+00:00",
+          "note": "Root-cause from CamCraftLeads/tests: outside-plate extensions are valid when the selected open-profile contour has LeadType::None on the replaced end; keep the required all-contour Straight commit, then stage a neutral selected-contour lead before applying 8/6 mm."
+        }
+      ],
+      "summary": "r54 Wave2A complete: strict RED/GREEN fixes, 811 CAM + 451 core + 112 Python tests and 15/15 UI baselines PASS; 9 current-hash visual states plus guarded desktop; radial XYZA normals and protected binaries preserved; QA processes closed.",
+      "completed_at": "2026-11-24T20:09:44+00:00",
+      "verification_steps": [
+        {
+          "step": "build:ALL_BUILD",
+          "rc": 0
+        },
+        {
+          "step": "build:windows-core",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_cam_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_core_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:python_tools_tests",
+          "rc": 0
+        },
+        {
+          "step": "baseline_verify",
+          "rc": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Craft viewport — fixture behavior checks</title>
+<style>body{font:14px Segoe UI;margin:20px;background:#edf1f4;color:#213344}button{padding:8px;margin:4px}pre{background:white;padding:16px;white-space:pre-wrap}iframe{width:1366px;height:768px;border:1px solid #789;display:block}h1{font-size:22px}</style>
+<h1>Review-only workflow harness</h1><p>These are test controls, outside the product UI. They simulate committed outcomes; existing Qt Craft dialogs remain unchanged. No engine, file I/O or machine.</p>
+<button id="run-checks">Run Apply / Cancel / no-op / invalid / view / context checks</button><pre id="checks">Not run</pre>
+<iframe id="target" src="prototype.html?state=raw" title="Inherited shell with current-part fixture"></iframe>
+<script>
+document.getElementById('run-checks').onclick=()=>document.getElementById('target').contentWindow.postMessage({type:'CV_RUN_CHECKS'},'*');
+window.addEventListener('message',ev=>{if(ev.source!==document.getElementById('target').contentWindow||ev.data?.type!=='CV_CHECK_RESULTS')return;const out=document.getElementById('checks');out.textContent=ev.data.lines.join('\n')+'\n'+(ev.data.passed?'ALL 10 PASS':'FAIL');out.dataset.complete='true';});
+</script></html>

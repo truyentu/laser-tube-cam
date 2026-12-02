@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-11-14T13:41:05.281533+07:00",
+  "kind": "T04_PREFLIGHT_INPUTS",
+  "freeBytes": 1580601344,
+  "source": [
+    {
+      "path": "src/core/contour.h",
+      "sha256": "06233f05ce3cf52e52f8e6837cd47067cc7cb5d1e0b9c115577ccb3a1a62af48",
+      "bytes": 744
+    },
+    {
+      "path": "src/core/cut_feature.h",
+      "sha256": "1411803e9b7c46d917cba5a6266cee647f90c1b0d6cf5b991a22193b41b0d300",
+      "bytes": 2003
+    },
+    {
+      "path": "src/core/tube_document.h",
+      "sha256": "2bb6c92b76882c6218d068f1b3c591e90259208fe69bc7d17ab742eee02d53b7",
+      "bytes": 2266
+    },
+    {
+      "path": "src/geometry/api/IDxfReader.h",
+      "sha256": "03dcebbc3e223c065b4d3ec063d4ea92d90e49a4d8b6ba9a4e83e18fef84c11d",
+      "bytes": 1328
+    },
+    {
+      "path": "src/geometry/api/ITubeAnalyzer.h",
+      "sha256": "686c4ee0aaa95896a4eb389295220c513c034b949b6a03b4808f0b07953f5a95",
+      "bytes": 2021
+    },
+    {
+      "path": "src/import/ContourBuilder.h",
+      "sha256": "fc654abaaa9e279fca2df79afefb4566ae4c4656da7974d3585f3498c9a23077",
+      "bytes": 1050
+    },
+    {
+      "path": "src/import/ContourBuilder.cpp",
+      "sha256": "551e6fe7825e16203449e9574b857fc3dae62932660706bea5f01158a570894c",
+      "bytes": 4672
+    },
+    {
+      "path": "src/import/DxfImportStage.cpp",
+      "sha256": "5032db7374e92636da9b118c8859fff63ade5c684b87c160b2a613d612187d57",
+      "bytes": 2909
+    },
+    {
+      "path": "src/geometry/occt/DxfReader.cpp",
+      "sha256": "36cf3668c10c745063772249da3160a1a959a968244ab064d4798e85fb2ca0a4",
+      "bytes": 8073
+    },
+    {
+      "path": "src/geometry/occt/OcctTubeAnalyzer.h",
+      "sha256": "f58b906a8dbe395a466a2483e41f88c001422eab432c07db814f14f939bee72c",
+      "bytes": 3027
+    },
+    {
+      "path": "src/geometry/occt/OcctTubeAnalyzer.cpp",
+      "sha256": "95cae5202d5b28d5a0ae7da80bb8884acfba41fb935a416d86a217686555bce2",
+      "bytes": 32149
+    },
+    {
+      "path": "src/geometry/occt/CMakeLists.txt",
+      "sha256": "2cd2f12f30131129f8e05221fd0468307e617d7617412b2697a6d35cd0f590e1",
+      "bytes": 1472
+    },
+    {
+      "path": "src/recognition/RecognitionStage.cpp",
+      "sha256": "54e1d7cf310310a4c1ea999b9c5354ce7a446c0790db57a7edb0266a6d7a72cf",
+      "bytes": 6296
+    },
+    {
+      "path": "src/wrapping/DxfWrapStage.cpp",
+      "sha256": "4ec14d40993e56a4258d8e157d4078ec1826c313e820cb54a78e14a6792dc838",
+      "bytes": 5650
+    },
+    {
+      "path": "src/pipeline/SourceGeometry.h",
+      "sha256": "1ad0dae7a541b818f8653832a6ab3debb167085870f5f33f13e613f97c21c88b",
+      "bytes": 303
+    },
+    {
+      "path": "src/pipeline/SourceGeometry.cpp",
+      "sha256": "25281c76b09b767e46627273f57ffe1bbde913b3580f37eb7cd6824240d9c1d1",
+      "bytes": 3578
+    },
+    {
+      "path": "src/pipeline/CMakeLists.txt",
+      "sha256": "edad26b4ebc9e6e486ce977820068302659e190dda6d26073d18e01e9e089ce6",
+      "bytes": 514
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "cf461a5b2c36c3926eb5ef877f427790bf2f21afb62629229969d2110c71c419",
+      "bytes": 52003
+    },
+    {
+      "path": "src/ui/PortableProjectRestore.cpp",
+      "sha256": "c6f3a959e73821015c894140cf7f28429cbdc2df63f64b556b8af398516a4586",
+      "bytes": 8314
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "c5c76b194c54f25ceac9a7ffd30b4e93944870b9943f31365ff0d8d3eb569839",
+      "bytes": 10698
+    },
+    {
+      "path": "tests/fixtures/ltcp/SHA256.json",
+      "sha256": "8ead0fafb1935736da639e8bc7eddc4660ef0a93e941c803b4e204add0b2967c",
+      "bytes": 306
+    }
+  ]
+}

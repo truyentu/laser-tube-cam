@@ -1,0 +1,76 @@
+{
+  "functions": [
+    {
+      "id": "TK-R01",
+      "title": "Open / close Nesting report",
+      "trigger": "File → Nesting report; close × or Escape",
+      "input": "Current read-only workspace snapshot",
+      "condition": "Not playing/manual; report is modal",
+      "result": "Open separate report surface; close restores prior current/checks/focus",
+      "cancel": "Close/Escape leave source/results/revisions/dirty/order untouched",
+      "data_effect": "No project mutation",
+      "evidence": "RP-O01,02,07; target full-size report and Escape PROPOSED",
+      "source": "SOURCE-STUDY.md; OBSERVATIONS.json"
+    },
+    {
+      "id": "TK-R02",
+      "title": "Simple / Detailed template",
+      "trigger": "Click sidebar Simple/Detailed",
+      "input": "Built-in presentation enum",
+      "condition": "Report open",
+      "result": "Simple Part/Tube/List; Detailed adds Summary; scroll sections",
+      "cancel": "Switch preserves snapshot; Close returns workspace",
+      "data_effect": "Local presentation only",
+      "evidence": "MANUAL76; RP-O02,03",
+      "source": "SOURCE-STUDY.md; OBSERVATIONS.json"
+    },
+    {
+      "id": "TK-R03",
+      "title": "Report scope",
+      "trigger": "Open report",
+      "input": "All results including locked, independent of current/checks",
+      "condition": "Valid fresh results",
+      "result": "Aggregate all result rows exactly once with repeats",
+      "cancel": "Empty checks/no current still All results; no hidden fallback scope",
+      "data_effect": "Read-only snapshot, no auto refresh/mutation",
+      "evidence": "RP-O05 fixture-bounded; target fixed All PROPOSED",
+      "source": "SOURCE-STUDY.md; OBSERVATIONS.json"
+    },
+    {
+      "id": "TK-R04",
+      "title": "Quantity / stock accounting",
+      "trigger": "Render report tables",
+      "input": "Stable source IDs, placements, repeat count, stock/gap/tail in mm",
+      "condition": "Valid ownership and capacity",
+      "result": "Demand vs placed/unplaced; stock count; span/remnant; weighted utilization",
+      "cancel": "Invalid ownership/accounting shows reason, no totals",
+      "data_effect": "Pure fixture aggregation only",
+      "evidence": "RP-O03,04, MANUAL76; formulas PROPOSED",
+      "source": "SOURCE-STUDY.md; OBSERVATIONS.json"
+    },
+    {
+      "id": "TK-R05",
+      "title": "Empty / stale / busy guards",
+      "trigger": "Open/reopen report",
+      "input": "Source snapshot freshness and result availability",
+      "condition": "No project mutation",
+      "result": "Empty/stale/invalid show reason and hide numerical report; busy prevents open",
+      "cancel": "Close preserves state; locked fresh included, locked stale blocks report",
+      "data_effect": "No automatic Nest/Craft/order operations",
+      "evidence": "Target PROPOSED; native branches OPEN",
+      "source": "SOURCE-STUDY.md; OBSERVATIONS.json"
+    },
+    {
+      "id": "TK-R06",
+      "title": "Pricing / template / output scope",
+      "trigger": "Click Quotation config, Import/Export template, Save as new, Excel/PDF/Printing",
+      "input": "Action label only",
+      "condition": "Report open; built-in Save template disabled",
+      "result": "Show scoped unavailable reason; no output/config producer",
+      "cancel": "OK/Escape returns to same report/template/scroll",
+      "data_effect": "No files, prices, templates or print jobs created",
+      "evidence": "RP-O02,06 controls OBSERVED; destination notices PROPOSED",
+      "source": "SOURCE-STUDY.md; OBSERVATIONS.json"
+    }
+  ]
+}

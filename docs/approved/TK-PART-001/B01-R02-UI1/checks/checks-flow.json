@@ -1,0 +1,389 @@
+[
+  {
+    "type": "assertText",
+    "selector": "#empty-library",
+    "text": "No parts"
+  },
+  {
+    "type": "click",
+    "selector": "#entry-standard"
+  },
+  {
+    "type": "click",
+    "selector": "#chooser-cancel"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#standard-dialog"
+  },
+  {
+    "type": "assertText",
+    "selector": "#empty-library",
+    "text": "No parts"
+  },
+  {
+    "type": "click",
+    "selector": "#entry-standard"
+  },
+  {
+    "type": "click",
+    "selector": "#profile-circle"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#outside-diameter",
+    "value": "100"
+  },
+  {
+    "type": "fill",
+    "selector": "#outside-diameter",
+    "value": "0"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-next"
+  },
+  {
+    "type": "assertText",
+    "selector": "#diameter-error",
+    "text": "Proposed validation"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#parameters-dialog"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-cancel"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#part-library"
+  },
+  {
+    "type": "click",
+    "selector": "#entry-standard"
+  },
+  {
+    "type": "click",
+    "selector": "#profile-circle"
+  },
+  {
+    "type": "fill",
+    "selector": "#outside-diameter",
+    "value": "60"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-next"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#part-length",
+    "value": "100"
+  },
+  {
+    "type": "fill",
+    "selector": "#part-length",
+    "value": "300"
+  },
+  {
+    "type": "click",
+    "selector": "#left-x-axis"
+  },
+  {
+    "type": "fill",
+    "selector": "#left-x-angle",
+    "value": "15"
+  },
+  {
+    "type": "click",
+    "selector": "#parameters-back"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#outside-diameter",
+    "value": "60"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-next"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#part-length",
+    "value": "300"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#left-x-angle",
+    "value": "15"
+  },
+  {
+    "type": "fill",
+    "selector": "#wall-thickness",
+    "value": "30"
+  },
+  {
+    "type": "click",
+    "selector": "#create-part"
+  },
+  {
+    "type": "assertText",
+    "selector": "#parameter-error",
+    "text": "less than half"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#part-library"
+  },
+  {
+    "type": "fill",
+    "selector": "#wall-thickness",
+    "value": "2"
+  },
+  {
+    "type": "fill",
+    "selector": "#left-x-angle",
+    "value": "90"
+  },
+  {
+    "type": "click",
+    "selector": "#create-part"
+  },
+  {
+    "type": "assertText",
+    "selector": "#parameter-error",
+    "text": "End angle"
+  },
+  {
+    "type": "fill",
+    "selector": "#left-x-angle",
+    "value": "0"
+  },
+  {
+    "type": "click",
+    "selector": "#parameters-cancel"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#part-library"
+  },
+  {
+    "type": "click",
+    "selector": "#entry-standard"
+  },
+  {
+    "type": "click",
+    "selector": "#profile-circle"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#outside-diameter",
+    "value": "100"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-next"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#part-length",
+    "value": "100"
+  },
+  {
+    "type": "click",
+    "selector": "#create-part"
+  },
+  {
+    "type": "assertText",
+    "selector": "#part-name-button",
+    "text": "Circle D100"
+  },
+  {
+    "type": "assertText",
+    "selector": "#part-spec",
+    "text": "L 100 mm"
+  },
+  {
+    "type": "waitFor",
+    "selector": "#tube-scene"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#parameters-dialog"
+  },
+  {
+    "type": "fill",
+    "selector": "#requested-quantity",
+    "value": "0"
+  },
+  {
+    "type": "assertText",
+    "selector": "#quantity-error",
+    "text": "whole quantity"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#requested-quantity",
+    "value": "1"
+  },
+  {
+    "type": "fill",
+    "selector": "#requested-quantity",
+    "value": "3"
+  },
+  {
+    "type": "assertText",
+    "selector": "#library-summary",
+    "text": "3 requested"
+  },
+  {
+    "type": "click",
+    "selector": "#select-start-contour"
+  },
+  {
+    "type": "assertText",
+    "selector": "#selection-badge",
+    "text": "1 contour"
+  },
+  {
+    "type": "click",
+    "selector": "#add-menu"
+  },
+  {
+    "type": "assertText",
+    "selector": "#add-parts-menu",
+    "text": "Add standard part"
+  },
+  {
+    "type": "click",
+    "selector": "#menu-standard"
+  },
+  {
+    "type": "click",
+    "selector": "#profile-circle"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-next"
+  },
+  {
+    "type": "fill",
+    "selector": "#part-length",
+    "value": "999"
+  },
+  {
+    "type": "click",
+    "selector": "#parameters-cancel"
+  },
+  {
+    "type": "assertText",
+    "selector": "#part-spec",
+    "text": "L 100 mm"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#requested-quantity",
+    "value": "3"
+  },
+  {
+    "type": "assertText",
+    "selector": "#selection-badge",
+    "text": "1 contour"
+  },
+  {
+    "type": "click",
+    "selector": "#add-menu"
+  },
+  {
+    "type": "click",
+    "selector": "#menu-standard"
+  },
+  {
+    "type": "click",
+    "selector": "#profile-circle"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-next"
+  },
+  {
+    "type": "click",
+    "selector": "#create-part"
+  },
+  {
+    "type": "assertText",
+    "selector": "#info-title",
+    "text": "Single-part review"
+  },
+  {
+    "type": "click",
+    "selector": "#info-ok"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#requested-quantity",
+    "value": "3"
+  },
+  {
+    "type": "assertText",
+    "selector": "#part-spec",
+    "text": "L 100 mm"
+  },
+  {
+    "type": "click",
+    "selector": "#viewport"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#selection-badge"
+  },
+  {
+    "type": "click",
+    "selector": "#tool-select"
+  },
+  {
+    "type": "click",
+    "selector": "#select-all"
+  },
+  {
+    "type": "assertText",
+    "selector": "#selection-badge",
+    "text": "2 contour"
+  },
+  {
+    "type": "click",
+    "selector": "#tool-select"
+  },
+  {
+    "type": "click",
+    "selector": "#clear-selection"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#selection-badge"
+  },
+  {
+    "type": "click",
+    "selector": "#tool-file"
+  },
+  {
+    "type": "click",
+    "selector": "#new-project"
+  },
+  {
+    "type": "click",
+    "selector": "#new-cancel"
+  },
+  {
+    "type": "assertValue",
+    "selector": "#requested-quantity",
+    "value": "3"
+  },
+  {
+    "type": "assertText",
+    "selector": "#part-spec",
+    "text": "L 100 mm"
+  }
+]

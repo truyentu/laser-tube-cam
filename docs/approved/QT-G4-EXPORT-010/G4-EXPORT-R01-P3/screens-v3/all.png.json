@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-g4-export/R01/prototype.html?state=all",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "assertText",
+      "selector": "#summary",
+      "text": "Results: 2",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary",
+      "text": "Remnant: 5900 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary",
+      "text": "Remnant: 5798 mm",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\489c4a03-4694-4731-b7d7-9ed87ad8e229",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-g4-export\\R01\\screens-v3\\all.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

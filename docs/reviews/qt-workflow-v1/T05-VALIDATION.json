@@ -1,0 +1,721 @@
+{
+  "task": "T05",
+  "status": "SUPPORTED_SCOPE_CLOSED",
+  "updated": "2026-11-13T05:57:42.131315+00:00",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r38.exe",
+    "sha256": "47c9a0cc23c60bdfa32c2a7eb2c228362718b500da5d29afb31531aa6b4f2644"
+  },
+  "full_ctest": "263/263 PASS; t05-r38b-ctest.log",
+  "focused_ctest": "88/88 PASS; t06-focused-final.log",
+  "helpers": "49/49 PASS; t06-final-helper.log",
+  "baseline_integrity": "10 selected baselines PASS; t06-final-baselines.log",
+  "native_screenshot": "UNVERIFIED; prior FrameArrived timeout; not retried",
+  "cosmetic": "ACCEPTED_COSMETIC fonts and equivalent icons",
+  "full_workspace": "CONTEXT_MISMATCH; real OCCT and schematic reference are distinct",
+  "process": {
+    "created_pid": 16656,
+    "closed": "Native Alt+F4 once; subsequent GDI inventory [] and delayed CIM query absent",
+    "user_tubekit": 19852,
+    "tubekit": "untouched"
+  },
+  "desktop_images": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/01-main.png",
+      "sha256": "069bc2fc3ad8817cdcf842a789867c3a5cc953fa6d7cc721f01df4e0c8d0b9f8",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/01-main.png.json",
+        "sha256": "2e8bf58373d9ce95317edd713335ffd5dcfc70cac71851c98ee10a755ab8f119"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/03-add-dialog.png",
+      "sha256": "3670327899dcfba63285c349195edb2fdf39e7b3a87d4dff3f4a4066c7aaf8a0",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/03-add-dialog.png.json",
+        "sha256": "e0e2f7c1c2c21c46fc643768afeebcc4608383ed99748f3be70e832bf03e2b93"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/04-chooser.png",
+      "sha256": "1147898c6f2dd6d1d0cc808c481cb6cf157aa79212d60754c296d1f302b4edea",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/04-chooser.png.json",
+        "sha256": "ca8ad763c1a39ca486b6f9d4b8542da5432b4d652ba62c630c06aa2dca0c2bf5"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/06-diameter.png",
+      "sha256": "bf5ad3d908429b32eb5b24de4e73e5c2fe4fb0ad6a6dd9f406c54ee475f9f679",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/06-diameter.png.json",
+        "sha256": "c997146a39d4081b0e21db6a9ef7113f92953c2c3f60e02aceee96baa600ffeb"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/07-parameters.png",
+      "sha256": "1224a2a703c683d711fa40d201a8af56b3a21f102bf787dbe6e6ff52ff50c839",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/07-parameters.png.json",
+        "sha256": "8720a2d4f3b983b2ded4365a8d8aff231605c3b884abd58493399b5b12739a49"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/08-circle-created.png",
+      "sha256": "cf912369efeee2d1a4eae39d0d5a008847ff64be5165fa5afb4fb564f557a375",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/08-circle-created.png.json",
+        "sha256": "c56a7ff27c20151e7f9aca18f2cc2800f57634758e3353d5ae240c502c3cce2a"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/09-before-import.png",
+      "sha256": "006bb684185493ff0ed70eca3a63efd8c9671d640e66803387a4076a4f5cb450",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/09-before-import.png.json",
+        "sha256": "abef934a54ea5735f28125b9d6fbf7c2751c531548f943bf77c10c3bfa20da62"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/10-add-import.png",
+      "sha256": "3670327899dcfba63285c349195edb2fdf39e7b3a87d4dff3f4a4066c7aaf8a0",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/10-add-import.png.json",
+        "sha256": "32720e5aa7b60a564576b0ed33de4b27462d8c6797117e22dc37231d33c64544"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/11-import.png",
+      "sha256": "77363c7d82dd59c8b6af07570ce6e76c7f45ca178a437691f6191648b2f206b7",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/11-import.png.json",
+        "sha256": "26f84d59346b983e4db2521c6d558635553c8fabda5ec5943dcde78451855fbb"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/12-focus-filename.png",
+      "sha256": "b25034b6618e958d033492532ffa146b73386f9bd1d84bb6108ae6c6902d0876",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/12-focus-filename.png.json",
+        "sha256": "83fc814b9046c87304aba910b49b3970aae307519b6fd41685165df46766b798"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/13-filename.png",
+      "sha256": "702a7639c1f7c6ebc10d107270e97f186fc2690292bedcf4d572a5d261ab5d63",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/13-filename.png.json",
+        "sha256": "7ce827411f8e41d2b1e7449a3606755036909a97dbf9e1a292c2ca55c53e5e36"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/14-step-preview.png",
+      "sha256": "97834ad57bb81c65ae9a6de5f9698459a2e34f045ad8cf87327f9fbd020c1a80",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/14-step-preview.png.json",
+        "sha256": "3bd8721be7b6a865384fdb96980e721f971e86f3aa43509342e26498f38517da"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/15-preview-off.png",
+      "sha256": "30e06ab48af46f54d0bd16da43474c9fe0551eae1b73ce9f918c1874d4a6d496",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/15-preview-off.png.json",
+        "sha256": "d0c9438d39ff3d90064a07a2057b93cbb4d725051a666f0967d2882facebb49e"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/16-preview-on.png",
+      "sha256": "4311df1909aa7f00cfae42c83bd45b938087499fafb72361ad78a50babf96b28",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/16-preview-on.png.json",
+        "sha256": "6456cb9f9fdae36a8d68e24947345647691f90c81c48eb49793e8ebe31cc1d74"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/17-step-append.png",
+      "sha256": "39ad75841f419ef8dcfa07aabe7aa714c5819a8f64e4c58b52b59d9b8c6b3997",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/17-step-append.png.json",
+        "sha256": "77418d9f3fd5a86d27dbe06fc825fcb98115c19780689996f489e83907d907d0"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/18-main.png",
+      "sha256": "ceae4479f942d9b7fe6d72afe2a73ea37ef0f829aa0a1cc0e4c19a080cf2b069",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/18-main.png.json",
+        "sha256": "7d734787fc9cdd082de912a8be9157678858d6758a42279e1444478db47162ad"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/19-file-menu.png",
+      "sha256": "534c0e5a55be59789611525a5d59a8f80d275680ba32e393b8170cc96a815066",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/19-file-menu.png.json",
+        "sha256": "e6d207b07c5c670314d668fa7773262f79797d6ce339711a9b7d746d740f6952"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/20-open-dxf.png",
+      "sha256": "8edb1e91a6c01cc70c4a530923511b1dbcb924006c85e0e780f6586da669aff4",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/20-open-dxf.png.json",
+        "sha256": "5f81dce21bdd3fc0448d8de52e3fb98cc20091b82a643185cc155a006d8d2f99"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/21-mixed-filename.png",
+      "sha256": "6fb7b9e2b87ecbaa2db857d78b754e86feba88ed4bdd8ebe1a715200b49d7409",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/21-mixed-filename.png.json",
+        "sha256": "5829b2c9a3b014cc6989f2c4a65de0f953d9f120dbbce01b57a21de743187ede"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/23-mixed-blocked.png",
+      "sha256": "d1bb1b1a4799db6ea5edb8b3090c3d5a7e19234647db62d9bf81051f830aaf7c",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/23-mixed-blocked.png.json",
+        "sha256": "8888639e819f4c96e4a8994d658350305f15ff2ed30d82aa50f5f2a90492705b"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/24-mixed-cancel.png",
+      "sha256": "9e4aa028ebf8c9a435e83d26c50575af2bbb8178fc2f2eb4b685321ec3977dcf",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/24-mixed-cancel.png.json",
+        "sha256": "7d4fd20c23248b8889376f5c1f931acb4f30821f952ecbda785eb81a365e056c"
+      },
+      "inspection": "OPENED_IN_CONTINUATION"
+    }
+  ],
+  "guarded_action_receipts": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/01-main.png.json.action.json",
+      "sha256": "0517807a09a57448e1e02f9bb332a54690a959cecf0c6ef8ec2f992928f90132"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/03-add-dialog.png.json.action.json",
+      "sha256": "5357642cf1554f4c37bd31cc9430c5753a0acfc8eddfa5846890b2f7cfd95ec7"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/04-chooser.png.json.action.json",
+      "sha256": "4f5e04ace933b9215aab573887d7c5565d1ad9639a499151a85a0960e94a439d"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/06-diameter.png.json.action.json",
+      "sha256": "ee30c92124f7b3970073d4887c0cd3cdd92e89f263a4f0f2e882ae3977ba82f8"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/07-parameters.png.json.action.json",
+      "sha256": "97c8d710241099190d245ed625658b30ec1ccaf8abbba4c6761b7fc7938c6769"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/09-before-import.png.json.action.json",
+      "sha256": "f37906744a779f9876ad715491c38467e5fabde81300eaed1a7201600139070b"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/10-add-import.png.json.action.json",
+      "sha256": "0c05af2e6c1fddf618d3a56aa6f02a4143aab5a79b599bba6aab400977509efc"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/11-import.png.json.action.json",
+      "sha256": "f1d6e4dd08a9f5ab35633a81adeec0bbe312cafdf1059c30d6f365efa2cb945f"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/14-step-preview.png.json.action.json",
+      "sha256": "35313546bdb2f0be392eee2c13333ac8ade2b8bf80c0a334614a8ca787608fe4"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/15-preview-off.png.json.action.json",
+      "sha256": "cca31fcbd5e0b6f2bb27bddcb10383e91021c2780b98bcddf58cd7e0262f6b06"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/16-preview-on.png.json.action.json",
+      "sha256": "7adb2e3f2556bf6242a00308a3f89bce52c9d9a229f453839e15aaa808608dfe"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/18-main.png.json.action.json",
+      "sha256": "97ea1140a2ec9490425d2d35c127c12122a5b9ec060907d7001a40b38b5f6419"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/19-file-menu.png.json.action.json",
+      "sha256": "2a0c74a593016e3b419baf205e8e6b81043547cf6e199fccb4f269e15a104069"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/21-mixed-filename.png.json.action.json",
+      "sha256": "ef0f4fa5d2efc43e69c33163bfeea596a397e3ae99ced25069a19eaffac20e91"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/23-mixed-blocked.png.json.action.json",
+      "sha256": "50b6f63179caa370bfe1d7d277555a62018615fb048360f0fe7e4308dbc76bbf"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-desktop/24-mixed-cancel.png.json.action.json",
+      "sha256": "196e9e1d5b12f8bafa4be5adad837a75c35d64c1d3ef3ae137e3d910f17ce9cb"
+    }
+  ],
+  "logs": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-build.log",
+      "sha256": "641834601e47be16a4f0971d2900d82cebad3e9f8cc3d8f93d3ccc431a5f4014"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t05-r38b-ctest.log",
+      "sha256": "47b20012ed201f6c4986a9b676d85f0f82a64cc3f50a1b92965d774bc5b0051f"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-focused-final.log",
+      "sha256": "680bbca8e26f16322901d2d0be4469260049f547f5295ca6a8895e7e54eeb251"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-final-helper.log",
+      "sha256": "6f1d46a149516d2f406943742b05b00689d845cf7e4fd97097ed95c40a9c4e2c"
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t06-final-baselines.log",
+      "sha256": "a9b6763b4af61024cd7efbc3389672e6879b74786ca30802a25552a840de9f28"
+    }
+  ],
+  "regional_comparisons": [
+    {
+      "state": "import-empty",
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "manifest_sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "reference": "docs\\approved\\TK-IMPORT-001\\B02-R01-P1\\screens-v2\\import-empty.png",
+      "reference_sha256": "aa4255ff06a5183732b4c85f09017f26a4451c454bd4ba72440495996ff57e40",
+      "reference_crop": [
+        166,
+        30,
+        1034,
+        708
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-import-empty\\importDialog.png",
+      "actual_sha256": "cbdada64cdeaad8f33f514dc0f2c795f705cc9a0eab893ca4a49c1ba19d39539",
+      "size": [
+        1034,
+        708
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\import-empty.png",
+      "comparison_sha256": "35c5433a79744d634ae9beda8234120d3baf46ab99588d9ab96bd2cad6090cda",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "import-ready",
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "manifest_sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "reference": "docs\\approved\\TK-IMPORT-001\\B02-R01-P1\\screens-v2\\import-preview.png",
+      "reference_sha256": "e5d6f24b3f003ed93984b6df6fa2559a126d76cb69cb966b045c497ec9f7d465",
+      "reference_crop": [
+        166,
+        30,
+        1034,
+        708
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-import-ready\\importDialog.png",
+      "actual_sha256": "302bb801c0c2473aff879545a55d9df2146cb6a53c2c0b91ac34bc824c71411b",
+      "size": [
+        1034,
+        708
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\import-ready.png",
+      "comparison_sha256": "551c7dc835fcaf79333e08b81cae6012e29b5fb69dfd5e32da5f5331ce2e3eba",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "import-preview",
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "manifest_sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "reference": "docs\\approved\\TK-IMPORT-001\\B02-R01-P1\\screens-v2\\import-preview.png",
+      "reference_sha256": "e5d6f24b3f003ed93984b6df6fa2559a126d76cb69cb966b045c497ec9f7d465",
+      "reference_crop": [
+        166,
+        30,
+        1034,
+        708
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-import-preview\\importDialog.png",
+      "actual_sha256": "c18177c3a8277a14fb275a4da264c0b43761ffa90d79f5af943c71215389c0ac",
+      "size": [
+        1034,
+        708
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\import-preview.png",
+      "comparison_sha256": "be1e241edc231eca60096c46cd52dd2cc6c14d5586546b7f89015f4710eb7fe2",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "import-preview-off",
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "manifest_sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "reference": "docs\\approved\\TK-IMPORT-001\\B02-R01-P1\\screens-v2\\import-preview.png",
+      "reference_sha256": "e5d6f24b3f003ed93984b6df6fa2559a126d76cb69cb966b045c497ec9f7d465",
+      "reference_crop": [
+        166,
+        30,
+        1034,
+        708
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-import-preview-off\\importDialog.png",
+      "actual_sha256": "2749a23f0de38d34f169e02489b66de327d4ef4736398e2364f669abb9820723",
+      "size": [
+        1034,
+        708
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\import-preview-off.png",
+      "comparison_sha256": "7eb029ded5aa527cb1cee21f01bb2ccb7f97a0204251560d33a02f2975db1c36",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-square-section",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\square-section.png",
+      "reference_sha256": "1526f1da8a2f2e152e28910685fd4ef38439b4e543992b70458babe2c6e27770",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-square-section\\standardPartDialog.png",
+      "actual_sha256": "f10690de50b3668a348855295480eab869a970beda059814e75b982f9d76a61b",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-square-section.png",
+      "comparison_sha256": "cd5714cfd6de419c1378300f13d281deee83e1499ebd4f5880c2fab1e52c6f49",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-square-ends",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\square-ends.png",
+      "reference_sha256": "15b076d36c4f58c84a96bd3272f73b9289bac1b1ed156a6c42e8823898d321ca",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-square-ends\\standardPartDialog.png",
+      "actual_sha256": "d465d3a7988e13368aaa7fd8a832a2ebbe9027ca5ba9db7be3403ca79a437621",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-square-ends.png",
+      "comparison_sha256": "cfd5fc356ae80e844a14319a53f48d6b56e82163aeece4fca4a8089388b9ea26",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-rectangle-section",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\rectangle-section.png",
+      "reference_sha256": "49ac68464cc7f4816afd0aa1786f4f3d76481f3879d96c75d3e7df1c6a70f7b9",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-rectangle-section\\standardPartDialog.png",
+      "actual_sha256": "67ae3ffa81bdf60edc3cc145d0882246109839fa4181dd5aa3ffe0a0a1e21537",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-rectangle-section.png",
+      "comparison_sha256": "f73ed860287f22f78f34efcad43ca70c6adbcf46899aae44111efc45cfd4c319",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-rectangle-ends",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\rectangle-ends.png",
+      "reference_sha256": "4ece45b64a6a0947a92f67fe8c516c9d7a94d6c927d0e87121f236946ce39bc9",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-rectangle-ends\\standardPartDialog.png",
+      "actual_sha256": "72c849918c7be3bce430f5ff0cb14fdc576e58341260c239f82dbc078bcc7c9b",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-rectangle-ends.png",
+      "comparison_sha256": "4d9381d07503142a431b2c7193ddb85187a1b31ce33294c9c2727735f85a21b9",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-ellipse-section",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\ellipse-section.png",
+      "reference_sha256": "c61d2fe2b5f7b5e08fbdb7a428b400ef3117bfd3ac99e6a1d8470439b07dff6e",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-ellipse-section\\standardPartDialog.png",
+      "actual_sha256": "2429d0becfeb3893f24fd73f6707b3b6e62b6148224e3fe6a89f68151013afa6",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-ellipse-section.png",
+      "comparison_sha256": "2de07e5cb4d3231609cda50ccb60c252fdeb7839e1f612d2d576a66968296286",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-ellipse-ends",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\ellipse-ends.png",
+      "reference_sha256": "f1fe1dea07d9f5d9e987f1e217afe9a7efd93c5b0b4615085296360c72dd543a",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-ellipse-ends\\standardPartDialog.png",
+      "actual_sha256": "510901fb4e878ea9fff327ab7978eda0f5d8021233b197944ff12b68ecc662f2",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-ellipse-ends.png",
+      "comparison_sha256": "65fa59cea033f89d48e39699faafd24081fade3e07d96988e6a20e600e054ce1",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-stadium-section",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\stadium-section.png",
+      "reference_sha256": "ac335178d749a118daee660b1bc077fca9c258b7a632f84de1d3e092934f91dc",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-stadium-section\\standardPartDialog.png",
+      "actual_sha256": "a73f8e7c45a39f9dba72e194dc3bcf1a2c7ffa2470b070a42469ede0868c1123",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-stadium-section.png",
+      "comparison_sha256": "ba42b0e98f6e126ba10edabff09be1c3336ca0628ab6d9c36ac92ae168aaa473",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "profile-stadium-ends",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest_sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "reference": "docs\\approved\\TK-PROFILES-002\\B02-R01-P1\\screens-v2\\stadium-ends.png",
+      "reference_sha256": "ae967a4028a351aad7b63c4dc421690978fad74110402cf10c165c7450d96be8",
+      "reference_crop": [
+        428,
+        210,
+        510,
+        348
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-profile-stadium-ends\\standardPartDialog.png",
+      "actual_sha256": "c0ae6b9d87bf4906512f71b1291f81a066eba8a31ea7830a89d2f1a1c43d678c",
+      "size": [
+        510,
+        348
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\profile-stadium-ends.png",
+      "comparison_sha256": "4fa7d7c151fd10e2790d5e4e5c1a7ca7c952de27d1a618f0f8fe9cdf786003a4",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "circle-chooser",
+      "baseline": "TK-PART-001-B07-R01-P1",
+      "manifest_sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "reference": "docs\\approved\\TK-PART-001\\B07-R01-P1\\screens\\chooser.png",
+      "reference_sha256": "7aa37b0e0f04d78eb9b5be5a4adc15ed1e5150d25171f266f30cbf47862bf8a0",
+      "reference_crop": [
+        373,
+        195,
+        620,
+        378
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-circle-chooser\\standardPartDialog.png",
+      "actual_sha256": "c23ccf1054412f14238acb8761940eb5558071f89d88216b4bf2fc39e58bf856",
+      "size": [
+        620,
+        378
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\circle-chooser.png",
+      "comparison_sha256": "4a03fff4ac8859d9f36b642b3f40e2afc5d2d5bb3c835661acfaa304f2c7d9d5",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "circle-diameter",
+      "baseline": "TK-PART-001-B07-R01-P1",
+      "manifest_sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "reference": "docs\\approved\\TK-PART-001\\B07-R01-P1\\screens\\diameter.png",
+      "reference_sha256": "3c7e6e961474c9b628bf930927da284a1e60e4d9ba6dc8d0add4c780797524b2",
+      "reference_crop": [
+        373,
+        259,
+        620,
+        250
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-circle-diameter\\standardPartDialog.png",
+      "actual_sha256": "cec44969b223912e4e2ea97d4dbbc7f79fb64bf4dc9b61cfd926878316bcb89b",
+      "size": [
+        620,
+        250
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\circle-diameter.png",
+      "comparison_sha256": "437472b8f7c357df060256683e6cbfa721781c4fc1cc62f90cefda705d460bb8",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "circle-parameters",
+      "baseline": "TK-PART-001-B07-R01-P1",
+      "manifest_sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "reference": "docs\\approved\\TK-PART-001\\B07-R01-P1\\screens\\parameters.png",
+      "reference_sha256": "7ac8038a510baae6568cb9db3c4eb202d5fef9ec5f807607b07193840e4a3b35",
+      "reference_crop": [
+        373,
+        179,
+        620,
+        410
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-circle-parameters\\standardPartDialog.png",
+      "actual_sha256": "a1de1ca0707a3a96c61bf3fb632833e677e842cd339d8f8a6df367b2150c6abf",
+      "size": [
+        620,
+        410
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\circle-parameters.png",
+      "comparison_sha256": "7121dfbbaf69dcba4689c6351de35b34daa5b775b11bc2589a09d38c43fd6392",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "circle-diameter-error",
+      "baseline": "TK-PART-001-B07-R01-P1",
+      "manifest_sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "reference": "docs\\approved\\TK-PART-001\\B07-R01-P1\\screens\\diameter-error.png",
+      "reference_sha256": "feaf5491d959934051034a6aec58f9c41e4e53224e665b37302c67a9fa500e21",
+      "reference_crop": [
+        373,
+        238,
+        620,
+        292
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-circle-diameter-error\\standardPartDialog.png",
+      "actual_sha256": "d1de4c5f2852d88c94c4d6a3075ee29694fe86aedfeeb47cc1fa3d8d09242848",
+      "size": [
+        620,
+        292
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\circle-diameter-error.png",
+      "comparison_sha256": "b1ff9cf7d84a453ac250c33276f71a5bf88697cebb821d2bfba214823d850bf2",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    },
+    {
+      "state": "circle-parameter-error",
+      "baseline": "TK-PART-001-B07-R01-P1",
+      "manifest_sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "reference": "docs\\approved\\TK-PART-001\\B07-R01-P1\\screens\\parameter-error.png",
+      "reference_sha256": "7c940905097e995e741a2d609021b9123cc356ef2bda9c1feed05b60923e7bcc",
+      "reference_crop": [
+        373,
+        158,
+        620,
+        452
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r38b-final-circle-parameter-error\\standardPartDialog.png",
+      "actual_sha256": "d7da328368d352dcd100aa85f592fcfe993ce54afba0b1a7e90179e0aaa2175c",
+      "size": [
+        620,
+        452
+      ],
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r38b-pairs\\circle-parameter-error.png",
+      "comparison_sha256": "1b31fb1e82d81de4b72e5bdaf0fa6cf4451add71b2badb59585fa6afd903571a",
+      "full_workspace": "CONTEXT_MISMATCH",
+      "visual": "REQUIRES_ACTUAL_INSPECTION"
+    }
+  ],
+  "extra_captures": [
+    {
+      "path": "debug_output/qt-workspace-r02/r38b-extra-import-failure/importDialog.png",
+      "sha256": "5f4b9b912697ef2dde0a7f138265c639a735051de625fe063f4d08710cc275ed"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r38b-extra-import-mapping/importLayerDialog.png",
+      "sha256": "fac3180c26347023d5e5613ba2407e35bf252631dae03042de72c5ffe49ddaff"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/r38b-extra-import-blocked/importLayerDialog.png",
+      "sha256": "861abe4b4f040ccefbfd0f2773ae712747077cf078a4dec6e3becf207a76003a"
+    }
+  ],
+  "verified": [
+    "Circle D100/t2/L100 appended exactly one source; no automatic CAM stages",
+    "Valid generated round-hole STEP preview OFF->ON has opaque white OFF area and restores recognized source; Open appends while prior Circle retained",
+    "Mixed-segment DXF rejected with Import disabled; Cancel preserves both sources",
+    "Circle validation banners, non-Circle staged fields and capability-unavailable destination verified in normalized comparisons and regression suite",
+    "Real controller import/Cancel and failed selection after valid preview verified by ImportUi tests"
+  ],
+  "open": [
+    "TK-P24 non-Circle geometry producer unavailable; staged UI is not successful geometry creation",
+    "B02 straight and bent STEP recognition fails No cut features detected; positive generated fixture does not close arbitrary TubeKit geometry import",
+    "Marking ON/OFF, supported mappings and unknown-key acknowledgment are model/UI regression evidence, not newly executed live desktop branches",
+    "Full-workspace fixture, native screenshot, proprietary EEDF and engine acceptance remain separate"
+  ]
+}

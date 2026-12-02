@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-MAIN-001",
+  "title": "B07 · Main / pending functions",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "TK-F01",
+      "title": "Open Add menu / Standard Part",
+      "trigger": "Plus → Add standard part; empty library entry",
+      "input": "Entry choice",
+      "condition": "CAM workspace",
+      "result": "Open chooser; preserve current part/selection",
+      "cancel": "Menu close / chooser Cancel preserves context",
+      "data_effect": "No part created until final Next",
+      "evidence": "OBSERVED menus/wizard Cancel with existing results. Target Circle-only integration and staged defaults proposed.",
+      "source": "14-add-menu.png;15-chooser.png;19-wizard-cancel.png"
+    },
+    {
+      "id": "TK-F05",
+      "title": "Library checkbox and current part",
+      "trigger": "Checkbox / single-click part button / result button",
+      "input": "Current fixture / library boolean",
+      "condition": "Part loaded",
+      "result": "Library check changes Nest scope; part button activates part, result button activates stock. Checks/contour selection stay separate.",
+      "cancel": "Context change clears contour selection/progress; committed parts/results unchanged.",
+      "data_effect": "Preview context only",
+      "evidence": "OBSERVED source single-click card only selected; double-left08 activated part. Target single-click activation PROPOSED adaptation.",
+      "source": "03-part-context.png;08-part-activated.png;25-final-result-context.png"
+    },
+    {
+      "id": "TK-F06",
+      "title": "Select / clear contour",
+      "trigger": "Click end-contour hit area; background; Select menu",
+      "input": "Current-context local contour IDs with stable source/placement mapping",
+      "condition": "Current part exists",
+      "result": "Toggle selected set; Select all/Reverse/Deselect and background clear do not change demand or checkbox scope.",
+      "cancel": "Click-again toggle/all/clear and larger hit areas are PROPOSED",
+      "data_effect": "Selection only; library checkbox/quantity retained",
+      "evidence": "OBSERVED all/background clear; target toggle/Reverse semantics proposed.",
+      "source": "09-select-menu.png;10-select-all-part.png;11-background-clear.png"
+    },
+    {
+      "id": "TK-F07",
+      "title": "Requested part quantity",
+      "trigger": "Change Requested field",
+      "input": "Integer0..9999 pieces, proposed bounds from approved B04",
+      "condition": "Part exists",
+      "result": "Update part demand; existing results become stale, with no automatic rebuild.",
+      "cancel": "Reject invalid quantity, restore previous value",
+      "data_effect": "Demand differs from placements/stock repeats. Locked over-demand guard is new W02 scope.",
+      "evidence": "Source demand3 retained; numeric limits OPEN. Pending B01F07 revised from1..9999 to latest B04N01 convention.",
+      "source": "25-final-result-context.png context only;B04N01"
+    },
+    {
+      "id": "TK-F08",
+      "title": "Display overlays",
+      "trigger": "Display menu toggles",
+      "input": "Sequence numbers, starting points, axes",
+      "condition": "Workspace",
+      "result": "Toggle illustrated overlays",
+      "cancel": "Toggle again restores; part data retained",
+      "data_effect": "View preferences in this page only",
+      "evidence": "OBSERVED Serial off/on; path/axes menu labels observed. Other target overlays proposed.",
+      "source": "04-display-menu.png;05-serial-hidden.png;07-serial-restored.png"
+    },
+    {
+      "id": "TK-F09",
+      "title": "Preview view preset",
+      "trigger": "View → Isometric / Front / Fit",
+      "input": "Front/Rear/Left/Right/Top/Bottom/Full schematic preset",
+      "condition": "Part exists",
+      "result": "Change/reset fixed SVG presentation",
+      "cancel": "No geometry, quantity or selection mutation",
+      "data_effect": "View only, not CAD camera",
+      "evidence": "OBSERVED native menu/Cancel only; SVG transforms proposed, no CAD camera.",
+      "source": "12-view-menu.png;13-view-cancel.png"
+    },
+    {
+      "id": "TK-F10",
+      "title": "Active preview layer",
+      "trigger": "Click palette",
+      "input": "Layer 1–10",
+      "condition": "Workspace",
+      "result": "Change active layer status",
+      "cancel": "Choose another palette entry",
+      "data_effect": "Does not assign process or reassign contours",
+      "evidence": "PROPOSED view-layer indicator only; native process assignment not exercised.",
+      "source": "25-final-result-context.png context only"
+    },
+    {
+      "id": "TK-F11",
+      "title": "New review document with dirty boundary",
+      "trigger": "File → New preview",
+      "input": "Confirm / Cancel",
+      "condition": "Confirmation if local fixture exists",
+      "result": "Use Save snapshot / Discard / Cancel per approved B06. Explicit New after decision clears local document.",
+      "cancel": "Cancel dirty/save clears pending destination and preserves document.",
+      "data_effect": "In-page memory only, no files deleted",
+      "evidence": "Target dirty flow already accepted in B06; pending Main binding proposed. No native project New claim.",
+      "source": "25-final-result-context.png context only;B06E01"
+    },
+    {
+      "id": "TK-F12",
+      "title": "Deferred scope notice",
+      "trigger": "Click deferred entry or enabled ribbon tool",
+      "input": "Tool label",
+      "condition": "Review workspace",
+      "result": "Explain scope; preserve current context",
+      "cancel": "OK returns to context or chooser",
+      "data_effect": "No CAD/process/nesting/file effects",
+      "evidence": "Visible source entries; target deferred notice preserves document, proposed.",
+      "source": "14-add-menu.png context only"
+    }
+  ],
+  "data": [
+    {
+      "key": "parts[].demand",
+      "origin": "Review fixture / explicit user edits",
+      "unit": "pieces",
+      "ownership": "Part library; distinct from placements and result repeats"
+    },
+    {
+      "key": "results[].placements / repeats",
+      "origin": "Explicit fixture Nest / manual place",
+      "unit": "part IDs / stock count",
+      "ownership": "Local result; no geometric nesting solver"
+    },
+    {
+      "key": "results[].tail / remnant",
+      "origin": "User reserved tail / length-only arithmetic",
+      "unit": "mm",
+      "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+    },
+    {
+      "key": "results[].order",
+      "origin": "Explicit Sort or fixed initial fixture order",
+      "unit": "contour IDs",
+      "ownership": "Current result; never inferred from geometry"
+    },
+    {
+      "key": "saved / dirty / stale",
+      "origin": "Explicit local actions",
+      "unit": "flags / tab-only snapshot",
+      "ownership": "No storage, serialization, file parser or machine I/O"
+    },
+    {
+      "key": "parts[].craft / revision",
+      "origin": "Explicit Compensation Apply",
+      "unit": "mm / revision integer",
+      "ownership": "Current part; copied into result when Nest, included in B07 retained snapshot"
+    },
+    {
+      "key": "result.uid / placementKeys / contour source mapping",
+      "origin": "Local fixture Nest / placement edits",
+      "unit": "review-only IDs",
+      "ownership": "Distinct from ordinal order; no production file schema"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Create/Import",
+      "to": "Current part → representative Compensation",
+      "status": "B07 new pending integration; B02/B03 approved references preserved"
+    },
+    {
+      "from": "Explicit Nest",
+      "to": "Current result → Sort/Simulation → Export",
+      "status": "B04/B05/B06 approved rules as context; W01…W06 new pending boundaries"
+    },
+    {
+      "from": "Main / Circle functions",
+      "to": "Separate B07 review subsets",
+      "status": "All14 NOT_REVIEWED; prior six basic layouts stay approved"
+    }
+  ],
+  "open_items": [
+    "Manual/build edition match UNKNOWN. Historical build2.0.0.53437; About not rechecked.",
+    "Native dirty/save/project parser, numeric bounds, active-layer process assignment, arbitrary view transforms and physical HTML keyboard remain OPEN.",
+    "B07 proposed deltas: demand0..9999 (latest B04 convention), globally stable part/result identity, per-part Craft revision, stale locked-result rejection, topology-order invalidation and snapshot including Craft metadata. These are new target review scope, not retroactive changes to frozen B01–B06.",
+    "Native Craft→Nest propagation/locked invalidation not tested; manualPDF38 recommends compensation before Nest due spacing/overlap risk. Review arithmetic/metadata is not a geometry/collision/CAM solver.",
+    "Integrated B07 uses Circle creation and one static STEP fixture plus Compensation as its representative Craft branch. Other approved B02/B03 parameter forms stay separate references; unsupported buttons explain scope. No full TubeKit parity claim.",
+    "No LTCP file writer/parser, disk persistence, production solver, Qt/CAM change or hardware operation. Prior B06 Documents EPF remains preserved; no B07 export experiments.",
+    "B07 integrated Simulation is result-only; part context shows its contour count with playback disabled. ManualPDF77 supports native part/result simulation; this is an explicit target limitation, not parity."
+  ],
+  "variants": [
+    {
+      "id": "main-workspace",
+      "page": "Main",
+      "state": "workspace",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "OBSERVED CONTEXT · result workspace",
+        "note": "Shared target model, schematic contours; source default metrics preserved."
+      },
+      "draft": {
+        "html": "prototype.html?state=workspace",
+        "image": "screens/workspace.png"
+      },
+      "function_ids": [
+        "TK-F05",
+        "TK-F07"
+      ],
+      "note": "Shared target model, schematic contours; source default metrics preserved."
+    },
+    {
+      "id": "main-part-context",
+      "page": "Main",
+      "state": "part-context",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/08-part-activated.png",
+        "page": "source/08-part-activated.png",
+        "label": "OBSERVED · part context",
+        "note": "Native double-click thumbnail becomes target single-click part button."
+      },
+      "draft": {
+        "html": "prototype.html?state=part-context",
+        "image": "screens/part-context.png"
+      },
+      "function_ids": [
+        "TK-F05"
+      ],
+      "note": "Native double-click thumbnail becomes target single-click part button."
+    },
+    {
+      "id": "main-selected",
+      "page": "Main",
+      "state": "selected",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/10-select-all-part.png",
+        "page": "source/10-select-all-part.png",
+        "label": "OBSERVED CONTEXT · selected part contours",
+        "note": "Target has one selected contour; source image shows Select all/two."
+      },
+      "draft": {
+        "html": "prototype.html?state=selected",
+        "image": "screens/selected.png"
+      },
+      "function_ids": [
+        "TK-F06"
+      ],
+      "note": "Target has one selected contour; source image shows Select all/two."
+    },
+    {
+      "id": "main-add-menu",
+      "page": "Main",
+      "state": "add-menu",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/14-add-menu.png",
+        "page": "source/14-add-menu.png",
+        "label": "OBSERVED · Add menu",
+        "note": "Integrated Circle/static Import only; other entries preserve model with scope notice."
+      },
+      "draft": {
+        "html": "prototype.html?state=add-menu",
+        "image": "screens/add-menu.png"
+      },
+      "function_ids": [
+        "TK-F01"
+      ],
+      "note": "Integrated Circle/static Import only; other entries preserve model with scope notice."
+    },
+    {
+      "id": "main-display-menu",
+      "page": "Main",
+      "state": "display-menu",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/04-display-menu.png",
+        "page": "source/04-display-menu.png",
+        "label": "OBSERVED · Display menu",
+        "note": "Target exposes three overlay intents. Native Serial toggle actually exercised."
+      },
+      "draft": {
+        "html": "prototype.html?state=display-menu",
+        "image": "screens/display-menu.png"
+      },
+      "function_ids": [
+        "TK-F08"
+      ],
+      "note": "Target exposes three overlay intents. Native Serial toggle actually exercised."
+    },
+    {
+      "id": "main-view-menu",
+      "page": "Main",
+      "state": "view-menu",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/12-view-menu.png",
+        "page": "source/12-view-menu.png",
+        "label": "OBSERVED · View menu",
+        "note": "Target seven illustrative SVG presets; native transformations not exercised."
+      },
+      "draft": {
+        "html": "prototype.html?state=view-menu",
+        "image": "screens/view-menu.png"
+      },
+      "function_ids": [
+        "TK-F09"
+      ],
+      "note": "Target seven illustrative SVG presets; native transformations not exercised."
+    },
+    {
+      "id": "main-layer",
+      "page": "Main",
+      "state": "layer",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · layer strip",
+        "note": "Target active view indicator does not assign process; no native layer operation claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=layer",
+        "image": "screens/layer.png"
+      },
+      "function_ids": [
+        "TK-F10"
+      ],
+      "note": "Target active view indicator does not assign process; no native layer operation claim."
+    },
+    {
+      "id": "main-dirty",
+      "page": "Main",
+      "state": "dirty",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/25-final-result-context.png",
+        "page": "source/25-final-result-context.png",
+        "label": "CONTEXT ONLY · loaded document",
+        "note": "Target accepted B06 dirty flow bound to Main; native project prompt unobserved."
+      },
+      "draft": {
+        "html": "prototype.html?state=dirty",
+        "image": "screens/dirty.png"
+      },
+      "function_ids": [
+        "TK-F11"
+      ],
+      "note": "Target accepted B06 dirty flow bound to Main; native project prompt unobserved."
+    },
+    {
+      "id": "main-notice",
+      "page": "Main",
+      "state": "notice",
+      "language": "en-US",
+      "profile": "Shared Circle / STEP fixtures · CAM",
+      "source": {
+        "image": "source/14-add-menu.png",
+        "page": "source/14-add-menu.png",
+        "label": "CONTEXT ONLY · authoring entries",
+        "note": "Target explains excluded integration branches; no broader destination coverage."
+      },
+      "draft": {
+        "html": "prototype.html?state=notice",
+        "image": "screens/notice.png"
+      },
+      "function_ids": [
+        "TK-F12"
+      ],
+      "note": "Target explains excluded integration branches; no broader destination coverage."
+    }
+  ]
+}

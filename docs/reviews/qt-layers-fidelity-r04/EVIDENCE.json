@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T04:16:30.955868+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "e91bcd7610e5d020c129625dc6da092c2b561f94cf43c2b0ad60da9c14568f71"
+  },
+  "source": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "4fe24a805763adc52723e98af7a2eba179011cd4df92ac7048d245dc8973ed05"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "8b54d0ba26b9d8eb0972e1ec140b2c1df5424ac8697cfbaf09da7f7e6d1ed66b"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "ded8ee4966503195c357ea337ef93961f372a1cd8c7c51bfff9388bebce38303"
+    }
+  ],
+  "checks": [
+    {
+      "path": "debug_output/qt-workspace-r02/FIDELITY-BUILD-r07.log",
+      "sha256": "e9c33dc1efedab966de3b16b691ed8043c6705b154d54683104ba6f3992e1cd4"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/FIDELITY-CTEST-r07.log",
+      "sha256": "260e2ea7d44fe18bb6a98c41559d8aefb950889d362f1cab7919f90507af9640"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/FIDELITY-RED-r01.log",
+      "sha256": "3c86de2d092a49b5ca91d1b8a65f22c75c45a38d90a723b16b4d7abe28274e73"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/baseline-font-probe-r02/FONTS.json",
+      "sha256": "6a37083bcfd36d99426d2c595eeb7d9a9654d5bad60c95aa3022c530ec1872a9"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/FIDELITY-APPROVAL-INTEGRITY-r05.log",
+      "sha256": "a9b6763b4af61024cd7efbc3389672e6879b74786ca30802a25552a840de9f28"
+    }
+  ],
+  "capture_method": "Actual QWidget/Qt dialog grabs + OCCT framebuffer; native frame and desktop occlusion excluded",
+  "states": [
+    {
+      "state": "editor",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-editor/client.png",
+        "sha256": "9ce0501dbada65eabeaf3501d4e706b8955fb54a1c4b2f9de5e02c9c9592e2b9"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-editor/projectLayersDialog.png",
+        "sha256": "59fae3cec4961a2e83ec1bcfd0cd87ab3757e3f9b9913cdedb26d0c6a1333469"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-editor/RUN.json",
+        "sha256": "cbcb19b5d42b5d6df50f443f32b3bf4d286fc8347763d84e45835e46deaed709"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-editor/layout.json",
+        "sha256": "325029300523330dcbdfbd04e6d987529ce998c655acd79c71747b9f483c83fe"
+      },
+      "geometry_check": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/reference-crops/editor.png",
+        "sha256": "c5f4fbe166d4b977e6d632ca094ec4debb645d306c2c54be61cc6cab32ffaa43"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/pairs/editor.png",
+        "sha256": "b15de97919c494d2e83c98dba5c9ea216b0efbe0af9bfb98326a04d31f4755d3"
+      }
+    },
+    {
+      "state": "engrave",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-engrave/client.png",
+        "sha256": "973fe2de59964f2d0bd25b01114f4f75b26d24a28b8813bf1d66a1789f73f7f6"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-engrave/projectLayersDialog.png",
+        "sha256": "103578d060e66f1c7812da0ef13838df024315c2a759583c4bc9125b44083a7f"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-engrave/RUN.json",
+        "sha256": "b0db48216c6471d4f6e86a613e7ffe83c0bbb1299c5c122ed5d8d6f8f8868e72"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-engrave/layout.json",
+        "sha256": "65d5ae5a55f16b83f58ed3de8b271590dc638ac53bd5629cd8ef6870c6573a52"
+      },
+      "geometry_check": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/reference-crops/engrave.png",
+        "sha256": "b623e339d180012e7c03dd25506eb98d934ceb41345b9169f0718cfafc32e27b"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/pairs/engrave.png",
+        "sha256": "688e5da62ce7043ad2cd31d9f377340a5cf359380e393289aa9d3ced8948e5af"
+      }
+    },
+    {
+      "state": "invalid",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-invalid/client.png",
+        "sha256": "eab20ce2b831c47126e61780d530c94f645133a6b0cf2dc7df72ed5100a50a27"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-invalid/projectLayersDialog.png",
+        "sha256": "9a24779f1b17230f64f603ebdc81921351601f448e6379493617c75964e56c29"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-invalid/RUN.json",
+        "sha256": "dc3b03c9bdb95d37a63fdcb3c5eb62d92438caf603881cd2d6bb7498cb9589e2"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-invalid/layout.json",
+        "sha256": "1ad172e74886922e3bd8962754e8544e8193c998d41eb80ad63f82eb99e30134"
+      },
+      "geometry_check": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/reference-crops/invalid.png",
+        "sha256": "802b0db1f4c143c852d926943362e40897ceb659993d3fe6b7b7e3f863109302"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/pairs/invalid.png",
+        "sha256": "f4827cdf3bb2178c8509d7be16da05b313f18d3927f97e31b269f5d305d0dfb9"
+      }
+    },
+    {
+      "state": "assign",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-assign/client.png",
+        "sha256": "c788203328ac4992eb9a61b1a4d555d744739cb872dd1b4805f5d1d8d5dc5c2b"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-assign/assignLayerDialog.png",
+        "sha256": "065ebee6f2b9f0f0a486a999dbe0dcd4e0d19b00842ce0eaa20ae45058941e67"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-assign/RUN.json",
+        "sha256": "976d2bc9a0f34b0f5eff3af5627654b608c48bfd90d3b7df3a1334435f5a8b7a"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-assign/layout.json",
+        "sha256": "7c025b6d15845d446b82d55e25b3c2bbdfefa8d08813227e53c9119c4080bce3"
+      },
+      "geometry_check": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/reference-crops/assign.png",
+        "sha256": "c1ea5a4e5df5f3c163b8e0a33c86202c4992b59e7fc4d6018af1e4c9a4a75750"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/pairs/assign.png",
+        "sha256": "91903978d0b004b689b67c96d834f09c759d783cc6c957a262bbfd9dd142d7e9"
+      }
+    },
+    {
+      "state": "no-selection",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-no-selection/client.png",
+        "sha256": "1264c7fb41a5375c1641f588acec9da5fa5bee99c178b324de13b08278867b49"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-no-selection/assignLayerDialog.png",
+        "sha256": "dbca463ed27ebde8797ca6e5bd8459fa2536992acf2c0e655b64e1a5e5fb3f61"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-no-selection/RUN.json",
+        "sha256": "ea8f771901d4ec4db0973d31b3a300e96e5b902490a0babcadb582705beb85c0"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/fidelity-r07-no-selection/layout.json",
+        "sha256": "1bf559b9ab9af31ecb27499efb7a58d21f8f20f28a1ea08cf41410f0e8bc61a4"
+      },
+      "geometry_check": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/reference-crops/no-selection.png",
+        "sha256": "5ca92448589afcdd6c926340c3b2c70fea5935d1376e27ba796352c9f466468b"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-fidelity-r04/pairs/no-selection.png",
+        "sha256": "d9f37e3919a22680156c30517515e5818a2b72c165b0637dd9d14e662f61c1d9"
+      }
+    }
+  ],
+  "visual_assessment": "See FINDINGS.md. No auto visual PASS from hashes/geometry.",
+  "renderer_limit": "Qt Windows font antialiasing differs; no full-state acceptance."
+}

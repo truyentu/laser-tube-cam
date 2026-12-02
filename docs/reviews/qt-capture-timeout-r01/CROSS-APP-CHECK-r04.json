@@ -1,0 +1,82 @@
+{
+  "recorded_at": "2026-11-11T03:50:00+07:00",
+  "trigger": "User requested the cause because screenshots had worked previously",
+  "status": "CROSS_APP_NATIVE_SCREENSHOT_FAILURE_REPRODUCED_NOT_FIXED",
+  "computer_use_package": "26.1103.60933",
+  "control_app": {
+    "launches": 1,
+    "launch_identifier": "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\win32calc.exe",
+    "returned_app": "process:C:\\Windows\\System32\\win32calc.exe",
+    "title": "Calculator",
+    "historical_window_id": 198556,
+    "screenshot_attempts": [
+      {"elapsed_ms": 6391, "foreground_activation": true, "error": "window capture timed out: timed out waiting on channel"},
+      {"elapsed_ms": 5472, "fresh_selection": true, "error": "window capture timed out: timed out waiting on channel"}
+    ],
+    "accessibility": {"status": "RETURNED", "elapsed_ms": 465, "title": "Calculator", "result_value": "0", "tree_returned": true},
+    "native_screenshot_produced": false,
+    "document_input": false,
+    "left_running": true
+  },
+  "alternate_supported_route": {
+    "tool": "mcp__cua_repl.js",
+    "operation": "cua.getApp with exact existing Qt executable path",
+    "result": "20 second execution timeout; kernel reset; no initial UI state or image returned",
+    "same_internal_cause_proven": false,
+    "completion_summary_sent": true
+  },
+  "read_only_environment": {
+    "os": "Windows 10 IoT Enterprise LTSC 2021",
+    "display_version": "21H2",
+    "build": "19044.7807",
+    "session_name": "Console",
+    "session_id": 1,
+    "user_interactive": true,
+    "gpu_registry_description": "Intel HD Graphics 620",
+    "driver_version": "26.20.100.7372",
+    "driver_date": "2019-10-25",
+    "services": [
+      {"name": "CaptureService_49769", "status": "Running", "start_type": "Manual"},
+      {"name": "BcastDVRUserService_49769", "status": "Stopped", "start_type": "Manual"},
+      {"name": "GraphicsPerfSvc", "status": "Stopped", "start_type": "Manual"}
+    ],
+    "event_observation": "No usable graphics capture event log found; bounded System/Display last-two-hours query returned no event. This does not rule out driver or capture faults.",
+    "causality": "OS/driver/service observations are context, not proof of the exact internal cause"
+  },
+  "historical_working_route": {
+    "receipt": "debug_output/settings-layers-v1-live-r01/28-final-result.png.json",
+    "method": "Pillow.ImageGrab.screen",
+    "image_size": [1382, 744],
+    "image_sha256_rechecked": "9528ec3e696b6672ae70d82530634b29f236a6e4694636dea49826ace55ba63a",
+    "code": "tools/tubekit_desktop.py:471",
+    "scope": "TubeKit-only authorized GDI/Pillow fallback; not a repaired native Computer Use API",
+    "qt_review_route": "Previously successful app-owned QWidget/OCCT framebuffer/WindowModal dialog capture; independent from native desktop screenshot retrieval"
+  },
+  "qt_binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256_rechecked": "cf02d3c54cad8e9e63c1b31234172f59524655235c14e972a16dfc188044e233",
+    "rebuilt_during_investigation": false
+  },
+  "conclusion": {
+    "observed": "Native screenshot retrieval fails in both the actual Qt main window and an independent Calculator control, while accessibility reads work. This is not a Layers-only or Qt-only reproduction.",
+    "inferred": "A native Computer Use capture/helper compatibility defect is the leading explanation, consistent with upstream Windows 10 reports. The callback/bitmap-conversion deadlock described upstream is a specific hypothesis, not a locally traced fact.",
+    "open": "Exact internal blocked stage and a supported fixed component/version; no screenshot recovery demonstrated",
+    "historical_difference": "Earlier successful image reading used different capture routes; no evidence that native Computer Use screenshots had been repaired in the B01-B07 workflow"
+  },
+  "research_report": "CAUSE-ANALYSIS-r04.md",
+  "verification": {
+    "evidence_json": "PARSED",
+    "retained_source_hashes_matched": 29,
+    "source_hash_differences": 0,
+    "local_links_checked": 34,
+    "local_link_scope": "r04 report, FINDINGS, CURRENT and latest PROJECT_STATUS section",
+    "missing_links_in_scope": 0,
+    "historical_status_link_note": "An older PROJECT_STATUS section references absent R01/FINAL-PACKAGE-VERIFICATION-r02.json; outside this diagnosis scope, unchanged. The first link probe also needed URL query stripping; the corrected scoped probe passed."
+  },
+  "source_build_approved_package_changes": false,
+  "security_driver_service_provider_changes": false,
+  "process_termination": false,
+  "external_report_submitted": false,
+  "pending_job": false,
+  "window_id_warning": "Historical evidence only; fresh supported inventory required before any input"
+}

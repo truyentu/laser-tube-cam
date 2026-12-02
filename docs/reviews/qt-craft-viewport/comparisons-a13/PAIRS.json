@@ -1,0 +1,337 @@
+{
+  "baseline": "QT-CRAFT-VIEWPORT-011/CV-R01-P1",
+  "baselineManifestSha256": "EA372236D97AC057FCB78DA7536E93D0DE0758C81D0C60F8F3A35EAA0CCB0C36",
+  "pairLayout": "Exact unscaled 1366x768 images; approved LEFT / actual RIGHT",
+  "states": [
+    {
+      "state": "raw",
+      "variant": "CV-R01-raw",
+      "functions": [
+        "CV-01"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/raw.png",
+      "targetSha256": "87056517B6DC75F765FFDA55D4E84B15E00B87976C7C1E4931CF21BEE540912D",
+      "actual": "debug_output/qt-workspace-r02/cv45-raw-a13/client.png",
+      "actualSha256": "7DDA569BB5F83C88793892DE192E80DB2E05E3E2173FBB2CB302F871D5DB09BA",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/raw.png",
+      "pairSha256": "591D4A5CB7EE3D477551F24AF9D747F1924728F614D3221507E436C354CB0337",
+      "run": "debug_output/qt-workspace-r02/cv45-raw-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "start",
+      "variant": "CV-R01-start",
+      "functions": [
+        "CV-02"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/start.png",
+      "targetSha256": "B4E70DB5348A74B2AB268A28E78D74064C1D3F446A9F068C6E6057C35C06E683",
+      "actual": "debug_output/qt-workspace-r02/cv45-start-a13/client.png",
+      "actualSha256": "3436D9581B2472C53417351919E6BEB40ADD2C2C3711F14846CE7D217336DD04",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/start.png",
+      "pairSha256": "E583A364A0CFA2BC119BD1204C0094861F1EED55E6192158092FC1E1B847B1F7",
+      "run": "debug_output/qt-workspace-r02/cv45-start-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "starts-off",
+      "variant": "CV-R01-starts-off",
+      "functions": [
+        "CV-02",
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/starts-off.png",
+      "targetSha256": "C776E692223171759D2F382590C09F11B2747E70A34D350CE3B1325191C927E8",
+      "actual": "debug_output/qt-workspace-r02/cv45-starts-off-a13/client.png",
+      "actualSha256": "B0DB6442CE2277CCFFC6BB64C6BABDB129BFD3E865C2A634AB5959401A7DBD52",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/starts-off.png",
+      "pairSha256": "093373ED5834BC68C8696F851EE5F5DE3D23BA287CA27E0DE2F342F810DF54A9",
+      "run": "debug_output/qt-workspace-r02/cv45-starts-off-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "lead-line",
+      "variant": "CV-R01-lead-line",
+      "functions": [
+        "CV-02",
+        "CV-03"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/lead-line.png",
+      "targetSha256": "174C86B5799FF7FA631C3F54443E27DC54BF0F6B6A29CF26E5787DBCF18F593C",
+      "actual": "debug_output/qt-workspace-r02/cv45-lead-line-a13/client.png",
+      "actualSha256": "6CFAEE90498730BE5489EA2C8F114D7BA3910628F1D74103DC54DEF3B4D6D34F",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/lead-line.png",
+      "pairSha256": "FF2BAB5F43A4FC795C029ED2610A06BD99175F58AD57BFD0F3AE8557D62C8F79",
+      "run": "debug_output/qt-workspace-r02/cv45-lead-line-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "lead-arc",
+      "variant": "CV-R01-lead-arc",
+      "functions": [
+        "CV-03"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/lead-arc.png",
+      "targetSha256": "6038B4155474670C0DE2184DBAECACA223223CBA06D07144863A8746153E6FC0",
+      "actual": "debug_output/qt-workspace-r02/cv45-lead-arc-a13/client.png",
+      "actualSha256": "B86619A45D3229459BA663FFD6E213A726A64D838AB1A203AF725EAC004DBF28",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/lead-arc.png",
+      "pairSha256": "C228A4C200344DF3780F566196E2F5424CF11A4267BC7EABCA7A714CCFDA750B",
+      "run": "debug_output/qt-workspace-r02/cv45-lead-arc-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "comp",
+      "variant": "CV-R01-comp",
+      "functions": [
+        "CV-04"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/comp.png",
+      "targetSha256": "498EAFC6832C0DC363164367D814D3F0828206D8A26FDA990FF0015261270AB0",
+      "actual": "debug_output/qt-workspace-r02/cv45-comp-a13/client.png",
+      "actualSha256": "4744DE58DAB02C6767B3A0813F7FE033C3575368E1850A6C859E0E9438151EE9",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/comp.png",
+      "pairSha256": "9FE23269459FC3A8B97073EE133B1C840D343D4183EC5341BFF2CCC0F9632824",
+      "run": "debug_output/qt-workspace-r02/cv45-comp-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "micro-count",
+      "variant": "CV-R01-micro-count",
+      "functions": [
+        "CV-05"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/micro-count.png",
+      "targetSha256": "35295D9AC44C6255CF02ADB9E7732501C8C25BE9C034BB0FBB6CDF8A9812BB21",
+      "actual": "debug_output/qt-workspace-r02/cv45-micro-count-a13/client.png",
+      "actualSha256": "BBBFAE8F726F883DF73D036130EAA6094943C827AE63BB4F173225F49B46B17B",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/micro-count.png",
+      "pairSha256": "B135B30D2AF2C9EAAD823AEEF383397E6E7322EF96E57884CE7D72A395C73FDB",
+      "run": "debug_output/qt-workspace-r02/cv45-micro-count-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "micro-interval",
+      "variant": "CV-R01-micro-interval",
+      "functions": [
+        "CV-05"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/micro-interval.png",
+      "targetSha256": "F26450851737A74E3C656DCD108FF0B893F99843D6B85F3328339CD170261E4C",
+      "actual": "debug_output/qt-workspace-r02/cv45-micro-interval-a13/client.png",
+      "actualSha256": "90BE6F4A92F156474F197680468C887579755D601CA102515E17EBD8CC669326",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/micro-interval.png",
+      "pairSha256": "FA41342FACB37BECC86398922020A64FA5024E25E5F58880F7FFB8769B8A7C33",
+      "run": "debug_output/qt-workspace-r02/cv45-micro-interval-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "layers",
+      "variant": "CV-R01-layers",
+      "functions": [
+        "CV-06",
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/layers.png",
+      "targetSha256": "CBD9E9DD1FEE79F9D80A151EFF90DA916FC54CD2CF8AA643C347637647CEE2DF",
+      "actual": "debug_output/qt-workspace-r02/cv45-layers-a13/client.png",
+      "actualSha256": "FCCE6475796D02DE508D2A0CE6ED121866ED3921B257670C8E4E529F10D64CD6",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/layers.png",
+      "pairSha256": "27A59B6A365B0B26DC14629D144B66BF0B6750E6DF7DD84C687DBCA906949A2F",
+      "run": "debug_output/qt-workspace-r02/cv45-layers-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "stale",
+      "variant": "CV-R01-stale",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/stale.png",
+      "targetSha256": "22DE0F50ED437D47C98A6ACB50D1E7AADAA30673651300E8DE71F16DA174E066",
+      "actual": "debug_output/qt-workspace-r02/cv45-stale-a13/client.png",
+      "actualSha256": "A128BD0F44109C0FBD46E7ABFDE65436C0D5CB45D6219C8FCD1C0E3C450CB4A7",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/stale.png",
+      "pairSha256": "125C822F3690B4D932DCAAB965671472B51F2B85E49DEB48D19B3EC9AABB4B8C",
+      "run": "debug_output/qt-workspace-r02/cv45-stale-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "error",
+      "variant": "CV-R01-error",
+      "functions": [
+        "CV-07",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/error.png",
+      "targetSha256": "0F80359BD525E1658E1B04F44A82C0DBC1F41AACB052E790FA4A3E1BD4D0D105",
+      "actual": "debug_output/qt-workspace-r02/cv45-error-a13/client.png",
+      "actualSha256": "177C53305BD8B263FFC751FCEE5EA784CE10749D646838349D297961E00510B0",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/error.png",
+      "pairSha256": "7297368A82CE60115C8010A73F940A5732FE18DF6657C2A09D38D2654889CFA8",
+      "run": "debug_output/qt-workspace-r02/cv45-error-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "rectangle",
+      "variant": "CV-R01-rectangle",
+      "functions": [
+        "CV-01"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/rectangle.png",
+      "targetSha256": "6D210A6971CEA5F3E6D9D62E40C1D76424225FB92CCA0A758A19A162C3DBCC10",
+      "actual": "debug_output/qt-workspace-r02/cv45-rectangle-a13/client.png",
+      "actualSha256": "FEB8596CC96F961A8156A4167B0F3EDE52876BFED32C2D965268A7A279F2C341",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/rectangle.png",
+      "pairSha256": "22C7452DFE38677CB0E2E8759A06582F57803F153D80345632F4963591FDF04B",
+      "run": "debug_output/qt-workspace-r02/cv45-rectangle-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F03 actual portable Rectangle60x40/t2/L200",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "transformed",
+      "variant": "CV-R01-transformed",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/transformed.png",
+      "targetSha256": "797F0E2A1C791E072A0B612DD3F6415A2B3E49A2DFDAF137C0EFD4A825F49F37",
+      "actual": "debug_output/qt-workspace-r02/cv45-transformed-a13/client.png",
+      "actualSha256": "8D223BE1BB6C608AF9DD4FCF23556F3EEC87212585A311C1DEC8B34794807FA3",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/transformed.png",
+      "pairSha256": "28A395F0452400E73D6A1FF9921661DC49EB5F7586C3C1B3B71872AE44187E6E",
+      "run": "debug_output/qt-workspace-r02/cv45-transformed-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F04 actual accepted DXF, x+5 and seam+20deg once",
+      "context": "CONTEXT_MISMATCH: approved illustration uses different curves",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "workspace",
+      "variant": "CV-R01-workspace",
+      "functions": [
+        "CV-06",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v4/workspace.png",
+      "targetSha256": "F0CEAE28C815399F16F7AA7F7EF2B44245434463416DAC63F2C12C197176DB13",
+      "actual": "debug_output/qt-workspace-r02/cv45-workspace-a13/client.png",
+      "actualSha256": "152399BF93566AF8A35EC688B829A593A17EC2EEDBE468A26A0E6578677264C4",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/workspace.png",
+      "pairSha256": "069BE9E2BEFCC24CC261CA187D3DE5A4E761652B07ABA949C4F3C17A41B9186C",
+      "run": "debug_output/qt-workspace-r02/cv45-workspace-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F05",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "result",
+      "variant": "CV-R01-result",
+      "functions": [
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v4/result.png",
+      "targetSha256": "812333CFB77CF59086D0F327C3C1678C1ECB7F918F88207C8D25DCDD7B8080FF",
+      "actual": "debug_output/qt-workspace-r02/cv45-result-a13/client.png",
+      "actualSha256": "42275AE74A13F333EC5ACD61DED0EE714E1154B3D5117ED0BF6510FA7575CF55",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/result.png",
+      "pairSha256": "D89F1500981D2A64F8AFA93298487AA469DCD6046FF21769930F10AC6E0F2694",
+      "run": "debug_output/qt-workspace-r02/cv45-result-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F05",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "empty",
+      "variant": "CV-R01-empty",
+      "functions": [
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/empty.png",
+      "targetSha256": "F44AC8661257BAC3AB328A280F213AAA320785C8DF644E69703D40EE4938A1C9",
+      "actual": "debug_output/qt-workspace-r02/cv45-empty-a13/client.png",
+      "actualSha256": "E75E9E8CD99ED34412661AE8931B47945E7D795B4D20702A1863D26842C3DCEE",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/empty.png",
+      "pairSha256": "EDC8594F5135835947EE96C91D729304F575BF49D15D7F1A09F3B542CC244652",
+      "run": "debug_output/qt-workspace-r02/cv45-empty-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    },
+    {
+      "state": "display-menu",
+      "variant": "CV-R01-display-menu",
+      "functions": [
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R01-P1/screens-v3/display-menu.png",
+      "targetSha256": "524231515873358A8F0286D19DC25C3139CB98DB0AFA315120321AED903455FC",
+      "actual": "debug_output/qt-workspace-r02/cv45-display-menu-a13/client.png",
+      "actualSha256": "931E2F021CABBA23EAEFC9490B33554E60F57F52D2DE86D9669A040A6CB43CE0",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-a13/display-menu.png",
+      "pairSha256": "3A1B8A5D83C5A76A8DC5760FACE6EBADF00864AE470C05BE8FB09612081B7141",
+      "run": "debug_output/qt-workspace-r02/cv45-display-menu-a13/RUN.json",
+      "binarySha256": "7921E8E7308B62F05022420949DBC73021D6FAC2748A4C0F0D76E53F1DE2CEE9",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CONTEXT_MISMATCH",
+      "visualStatus": "UNVERIFIED until explicitly inspected",
+      "imageViewed": false
+    }
+  ]
+}

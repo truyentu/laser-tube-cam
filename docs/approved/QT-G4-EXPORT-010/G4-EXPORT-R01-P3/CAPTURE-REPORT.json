@@ -1,0 +1,131 @@
+{
+  "scope": "HTML fixture only; no Qt/actual file output",
+  "records": [
+    {
+      "name": "form",
+      "state": "form",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 1,
+      "image": "screens-v2/form.png",
+      "report": "screens-v2/form.png.json"
+    },
+    {
+      "name": "preview",
+      "state": "preview",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v2/preview.png",
+      "report": "screens-v2/preview.png.json"
+    },
+    {
+      "name": "all",
+      "state": "all",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 3,
+      "image": "screens-v2/all.png",
+      "report": "screens-v2/all.png.json"
+    },
+    {
+      "name": "write-error",
+      "state": "write-error",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 1,
+      "image": "screens-v2/write-error.png",
+      "report": "screens-v2/write-error.png.json"
+    },
+    {
+      "name": "success",
+      "state": "success",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v2/success.png",
+      "report": "screens-v2/success.png.json"
+    },
+    {
+      "name": "context-changed",
+      "state": "context-changed",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v2/context-changed.png",
+      "report": "screens-v2/context-changed.png.json"
+    },
+    {
+      "name": "unsupported",
+      "state": "unsupported",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v2/unsupported.png",
+      "report": "screens-v2/unsupported.png.json"
+    },
+    {
+      "name": "busy",
+      "state": "busy",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v2/busy.png",
+      "report": "screens-v2/busy.png.json"
+    },
+    {
+      "name": "unchecked",
+      "state": "unchecked",
+      "group": "screens-v2",
+      "status": "PASS",
+      "checks": 1,
+      "image": "screens-v2/unchecked.png",
+      "report": "screens-v2/unchecked.png.json"
+    },
+    {
+      "name": "destination-cancel",
+      "state": "form",
+      "group": "qa-v2",
+      "status": "PASS",
+      "checks": 8,
+      "image": "qa-v2/destination-cancel.png",
+      "report": "qa-v2/destination-cancel.png.json"
+    },
+    {
+      "name": "destination-confirm",
+      "state": "form",
+      "group": "qa-v2",
+      "status": "PASS",
+      "checks": 7,
+      "image": "qa-v2/destination-confirm.png",
+      "report": "qa-v2/destination-confirm.png.json"
+    },
+    {
+      "name": "invalid-and-cancel",
+      "state": "form",
+      "group": "qa-v2",
+      "status": "PASS",
+      "checks": 7,
+      "image": "qa-v2/invalid-and-cancel.png",
+      "report": "qa-v2/invalid-and-cancel.png.json"
+    },
+    {
+      "name": "retry-after-failure",
+      "state": "write-error",
+      "group": "qa-v2",
+      "status": "PASS",
+      "checks": 9,
+      "image": "qa-v2/retry-after-failure.png",
+      "report": "qa-v2/retry-after-failure.png.json"
+    },
+    {
+      "name": "done-no-write",
+      "state": "preview",
+      "group": "qa-v2",
+      "status": "PASS",
+      "checks": 3,
+      "image": "qa-v2/done-no-write.png",
+      "report": "qa-v2/done-no-write.png.json"
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=new-empty",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-add",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-standard",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#profile-circle",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#outside-diameter",
+      "value": "80",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#tube-wall",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#tube-length",
+      "value": "100",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#left-axis",
+      "value": "X",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#left-angle",
+      "value": "25",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#wizard-back",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#outside-diameter",
+      "value": "80",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#left-axis",
+      "value": "X",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#left-angle",
+      "value": "25",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#parts-list",
+      "text": "Circle D80",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results-empty",
+      "text": "No nesting results",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-comp",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#craft-scope",
+      "value": "selected",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#comp-offset",
+      "value": "0.2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "c1 · Compensation: outward 0.2 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#identity-summary",
+      "text": "c2 · Compensation: none",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#demand-0",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#stock-length-0",
+      "value": "202",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-0",
+      "text": "0 unplaced / 3 requested",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#result-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sort-manual",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#manual-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 4 → 1 → 2 → 3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sim-play",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#tool-add:disabled",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#tool-comp:disabled",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#sim-progress",
+      "value": "45",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sim-stop",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#export-current",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "2 placements × 1 repeats",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "Craft revision: 1",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "outward",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#export-preview",
+      "text": "No file written",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\f01972e7-7387-4006-91a0-11cb4247b600",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120308492Z\\circle-to-export.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

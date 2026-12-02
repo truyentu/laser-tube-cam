@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-12T02:31:08.720183+07:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r07.exe",
+    "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7"
+  },
+  "states": [],
+  "actions": [],
+  "attempts": [
+    {
+      "at": "2026-11-12T02:31:08.720183+07:00",
+      "tool": "mcp__node_repl__js / sky.launch_app",
+      "app": {
+        "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r07.exe",
+        "sha256": "c2f1062ed8381a11832d932a9cd4c6160087fef133b8ebe01a704148a3d77ac7"
+      },
+      "outcome": "Computer Use was not approved to use laser-tube-cam-ui-r07",
+      "subsequent_fixed_r07_list": [],
+      "desktop_inputs": 0,
+      "desktop_screenshots": 0,
+      "no_alternative_launch_attempt": true
+    }
+  ],
+  "status": "BLOCKED_APP_PERMISSION; NOT_DESKTOP_VERIFIED",
+  "nativeScreenshot": "NOT_FIXED; not retested",
+  "checks": [
+    {
+      "path": "debug_output/qt-sl-closure-r07-20261112/DESKTOP-BLOCKED.json",
+      "sha256": "62cdf9a24f8918b836ab0758abff5a3501a7fe4d89fe65b1b6fa209ea06baf6d"
+    }
+  ],
+  "remaining": "Plan18 M4 editor/Assign/selection/checks/Sort/Escape and revision desktop matrix"
+}

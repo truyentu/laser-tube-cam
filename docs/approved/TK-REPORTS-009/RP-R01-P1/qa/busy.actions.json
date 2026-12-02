@@ -1,0 +1,18 @@
+[
+  {
+    "type": "click",
+    "selector": "#sim-play"
+  },
+  {
+    "type": "waitFor",
+    "selector": "#tool-file:disabled"
+  },
+  {
+    "type": "assertHidden",
+    "selector": "#rp-window"
+  },
+  {
+    "type": "click",
+    "selector": "#sim-stop"
+  }
+]

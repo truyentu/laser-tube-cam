@@ -1,0 +1,59 @@
+﻿{
+    "generatedAt":  "2026-11-14T14:58:29.4743364+07:00",
+    "kind":  "T06_INPUTS",
+    "freeBytes":  1023811584,
+    "pins":  [
+                 {
+                     "path":  "docs/reviews/qt-g4-job/G4-DRAFT.md",
+                     "sha256":  "331A30D05AC25BF85B6438A188F43111432B4D598395E177FADA8BA2C1A6A911",
+                     "bytes":  16573
+                 },
+                 {
+                     "path":  "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+                     "sha256":  "1119F184563C663FBFC566EFC971889743625FAF026849BD8B3ADB305C0F0957",
+                     "bytes":  29507
+                 },
+                 {
+                     "path":  "src/core/craft_intent.cpp",
+                     "sha256":  "ED39F4DF75680B8CCB0CCC077E9D1EDDADC8D5B800B185D8AB2DC3A0ED9A5CF6",
+                     "bytes":  10523
+                 },
+                 {
+                     "path":  "src/toolpath/CamChartPrimitives.cpp",
+                     "sha256":  "0418D8B32FF7C7D3459C26E3A19B4A64F6DBFD4B5E20A72AA9347762F9C10C40",
+                     "bytes":  7963
+                 },
+                 {
+                     "path":  "src/toolpath/CamPathProducer.cpp",
+                     "sha256":  "D809FD473B061CED280066C111DE443AB4356AE1482F8A04C30BB680BBE7750A",
+                     "bytes":  7556
+                 },
+                 {
+                     "path":  "src/compensation/CompensationStage.cpp",
+                     "sha256":  "B9586665C2CB498225E56BF10695B175D47A72075580216166A4454265EC6A68",
+                     "bytes":  9394
+                 },
+                 {
+                     "path":  "src/io/LtcpPreflight.cpp",
+                     "sha256":  "21889E77FEE8D4B2EFA4F4A5166403DE9BC6459583B6254617C6792D4EB364AB",
+                     "bytes":  3754
+                 },
+                 {
+                     "path":  "src/core/job_preview.cpp",
+                     "sha256":  "43A6E555F5E49C409D0928461DDE21E29335513BA039B973257ED40474C418BC",
+                     "bytes":  2507
+                 },
+                 {
+                     "path":  "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+                     "sha256":  "C1E1F865BD8F7CBED82D6654AC689AA9B251D8A5A7C653A1D9EFE7CA0ACAD320",
+                     "bytes":  6262272
+                 }
+             ],
+    "processes":  [
+                      {
+                          "ProcessId":  19852,
+                          "Name":  "TubeKit.exe",
+                          "ExecutablePath":  "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+                      }
+                  ]
+}

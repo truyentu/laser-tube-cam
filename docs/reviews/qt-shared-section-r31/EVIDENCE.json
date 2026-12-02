@@ -1,0 +1,1544 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-12T21:09:51.810871+00:00",
+  "scope": "R31 bounded shared-section Qt implementation; not full V1/OEM solver acceptance",
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r31.exe",
+    "sha256": "dc176d5ac289d28c5dc31f9e8c765d09194cca22732fa86a6db72e3e1671a97f"
+  },
+  "configuration": "windows-cam Debug; BUILD_MACHINE_MODE OFF",
+  "contract": {
+    "path": "docs/plans/qt-cam/20-shared-section-stock.md",
+    "sha256": "e9d06d3a9d41ffd47ecd495bff7cae48c37b604305584fc1bd4775b75c49b2a9"
+  },
+  "source_study": {
+    "path": "docs/ui-reference/tubekit/shared-stock-20261113/SOURCE-STUDY.md",
+    "sha256": "a8d6ca3c01a52067cc63222fd73be4bc12c8ce57e63bff039b3e06df799bca86"
+  },
+  "source_files": [
+    {
+      "path": "src/core/project_layers.h",
+      "sha256": "baa4aea2dcce913bf52fd9b9cac915c44adf2ee42e8587644284af88c18b3d53"
+    },
+    {
+      "path": "src/core/result_workflow.cpp",
+      "sha256": "dad76da140140166e8012c1a1250569ae2aa066a4c24bd1ae2524261a2b6203d"
+    },
+    {
+      "path": "src/core/result_workflow.h",
+      "sha256": "dc23fd05e4bf072efbf5ab56384460a72da0e17b27d64875973064418c964f21"
+    },
+    {
+      "path": "src/core/tube_profile.cpp",
+      "sha256": "afe1ce26cd05900f689ef57db7a4f2aae41634d70abf63ab19b71e138666f46c"
+    },
+    {
+      "path": "src/core/tube_profile.h",
+      "sha256": "de407423674299b60194025cef8044d3fd1e204b1415eff88ac59b9eead68843"
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "a702cf71b468c8d069523579256e9cdc1795a651b8e55ad5f39cfaa1d9e343cf"
+    },
+    {
+      "path": "src/ui/DocumentController.h",
+      "sha256": "30c47b25eb6be698bb596812ab15f6c9518eb1b9365e088c2ba5cd0526a620a7"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.cpp",
+      "sha256": "b681412d08eaa58ff541a0ce3a1bbd150e71d9ad89ae4f23da2d0afbb51869b6"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.h",
+      "sha256": "e0c92a03f90c903516d09c237bb5765daa5efd6043a366a07fed2c9383b825c6"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "e81965e95042ba36958c2efc2ebb64bb83497a953f8b5facc594eb8666e48941"
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "sha256": "a575a13eb27ebf41258d2db40996ef50a931d987fa49a69f35163a2d779f46e7"
+    },
+    {
+      "path": "src/ui/PartsListWidget.h",
+      "sha256": "a2567d770165e0c99cc28327459bc56a9ee5554864715fb973b9764ba6e6caeb"
+    },
+    {
+      "path": "src/ui/PlacementStripWidget.cpp",
+      "sha256": "5f44dcf4ed990896a124a20dfbdfe9ebf826210ea7b633f57655e0bc96d1057d"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "0a6ad90674a05627bedce0b498d3ccc67ac68b9f44d7885c6cab6d519a509fef"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "e157371bc8b1e0dc29427cf01ea5797c39bbd12c78d39ab780d2291dcb67cfb1"
+    },
+    {
+      "path": "tests/test_project_layers.cpp",
+      "sha256": "e66af9119e1b836c139a4476e1d8be138062c6f222ca5da0efe31dd7a4aed957"
+    },
+    {
+      "path": "tests/test_tube_profile.cpp",
+      "sha256": "612d73c33c0d484fa96e48bbf0ec0fd75696c5513218b1f14d50818258a96c9a"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "5584b25465c3fe27c58b97485b947aae722879542b2c8f2c55bab247ac9e459f"
+    }
+  ],
+  "baselines": [
+    {
+      "screen": "TK-IMPORT-001",
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "artifacts_checked": 86,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-PROFILES-002",
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "artifacts_checked": 96,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-CRAFT-003",
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "artifacts_checked": 140,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-NEST-004",
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "artifacts_checked": 164,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-SORT-005",
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "artifacts_checked": 137,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-FILES-006",
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "artifacts_checked": 203,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-MAIN-001",
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "artifacts_checked": 165,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-PART-001",
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "artifacts_checked": 165,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-FLOW-007",
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "artifacts_checked": 165,
+      "status": "PASS"
+    },
+    {
+      "screen": "TK-LAYERS-008",
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "artifacts_checked": 86,
+      "status": "PASS"
+    }
+  ],
+  "normalized": [
+    {
+      "state": "nest-dialog",
+      "pid": 16872,
+      "exit_code": 0,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-nest-dialog/client.png",
+        "sha256": "ffac3fd91a5893047776bcebe2713fc79c0bee113e47043203aa057b01a8a228"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-nest-dialog/layout.json",
+        "sha256": "b902e70edac87bf568dda60fa279cd5700d59ae0bbf757c7c6dc12706b87820f"
+      },
+      "shell_checks": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-nest-dialog/SHELL-CHECKS.json",
+        "sha256": "f6988e6940bfe746cb0d4c858346cae271840109bd34b39010b52ef05aa529f8"
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY",
+      "fidelity": "REGIONAL_ONLY; FULL_CONTEXT_MISMATCH"
+    },
+    {
+      "state": "manual-stock",
+      "pid": 17988,
+      "exit_code": 0,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-manual-stock/client.png",
+        "sha256": "4b42574fcec2ad3824ae69631f192fb9dd15542acfaa41cd36ed7aaf13274895"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-manual-stock/layout.json",
+        "sha256": "04f71d190dcd4d4a3fdc387659a42e32f298777f1a515b3b24e1f439e33c75cf"
+      },
+      "shell_checks": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-manual-stock/SHELL-CHECKS.json",
+        "sha256": "dc061a163074428a1b176131e48a0807e7ffc2231f1101534823169e2ff39c77"
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY",
+      "fidelity": "REGIONAL_ONLY; FULL_CONTEXT_MISMATCH"
+    },
+    {
+      "state": "shared-dialog",
+      "pid": 17480,
+      "exit_code": 0,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-dialog/client.png",
+        "sha256": "47312cff925ab8d8ef35a390cd5daa3afb43316467ea1aca65c22f6cf272c5c8"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-dialog/layout.json",
+        "sha256": "b009530c5930b340f8df7505cf8e227fd6bc56ee3ca7c315b9394146f82d2ca1"
+      },
+      "shell_checks": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-dialog/SHELL-CHECKS.json",
+        "sha256": "b66b26218b861915c0c48ef598332e85f722d3fac15c1db05aebfef2635c3194"
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY",
+      "fidelity": "REGIONAL_ONLY; FULL_CONTEXT_MISMATCH"
+    },
+    {
+      "state": "shared-auto",
+      "pid": 2780,
+      "exit_code": 0,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-auto/client.png",
+        "sha256": "40f8bdac63f3adb452fbeafb0837176aaa8f4eb2c41e2adb73914c66a52278f1"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-auto/layout.json",
+        "sha256": "0318cc7b5b493c2f3ab44d3e32cb385f065bc72f534123c2e36550635ed81564"
+      },
+      "shell_checks": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-auto/SHELL-CHECKS.json",
+        "sha256": "c608bb197a387522debf984fd0aa76dd7d1f29ec12961383ce0075e1376447dc"
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY",
+      "fidelity": "REGIONAL_ONLY; FULL_CONTEXT_MISMATCH"
+    },
+    {
+      "state": "shared-placement-menu",
+      "pid": 17044,
+      "exit_code": 0,
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-placement-menu/client.png",
+        "sha256": "458a5d473d229769a8aee4a1f77c7f386e3ae60eec1ccb32140fc5a7f8766a62"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-placement-menu/layout.json",
+        "sha256": "26a7de8b122fa141c128d37c8c585613e5d1449bfad209805bf94abb3a14d108"
+      },
+      "shell_checks": {
+        "path": "debug_output/qt-workspace-r02/r31-qa-shared-placement-menu/SHELL-CHECKS.json",
+        "sha256": "d85fd575b252c2fbea5c5e67219c66b756f3484e39098d2fcc1a21ed9a93aa2b"
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY",
+      "fidelity": "REGIONAL_ONLY; FULL_CONTEXT_MISMATCH"
+    }
+  ],
+  "desktop": [
+    {
+      "path": "debug_output/r31-desktop/01-empty.png",
+      "sha256": "22cca372320d85f7e026e7d9f4929c8b76ac8318f8bcd9ff6895e74ecafe6dc1",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/01-empty.png.json",
+        "sha256": "72d2c13d0864e159831198284fc4a251053ce2ea3aebc79d9bfcc806e9e55429"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516333.0910995,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/02-add.png",
+      "sha256": "07677846f16ef73aa2bdffa215e0b74dc7323c8efb3e70273b61c508caf8e3e0",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/02-add.png.json",
+        "sha256": "f466eb9a64a352844c41f2e699dbf825e2533432441b6a0ed186b1f0dd948848"
+      },
+      "size": [
+        250,
+        159
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516352.2317963,
+      "window": {
+        "hwnd": 8587508,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Add part",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/03-standard-recovered.png",
+      "sha256": "988b56817e8b07a20557481a3b983ece24243be5243fd4a66cfe1535dae933d2",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/03-standard-recovered.png.json",
+        "sha256": "8551af09787633c907c972b44d77858e2604ff7bc82aa7fa85f644f71f5c480d"
+      },
+      "size": [
+        620,
+        378
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516379.205812,
+      "window": {
+        "hwnd": 2428030,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Standard part",
+        "rect": [
+          373,
+          186,
+          993,
+          564
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/04-diameter.png",
+      "sha256": "859005faae691e25d96bc355ae1f0364b62122e221ddb224290d09c61fd670f0",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/04-diameter.png.json",
+        "sha256": "da6c4867c51d6b2ee150f1dd8c3667b9218f9970f3e97d057061444cca548136"
+      },
+      "size": [
+        620,
+        250
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516395.4576426,
+      "window": {
+        "hwnd": 2428030,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Circle diameter",
+        "rect": [
+          373,
+          250,
+          993,
+          500
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/05-parameters.png",
+      "sha256": "7e84ed31575d920d3ad9804871f6e67ae304bf6fd6827fde92a436faa0b58b27",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/05-parameters.png.json",
+        "sha256": "0312ff261a7bb700f100fa5aa3a39a6dbba4b8facb2b55b7814c11fc4034e010"
+      },
+      "size": [
+        620,
+        410
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516409.4724529,
+      "window": {
+        "hwnd": 2428030,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Tube and end surfaces",
+        "rect": [
+          373,
+          170,
+          993,
+          580
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/06-first-source.png",
+      "sha256": "34626d6a99d8e04a8685807954b7ae0cdbff9e99cf9eb3d1acd94e77ab87e44f",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/06-first-source.png.json",
+        "sha256": "b61586c2dc64e0674fc7819b825befb18bd351b4f088060b429354acddbbaa5e"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516425.3852441,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/07-resume-current.png",
+      "sha256": "1452104a9c329813289b7bcb98d9966bb918ceb539b8de1b8e93c3a44a4138ae",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/07-resume-current.png.json",
+        "sha256": "41d5129a3b9fe70734d74c71fd41fe19a641c5c49eecee962d8d5e74bedfe1e7"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516632.6423943,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/08-add-second.png",
+      "sha256": "07677846f16ef73aa2bdffa215e0b74dc7323c8efb3e70273b61c508caf8e3e0",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/08-add-second.png.json",
+        "sha256": "86399ba39453f9462957b7b0701396be7a16e70500543006ab06653c04680a0a"
+      },
+      "size": [
+        250,
+        159
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516648.0650876,
+      "window": {
+        "hwnd": 4391654,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Add part",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/09-chooser.png",
+      "sha256": "988b56817e8b07a20557481a3b983ece24243be5243fd4a66cfe1535dae933d2",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/09-chooser.png.json",
+        "sha256": "2f321e3fa8ce8549d1cd715b64f77fb724f8b780704e9740182106e91eca22b9"
+      },
+      "size": [
+        620,
+        378
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516656.9888728,
+      "window": {
+        "hwnd": 4457190,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Standard part",
+        "rect": [
+          373,
+          186,
+          993,
+          564
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/11-diameter-recovered.png",
+      "sha256": "859005faae691e25d96bc355ae1f0364b62122e221ddb224290d09c61fd670f0",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/11-diameter-recovered.png.json",
+        "sha256": "c416e914bd04b3abc4515e1e7c1e229009bdecbc5519f2ea04ccb4b1216ac42b"
+      },
+      "size": [
+        620,
+        250
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516675.3043234,
+      "window": {
+        "hwnd": 4457190,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Circle diameter",
+        "rect": [
+          373,
+          250,
+          993,
+          500
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/13-parameters-recovered.png",
+      "sha256": "7e84ed31575d920d3ad9804871f6e67ae304bf6fd6827fde92a436faa0b58b27",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/13-parameters-recovered.png.json",
+        "sha256": "7de39357c79c240f1519c04d7dc4aa58bc00d95fed8c861f5f79bc1535337cf4"
+      },
+      "size": [
+        620,
+        410
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516700.2725203,
+      "window": {
+        "hwnd": 4457190,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Tube and end surfaces",
+        "rect": [
+          373,
+          170,
+          993,
+          580
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/14-length-focus.png",
+      "sha256": "92bee02576be5267f94d3077b0c27dc6d96f4701398006e6b125e27b50b5d61b",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/14-length-focus.png.json",
+        "sha256": "f638f0ecf2252e08660009ee2628047d17391d1c19ff861d2bd4d4f67fe287ce"
+      },
+      "size": [
+        620,
+        410
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516715.7938232,
+      "window": {
+        "hwnd": 4457190,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Tube and end surfaces",
+        "rect": [
+          373,
+          170,
+          993,
+          580
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/15-length-selected.png",
+      "sha256": "ce53a1d1558412a299e205f4c0beb76c31c64e28989a75831361b39223cd224a",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/15-length-selected.png.json",
+        "sha256": "87ac379224b48fb43d24daa4d675e351032d668076fefa04116135019336730b"
+      },
+      "size": [
+        620,
+        410
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516724.2968738,
+      "window": {
+        "hwnd": 4457190,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Tube and end surfaces",
+        "rect": [
+          373,
+          170,
+          993,
+          580
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/16-length-200.png",
+      "sha256": "866077f1cb8d9b7eb8e23115f2626b0b2f1098c8c6be4b2f295f7aac74908682",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/16-length-200.png.json",
+        "sha256": "cc1566f5dad9544b9065a408dd36188de030daac95fbd1721b289e36a19ec625"
+      },
+      "size": [
+        620,
+        410
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516733.977186,
+      "window": {
+        "hwnd": 4457190,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Tube and end surfaces",
+        "rect": [
+          373,
+          170,
+          993,
+          580
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/17-two-sources.png",
+      "sha256": "1bf5c1d73fd1f39fab54d0b812ed26aac493d2a51aa8ef1a57ebf4f58403466c",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/17-two-sources.png.json",
+        "sha256": "b2e010d5e5353ac46c3b43d9e859c6f37c809176a454ba19af5405f3575323e3"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516744.1321654,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/19-shared-nest-recovered.png",
+      "sha256": "5358ad137efc1775ff83b5f58f24f4d0aa75c3a1d0039fae600506aa6dac43d5",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/19-shared-nest-recovered.png.json",
+        "sha256": "9c92c8e13d398ae3d736ab888dabd3902621d9fbec19eeb0462fca12ad3cc174"
+      },
+      "size": [
+        820,
+        516
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516778.5385172,
+      "window": {
+        "hwnd": 4522726,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Auto nest",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/20-nest-cancel.png",
+      "sha256": "cdb49bbbda3b8e88f38d185ba7dad0d2f7d7d93894cab03a831695174cb06ec0",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/20-nest-cancel.png.json",
+        "sha256": "64295af17c0c626358f865b8bfa8b053b75d6803863529c26675b78936afa0de"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516797.9571457,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/21-shared-reopen.png",
+      "sha256": "5358ad137efc1775ff83b5f58f24f4d0aa75c3a1d0039fae600506aa6dac43d5",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/21-shared-reopen.png.json",
+        "sha256": "1eec20bb7756b163e15f18f0f2238dc634c2aa965d57c1ddac66df968f7b789f"
+      },
+      "size": [
+        820,
+        516
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516810.0312586,
+      "window": {
+        "hwnd": 6098046,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Auto nest",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/22-mixed-auto.png",
+      "sha256": "1bdc44ef10a314078d681016477ab2ac8046471ccb6ec185ca9a10757682940e",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/22-mixed-auto.png.json",
+        "sha256": "0f8fadf2ce8ceefdf2a0fd451395951d5413931d799d9cd9dd624ea8b1a9ce43"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516819.5219572,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/23-mixed-current.png",
+      "sha256": "f80647e56b867a1cd92b935b40f4e9fb8a011e0b486bf6110887db89bfe15521",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/23-mixed-current.png.json",
+        "sha256": "1851b2ec1f86fd810394ea381beeaf8a50de13d0d02940ac056cb5c580c8db9b"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516830.0443866,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/24-mixed-locked.png",
+      "sha256": "eb3d7b326301b98f264c84b5460682ddfb5ff97b42a195877d4baee2400a6841",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/24-mixed-locked.png.json",
+        "sha256": "246b45946600f7cafc394c273893fc0bcd4ab49cd24c4351e729fd5aef2f6d23"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516842.2574854,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/25-locked-menu.png",
+      "sha256": "4015bd8225e1873d76efbf05791babc8c0399311be067bf6b56d0bd0a914fce8",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/25-locked-menu.png.json",
+        "sha256": "3012a7f7bbd3d4761094d575a5041a6bf3ff2ce04df6f690590b0427c01419a9"
+      },
+      "size": [
+        250,
+        159
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516851.9667277,
+      "window": {
+        "hwnd": 14617350,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Placement 2",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/26-locked-moved.png",
+      "sha256": "b556f3beda41c7676577992c0a3bd521649fb7e40030357401e83e2cf52047b6",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/26-locked-moved.png.json",
+        "sha256": "3afb41086d680a64bde0f1870f19931565466242ea9ac7679ad2e018a49e8e07"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516868.3384085,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/27-locked-first-menu.png",
+      "sha256": "521216ee26a84d776431b49d96033dae681a45b843d97d279bfe52736dcff31c",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/27-locked-first-menu.png.json",
+        "sha256": "68835666a8912702fcd4798164a4f21eddb86a6679d21e0fbb1d46530238b780"
+      },
+      "size": [
+        250,
+        159
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516883.862882,
+      "window": {
+        "hwnd": 5178800,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Placement 1",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/28-locked-removed.png",
+      "sha256": "a56ef61e8d08af17e0703fc2e0d8555e0461df4509150c24819f5ba9e92cca1e",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/28-locked-removed.png.json",
+        "sha256": "5aededa3f99a13d83c320f64112f189ebc4f4c99a66721e8ae335e6d9e9e6202"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516894.246516,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/29-only-second-checked.png",
+      "sha256": "3ee7533e8a4c45ea6940c4f85e2a539128b0869f4febaec954196878ff670fab",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/29-only-second-checked.png.json",
+        "sha256": "4995e3434ed8b2001291fab4e0ccb7618b382ff5472c3e1e8f0ba7182df1493d"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516904.2419677,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/30-locked-reinsert.png",
+      "sha256": "34315227c43ebb44d62d4737c0dd5a25479fda1220b63e3d8033466856a95fcd",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/30-locked-reinsert.png.json",
+        "sha256": "6577599768a5d51441eae97eca7a9d29e732dc07a4aefa24af05e5cf9c91344f"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516914.1537693,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/31-rebuild-dialog.png",
+      "sha256": "decd8b0c54137f5b4b06045ffc364160a1369ca0800c220798f8fea9d8a55770",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/31-rebuild-dialog.png.json",
+        "sha256": "457cd1594d658ff16698553a00dc7e5294449eea7c6e05df14fca7f05cc5726b"
+      },
+      "size": [
+        820,
+        516
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516926.237605,
+      "window": {
+        "hwnd": 5244336,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Auto nest",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/32-retained-locked.png",
+      "sha256": "288f376f071876eecef3387771fbcd26c115efa4816f8ebe2eb2981342d860ee",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/32-retained-locked.png.json",
+        "sha256": "39038740c972275a901c8e9d99afec98bb37ee0622c51a9766837ebad5d163dc"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516935.982463,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/33-manual-section.png",
+      "sha256": "2a31de813a79b40c1ebdd65f8104e8861b5dd1300d2bb18e9bab8e2508fe4daf",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/33-manual-section.png.json",
+        "sha256": "2395f3d7c9ddbe6a3b5596e5b4bd0f61b1e34344207aaf3ed9861247adfb3cad"
+      },
+      "size": [
+        820,
+        516
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516947.8644378,
+      "window": {
+        "hwnd": 18090560,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/34-section-dropdown.png",
+      "sha256": "677c087e9b93d65b57d26e6b61ff9330a0597ed32aca34a776bb04665f5ff5fc",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/34-section-dropdown.png.json",
+        "sha256": "b04e0995d6cd64ceb98098a7c431c7f08daa6dad910ccbe67cb3799b4e09b613"
+      },
+      "size": [
+        820,
+        516
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516959.1484132,
+      "window": {
+        "hwnd": 18090560,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/35-dropdown-closed.png",
+      "sha256": "2a31de813a79b40c1ebdd65f8104e8861b5dd1300d2bb18e9bab8e2508fe4daf",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/35-dropdown-closed.png.json",
+        "sha256": "671e72ea33292360c26b01f8e0a27427021f3416f5a98596e05446e53fc85871"
+      },
+      "size": [
+        820,
+        516
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516971.5984402,
+      "window": {
+        "hwnd": 18090560,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    },
+    {
+      "path": "debug_output/r31-desktop/36-manual-cancel-final.png",
+      "sha256": "4791fe95f913089bf1c6b8a7f4b34048ed7309cadd11d7de1bd245cf33932c7a",
+      "sidecar": {
+        "path": "debug_output/r31-desktop/36-manual-cancel-final.png.json",
+        "sha256": "9ad861806eb11ff5b30bd8cca6138abcf8e03711737c7cfec3927218fa0b1b33"
+      },
+      "size": [
+        1382,
+        744
+      ],
+      "method": "Pillow.ImageGrab.screen",
+      "timestamp": 1794516986.1642616,
+      "window": {
+        "hwnd": 4000084,
+        "pid": 15452,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r31.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "visual_inspection": "OPENED_INDIVIDUALLY"
+    }
+  ],
+  "guarded_action_receipts": [
+    {
+      "path": "debug_output/r31-desktop/01-empty.png.json.action.json",
+      "sha256": "b373141e5dde4bce71af452ea01ed3a43f8e813a94530ac8db7d4523c51aba40",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/02-add.png.json.action.json",
+      "sha256": "d6fd436aa3f04ea751a1ab2541c7a8e30905e45ea4db0f50084ff97ccef1ec9c",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'Add standard part'; found 0"
+    },
+    {
+      "path": "debug_output/r31-desktop/03-standard-recovered.png.json.action.json",
+      "sha256": "6d30af480bf5801b60e664b9600fed39a86071b1273e47775ee5ff38ea04448e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/04-diameter.png.json.action.json",
+      "sha256": "7802af11edad21cddae4f53ebec01af369ab4e1f3da1514eb6ac598af27f2c28",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/05-parameters.png.json.action.json",
+      "sha256": "65b56a756d86b62bf8c3893f9ca076d95907d00ea9bb7fc6fd0b028312bc39c8",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/07-resume-current.png.json.action.json",
+      "sha256": "a2dbd4a0db45080d3642d12b4d7b46ca5115e798f0184699ed9b13057202819d",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/08-add-second.png.json.action.json",
+      "sha256": "bcde0a166d238a26aa5a805a2b5ae4414fb3770537b12ea50e2d8c13defff4f5",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/09-chooser.png.json.action.json",
+      "sha256": "df3d5c6264ca53fdc7ea19c2e56fb80c317179fb60a5c4195379dc61846fc638",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'Standard part'; found 0"
+    },
+    {
+      "path": "debug_output/r31-desktop/11-diameter-recovered.png.json.action.json",
+      "sha256": "39134bedb51b5514fba35a8594d4eea79b5ce1922cfdc1822d84a5550fd1dd07",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'Circle parameters'; found 0"
+    },
+    {
+      "path": "debug_output/r31-desktop/13-parameters-recovered.png.json.action.json",
+      "sha256": "ce59a820db308ebaad69de0119789591f6d7adbe938b48d7a659bce578e61bca",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/16-length-200.png.json.action.json",
+      "sha256": "06020db036b2cc559d6880957d4c12972fe1cd409eaf1fde4d06995223fcfa60",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/17-two-sources.png.json.action.json",
+      "sha256": "cda60f17fe3e3a01dc1c31d53a0fe60a95dafbe09b90bc5fd9856bdae9c08862",
+      "action": "click",
+      "status": "REFUSED_OR_FAILED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one exact Qt window 'Nest'; found 0"
+    },
+    {
+      "path": "debug_output/r31-desktop/19-shared-nest-recovered.png.json.action.json",
+      "sha256": "c7f779b78cfb2adc2ed1ff12cb5a7e12bb84aa1d966ecad671846181d272df9e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/20-nest-cancel.png.json.action.json",
+      "sha256": "a33130b7b32c16db80ec309f60c9b7fe898962678e7e23a7b6fe5b26e7a306ea",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/21-shared-reopen.png.json.action.json",
+      "sha256": "136029c274a7e847fc5c84e933cc355f73aa17f97dc29b19356c500d70da342f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/22-mixed-auto.png.json.action.json",
+      "sha256": "0c85532618a58e50c2f4c7483fbaea3296687511678b70e0a1882df7eb47ebb4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/23-mixed-current.png.json.action.json",
+      "sha256": "2e282d71cd879a10bba6f10b1029d70b27431c503a7462b624f798484875bb69",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/24-mixed-locked.png.json.action.json",
+      "sha256": "b26026e06a89380a3f64941f89bab11b22f7629830aba2f349120a5cfcf6b773",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/25-locked-menu.png.json.action.json",
+      "sha256": "eec77b2a99dca6736dc2861a342db2adfa1c1faf7a10a081c58aaa6e327aea3e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/26-locked-moved.png.json.action.json",
+      "sha256": "b047b3f6d78cfe5db05b90685ee041c06443bbc8b6b74dda5a07fb45791096a4",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/27-locked-first-menu.png.json.action.json",
+      "sha256": "e6653bda2046c4cf947f587c4443b3a687e397719d90d286935be37855c4e522",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/28-locked-removed.png.json.action.json",
+      "sha256": "a6b9de5f9768ff5bb7e70aca3e073a509ac714fd19752cd504188c150eaa865f",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/29-only-second-checked.png.json.action.json",
+      "sha256": "a26c2a761883e7c1f3c93b41b4a306039decdca775bf93fb3b28cdb6af2198a5",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/30-locked-reinsert.png.json.action.json",
+      "sha256": "4ccb04fb3586bd5c3191a6619b2ec0950ca59834ef56e2fd711c167b17f18a95",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/31-rebuild-dialog.png.json.action.json",
+      "sha256": "f6a9cf41fe20ef0237c965666b21134a12e2db5c88bcde4098962b6c28b8f696",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/32-retained-locked.png.json.action.json",
+      "sha256": "cc8a648a78102bdfa0cf5372deee42457c4af8ed25d772162ccfda40081d913e",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/33-manual-section.png.json.action.json",
+      "sha256": "afddc795f8a0ab42b318010841847c307e6daabc61fcafef3b450bce2a0d4ba3",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/34-section-dropdown.png.json.action.json",
+      "sha256": "ae455af75ce68ce5af1f5bd60733df9a3dec77e1db2f28cc8e2ea157bfc3ed86",
+      "action": "escape",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    },
+    {
+      "path": "debug_output/r31-desktop/35-dropdown-closed.png.json.action.json",
+      "sha256": "5a2ae6ab65744f11b10e749e2dc3a15fd64e87d8ba57948cf6fe5bdf184f42dc",
+      "action": "click",
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": null
+    }
+  ],
+  "tests": {
+    "ctest": {
+      "passed": 246,
+      "failed": 0,
+      "exit_code": 0,
+      "log": {
+        "path": "debug_output/shared-r31-ctest.log",
+        "sha256": "6d677087ac3aeaec5bf5546325aaeea99e1c050263042be4bf0c843001f0f66d"
+      }
+    },
+    "desktop_policy": {
+      "passed": 42,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/shared-r31-helper-tests.log",
+        "sha256": "e0fb6ae6583d8f980435e7f3be5fc40aba82f10da8043f9135174f177fed4fd1"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "path": "debug_output/r31-comparisons/nest-dialog.png",
+      "sha256": "8e0b335db8ce7b61b42195addd2c1b23aa2aaa4c2accd18cc69261049904e14e"
+    },
+    {
+      "path": "debug_output/r31-comparisons/manual-stock.png",
+      "sha256": "5bc9546ed92873673c31515a080e128453fac7b4219ee9ba5f4bcb1f25ef2241"
+    }
+  ],
+  "extra_native_actions": [
+    {
+      "action": "Control_L+a",
+      "target": "returned R31 main/owned wizard",
+      "after": "15-length-selected.png"
+    },
+    {
+      "action": "type_text 200",
+      "target": "visually focused Tube length",
+      "after": "16-length-200.png"
+    },
+    {
+      "action": "Alt_L+F4",
+      "target": "returned exact R31 main",
+      "outcome": "PID15452 and main+console absent in later inventories"
+    }
+  ],
+  "process_lifecycle": {
+    "reused_agent_pid": 15452,
+    "duplicate_launch": false,
+    "closed_normally": true,
+    "verified_exit": true,
+    "remaining_qa_processes": 0,
+    "user_tubekit_kept_open": true,
+    "user_app_input": false
+  },
+  "limits": [
+    "Full workspace/context and result3D not verified for fidelity",
+    "Desktop frame1382x744; client/DPI not independently measured",
+    "Native screenshot not retested/repaired; Qt accessibility exposes panes only",
+    "Four after-title capture failures recovered without replay",
+    "Universal/material/multi-length compatibility and geometric/production engine OPEN",
+    "Native locked move/remove/rotation unobserved; target B04 manual edit exception applies",
+    "Internal revisions asserted by tests, not desktop image inference"
+  ],
+  "source_review": "Inline self-review; no independent agent review; no commit/merge"
+}

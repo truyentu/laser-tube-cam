@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T16:05:31.366105+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "a2981a5c6b73525498a94ce3b5128ab59398e1ef5cdde39a992835f83522dc07"
+  },
+  "source": [
+    {
+      "path": "src/ui/LayerContextWidget.cpp",
+      "sha256": "2f822b05de7cfacf8c931473fbf7e717b8151db78029467d47f9a0f739b21b58"
+    },
+    {
+      "path": "src/ui/LayerContextWidget.h",
+      "sha256": "1896e94bc83acabf92bc84a18faa843ecf7310756f9b676c7bd83f6ce8d7f4b9"
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "sha256": "303b67a4795c084d4b414b1c9eef9cda3f7e58a88666464aca9ed187db08f057"
+    },
+    {
+      "path": "src/ui/PartsListWidget.h",
+      "sha256": "adbbd2440683f98341536b06daddc4f4711a632cf4ba0c9b3e0a216675d50f67"
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "sha256": "c3413af8695c20d627ae174393c6f5a3f988088fcec9a7a3cdb5df3460566fa2"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "0aa761d7382b4fc665a09e10164fba2d2bba9f8323d9fb8dd4b2ba021ddd80cf"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "497e5e5ccc5c06453393c8c719505805ea88ecd0bdeae06c30b6c17aca8026a0"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "3776766bc0e57db493138b3831951700345fc15b6bf1f7776280077e907fac15"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "89fba1c916f9e4cb303e48ceee2364ded9e8f521b56610c4024e626163ca0c7c"
+    },
+    {
+      "path": "src/ui/LayerReviewFixture.h",
+      "sha256": "f00ce4c33981153c57f10ba1e3703a6a836229895278234e27aa387b25df1a60"
+    },
+    {
+      "path": "src/ui/LayerReviewScene.cpp",
+      "sha256": "8292e732e5604379fb722cba6868c143d74b46a2ee0f840ed7e375d8eb8452d8"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "4bd15b1560d2323965e6ac790071f44b8179f8f13737acb3561e37ce503749e4"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "2c0de9ed90a9b873f98fe5be3443ffaae974e572a3ffa4cf7183b262cf80e72a"
+    }
+  ],
+  "checks": [
+    {
+      "path": "debug_output/qt-layers-edge-r01/BUILD01.log",
+      "sha256": "6b2c74cbd61dafbcbad7f71ce6868e8ee34ab90f0808f514e8ab796ca78271ff"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/BUILD02.log",
+      "sha256": "4bbe28164b9092f9044080166c976c9a3f8c95c106cd95a051c4a00a85a2ded1"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/BUILD03.log",
+      "sha256": "33f407eca6e176389c1575a7b176e41b4d9376d07cce832ef1763ca45d1c6978"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-assign.log",
+      "sha256": "283494780c105163d7658b3fcc12d9153b31ba8a71c8c2ead0eda841b0ff2e4b"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-editor.log",
+      "sha256": "0cade7d242dbf3b8d8dd27a7a1509682a09fc3c50ea06849a946c3310cb556e2"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-engrave.log",
+      "sha256": "cd6beeb96db2ffb65b7ef332723e1fe1fa0929643988619704c0a1dea96ee118"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-invalid.log",
+      "sha256": "b3331b324d30e4b11223d79a99cd07f850074dd9ec01d50f6a4a0d972804e635"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-no-selection.log",
+      "sha256": "1f10bb35b63f1ae889b078d27bb400c9f4206f78b8b70662e2951858cc463f03"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-workspace-occt.log",
+      "sha256": "5118a91653ba5480f8b391b41b9adf66a55d519f25869b0c38295cc148c04342"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-workspace-result-occt.log",
+      "sha256": "94f13a243c3892e1b0af5e354682418f3eed74051e35b0f5b9fd355328761c5a"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-workspace-result.log",
+      "sha256": "4e1cd14adad6b3962ac467ca7d559c7830984558fa0713de0d2968d3158a8e8c"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE01-workspace.log",
+      "sha256": "d56d71dacefe89dc986a37d8dc3999192f89b59ca04a38939acfa979c000e54b"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-assign.log",
+      "sha256": "79d95b0d23d071237d364e4e1f7fd844f2252833c9382dde447fc362a0be80af"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-editor.log",
+      "sha256": "93392d3dd3bc234ae39eeb84e0cbb64fdeb81feb3c130099bd319abad593bca7"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-engrave.log",
+      "sha256": "d78a67728065ce0d6f507fd1f50e7f2f73c77dad48ecd7af64187ba98e3cf392"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-invalid.log",
+      "sha256": "364f23da603391c29cc6b5b1666c1a53fd6a00f398c4a9ffc3d3034549af592d"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-no-selection.log",
+      "sha256": "9ec931ab64b7a7558f0cd39925b9d351e7d946f5e30f75b218cacd78fd0c8180"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-workspace-occt.log",
+      "sha256": "67b6cd5be9c2e98edce7f2b79d5d82a2419a44784b6324b4e87e210d082e606c"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-workspace-result-occt.log",
+      "sha256": "f3491d1b1b6e0c3b4b33fb01cf0e68e023fe2f330e0fdd8955b2264107ebf9c1"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-workspace-result.log",
+      "sha256": "4fe8ee4e4f246b8703fb30c3fc41731a6b70f96102735215d1e32b4d80818bd3"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE02-workspace.log",
+      "sha256": "ad1676d8203624df9819d2e6118238cf792d45e67b6137cf66c8872d79414fd8"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-assign.log",
+      "sha256": "9a2d08051c76491836c5786a5ec7814e54dc3a763ae9bfa7dee2d11487e1351f"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-editor.log",
+      "sha256": "ad0abd326c95d3ca01897ed4fd00876fb610ef265649a9dcfed6081aaa1d711a"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-engrave.log",
+      "sha256": "5438b012fb5ecac3e25a2f8273473d3a872cc97506b245c5cca1ba3d53da0cfa"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-invalid.log",
+      "sha256": "7311beeb58b6cbd1ce9512e3c838612edde89668416b9380ff9c80a42174efb9"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-no-selection.log",
+      "sha256": "3e0b025abf2c380332163ad41dc04084544579df21d60692bcb27ac4eefd6f5c"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-workspace-occt.log",
+      "sha256": "239e89d5d9e66432ab5bc11fff52f66c1d51d9c99c4fd5710f5b1ece84ec4ff9"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-workspace-result-occt.log",
+      "sha256": "eb46d30ab34fba731b8e07f037799f0e068985e7b7832fe0f59502ad65d74e69"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-workspace-result.log",
+      "sha256": "ced2dd64faa54b26764c81fbb43d9d31804075aab46387f4ab3592338f5850dd"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/CAPTURE03-workspace.log",
+      "sha256": "7d93cfc10fd1b2a810e272d1ad24ad90b331877d462db27773f24b0a664b952a"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/PROBE-build.log",
+      "sha256": "58142b2e64caf8e3ea6d3c9e3bd81a35df4a005913a2024643f758fb121ea05b"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/PROBE-configure.log",
+      "sha256": "99eb0f751f4100ab704f1a562b6b9c06194e6f6fc0b89fff2858993b45f190ce"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/PROBE-run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/PROBE-run02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/TEST01.log",
+      "sha256": "6f67ab2cb781f055b3817bee6cf6c15ab9d4a8021f338afe639c825715a764a7"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/TEST02.log",
+      "sha256": "1451a90cb5f8de39f70c467ba639d8d78cf7afa79d0b511af16bb9415242f631"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/TEST03.log",
+      "sha256": "0ab7783afaba6f39f1563339c8d8e16bd2ab4f2a1f1232d0c8c1fcfd33d34290"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/QA03.json",
+      "sha256": "b5326fdeb91d30d24199dda3ff127d1947ceaf0a8864af540d2413fd75d23959"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/TOOLBAR-REFERENCE.json",
+      "sha256": "5bdb713b16f1d5eec897f1c8d2b3fc6abda044a6e2dfed0346f4f232fbb1c185"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/TOOLBAR-FONTS.json",
+      "sha256": "04917c8546dcfdbad07d7f0d488f6c6381003c83f835b57ba2b23bd7c57ff4b9"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/SMALL-TEXT-RANK02.json",
+      "sha256": "7b67e4b4a2a1249b3bfe5e5ad763b0ec1d163b3ae74c32d73939ffef98fbb7de"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/regional03/METRICS.json",
+      "sha256": "563d634b374e395fabe177aee6685e14d07696f91e75b0cd074fd45df66bcd69"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/COMMON-CONTEXT03.json",
+      "sha256": "f589394d99fb9d0b581edcaed8e71c8a78af231c52a1db68fa01867bcc461c53"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/NATIVE-ACTIONS.json",
+      "sha256": "2fe3c3100382c218de97a3544fc0eed6272833b7c44ce89db27dd4dcb6aba2a6"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/finalize-r04.py",
+      "sha256": "798019e62d7a95999ca6115056d4caa31ca95ddc1731d87fa8b67ce9f83ffcba"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/browser-r04.mjs",
+      "sha256": "51523b6c4556a81f5e5bfd797dd92b76fbd9edab3beded9e516d17e9a1833141"
+    },
+    {
+      "path": "debug_output/qt-layers-edge-r01/save-r04-gates.py",
+      "sha256": "a6ed0317171b6caa6bec9fdf715567e25e29b42c35a41736dd0723775a767a96"
+    }
+  ],
+  "priorExecutable": {
+    "path": "debug_output/qt-layers-edge-r01/prior-0c9/out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "0c9cf0ec1b64e9b0ced75fbb64afebd3ccb89c84fb4e0172b4499f5e88c4b305"
+  },
+  "states": [
+    {
+      "state": "editor",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-editor/client.png",
+          "sha256": "c845a4f0ba6772a43a0a1df3c627115c992c191779a51d2806182016c97f5e24"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-editor/layout.json",
+          "sha256": "0270e1dcb4c02873b36c7edaca8aec33dcdddb9695613bbc5c305c54e233a4a6"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-editor/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-editor/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-editor/projectLayersDialog.png",
+          "sha256": "ef4989d30cc41bac0c6cc38a01bbeb9fb8a90acbb4bebc72f766ec47a8497d82"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-editor/RUN.json",
+          "sha256": "ad0abd326c95d3ca01897ed4fd00876fb610ef265649a9dcfed6081aaa1d711a"
+        }
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-layers-context-r04/pairs/editor.png",
+        "sha256": "85bed1882ea4f5f57825e1ed24a5996bbc0898b825ac260c19684815d1a5c698"
+      },
+      "visual": "INSPECTED; hierarchy and controls retained; strict fine glyph/control raster residuals remain FAIL",
+      "inspection": "Actual full client and exact frozen-reference native-size dialog pair opened in this ongoing run"
+    },
+    {
+      "state": "engrave",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-engrave/client.png",
+          "sha256": "5e61891f6a7bcf0a56b6a4b3c5f13cc5c973900ef22fb7ea96a6025e9169ff8b"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-engrave/layout.json",
+          "sha256": "bd0001aaa9f09bab686398e1c8e6ce1ed1d7f6d3c7e7846ce7fbfbd985f5157a"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-engrave/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-engrave/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-engrave/projectLayersDialog.png",
+          "sha256": "899046f689289e8a69039d808bd215c210bf6589d52dbb5c2d7864a87d6635d5"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-engrave/RUN.json",
+          "sha256": "5438b012fb5ecac3e25a2f8273473d3a872cc97506b245c5cca1ba3d53da0cfa"
+        }
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-layers-context-r04/pairs/engrave.png",
+        "sha256": "d2246e35bcb773b6b1e94ebe68c0959d014395f3ad31db633a27fd28f7f59fba"
+      },
+      "visual": "INSPECTED; hierarchy and controls retained; strict fine glyph/control raster residuals remain FAIL",
+      "inspection": "Actual full client and exact frozen-reference native-size dialog pair opened in this ongoing run"
+    },
+    {
+      "state": "invalid",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-invalid/client.png",
+          "sha256": "30363dc1211ee7737e63577ee2d9ee90342d39c51166aa7f1777b2c82ffae6da"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-invalid/layout.json",
+          "sha256": "00f00cc17e91a4685bf958d37780f18304afe4ac900da57fd0461ed2cc72c708"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-invalid/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-invalid/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-invalid/projectLayersDialog.png",
+          "sha256": "e15f52c727d7c24097e2dec8887fdd0390193d36a87061b4bd655b3872257812"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-invalid/RUN.json",
+          "sha256": "7311beeb58b6cbd1ce9512e3c838612edde89668416b9380ff9c80a42174efb9"
+        }
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-layers-context-r04/pairs/invalid.png",
+        "sha256": "ed0d3a0f374ce718b4ce223e07812c25793db64c397f26884906ff418474cfe8"
+      },
+      "visual": "INSPECTED; hierarchy and controls retained; strict fine glyph/control raster residuals remain FAIL",
+      "inspection": "Actual full client and exact frozen-reference native-size dialog pair opened in this ongoing run"
+    },
+    {
+      "state": "assign",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-assign/assignLayerDialog.png",
+          "sha256": "bc854fa9cfa1386efa8070e14efcb272cf1a4614fed5128b74e147fed8568da7"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-assign/client.png",
+          "sha256": "1e801741ead231a3e7c510f04164a7256a7af84536f72140eeb66bbb74632f0b"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-assign/layout.json",
+          "sha256": "3aff73ba6cd3bd84d66b8efa361471596613afe230fd730f7a039ce28d87dbf7"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-assign/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-assign/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-assign/RUN.json",
+          "sha256": "9a2d08051c76491836c5786a5ec7814e54dc3a763ae9bfa7dee2d11487e1351f"
+        }
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-layers-context-r04/pairs/assign.png",
+        "sha256": "107333b69da10de04f6f607be9268d37a0a212c4bc4092ba598cf5506638957f"
+      },
+      "visual": "INSPECTED; hierarchy and controls retained; strict fine glyph/control raster residuals remain FAIL",
+      "inspection": "Actual full client and exact frozen-reference native-size dialog pair opened in this ongoing run"
+    },
+    {
+      "state": "no-selection",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-no-selection/assignLayerDialog.png",
+          "sha256": "fae188df839a6ad1404fd7d487526614ed6f3749f3ccd1ac83a48d617c63641b"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-no-selection/client.png",
+          "sha256": "26298c5c731b6cae79ed4dbacf40fe8b2a24e1e66256b8b590d6b257b0e75094"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-no-selection/layout.json",
+          "sha256": "697d8c957833c2d34e74d93225db0e8299902cbf5d01f65616c5c109a9f3a0c0"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-no-selection/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-no-selection/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-no-selection/RUN.json",
+          "sha256": "3e0b025abf2c380332163ad41dc04084544579df21d60692bcb27ac4eefd6f5c"
+        }
+      ],
+      "pair": {
+        "path": "docs/reviews/qt-layers-context-r04/pairs/no-selection.png",
+        "sha256": "ffee26b05c1b4b5f4cd0ff2aa7699455712637e8e70739ab8df395fe98fc5484"
+      },
+      "visual": "INSPECTED; hierarchy and controls retained; strict fine glyph/control raster residuals remain FAIL",
+      "inspection": "Actual full client and exact frozen-reference native-size dialog pair opened in this ongoing run"
+    }
+  ],
+  "workspaces": [
+    {
+      "state": "workspace",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace/client.png",
+          "sha256": "d27b91eed33ef8984c7cea2fccdf9edef5757d020b28d077a57e6e7d2754f83e"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace/layout.json",
+          "sha256": "b59697c3d2a0eba03d5af0263f2def21d3060abdf21b62670b0d1e937c39f931"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace/RUN.json",
+          "sha256": "7d93cfc10fd1b2a810e272d1ad24ad90b331877d462db27773f24b0a664b952a"
+        }
+      ],
+      "visual": "INSPECTED; small context text and library glyphs improved; inherited shell/control/scene residuals remain FAIL",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+      },
+      "referenceScope": "Exact frozen workspace",
+      "sceneAssessment": "Core-bound capture-only schematic inspected in full pairs; SVG/Qt curve edges differ. Not production geometry."
+    },
+    {
+      "state": "workspace-result",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result/client.png",
+          "sha256": "e547854dbc7a484f762d4361c342ae157423a164cfc15fc8a8efe36aaeb426e6"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result/layout.json",
+          "sha256": "4101ad567ade8f6479ae7c706487b56bd4bd8fa6a9e1dbcbd81644946ad03ca4"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result/RUN.json",
+          "sha256": "ced2dd64faa54b26764c81fbb43d9d31804075aab46387f4ab3592338f5850dd"
+        }
+      ],
+      "visual": "INSPECTED; small context text and library glyphs improved; inherited shell/control/scene residuals remain FAIL",
+      "reference": {
+        "path": "debug_output/qt-layers-context-r01/derived-reference-result.png",
+        "sha256": "59d21815592486a0001f4d6c518a4bcc2670e5442a022333dae3805074f9afef"
+      },
+      "referenceScope": "Supplementary closed-rB rendering of unchanged frozen source; not newly approved PNG",
+      "sceneAssessment": "Core-bound capture-only schematic inspected in full pairs; SVG/Qt curve edges differ. Not production geometry."
+    },
+    {
+      "state": "workspace-occt",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-occt/client.png",
+          "sha256": "71091fb795239ee3b46567cb95edcf2c3c7757e303c0734167e7c53d1320ef4d"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-occt/layout.json",
+          "sha256": "f89a2619f0a7a0801b1a6d0f7ef67765d85f0b9ea2a80e48c55e297aea89cf58"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-occt/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-occt/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-occt/RUN.json",
+          "sha256": "239e89d5d9e66432ab5bc11fff52f66c1d51d9c99c4fd5710f5b1ece84ec4ff9"
+        }
+      ],
+      "visual": "INSPECTED; small context text and library glyphs improved; inherited shell/control/scene residuals remain FAIL",
+      "sceneAssessment": "Actual OCCT full client and individual framebuffer opened; D100 diagnostic cylinder, distinct from schematic. Not production geometry/result acceptance."
+    },
+    {
+      "state": "workspace-result-occt",
+      "artifacts": [
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result-occt/client.png",
+          "sha256": "94b85c309e1a5408e35b7ac3e0906b8e709e2922c307f865374aba440ee95eac"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result-occt/layout.json",
+          "sha256": "1657d65aa813025d99ebd82e396416e457504f7379c4b83a907ce23469ff5924"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result-occt/occt-framebuffer.png",
+          "sha256": "3a622858d6cfd966e45d6a7c2fa1eb20569d170d2e16ec7649fa47e8db07e86f"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result-occt/process.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "debug_output/qt-workspace-r02/edge-final03-workspace-result-occt/RUN.json",
+          "sha256": "eb46d30ab34fba731b8e07f037799f0e068985e7b7832fe0f59502ad65d74e69"
+        }
+      ],
+      "visual": "INSPECTED; small context text and library glyphs improved; inherited shell/control/scene residuals remain FAIL",
+      "sceneAssessment": "Actual OCCT full client and individual framebuffer opened; D100 diagnostic cylinder, distinct from schematic. Not production geometry/result acceptance."
+    }
+  ],
+  "comparisonImages": [
+    {
+      "path": "docs/reviews/qt-layers-context-r04/pairs/assign.png",
+      "sha256": "107333b69da10de04f6f607be9268d37a0a212c4bc4092ba598cf5506638957f"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/pairs/editor.png",
+      "sha256": "85bed1882ea4f5f57825e1ed24a5996bbc0898b825ac260c19684815d1a5c698"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/pairs/engrave.png",
+      "sha256": "d2246e35bcb773b6b1e94ebe68c0959d014395f3ad31db633a27fd28f7f59fba"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/pairs/invalid.png",
+      "sha256": "ed0d3a0f374ce718b4ce223e07812c25793db64c397f26884906ff418474cfe8"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/pairs/no-selection.png",
+      "sha256": "ffee26b05c1b4b5f4cd0ff2aa7699455712637e8e70739ab8df395fe98fc5484"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/workspace/workspace-context.png",
+      "sha256": "9af962f1dc8c7c6101477e7334e6fd25ceb36c52a759a99e60563455365f325d"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/workspace/workspace-full.png",
+      "sha256": "1d08aeb4a25c873ccb9c99acde1b02102c2623113c672981acedbe5d12174ada"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/workspace/workspace-result-context.png",
+      "sha256": "2d55e1c0825edfd9551ef898d72b0038f953e91b448d5dd9bc8a47a8730471a0"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/workspace/workspace-result-full.png",
+      "sha256": "d91f01bcd1e4ba3988ebb42dc6a30127defe859db29d3aa40cd89858c0043da3"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/workspace/workspace-result-toolbar.png",
+      "sha256": "2d719b846d2e4b64340f264cc90dd17a5ef791139093381b7640f45cf70eebaf"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/workspace/workspace-toolbar.png",
+      "sha256": "2d719b846d2e4b64340f264cc90dd17a5ef791139093381b7640f45cf70eebaf"
+    }
+  ],
+  "visualAssessment": "Small text and library glyphs corrected toward R02. Strict whole-dialog/full-workspace fidelity FAIL for disclosed residuals; implementation acceptance OPEN.",
+  "scope": "Local small-text vertical hint/origin and exact browser fallback fonts for library glyphs; no engine/capability change",
+  "runtimeScope": "1366x768client/DPR1; same diagnostic fixture; real OCCT distinct from capture-only schematic",
+  "inspection": {
+    "at": "2026-11-11T16:19:20.275565+00:00",
+    "reviewer": "Codex image tools, ongoing run across compaction",
+    "actual_full_clients": 9,
+    "exact_dialog_pairs": 5,
+    "context_triplets": 2,
+    "toolbar_triplets": 2,
+    "workspace_full_pairs": 2,
+    "individual_occt_framebuffers": 2,
+    "automatic_visual_acceptance": false
+  },
+  "commonFixtureCheck": {
+    "path": "debug_output/qt-layers-edge-r01/COMMON-CONTEXT03.json",
+    "sha256": "f589394d99fb9d0b581edcaed8e71c8a78af231c52a1db68fa01867bcc461c53"
+  },
+  "inlineCodeReview": {
+    "at": "2026-11-11T16:19:20.275565+00:00",
+    "scope": "Diff of two product files against archived0c9; font hint/origin, live text wrapping, font fallback labels, transparent mouse children, native focus/accessibility and disabled capability guards",
+    "result": "No additional behavior blocker found in inspected diff. Windows font availability and residual raster/capability/production limits retained. No delegated review."
+  },
+  "desktopEvidence": {
+    "path": "docs/reviews/qt-layers-context-r04/DESKTOP-EVIDENCE.json",
+    "sha256": "690d6366018111de5d2d5ddedddb7a2e0645c4a0911543885f8a930ed6ad4182"
+  },
+  "browserReview": {
+    "path": "debug_output/qt-layers-edge-r01/BROWSER-R04.json",
+    "sha256": "438c8062dd134582132fcf826a0dfd8f9ef2a3ce9db17b58b2c62b3ffdfd1f51"
+  },
+  "browserInspection": {
+    "pages": 3,
+    "loaded_images": 31,
+    "outer_overflow": false,
+    "screenshots": [
+      {
+        "path": "debug_output/qt-layers-edge-r01/browser-r04-entry.png",
+        "sha256": "988c3141add39e646bff88327bdcc00f8dcdceafe646554bc5164065371670ae"
+      },
+      {
+        "path": "debug_output/qt-layers-edge-r01/browser-r04-pairs.png",
+        "sha256": "98baa4ce0b6495896c2f9b537c627197b38dcac11591618ef13fc560de76c7d2"
+      },
+      {
+        "path": "debug_output/qt-layers-edge-r01/browser-r04-desktop.png",
+        "sha256": "536c6e79b773edff43ec73888d62a3c0c5c5978548d6e2e3760ed286e7843e79"
+      }
+    ],
+    "inspection": "All three browser screenshots opened with image tool; review wrapper QA only"
+  },
+  "reviewDocuments": [
+    {
+      "path": "docs/reviews/qt-layers-context-r04/REVIEW.html",
+      "sha256": "3680921ef68bad6a155ddbd935b69b656f7f98b74d981cc69db728c8b74b5963"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/DESKTOP.html",
+      "sha256": "ed30fcbd2abeefe561edcdeebee05ecb86a2924e75410fbd67605212789dd7fe"
+    },
+    {
+      "path": "docs/reviews/qt-layers-context-r04/FINDINGS.md",
+      "sha256": "1cf9cb226c19dd2550cc0fba6e0bb962da7b96e3fa5417e7cedf8e0201f541bf"
+    },
+    {
+      "path": "OPEN-QT-REVIEW.html",
+      "sha256": "5666fa848ae1afc0c719eef7c2a6711752ed3995b72c5ddda7d38a9d9fd9fe0d"
+    }
+  ]
+}

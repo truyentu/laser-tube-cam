@@ -1,0 +1,3 @@
+import {capture} from '../docs/skills/inspire/scripts/capture.mjs';import assert from 'node:assert/strict';
+const out='debug_output/tubekit-b07-red-'+new Date().toISOString().replace(/[-:.]/g,'')+'/locked-demand.png';
+const r=await capture({project:process.cwd(),width:1366,height:768,url:'docs/drafts/tubekit/B07/R01/prototype.html?state=nested',out,actions:[{type:'fill',selector:'#demand-0',value:'0'},{type:'click',selector:'#tool-nest'},{type:'click',selector:'#dialog-confirm'},{type:'assertText',selector:'#form-error',text:'Locked placements exceed demand'}]});console.log(JSON.stringify({status:r.status,out,checks:r.checks}));assert.equal(r.status,'PASS');

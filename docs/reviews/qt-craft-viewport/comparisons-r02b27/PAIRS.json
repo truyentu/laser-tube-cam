@@ -1,0 +1,519 @@
+{
+  "baseline": "QT-CRAFT-VIEWPORT-011/CV-R02-P1",
+  "baselineManifestSha256": "9069E1A76657E2E26A344B999F1F8384CA57690BE0E20EADCDA917DF9F287FE5",
+  "pairLayout": "Exact unscaled 1366x768 images; approved LEFT / actual RIGHT",
+  "states": [
+    {
+      "state": "raw",
+      "variant": "CV-R02-raw",
+      "functions": [
+        "CV-01"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/raw.png",
+      "targetSha256": "AA27DC00A4226188546D813E315BC7ABA7859D1A4407C20B56B7925477859921",
+      "actual": "debug_output/qt-workspace-r02/cv46-raw-r02b27/client.png",
+      "actualSha256": "5915169C06369183DBCE4303250CB692D4123E88D178815E3BD70B1FB18A97B0",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/raw.png",
+      "pairSha256": "3C2906BD8F3082CF61F871B5C94DEF56586B9FD2E3792C0ECD6AFED4C04AF0CE",
+      "run": "debug_output/qt-workspace-r02/cv46-raw-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Source boundaries only; explicit unavailable CAM status and no committed Path Starts.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "start",
+      "variant": "CV-R02-start",
+      "functions": [
+        "CV-02"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/start.png",
+      "targetSha256": "E598DF7EFDA6E8C9DD35963A1E15500606BDEC7DBEB70943B9077DC4A7EA78A8",
+      "actual": "debug_output/qt-workspace-r02/cv46-start-r02b27/client.png",
+      "actualSha256": "726197EBEA084974E17954EFE8E6E702EFBE189E5DC6F51A7F46FCD6489A78EC",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/start.png",
+      "pairSha256": "0DD05F600ED79EF25D1F4AD3CAE0A3DE06D0DAD1F1A57E898DDC10DDBAF4625B",
+      "run": "debug_output/qt-workspace-r02/cv46-start-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Two cutoff serials visible with real committed starts; closed-loop anchor correction verified.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "starts-off",
+      "variant": "CV-R02-starts-off",
+      "functions": [
+        "CV-02",
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/starts-off.png",
+      "targetSha256": "19404B5BC78718F2208393210662113A342704CF70044E4799FE9010A4F5B0B2",
+      "actual": "debug_output/qt-workspace-r02/cv46-starts-off-r02b27/client.png",
+      "actualSha256": "604BF795E9999E92CD92403BD82FB804F42EAEDEBC212EF5A21FB7DDA40F84DF",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/starts-off.png",
+      "pairSha256": "3C412DB4E127463FC8445BFF7F45E25F2B0268B6E74E31C9F95EE8AF3CC69DF4",
+      "run": "debug_output/qt-workspace-r02/cv46-starts-off-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Path Start markers off; serials and committed cut paths remain.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "lead-line",
+      "variant": "CV-R02-lead-line",
+      "functions": [
+        "CV-02",
+        "CV-03"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/lead-line.png",
+      "targetSha256": "DE9CDDCDE54923484A56FC247C8721AED8D41408DC7C4FF92B8CAD41277175AF",
+      "actual": "debug_output/qt-workspace-r02/cv46-lead-line-r02b27/client.png",
+      "actualSha256": "9F0A2E7C9C1B6FF0B2F3D8157514784A8A7D7288026924CB8A951ABA3081F407",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/lead-line.png",
+      "pairSha256": "E984DC72377E0BBFEF672EF3DE4A650E090ECFE49AC0B967A0117D00FBA511DE",
+      "run": "debug_output/qt-workspace-r02/cv46-lead-line-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Actual F02-B hole/L2 plus open mark/L8; independent red lead segments.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "lead-arc",
+      "variant": "CV-R02-lead-arc",
+      "functions": [
+        "CV-03"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/lead-arc.png",
+      "targetSha256": "1F1C1A875E78B17D32F1DF151ED3731F4E68FD757A50FF9F634512ECB5264764",
+      "actual": "debug_output/qt-workspace-r02/cv46-lead-arc-r02b27/client.png",
+      "actualSha256": "09A1383E1630235CCE43BE245634E08C935812EC8533F214552349C7DEC531F7",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/lead-arc.png",
+      "pairSha256": "60259E637D01FB4492C027DB098846CD50AD7CAFD2092088A079CC6CBEB3E182",
+      "run": "debug_output/qt-workspace-r02/cv46-lead-arc-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Actual F02-B; arc lead remains sampled from typed analytic geometry.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "comp",
+      "variant": "CV-R02-comp",
+      "functions": [
+        "CV-04"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/comp.png",
+      "targetSha256": "03B5C713427232637F05B079EDD67531212C091DE904CC8DBAC3D5E46DD8719B",
+      "actual": "debug_output/qt-workspace-r02/cv46-comp-r02b27/client.png",
+      "actualSha256": "645F03A5C62FC0A9043644D986D2B056C926872B644D8E382FD4D3A4A1907B23",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/comp.png",
+      "pairSha256": "310BF2BD44EDAFCBEE641EF7C137E00FA9C73D83ED044D1968A42E43169049AC",
+      "run": "debug_output/qt-workspace-r02/cv46-comp-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "White raw compensation reference plus assigned-layer offset path; no fabricated cutoff contours.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "micro-count",
+      "variant": "CV-R02-micro-count",
+      "functions": [
+        "CV-05"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/micro-count.png",
+      "targetSha256": "B622BCC19220782DAC087E612DAAAA58A1629080D908E42CEEA72186516E57D0",
+      "actual": "debug_output/qt-workspace-r02/cv46-micro-count-r02b27/client.png",
+      "actualSha256": "ABCFFA9474ED03E916298D966E627E15517866285CC9BB59099951BC41BF38F4",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/micro-count.png",
+      "pairSha256": "835F3F0A6D2269A4E164B997DDCE1CBB1E05B686D7971DC123C9038C9073358F",
+      "run": "debug_output/qt-workspace-r02/cv46-micro-count-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Two actual end contours; separate beam-off dotted gaps and committed starts.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "micro-interval",
+      "variant": "CV-R02-micro-interval",
+      "functions": [
+        "CV-05"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/micro-interval.png",
+      "targetSha256": "FEA561D23DD617DD7D67857C5471E398AFA0AE910FFDE34E44AC41240BE1ADA4",
+      "actual": "debug_output/qt-workspace-r02/cv46-micro-interval-r02b27/client.png",
+      "actualSha256": "4F55075F04604C35172C5FF22CC4E07E247C361017D5FE32ECCA0408AFBB6B93",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/micro-interval.png",
+      "pairSha256": "39356CA15903B2B721F4FD9A3D1D94278E8F41B616EB47A9021F194DFFC24241",
+      "run": "debug_output/qt-workspace-r02/cv46-micro-interval-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Interval gaps retain cut/gap distinction and serials.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "layers",
+      "variant": "CV-R02-layers",
+      "functions": [
+        "CV-06",
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/layers.png",
+      "targetSha256": "92A123B9A7E50A12AC7CE16A8186F4B97090C57C79EDEA28C943FBBFAC1366B4",
+      "actual": "debug_output/qt-workspace-r02/cv46-layers-r02b27/client.png",
+      "actualSha256": "C451284A55DB96107F4CCE33C0196D5EBC3629066249317827A32C0CE9B33779",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/layers.png",
+      "pairSha256": "4DD8DBC7EB55FFF1EF8B0249535F4F5263C7F5CDFC6B13FD6714A27003D075E3",
+      "run": "debug_output/qt-workspace-r02/cv46-layers-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Qualified hole selection changes wire/serial style; mark remains independently layer-colored.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "stale",
+      "variant": "CV-R02-stale",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/stale.png",
+      "targetSha256": "8216A46C0278E8A99BB8679470CE6AB9A8DCECFC9CDDA3D4087C18D67DC6D298",
+      "actual": "debug_output/qt-workspace-r02/cv46-stale-r02b27/client.png",
+      "actualSha256": "A32A660EB7F9DC433F26CFB00D7B7C53C0B4FF2339FE34D9D6E794E2DF0A0811",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/stale.png",
+      "pairSha256": "B7F6DA34C1441A8C107D12B532E4B48B2A0BCE7F0B7FC8524C7FA517D91187BE",
+      "run": "debug_output/qt-workspace-r02/cv46-stale-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Assignment invalidates current CAM; no retained typed wires/starts masquerading as fresh.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "error",
+      "variant": "CV-R02-error",
+      "functions": [
+        "CV-07",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/error.png",
+      "targetSha256": "C29887557E33C515E4D48292D95139B00EBF5F3D32708E05F24650B713F3C0FA",
+      "actual": "debug_output/qt-workspace-r02/cv46-error-r02b27/client.png",
+      "actualSha256": "F1F5DB84A14A370A3986B3E31745CE9FDD098E518521922748D20CCCF9FC4E41",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/error.png",
+      "pairSha256": "2567AF0530A2FF752D5550484F2B23B90333B7E9155181B112495B0DE42B4C68",
+      "run": "debug_output/qt-workspace-r02/cv46-error-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Real Microjoint form, count1.5, inline error, Apply/Cancel; prior valid F02-B scene and revisions retained.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "rectangle",
+      "variant": "CV-R02-rectangle",
+      "functions": [
+        "CV-01"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/rectangle.png",
+      "targetSha256": "B9CEA621E59ED966382064FE4BE8021E29E01C9C60AC31C6F71295800A61DA4C",
+      "actual": "debug_output/qt-workspace-r02/cv46-rectangle-r02b27/client.png",
+      "actualSha256": "E7406EF6B116C5913601B5D91F45C85F3D4E5B4DDF40649975EDA2DB9702E40E",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/rectangle.png",
+      "pairSha256": "09103E0ACB84CFD2C66E8F3D577F6A308433D801E1033B2E5174B8AEAD808ADB",
+      "run": "debug_output/qt-workspace-r02/cv46-rectangle-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F03 actual portable Rectangle60x40/t2/L200",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Actual portable Rectangle60x40 end contours and face-aware physical samples.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "transformed",
+      "variant": "CV-R02-transformed",
+      "functions": [
+        "CV-01",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/transformed.png",
+      "targetSha256": "26696734A6605A86F8C4C20A849A44BFB0F7F09DE2AEB7CAFE9FEF84B4BF3CA9",
+      "actual": "debug_output/qt-workspace-r02/cv46-transformed-r02b27/client.png",
+      "actualSha256": "448DF6540294ED205016E86472CF77B435F5ADFA2FD7E4E2806F113EFB575E72",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/transformed.png",
+      "pairSha256": "65D43D33ABDC4E9398D0716D478A9767BF40483463731A444114CBFD01613BE6",
+      "run": "debug_output/qt-workspace-r02/cv46-transformed-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F04 actual accepted DXF, x+5 and seam+20deg once",
+      "context": "CV-R02-P1/F04 actual analytic loops and one wrap transform; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Actual F04 two analytic DXF loops; one x+5/seam+20deg wrap transform.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "workspace",
+      "variant": "CV-R02-workspace",
+      "functions": [
+        "CV-06",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/workspace.png",
+      "targetSha256": "17A948655847CC0F4091FCFF30072376E53FD97CDD658CEED61E1C01E53F6087",
+      "actual": "debug_output/qt-workspace-r02/cv46-workspace-r02b27/client.png",
+      "actualSha256": "219939A5A6F5F0DCED68A0FE243A152475EC8F5BBA4B3625E002715CA60EA422",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/workspace.png",
+      "pairSha256": "73E3DE088A2FE0B35006611E176D36E09A52B43707ED468D1C604228764059EB",
+      "run": "debug_output/qt-workspace-r02/cv46-workspace-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F05",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Actual F05 demand3, one locked manual placement and two auto placements, matching Results columns.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "result",
+      "variant": "CV-R02-result",
+      "functions": [
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/result.png",
+      "targetSha256": "D169B91C0611F140C0EA687341D8C1A8C0DAFF31ADBFF761361E0F8A7026A588",
+      "actual": "debug_output/qt-workspace-r02/cv46-result-r02b27/client.png",
+      "actualSha256": "1DF629425DBC1C0D3A2CE7C7B73F360A5B0B6DFC1AFAD75DBC2080627C9CB913",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/result.png",
+      "pairSha256": "218380CDC8023234C4735863350C77FB7C4AFE386F716BD85E41E3A336F74B32",
+      "run": "debug_output/qt-workspace-r02/cv46-result-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F05",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Source overlay cleared; existing Result boundary/playback presentation retained. No physical placed CAM claim.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "empty",
+      "variant": "CV-R02-empty",
+      "functions": [
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/empty.png",
+      "targetSha256": "37FA6B2B7060D4CDD0FC5730F7BAA6D6BB0ECA3071B22BECFDB521ED10F4AC3A",
+      "actual": "debug_output/qt-workspace-r02/cv46-empty-r02b27/client.png",
+      "actualSha256": "E75E9E8CD99ED34412661AE8931B47945E7D795B4D20702A1863D26842C3DCEE",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/empty.png",
+      "pairSha256": "B98DD0863AA6C7D2D1EBC38BF192D2649C278E9AD350476D5D824F203764D47B",
+      "run": "debug_output/qt-workspace-r02/cv46-empty-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F01",
+      "context": "Same source recipe; OCCT projection separately pinned",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "New context clears source CAM/starts; baseline scope only, no retroactive B07 exact-empty approval.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "display-menu",
+      "variant": "CV-R02-display-menu",
+      "functions": [
+        "CV-07"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/display-menu.png",
+      "targetSha256": "DAABC430B300B7BC9AB7DD177CD40E91D4C7C21147F86DC885A46EEA02D2E0AE",
+      "actual": "debug_output/qt-workspace-r02/cv46-display-menu-r02b27/client.png",
+      "actualSha256": "2050C30CD7253BF7DBE68091035E82E4D96551414A48611EB50BB96E006924F7",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/display-menu.png",
+      "pairSha256": "53DD38901FEE2B1A6FF0F83E752D859D5CF64AB070340CA992B3BF116D3B98EC",
+      "run": "debug_output/qt-workspace-r02/cv46-display-menu-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Four ordered checkable entries in compact dropdown under Display; no extra heading/shade.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    },
+    {
+      "state": "error-dismissed",
+      "variant": "CV-R02-error-dismissed",
+      "functions": [
+        "CV-07",
+        "CV-08"
+      ],
+      "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/error-dismissed.png",
+      "targetSha256": "5F9C8BF72C32B1346CD3638CA128EE106A4F92FC02AB8DDB53F871BD77C71DAA",
+      "actual": "debug_output/qt-workspace-r02/cv46-error-dismissed-r02b27/client.png",
+      "actualSha256": "7634E781DCBDA5D488F7DC3DBF9209D3A96E583CF3320604917E48AA18DBDAE8",
+      "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/error-dismissed.png",
+      "pairSha256": "475F07EED958DBC5F351785A6AC2132CD8843114D53D3B89F3D2089B7695F66D",
+      "run": "debug_output/qt-workspace-r02/cv46-error-dismissed-r02b27/RUN.json",
+      "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+      "fixture": "F02-B actual DXF hole + open mark",
+      "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+      "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+      "imageViewed": true,
+      "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+      "reviewer": "Codex inline; each actual paired PNG opened",
+      "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "findings": [
+        "Actual Cancel removes the form and reveals the same committed F02-B scene.",
+        "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+        "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+      ]
+    }
+  ]
+}

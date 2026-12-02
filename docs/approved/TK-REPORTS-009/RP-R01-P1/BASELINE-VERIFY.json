@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "checked": [
+    {
+      "screen": "TK-IMPORT-001",
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "artifacts": 86
+    },
+    {
+      "screen": "TK-PROFILES-002",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "artifacts": 96
+    },
+    {
+      "screen": "TK-CRAFT-003",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "artifacts": 140
+    },
+    {
+      "screen": "TK-NEST-004",
+      "baseline": "TK-NEST-004-B04-R02-P1",
+      "artifacts": 164
+    },
+    {
+      "screen": "TK-SORT-005",
+      "baseline": "TK-SORT-005-B05-R02-P1",
+      "artifacts": 137
+    },
+    {
+      "screen": "TK-FILES-006",
+      "baseline": "TK-FILES-006-B06-R02-P1",
+      "artifacts": 203
+    },
+    {
+      "screen": "TK-MAIN-001",
+      "baseline": "TK-MAIN-001-B07-R01-P1",
+      "artifacts": 165
+    },
+    {
+      "screen": "TK-PART-001",
+      "baseline": "TK-PART-001-B07-R01-P1",
+      "artifacts": 165
+    },
+    {
+      "screen": "TK-FLOW-007",
+      "baseline": "TK-FLOW-007-B07-R01-P1",
+      "artifacts": 165
+    },
+    {
+      "screen": "TK-LAYERS-008",
+      "baseline": "TK-LAYERS-008-SL-R02-P1",
+      "artifacts": 86
+    }
+  ]
+}

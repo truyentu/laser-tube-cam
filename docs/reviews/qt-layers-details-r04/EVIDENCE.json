@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T08:09:39.736335+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "44ed3a93c26f40efb300e801ba069eed728258ac7a443e6e526b49f735edc97b"
+  },
+  "source": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "4fb9278753c62253d2baf72e9d5d5408eca09f29fcd545c40c542e1cb132be51"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "sha256": "2fda55787a0f3f0d4aecd96a567b0ea843cd439f74384b4640003f42865b57c1"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "8b54d0ba26b9d8eb0972e1ec140b2c1df5424ac8697cfbaf09da7f7e6d1ed66b"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "ded8ee4966503195c357ea337ef93961f372a1cd8c7c51bfff9388bebce38303"
+    },
+    {
+      "path": "src/ui/resources.qrc",
+      "sha256": "09cbf58c933ea0ab8d4785dd25b27c27c897e1b8934c7f4c829a9aa2b5b8bdd5"
+    },
+    {
+      "path": "tools/generate-layer-control-artwork.py",
+      "sha256": "283be5dc7cb8deedb150727951e4bedabd0263587b6abc980f027e4cd6583d81"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron-disabled.png",
+      "sha256": "1bd37738a8c8b8b2c4117147b317ed87ab065b8bdc06fb72d6e9ba54b2deb6fb"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron-disabled@2x.png",
+      "sha256": "731c1a7b0fc644d55dc09a8530f533122a5665dc1adeae4c8d8d6171c6d7921a"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron.png",
+      "sha256": "6d9d5e1d1009d35bbe7c495db360e093891f57656e2e4429b037398cf27e915e"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron@2x.png",
+      "sha256": "a2625e53aa5a619f0a6496a7d18226560c817da7a67850b4818daa3824caee27"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-checked.png",
+      "sha256": "6688410ce96fff38c6f86d81d8daf26cc1268c9ab59d09efeb07ac3decc550c8"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-checked@2x.png",
+      "sha256": "b4d7daeedf8b895ea1b9e762eb3534ecc404559a2de74defbad4f04a994369f5"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-unchecked.png",
+      "sha256": "163f7469ad37380e304ae17c48d87c289f1aba64e2b595bf1bda2ec412e29224"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-unchecked@2x.png",
+      "sha256": "522253590557a80b3b38db228ea55e028dc5dad0232d7e67b7010f740af8617e"
+    }
+  ],
+  "checks": [
+    {
+      "path": "debug_output/qt-workspace-r02/DETAIL-BUILD-r05.log",
+      "sha256": "458ef7c599a919f304bb0faeafaf09f95b5221c216322819060fb34bb0482472"
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/DETAIL-CTEST-r05.log",
+      "sha256": "1bd0bee20dbcc83ff15806f1ab623dbc1c6742bae2eeaa98e80577b2aab55e78"
+    }
+  ],
+  "states": [
+    {
+      "state": "editor",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-editor/client.png",
+        "sha256": "9181768a6188ae84d95e567bd557adad5f5b921d2d42b4a0cab616eee34658e1"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-editor/projectLayersDialog.png",
+        "sha256": "381238e0ac0d083ed6ba0726426af9fe084db6363d1e6532a1871ecb2995d038"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-editor/RUN.json",
+        "sha256": "6375a0c637ede528e60af68397121389186d1fac48c0b810f7926eda9b54ae6f"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-editor/layout.json",
+        "sha256": "76992bc0e77b780e9ba9eb72a7b5635b6fa12048966347b1355631a15f3e4250"
+      },
+      "capture_geometry": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-details-r04/reference-crops/editor.png",
+        "sha256": "c5f4fbe166d4b977e6d632ca094ec4debb645d306c2c54be61cc6cab32ffaa43"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-details-r04/pairs/editor.png",
+        "sha256": "71db2e21a8327208215a23ba75e76dba766f1b22ce4c84935af7b9d15d84de6a"
+      }
+    },
+    {
+      "state": "engrave",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-engrave/client.png",
+        "sha256": "b0d4d322b5be7190056d7e7160f4329949ac0074a7d09e732cf677cd4ba417aa"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-engrave/projectLayersDialog.png",
+        "sha256": "a3bc1b1577c5dee28da764f1a573cea325f1acf76ee3d9752c69e816d40830e0"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-engrave/RUN.json",
+        "sha256": "6e6a6beeebb8ab672949fcde625305a57cb0dc4918c9c8c3a9b3ce64c355437d"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-engrave/layout.json",
+        "sha256": "fa17af4a92c7af7f1e024d7f9d23c9e4e993cb9835affae65a3debea3f367a95"
+      },
+      "capture_geometry": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-details-r04/reference-crops/engrave.png",
+        "sha256": "b623e339d180012e7c03dd25506eb98d934ceb41345b9169f0718cfafc32e27b"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-details-r04/pairs/engrave.png",
+        "sha256": "f1972991a7001d857edb53726b762c1819016728c4aca1af6782f1031b906664"
+      }
+    },
+    {
+      "state": "invalid",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-invalid/client.png",
+        "sha256": "efc745cfd5430fc63b07c5b77bbfcc59fd686d430231c8a753f1f07ea255904c"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-invalid/projectLayersDialog.png",
+        "sha256": "7b6b92e64ba5409ebba4aca0cba037934d825765472c84e08349b53978d8c279"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-invalid/RUN.json",
+        "sha256": "16e5b166aaec0bc3228b933765d3444ee713688516722f415bfd66b7017ac579"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-invalid/layout.json",
+        "sha256": "2992c0fe2dd8fa27af0f2ee44b271a7f8dcb63bc6701e4a584cc6c1a3b0cadf3"
+      },
+      "capture_geometry": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-details-r04/reference-crops/invalid.png",
+        "sha256": "802b0db1f4c143c852d926943362e40897ceb659993d3fe6b7b7e3f863109302"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-details-r04/pairs/invalid.png",
+        "sha256": "375f9906fd842417f618b70ad87d8a9b6ad8ebac791414da338d8f1a15a113d3"
+      }
+    },
+    {
+      "state": "assign",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-assign/client.png",
+        "sha256": "f7b22e432296a94572530c21f3c1746ac9fa7ca987d0c19aa442b7102c38d11c"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-assign/assignLayerDialog.png",
+        "sha256": "983a7ec6fd50d2fcb36083d15510c9bdf3d72d3b4781d66ca9d7bfc53c98b473"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-assign/RUN.json",
+        "sha256": "cb1c9aec79517ba73293f1330a65ab4364ee4605b6102932b06f48f9c02197f6"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-assign/layout.json",
+        "sha256": "77a15b63b60c03ca77e7dc21a8fe521f4492f6696b567216a740cb31d4e28372"
+      },
+      "capture_geometry": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-details-r04/reference-crops/assign.png",
+        "sha256": "c1ea5a4e5df5f3c163b8e0a33c86202c4992b59e7fc4d6018af1e4c9a4a75750"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-details-r04/pairs/assign.png",
+        "sha256": "b575a7fb66992dcc150e3ba695d62897a34a98e0128a7ba2ae61f4e9d124ebbf"
+      }
+    },
+    {
+      "state": "no-selection",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-no-selection/client.png",
+        "sha256": "fa578db4e90e08731da0930b5a612cafc0adceb0b650a80e7e5d4e2cc22f8094"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-no-selection/assignLayerDialog.png",
+        "sha256": "96c0ff030988e9e7599a2e39ed6b2e5d9cbd6598f02149a78a3cbe492b34f62b"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-no-selection/RUN.json",
+        "sha256": "bb7da441f28525e266b5a6de6df5f0133fbb1f628b8d5be57cd68c9e14d70740"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/detail-r05-no-selection/layout.json",
+        "sha256": "9c76802df02a7edaa959fc83a69c2160f062072bd5604fd7813b5871c0eba861"
+      },
+      "capture_geometry": "PASS",
+      "image_review": "See FINDINGS.md",
+      "full_state": "CONTEXT_MISMATCH",
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-details-r04/reference-crops/no-selection.png",
+        "sha256": "5ca92448589afcdd6c926340c3b2c70fea5935d1376e27ba796352c9f466468b"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-details-r04/pairs/no-selection.png",
+        "sha256": "4d1b38b584213af28a0d4632b91ded171582ef79f6e66820d0dd027f6f3e9463"
+      }
+    }
+  ],
+  "visual_assessment": "See FINDINGS.md; checksums and capture geometry do not grant visual acceptance.",
+  "capture_method": "Actual QWidget/dialog grabs + OCCT framebuffer; native frame excluded"
+}

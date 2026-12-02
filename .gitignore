@@ -12,12 +12,37 @@ cmake-build-*/
 *.sln
 *.vcxproj*
 CMakeSettings.json
+CMakeUserPresets.json
 
 # OS
 Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Debug
+# Debug & test artifacts
 debug_output/
+Testing/
 test_ong.txt
+test_ong_v2.txt
+New Text Document.txt
+
+# Python & helper build caches
+__pycache__/
+*.py[cod]
+tools/iconextract/bin/
+tools/iconextract/obj/
+
+# Heavy UI drafts, OEM reference PDFs/screenshots & QA screenshot dumps
+# (Keep docs/approved/** and all Markdown/JSON reports & specs tracked)
+docs/drafts/
+docs/ui-reference/
+docs/raytools/
+docs/reviews/**/*.png
+docs/reviews/**/*.jpg
+docs/reviews/**/*.jpeg
+docs/graphic-process/**/*.png
+docs/graphic-process/**/*.jpg
+docs/graphic-process/**/*.jpeg
+docs/part-correction/**/*.png
+docs/part-correction/**/*.jpg
+docs/part-correction/**/*.jpeg

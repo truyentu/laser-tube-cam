@@ -1,0 +1,766 @@
+{
+  "generatedAt": "2026-11-14T06:05:43.254007+00:00",
+  "status": "PASS",
+  "kind": "DOCS_AND_PIN_INTEGRITY_ONLY",
+  "checks": [
+    {
+      "name": "pin:src/core/toolpath.h",
+      "pass": true,
+      "detail": "b01b4a4ed47dd0d95b656b6b42be1c931482ef427194d754370b4a152e83848e"
+    },
+    {
+      "name": "pin:src/toolpath/ToolpathStage.cpp",
+      "pass": true,
+      "detail": "e03d52e65984432f140ccab3d51c7d498d4ad3c86df4ded69a3440950060d1d1"
+    },
+    {
+      "name": "pin:src/pipeline/PipelineRunner.cpp",
+      "pass": true,
+      "detail": "241d566245f5808d3713e60c8b757c514068c879ba927db7230b8c0f3bf2f2df"
+    },
+    {
+      "name": "pin:src/ui/PipelineWorker.cpp",
+      "pass": true,
+      "detail": "2ad7e3891c34edb56d105843863d273812795f86c85d7c1488843ec95366fbc8"
+    },
+    {
+      "name": "pin:src/ui/DocumentController.h",
+      "pass": true,
+      "detail": "7d7668675d4a0b82d37321cb0f00ecbdc83f103a1fafe24e89af6cdc4ce7b71a"
+    },
+    {
+      "name": "pin:src/ui/DocumentController.cpp",
+      "pass": true,
+      "detail": "cf461a5b2c36c3926eb5ef877f427790bf2f21afb62629229969d2110c71c419"
+    },
+    {
+      "name": "pin:src/core/contour.h",
+      "pass": true,
+      "detail": "06233f05ce3cf52e52f8e6837cd47067cc7cb5d1e0b9c115577ccb3a1a62af48"
+    },
+    {
+      "name": "pin:src/core/cut_feature.h",
+      "pass": true,
+      "detail": "1411803e9b7c46d917cba5a6266cee647f90c1b0d6cf5b991a22193b41b0d300"
+    },
+    {
+      "name": "pin:src/core/tolerances.h",
+      "pass": true,
+      "detail": "7afee987443f0a3923626ee4f40096262bbe132f78e016f60a7ed98434cb8c3f"
+    },
+    {
+      "name": "pin:src/core/cam_project.h",
+      "pass": true,
+      "detail": "ab364ed45bf338ac347e2ae7a1fe4dc206f7b02b07e006e2cbb020be7ab4eef4"
+    },
+    {
+      "name": "pin:src/core/cam_part.h",
+      "pass": true,
+      "detail": "3968349e6d35fc2ee568a3ab9be8d9af779bf6c15e9fb1b93e280ac590275ff5"
+    },
+    {
+      "name": "pin:src/core/cam_result.h",
+      "pass": true,
+      "detail": "2318c6a934905deac098d0101b03c00a684f5561405a1569811654518636010e"
+    },
+    {
+      "name": "pin:src/core/cam_profile.h",
+      "pass": true,
+      "detail": "afe8f313692ab166264a1e9c3fe18c853c2d38da183821461c1c8ccf49b85883"
+    },
+    {
+      "name": "pin:src/core/document_state.h",
+      "pass": true,
+      "detail": "b825da1431196d019157d23bd707fa6554fc7e37dfeef6706f49a7c7b573bc13"
+    },
+    {
+      "name": "pin:src/core/craft_intent.h",
+      "pass": true,
+      "detail": "118a7c9fd0b76e8dd78104b849a8512639da39aa8fb6bd4b38192b825c533efb"
+    },
+    {
+      "name": "pin:src/core/project_layers.h",
+      "pass": true,
+      "detail": "baa4aea2dcce913bf52fd9b9cac915c44adf2ee42e8587644284af88c18b3d53"
+    },
+    {
+      "name": "pin:src/core/job_preview.h",
+      "pass": true,
+      "detail": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c"
+    },
+    {
+      "name": "pin:src/core/job_preview.cpp",
+      "pass": true,
+      "detail": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc"
+    },
+    {
+      "name": "pin:src/core/result_workflow.h",
+      "pass": true,
+      "detail": "dc23fd05e4bf072efbf5ab56384460a72da0e17b27d64875973064418c964f21"
+    },
+    {
+      "name": "pin:src/core/layer_preview.cpp",
+      "pass": true,
+      "detail": "fd425e206c8762bdd4e78d0d4a8e9e03d65172e5a12ad0a66ac721f291111c03"
+    },
+    {
+      "name": "pin:src/geometry/api/IDxfReader.h",
+      "pass": true,
+      "detail": "03dcebbc3e223c065b4d3ec063d4ea92d90e49a4d8b6ba9a4e83e18fef84c11d"
+    },
+    {
+      "name": "pin:src/geometry/api/ISurfaceMapper.h",
+      "pass": true,
+      "detail": "dd4152996029b284d23db99de4041c3d1d7fa1eababf61e45143d980e417c746"
+    },
+    {
+      "name": "pin:src/geometry/api/ITubeAnalyzer.h",
+      "pass": true,
+      "detail": "686c4ee0aaa95896a4eb389295220c513c034b949b6a03b4808f0b07953f5a95"
+    },
+    {
+      "name": "pin:src/geometry/api/ICurveOperations.h",
+      "pass": true,
+      "detail": "9e539d8334a65b21645c954653c5f3a6fccad70ff3a52a2bf341a63904585677"
+    },
+    {
+      "name": "pin:src/geometry/occt/DxfReader.cpp",
+      "pass": true,
+      "detail": "36cf3668c10c745063772249da3160a1a959a968244ab064d4798e85fb2ca0a4"
+    },
+    {
+      "name": "pin:src/geometry/occt/OcctSurfaceMapper.cpp",
+      "pass": true,
+      "detail": "99577dd8b183faf6ad8b0bdd336acb8ca4936b6ff59fe95ff4212880d5c87415"
+    },
+    {
+      "name": "pin:src/geometry/occt/OcctPartBuilder.cpp",
+      "pass": true,
+      "detail": "c52a7e60c7ceb841c10c7d06da970a579da3c412abec980fa0b225eb10e3fca8"
+    },
+    {
+      "name": "pin:src/geometry/occt/OcctTubeAnalyzer.cpp",
+      "pass": true,
+      "detail": "95cae5202d5b28d5a0ae7da80bb8884acfba41fb935a416d86a217686555bce2"
+    },
+    {
+      "name": "pin:src/import/ContourBuilder.h",
+      "pass": true,
+      "detail": "fc654abaaa9e279fca2df79afefb4566ae4c4656da7974d3585f3498c9a23077"
+    },
+    {
+      "name": "pin:src/import/ContourBuilder.cpp",
+      "pass": true,
+      "detail": "551e6fe7825e16203449e9574b857fc3dae62932660706bea5f01158a570894c"
+    },
+    {
+      "name": "pin:src/import/DxfImportStage.cpp",
+      "pass": true,
+      "detail": "5032db7374e92636da9b118c8859fff63ade5c684b87c160b2a613d612187d57"
+    },
+    {
+      "name": "pin:src/pipeline/SourceGeometry.h",
+      "pass": true,
+      "detail": "1ad0dae7a541b818f8653832a6ab3debb167085870f5f33f13e613f97c21c88b"
+    },
+    {
+      "name": "pin:src/pipeline/SourceGeometry.cpp",
+      "pass": true,
+      "detail": "25281c76b09b767e46627273f57ffe1bbde913b3580f37eb7cd6824240d9c1d1"
+    },
+    {
+      "name": "pin:src/compensation/CompensationStage.cpp",
+      "pass": true,
+      "detail": "b9586665c2cb498225e56bf10695b175d47a72075580216166a4454265ec6a68"
+    },
+    {
+      "name": "pin:src/io/LtcpJob.h",
+      "pass": true,
+      "detail": "a805f8682dfa3ed294c6b8533fc14c1597a7d6a38dabb9a276cf714812faf829"
+    },
+    {
+      "name": "pin:src/io/LtcpFormat.h",
+      "pass": true,
+      "detail": "d35a1a9d7f5f8a2609c3effef014e690c269c078de53b74df592e8e73154e0d2"
+    },
+    {
+      "name": "pin:src/io/LtcpTypes.h",
+      "pass": true,
+      "detail": "95583f8f628e31e4c1657bf8383d2f7825c7f984c3e95035faf5cb18361c298d"
+    },
+    {
+      "name": "pin:src/io/LtcpReader.cpp",
+      "pass": true,
+      "detail": "29bd20e2a38b46774353a32ba32900f70d3f79926cc3b82b84c84030c66b52ac"
+    },
+    {
+      "name": "pin:src/io/LtcpWriter.cpp",
+      "pass": true,
+      "detail": "806bb03a095549d76674060611ac0533047e88c56c773d11f9f70e19b9e34d98"
+    },
+    {
+      "name": "pin:src/io/LtcpValidation.cpp",
+      "pass": true,
+      "detail": "d3512414cb65bac99ad1dada1355914f10b418ebc2a95c58de08c4555b19e1ba"
+    },
+    {
+      "name": "pin:src/io/LtcpPreflight.cpp",
+      "pass": true,
+      "detail": "21889e77fee8d4b2efa4f4a5166403de9bc6459583b6254617c6792d4eb364ab"
+    },
+    {
+      "name": "pin:src/io/ProjectFile.cpp",
+      "pass": true,
+      "detail": "1d17f0abcdb63c003aa59ce8ff33f5a8928cb26a05278bb258a688e1ffe00d6e"
+    },
+    {
+      "name": "pin:src/io/IAtomicFileStore.h",
+      "pass": true,
+      "detail": "b3edbe29248b7607c0017377dd74b558ce4787fe56b3da873d78ddba6e7e0134"
+    },
+    {
+      "name": "pin:src/io/QtAtomicFileStore.cpp",
+      "pass": true,
+      "detail": "4feff62d490f398a3933d7634dbff72e272af8393acf7d3de343caae429bed67"
+    },
+    {
+      "name": "pin:src/ui/dialogs/ResultExportDialog.cpp",
+      "pass": true,
+      "detail": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd"
+    },
+    {
+      "name": "pin:src/ui/MainWindow.cpp",
+      "pass": true,
+      "detail": "7078cfb8f57c28134aedd888bcc1f77bc5f6bd9b195b01ada0823414b65be859"
+    },
+    {
+      "name": "pin:src/ui/RibbonToolbar.cpp",
+      "pass": true,
+      "detail": "df0e67c8f21c1113ec2cd0179767dc65b8822a20ffb5af2082d84b7149c54449"
+    },
+    {
+      "name": "pin:src/ui/CMakeLists.txt",
+      "pass": true,
+      "detail": "5a78129a79e34a088e0af6bfce490cd58a155a8984f33362ba7cf40d84422380"
+    },
+    {
+      "name": "pin:src/pipeline/CMakeLists.txt",
+      "pass": true,
+      "detail": "edad26b4ebc9e6e486ce977820068302659e190dda6d26073d18e01e9e089ce6"
+    },
+    {
+      "name": "pin:src/toolpath/CMakeLists.txt",
+      "pass": true,
+      "detail": "38e82c74aa8d3d4357a910d3a360d9a314dfe292b9f5db629f1604b619e9f7d5"
+    },
+    {
+      "name": "pin:src/io/CMakeLists.txt",
+      "pass": true,
+      "detail": "8383c129c7fdedda23e1e45d3dfd432e33adfc140c5c569ac8f639ba84b19811"
+    },
+    {
+      "name": "pin:tests/CMakeLists.txt",
+      "pass": true,
+      "detail": "1c35ad198476b4d870d6694cd7145ef1d4d1f2c6a87538366ef8b1273774cc54"
+    },
+    {
+      "name": "pin:CMakePresets.json",
+      "pass": true,
+      "detail": "c7e90b605ded37a7048fd4565adc34ab1c5b35df4e01e33c73ba2c3d8896f552"
+    },
+    {
+      "name": "pin:docs/APPROVALS.md",
+      "pass": true,
+      "detail": "525f38f0b51e1cdeeed9591ae072b8dc5349e72e3df620273d9b3e8e1ee749a4"
+    },
+    {
+      "name": "pin:docs/DECISIONS.md",
+      "pass": true,
+      "detail": "a2c16480de724460773c1bfd66ddadfb3ab41987c90238f83df25760fd7c4629"
+    },
+    {
+      "name": "pin:docs/spec-qt-cam-workflow-integration.md",
+      "pass": true,
+      "detail": "837f3873b0ddcb384b0f57a088f542c2adb05ea3dc67c59c2ceedd0ed7dc80c4"
+    },
+    {
+      "name": "pin:docs/plans/qt-cam/25-r5-g0-persistence.md",
+      "pass": true,
+      "detail": "1d29e16eb3399f37b28186acbf059a3f6cd959e6326737d14e3008f35c3ff14f"
+    },
+    {
+      "name": "pin:docs/plans/qt-cam/26-g3-runtime-reconstruction.md",
+      "pass": true,
+      "detail": "ca4d23e1dce0d6f677e763bc7264753f332e2417f97a5fb5180aa7511149360d"
+    },
+    {
+      "name": "pin:docs/plans/qt-cam/02-explicit-stages.md",
+      "pass": true,
+      "detail": "174b68ffbf962b29ee8781f3ed6ae97ab434fa4924914e06ba7bdad88109fe80"
+    },
+    {
+      "name": "pin:docs/plans/qt-cam/03-ltcp-io.md",
+      "pass": true,
+      "detail": "6fbfb7589c1f2b9418006b54245073a5e5ceaec0b20d6c9f726c3323fc799cb9"
+    },
+    {
+      "name": "pin:docs/decisions/2026-11-13-qt-r5-g0-persistence.md",
+      "pass": true,
+      "detail": "ea44dbf450f96f25e86d40d61b375fdde9db3c212078fb2b41d847c812e419f8"
+    },
+    {
+      "name": "pin:docs/reviews/qt-g3-reconstruction/EVIDENCE.json",
+      "pass": true,
+      "detail": "05da7e4f4e49f64750445198ed3190561e8d0d6de0a178e2d7680f8c8cbf2e3b"
+    },
+    {
+      "name": "pin:docs/reviews/qt-r5-persistence/T06-RESULTS.md",
+      "pass": true,
+      "detail": "e52f3903ae8daf4893faf61d2fe8f5dcafca6fb25fcb9473891ccabe52d219c6"
+    },
+    {
+      "name": "pin:docs/ui-inspire/UI-FIDELITY.md",
+      "pass": true,
+      "detail": "2e864b496191d4fcb340e8470e5907c0aa2f72f8d9624673dd743004ed9d5b6f"
+    },
+    {
+      "name": "pin:docs/ui-inspire/WORKFLOW.md",
+      "pass": true,
+      "detail": "fa39abda73730ad146b5031d54ec4ceeb5f3ca7ea159eb5d545c0e6de0a07226"
+    },
+    {
+      "name": "pin:tools/QT_DESKTOP.md",
+      "pass": true,
+      "detail": "32313996fb0ea1a382b6dcaf543b4e185b117d0bbd6d20cc32e7cd9317829b6b"
+    },
+    {
+      "name": "pin:tools/TUBEKIT_DESKTOP.md",
+      "pass": true,
+      "detail": "713fbaab087e6ea5c423b54b02aeeac46d7c793825d0b1b5c148ae1e3ee84e56"
+    },
+    {
+      "name": "pin:docs/CODING_STANDARDS.md",
+      "pass": true,
+      "detail": "519a472eeeed29eaea99b7cc9da5488f6d8df412c6456c289ebd971cc2c5e9e0"
+    },
+    {
+      "name": "pin:tests/fixtures/ltcp/SHA256.json",
+      "pass": true,
+      "detail": "8ead0fafb1935736da639e8bc7eddc4660ef0a93e941c803b4e204add0b2967c"
+    },
+    {
+      "name": "pin:docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8"
+    },
+    {
+      "name": "pin:docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0"
+    },
+    {
+      "name": "pin:docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957"
+    },
+    {
+      "name": "pin:docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "pass": true,
+      "detail": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77"
+    },
+    {
+      "name": "pin:docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "pass": true,
+      "detail": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27"
+    },
+    {
+      "name": "pin:docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "pass": true,
+      "detail": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539"
+    },
+    {
+      "name": "pin:docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4"
+    },
+    {
+      "name": "pin:docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37"
+    },
+    {
+      "name": "pin:docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b"
+    },
+    {
+      "name": "pin:docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "pass": true,
+      "detail": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+    },
+    {
+      "name": "pin:docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "pass": true,
+      "detail": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb"
+    },
+    {
+      "name": "pin:out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "pass": true,
+      "detail": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320"
+    },
+    {
+      "name": "pin:out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "pass": true,
+      "detail": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be"
+    },
+    {
+      "name": "encoding:docs/plans/qt-cam/27-g4-job-production.md",
+      "pass": true,
+      "detail": "UTF-8 valid"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:G4 contract",
+      "pass": true,
+      "detail": "../../reviews/qt-g4-job/G4-DRAFT.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:preflight + hashes",
+      "pass": true,
+      "detail": "../../reviews/qt-g4-job/PREFLIGHT.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:G0 decision",
+      "pass": true,
+      "detail": "../../decisions/2026-11-13-qt-r5-g0-persistence.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:Plan25",
+      "pass": true,
+      "detail": "25-r5-g0-persistence.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:Plan26",
+      "pass": true,
+      "detail": "26-g3-runtime-reconstruction.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:ADR-002/003",
+      "pass": true,
+      "detail": "../../DECISIONS.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:spec",
+      "pass": true,
+      "detail": "../../spec-qt-cam-workflow-integration.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:registry",
+      "pass": true,
+      "detail": "../../APPROVALS.md"
+    },
+    {
+      "name": "link:docs/plans/qt-cam/27-g4-job-production.md:UI fidelity",
+      "pass": true,
+      "detail": "../../ui-inspire/UI-FIDELITY.md"
+    },
+    {
+      "name": "placeholder:docs/plans/qt-cam/27-g4-job-production.md",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "encoding:docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "pass": true,
+      "detail": "UTF-8 valid"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/G4-DRAFT.md:Plan27",
+      "pass": true,
+      "detail": "../../plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/G4-DRAFT.md:preflight",
+      "pass": true,
+      "detail": "PREFLIGHT.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/G4-DRAFT.md:G0 đã duyệt",
+      "pass": true,
+      "detail": "../../decisions/2026-11-13-qt-r5-g0-persistence.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/G4-DRAFT.md:ADR-002/003",
+      "pass": true,
+      "detail": "../../DECISIONS.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/G4-DRAFT.md:integration spec",
+      "pass": true,
+      "detail": "../../spec-qt-cam-workflow-integration.md"
+    },
+    {
+      "name": "placeholder:docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "encoding:docs/reviews/qt-g4-job/PREFLIGHT.md",
+      "pass": true,
+      "detail": "UTF-8 valid"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:Plan25",
+      "pass": true,
+      "detail": "../../plans/qt-cam/25-r5-g0-persistence.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:Plan26",
+      "pass": true,
+      "detail": "../../plans/qt-cam/26-g3-runtime-reconstruction.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:G0 decision",
+      "pass": true,
+      "detail": "../../decisions/2026-11-13-qt-r5-g0-persistence.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:R43 evidence",
+      "pass": true,
+      "detail": "../qt-g3-reconstruction/EVIDENCE.json"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:approval registry",
+      "pass": true,
+      "detail": "../../APPROVALS.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:capability status",
+      "pass": true,
+      "detail": "../../QT_CAPABILITY_STATUS.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:G4-INPUTS.json",
+      "pass": true,
+      "detail": "G4-INPUTS.json"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:G4-DRAFT",
+      "pass": true,
+      "detail": "G4-DRAFT.md"
+    },
+    {
+      "name": "link:docs/reviews/qt-g4-job/PREFLIGHT.md:Plan27",
+      "pass": true,
+      "detail": "../../plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "encoding:docs/ui-inspire/CURRENT.md",
+      "pass": true,
+      "detail": "UTF-8 valid"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:registry",
+      "pass": true,
+      "detail": "../APPROVALS.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:G0 decision",
+      "pass": true,
+      "detail": "../decisions/2026-11-13-qt-r5-g0-persistence.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:Plan27 — task/dependency/exit gates",
+      "pass": true,
+      "detail": "../plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:G4 contract để review",
+      "pass": true,
+      "detail": "../reviews/qt-g4-job/G4-DRAFT.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:Planning preflight",
+      "pass": true,
+      "detail": "../reviews/qt-g4-job/PREFLIGHT.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:exact input hashes",
+      "pass": true,
+      "detail": "../reviews/qt-g4-job/G4-INPUTS.json"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:document checks",
+      "pass": true,
+      "detail": "../reviews/qt-g4-job/PLAN-CHECKS.json"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:Qt capability status",
+      "pass": true,
+      "detail": "../QT_CAPABILITY_STATUS.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:status",
+      "pass": true,
+      "detail": "../PROJECT_STATUS.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:R43 supported matrix/review",
+      "pass": true,
+      "detail": "../reviews/qt-g3-reconstruction/REVIEW.md"
+    },
+    {
+      "name": "link:docs/ui-inspire/CURRENT.md:evidence",
+      "pass": true,
+      "detail": "../reviews/qt-g3-reconstruction/EVIDENCE.json"
+    },
+    {
+      "name": "encoding:docs/PROJECT_STATUS.md",
+      "pass": true,
+      "detail": "UTF-8 valid"
+    },
+    {
+      "name": "link:docs/PROJECT_STATUS.md:Plan27",
+      "pass": true,
+      "detail": "plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "link:docs/PROJECT_STATUS.md:G4 technical contract",
+      "pass": true,
+      "detail": "reviews/qt-g4-job/G4-DRAFT.md"
+    },
+    {
+      "name": "link:docs/PROJECT_STATUS.md:Preflight",
+      "pass": true,
+      "detail": "reviews/qt-g4-job/PREFLIGHT.md"
+    },
+    {
+      "name": "link:docs/PROJECT_STATUS.md:input hashes",
+      "pass": true,
+      "detail": "reviews/qt-g4-job/G4-INPUTS.json"
+    },
+    {
+      "name": "link:docs/PROJECT_STATUS.md:document verification",
+      "pass": true,
+      "detail": "reviews/qt-g4-job/PLAN-CHECKS.json"
+    },
+    {
+      "name": "encoding:docs/QT_CAPABILITY_STATUS.md",
+      "pass": true,
+      "detail": "UTF-8 valid"
+    },
+    {
+      "name": "link:docs/QT_CAPABILITY_STATUS.md:Plan27",
+      "pass": true,
+      "detail": "plans/qt-cam/27-g4-job-production.md"
+    },
+    {
+      "name": "link:docs/QT_CAPABILITY_STATUS.md:G4 contract",
+      "pass": true,
+      "detail": "reviews/qt-g4-job/G4-DRAFT.md"
+    },
+    {
+      "name": "link:docs/QT_CAPABILITY_STATUS.md:planning audit",
+      "pass": true,
+      "detail": "reviews/qt-g4-job/PREFLIGHT.md"
+    },
+    {
+      "name": "twelve-tasks",
+      "pass": true,
+      "detail": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "name": "five-milestones",
+      "pass": true,
+      "detail": "M1-M5"
+    },
+    {
+      "name": "no-extra-generate-step",
+      "pass": true,
+      "detail": "approved workflow preserved"
+    },
+    {
+      "name": "no-editable-part-job",
+      "pass": true,
+      "detail": "read-only source provenance"
+    },
+    {
+      "name": "io-extension-wrapper",
+      "pass": true,
+      "detail": "IO extensions separated"
+    },
+    {
+      "name": "proposal-gate",
+      "pass": true,
+      "detail": "approval not inferred"
+    }
+  ],
+  "counts": {
+    "checks": 138,
+    "links": 42,
+    "pinnedInputs": 82,
+    "tasks": 12,
+    "failures": 0
+  },
+  "scope": [
+    "docs/plans/qt-cam/27-g4-job-production.md",
+    "docs/reviews/qt-g4-job/G4-DRAFT.md",
+    "docs/reviews/qt-g4-job/PREFLIGHT.md",
+    "docs/ui-inspire/CURRENT.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/QT_CAPABILITY_STATUS.md"
+  ],
+  "scopedDocumentPins": [
+    {
+      "path": "docs/plans/qt-cam/27-g4-job-production.md",
+      "sha256": "6d1db7d3a3b9e9abb898fb62553906a172cc193ad955672abecb8e27b351b4d0"
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911"
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/PREFLIGHT.md",
+      "sha256": "4c7a791822a6d78311da9fe49d1b1df3e764ae3a0357acdb020fe6cc87dbb23c"
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "271cfe16c0cd8347451ced46416def41328823b5657b57269f25f1dc31f85e44"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "a5ca0323a4918bd5dc6a967986e08f81db9ae2b0b861dcb018d8fb3deef44313"
+    },
+    {
+      "path": "docs/QT_CAPABILITY_STATUS.md",
+      "sha256": "06c3186a398fb0989ace2ea15cc24a006749291ff8df1b8c50181c89d0e2bafa"
+    }
+  ],
+  "baselineIntegrity": {
+    "status": "PASS",
+    "screens": 11,
+    "artifactEntries": 1540,
+    "exitCode": 0,
+    "observedCommand": "C:/Program Files/nodejs/node.exe docs/skills/inspire/scripts/inspire.mjs verify --project ."
+  },
+  "checkerCorrection": "Initial two shell-transport-sensitive text assertions replaced with equivalent ASCII assertions; all source/link checks are rerun.",
+  "notRun": [
+    "G4 implementation",
+    "product build",
+    "product tests",
+    "desktop launch/input/capture",
+    "new native/manual parity survey"
+  ]
+}

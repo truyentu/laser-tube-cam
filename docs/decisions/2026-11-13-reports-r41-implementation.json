@@ -1,0 +1,24 @@
+{
+  "screen_id": "QT-REPORTS-009",
+  "baseline_id": "TK-REPORTS-009-RP-R01-P1",
+  "implementation_id": "QT-REPORTS-009-R41",
+  "actor": "user",
+  "date": "2026-11-13",
+  "quote": "ok, đồng ý implement, duyệt",
+  "status": "APPROVED_BOUNDED_IMPLEMENTATION",
+  "binary": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r41.exe",
+  "binary_sha256": "E1AB2436013776140B2BD6C751B37C383DEC64F7E52C661CC7A48F43F6D654BF",
+  "scope": "Approve the implemented R41 Reports V1 UI/workflow for the frozen RP-R01-P1 scope: detached All-results snapshot, Simple/Detailed read-only sections, section/stock/part tables, shared-stock/repeats/weighted accounting, Empty/Stale/No-current/Busy guards, File bindings and scoped deferred notices.",
+  "evidence": {
+    "review": "reviews/qt-reports-v1/REVIEW.md",
+    "plan": "plans/qt-cam/24-reports-v1-qt.md",
+    "normalized_manifest": "debug_output/reports-v1-20261113/R41-comparisons-a03.json",
+    "tests": {
+      "ctest": "309/309",
+      "helper": "29/29",
+      "reports_model": "10/10",
+      "baseline_integrity": "11/11"
+    }
+  },
+  "limits": "This approval does not establish native Computer Use parity (UNVERIFIED), the typed A/B/shared-Nest desktop fixture, pricing, editable templates, Excel/PDF/printing producers, disk/LTCP/G0, geometric engine acceptance, hardware acceptance or full-workspace parity."
+}

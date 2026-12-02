@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794681742.668613,
+  "window": {
+    "hwnd": 134390,
+    "pid": 19852,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      6,
+      0,
+      1370,
+      726
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/view-inspire-20261115/06-display-menu.png",
+  "image_size": [
+    1364,
+    726
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "b644a8390fb5a5317c828ce4f029171ccc2885faeab9f82ff51e6a902f464adc",
+  "variance": [
+    11971.801151668049,
+    11989.00000810484,
+    12204.817184236452
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 11799694,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        53,
+        109,
+        289,
+        449
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 36507290,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        53,
+        109,
+        294,
+        454
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null,
+  "filename_focused": false
+}

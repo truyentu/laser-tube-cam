@@ -1,0 +1,93 @@
+{
+  "backups_verified": 41,
+  "unchanged": 24,
+  "changed": [
+    {
+      "path": "src/ui/LayerPanelWidget.cpp",
+      "before_sha256": "1a62c0a7b099f49ad21ccf6dccfc636a0e591e78bce166de6546caddc7d3a9f9",
+      "after_sha256": "6fc21cd4f353593a135815a6f355b3b484d9fdbca6c006da6af3fa44a242923b"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "before_sha256": "e3787cfcf217daae407701af06667af021071ae002c6275fd70d17c25e811934",
+      "after_sha256": "a9ca210e981a72be5980674d8e6a59d101a8bdd328fd6807ffefdfce4d34d32e"
+    },
+    {
+      "path": "src/ui/LogWidget.cpp",
+      "before_sha256": "d541e4cbd9e3a4dddf8e088a86ce471614e06945e8ea861e1d3e3c0dd41c2d99",
+      "after_sha256": "f266e7f811e385c789fffd8f1c4d245398d5f1f2f0f5154145542e9e4bb1661c"
+    },
+    {
+      "path": "src/ui/main.cpp",
+      "before_sha256": "eda3b84d3c3726c2e63f16a01844f166d869a7321a0a52bc51dd23477fc7b668",
+      "after_sha256": "5a7e626c6b24400f22561f4b7f8f4fb6f87cdb53396fbaac1a340eda87802de5"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "before_sha256": "e73349dc1ecf3e6924af04a665a6e5fe5ec43007b65e68162e96129238965501",
+      "after_sha256": "d3d2081c01bfd0e1e5f0c7d3bc6fe455878f0c1b4deb79832cdc552791f3b045"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.cpp",
+      "before_sha256": "42de647e6ba539c3ed527f0a6f14558568450f3f3b40724c2ee11fd20df7266a",
+      "after_sha256": "1e7de6572f43648dcd8a31ed564fede4137844d61db8960579de18fcc7662687"
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "before_sha256": "361c12042e2b38ecfd35d91bae15c0ee287ed3d160a4401df77abe2dce53fa64",
+      "after_sha256": "80c26c743e6bb15bd20386562bc523e95780700a349dcabf1b35769be090f99a"
+    },
+    {
+      "path": "src/ui/RibbonToolbar.cpp",
+      "before_sha256": "1f0ea1bf91e1ef23df718cdd9bbfae70a3cca3f6504a796a4d2ce286820327ab",
+      "after_sha256": "650ba38486b417013e53b7f01bc6e649e62c2f7b6aff7c56cf45c2c6a6eeaaf8"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "before_sha256": "a8fbe3eb346af543b6736ab879d818ce3c15a27ebf4fd315c42ab59491009cb3",
+      "after_sha256": "fd0601d9eb21bef9c21fbcf876ffaca81119880299353db8c45addbdde6a3399"
+    },
+    {
+      "path": "src/ui/LayerPanelWidget.h",
+      "before_sha256": "1a60f21329243eecc7451aa9330dd296139dc4fbc784a6ff504f2b28701f07e4",
+      "after_sha256": "68b15edb65cc93bcc7b08a9ad4ea78724ffd25e9027c7203f9c169cb5332f5fd"
+    },
+    {
+      "path": "src/ui/MainWindow.h",
+      "before_sha256": "c89b3e3d4c86fcf6360295533344201c7128eb8550ff2ee49e3fbfbdb9a1611a",
+      "after_sha256": "320c00a92cc8b8f51070bd39dcd50a13d645339c0c604678df6dbfcfb99f9402"
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.h",
+      "before_sha256": "d8517f1c4d5bf33354fa442f09f51ed190e917284e6057c2159bbcd8885a5530",
+      "after_sha256": "9b482f13ca26b623a434cec41cd39a1fefdd86219f08a321db52bce72e8a11d2"
+    },
+    {
+      "path": "src/ui/PartsListWidget.h",
+      "before_sha256": "7c39cc9ec51580176292c81733d953fc754dfcd78f2f147baee4636d467cecad",
+      "after_sha256": "5c6e3cd94ff313413dca288f8484999a0ed070f7b9cbc5cfada0606d1db2d459"
+    },
+    {
+      "path": "src/ui/RibbonToolbar.h",
+      "before_sha256": "9160614a437d7dbbba723da26a16f52713963cbbbf66f8a720f6d1592bc1329d",
+      "after_sha256": "aeaaf6ded07dfe4be4de8c32b5d7c048e9f56a0bc25ac166ffe37509b46f8626"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "before_sha256": "9111e8658b67ddca2318bbc6e009defb19f15cf5166c9420fbf659f01db77a16",
+      "after_sha256": "07386fbe0b7d137f992e21f30044a2e1f19e830d0c8ce0ccb396b83ab57261b9"
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "before_sha256": "6dac287da578cb0f908f22ca112129c36213b2d2e1bfcd416ab7b8771c395862",
+      "after_sha256": "ceaa390fce28baf2b6a60f09b3ef4018143eb3a262b8e73c019cafc65f9dd279"
+    },
+    {
+      "path": "src/ui/resources.qrc",
+      "before_sha256": "d75f1cc53b313167a22cc4aa67ec3590c0db18e316ed208b16fd5008595d4da2",
+      "after_sha256": "5dfbdb09ef8218135e2a102a675b349ea20b94852c8aa978c9aead175ec2325f"
+    }
+  ],
+  "new_icon_resources": "src/ui/resources/approved-icons/PROVENANCE.json",
+  "core_source_changed": false
+}

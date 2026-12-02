@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-13T03:03:09.281142+07:00",
+  "executable": {
+    "source_id": "SRC-R30",
+    "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+    "sha256": "420588a8bbd5a3332edd69f656928d179a93f2610b90ebeb6466cbf81d1a32b6"
+  },
+  "outcome": "PASS_SCOPED_DESKTOP_SMOKE",
+  "captures": [
+    {
+      "image": "debug_output/r30-desktop-20261113/01-main.png",
+      "sha256": "73d819cf0fd0dd2cc9f50c0e8c57233d0b3fea4cede55fefa8989eb69c8d1366",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512573.802687
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/03-add.png",
+      "sha256": "07677846f16ef73aa2bdffa215e0b74dc7323c8efb3e70273b61c508caf8e3e0",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 7212184,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Add part",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        250,
+        159
+      ],
+      "captured_at": 1794512602.17112
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/04-chooser.png",
+      "sha256": "f3c75404acf58cbf8dab47f864f2cd31037769926770a4914bbdd54861b959b7",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 7277720,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Standard part",
+        "rect": [
+          373,
+          186,
+          993,
+          564
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        620,
+        378
+      ],
+      "captured_at": 1794512618.950239
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/05-diameter.png",
+      "sha256": "2a893fe1a1298773fa41638b8e8c4e5cc7984604fc0dbcb131932c70f45c15d8",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 7277720,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Circle diameter",
+        "rect": [
+          373,
+          250,
+          993,
+          500
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        620,
+        250
+      ],
+      "captured_at": 1794512635.1592977
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/06-parameters.png",
+      "sha256": "ee08638de3c0f90bb576598d1aee657fb3319fff8b0a4f6fa92c879604bc79f5",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 7277720,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Tube and end surfaces",
+        "rect": [
+          373,
+          170,
+          993,
+          580
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        620,
+        410
+      ],
+      "captured_at": 1794512644.734768
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/07-created.png",
+      "sha256": "5d3838702640dc15b331c9a79b1c180336cf5690139e22d0ca7861a2066ceaad",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512654.7120178
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/08-manual-stock.png",
+      "sha256": "792e6183a663ade7a069c37281f71143affaaae4ce285e444b632098c3f9cb92",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 27593112,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        820,
+        516
+      ],
+      "captured_at": 1794512672.7438598
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/09-manual-cancel.png",
+      "sha256": "a4883bfd300b692f9ecf45c16699189ff5c3f0496800bd4b08ef030348b6ae15",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512685.0273106
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/10-manual-reopen.png",
+      "sha256": "792e6183a663ade7a069c37281f71143affaaae4ce285e444b632098c3f9cb92",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 14748208,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Create manual stock",
+        "rect": [
+          273,
+          117,
+          1093,
+          633
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        820,
+        516
+      ],
+      "captured_at": 1794512696.4795735
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/11-stock-empty.png",
+      "sha256": "985a0f73fb919c7dcd13218f80456a1fec8e09c754484a83f7fa08910b91fe4c",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512708.7255123
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/12-placed.png",
+      "sha256": "d9a9ec353ca3d5d0c9d7283d20fe466f172fb8360b60b171265644c00c3f1bce",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512720.9972382
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/13-excess-rejected.png",
+      "sha256": "84e96b4552b171264f63e47405a9c292026db82ffe38a8b85a9401dea318c6fa",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512734.55011
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/14-placement-menu.png",
+      "sha256": "00cf1a959cddcaaf2641577cda2e19bf58ca73ee9bf7e1c5b4a83171e42e24b8",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 9767012,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Placement 1",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        250,
+        159
+      ],
+      "captured_at": 1794512744.671441
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/15-menu-close.png",
+      "sha256": "3cdc8f08042ae28889f6fc195476364b0f9d700c412fc64166519430a645d921",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512758.4538734
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/16-menu-reopen.png",
+      "sha256": "00cf1a959cddcaaf2641577cda2e19bf58ca73ee9bf7e1c5b4a83171e42e24b8",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 17368450,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "Placement 1",
+        "rect": [
+          558,
+          296,
+          808,
+          455
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        250,
+        159
+      ],
+      "captured_at": 1794512768.4100807
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/17-removed.png",
+      "sha256": "479cfd2c3ac221fd53fb3412351e65c5361f753e97b00bf8ceaf2c8a1bbed7b4",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512778.450243
+    },
+    {
+      "image": "debug_output/r30-desktop-20261113/18-reinserted.png",
+      "sha256": "85d0a467de533bc3bde84ef4644f98bb162a5e0cdeff1932e06f3f32788b0fb4",
+      "viewed": true,
+      "method": "Pillow.ImageGrab.screen",
+      "window": {
+        "hwnd": 1116778,
+        "pid": 8060,
+        "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r30.exe",
+        "title": "laser_asking *",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "image_size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794512790.793767
+    }
+  ],
+  "references": [
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/manual-stock.png",
+      "sha256": "e24d38512261892d2e851731185a19926f60715964291932bddef1f8342cc183",
+      "viewed": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/manual-empty.png",
+      "sha256": "11eb74cb33e4458b1fa4fbc5926b16b01b4dc2a45f5b509c6f7466dcae2f6cfc",
+      "viewed": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/screens/manual-placed.png",
+      "sha256": "5c6bfa9e086b26f28852eb34039ee09fb5525fd4ca1fbc1047ce2902c871c204",
+      "viewed": true
+    }
+  ],
+  "prior_normalized_review": "docs/reviews/qt-part-bridge-r30/EVIDENCE.json",
+  "desktop_size": "Native frame1382x744; client/DPI not measured; normalized evidence remains separate",
+  "internal_revision": "Not measured by desktop; previous regression tests only",
+  "full_workspace": "CONTEXT_MISMATCH",
+  "font_icon": "ACCEPTED_COSMETIC",
+  "process": {
+    "pid": 8060,
+    "created_by_agent": true,
+    "launch_timeout_reobserved_success": true,
+    "duplicate_launch": false,
+    "closed_by": "native Alt+F4 exact fresh main",
+    "exit_verified": "Later fallback list empty and Get-Process exact PID absent; repeated final list empty"
+  },
+  "native_screenshot": "NOT_RETESTED / not claimed fixed",
+  "scope": [
+    "Manual stock Cancel/Confirm",
+    "Place/excess demand",
+    "Pn Close no-op",
+    "Remove/reinsert",
+    "Current tail/span/order"
+  ],
+  "not_repeated": [
+    "multiple-placement move",
+    "nonzero tail/invalid input",
+    "stale/busy",
+    "locked edit"
+  ],
+  "known_gaps": [
+    "shared source stock",
+    "locked manual edit mismatch",
+    "real result3D"
+  ]
+}
+

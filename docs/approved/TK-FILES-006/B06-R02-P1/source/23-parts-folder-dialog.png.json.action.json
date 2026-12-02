@@ -1,0 +1,48 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "click",
+  "source": "debug_output/tubekit-b06-live-r02/23-parts-folder-dialog.png.json",
+  "source_sha256": "c1cbcf1bc4d7ab28c7ed1bf67887479debdc213cc0398b3fd40eee9ffa9de4b7",
+  "caller_attests_image_viewed": true,
+  "point": [
+    362,
+    47
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794293557.1878994,
+    "window": {
+      "hwnd": 5900098,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Select folder",
+      "rect": [
+        0,
+        0,
+        683,
+        480
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b06-live-r02/24-parts-output-folder.png",
+    "image_size": [
+      683,
+      480
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "4f9dd67fae71d3f10f40454f709478ae68e5b62281e4abb5464b79b00c82db79",
+    "variance": [
+      2460.9776814339507,
+      1881.8233574888775,
+      1550.8200559390004
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": null,
+    "filename_focused": false
+  }
+}

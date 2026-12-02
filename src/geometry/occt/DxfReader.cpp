@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <utility>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -75,6 +76,8 @@ DxfImportResult DxfReader::import(const std::filesystem::path& path) {
         if (code == "0" && value == "EOF") break;
 
         if (inEntities && code == "0") {
+            const auto entityStart = pos;
+            const auto previousCount = result.entities.size();
             if (value == "LINE") {
                 pos += 2;
                 parseLine(lines, pos, result.entities);
@@ -89,8 +92,19 @@ DxfImportResult DxfReader::import(const std::filesystem::path& path) {
                 parseLWPolyline(lines, pos, result.entities);
             } else {
                 pos += 2;
-                // Skip unknown entity
-                while (pos + 1 < lines.size() && lines[pos] != "0") pos += 2;
+                // Keep an explicit marker so import cannot silently lose geometry.
+                DxfEntity entity; entity.type = DxfEntityType::Unsupported;
+                while (pos + 1 < lines.size() && lines[pos] != "0") {
+                    if (lines[pos] == "8") entity.layer = lines[pos + 1];
+                    pos += 2;
+                }
+                result.entities.push_back(std::move(entity));
+            }
+            if (result.entities.size() > previousCount) {
+                auto &entity = result.entities.back();
+                entity.sourceKey = "dxf:record:" + std::to_string(entityStart / 2);
+                for (auto group = entityStart + 2; group + 1 < pos; group += 2)
+                    if (lines[group] == "5") entity.sourceKey = "dxf:" + lines[group + 1];
             }
         } else {
             pos += 2;
@@ -176,6 +190,10 @@ void DxfReader::parseArc(const std::vector<std::string>& lines, size_t& pos,
     if (eaRad <= saRad) eaRad += 2.0 * M_PI;
     double sweep = eaRad - saRad;
     int numPts = std::max(8, static_cast<int>(sweep / (M_PI / 18.0)));
+    if (arcSagittaMm_ > 0.0 && r > arcSagittaMm_) {
+        const double dTheta = 2.0 * std::acos(std::clamp(1.0 - arcSagittaMm_ / r, -1.0, 1.0));
+        numPts = std::clamp(static_cast<int>(std::ceil(sweep / std::max(1e-4, dTheta))), 8, 16384);
+    }
 
     entity.points.reserve(numPts + 1);
     for (int i = 0; i <= numPts; i++) {
@@ -212,6 +230,10 @@ void DxfReader::parseCircle(const std::vector<std::string>& lines, size_t& pos,
 
     // Discretize circle
     int numPts = 36;
+    if (arcSagittaMm_ > 0.0 && r > arcSagittaMm_) {
+        const double dTheta = 2.0 * std::acos(std::clamp(1.0 - arcSagittaMm_ / r, -1.0, 1.0));
+        numPts = std::clamp(static_cast<int>(std::ceil(2.0 * M_PI / std::max(1e-4, dTheta))), 36, 16384);
+    }
     entity.points.reserve(numPts);
     for (int i = 0; i < numPts; i++) {
         double angle = 2.0 * M_PI * i / numPts;
@@ -225,19 +247,31 @@ void DxfReader::parseLWPolyline(const std::vector<std::string>& lines, size_t& p
                                 std::vector<DxfEntity>& entities) {
     DxfEntity entity;
     entity.type = DxfEntityType::LWPolyline;
-    double cx = 0, cy = 0;
+    double cx = 0, cy = 0, curBulge = 0.0;
     bool hasX = false;
+    bool closed = false;
 
     while (pos + 1 < lines.size() && lines[pos] != "0") {
         int code = std::stoi(lines[pos]);
         const std::string& val = lines[pos + 1];
         switch (code) {
             case 8: entity.layer = val; break;
+            case 70: closed = (std::stoi(val) & 1) != 0; break;
+            // Any nonzero encoded bulge requires a curve producer, never a line.
+            case 42: {
+                const double b = std::stod(val);
+                entity.hasBulge |= (std::abs(b) > 1e-12);
+                curBulge = b;
+                break;
+            }
             case 10:
                 if (hasX) {
-                    entity.points.push_back({cx, cy});
+                    entity.rawVertices.push_back({cx, cy});
+                    entity.vertexBulges.push_back(curBulge);
                 }
                 cx = std::stod(val);
+                cy = 0.0;
+                curBulge = 0.0;
                 hasX = true;
                 break;
             case 20:
@@ -247,7 +281,49 @@ void DxfReader::parseLWPolyline(const std::vector<std::string>& lines, size_t& p
         pos += 2;
     }
     if (hasX) {
-        entity.points.push_back({cx, cy});
+        entity.rawVertices.push_back({cx, cy});
+        entity.vertexBulges.push_back(curBulge);
+    }
+    entity.isClosedPolyline = closed;
+
+    if (!entity.hasBulge || arcSagittaMm_ <= 0.0 || entity.rawVertices.size() < 2) {
+        entity.points = entity.rawVertices;
+        if (closed && !entity.points.empty()) entity.points.push_back(entity.points.front());
+    } else {
+        const std::size_t n = entity.rawVertices.size();
+        const std::size_t segCount = closed ? n : (n - 1);
+        entity.points.push_back(entity.rawVertices.front());
+        for (std::size_t i = 0; i < segCount; ++i) {
+            const Vec2 p0 = entity.rawVertices[i];
+            const Vec2 p1 = entity.rawVertices[(i + 1) % n];
+            const double b = (i < entity.vertexBulges.size()) ? entity.vertexBulges[i] : 0.0;
+            const double dx = p1.x - p0.x;
+            const double dy = p1.y - p0.y;
+            const double chord = std::hypot(dx, dy);
+            if (chord <= 1e-9) continue;
+            if (std::abs(b) <= 1e-12) {
+                entity.points.push_back(p1);
+            } else {
+                const double theta = 4.0 * std::atan(b);
+                const double r = chord * (1.0 + b * b) / (4.0 * std::abs(b));
+                const double cotHalf = (1.0 - b * b) / (2.0 * b);
+                const double nx = -dy / chord;
+                const double ny = dx / chord;
+                const Vec2 center{0.5 * (p0.x + p1.x) + cotHalf * 0.5 * chord * nx,
+                                  0.5 * (p0.y + p1.y) + cotHalf * 0.5 * chord * ny};
+                const double dTheta = (r > arcSagittaMm_)
+                    ? 2.0 * std::acos(std::clamp(1.0 - arcSagittaMm_ / r, -1.0, 1.0))
+                    : (M_PI / 18.0);
+                const int steps = std::clamp(static_cast<int>(std::ceil(std::abs(theta) / std::max(1e-4, dTheta))), 4, 4096);
+                const Vec2 v0 = p0 - center;
+                for (int s = 1; s < steps; ++s) {
+                    const double ang = theta * (static_cast<double>(s) / static_cast<double>(steps));
+                    entity.points.push_back({center.x + v0.x * std::cos(ang) - v0.y * std::sin(ang),
+                                             center.y + v0.x * std::sin(ang) + v0.y * std::cos(ang)});
+                }
+                entity.points.push_back(p1);
+            }
+        }
     }
 
     entities.push_back(entity);

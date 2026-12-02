@@ -1,0 +1,277 @@
+{
+  "created_at": "2026-11-12T22:57:55.922090+07:00",
+  "baseline": "TK-NEST-004-B04-R02-P1",
+  "baseline_manifest_sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+  "executable": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r28.exe",
+  "executable_sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+  "ctest": {
+    "passed": 230,
+    "total": 230,
+    "log": "debug_output/qt-part-bridge-r10/ctest-r28-verified2.log"
+  },
+  "captures": [
+    {
+      "state": "nest-dialog",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\nest.png",
+      "reference_sha256": "3be6a3a5d47861ed89ad6349421a170c137f9c006bc3db4a8606af98a97fc895",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-nest-dialog\\client.png",
+      "actual_sha256": "254029317a2c5009e1e959a182dfe443ee18ed8dd3b7ca577b9ff84fb1da37ad",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:48:49.415951+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "nest-dialog",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 18200,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:04.557639+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "nest-selected",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\nest-selected.png",
+      "reference_sha256": "e77703af257a3294e01386ccf62ef26a0e88ed8726aad2bace7baf117a6cc9e3",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-nest-selected\\client.png",
+      "actual_sha256": "78058b7f592150189b217fca2da18a53b6ce3957c0e9a568a204334977e8e227",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:04.920135+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "nest-selected",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 16172,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:17.146806+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "nest-invalid",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\nest-invalid.png",
+      "reference_sha256": "55d126a6e95685d7a70bf7fa843aa19c732732ee75b1563476649577445e633c",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-nest-invalid\\client.png",
+      "actual_sha256": "f26ed0e6faeefabed986064cf5be3d0bd4a803cf8492d1ac6e7eaa5fbca74d7b",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:17.440859+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "nest-invalid",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 22304,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:23.319865+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "nest-insufficient",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\nest-insufficient.png",
+      "reference_sha256": "a07a6f60a68bec25631fbb7ac3db3af86f89eb3d1fc53650398563bb1b187e10",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-nest-insufficient\\client.png",
+      "actual_sha256": "c2d29f89bc2607985479c7c067a45911fc486af434059cf8f1a6827e6d614e60",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:23.607638+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "nest-insufficient",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 4608,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:29.201394+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "manual-stock",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\manual-stock.png",
+      "reference_sha256": "e24d38512261892d2e851731185a19926f60715964291932bddef1f8342cc183",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-manual-stock\\client.png",
+      "actual_sha256": "18500ebe40bd9960b8169a560a71e2881e4f1893c467df916fbae87ab58bc79c",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:29.455938+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "manual-stock",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 18936,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:35.117734+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "manual-place",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\manual-placed.png",
+      "reference_sha256": "5c6bfa9e086b26f28852eb34039ee09fb5525fd4ca1fbc1047ce2902c871c204",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-manual-place\\client.png",
+      "actual_sha256": "70a804eefc8533aa9d4182404bd4215de158415270b124649866a038f8357921",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:35.626219+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "manual-place",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 16220,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:42.211000+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "placement-menu",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\placement-menu.png",
+      "reference_sha256": "4a98d61f53d2efa12cb270708549bd3bb86591e6ba208e2417a15b693385d95d",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-placement-menu\\client.png",
+      "actual_sha256": "989d1feb6605982c916a0badad9a3341675fc51a55c7d8bad288b78e0b8044e5",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:42.501586+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "placement-menu",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 2172,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:49.144779+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "placement-moved",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\placement-menu.png",
+      "reference_sha256": "4a98d61f53d2efa12cb270708549bd3bb86591e6ba208e2417a15b693385d95d",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-placement-moved\\client.png",
+      "actual_sha256": "ee7e9210418beb6a3135c13b09825455f50e13092d164bf52449b0555671a27e",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:49.444799+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "placement-moved",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 6284,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:49:55.408379+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    },
+    {
+      "state": "placement-removed",
+      "reference": "docs\\approved\\TK-NEST-004\\B04-R02-P1\\screens\\manual-empty.png",
+      "reference_sha256": "11eb74cb33e4458b1fa4fbc5926b16b01b4dc2a45f5b509c6f7466dcae2f6cfc",
+      "actual": "debug_output\\qt-workspace-r02\\r28-final-placement-removed\\client.png",
+      "actual_sha256": "bac6f3f50cc2e1388c6cc93bb159b7f7e0c037b31682c8795f29ea82ed132c7b",
+      "viewed": true,
+      "run": {
+        "started_at": "2026-11-12T15:49:55.699328+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r28.exe",
+        "sha256": "4ff39294ac5e6f5c30d4d08a9182d9d7858429cecc053ea401f7a7a071e6f489",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "placement-removed",
+        "scene": "schematic",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 16456,
+        "exit_code": 0,
+        "completed_at": "2026-11-12T15:50:01.097851+00:00"
+      },
+      "visual_status": "FAIL / superseded by R29 correction"
+    }
+  ],
+  "native_desktop": "UNVERIFIED",
+  "full_workspace": "CONTEXT_MISMATCH"
+}

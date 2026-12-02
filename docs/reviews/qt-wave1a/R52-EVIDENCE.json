@@ -1,0 +1,1186 @@
+{
+  "schema_version": 1,
+  "wave": "WAVE-1A",
+  "review": "R52",
+  "updated_at": "2026-11-24T06:34:38.486515+00:00",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe",
+    "sha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+    "bytes": 8679936
+  },
+  "configuration": "Debug C++20; Qt 6; OCCT; BUILD_MACHINE_MODE=OFF",
+  "test_environment": {
+    "PYTHONUTF8": "1",
+    "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+    "CL": "/MP2"
+  },
+  "tests": [
+    {
+      "name": "windows-cam CTest entries",
+      "passed": 760,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1a-m6-cam-ctest.log",
+        "sha256": "C31610C678FAD1F84EBE0975694CC68984CFF132272A91E8F7F09D925A42716B",
+        "bytes": 320512
+      }
+    },
+    {
+      "name": "windows-core CTest entries",
+      "passed": 435,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1a-m6-core-ctest-green.log",
+        "sha256": "C7F79F0823FB6593EC85B5F4E0EB9DB715E24C30D2A000D3455AE19AE17837DE",
+        "bytes": 170172
+      }
+    },
+    {
+      "name": "Python tools unittest",
+      "passed": 110,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1a-m6-python-utf8.log",
+        "sha256": "766223C0902C823530487047C4F01049A007141EBEA5A9D8FF20EEEE30AA7A5A",
+        "bytes": 37606
+      }
+    },
+    {
+      "name": "Selected approved baselines",
+      "passed": 15,
+      "failed": 0,
+      "log": {
+        "path": "debug_output/wave1a-m6-baselines.log",
+        "sha256": "B2AA2B6C1125D1B3A22DEB6E155E0234F47880D70CF7AE70D12D12B1D15CC725",
+        "bytes": 3590
+      }
+    }
+  ],
+  "test_count_note": "CTest includes individual tests plus aggregate executables; counts are CTest entries, not unique test cases.",
+  "build_logs": [
+    {
+      "path": "debug_output/wave1a-m6-cam-configure.log",
+      "sha256": "3CE43327F741A4437C102ABD865523C1BFEB7F6C369FEBAF835D4A9F7863C246",
+      "bytes": 938
+    },
+    {
+      "path": "debug_output/wave1a-m6-cam-build.log",
+      "sha256": "0EE206A2D6B6B652D21BE76ABB080F4B14407714EB2D6720DD81625E87F3B42E",
+      "bytes": 17858
+    },
+    {
+      "path": "debug_output/wave1a-m6-core-build.log",
+      "sha256": "74096835B42A6F1B33EFB02BDAAC49D5F2669E5F5CD54E9F408CF420ED789F6D",
+      "bytes": 19338
+    },
+    {
+      "path": "debug_output/wave1a-m6-diagnostic-build-02.log",
+      "sha256": "28341688FC4FF1592CB7943FBE278140B41F1D6E4C851CF3708DA2DF10B28E43",
+      "bytes": 5282
+    }
+  ],
+  "states": [
+    {
+      "id": "square-ends",
+      "directory": "debug_output/wave1a-r52/20261124T054841527327Z-wave1a-square-ends",
+      "pid": 6856,
+      "diagnostic": {
+        "state": "wave1a-square-ends",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate"
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054841527327Z-wave1a-square-ends/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [
+        {
+          "name": "standardPartDialog",
+          "rect": {
+            "height": 348,
+            "width": 510,
+            "x": 428,
+            "y": 210
+          }
+        }
+      ],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T054841527327Z-wave1a-square-ends/process.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "bytes": 0
+      },
+      "disk_artifacts": [],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054841527327Z-wave1a-square-ends/client.png",
+          "sha256": "1BA089F97037CE9BEB016C29410CC44E7C5CE6BE9AA2C9232D982D6CC75F9F40",
+          "bytes": 56371,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    },
+    {
+      "id": "square-created",
+      "directory": "debug_output/wave1a-r52/20261124T054852776382Z-wave1a-square-created",
+      "pid": 14812,
+      "diagnostic": {
+        "state": "wave1a-square-created",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate",
+        "viewer": {
+          "available": true,
+          "context": "1/1/0/part-1/",
+          "measuring": false,
+          "overlayCount": 0,
+          "sectionEdgeCount": 0,
+          "sourceBodyVolumeMm3": 122053.09649150976,
+          "travelLinkCount": 0
+        }
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054852776382Z-wave1a-square-created/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T054852776382Z-wave1a-square-created/process.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "bytes": 0
+      },
+      "disk_artifacts": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054852776382Z-wave1a-square-created/created-part.ltcp",
+          "sha256": "83AC79671385E422F149EB21B72191FF259E5D5FC950EECB1AABB172412F1A0E",
+          "bytes": 4244
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054852776382Z-wave1a-square-created/client.png",
+          "sha256": "FCE380B7032812A4F3F2B494B1171FB301D1DD59C4F054FD4DB46C726777A22C",
+          "bytes": 73310,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    },
+    {
+      "id": "ellipse-created",
+      "directory": "debug_output/wave1a-r52/20261124T054904825577Z-wave1a-ellipse-created",
+      "pid": 13476,
+      "diagnostic": {
+        "state": "wave1a-ellipse-created",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate",
+        "viewer": {
+          "available": true,
+          "context": "1/1/0/part-1/",
+          "measuring": false,
+          "overlayCount": 0,
+          "sectionEdgeCount": 0,
+          "sourceBodyVolumeMm3": 36240.50242940001,
+          "travelLinkCount": 0
+        }
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054904825577Z-wave1a-ellipse-created/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T054904825577Z-wave1a-ellipse-created/process.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "bytes": 0
+      },
+      "disk_artifacts": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054904825577Z-wave1a-ellipse-created/created-part.ltcp",
+          "sha256": "69294275D547CAD1D2533D342C4BF39094BC1A1BC18CE62447CCF11D2F126882",
+          "bytes": 4245
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054904825577Z-wave1a-ellipse-created/client.png",
+          "sha256": "3B4EC2575957BDB12DE39CA05FCAEC29A03D9D5B8A6517AF65769379345AA66F",
+          "bytes": 96365,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    },
+    {
+      "id": "stadium-error",
+      "directory": "debug_output/wave1a-r52/20261124T054920511908Z-wave1a-stadium-error",
+      "pid": 9344,
+      "diagnostic": {
+        "state": "wave1a-stadium-error",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate"
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054920511908Z-wave1a-stadium-error/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [
+        {
+          "name": "standardPartDialog",
+          "rect": {
+            "height": 348,
+            "width": 510,
+            "x": 428,
+            "y": 210
+          }
+        }
+      ],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T054920511908Z-wave1a-stadium-error/process.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "bytes": 0
+      },
+      "disk_artifacts": [],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054920511908Z-wave1a-stadium-error/client.png",
+          "sha256": "6BB1AD8000BA6A9CE1B48C82F0B56FC87A9BC6A3F5C74DFDFB1802B98B87D8B4",
+          "bytes": 52644,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    },
+    {
+      "id": "stadium-created",
+      "directory": "debug_output/wave1a-r52/20261124T054929666207Z-wave1a-stadium-created",
+      "pid": 11276,
+      "diagnostic": {
+        "state": "wave1a-stadium-created",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate",
+        "viewer": {
+          "available": true,
+          "context": "1/1/0/part-1/",
+          "measuring": false,
+          "overlayCount": 0,
+          "sectionEdgeCount": 0,
+          "sourceBodyVolumeMm3": 79752.20833453952,
+          "travelLinkCount": 0
+        }
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054929666207Z-wave1a-stadium-created/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T054929666207Z-wave1a-stadium-created/process.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "bytes": 0
+      },
+      "disk_artifacts": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054929666207Z-wave1a-stadium-created/created-part.ltcp",
+          "sha256": "539FCBE92868FFD8B267C35499A601153288CAB12AFAA9427E7FD8FC28FEC272",
+          "bytes": 4246
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054929666207Z-wave1a-stadium-created/client.png",
+          "sha256": "4991F9C7DB71E11EE270B4C4C5DF2CA6C3E10F2385C77250FC53A3C2BAA5A637",
+          "bytes": 87871,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    },
+    {
+      "id": "import-manual",
+      "directory": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual",
+      "pid": 14592,
+      "diagnostic": {
+        "manualAxisIndex": 0,
+        "state": "wave1a-import-manual",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate"
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [
+        {
+          "name": "importDialog",
+          "rect": {
+            "height": 708,
+            "width": 1034,
+            "x": 166,
+            "y": 30
+          }
+        }
+      ],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/process.log",
+        "sha256": "AFA12187818DEC1A9A978B426AE060579002DA0DDC73709A51169000B8C56E06",
+        "bytes": 712
+      },
+      "disk_artifacts": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-imported.ltcp",
+          "sha256": "EC08221643068C0EFC8FBC4C4349A5CC19BF1E68C9742CCD47FFDAA9EB5B4D83",
+          "bytes": 105552
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/rounded-rect-hole.step",
+          "sha256": "60A3A1A8F28FC0A3589D9875AF8F2364C8539C75B5C6A8D3F1D5DAF9AF72C2C9",
+          "bytes": 75777
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/client.png",
+          "sha256": "AB6DFBB8AD79274F875C0FD0C7FC0F9C05ABC7D3AE04717FD19FF91A74C2702C",
+          "bytes": 65400,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-before.png",
+          "sha256": "5B70BBE35E3841BC082AA1EA8A5328A58A6BC2FE32BE83EB5B43DEA243891682",
+          "bytes": 43808,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499679.85298,
+            "window": {
+              "hwnd": 4130228,
+              "pid": 14592,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Import parts",
+              "rect": [
+                166,
+                30,
+                1200,
+                738
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-before.png",
+            "image_size": [
+              1034,
+              708
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 59,
+            "sha256": "5b70bbe35e3841bc082aa1ea8a5328a58a6bc2fe32be83eb5b43dea243891682",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              926.5488729280481,
+              730.9895849357655,
+              494.88145507122834
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-next.png",
+          "sha256": "1D5581112C900FE9F2E5A2B930F5B00A03C0D8279F0BAC704FF587E8B1C6FDA5",
+          "bytes": 23285,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499693.8078828,
+            "window": {
+              "hwnd": 4130228,
+              "pid": 14592,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Import parts",
+              "rect": [
+                166,
+                30,
+                1200,
+                738
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-next.png",
+            "image_size": [
+              1034,
+              708
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 49,
+            "sha256": "1d5581112c900fe9f2e5a2b930f5b00a03c0d8279f0bac704ff587e8b1c6fda5",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              421.86119441995254,
+              457.28303839938417,
+              390.7705270634253
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-previous.png",
+          "sha256": "5B70BBE35E3841BC082AA1EA8A5328A58A6BC2FE32BE83EB5B43DEA243891682",
+          "bytes": 43808,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499705.951718,
+            "window": {
+              "hwnd": 4130228,
+              "pid": 14592,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Import parts",
+              "rect": [
+                166,
+                30,
+                1200,
+                738
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-previous.png",
+            "image_size": [
+              1034,
+              708
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 63,
+            "sha256": "5b70bbe35e3841bc082aa1ea8a5328a58a6bc2fe32be83eb5b43dea243891682",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              926.5488729280481,
+              730.9895849357655,
+              494.88145507122834
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-imported-settled.png",
+          "sha256": "1CA0CD465F1530DE9A4D354EB886597589B140217E4A2F522BD4DDEBCC74802D",
+          "bytes": 81196,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499732.300935,
+            "window": {
+              "hwnd": 16254886,
+              "pid": 14592,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "laser_asking",
+              "rect": [
+                0,
+                0,
+                1366,
+                768
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T055358589216Z-wave1a-import-manual/desktop-imported-settled.png",
+            "image_size": [
+              1366,
+              768
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 68,
+            "sha256": "1ca0cd465f1530de9a4d354eb886597589b140217e4a2f522bd4ddebcc74802d",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              12421.408907067818,
+              12393.366199545966,
+              12497.091811589027
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    },
+    {
+      "id": "chain",
+      "directory": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain",
+      "pid": 9588,
+      "diagnostic": {
+        "evaluatedPoints": 5398,
+        "normalXMax": 0,
+        "parts": 4,
+        "projectPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/wave1a-editable.ltcp",
+        "projectSemanticsEqual": true,
+        "results": 4,
+        "state": "wave1a-chain",
+        "success": true,
+        "transport": "app-owned real Qt controls and production adapters; desktop capture separate"
+      },
+      "capture": {
+        "desktopOcclusionTested": false,
+        "devicePixelRatio": 1,
+        "height": 768,
+        "method": "QWidget::grab + actual OCCT ToPixMap + Qt child overlays",
+        "nativeFrameIncluded": false,
+        "occtFramebuffer": true,
+        "screenshot": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/client.png",
+        "status": "CAPTURED_VISUAL_CHECK_REQUIRED",
+        "width": 1366
+      },
+      "dialogs": [
+        {
+          "name": "resultExportDialog",
+          "rect": {
+            "height": 488,
+            "width": 820,
+            "x": 373,
+            "y": 184
+          }
+        }
+      ],
+      "process_log": {
+        "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/process.log",
+        "sha256": "721C3B617D2CA35DD84537E945B9D73FBA6639AFBAC2A8711481E0ED2BB14602",
+        "bytes": 576
+      },
+      "disk_artifacts": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/rounded-rect-hole.step",
+          "sha256": "D4DC50641360433567155E8F2F92321EF75D03447FA70BAE0D384B139416C1FF",
+          "bytes": 75777
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/wave1a-editable.ltcp",
+          "sha256": "4CE69BF8244E8303C5B5B07E66116AA15FB45B084F7C732AE2602FE893F9DECF",
+          "bytes": 119258
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/wave1a-job.ltcp",
+          "sha256": "E77CD27861342347B9BE4DF02C0CD24F5FB6F3A46A42B54045F28D399C6CA2E2",
+          "bytes": 2321961
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/client.png",
+          "sha256": "AB9CDF00EEF5BFFF0055A47AE9A78DB3189D75B1E0963CC48876CE9BA06611C9",
+          "bytes": 95892,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex"
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-export.png",
+          "sha256": "59BB414B63E55C4FBFD241B96780B6D0B73ADD22296B46D4F8892012009A1FAA",
+          "bytes": 26758,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499434.0167975,
+            "window": {
+              "hwnd": 3016356,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Export processing package",
+              "rect": [
+                373,
+                184,
+                1193,
+                672
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-export.png",
+            "image_size": [
+              820,
+              488
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 62,
+            "sha256": "59bb414b63e55c4fbfd241b96780b6d0b73add22296b46d4f8892012009a1faa",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              1107.1977804911512,
+              874.6315528924824,
+              681.4757713368015
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-result.png",
+          "sha256": "60A066D30C0CA353533078ABF2D11CF75520FDDBB7FB0EC44D58575D767CB753",
+          "bytes": 92528,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499474.2978826,
+            "window": {
+              "hwnd": 4064668,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "laser_asking",
+              "rect": [
+                0,
+                0,
+                1366,
+                768
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-result.png",
+            "image_size": [
+              1366,
+              768
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 44,
+            "sha256": "60a066d30c0ca353533078abf2d11cf75520fddbb7fb0ec44d58575d767cb753",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              12370.188562762743,
+              12290.207043898617,
+              12318.134081878303
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-files-dialog.png",
+          "sha256": "517AC464BED43E7D79EACDB3B4B842D9537AA586DED6FA7ED3C3AD691A6194DD",
+          "bytes": 6988,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499529.1459005,
+            "window": {
+              "hwnd": 1770938,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Files",
+              "rect": [
+                558,
+                148,
+                808,
+                619
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-files-dialog.png",
+            "image_size": [
+              250,
+              471
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 59,
+            "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              849.0914713055961,
+              948.3010709922855,
+              825.1254277652165
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-export-form.png",
+          "sha256": "F06DD9CF8D6FDCBDF6E89AD48D5696EE8EA9F2BFA01BA59AE10CB63CE4E354BE",
+          "bytes": 11540,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499543.4362233,
+            "window": {
+              "hwnd": 9308374,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Export processing package",
+              "rect": [
+                373,
+                184,
+                993,
+                584
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-export-form.png",
+            "image_size": [
+              620,
+              400
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 49,
+            "sha256": "f06dd9cf8d6fdcbdf6e89ad48d5696ee8ea9f2bfa01ba59ae10cb63ce4e354be",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              727.5539903869475,
+              653.6151331607526,
+              488.2260763381912
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-native-preview.png",
+          "sha256": "2830A0E2571418CA2D852CD12AA5E4BDC91D601E5D6313C84918C59CEFCB0BD7",
+          "bytes": 18690,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499556.0398643,
+            "window": {
+              "hwnd": 9308374,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Export processing package",
+              "rect": [
+                273,
+                140,
+                1093,
+                628
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-native-preview.png",
+            "image_size": [
+              820,
+              488
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 48,
+            "sha256": "2830a0e2571418ca2d852cd12aa5e4bdc91d601e5d6313c84918c59cefcb0bd7",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              792.1091517975025,
+              674.0694827492739,
+              445.3026427663073
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-save-as.png",
+          "sha256": "A7FAFB9E323E05681265669092F8352FE55275D13731B3956C7BD7DE6A8F803A",
+          "bytes": 37351,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499573.4152396,
+            "window": {
+              "hwnd": 7211304,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Choose export destination",
+              "rect": [
+                273,
+                140,
+                956,
+                620
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-save-as.png",
+            "image_size": [
+              683,
+              480
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 57,
+            "sha256": "a7fafb9e323e05681265669092f8352fe55275d13731b3956c7bd7de6a8f803a",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              1521.373233682368,
+              1270.4415349688747,
+              1172.950717307231
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-save-cancel.png",
+          "sha256": "2830A0E2571418CA2D852CD12AA5E4BDC91D601E5D6313C84918C59CEFCB0BD7",
+          "bytes": 18690,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499599.1884253,
+            "window": {
+              "hwnd": 9308374,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "Export processing package",
+              "rect": [
+                273,
+                140,
+                1093,
+                628
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-save-cancel.png",
+            "image_size": [
+              820,
+              488
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 62,
+            "sha256": "2830a0e2571418ca2d852cd12aa5e4bdc91d601e5d6313c84918c59cefcb0bd7",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              792.1091517975025,
+              674.0694827492739,
+              445.3026427663073
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        },
+        {
+          "path": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-after-preview.png",
+          "sha256": "D5D073DC6CDE0FA717356F221ABF785D43877C2B3CE5D4712F0FAB54DDF74E78",
+          "bytes": 92799,
+          "visual_inspection": "OPENED_AND_REVIEWED_BY_CODEX",
+          "reviewer": "Codex",
+          "desktop_receipt": {
+            "schema_version": 1,
+            "captured_at": 1795499616.5259602,
+            "window": {
+              "hwnd": 4064668,
+              "pid": 9588,
+              "exe": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r52.exe",
+              "title": "laser_asking",
+              "rect": [
+                0,
+                0,
+                1366,
+                768
+              ],
+              "visible": true,
+              "iconic": false
+            },
+            "image": "debug_output/wave1a-r52/20261124T054828502878Z-wave1a-chain/desktop-after-preview.png",
+            "image_size": [
+              1366,
+              768
+            ],
+            "method": "Pillow.ImageGrab.screen",
+            "capture_elapsed_ms": 51,
+            "sha256": "d5d073dc6cde0fa717356f221abf785d43877c2b3ce5d4712f0fab54ddf74e78",
+            "executable_sha256": "2b6b64a4f61cf371a8d36540400d35d89c28bc8e14851825c112ca82a5485ed5",
+            "variance": [
+              12375.421950006366,
+              12299.486333250134,
+              12331.486200494961
+            ],
+            "model_visual_inspection": "NOT_RECORDED",
+            "purpose": "User-authorized exact Qt review-build desktop QA; not design approval",
+            "occlusion_check": "Five sampled hit tests before/after; not per-pixel proof",
+            "input_surfaces": []
+          }
+        }
+      ],
+      "process_final": "EXITED; exact process/window inventory confirms no r52 remains"
+    }
+  ],
+  "selected_baselines": [
+    {
+      "manifest": {
+        "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+        "sha256": "EEDF910F5999B68DD2A569A44901AFCB516DD1E108E9AB0E9E32D4088688A4B0",
+        "bytes": 18768
+      },
+      "reference": {
+        "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/screens-v2/square-ends.png",
+        "sha256": "15B076D36C4F58C84A96BD3272F73B9289BAC1B1ED156A6C42E8823898D321CA",
+        "bytes": 66567
+      },
+      "reference_opened": true
+    },
+    {
+      "manifest": {
+        "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+        "sha256": "7E073EDDFC7CD83F17711E42A5849872E17032C333F1A20DA4EECFD46BC6BFF8",
+        "bytes": 17274
+      },
+      "reference": {
+        "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/screens-v2/import-preview.png",
+        "sha256": "E5D6F24B3F003ED93984B6DF6FA2559A126D76CB69CB966B045C497EC9F7D465",
+        "bytes": 62256
+      },
+      "reference_opened": true
+    },
+    {
+      "manifest": {
+        "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+        "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4",
+        "bytes": 31723
+      },
+      "reference": {
+        "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/part-context.png",
+        "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950",
+        "bytes": 76466
+      },
+      "reference_opened": true
+    },
+    {
+      "manifest": {
+        "path": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/BASELINE.json",
+        "sha256": "784F0A238A877A1544FF3802EE0A1A5B604C4F0E9E412BBBA5BFDBE4567D0DED",
+        "bytes": 20019
+      },
+      "reference": {
+        "path": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/success.png",
+        "sha256": "737E3A7C34C6C208976F645137BE2FB7E95E98B5C7A4259239FD334576094800",
+        "bytes": 97057
+      },
+      "reference_opened": true
+    }
+  ],
+  "pinned_binaries": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe",
+      "sha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "bytes": 8371200,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe",
+      "sha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "bytes": 8505344,
+      "matches_pinned_hash": true
+    }
+  ],
+  "behavior_qa": "PASS within Plan 32 supported closed-profile fixtures",
+  "baseline_integrity": "PASS 15/15 selected packages; no approved artifact changed",
+  "visual_fidelity": {
+    "scoped_controls_layout": "PASS after actual images opened",
+    "full_reference_state": "CONTEXT_MISMATCH: real geometry/fixture/library/results differ from schematic reference",
+    "cosmetic": "ACCEPTED_COSMETIC: font/raster and equivalent icons per user 2026-11-12",
+    "deltas": [
+      "Manual radio enabled and < > axis cycle added within original import options area",
+      "Real miter/closed-profile OCCT bodies replace schematic sample geometry",
+      "Stadium invalid equality message and locked R=H/2 are enforced"
+    ]
+  },
+  "engine_acceptance": "PASS bounded numerical/OCCT/G3/G4 tests; native OEM numerical parity and machine/hardware acceptance remain outside this wave",
+  "desktop_transport": {
+    "native": "UNVERIFIED: FrameArrived/window capture timeouts after bounded retry and one runtime reset",
+    "fallback": "Existing exact r52 Win32/Pillow helper; hash/identity/freshness/foreground/five-point hit guards; not per-pixel occlusion proof",
+    "input": "Guarded Manual next/previous/Open; Files/Export/preview/Save As Cancel/Done. App-owned production driver writes G3/G4, distinct from desktop clicks.",
+    "recovery": "Initial foreground refusal recovered by native activate_window. Open after-capture raced pending import; fresh inventory/settled capture verified success without replay.",
+    "render_note": "Both Manual desktop instances logged wglMakeCurrent invalid handle around modal lifecycle. Final imported desktop and OCCT views captured successfully; this non-fatal renderer log remains recorded, not interpreted as native capture success."
+  },
+  "processes": {
+    "prelaunch": {
+      "ProcessId": 13132,
+      "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "CreationDate": "/Date(1795465047570)/"
+    },
+    "final": [
+      {
+        "ProcessId": 13132,
+        "Name": "TubeKit.exe",
+        "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "CreationDate": "/Date(1795465047570)/"
+      }
+    ],
+    "agent_r52_remaining": 0,
+    "agent_ui_test_remaining": 0,
+    "user_TubeKit_pid": 13132,
+    "user_app_untouched": true,
+    "close_method": "Auto-exit app-owned capture for five states; Escape/Done and Alt+F4 for saved desktop instances; no forced kill"
+  },
+  "remaining": [
+    "Wave 1B open L/U/H and isProfileSteel remain gated",
+    "Arbitrary CAD/STEP features, advanced Nest collision/common-line, picked tools and Part Correction producers retain existing boundaries",
+    "No 5-axis head tilt; all evaluated normals transverse; no machine connection/hardware validation"
+  ],
+  "superseded_candidates": [
+    "D68B4583A81C048A63E20E428B343824F3CB5EBDFEF0FC8729BA656C46E9A96E; preserved early captures and queued-read diagnostic failure"
+  ],
+  "source_review": {
+    "path": "debug_output/wave1a-r52-source-review.json",
+    "sha256": "36F783CAC55A2ED6645CD90D53916D353DC94A749F1850AD4152EA7ACB5A1657",
+    "bytes": 19261
+  },
+  "root_cause_evidence": {
+    "path": "debug_output/wave1a-debug-W1A-M6.md",
+    "sha256": "BA6316B8E4FDB9A7EE98F80CE54811B202005928D6190A009B2A45F82455CDED",
+    "bytes": 2217
+  },
+  "gate_verify": {
+    "status": "VERIFIED_PASS",
+    "log": "debug_output/wave1a-m6-verify.log",
+    "sha256": "BAC1243E86A0E1B5064E88C2A23751F2B2424333999F859D2DD39123B09CD369",
+    "steps": [
+      {
+        "step": "build:ALL_BUILD",
+        "rc": 0
+      },
+      {
+        "step": "build:windows-core",
+        "rc": 0
+      },
+      {
+        "step": "test:full_windows_cam_ctest",
+        "rc": 0
+      },
+      {
+        "step": "test:full_windows_core_ctest",
+        "rc": 0
+      },
+      {
+        "step": "test:python_tools_tests",
+        "rc": 0
+      },
+      {
+        "step": "baseline_verify",
+        "rc": 0
+      }
+    ]
+  },
+  "gate": {
+    "status": "ALL_MILESTONES_COMPLETE",
+    "wave_complete": true,
+    "verify": {
+      "path": "debug_output/wave1a-m6-verify.log",
+      "sha256": "BAC1243E86A0E1B5064E88C2A23751F2B2424333999F859D2DD39123B09CD369"
+    },
+    "complete": {
+      "path": "debug_output/wave1a-m6-complete.log",
+      "sha256": "E6C658CA34A79C583D60BA1EF2A26A6EE3D068E35BAD9CE01D700DC633F30302"
+    },
+    "milestones": [
+      {
+        "id": "W1A-M1",
+        "status": "DONE",
+        "completed_at": "2026-11-24T03:42:10+00:00"
+      },
+      {
+        "id": "W1A-M2",
+        "status": "DONE",
+        "completed_at": "2026-11-24T03:57:17+00:00"
+      },
+      {
+        "id": "W1A-M3",
+        "status": "DONE",
+        "completed_at": "2026-11-24T04:14:25+00:00"
+      },
+      {
+        "id": "W1A-M4",
+        "status": "DONE",
+        "completed_at": "2026-11-24T04:40:13+00:00"
+      },
+      {
+        "id": "W1A-M5",
+        "status": "DONE",
+        "completed_at": "2026-11-24T05:27:23+00:00"
+      },
+      {
+        "id": "W1A-M6",
+        "status": "DONE",
+        "completed_at": "2026-11-24T06:34:13+00:00"
+      }
+    ]
+  }
+}

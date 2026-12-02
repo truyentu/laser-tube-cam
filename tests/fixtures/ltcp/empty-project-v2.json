@@ -1,0 +1,21 @@
+{
+  "formatVersion": "2.0",
+  "kind": "cam-project",
+  "units": {"length":"mm","angle":"deg","feedrate":"mm/min","power":"W","pierceTime":"ms","estimatedTime":"s"},
+  "generator": {"name":"laser_asking-cam","version":"0.1.0","engineSignature":"declared-by-build"},
+  "project": {"id":"project-1","name":"Tube job","notes":"","createdDate":"","modifiedDate":"","nextStableId":1,"layerRevision":0},
+  "parts": [],
+  "layers": [
+    {"id":"layer-01","name":"Default Cut","intent":"cut","color":"#00FF00","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-02","name":"Layer 2","intent":"cut","color":"#FFFF00","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-03","name":"Layer 3","intent":"cut","color":"#0000FF","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-04","name":"Layer 4","intent":"cut","color":"#8383FF","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-05","name":"Layer 5","intent":"cut","color":"#00FFFF","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-06","name":"Layer 6","intent":"cut","color":"#FF00FF","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-07","name":"Layer 7","intent":"cut","color":"#FF0000","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}},
+    {"id":"layer-08","name":"Mark / Engrave","intent":"engrave","color":"#FF7F38","suggested":{"feedMmMin":null,"powerW":null,"pierceMs":null}}
+  ],
+  "results": [],
+  "assets": [],
+  "resumeContext": null
+}

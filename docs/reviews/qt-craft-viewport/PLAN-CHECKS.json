@@ -1,0 +1,417 @@
+{
+  "generatedAt": "2026-11-14T20:45:51.301492+07:00",
+  "status": "PASS",
+  "scope": "docs-only planning and source audit; not product QA",
+  "errors": [],
+  "localLinks": {
+    "scope": "new Plan28 docs and latest checkpoint sections only",
+    "checked": 31,
+    "items": [
+      {
+        "from": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+        "target": "../../reviews/qt-craft-viewport/DESIGN.md",
+        "exists": true
+      },
+      {
+        "from": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+        "target": "../../reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "exists": true
+      },
+      {
+        "from": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+        "target": "../../reviews/qt-craft-viewport/PLAN-CHECKS.json",
+        "exists": true
+      },
+      {
+        "from": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+        "target": "../../APPROVALS.md",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/DESIGN.md",
+        "target": "../../plans/qt-cam/28-craft-layer-viewport.md",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/DESIGN.md",
+        "target": "SOURCE-COVERAGE.md",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "target": "DESIGN.md",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "target": "../../plans/qt-cam/28-craft-layer-viewport.md",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "target": "PLAN-CHECKS.json",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "target": "../../APPROVALS.md",
+        "exists": true
+      },
+      {
+        "from": "docs/reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "target": "../../raytools/TubeKit.pdf",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../plans/qt-cam/28-craft-layer-viewport.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../reviews/qt-craft-viewport/DESIGN.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../reviews/qt-craft-viewport/PLAN-CHECKS.json",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../QT_CAPABILITY_STATUS.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../PROJECT_STATUS.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../APPROVALS.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../reviews/qt-g4-job/REVIEW.html",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../reviews/qt-g4-job/REVIEW.md",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../reviews/qt-g4-job/EVIDENCE.json",
+        "exists": true
+      },
+      {
+        "from": "docs/ui-inspire/CURRENT.md",
+        "target": "../plans/qt-cam/27-g4-job-production.md",
+        "exists": true
+      },
+      {
+        "from": "docs/PROJECT_STATUS.md",
+        "target": "plans/qt-cam/28-craft-layer-viewport.md",
+        "exists": true
+      },
+      {
+        "from": "docs/PROJECT_STATUS.md",
+        "target": "reviews/qt-craft-viewport/DESIGN.md",
+        "exists": true
+      },
+      {
+        "from": "docs/PROJECT_STATUS.md",
+        "target": "reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "exists": true
+      },
+      {
+        "from": "docs/PROJECT_STATUS.md",
+        "target": "reviews/qt-craft-viewport/PLAN-CHECKS.json",
+        "exists": true
+      },
+      {
+        "from": "docs/PROJECT_STATUS.md",
+        "target": "reviews/qt-g4-job/REVIEW.html",
+        "exists": true
+      },
+      {
+        "from": "docs/QT_CAPABILITY_STATUS.md",
+        "target": "plans/qt-cam/28-craft-layer-viewport.md",
+        "exists": true
+      },
+      {
+        "from": "docs/QT_CAPABILITY_STATUS.md",
+        "target": "reviews/qt-craft-viewport/DESIGN.md",
+        "exists": true
+      },
+      {
+        "from": "docs/QT_CAPABILITY_STATUS.md",
+        "target": "reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+        "exists": true
+      },
+      {
+        "from": "docs/QT_CAPABILITY_STATUS.md",
+        "target": "reviews/qt-craft-viewport/PLAN-CHECKS.json",
+        "exists": true
+      }
+    ]
+  },
+  "documents": [
+    {
+      "path": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+      "sha256": "776870135CDBA4D2CE755BF0ED814FD1A4CE2C933FDD443CD0CD2DA8EDAC5C9B",
+      "bytes": 21563
+    },
+    {
+      "path": "docs/reviews/qt-craft-viewport/DESIGN.md",
+      "sha256": "53BF1FE713AAE9D4A7CA62F225DC61EF539B6A0D246B2A398655C6B87144E53F",
+      "bytes": 10808
+    },
+    {
+      "path": "docs/reviews/qt-craft-viewport/SOURCE-COVERAGE.md",
+      "sha256": "0BE5F3FBE7D8393A6023345D6F825FB2CCAEFE3586541A70A12F43A9EB97C005",
+      "bytes": 6025
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "D8FE1A3C334BD67F466480DB71E24F1B1286B108047439BEE5080CE5AE06479C",
+      "bytes": 4638
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "654AB5271F3C55E92CC7E44B03B323A2C45088870654D58E8FA24F29D7BADDFF",
+      "bytes": 218389
+    },
+    {
+      "path": "docs/QT_CAPABILITY_STATUS.md",
+      "sha256": "7F44FBCE243972012B640DB27319A76A53B018541D1C654AEE03CA22925E8C8C",
+      "bytes": 35001
+    }
+  ],
+  "selectedBaselinePins": [
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119F184563C663FBFC566EFC971889743625FAF026849BD8B3ADB305C0F0957",
+      "bytes": 29507,
+      "matchesSelectedPin": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4",
+      "bytes": 31723,
+      "matchesSelectedPin": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266DB5FA5D11F031C61AE48F4723055C0325EC06C31E42077C1BF1220C0F010",
+      "bytes": 20415,
+      "matchesSelectedPin": true
+    }
+  ],
+  "selectedAllPackagesIntegrity": {
+    "status": "PASS",
+    "count": 12,
+    "command": "node docs/skills/inspire/scripts/inspire.mjs verify --project .",
+    "observation": "Actual command in this planning turn exited0; not a historical G4 test"
+  },
+  "manual": {
+    "path": "docs/raytools/TubeKit.pdf",
+    "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8",
+    "bytes": 4484394
+  },
+  "imagesOpened": [
+    {
+      "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-034.png",
+      "sha256": "667D96ACC87DA8501176DB4D8424FE8111FC3A260353FBCA31CB009A8ADD145C",
+      "bytes": 288459,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-035.png",
+      "sha256": "6988D4EB26353D3CDD46C54DC6D980A1ECF3D9A023E0C34F71A60239E9631F2D",
+      "bytes": 188485,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-038.png",
+      "sha256": "83E538AFE8B6264F2B895609C48FDE2ED8FF597D64AF7A346CFD97D830411202",
+      "bytes": 283178,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-040.png",
+      "sha256": "4FC1325FED3067A2317236739D2C9E137ED1B1880159202CE48078A22FF49E05",
+      "bytes": 306134,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-041.png",
+      "sha256": "70E4D9630294D4ECE5A0F58354D625B4147A3E5618D28F355B00497AAB344110",
+      "bytes": 293874,
+      "dimensions": [
+        993,
+        1404
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/start-applied.png",
+      "sha256": "325E3ECEE798E39208F114EB9C500FBB836B93F9E1988AA0192F57F954D5168D",
+      "bytes": 75302,
+      "dimensions": [
+        1366,
+        768
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/lead-applied.png",
+      "sha256": "75DA9E1C842D83B7B11F49BF7F0F8FD9515C7748014B8BBB5F50730C450F24F4",
+      "bytes": 76281,
+      "dimensions": [
+        1366,
+        768
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/comp-applied.png",
+      "sha256": "F3A943EBC1FD8694CFD0024A6AA9ADB065828CD403A9153E0B0961A0D9713D6A",
+      "bytes": 84920,
+      "dimensions": [
+        1366,
+        768
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/screens-v3/micro-applied.png",
+      "sha256": "199D60C2D1F38D1518F31FD57BCF59A604253C9C45ADCF42E58AFE10A2DCA900",
+      "bytes": 76056,
+      "dimensions": [
+        1366,
+        768
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/screens/part-context.png",
+      "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950",
+      "bytes": 76466,
+      "dimensions": [
+        1366,
+        768
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997",
+      "bytes": 78145,
+      "dimensions": [
+        1366,
+        768
+      ],
+      "openedByImageToolThisTurn": true
+    },
+    {
+      "path": "docs/ui-reference/tubekit/B03-source/19-lead-applied.png",
+      "sha256": "790BBDA5125270B23C1697E8FDF8E615D311D1F4E7CACD87E9B1A94F9690AF1E",
+      "bytes": 84547,
+      "dimensions": [
+        1382,
+        744
+      ],
+      "openedByImageToolThisTurn": true
+    }
+  ],
+  "currentProduct": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r44.exe",
+    "sha256": "6E1ED6D98838CB7290AC5FB34F19553BF8E3728EF3F4E667FC571CDA0DAF9869",
+    "bytes": 7276032
+  },
+  "r44SourceSnapshot": {
+    "checked": 346,
+    "unchanged": true,
+    "drift": []
+  },
+  "declaringHeadersChecked": {
+    "CamPart": "src/core/cam_part.h",
+    "CamLayer": "src/core/cam_project.h",
+    "CamInputStamp": "src/core/cam_result.h",
+    "SurfaceValue": "src/core/cam_surface.h",
+    "CamPathSegment": "src/core/cam_source_paths.h",
+    "CamPathCache": "src/core/cam_path_cache.h"
+  },
+  "helperDoctor": {
+    "node": "26.13.0",
+    "pymupdf": "1.28.2",
+    "pillow": "13.0.0",
+    "chromeAvailable": true,
+    "imageToolObserved": true
+  },
+  "sourceAppInputThisTurn": false,
+  "qtLaunchThisTurn": false,
+  "productBuildTestsRunThisTurn": false,
+  "implementationStatus": "NOT_STARTED",
+  "newVisualApproval": "NOT_PRESENTED",
+  "remaining": [
+    "T01 fresh scoped source observations",
+    "T02 exact review package and CV contracts",
+    "T03-T06 implementation/final QA after gates"
+  ],
+  "selfReview": [
+    "source-only scope explicit",
+    "raw reuse demand/Craft normalization specified",
+    "sample count includes endpoints once",
+    "combined raw/crafted budget",
+    "same-context gate",
+    "no synthetic Result",
+    "no geometry/recipe conflation",
+    "picked tools OPEN",
+    "inline execution only"
+  ],
+  "limits": [
+    "No fresh native transport or desktop window/dirty/fixture observation",
+    "No new product capability claim",
+    "Git unavailable; file hashes used instead of Git status",
+    "No agents/worktree/commit/delete/install/security/skill change"
+  ],
+  "supersededAuditAttempt": {
+    "status": "FAIL",
+    "linkCount": 504,
+    "reportedErrors": [
+      "Broken link: docs\\PROJECT_STATUS.md -> approved-view/TK-LAYERS-008.html?variant=SL-editor",
+      "Broken link: docs\\PROJECT_STATUS.md -> reviews/settings-layers-v1-r02-approval/",
+      "Broken link: docs\\PROJECT_STATUS.md -> drafts/tubekit/settings-layers-v1/review/SL-R02-P1/REVIEW.html?variant=SL-editor",
+      "Broken link: docs\\PROJECT_STATUS.md -> drafts/tubekit/settings-layers-v1/review/SL-R01-P1/REVIEW.html?variant=SL-editor",
+      "Broken link: docs\\PROJECT_STATUS.md -> drafts/tubekit/settings-layers-v1/review/SL-R01-P1/prototype.html?state=editor",
+      "Broken link: docs\\PROJECT_STATUS.md -> drafts/tubekit/settings-layers-v1/R01/FINAL-PACKAGE-VERIFICATION-r02.json"
+    ],
+    "diagnosis": "PowerShell stdin encoding affected the literal Unicode section delimiter; historical links were scanned beyond the new checkpoint. Use an escaped Unicode boundary and normalize query/directory links. No product/source failure."
+  }
+}

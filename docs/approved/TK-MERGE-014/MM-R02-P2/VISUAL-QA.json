@@ -1,0 +1,222 @@
+{
+  "selected_baseline": "VW-R01-P1",
+  "viewport": [
+    1366,
+    768
+  ],
+  "DPR": 1,
+  "images": [
+    {
+      "state": "workspace",
+      "path": "qa-a03/workspace.png",
+      "sha256": "44F6E17C65892659C75F1BB57214C9527A275F17C85D097D2BCC931925B7809A",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "merge-menu",
+      "path": "qa-a03/merge-menu.png",
+      "sha256": "6B627EF958F39E54F951F3C2A6EA27E034537ADC9F56C87AAC204E3B2814FA85",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "mode-empty",
+      "path": "qa-a03/mode-empty.png",
+      "sha256": "6B57BA5E899B2B7E57BC1050728168C49DBBD6AD31F4012CF2D77EDEF0595FCF",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "first-selected",
+      "path": "qa-a03/first-selected.png",
+      "sha256": "F51E95F6248D7FAE1A8E851A6060E0C9348C5C03388F30B86E2A6108A1A2A3DE",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "range-selected",
+      "path": "qa-a03/range-selected.png",
+      "sha256": "687C9BB440993C8C48D08F933270D28064775EFCCF1A34A2953C8758417D9703",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "context-menu",
+      "path": "qa-a03/context-menu.png",
+      "sha256": "CA4EAA495881108B066E78D7737891F9589A6575369D6F41EFC887BDF2FF5598",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "invalid-range",
+      "path": "qa-a03/invalid-range.png",
+      "sha256": "91FAD720FE81212054D262F0571E73F0DFA7582CE50A72A382F555A830E9DED7",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "locked",
+      "path": "qa-a03/locked.png",
+      "sha256": "A42CEBCE385AC8BDCDC83D782596AA57E5557DD8A593DDFD307BAB32A9C44AA6",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "stale",
+      "path": "qa-a03/stale.png",
+      "sha256": "FD59D160479F9EF0296EA6C91912FFB303831228B2B48EFB34AE34AA5DA810B4",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "empty-result",
+      "path": "qa-a03/empty-result.png",
+      "sha256": "B6EA7C91883019AEA1221800D557716F146BF6C269FFA6C0F6B3CCB20059F0E2",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "part-context",
+      "path": "qa-a03/part-context.png",
+      "sha256": "E16FC5C131447516946A673F75951C6E01F633CFB607B46D9C2C0B99EE1AB217",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "a03 opened directly",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "late-token",
+      "path": "qa-a03/late-token.png",
+      "sha256": "3728C8BDCA4AF4D1B9FF8BA7BEB48BAE9AB973943D147D6FA912193EA171822F",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "cancel",
+      "path": "qa-a03/cancel.png",
+      "sha256": "1552386B56ED21D014521F23539C23A7441922394BFE2FC811ECA3B4038690A3",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "merged",
+      "path": "qa-a03/merged.png",
+      "sha256": "EA5051A866BDB93704B567B9E90B8D1C23AEA2914278145DAC8C80B93F7DE125",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "a03 opened directly",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "pseudo-selected",
+      "path": "qa-a03/pseudo-selected.png",
+      "sha256": "55F0C275CC97F7C155A0EDB7F30FFA55F2A4C67B144F6545A661911F1159F20A",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "advanced-pseudo",
+      "path": "qa-a03/advanced-pseudo.png",
+      "sha256": "1BCDB18135DC1097ABE5AA2BAC8C4D8130600DC28425B751E85365B0A15F7249",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "already-merged",
+      "path": "qa-a03/already-merged.png",
+      "sha256": "45A5CFD73E024300EE06C0079918696603CA63E54440F6F228CDA10C505AF612",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "a03 opened directly",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "undo",
+      "path": "qa-a03/undo.png",
+      "sha256": "51FF2BF793F38A01A0FA695048A1A11E1C1B15D2B160BF77F6F27755C0B2DD1B",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "exact bytes equal to opened a02 PNG",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "redo",
+      "path": "qa-a03/redo.png",
+      "sha256": "30E175878EB0D22F35C4DAE35E9AB0784C087AF1BF1BBF0E3D9CAD0F477F0424",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "a03 opened directly",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    },
+    {
+      "state": "export-blocked",
+      "path": "qa-a03/export-blocked.png",
+      "sha256": "4D18E3EC7BBE82AE8C0C830D0E6DA39257EDB123A2F0181603724AA7B3BC429D",
+      "model_visual_inspection": "OPENED_AND_INSPECTED",
+      "inspection": "a03 opened directly",
+      "visual_status": "PASS_SCOPED_TARGET_LAYOUT",
+      "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+      "native_parity": "NOT_CLAIMED"
+    }
+  ],
+  "fixes": [
+    "Move guidance away from XYZ axes",
+    "Keep complete selected View menu",
+    "Make unavailable entry reasons reachable",
+    "Clear empty-result invalid selection",
+    "Retain original cutoff layer styling after Merge"
+  ],
+  "limits": [
+    "Native fixture and target fixture differ; full scene CONTEXT_MISMATCH",
+    "HTML schematic is not a CAD solver, Qt binding, Save/Open or export test",
+    "Positive native Merge and exact OEM contour counts not observed"
+  ]
+}

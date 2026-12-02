@@ -1,0 +1,83 @@
+{
+  "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+  "action": "popup-click",
+  "source": "debug_output/tubekit-b06-live-r02/36-task-scopes.png.json",
+  "source_sha256": "9019fba05b2ee3a6e0ad3fd323299ce3d0ecccc6f457f9ae5f69a95b5c5d8c38",
+  "caller_attests_image_viewed": true,
+  "point": [
+    885,
+    529
+  ],
+  "button": "left",
+  "input_status": "SENT_NOT_YET_VERIFIED",
+  "after": {
+    "schema_version": 1,
+    "captured_at": 1794293879.3555894,
+    "window": {
+      "hwnd": 2163946,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "Save As",
+      "rect": [
+        0,
+        0,
+        683,
+        480
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    "image": "debug_output/tubekit-b06-live-r02/37-selected-package-save-as.png",
+    "image_size": [
+      683,
+      480
+    ],
+    "method": "Pillow.ImageGrab.screen",
+    "sha256": "5a8d30708e9981d92d37affb86f1f2832cbe716d9497f112773ff793d038c924",
+    "variance": [
+      2461.5909442999005,
+      1994.1893811983036,
+      1661.7097830001176
+    ],
+    "model_visual_inspection": "NOT_RECORDED",
+    "purpose": "User-authorized TubeKit reference capture; no design approval",
+    "input_surfaces": [],
+    "filename_control": {
+      "hwnd": 2426128,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        136,
+        369,
+        650,
+        386
+      ],
+      "visible": true,
+      "iconic": false,
+      "class_name": "Edit",
+      "control_id": 1001,
+      "root": 2163946,
+      "enabled": true,
+      "parent": {
+        "hwnd": 722662,
+        "pid": 8080,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          133,
+          366,
+          670,
+          389
+        ],
+        "visible": true,
+        "iconic": false,
+        "class_name": "ComboBox",
+        "control_id": 0,
+        "root": 2163946,
+        "enabled": true
+      }
+    },
+    "filename_focused": true
+  }
+}

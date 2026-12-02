@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B04/R02/prototype.html?state=loaded",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "fill",
+      "selector": "#demand-2",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#part-check-2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#scope",
+      "value": "checked",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#stock-length-2",
+      "value": "500",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#stock-count-2",
+      "value": "1",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "Insufficient stock",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results-empty",
+      "text": "No nesting",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#stock-count-2",
+      "value": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#flow-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "1 placements",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-2",
+      "text": "0 unplaced",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-nest",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#tail",
+      "value": "6000",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "tail smaller",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results",
+      "text": "500",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\e9cd0e51-1b37-4c1c-a1e0-067853ff4b1d",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b04-focused-qa-20261109T164214672Z\\flow-nest.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

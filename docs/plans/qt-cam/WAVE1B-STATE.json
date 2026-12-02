@@ -1,0 +1,412 @@
+{
+  "wave_id": "WAVE-1B",
+  "title": "Open Profile Steel (Angle L, Channel U, H-Beam), STEP isProfileSteel, CF-02 Process Differentiation & .ltcp G3/G4",
+  "spec_path": "docs/plans/qt-cam/33-wave1b-open-profile-steel-spec.md",
+  "plan_path": "docs/plans/qt-cam/33-wave1b-open-profile-steel.md",
+  "cmake_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+  "ctest_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+  "node_exe": "C:/Program Files/nodejs/node.exe",
+  "python_exe": "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+  "build_dir": "out/build/windows-cam",
+  "core_build_dir": "out/build/windows-core",
+  "configuration": "Debug",
+  "max_status_lines": 150,
+  "max_debug_attempts": 4,
+  "supervisor_inbox": "docs/plans/qt-cam/SUPERVISOR-INBOX.json",
+  "audit_log_path": "debug_output/wave1b-baseline/gate-events.jsonl",
+  "pinned_binaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5"
+  },
+  "updated_at": "2026-11-24T13:18:40+00:00",
+  "hard_constraints": [
+    "4-AXIS VERTICAL/NORMAL CUTTING HEAD ONLY: normalLocal MUST stay perpendicular to longitudinal axis (+X) with |normal.x| < 1e-9 everywhere; NEVER implement 5-axis bevel head tilt.",
+    "Open profile steel end cutoffs MUST have closed=false and non-periodic sMm (NEVER modulo-wrap sMm across free flange tips).",
+    "Keep StandardPartDialog (B02 5 closed profiles) 100% untouched; add open steel authoring via dedicated ProfileSteelDialog ('Add profile steel...').",
+    "NEVER run git commands (git is not installed on this workstation).",
+    "NEVER delete any file or directory without explicit user approval.",
+    "NEVER modify docs/approved/ or overwrite laser-tube-cam-ui-r51.exe, laser-tube-cam-ui-pc-r01.exe, or laser-tube-cam-ui-r52.exe.",
+    "Keep docs/PROJECT_STATUS.md and docs/QT_CAPABILITY_STATUS.md under 150 lines; do NOT prepend micro-logs."
+  ],
+  "milestones": [
+    {
+      "id": "W1B-M1",
+      "title": "Core Open Profiles, Non-Periodic Chart Math, ProcessLabelsConfig & .ltcp Codec",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/process_labels.h",
+        "src/core/types.h",
+        "src/core/cam_profile.h",
+        "src/core/cam_path.h",
+        "src/core/tube_profile.h",
+        "src/core/tube_profile.cpp",
+        "src/core/cam_surface.cpp",
+        "src/core/cam_path_validation.cpp",
+        "src/io/LtcpAuthoring.cpp",
+        "tests/test_cam_surface.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 1,
+      "started_at": "2026-11-24T09:29:38+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T09:41:50+00:00",
+          "note": "352/354 core tests pass; two legacy consumer fixtures bind an open sampled subpath to a closed cutoff. Inspect topology guard versus legacy captured-path semantics before relaxing or correcting fixtures."
+        }
+      ],
+      "summary": "Core open profiles, non-periodic face charts with bounded free-tip leads and Web clamp, exact asymmetric L support, backward-compatible G3/G4 processLabels/web codec. RED captured; 355/355 core tests PASS. ADV-W1B-01 covered: L/U 360 symmetry, H 180, positive aDeg rotation. Protected binaries unchanged.",
+      "completed_at": "2026-11-24T09:43:39+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1B-M2",
+      "title": "OCCT Open-Section Solid Builder, 4-Axis Miter Cuts & Open Surface Mapper",
+      "status": "DONE",
+      "build_targets": [
+        "geometry_tests",
+        "unwrap_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "ctest_geometry_unwrap",
+          "kind": "ctest_regex",
+          "regex": "^(geometry_tests|unwrap_tests)$"
+        }
+      ],
+      "required_files": [
+        "src/geometry/occt/OcctSectionWires.cpp",
+        "src/geometry/occt/OcctPartBuilder.cpp",
+        "src/geometry/occt/OcctSurfaceMapper.cpp",
+        "tests/test_part_builder.cpp",
+        "tests/test_surface_mapper.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 1,
+      "started_at": "2026-11-24T09:43:39+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T09:49:34+00:00",
+          "note": "Mapper passes. Exact volume failures trace to test Angle first-moment sign (bottom leg centroid is negative Y), plus H flange hole at angular 0 hits web root and cutter overtravel removes 1mm extra web. Correct analytic centroid oracle; test a genuine flange hole at 30deg; select angular ray outer mold intersection and drill along exact flat-face normal."
+        }
+      ],
+      "summary": "RED captured; geometry_tests and unwrap_tests PASS. Exact single material wire L/U/H with sharp or concave root fillets, valid OCCT solids, analytical area/first-moment volume oracle and minX/envelope checks on spec fixtures, bounded flat-face holes, nonperiodic mapper including disjoint H endpoints. Historical binaries untouched.",
+      "completed_at": "2026-11-24T09:53:32+00:00",
+      "verification_steps": [
+        {
+          "step": "build:geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:unwrap_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:ctest_geometry_unwrap",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1B-M3",
+      "title": "STEP Analyzer for Open Profile Steel (isProfileSteel=true) & Manual Axis",
+      "status": "DONE",
+      "build_targets": [
+        "recognition_tests",
+        "import_tests",
+        "core_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "recognition_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/recognition_tests.exe"
+        },
+        {
+          "name": "import_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/import_tests.exe"
+        },
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/geometry/occt/OcctOpenProfileRecognition.h",
+        "src/geometry/occt/OcctOpenProfileRecognition.cpp",
+        "src/geometry/occt/OcctTubeAnalyzer.cpp",
+        "src/import/StepImportStage.cpp",
+        "tests/test_recognition.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 1,
+      "started_at": "2026-11-24T09:53:32+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T09:59:19+00:00",
+          "note": "Compile root cause: Windows near macro expands helper name; rename closeEnough. Received ADV-W1B-03; added exact real unequal-leg L80x60 dimension assertions before proper 3D chiral canonicalization."
+        }
+      ],
+      "summary": "RED confirmed; recognition 12/12, import 9/9, core 355/355 PASS. Multi-station single material-wire matching recognizes sharp/filleted L/U/H and rotated STEP with face holes, strict steel/closed mode isolation, manual axes, web thickness and native L/U fixtures. ADV-W1B-03 proper rigid chiral L canonicalization tested on L80x60.",
+      "completed_at": "2026-11-24T10:04:02+00:00",
+      "verification_steps": [
+        {
+          "step": "build:recognition_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:import_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:recognition_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:import_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1B-M4",
+      "title": "Open-Chain CAM Producer, Craft Pipeline & CF-02 Process Differentiation Engine",
+      "status": "DONE",
+      "build_targets": [
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/pipeline/SourceGeometry.cpp",
+        "src/toolpath/CamChartPrimitives.cpp",
+        "src/toolpath/CamEdgeProjection.cpp",
+        "src/toolpath/CamPathProducer.cpp",
+        "src/compensation/CamCraftLeads.cpp",
+        "src/compensation/CamCraftOffset.cpp",
+        "tests/test_cam_producer_sources.cpp",
+        "tests/test_cam_craft_sources.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 3,
+      "started_at": "2026-11-24T10:04:02+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T10:22:40+00:00",
+          "note": "Open CAD extraction linked after rebuilding geometry library; Result::value exposes const data, so parametric hole transfer copies features before re-ID. Validate raw topology, CF-02 zones, HBeam preferred face and noncyclic Craft independently."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T10:25:10+00:00",
+          "note": "CAD Web-hole edge repeats a shared sampler endpoint at floating-point roundoff (zero XYZ/chart span). Coalesce only <=64 ULP scaled samples, retaining latest exact endpoint and parameter; do not widen geometric tolerances. ADV05 regressions now pass."
+        },
+        {
+          "attempt": 3,
+          "at": "2026-11-24T10:27:50+00:00",
+          "note": "127/128 pass; remaining legacy sharp-rectangle Craft failure traced to preferredFace leaking into periodic closed rebuild. Restrict preferredFace selection to open profiles; closed face selection retains original chart law."
+        }
+      ],
+      "summary": "128/128 g4 geometry tests PASS: nonperiodic raw parametric/actual STEP L U H, closed Web hole, exact CF02 numeric zones and idempotent canonical rebuild, open Craft, ADV02/04/05 fixes and legacy regression.",
+      "completed_at": "2026-11-24T10:29:35+00:00",
+      "verification_steps": [
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1B-M5",
+      "title": "Portable .ltcp G3/G4 Persistence & Qt UI (ProfileSteelDialog, ImportDialog, ManageProcessLabelsDialog)",
+      "status": "DONE",
+      "build_targets": [
+        "persistence_ui_tests",
+        "import_ui_tests",
+        "layer_ui_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "persistence_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe"
+        },
+        {
+          "name": "import_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/import_ui_tests.exe"
+        },
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/dialogs/ProfileSteelDialog.h",
+        "src/ui/dialogs/ProfileSteelDialog.cpp",
+        "src/ui/dialogs/ManageProcessLabelsDialog.h",
+        "src/ui/dialogs/ManageProcessLabelsDialog.cpp",
+        "src/ui/DocumentController.cpp",
+        "src/ui/PortableProjectCapture.cpp",
+        "src/ui/PortableProjectRestore.cpp",
+        "src/ui/dialogs/ImportDialog.cpp",
+        "tests/test_g3_reconstruction.cpp",
+        "tests/test_import_ui.cpp",
+        "tests/test_layer_ui.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 2,
+      "started_at": "2026-11-24T10:29:35+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T11:08:43+00:00",
+          "note": "Loi lap lai tai WorkflowWave1B gay SEH va cascade. Section test tra empty; tach guard/OCCT exception va theo doi stage MainWindow truoc khi sua tiep."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T11:14:07+00:00",
+          "note": "Section material test da PASS. Process QToolButton menu van NULL sau setMenu; can truy ctor/action identity va lifetime menu, khong sua Qt guard hay mo rong pham vi."
+        }
+      ],
+      "summary": "Persistence 40/40, Import UI 8/8, Layer UI 199/199 PASS; G3 three cycles/G4 normalX0, CF02 staging/direct-caret/Undo and open material section verified.",
+      "completed_at": "2026-11-24T11:29:27+00:00",
+      "verification_steps": [
+        {
+          "step": "build:persistence_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:import_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:persistence_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:import_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W1B-M6",
+      "title": "Side-by-Side Build (r53), Full CTest Regression, 15/15 Baselines & Desktop QA Closure",
+      "status": "DONE",
+      "build_targets": [
+        "ALL_BUILD"
+      ],
+      "test_commands": [
+        {
+          "name": "full_windows_cam_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-cam"
+        },
+        {
+          "name": "full_windows_core_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-core"
+        },
+        {
+          "name": "python_tools_tests",
+          "kind": "python_unittest"
+        }
+      ],
+      "required_files": [
+        "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe",
+        "docs/reviews/qt-wave1b/R53-VERIFICATION.md",
+        "docs/reviews/qt-wave1b/R53-EVIDENCE.json"
+      ],
+      "evidence_markdown": "docs/reviews/qt-wave1b/R53-VERIFICATION.md",
+      "evidence_json": "docs/reviews/qt-wave1b/R53-EVIDENCE.json",
+      "require_full_regression": true,
+      "require_baseline_verify": true,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T11:29:27+00:00",
+      "summary": "r53 side-by-side; XYZA normalXMax=0; open non-periodic Angle/Channel/HBeam; CAM779/779 core444/444 Python111/111 baselines15/15; 19 states 53 PNG reviewed; helper clean; G3 three cycles/G4 3 results 639 points; StandardPartDialog and protected hashes unchanged.",
+      "completed_at": "2026-11-24T13:18:40+00:00",
+      "verification_steps": [
+        {
+          "step": "build:ALL_BUILD",
+          "rc": 0
+        },
+        {
+          "step": "build:windows-core",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_cam_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_core_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:python_tools_tests",
+          "rc": 0
+        },
+        {
+          "step": "baseline_verify",
+          "rc": 0
+        }
+      ]
+    }
+  ]
+}

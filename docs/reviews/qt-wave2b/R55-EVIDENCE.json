@@ -1,0 +1,2082 @@
+{
+  "schemaVersion": 1,
+  "waveId": "WAVE-2B",
+  "milestone": "W2B-M6",
+  "generatedAt": "2026-11-25T03:42:25.041266+00:00",
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r55.exe",
+    "bytes": 10204160,
+    "sha256": "856C18EBEFFB21E9980118F9653597ED9D596CE084446DFF78C779BE98025873",
+    "configuration": "Debug",
+    "outputName": "laser-tube-cam-ui-r55",
+    "buildMachineMode": "OFF",
+    "viewport": [
+      1366,
+      768
+    ],
+    "dpr": 1.0
+  },
+  "constraints": {
+    "head": "XYZA vertical 4-axis",
+    "normalLaw": "abs(normal.x) < 1e-9 everywhere",
+    "symmetryLaw": "Angle/Channel rotationDeg=0 flipZ=false; Rectangle/Ellipse/Stadium/HBeam rotationDeg in {0,180} with flipZ; Square rotationDeg in {0,90,180,270} with flipZ; Circle finite rotationDeg with flipZ",
+    "fiveAxisBevel": false
+  },
+  "pinnedBinaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": {
+      "expectedSha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "observedSha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": {
+      "expectedSha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "observedSha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe": {
+      "expectedSha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+      "observedSha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe": {
+      "expectedSha256": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+      "observedSha256": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r54.exe": {
+      "expectedSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "observedSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "unchanged": true
+    }
+  },
+  "captureContext": {
+    "method": "App-owned QWidget::grab + actual OCCT framebuffer; guarded desktop capture separately",
+    "finalStates": [
+      {
+        "state": "wave2b-nest-multistock-dialog",
+        "attempt": "nest-10",
+        "run": {
+          "path": "debug_output/wave2b-r55/nest-10/RUN.json",
+          "bytes": 1629,
+          "sha256": "C10751D84D103B0B459DBAAAB604F0BD9461245A131EC113437ADB4CD2654DD1"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/nest-10/layout.json",
+          "bytes": 159359,
+          "sha256": "10939D2C7DE741FF8AF6DE19EDE5F81A504D6BD78554B6725376D900393A5961"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/nest-10/wave2b.json",
+          "bytes": 679,
+          "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/nest-10/client.png",
+            "bytes": 73990,
+            "sha256": "5D1F14AF6B359AE80345E37AA84BCA049A861535B02D18306822063703C1E30A"
+          },
+          {
+            "path": "debug_output/wave2b-r55/nest-10/nestDialog.png",
+            "bytes": 23467,
+            "sha256": "37F5BCAF1E9F82C5A47848837D00FBF16C4672682555ECD070ABB1DA709C44A6"
+          },
+          {
+            "path": "debug_output/wave2b-r55/nest-10/occt-framebuffer.png",
+            "bytes": 30485,
+            "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-commonline-result",
+        "attempt": "common-08",
+        "run": {
+          "path": "debug_output/wave2b-r55/common-08/RUN.json",
+          "bytes": 1629,
+          "sha256": "104DDC17991ED9B9DBEEF3E8CF5462BD7D7404910B071A86FA86A7CECC7A9A23"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/common-08/layout.json",
+          "bytes": 80907,
+          "sha256": "C0562BB447C5594A8A4773C01DD88CE6549C2E8E54D8F40680719AF5662E86E6"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/common-08/wave2b.json",
+          "bytes": 685,
+          "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/common-08/client.png",
+            "bytes": 90706,
+            "sha256": "D4DAB86CB8A18FD733D6EF91CE53EBBFEF4DCB8C490BAB425433D8CFA163F3FF"
+          },
+          {
+            "path": "debug_output/wave2b-r55/common-08/occt-framebuffer.png",
+            "bytes": 29066,
+            "sha256": "C66DDA7A45CB3611F058FD124F15DC6934D32A6DF8C8215249D3B2D39819277C"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-placement-6actions",
+        "attempt": "placement-11",
+        "run": {
+          "path": "debug_output/wave2b-r55/placement-11/RUN.json",
+          "bytes": 1619,
+          "sha256": "C51E587CE0BC9C1C60B6AA63475FEE75601A3801A0FF72185618007E35FBA334"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/placement-11/layout.json",
+          "bytes": 92355,
+          "sha256": "4091E2B102EE17B3BC5A95EE6663AC18D129EA63269C2068143C3E3FB9D0F9C6"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/placement-11/wave2b.json",
+          "bytes": 673,
+          "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/placement-11/client.png",
+            "bytes": 85684,
+            "sha256": "C28C3CBB1418A9AF1FEA8AE6A6FB5A876A0612F8557C005FD79AEFCA0DF309E1"
+          },
+          {
+            "path": "debug_output/wave2b-r55/placement-11/occt-framebuffer.png",
+            "bytes": 37239,
+            "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+          },
+          {
+            "path": "debug_output/wave2b-r55/placement-11/placementMenuDialog.png",
+            "bytes": 4431,
+            "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-automerge-dialog",
+        "attempt": "automerge-10",
+        "run": {
+          "path": "debug_output/wave2b-r55/automerge-10/RUN.json",
+          "bytes": 1626,
+          "sha256": "16585B65279C21FE4A9A849468D30B03FE5B81318EE02B73343CAC24939E0557"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/automerge-10/layout.json",
+          "bytes": 107033,
+          "sha256": "123B3617A8E4E8B84AD7048DBAE16C20C55BB7743D7CD7F4EFFC78DDF05559B1"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/automerge-10/wave2b.json",
+          "bytes": 682,
+          "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/automerge-10/autoMergeDialog.png",
+            "bytes": 6199,
+            "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+          },
+          {
+            "path": "debug_output/wave2b-r55/automerge-10/client.png",
+            "bytes": 81111,
+            "sha256": "FB1DE4F0416DD8CC156C2C8BB397765A067FDC14B607BDCA246CC7D516E2D352"
+          },
+          {
+            "path": "debug_output/wave2b-r55/automerge-10/occt-framebuffer.png",
+            "bytes": 36978,
+            "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-automerge-pseudo",
+        "attempt": "pseudo-08",
+        "run": {
+          "path": "debug_output/wave2b-r55/pseudo-08/RUN.json",
+          "bytes": 1635,
+          "sha256": "928A43540301DF9165ABA44704807B277CE47D117FC528142E6E912E0466ED63"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/pseudo-08/layout.json",
+          "bytes": 80946,
+          "sha256": "3263F661111DF341C1123EB4F9E226F3304AAC957798DA4605D4FA0B06CC4DF6"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/pseudo-08/wave2b.json",
+          "bytes": 691,
+          "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/pseudo-08/client.png",
+            "bytes": 94876,
+            "sha256": "723B19005672493B70BD62203C7E024AA4004CC7D100C542F9FC03CDF2EFCE71"
+          },
+          {
+            "path": "debug_output/wave2b-r55/pseudo-08/occt-framebuffer.png",
+            "bytes": 36956,
+            "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-sort-menu",
+        "attempt": "sort-08",
+        "run": {
+          "path": "debug_output/wave2b-r55/sort-08/RUN.json",
+          "bytes": 1603,
+          "sha256": "DAF9FF61871AF70FFBF6E829828466D7018541B5927F1006FEFDDF7997322884"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/sort-08/layout.json",
+          "bytes": 82848,
+          "sha256": "698197A0F45D029E5285792C9E322F732400C480F98A13879D78EB1DE50E1090"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/sort-08/wave2b.json",
+          "bytes": 666,
+          "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/sort-08/client.png",
+            "bytes": 83974,
+            "sha256": "ECEF6D566E0C457679FF524CF03FE431FD28606CC3027D93ECEF601DCB1B2D41"
+          },
+          {
+            "path": "debug_output/wave2b-r55/sort-08/occt-framebuffer.png",
+            "bytes": 36978,
+            "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+          },
+          {
+            "path": "debug_output/wave2b-r55/sort-08/resultSortMenu.png",
+            "bytes": 2285,
+            "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-face-sort-travel",
+        "attempt": "face-08",
+        "run": {
+          "path": "debug_output/wave2b-r55/face-08/RUN.json",
+          "bytes": 1611,
+          "sha256": "D3E65719A54B380925A312851540E2C6B1029F60146A88D91B24B1D0A130570B"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/face-08/layout.json",
+          "bytes": 96225,
+          "sha256": "88306E093F95C91D5D9923003FFA2656BACA2F714A42B86789E20EB24B391A78"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/face-08/wave2b.json",
+          "bytes": 667,
+          "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/face-08/client.png",
+            "bytes": 80784,
+            "sha256": "20A6A793C99D5F9812C3511EEB576184E9921D44EEAE9F9DF919637C2815E046"
+          },
+          {
+            "path": "debug_output/wave2b-r55/face-08/faceSortDialog.png",
+            "bytes": 7712,
+            "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+          },
+          {
+            "path": "debug_output/wave2b-r55/face-08/occt-framebuffer.png",
+            "bytes": 36978,
+            "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      },
+      {
+        "state": "wave2b-static-reorder",
+        "attempt": "static-08",
+        "run": {
+          "path": "debug_output/wave2b-r55/static-08/RUN.json",
+          "bytes": 1622,
+          "sha256": "42F8D49118FB37083ED71F3E75E6FF959E89600337A4CBB639B05C5F455E3632"
+        },
+        "layout": {
+          "path": "debug_output/wave2b-r55/static-08/layout.json",
+          "bytes": 80940,
+          "sha256": "31360CA9F584F9ECD05DB2F2324B1EC6FD9B9D5CBF0922C5D0AC03FF7B879474"
+        },
+        "receipt": {
+          "path": "debug_output/wave2b-r55/static-08/wave2b.json",
+          "bytes": 680,
+          "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave2b-r55/static-08/client.png",
+            "bytes": 96346,
+            "sha256": "2FFEC2D0FF7D52E221C467A7497AB995045DC4BC5AB470E93A30116089BEA2D7"
+          },
+          {
+            "path": "debug_output/wave2b-r55/static-08/occt-framebuffer.png",
+            "bytes": 36986,
+            "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "All controls and labels including |< < > >| on camPlayback fit cleanly without clipping."
+      }
+    ],
+    "desktop": {
+      "png": {
+        "path": "debug_output/wave2b-r55/desktop-04.png",
+        "bytes": 78386,
+        "sha256": "DDD3F3C896D6918A014FD933B5463C141930974547E4D2327610E36EE5A613A6"
+      },
+      "sidecar": {
+        "path": "debug_output/wave2b-r55/desktop-04.png.json",
+        "bytes": 864,
+        "sha256": "CC8AC83B59A6AA70FF3CA3FF94564278FA1E0C78CC2EB4A102E2B68FA2B18CF0"
+      },
+      "visualInspection": "PASS",
+      "occlusionGuard": "Five hit tests before/after; exact r55 executable hash recorded"
+    }
+  },
+  "visualQA": {
+    "clientPngs": "PASS",
+    "dialogAndMenuPngs": "PASS",
+    "visibleWidgetBounds": "PASS",
+    "cosmetic": "font/raster/icon differences accepted per 2026-11-12 decision",
+    "context": "Actual Qt production controls and DocumentController routes"
+  },
+  "allCapturedPngAndJson": [
+    {
+      "path": "debug_output/wave2b-r55/automerge-03/client.png",
+      "bytes": 97067,
+      "sha256": "4E5E049CB7BA7B317A80DA2511DB1E7E91001E7C4A981AD0CD4F539F03E659FC"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-03/layout.json",
+      "bytes": 79871,
+      "sha256": "06B02DE7BC3C8FD87BC364D12C9B4B8922998FC2221083D82149B4A94EC75DB7"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-03/manual-merge.json",
+      "bytes": 1257,
+      "sha256": "AB6B005E3EF8F8920053A91477E87652D4A55C0BEF5FB26ACC3CCA6DA86221FD"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-03/occt-framebuffer.png",
+      "bytes": 37186,
+      "sha256": "A495B2F38B689F9FC37C03F57B9EC19754168ECBCFB120F4BFC70EE3E777DF89"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-03/RUN.json",
+      "bytes": 1615,
+      "sha256": "4AFE213F623C118ACC9FBEE1A2DBD656F7299770D082D334CB7253AA365368AD"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-03/wave2b.json",
+      "bytes": 671,
+      "sha256": "89D1E7A610B01724D16EC75A2359810C72675810C04FED56785BD020A11D2264"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-04/client.png",
+      "bytes": 97351,
+      "sha256": "45CF31930DF9E2C8CFC4ED137B841AFB4F6B0AB6149DA695911C9A40A7298D4E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-04/layout.json",
+      "bytes": 79743,
+      "sha256": "4F5B953A3B5D6AF2255539C745D91183110847C61E77CFD196BC84B806C1341C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-04/manual-merge.json",
+      "bytes": 1224,
+      "sha256": "876306738838C038CB809134D47B990291D0F0B8F736023BB8A84AE802EC69B2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-04/occt-framebuffer.png",
+      "bytes": 37002,
+      "sha256": "995056946BF5FA15F94A6170760549EBF9FCA3DFBBBED7C72B473664DC5A97F5"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-04/RUN.json",
+      "bytes": 1615,
+      "sha256": "E98637D14DA9DE77DDF57233F32B6219AC57947C213563CDAC1AF1CAA38534B4"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-04/wave2b.json",
+      "bytes": 671,
+      "sha256": "D54ECD1217C102E54531BFFCDCD2CF28C3EE03496C890772B0C5D0097EEFAF06"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-05/autoMergeDialog.png",
+      "bytes": 6199,
+      "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-05/client.png",
+      "bytes": 81123,
+      "sha256": "15301D928EF1358E8E10E90C36F72534746CE5C0A81BE00EA50CE57A1F4862B1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-05/layout.json",
+      "bytes": 107033,
+      "sha256": "C1C048B5336B5DAD071F97148103480849145D458760CCFEB1B0F9DE9016251E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-05/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-05/RUN.json",
+      "bytes": 1626,
+      "sha256": "8847AED5FF3FFB59497D5401150B7835455B4DB722E202811BD8B7EC9DDB42D6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-05/wave2b.json",
+      "bytes": 682,
+      "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-06/autoMergeDialog.png",
+      "bytes": 6199,
+      "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-06/client.png",
+      "bytes": 81123,
+      "sha256": "15301D928EF1358E8E10E90C36F72534746CE5C0A81BE00EA50CE57A1F4862B1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-06/layout.json",
+      "bytes": 107033,
+      "sha256": "67850A06E25595E1C232379282D50801D1543FAE7EDD5F92666FFB3BA97E483C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-06/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-06/RUN.json",
+      "bytes": 1626,
+      "sha256": "8C1E51265D6F533C84884FEC9FD5D42CFF2787C31D00835E5E8D126A53B302BC"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-06/wave2b.json",
+      "bytes": 682,
+      "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-07/autoMergeDialog.png",
+      "bytes": 6199,
+      "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-07/client.png",
+      "bytes": 81123,
+      "sha256": "15301D928EF1358E8E10E90C36F72534746CE5C0A81BE00EA50CE57A1F4862B1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-07/layout.json",
+      "bytes": 107033,
+      "sha256": "EEE3C62AB15D01102E570A47A044C27B91EFEDB67A886AC46747AEFE2F20926B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-07/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-07/RUN.json",
+      "bytes": 1626,
+      "sha256": "7472534581FDFD053142AD63365DC38ADC8F891374D220714BCFF7E1421D382F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-07/wave2b.json",
+      "bytes": 682,
+      "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-08/autoMergeDialog.png",
+      "bytes": 6199,
+      "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-08/client.png",
+      "bytes": 81111,
+      "sha256": "FB1DE4F0416DD8CC156C2C8BB397765A067FDC14B607BDCA246CC7D516E2D352"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-08/layout.json",
+      "bytes": 107033,
+      "sha256": "22EC4BDE1F04E79709D950E90C0BFCED06023EB5D63C5E6CCEE72FC891032482"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-08/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-08/RUN.json",
+      "bytes": 1626,
+      "sha256": "CFA8500251B2428B7098BE70F57AF5DB1089F3AFCAF298B6244B4027B63F451E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-08/wave2b.json",
+      "bytes": 682,
+      "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-09/autoMergeDialog.png",
+      "bytes": 6199,
+      "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-09/client.png",
+      "bytes": 81111,
+      "sha256": "FB1DE4F0416DD8CC156C2C8BB397765A067FDC14B607BDCA246CC7D516E2D352"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-09/layout.json",
+      "bytes": 107033,
+      "sha256": "BE5EB1E7B140E8F777AA56028C8BB74940EB6570B473C5F5E531F7C58FFCE48F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-09/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-09/RUN.json",
+      "bytes": 1626,
+      "sha256": "266FB9E11F48921784FD74EB3E1B07F98EE079FCD6BD35B956837F27E077EC55"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-09/wave2b.json",
+      "bytes": 682,
+      "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-10/autoMergeDialog.png",
+      "bytes": 6199,
+      "sha256": "6126A8DC4C14EA6A16AC47247CF51C7FF1901A9B5E7600FA96125809549889C1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-10/client.png",
+      "bytes": 81111,
+      "sha256": "FB1DE4F0416DD8CC156C2C8BB397765A067FDC14B607BDCA246CC7D516E2D352"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-10/layout.json",
+      "bytes": 107033,
+      "sha256": "123B3617A8E4E8B84AD7048DBAE16C20C55BB7743D7CD7F4EFFC78DDF05559B1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-10/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-10/RUN.json",
+      "bytes": 1626,
+      "sha256": "16585B65279C21FE4A9A849468D30B03FE5B81318EE02B73343CAC24939E0557"
+    },
+    {
+      "path": "debug_output/wave2b-r55/automerge-10/wave2b.json",
+      "bytes": 682,
+      "sha256": "F3A872349048AA92F9BF1DA98375AE767DB539B6CC386E5365319045ED09DE5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-01/client.png",
+      "bytes": 95535,
+      "sha256": "AAAD952646F9F897693E69F9154DA692428DD55BB7372F1F5F1DE055BB232D81"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-01/layout.json",
+      "bytes": 79414,
+      "sha256": "3D4F8A0BC8135425E43A88F45EFFB0406147F4CB455BE6361322EA4CFCFE5E9A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-01/occt-framebuffer.png",
+      "bytes": 37256,
+      "sha256": "3055CD8382E43A99E01471BA27248261AEC0CB6385272D689E1C798531AF4B30"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-01/RUN.json",
+      "bytes": 1610,
+      "sha256": "46C33102D495A1698450ACC0674512B82F5EFE400EFB70CBC09C3D358B5DE69D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-01/wave2b.json",
+      "bytes": 665,
+      "sha256": "606EE555C38B0EE30892CB447F85797663CCB547A88BA35E657465FEB1F6E77E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-02/client.png",
+      "bytes": 91395,
+      "sha256": "E7E5FAA68261E3F7CBAC09C5A0EBEF02BFC80D53BCB3CAFFFEE35699C540A138"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-02/layout.json",
+      "bytes": 79202,
+      "sha256": "CF1D3A2A180B9AB3CB1E526875D7CBD1EE0D566DFD33E7577FA5A7E2A344B3F2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-02/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-02/RUN.json",
+      "bytes": 1632,
+      "sha256": "7559DDC3C1DF7B806CD4C63A9E867B87CF895AB4596FC9E7C263914DE5FAD053"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-02/wave2b.json",
+      "bytes": 687,
+      "sha256": "BA0346E1071106175020D0C29D0F737E421E7E62B56593B52007581173D66EF0"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-03/client.png",
+      "bytes": 80873,
+      "sha256": "651FEC5D690DF7657B427A6D65E747505C4A926783D7E788AFBFCE994003A401"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-03/layout.json",
+      "bytes": 78380,
+      "sha256": "EDD1BCD56FEE11F58DCB95C3884A971B79C41B9D750A845B4DC9E00C5572953B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-03/occt-framebuffer.png",
+      "bytes": 21913,
+      "sha256": "259C90AD8A9C796DD96E34A4B6BC8C13F4B8C16470DFC0FBB144D0ECBE7B5CC1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-03/RUN.json",
+      "bytes": 1630,
+      "sha256": "CA3FA1AF7BC2854D0AF9CAB8510770EF4384673FD41A70BD372F0908D76745FE"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-03/wave2b.json",
+      "bytes": 685,
+      "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-04/client.png",
+      "bytes": 80873,
+      "sha256": "651FEC5D690DF7657B427A6D65E747505C4A926783D7E788AFBFCE994003A401"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-04/layout.json",
+      "bytes": 78379,
+      "sha256": "D2E938007F6880E509CA77672B01A208CDC32EC1D2A03B3C68F41472B325CEA3"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-04/occt-framebuffer.png",
+      "bytes": 21913,
+      "sha256": "259C90AD8A9C796DD96E34A4B6BC8C13F4B8C16470DFC0FBB144D0ECBE7B5CC1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-04/RUN.json",
+      "bytes": 1629,
+      "sha256": "24E8206ADE9F756EF14988393B5514B8E8B3D53E3D0342F80AEBAD0D75057AF7"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-04/wave2b.json",
+      "bytes": 685,
+      "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-05/client.png",
+      "bytes": 80873,
+      "sha256": "651FEC5D690DF7657B427A6D65E747505C4A926783D7E788AFBFCE994003A401"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-05/layout.json",
+      "bytes": 78380,
+      "sha256": "021913E43D800B416F565BE4672CC079FEA415727907221950B810F65273EADA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-05/occt-framebuffer.png",
+      "bytes": 21913,
+      "sha256": "259C90AD8A9C796DD96E34A4B6BC8C13F4B8C16470DFC0FBB144D0ECBE7B5CC1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-05/RUN.json",
+      "bytes": 1630,
+      "sha256": "68FC2C620F8AF1C4EA375537228CF2787F7A1DE1FDDC218D39286D7E07294201"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-05/wave2b.json",
+      "bytes": 685,
+      "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-06/client.png",
+      "bytes": 90706,
+      "sha256": "D4DAB86CB8A18FD733D6EF91CE53EBBFEF4DCB8C490BAB425433D8CFA163F3FF"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-06/layout.json",
+      "bytes": 80907,
+      "sha256": "E6A98BD25A54A9B93B50E0E32CC3CD44B9FD4AA7F1C39E78634E4CBFB34908A0"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-06/occt-framebuffer.png",
+      "bytes": 29066,
+      "sha256": "C66DDA7A45CB3611F058FD124F15DC6934D32A6DF8C8215249D3B2D39819277C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-06/RUN.json",
+      "bytes": 1629,
+      "sha256": "ECED67A076D93F28CDF0A239A9E4081972B42AF38553A1735D2209CC61DBB8DF"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-06/wave2b.json",
+      "bytes": 685,
+      "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-07/client.png",
+      "bytes": 90706,
+      "sha256": "D4DAB86CB8A18FD733D6EF91CE53EBBFEF4DCB8C490BAB425433D8CFA163F3FF"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-07/layout.json",
+      "bytes": 80907,
+      "sha256": "73DA811D2F421565381710D0052540576FB9B290131A0ECC03D4E2E41075E56B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-07/occt-framebuffer.png",
+      "bytes": 29066,
+      "sha256": "C66DDA7A45CB3611F058FD124F15DC6934D32A6DF8C8215249D3B2D39819277C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-07/RUN.json",
+      "bytes": 1629,
+      "sha256": "084033CF5D227AC77C5897F3A2A3BECEE091C518CE3882994C1AF31D87C04F07"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-07/wave2b.json",
+      "bytes": 685,
+      "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-08/client.png",
+      "bytes": 90706,
+      "sha256": "D4DAB86CB8A18FD733D6EF91CE53EBBFEF4DCB8C490BAB425433D8CFA163F3FF"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-08/layout.json",
+      "bytes": 80907,
+      "sha256": "C0562BB447C5594A8A4773C01DD88CE6549C2E8E54D8F40680719AF5662E86E6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-08/occt-framebuffer.png",
+      "bytes": 29066,
+      "sha256": "C66DDA7A45CB3611F058FD124F15DC6934D32A6DF8C8215249D3B2D39819277C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-08/RUN.json",
+      "bytes": 1629,
+      "sha256": "104DDC17991ED9B9DBEEF3E8CF5462BD7D7404910B071A86FA86A7CECC7A9A23"
+    },
+    {
+      "path": "debug_output/wave2b-r55/common-08/wave2b.json",
+      "bytes": 685,
+      "sha256": "3C1AA8EC2EC795F6CB020FE7D81DAF7E15FCF3034F40F7A6225FACED47D7665C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-01.png",
+      "bytes": 47922,
+      "sha256": "1D2B3A0D1C626364B9750FFAA13014D51B1432E6997939621089CA9BFA84A24C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-01.png.json",
+      "bytes": 1101,
+      "sha256": "A83388856042FC2F5A48B3AD5EB677A6B12E9246D8F74AB8F01F64FB54BFCDA1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-02.png",
+      "bytes": 47921,
+      "sha256": "6C6FFB629FC96A7C630D303B9993A6C3F137566CDD762A601B58E4D11D881C92"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-02.png.json",
+      "bytes": 1102,
+      "sha256": "974EDDC6A5A116783D79132EC2EF464BEA4E080EDE175EF7203D3F38C61FF957"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-03.png",
+      "bytes": 78385,
+      "sha256": "F76FCDC38D484998E73E77DDF4BD333C5C70C98C47466AB52E9F0C0BEE4550F9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-03.png.json",
+      "bytes": 864,
+      "sha256": "B084C6D2729A57EA1C0EB456139CE6AD74A5447D68D20F30A7900EBFB4E32E91"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-04.png",
+      "bytes": 78386,
+      "sha256": "DDD3F3C896D6918A014FD933B5463C141930974547E4D2327610E36EE5A613A6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/desktop-04.png.json",
+      "bytes": 864,
+      "sha256": "CC8AC83B59A6AA70FF3CA3FF94564278FA1E0C78CC2EB4A102E2B68FA2B18CF0"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-02/client.png",
+      "bytes": 82308,
+      "sha256": "BCEC04ED3C99D40DBC0D258F2526CCA98CF1C2C7CF806C87DC8E5B5275B4830A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-02/faceSortDialog.png",
+      "bytes": 7310,
+      "sha256": "553D1E8B0685357073BCF26F5C393A0E89EC021CDD583E589890C3BCFADC5C27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-02/layout.json",
+      "bytes": 93452,
+      "sha256": "221F74B1DBADFF22EE234CF38DBEA5E5A9C143BD95C6DF078E61AF43AA0D8973"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-02/occt-framebuffer.png",
+      "bytes": 37256,
+      "sha256": "3055CD8382E43A99E01471BA27248261AEC0CB6385272D689E1C798531AF4B30"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-02/RUN.json",
+      "bytes": 1606,
+      "sha256": "541D0EF628A6B752785362FDC068BCB4AB39F233566C8F9E083C24D7EF5C7DAC"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-02/wave2b.json",
+      "bytes": 662,
+      "sha256": "A43F305B813123CE7DDFAE0E75D541285316D1E097AB6B246D6FAFCDB9E8B391"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-03/client.png",
+      "bytes": 80793,
+      "sha256": "FC723EE76514BBDE68B3F457600EDC5E45A52935BA99166FE4512E99591C4BD9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-03/faceSortDialog.png",
+      "bytes": 7712,
+      "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-03/layout.json",
+      "bytes": 96225,
+      "sha256": "BF71DEFED1213324D9B73D5FC56DFE705C6E809281565322C643432A467D321B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-03/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-03/RUN.json",
+      "bytes": 1611,
+      "sha256": "D5E37704BFFE981858A55E28F45222C5C350A6530708CAD78C2014F0853B3ED1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-03/wave2b.json",
+      "bytes": 667,
+      "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-04/client.png",
+      "bytes": 80793,
+      "sha256": "FC723EE76514BBDE68B3F457600EDC5E45A52935BA99166FE4512E99591C4BD9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-04/faceSortDialog.png",
+      "bytes": 7712,
+      "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-04/layout.json",
+      "bytes": 96225,
+      "sha256": "503943D0A516F0A7FE5EB48DB898D61D6B8CE6B8C1853D0B34C48F04E0508459"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-04/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-04/RUN.json",
+      "bytes": 1611,
+      "sha256": "1D08059911D91050C92407C1ADCB5D500A006E22F1BC4483A7E04FA5A3EC87C4"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-04/wave2b.json",
+      "bytes": 667,
+      "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-05/client.png",
+      "bytes": 80793,
+      "sha256": "FC723EE76514BBDE68B3F457600EDC5E45A52935BA99166FE4512E99591C4BD9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-05/faceSortDialog.png",
+      "bytes": 7712,
+      "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-05/layout.json",
+      "bytes": 96225,
+      "sha256": "28349DB7D3503E08EA249E1803E51DB9810EA7CC2640F1B3FFD74049D94ED6C6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-05/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-05/RUN.json",
+      "bytes": 1611,
+      "sha256": "970A041438DD37294AC508968AA3DF71E4DA98BB1EECBF8D08E5F7E34CE4B2AB"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-05/wave2b.json",
+      "bytes": 667,
+      "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-06/client.png",
+      "bytes": 80784,
+      "sha256": "20A6A793C99D5F9812C3511EEB576184E9921D44EEAE9F9DF919637C2815E046"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-06/faceSortDialog.png",
+      "bytes": 7712,
+      "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-06/layout.json",
+      "bytes": 96224,
+      "sha256": "9702D8E199BB7DB424331D4E48914A0549900DA68FD91F6A0D9F1E5699DF03A4"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-06/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-06/RUN.json",
+      "bytes": 1610,
+      "sha256": "5EB482F506996B30DBE170CF56C4659E46B855D7FC0A8C5BE3EBCFA0CD40BBF2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-06/wave2b.json",
+      "bytes": 667,
+      "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-07/client.png",
+      "bytes": 80784,
+      "sha256": "20A6A793C99D5F9812C3511EEB576184E9921D44EEAE9F9DF919637C2815E046"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-07/faceSortDialog.png",
+      "bytes": 7712,
+      "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-07/layout.json",
+      "bytes": 96225,
+      "sha256": "15E9AF9251569C26BA1AA8552F2F90C3D9324AF29DCF2CDCF6520722F549F966"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-07/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-07/RUN.json",
+      "bytes": 1611,
+      "sha256": "3DDF90A3049893ABA67F35B30A47D90EBD5A0EFD932C1E6BEA5D6A2D85EAA073"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-07/wave2b.json",
+      "bytes": 667,
+      "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-08/client.png",
+      "bytes": 80784,
+      "sha256": "20A6A793C99D5F9812C3511EEB576184E9921D44EEAE9F9DF919637C2815E046"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-08/faceSortDialog.png",
+      "bytes": 7712,
+      "sha256": "FA50C1F74D426E21778D4878D5E2110F9BB526E86BC144CCCB6ADE3C17D8D6CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-08/layout.json",
+      "bytes": 96225,
+      "sha256": "88306E093F95C91D5D9923003FFA2656BACA2F714A42B86789E20EB24B391A78"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-08/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-08/RUN.json",
+      "bytes": 1611,
+      "sha256": "D3E65719A54B380925A312851540E2C6B1029F60146A88D91B24B1D0A130570B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/face-08/wave2b.json",
+      "bytes": 667,
+      "sha256": "0C6380C36116BAA78DA9C6DBFF5ADE0B8284DB6619B026F462D74CD27C1BC167"
+    },
+    {
+      "path": "debug_output/wave2b-r55/mcp-desktop-03.png",
+      "bytes": 189090,
+      "sha256": "B8C6FA673B093FB2B7993B869CF6680D49589545814D2828427951D6E693DE1D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-01/client.png",
+      "bytes": 77888,
+      "sha256": "8E412A5CB1D597DAE25E836E1039295AE11FDC17ED7F73D6C89BE05DFF0005C4"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-01/layout.json",
+      "bytes": 151686,
+      "sha256": "663106CBDB1317E7CFB2860637524606C95ECF9BF8170FEA6878C8EAAB07BFE1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-01/nestDialog.png",
+      "bytes": 24438,
+      "sha256": "67BDF4A2D72A40BB49695AC2BF2AB226B976B43B73747D5333C835A7AA940E1D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-01/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-01/RUN.json",
+      "bytes": 1616,
+      "sha256": "24B9E4687CE4295E2458041B03827D5E7C830F26BAB9C22BA4DCB5F5F608A20E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-01/wave2b.json",
+      "bytes": 666,
+      "sha256": "6BDF878A8C822850EFB44720185CC2888D15737C2C38FCF4352936D0486B9FA2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-05/client.png",
+      "bytes": 74139,
+      "sha256": "80B270EBF942D2040B4A0521EFC97ADC645731F6BBED5FD153132771063F9704"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-05/layout.json",
+      "bytes": 159357,
+      "sha256": "E3DE1005AE5C3CF084C9FB9F8D8D424DFD7353BF3595B84F29A05A892E28A440"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-05/nestDialog.png",
+      "bytes": 23588,
+      "sha256": "707847A66964B0641F836EA39EF788BE3AF1D116C55CDE758A19C0606B21C43C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-05/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-05/RUN.json",
+      "bytes": 1629,
+      "sha256": "19D6CB77547EA4AC48F4BFDD3EBC00F22B0CD98C60CDE3B7121254E1F2BEFE8F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-05/wave2b.json",
+      "bytes": 679,
+      "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-06/client.png",
+      "bytes": 74139,
+      "sha256": "80B270EBF942D2040B4A0521EFC97ADC645731F6BBED5FD153132771063F9704"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-06/layout.json",
+      "bytes": 159357,
+      "sha256": "09426C598DE9918CAFFA8744267ED93F8D47B4BCD90F518A692F957E1CA996AA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-06/nestDialog.png",
+      "bytes": 23588,
+      "sha256": "707847A66964B0641F836EA39EF788BE3AF1D116C55CDE758A19C0606B21C43C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-06/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-06/RUN.json",
+      "bytes": 1629,
+      "sha256": "DFA6B2A2D08459CF36EB84BCC5C616017EF8C076AD0E64D9F75AB3575F50130F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-06/wave2b.json",
+      "bytes": 679,
+      "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-07/client.png",
+      "bytes": 74139,
+      "sha256": "80B270EBF942D2040B4A0521EFC97ADC645731F6BBED5FD153132771063F9704"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-07/layout.json",
+      "bytes": 159357,
+      "sha256": "C2FFAB85723F28032C6D6327143F81F5C5FCD4F48FEA78B98A842F338916FF77"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-07/nestDialog.png",
+      "bytes": 23588,
+      "sha256": "707847A66964B0641F836EA39EF788BE3AF1D116C55CDE758A19C0606B21C43C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-07/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-07/RUN.json",
+      "bytes": 1629,
+      "sha256": "24A4B558E5B1622DC1FEBA58954C63146CC3A25A7E689176941A838DF8D93CDC"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-07/wave2b.json",
+      "bytes": 679,
+      "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-08/client.png",
+      "bytes": 74066,
+      "sha256": "BD1EB4744F64E5B8A0346B8679AF7997A9F77080D2C23EB5A787DBF617B6FE0F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-08/layout.json",
+      "bytes": 159368,
+      "sha256": "543D26D1424A9383B7140EBE7D5988C65E15FDFA534940654620FB3F2B1C144F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-08/nestDialog.png",
+      "bytes": 23541,
+      "sha256": "556B6F89D51F3178DF1CDB3B31A2444A5E937BDB6F2379C0256C56B6940C5E11"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-08/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-08/RUN.json",
+      "bytes": 1629,
+      "sha256": "376F92C4B00DDB5414DDB6F50DFAF36C568A430E981B3C223C6D8B040CBD6FEA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-08/wave2b.json",
+      "bytes": 679,
+      "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-09/client.png",
+      "bytes": 73990,
+      "sha256": "5D1F14AF6B359AE80345E37AA84BCA049A861535B02D18306822063703C1E30A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-09/layout.json",
+      "bytes": 159358,
+      "sha256": "77985CCEA46CCF21C7330D7437B22785429D68CED040AD8A83B1D109AC6D7D51"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-09/nestDialog.png",
+      "bytes": 23467,
+      "sha256": "37F5BCAF1E9F82C5A47848837D00FBF16C4672682555ECD070ABB1DA709C44A6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-09/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-09/RUN.json",
+      "bytes": 1628,
+      "sha256": "5F6FBF44256F65281FE0AFF5E503F73F7E80E8D50D0A5D260EE34FB79CFD3DFD"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-09/wave2b.json",
+      "bytes": 679,
+      "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-10/client.png",
+      "bytes": 73990,
+      "sha256": "5D1F14AF6B359AE80345E37AA84BCA049A861535B02D18306822063703C1E30A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-10/layout.json",
+      "bytes": 159359,
+      "sha256": "10939D2C7DE741FF8AF6DE19EDE5F81A504D6BD78554B6725376D900393A5961"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-10/nestDialog.png",
+      "bytes": 23467,
+      "sha256": "37F5BCAF1E9F82C5A47848837D00FBF16C4672682555ECD070ABB1DA709C44A6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-10/occt-framebuffer.png",
+      "bytes": 30485,
+      "sha256": "3F557898F2E9D5A8B91BF0BFC7733A8BBF2B2A969D0657A8283CAF1736842125"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-10/RUN.json",
+      "bytes": 1629,
+      "sha256": "C10751D84D103B0B459DBAAAB604F0BD9461245A131EC113437ADB4CD2654DD1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/nest-10/wave2b.json",
+      "bytes": 679,
+      "sha256": "B2B8EA2D4BF639D37F8D6C8A236B904F1212CD5ABC963F068C22B2CFE711DEED"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-01/RUN.json",
+      "bytes": 1098,
+      "sha256": "05C5F0E8CBB82B5111CBE598536F0A486E370BDCAB5BF3E2C7085CBC5FF755BB"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-02/RUN.json",
+      "bytes": 1097,
+      "sha256": "953B33D5710E2C3CA35A6F06B73EB4F964484F21BABD5B115ED30F2DE54E4E9E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-03/client.png",
+      "bytes": 62922,
+      "sha256": "B3A2F473443DD0F1CA6CC14374D16ADF3F231A59CEDC62F32CE4653E8A506E9B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-03/layout.json",
+      "bytes": 78908,
+      "sha256": "07134E9D9EF14619F552E62A0D236EB67DA44952174E6089A889E2288F766D7E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-03/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-03/RUN.json",
+      "bytes": 1616,
+      "sha256": "95453281451F1134B3E3CD61DF6674E1E88E76914681241DCC2B2C6C9210B6E5"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-03/wave2b.json",
+      "bytes": 669,
+      "sha256": "17B42DC828354EAE2C203537A166AE46B0440479FFAA1935CB00DC450BD3702A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-04/client.png",
+      "bytes": 91939,
+      "sha256": "E01DA84E37D21D773D28448CF76A8C24C996CB52D3E3A9BFC02015841AF82BD2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-04/layout.json",
+      "bytes": 78477,
+      "sha256": "C6387A442F70EC5E8B51E7A19E7C65165D1FBC2B231D22A78C506138E4BAB181"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-04/occt-framebuffer.png",
+      "bytes": 31136,
+      "sha256": "C27076EE1913D2D6923BC48728B5B93D58E6ACC9A8C69DB909D20EC03B83D375"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-04/RUN.json",
+      "bytes": 1610,
+      "sha256": "C5B1963665B117C46F2548613A04B93BC9B03851BC6CC5AB204D839428472D89"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-04/wave2b.json",
+      "bytes": 664,
+      "sha256": "63D10018E3BE7B1412FC2F97BE485D30668D1B8A5D7F0936E6A0B806158C80D2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-05/client.png",
+      "bytes": 94526,
+      "sha256": "433B87A50B163A07B77EDC65D34E61F10CD568964DA10E82DC68E0458D1A702D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-05/layout.json",
+      "bytes": 79682,
+      "sha256": "08DE3E229776CD6DD55FE01730B58172FA035E3B82B1BC2DF4058E66476A99FE"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-05/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-05/RUN.json",
+      "bytes": 1619,
+      "sha256": "EC9967D46A2B963C49A6E3909CB009930532DE79B739BA2BD9FC7064C074AD97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-05/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-06/client.png",
+      "bytes": 85698,
+      "sha256": "1BBBEC55A6BEF8B9531F984C9BF82CE93A7A28BAE1BD58FCFDC09BC7E8621646"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-06/layout.json",
+      "bytes": 92354,
+      "sha256": "620E96AF6E45AE73F8E1E68CFADBDCF182B6E645AB2BCEBDAC57B2A13A45F6B8"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-06/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-06/placementMenuDialog.png",
+      "bytes": 4431,
+      "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-06/RUN.json",
+      "bytes": 1618,
+      "sha256": "0E6BFA9FCB3D450F4E0D8CAF1CD90877A90257B3BA43F2A224AC3E570071046E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-06/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-07/client.png",
+      "bytes": 85698,
+      "sha256": "1BBBEC55A6BEF8B9531F984C9BF82CE93A7A28BAE1BD58FCFDC09BC7E8621646"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-07/layout.json",
+      "bytes": 92355,
+      "sha256": "7BAA3397CD4DE887CC891B3573DE564D6EE5168A1916BA99DB9A42406A2AC3CA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-07/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-07/placementMenuDialog.png",
+      "bytes": 4431,
+      "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-07/RUN.json",
+      "bytes": 1619,
+      "sha256": "2FA4A8445E08C13CE9B23BEC080E4A72C3F327B65FF76E147E3D2D9D6E6840B8"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-07/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-08/client.png",
+      "bytes": 85698,
+      "sha256": "1BBBEC55A6BEF8B9531F984C9BF82CE93A7A28BAE1BD58FCFDC09BC7E8621646"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-08/layout.json",
+      "bytes": 92355,
+      "sha256": "00857E4F5CA200C76D35ED36F993767DF184F39A61766DE174F77B9F15BB7FE8"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-08/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-08/placementMenuDialog.png",
+      "bytes": 4431,
+      "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-08/RUN.json",
+      "bytes": 1619,
+      "sha256": "A73478D24CBD993E7046AFEBB55C321569E1AD5E091559FA0516E61B834BF2F8"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-08/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-09/client.png",
+      "bytes": 85684,
+      "sha256": "C28C3CBB1418A9AF1FEA8AE6A6FB5A876A0612F8557C005FD79AEFCA0DF309E1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-09/layout.json",
+      "bytes": 92355,
+      "sha256": "9C46BA9FD10E52CA5B46E1125B94E66BFBEED2E6B35CB22ADBFDA6328A40BAE2"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-09/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-09/placementMenuDialog.png",
+      "bytes": 4431,
+      "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-09/RUN.json",
+      "bytes": 1619,
+      "sha256": "DD6DAFDDFB74169413C07C9F59AAF288047D0FF22D4FFD9B18851A621FEF4292"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-09/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-10/client.png",
+      "bytes": 85684,
+      "sha256": "C28C3CBB1418A9AF1FEA8AE6A6FB5A876A0612F8557C005FD79AEFCA0DF309E1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-10/layout.json",
+      "bytes": 92355,
+      "sha256": "54264AA721808190E97C6C92031963181A249DDB961428C76423621D28D5D991"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-10/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-10/placementMenuDialog.png",
+      "bytes": 4431,
+      "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-10/RUN.json",
+      "bytes": 1619,
+      "sha256": "288A16F1919F23204953ACD9A7C64BACC8D130905FB49625931135218973F5A9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-10/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-11/client.png",
+      "bytes": 85684,
+      "sha256": "C28C3CBB1418A9AF1FEA8AE6A6FB5A876A0612F8557C005FD79AEFCA0DF309E1"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-11/layout.json",
+      "bytes": 92355,
+      "sha256": "4091E2B102EE17B3BC5A95EE6663AC18D129EA63269C2068143C3E3FB9D0F9C6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-11/occt-framebuffer.png",
+      "bytes": 37239,
+      "sha256": "6D3FEDEA50C5A2BBC8C72A95D05D09FBD7353AE844F8FAF4F3336CA6BD512E42"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-11/placementMenuDialog.png",
+      "bytes": 4431,
+      "sha256": "70ADD3ACA4BECF346A9265BB5E8C2B66977FF656F7422735A36B3A65D92FC868"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-11/RUN.json",
+      "bytes": 1619,
+      "sha256": "C51E587CE0BC9C1C60B6AA63475FEE75601A3801A0FF72185618007E35FBA334"
+    },
+    {
+      "path": "debug_output/wave2b-r55/placement-11/wave2b.json",
+      "bytes": 673,
+      "sha256": "57F69DC009F87C3AA630D508ADFAD189EA49F113A6A2AD070144334D5C388A63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-03/client.png",
+      "bytes": 94889,
+      "sha256": "E0B867B9290B5929000E7B5729A86EC8AC6AFBDAB36D6093B95D9CCC9325162D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-03/layout.json",
+      "bytes": 80945,
+      "sha256": "07F07C20611A13328417FE5A7BB76903AE551526B48785B3B0F29AB2B60A0E07"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-03/occt-framebuffer.png",
+      "bytes": 36956,
+      "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-03/RUN.json",
+      "bytes": 1634,
+      "sha256": "EE0DCDE82BD1553B640479B94C92E2889D1959DC874D51200A90F0054F6FADA4"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-03/wave2b.json",
+      "bytes": 691,
+      "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-04/client.png",
+      "bytes": 94889,
+      "sha256": "E0B867B9290B5929000E7B5729A86EC8AC6AFBDAB36D6093B95D9CCC9325162D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-04/layout.json",
+      "bytes": 80946,
+      "sha256": "3C9C36A17377F29BC43D42B11BC50FCD73EA4DBDEEBAC62D33B7E2A036E47BD7"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-04/occt-framebuffer.png",
+      "bytes": 36956,
+      "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-04/RUN.json",
+      "bytes": 1635,
+      "sha256": "1D5ED740DE7D982C7A840DB3F9846A259A01E391BAB56958CCE6B4D45C2746DC"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-04/wave2b.json",
+      "bytes": 691,
+      "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-05/client.png",
+      "bytes": 94889,
+      "sha256": "E0B867B9290B5929000E7B5729A86EC8AC6AFBDAB36D6093B95D9CCC9325162D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-05/layout.json",
+      "bytes": 80946,
+      "sha256": "A7CB0AA48AD93E409889187ACAC4DA50BCC8149DCCD54FCB01FC187A199AA6E9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-05/occt-framebuffer.png",
+      "bytes": 36956,
+      "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-05/RUN.json",
+      "bytes": 1635,
+      "sha256": "87378AA45168A5D60D2960FB38CD499762BE46208E903779BC9D356D8100E2AD"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-05/wave2b.json",
+      "bytes": 691,
+      "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-06/client.png",
+      "bytes": 94876,
+      "sha256": "723B19005672493B70BD62203C7E024AA4004CC7D100C542F9FC03CDF2EFCE71"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-06/layout.json",
+      "bytes": 80946,
+      "sha256": "E7C32A6D24F46CF00D0C9DE9BA1FEE36815B469C85E19E450FE797C66B125F68"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-06/occt-framebuffer.png",
+      "bytes": 36956,
+      "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-06/RUN.json",
+      "bytes": 1635,
+      "sha256": "A307EFAEE1A299FFBA9E57BD5A83CAC6754B011B555FCF4EE65F5096352C72B9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-06/wave2b.json",
+      "bytes": 691,
+      "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-07/client.png",
+      "bytes": 94876,
+      "sha256": "723B19005672493B70BD62203C7E024AA4004CC7D100C542F9FC03CDF2EFCE71"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-07/layout.json",
+      "bytes": 80945,
+      "sha256": "9B10AF2CBE4038120526F6F4756834A953FD9796EDD82FCB1A5DA7CFA8C01C78"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-07/occt-framebuffer.png",
+      "bytes": 36956,
+      "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-07/RUN.json",
+      "bytes": 1634,
+      "sha256": "E71235411EC431C9533A26EC90A9F5AEC8F072945D02436A619ABEA3089AA3DE"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-07/wave2b.json",
+      "bytes": 691,
+      "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-08/client.png",
+      "bytes": 94876,
+      "sha256": "723B19005672493B70BD62203C7E024AA4004CC7D100C542F9FC03CDF2EFCE71"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-08/layout.json",
+      "bytes": 80946,
+      "sha256": "3263F661111DF341C1123EB4F9E226F3304AAC957798DA4605D4FA0B06CC4DF6"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-08/occt-framebuffer.png",
+      "bytes": 36956,
+      "sha256": "D8FD7BD9BAB73F8873EE32DD76C06AB389D6B0784EF341432D4D0C7B71482A27"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-08/RUN.json",
+      "bytes": 1635,
+      "sha256": "928A43540301DF9165ABA44704807B277CE47D117FC528142E6E912E0466ED63"
+    },
+    {
+      "path": "debug_output/wave2b-r55/pseudo-08/wave2b.json",
+      "bytes": 691,
+      "sha256": "76FB9EB10D50DB5916C80C971811E790BEB7E75FB015067C2E1B98F9ED3B4E97"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-02/client.png",
+      "bytes": 85218,
+      "sha256": "3EE278543152C4E00F4E58A67990C4428A0D2236D47B853633ACF3F647CC1E1A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-02/layout.json",
+      "bytes": 81315,
+      "sha256": "86D13D5472F3D139B7AA7CACDDCD8D416536BAE2C565B291C6CE18252A4A2E7C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-02/occt-framebuffer.png",
+      "bytes": 37256,
+      "sha256": "3055CD8382E43A99E01471BA27248261AEC0CB6385272D689E1C798531AF4B30"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-02/resultSortMenu.png",
+      "bytes": 2617,
+      "sha256": "4B24F76F15EAEBCA5716962224F56583E379D77C043D81B7020039EC2B2FCEAA"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-02/RUN.json",
+      "bytes": 1596,
+      "sha256": "661572C34D84E9CD1C84EC070BACEE35658CDEBFE0DF70DBD8B622A38218B5F0"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-02/wave2b.json",
+      "bytes": 660,
+      "sha256": "0B9AEBB19F35A42798C6D6D70210453935252C448B56EAC567D3CCF79E1B4A7C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-03/client.png",
+      "bytes": 83986,
+      "sha256": "237C34F15447C171D043B65F9BA49276373A12D6D5B943DA8EA4F0ADAACBB362"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-03/layout.json",
+      "bytes": 82847,
+      "sha256": "7BFB696385684EE91967D30D8814711E6003B54DBCD9D0CF8A49767329EFA33F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-03/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-03/resultSortMenu.png",
+      "bytes": 2285,
+      "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-03/RUN.json",
+      "bytes": 1602,
+      "sha256": "C68990D67131EC990A66E940947B1502EF7C347ACAAB482372C52D0D9C85C688"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-03/wave2b.json",
+      "bytes": 666,
+      "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-04/client.png",
+      "bytes": 83986,
+      "sha256": "237C34F15447C171D043B65F9BA49276373A12D6D5B943DA8EA4F0ADAACBB362"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-04/layout.json",
+      "bytes": 82848,
+      "sha256": "55DF5CA84D8B98B3B24FCAAC70CA70F1829F998C20CCF16439C96C0D909CC348"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-04/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-04/resultSortMenu.png",
+      "bytes": 2285,
+      "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-04/RUN.json",
+      "bytes": 1603,
+      "sha256": "CA790569750578C0747C8AB342EEB58B2164EBC6FC97B67CA9966FC6BC841753"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-04/wave2b.json",
+      "bytes": 666,
+      "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-05/client.png",
+      "bytes": 83986,
+      "sha256": "237C34F15447C171D043B65F9BA49276373A12D6D5B943DA8EA4F0ADAACBB362"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-05/layout.json",
+      "bytes": 82848,
+      "sha256": "B0CE04A9780667EB8C943F0198DD148A18655FB2A27990287D3D6B57153CCA28"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-05/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-05/resultSortMenu.png",
+      "bytes": 2285,
+      "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-05/RUN.json",
+      "bytes": 1603,
+      "sha256": "88CF89CE35DC588F4CAF174852EF8A5EC376B4B1F51C205A29F78604410A89CD"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-05/wave2b.json",
+      "bytes": 666,
+      "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-06/client.png",
+      "bytes": 83974,
+      "sha256": "ECEF6D566E0C457679FF524CF03FE431FD28606CC3027D93ECEF601DCB1B2D41"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-06/layout.json",
+      "bytes": 82848,
+      "sha256": "90441635E238627337A717AE34D1E1CC68D9E5810E259A22D3ABB55029ADD983"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-06/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-06/resultSortMenu.png",
+      "bytes": 2285,
+      "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-06/RUN.json",
+      "bytes": 1603,
+      "sha256": "32474F3C4B82D708D0EC125B7529F9DFE8BE20E558267815C9B8DC964561D1B5"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-06/wave2b.json",
+      "bytes": 666,
+      "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-07/client.png",
+      "bytes": 83974,
+      "sha256": "ECEF6D566E0C457679FF524CF03FE431FD28606CC3027D93ECEF601DCB1B2D41"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-07/layout.json",
+      "bytes": 82848,
+      "sha256": "982670057721DE0418D4D17D8F42117391BACD8CA850A769F0B7D6DE2D0DEEC9"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-07/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-07/resultSortMenu.png",
+      "bytes": 2285,
+      "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-07/RUN.json",
+      "bytes": 1603,
+      "sha256": "3720E64FA588B0BF0D79DA0FB190D3D1C091F498EDF8D20F375091062116E691"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-07/wave2b.json",
+      "bytes": 666,
+      "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-08/client.png",
+      "bytes": 83974,
+      "sha256": "ECEF6D566E0C457679FF524CF03FE431FD28606CC3027D93ECEF601DCB1B2D41"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-08/layout.json",
+      "bytes": 82848,
+      "sha256": "698197A0F45D029E5285792C9E322F732400C480F98A13879D78EB1DE50E1090"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-08/occt-framebuffer.png",
+      "bytes": 36978,
+      "sha256": "9850A325892841053DB7D11F48984CFEBEFA0A7EB342B49CAFCBF45ED552943F"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-08/resultSortMenu.png",
+      "bytes": 2285,
+      "sha256": "A614AB54F721376C93639FDD62DFD090B5D0C0369C75871D4817D9D924B66A5B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-08/RUN.json",
+      "bytes": 1603,
+      "sha256": "DAF9FF61871AF70FFBF6E829828466D7018541B5927F1006FEFDDF7997322884"
+    },
+    {
+      "path": "debug_output/wave2b-r55/sort-08/wave2b.json",
+      "bytes": 666,
+      "sha256": "319B01BF9DB9DE4BC1DCFE61D35738EA1ECF4E80E725A05642A6E5A4DEEE6C47"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-02/client.png",
+      "bytes": 66498,
+      "sha256": "35221F050E7028B8A8A8C1AE2023403256E9EE83B05829214742AA30E20B6038"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-02/layout.json",
+      "bytes": 79530,
+      "sha256": "815E604BBD8EFA6014835B8E745216729DF9842AC86E1C05353F7ACC83F0CBF5"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-02/occt-framebuffer.png",
+      "bytes": 5439,
+      "sha256": "FCE9860C915A630C2E8396747B701D7B70CE5524B13811692534B8ADFD52E6C5"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-02/RUN.json",
+      "bytes": 1602,
+      "sha256": "1573FB1474C7F3CA3AFD420A3F3798D103A395DD0BB5AD952FF4170AD213170D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-02/wave2b.json",
+      "bytes": 662,
+      "sha256": "E56A6CADE8AEAAD1B33C98173ECB05AFD7CBDB1A738FE8DEDE494BBE29B38776"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-03/client.png",
+      "bytes": 94954,
+      "sha256": "B49F5C2B0735740B3BF8F17C6CCAEDD6AD7DE4651AD6CDA3733BE6E38164B553"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-03/layout.json",
+      "bytes": 80939,
+      "sha256": "169E872E5CD577639A2A475B2009862BF73EEED1198AD50BBB9A1AEFF840ED74"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-03/occt-framebuffer.png",
+      "bytes": 36986,
+      "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-03/RUN.json",
+      "bytes": 1621,
+      "sha256": "82632090A308FC2848E4EB5AF87E65F967A896798BEBBF48D9F044F63788EC3C"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-03/wave2b.json",
+      "bytes": 680,
+      "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-04/client.png",
+      "bytes": 94954,
+      "sha256": "B49F5C2B0735740B3BF8F17C6CCAEDD6AD7DE4651AD6CDA3733BE6E38164B553"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-04/layout.json",
+      "bytes": 80939,
+      "sha256": "10CC948CC5B8DB08712E33B2B892ACEA22B94957E44F7ABE4BD65DCBBEC425CE"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-04/occt-framebuffer.png",
+      "bytes": 36986,
+      "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-04/RUN.json",
+      "bytes": 1621,
+      "sha256": "7157801DFEA7FF3B0F29BB1422E78EFD1E786F48533F582DA461F0E6BAC4A69A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-04/wave2b.json",
+      "bytes": 680,
+      "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-05/client.png",
+      "bytes": 94954,
+      "sha256": "B49F5C2B0735740B3BF8F17C6CCAEDD6AD7DE4651AD6CDA3733BE6E38164B553"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-05/layout.json",
+      "bytes": 80939,
+      "sha256": "FE141B9AC6FED78F28FB82486937838004B85549B608C0823D925547A8AA961A"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-05/occt-framebuffer.png",
+      "bytes": 36986,
+      "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-05/RUN.json",
+      "bytes": 1621,
+      "sha256": "7D56FCEF0EBC4DB64A5894A88AFC0E080D959D7C4CE7228FB9B5D2279969BEFF"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-05/wave2b.json",
+      "bytes": 680,
+      "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-06/client.png",
+      "bytes": 96263,
+      "sha256": "80EB601188DE58578DC4291EF5B4043B36AB57B23FC770633CB5F8318A2A707B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-06/layout.json",
+      "bytes": 80940,
+      "sha256": "312893F2456C5559C3CF1514F44FA5BD753BFC71649CFF70789D5175B11D3C1D"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-06/occt-framebuffer.png",
+      "bytes": 36986,
+      "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-06/RUN.json",
+      "bytes": 1622,
+      "sha256": "C7ADD64D6A08BE1B72E46124921608F641C63C9328B6D47F73E734EE24DDB76E"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-06/wave2b.json",
+      "bytes": 680,
+      "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-07/client.png",
+      "bytes": 96372,
+      "sha256": "E7D4E989D3F6522A67A2D1B7DC6DB3D5D7672EC0CF90F478F1823089B73390B4"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-07/layout.json",
+      "bytes": 80940,
+      "sha256": "86F28BF3EE675E4A102454654E258BC9C41F4353678369419B603273EB23D28B"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-07/occt-framebuffer.png",
+      "bytes": 36986,
+      "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-07/RUN.json",
+      "bytes": 1622,
+      "sha256": "D8219E450F21E967136A6E91EFD9E413487058227DD4FD6415B2815D87BE98D8"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-07/wave2b.json",
+      "bytes": 680,
+      "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-08/client.png",
+      "bytes": 96346,
+      "sha256": "2FFEC2D0FF7D52E221C467A7497AB995045DC4BC5AB470E93A30116089BEA2D7"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-08/layout.json",
+      "bytes": 80940,
+      "sha256": "31360CA9F584F9ECD05DB2F2324B1EC6FD9B9D5CBF0922C5D0AC03FF7B879474"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-08/occt-framebuffer.png",
+      "bytes": 36986,
+      "sha256": "97A4F46AD6D325510ACDFD69F10BFCA4AB138930D57BD2B9C6D6BC8277A16311"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-08/RUN.json",
+      "bytes": 1622,
+      "sha256": "42F8D49118FB37083ED71F3E75E6FF959E89600337A4CBB639B05C5F455E3632"
+    },
+    {
+      "path": "debug_output/wave2b-r55/static-08/wave2b.json",
+      "bytes": 680,
+      "sha256": "C5215F3EB6C9842F00B859FA157DB34F143C094DC02C4CE11DFC20AFC6F3EB90"
+    }
+  ]
+}

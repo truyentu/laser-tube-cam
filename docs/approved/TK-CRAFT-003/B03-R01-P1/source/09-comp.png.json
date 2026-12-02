@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794192406.3515606,
+  "window": {
+    "hwnd": 3606356,
+    "pid": 11636,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "Cutting seam compensation",
+    "rect": [
+      480,
+      169,
+      886,
+      559
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b03/09-comp.png",
+  "image_size": [
+    406,
+    390
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "5d00cd15b5ec4d6fde15e70fc08ef22a5498383f8ad049b2b029d59ee5acc6ab",
+  "variance": [
+    1299.0831364139217,
+    1230.7738424122326,
+    1016.8341993354013
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [],
+  "filename_control": null
+}

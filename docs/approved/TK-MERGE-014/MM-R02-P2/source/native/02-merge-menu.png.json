@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794730949.8046975,
+  "window": {
+    "hwnd": 134390,
+    "pid": 19852,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      6,
+      0,
+      1370,
+      726
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/manual-merge-r02-native/02-merge-menu.png",
+  "image_size": [
+    1364,
+    726
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "f56faa47d0f0af0b2ca4092e6c28172e8bc3a47272a3e6f670661d5751e47ff9",
+  "variance": [
+    12495.978492565198,
+    12190.983691909802,
+    12526.243328971943
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 1707770,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        979,
+        132,
+        1064,
+        165
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 12128252,
+      "pid": 19852,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        979,
+        132,
+        1069,
+        170
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null,
+  "filename_focused": false
+}

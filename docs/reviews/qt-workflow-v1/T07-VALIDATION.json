@@ -1,0 +1,937 @@
+{
+  "task": "T07",
+  "status": "SUPPORTED_SCOPE_CLOSED",
+  "updated": "2026-11-13T06:49:36.299061+00:00",
+  "scope": "Basic Craft batch UI and source-owned bounded intent; geometric producers OPEN",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r39.exe",
+    "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9"
+  },
+  "full_ctest": "276/276 PASS; preceding continuation, log reviewed here",
+  "fresh_focused": "5/5 CraftUi/LayerUi.BasicCraft PASS this continuation",
+  "helpers": "50/50 PASS; preceding continuation, log reviewed here",
+  "baseline_integrity": "10 selected baselines PASS; preceding continuation",
+  "normalized": [
+    {
+      "state": "craft-comp",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-comp/RUN.json",
+        "sha256": "5add1285e86f5227646fa649aff99870eefe576e7086563c04a2c8fb6bf98482"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-comp/client.png",
+        "sha256": "9c24cc16b1ca7ac9c9dabf5b85d7818584a9b01d625314cc73c43a736cf09920"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-filter-empty",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-filter-empty/RUN.json",
+        "sha256": "4929098ac1a6a083d0ea438c1d5f7bb0b7f570a54a21b8e96f34ae50f7b906c5"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-filter-empty/client.png",
+        "sha256": "ba46188bcf837214220fae34aa74949314899e7720b2846466c327c667fe5291"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-invalid-lead",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-invalid-lead/RUN.json",
+        "sha256": "7519dd96fe0064b237233597c5a1dbb3eae7a6091dce35692fd4c77acd0a075d"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-invalid-lead/client.png",
+        "sha256": "cd3dfbbfd36dcf5b30ed176e9fdabee1e6f6ae5572a399250a068fe0aec5e8ed"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-invalid-micro",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-invalid-micro/RUN.json",
+        "sha256": "8a38c9ebef697c1bc476b220aa9bd9f2e90b930988b85f6f21559207ceff7bc6"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-invalid-micro/client.png",
+        "sha256": "eaf3997e3433dbcce0f70665ffe42fd4a4703ac82a421419005a046108fda14b"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-lead-arc",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-lead-arc/RUN.json",
+        "sha256": "778c7724a5d77f778a9472d2a2756bb94bc48fb58b4f53233beb58fa6c093571"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-lead-arc/client.png",
+        "sha256": "6605dac09188e8dd7cf4f24a038efa8f4d1a75f6f3894e23cf528c1c41af4a26"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-lead-line",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-lead-line/RUN.json",
+        "sha256": "b48b56f0948d237e8fb3c2ea89a6b4e27b059e96638d98b0bd0ac468cda445e8"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-lead-line/client.png",
+        "sha256": "c1aab4684f4e75679793557615cbafe6fe1839a4a58962c79196441a843354b7"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-lead-none",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-lead-none/RUN.json",
+        "sha256": "c8e35b0a6f675b5706576a61b32ed3694f56ac48299d811bea1a4942e26efeca"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-lead-none/client.png",
+        "sha256": "043ea4cfee110fa7a64475ac96460e35ecbde3dcbe1e65898d496f963bb2f652"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-micro-count",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-micro-count/RUN.json",
+        "sha256": "dadfcb739262d0efee48567e936454f94d7edc048a78a952d92693b0aafded86"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-micro-count/client.png",
+        "sha256": "1ec0247469a7a961b7986133489694c8f4d57033a6abc049d34ecdec08776904"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-micro-interval",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-micro-interval/RUN.json",
+        "sha256": "44961abdd66d09b0726853206b76c0be021e7c09a4ac9e2587b738dc0b91465a"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-micro-interval/client.png",
+        "sha256": "beb6b634538e928bb24de7a6f8aa360b6847ecb0d3fbdbc1fd9e7f30f391f8ca"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-micro-tool",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-micro-tool/RUN.json",
+        "sha256": "966b4d8a90b8f94d2f5b23c5322c387bb011fe839860bccdda0a3916b475fa61"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-micro-tool/client.png",
+        "sha256": "c4dfb3e2bcbf60e249957d3baf483db6d836ea16ad0538802ea79d4833303cd5"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-no-selection",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-no-selection/RUN.json",
+        "sha256": "78d0215ac3ba1f1c90e65507f263d4ff5c820397aa8317079a5737230a39030c"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-no-selection/client.png",
+        "sha256": "f852f402b2eafb66c1270cadf9534b1be16d42af5cc4d394d96d4c77a20ffe93"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-start-batch",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-batch/RUN.json",
+        "sha256": "a5b630ce6bd3b17720a9cb9979f234dc892956d522b41b1fcb7b6dbd6a6c373b"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-batch/client.png",
+        "sha256": "d193be80c9081cd7a9d8c19fcbb087f1b88c6559d773fb591142e97381e533d8"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-start-menu",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-menu/RUN.json",
+        "sha256": "5730f925ea691ecd940e31d47954f6acad0ded5a0d8de2a5d93e41ccedbf2f38"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-menu/client.png",
+        "sha256": "48c493095ee301126c78119d2946f19efddc82877fbfc1f2661bebe2064c03eb"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-start-priority",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-priority/RUN.json",
+        "sha256": "712e351943e488911a6803909cdbd14265b74ce53c1cfb86f6a101e947a731ad"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-priority/client.png",
+        "sha256": "174d55b8c1d400f71e8673916450ee0fedac2fc78760eaea20a280eaa8e466d6"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    },
+    {
+      "state": "craft-start-tool",
+      "run": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-tool/RUN.json",
+        "sha256": "3ecf3f198a372d5ab3b2e50e6941f541edd610ca8d80dbf5f2f6d4bd40203ea5"
+      },
+      "image": {
+        "path": "debug_output/qt-workspace-r02/r39c-craft-start-tool/client.png",
+        "sha256": "c4dfb3e2bcbf60e249957d3baf483db6d836ea16ad0538802ea79d4833303cd5"
+      },
+      "inspection": "OPENED_PRECEDING_CONTINUATION"
+    }
+  ],
+  "desktop": [
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/01-empty.png",
+      "sha256": "d46805a79c076bf91417eda4f37e8d87089fbabdbc88095698abfa9b98c550c9",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/01-empty.png.json",
+        "sha256": "ba7a60f4d53bbd9c1ef66812f85efa17376dee0bd8ac3296e4be231343465018"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/02-add.png",
+      "sha256": "3670327899dcfba63285c349195edb2fdf39e7b3a87d4dff3f4a4066c7aaf8a0",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/02-add.png.json",
+        "sha256": "bcd9c18d29e7186687f6b2e04c3919807bc88da4061103f1bde570396bfb0d05"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/03-chooser.png",
+      "sha256": "1147898c6f2dd6d1d0cc808c481cb6cf157aa79212d60754c296d1f302b4edea",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/03-chooser.png.json",
+        "sha256": "ff814a5b76434bbbdca488aa0d75a03b18cd6a9a883aa99cd6ad2150deebd503"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/04-diameter.png",
+      "sha256": "2a893fe1a1298773fa41638b8e8c4e5cc7984604fc0dbcb131932c70f45c15d8",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/04-diameter.png.json",
+        "sha256": "496ca8e0be17e39cde0c410f6e05b3004893e902c3b81083528f2a92ae3a3a49"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/05-parameters.png",
+      "sha256": "ee08638de3c0f90bb576598d1aee657fb3319fff8b0a4f6fa92c879604bc79f5",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/05-parameters.png.json",
+        "sha256": "f86ecc671f118e539caab569ca0e889d2d70b437cdc11746c44f9ee8be3c35be"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/06-circle.png",
+      "sha256": "77d8dff6a73969710a8e79e21adc3cf8cf20d59c1218f937a2e5b89bdc957b18",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/06-circle.png.json",
+        "sha256": "5719ee8b031e7895d33c376e751c3a099e9fa4ef2de734e2d9d7f8f5a213f8b6"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/07-start-menu.png",
+      "sha256": "bcbe24f2ae2ebb62f9900a79216dd2075e6059075e1fda79be82011054210f0f",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/07-start-menu.png.json",
+        "sha256": "03fea78430872cd599b26720954425889680da4fb4c48d4064535deba1ba5a45"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/08-start.png",
+      "sha256": "f7850fa7b6b02440fc06c7c0b93df9aede886f9b271299b914d65054bf4db669",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/08-start.png.json",
+        "sha256": "8aac28f43206d45a9a10f79434a8b277a1eb06132d107a4448559e2da997a22e"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/09-no-selection.png",
+      "sha256": "780e6db6da3ae1c673773e28ae5850c45040650d1a4f7b98d0d83a2cba42a576",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/09-no-selection.png.json",
+        "sha256": "78af19a7d630a99677e11181ce1e8d9676cbfba383f456c9b8c7de3d6671d8fc"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/10-scope.png",
+      "sha256": "534ad213a3df2e9293e767837a37d8663c5ff2876601e17d6af2032adc7ab2e2",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/10-scope.png.json",
+        "sha256": "8a4e99638ee8cb8c09e1e65894c0738f387e783eda4533ebaced0ded223770c2"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/11-all.png",
+      "sha256": "9803020f34869f103ac9afc5042394c002e4c670e67e7d8f550520d0ed09860c",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/11-all.png.json",
+        "sha256": "7c66f28aa8b4a609005fe3104cb2c776897e93c6703634bfb3af512e527dadf2"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/12-start-applied.png",
+      "sha256": "3958a7057ff33ccd9daa2edbce40ef1418bb341b5bb1d31edfdfb12fca9c83c6",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/12-start-applied.png.json",
+        "sha256": "2818b075ab09eb73251efdc19c99b66532cd1c57fb3c53dc525734bcf6a9a8b5"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/13-lead.png",
+      "sha256": "6d29b26cdb05c41c97c961ea97b601f5d330f2f1abb05d4f0a1bcf71beb914fb",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/13-lead.png.json",
+        "sha256": "4d6b96228b4b6e9c44f4738a20f537b259ed791b502f559dd2ca3d956d527c1e"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/14-lead-applied.png",
+      "sha256": "8e24332d22a34d507017f7ba1d0116ad7bbec52d88e1ad0eb5b1a314621fdd81",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/14-lead-applied.png.json",
+        "sha256": "561d6dc84a82af370ae8b56b8f86204798ac3efd8b2f3ec11c34a941af85e75b"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/15-lead-reopen.png",
+      "sha256": "6d29b26cdb05c41c97c961ea97b601f5d330f2f1abb05d4f0a1bcf71beb914fb",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/15-lead-reopen.png.json",
+        "sha256": "aff51fb6c520ef1c9535047cca3975e80994c1ee695ebf39ccc882c8a409c834"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/16-lead-noop.png",
+      "sha256": "a3d8bd7dc8c1a300e5158a198b2c2290b88cf09f85276a019402ddd9b1eeb22e",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/16-lead-noop.png.json",
+        "sha256": "3666cc30a0161107ba6d4d304f6b1aa67680b565b885cb37f1198f31979fe8be"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/17-comp.png",
+      "sha256": "47c9cf09ab50b525c98ae27d1b7f29e0752085694cb52935d55bf0442bf2cd2b",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/17-comp.png.json",
+        "sha256": "05e7ac1e0ec74c70b5d25af4e7d5fc5fb7f6eda723fea41dc4024cc1a6b812a8"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/18-comp-focus.png",
+      "sha256": "7356114a5559ec4fc64d57c8fcb3e0388e5821bba180c37cf698778a0222ca75",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/18-comp-focus.png.json",
+        "sha256": "a596c40e7bfeeb014dc3cd5adc4716a0c302786c6cdd50fe1bfb095816e368c2"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/19-comp-staged.png",
+      "sha256": "eb786fda505fa0663d1d2a1a710d5d80f3602252cb5b3cc1b415a10504d16587",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/19-comp-staged.png.json",
+        "sha256": "427a1017797d1d6fb411ed9a8ef951925d9f7a45d80cba3846fd9fefc2b56dad"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/20-comp-cancel.png",
+      "sha256": "9a31945233a7ae1978a72806426018323b6d6315b90b528a91ea58faf49078e7",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/20-comp-cancel.png.json",
+        "sha256": "b04f38357603b8c3b09b2e6f45471b1276dd45940dd65114fe8cc1b41e6dbd4d"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/21-comp-reopen.png",
+      "sha256": "47c9cf09ab50b525c98ae27d1b7f29e0752085694cb52935d55bf0442bf2cd2b",
+      "inspection": "OPENED_PRECEDING_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/21-comp-reopen.png.json",
+        "sha256": "8294fe3f97d10ec0b8defb465b1f30be64b8431b142814b8e38c45e72eeb0cb7"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/22-comp-focus.png",
+      "sha256": "7356114a5559ec4fc64d57c8fcb3e0388e5821bba180c37cf698778a0222ca75",
+      "inspection": "UNVERIFIED",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/22-comp-focus.png.json",
+        "sha256": "162e8a8ad0c048eb3f65dccd34d50c59beb939a50b3acf2772dc8114a26daacb"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/23-comp-resume.png",
+      "sha256": "47c9cf09ab50b525c98ae27d1b7f29e0752085694cb52935d55bf0442bf2cd2b",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/23-comp-resume.png.json",
+        "sha256": "9deb2c96a9a1cd12bf9e4d8f3eb0f725577a28c1bda8b40e57208eb5f2212d45"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/24-comp-focus.png",
+      "sha256": "47c9cf09ab50b525c98ae27d1b7f29e0752085694cb52935d55bf0442bf2cd2b",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/24-comp-focus.png.json",
+        "sha256": "bc97778bf2f04722c03ec5a006895cc20cde15c504b393a8fff1a8785797adab"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/25-comp-selected.png",
+      "sha256": "f69dc0a6448348c5b9adbc3281fe673d7990ff1db02a9a26747c2702c4294408",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/25-comp-selected.png.json",
+        "sha256": "3a2bf7b7076b6f1d3542fcdb2c90c8d35499b660a87f6f110eebc765164964ff"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/26-comp-staged.png",
+      "sha256": "19b365f1622e5fc7c124b2800d175a95c735fa4da9948c443dce5dbdc3e6cc97",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/26-comp-staged.png.json",
+        "sha256": "7f7a4f0d0a97817133b4f068672f83e7d2c5846f8c2ad25b61c3f7753ca6de18"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/27-comp-applied.png",
+      "sha256": "9b4844208613f87f33c7ae93ccc959d3779479246b3bac61827e0c5883b502d2",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/27-comp-applied.png.json",
+        "sha256": "112f44120364649e0364b85c3edbdb2aface3eab0330f9b9f4ac331fca4661ec"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/29-micro-direct-notice.png",
+      "sha256": "68a22646e70c37ee5049607c7c89040d93973c56f430ea398f8d02a381691b1d",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/29-micro-direct-notice.png.json",
+        "sha256": "c87c7d2697d964cd0dc586f01b1284e457edc2b7b3bb39cf5f3d711e10f16ba9"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/31-micro-batch.png",
+      "sha256": "e98f30d3069c2b7440408ab80d5e01737902ca6f63234c03628c5bd0827e19bd",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/31-micro-batch.png.json",
+        "sha256": "0f3c268cb204066ef12dd3d30f980af5e3f1631e31fa54f826a45196b5e40e19"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/32-micro-selected-error.png",
+      "sha256": "b0afbe5abef5d222d17809ca5e6b475f8c23e6b90bceae7ffb0db3af15db8dba",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/32-micro-selected-error.png.json",
+        "sha256": "1d84149fc581eeadf719ebdb58537b9382a18cc10213e4eac4578e15c641e681"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/33-micro-scope.png",
+      "sha256": "33401e60ec7ccc836050b7a55a80e1035aff403b5f1cd6dde5d40124e8945d6d",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/33-micro-scope.png.json",
+        "sha256": "58373239083e6aeebc0b99f124f498a42f10bf7a1978e1654ef5a37078487f6c"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/34-micro-all.png",
+      "sha256": "87b2a13c80c2a5a2cf26d1226f133c54cff39aa695fb58936130ff5009ad05de",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/34-micro-all.png.json",
+        "sha256": "34a818a9609f8f5e1287d64167de9b724139244004b20f55610b2c06827589fa"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/35-micro-count-applied.png",
+      "sha256": "eaa8b008a2f611ed04401defb0015f31844fbc5d7db7f30e70868494a6675f42",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/35-micro-count-applied.png.json",
+        "sha256": "e40deeb5309220be2efe74a65dd7253bc299e1d0ffb963a60abde88914e4b717"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/36-micro-menu.png",
+      "sha256": "68a22646e70c37ee5049607c7c89040d93973c56f430ea398f8d02a381691b1d",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/36-micro-menu.png.json",
+        "sha256": "acf3859037e3201fb76a9de7837f349f0c511bae09780053f732db83e20f0302"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/37-micro-reopen.png",
+      "sha256": "c5e64c8708ff087fceba2f1ff6b8e22b19cc7a47fcbf033aa188c436c14b1ae5",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/37-micro-reopen.png.json",
+        "sha256": "41a32e3daffe926ac7dca46870a79ba87066de2a68cca78c1fd8d127f330e270"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/38-micro-method.png",
+      "sha256": "b1d8cfb04f9621dc3dbc0dd203124eb975b8238081e3b17eea490035eac02acd",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/38-micro-method.png.json",
+        "sha256": "a18da7cd5f94c7e1929c40c4b11641417b67ef4a44b3d8958ab84d55ba18cf30"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/39-micro-interval.png",
+      "sha256": "a1629d5bad1f98ebe9a6378d9b9a3d1519d4e930d4b9f1245734bf64e63e6cf5",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/39-micro-interval.png.json",
+        "sha256": "921c25c5ac429dc00cad4ce24012ba00c242cebbafe3c9ca1153b63243f07d10"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/40-micro-cancel.png",
+      "sha256": "88ee2c8938a40eb0d4db7bca70b4903c71e929bc7d05d325d0e289425deb4e52",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/40-micro-cancel.png.json",
+        "sha256": "83520d4f67d79615c1ebda44deb5114e67f2ee250fb239984a9583e087489002"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/41-micro-menu.png",
+      "sha256": "68a22646e70c37ee5049607c7c89040d93973c56f430ea398f8d02a381691b1d",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/41-micro-menu.png.json",
+        "sha256": "45a9f8dc47a15fc579a11d2b93adeee556da32951bbc4ee137987d704c9d5f6a"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/42-micro-count-retained.png",
+      "sha256": "c5e64c8708ff087fceba2f1ff6b8e22b19cc7a47fcbf033aa188c436c14b1ae5",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/42-micro-count-retained.png.json",
+        "sha256": "5f783a3dbedd6d6cf8eea744c5c46bb106aac9ebbae3890f481b3e23705d6e71"
+      }
+    },
+    {
+      "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/43-micro-escape.png",
+      "sha256": "4703e4c0c99a34db4518bf5de23d0fa6a750a02eb61f7e0227f0fee6274c67d8",
+      "inspection": "OPENED_THIS_CONTINUATION",
+      "sidecar": {
+        "path": "debug_output/qt-workflow-v1-20261113/t07-r39c-desktop/43-micro-escape.png.json",
+        "sha256": "5cd296f7bc8615d87287b68db1a9a8af6378d91aea1e3c325b0352eaaca97ec3"
+      }
+    }
+  ],
+  "regional_ui": "VERIFIED; 15 captures and 8 pairs opened preceding continuation",
+  "full_workspace": "CONTEXT_MISMATCH",
+  "cosmetic": "ACCEPTED_COSMETIC",
+  "native_capture": "UNVERIFIED; prior FrameArrived timeout, not retried",
+  "remaining": [
+    "picked-point direct start/joint placement",
+    "geometric start/lead/offset/joint producers",
+    "T08-T11 downstream integration",
+    "disk persistence"
+  ],
+  "process": {
+    "agent_pid": 10900,
+    "retained_for": "immediate T08 integrated QA",
+    "user_tubekit_pid": 19852,
+    "user_app": "untouched"
+  },
+  "pairs": [
+    {
+      "state": "start-menu",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\start-menu.png",
+      "reference_sha256": "ba7a42d709f6c76188a72df0ba316d22e8bb52bac0518dd3e3c08313a9fb736b",
+      "reference_crop": [
+        563,
+        324,
+        240,
+        120
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-start-menu\\basicCraftMenu.png",
+      "actual_sha256": "ee6659be29f55e47ca4fa424f3112fc68684b5568043a972b411633bb0e22083",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\start-menu.png",
+      "comparison_sha256": "c3b8dc0c89f655e01d8d3428f8d132d64cd9697bb496c568dc8bbe960133b780",
+      "actual_rect": {
+        "height": 120,
+        "width": 240,
+        "x": 563,
+        "y": 324
+      },
+      "run": {
+        "started_at": "2026-11-13T06:32:06.560574+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-start-menu",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 1240,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:32:12.279766+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "start-batch",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\start-batch.png",
+      "reference_sha256": "fb8147644a855a54134d13d4bb432df55e29bf19b7b3dc52724748758c1d70f3",
+      "reference_crop": [
+        395,
+        81,
+        576,
+        606
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-start-batch\\basicCraftDialog.png",
+      "actual_sha256": "0b45f084b588ba0095f08f29c6efa91278abd33e35bcab1e77cc58abbab4db78",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\start-batch.png",
+      "comparison_sha256": "ca42ed2035961efe247341a570df8df468707af86fc0630a32e29567750533ff",
+      "actual_rect": {
+        "height": 606,
+        "width": 576,
+        "x": 395,
+        "y": 81
+      },
+      "run": {
+        "started_at": "2026-11-13T06:32:12.642300+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-start-batch",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 20804,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:32:18.539164+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "lead-line",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\lead-line.png",
+      "reference_sha256": "b2af7ea35435c83c320d0c2db51c2e74dde478420b5cf5aa4649f81abe760311",
+      "reference_crop": [
+        488,
+        65,
+        390,
+        638
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-lead-line\\basicCraftDialog.png",
+      "actual_sha256": "f42f253d1237104e850036a57c59d457b969c994b742f9db0c3192a3ef38af61",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\lead-line.png",
+      "comparison_sha256": "b4995d86677cd838b1be7c9dc321aa97b76e7910c9877c8fd2d084947383ccd3",
+      "actual_rect": {
+        "height": 638,
+        "width": 390,
+        "x": 488,
+        "y": 65
+      },
+      "run": {
+        "started_at": "2026-11-13T06:31:46.292234+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-lead-line",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 20740,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:31:52.532594+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "lead-arc",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\lead-arc.png",
+      "reference_sha256": "eac2a46ca6869ff37fbeb3617d4b7852c525c0518cfd6e398e916000a90f22e0",
+      "reference_crop": [
+        488,
+        52,
+        390,
+        664
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-lead-arc\\basicCraftDialog.png",
+      "actual_sha256": "6d943c2b64fac7c266280dab596b14eb8157c411cca5d7681cfa374c42651bbc",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\lead-arc.png",
+      "comparison_sha256": "f4919555f4f2b85308c2db641112fa2f3df992db8aaa3a9608f53c916a770c42",
+      "actual_rect": {
+        "height": 664,
+        "width": 390,
+        "x": 488,
+        "y": 52
+      },
+      "run": {
+        "started_at": "2026-11-13T06:31:52.814131+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-lead-arc",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 13848,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:31:59.612208+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "comp",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\comp.png",
+      "reference_sha256": "b85a81631ea425d65ce1566e33a0223153b74a40bdea947825b6945300329b12",
+      "reference_crop": [
+        453,
+        143,
+        460,
+        482
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-comp\\basicCraftDialog.png",
+      "actual_sha256": "084f6aa13981a916aad3f58aa253d0f7ec8d2d753a4dade0dca34645b603fa72",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\comp.png",
+      "comparison_sha256": "9425cc397c6df543ca3b21aad78025c990bcd768cbe9c22b6caf6eef0db01b85",
+      "actual_rect": {
+        "height": 482,
+        "width": 460,
+        "x": 453,
+        "y": 143
+      },
+      "run": {
+        "started_at": "2026-11-13T06:32:18.850657+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-comp",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 19364,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:32:24.711453+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "micro-count",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\micro-count.png",
+      "reference_sha256": "627492af0adc03dca92ca1ad68242807c80755ea1448e765a373c638d4be54f6",
+      "reference_crop": [
+        283,
+        153,
+        800,
+        464
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-micro-count\\basicCraftDialog.png",
+      "actual_sha256": "527a465b034bb2a57f6e024fbd2550233f2d477455127b77cc2975f29756b3f4",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\micro-count.png",
+      "comparison_sha256": "0710620b46754e1fc049624f3c213538f20ef1613f30d1ff5bbb3551cf001d69",
+      "actual_rect": {
+        "height": 464,
+        "width": 800,
+        "x": 283,
+        "y": 152
+      },
+      "run": {
+        "started_at": "2026-11-13T06:32:25.005382+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-micro-count",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 21320,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:32:31.944067+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "micro-interval",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\micro-interval.png",
+      "reference_sha256": "ccf4ec70fa77b5fc4f6b0b62944f2ca81e7512c62201fea31496b3a1cefb1fa1",
+      "reference_crop": [
+        283,
+        153,
+        800,
+        464
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-micro-interval\\basicCraftDialog.png",
+      "actual_sha256": "7306d06ad5406a659593b0798e87f8bb507496b6e4aa63c335461f74e09885d7",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\micro-interval.png",
+      "comparison_sha256": "7528be438478a8659a90a324642fb1d4dd61a26c8d190ae05f08e4c72119cd61",
+      "actual_rect": {
+        "height": 464,
+        "width": 800,
+        "x": 283,
+        "y": 152
+      },
+      "run": {
+        "started_at": "2026-11-13T06:32:32.322343+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-micro-interval",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 13844,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:32:38.355695+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    },
+    {
+      "state": "invalid-micro",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "reference": "docs\\approved\\TK-CRAFT-003\\B03-R01-P1\\screens-v3\\invalid-micro.png",
+      "reference_sha256": "8fd3b498d75c89abacb7e7806c7ef743fc80d76949e6baf78aa12b4109da54d0",
+      "reference_crop": [
+        283,
+        131,
+        800,
+        506
+      ],
+      "actual": "debug_output\\qt-workspace-r02\\r39c-craft-invalid-micro\\basicCraftDialog.png",
+      "actual_sha256": "f95e0f331cf8dfedfc836778d7d417cd55997d754b90a90b3b3ab81c930531af",
+      "comparison": "debug_output\\qt-workflow-v1-20261113\\r39c-pairs\\invalid-micro.png",
+      "comparison_sha256": "822c5bd6f78948bc136788df8d91575a7cf3d2e933c1b4dc7eecb4c752346bb8",
+      "actual_rect": {
+        "height": 506,
+        "width": 800,
+        "x": 283,
+        "y": 131
+      },
+      "run": {
+        "started_at": "2026-11-13T06:32:00.143671+00:00",
+        "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r39.exe",
+        "sha256": "d9ea833bbbf0a9863e7df2f29e39bc7543df22a5afb0e20a7b294de2b23a29e9",
+        "client": [
+          1366,
+          768
+        ],
+        "DPR": 1,
+        "state": "craft-invalid-micro",
+        "scene": "occt",
+        "solverRun": false,
+        "fileImported": false,
+        "fileSaved": false,
+        "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+        "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+        "pid": 18676,
+        "exit_code": 0,
+        "completed_at": "2026-11-13T06:32:06.264034+00:00"
+      },
+      "visual": "REGIONAL_VERIFIED_PRECEDING_CONTINUATION",
+      "full_workspace": "CONTEXT_MISMATCH"
+    }
+  ]
+}

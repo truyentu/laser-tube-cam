@@ -1,0 +1,411 @@
+{
+  "updatedAt": "2026-11-14T17:25:06.074529+00:00",
+  "plan": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+  "status": "T04 GREEN; T05/T06 REVIEW_READY_WITH_REQUIRED_OPEN_GATES; M4 PARTIAL",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r45.exe",
+    "sha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+    "configuration": "Debug; Machine OFF; OCCT ON"
+  },
+  "baseline": {
+    "id": "QT-CRAFT-VIEWPORT-011/CV-R01-P1",
+    "manifestSha256": "EA372236D97AC057FCB78DA7536E93D0DE0758C81D0C60F8F3A35EAA0CCB0C36",
+    "approval": "Existing registry decision; no new implementation approval"
+  },
+  "sourcePins": [
+    {
+      "path": "src/ui/RibbonToolbar.cpp",
+      "sha256": "CB39A1622400DD651C8BEA082ABBD1A197A4AB4CA21A9654D245BBDB1E836A69"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "865E490BF81F1F467ABD9338CE615F57DE48676DDEE0ECCF36B175CAE2D09B1D"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "38804B373C7155B259FFB4200F144E49C7394EAC0A6B9310F21DFA0569F90F1C"
+    },
+    {
+      "path": "src/ui/CamGenerationFlow.cpp",
+      "sha256": "8A5E3FCDBA836A6A19ECAF4F812538C551013D7682D3CCAAA6BCDE047E3C567B"
+    },
+    {
+      "path": "src/core/cam_path_scene.cpp",
+      "sha256": "D67D9574D1FD3C753D7EBC2D4F3041B2C86C61A8E688E90672BDEB8F6F5FC1CA"
+    },
+    {
+      "path": "src/core/cam_path_sampling.cpp",
+      "sha256": "6FE7954A2E5A9383CFBD53D48D7F02C0344CB97345DBC25CA65484CEED88BC0F"
+    },
+    {
+      "path": "tests/test_cam_viewer_ui.cpp",
+      "sha256": "584C89A0D05D769088C8B2AB3FCAC1AA245EFCCF2A41050494DB5384DEC735A1"
+    },
+    {
+      "path": "tests/test_cam_viewport_ui.cpp",
+      "sha256": "1883C73BE5951CE21AF9A46DF08B207BF4A855D0240D832905F729447C763C2A"
+    }
+  ],
+  "checks": [
+    {
+      "label": "display-viewer-green",
+      "command": [
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\layer_ui_tests.exe",
+        "--gtest_filter=CamViewerUi.*"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-display-viewer-green-a23.log"
+    },
+    {
+      "label": "controller-green",
+      "command": [
+        "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\g4_geometry_tests.exe",
+        "--gtest_filter=CamViewportUi.*"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-controller-green-a23.log"
+    },
+    {
+      "label": "final-ctest",
+      "command": [
+        "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "out/build/windows-cam",
+        "-C",
+        "Debug",
+        "--output-on-failure"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-final-ctest-a23.log"
+    },
+    {
+      "label": "final-verify",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "docs/skills/inspire/scripts/inspire.mjs",
+        "verify",
+        "--project",
+        "."
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-final-verify-a23.log"
+    },
+    {
+      "label": "capture-raw",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-raw-a23",
+        "--state",
+        "cv-raw",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-raw-a23.log"
+    },
+    {
+      "label": "capture-start",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-start-a23",
+        "--state",
+        "cv-start",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-start-a23.log"
+    },
+    {
+      "label": "capture-starts-off",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-starts-off-a23",
+        "--state",
+        "cv-starts-off",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-starts-off-a23.log"
+    },
+    {
+      "label": "capture-lead-line",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-lead-line-a23",
+        "--state",
+        "cv-lead-line",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-lead-line-a23.log"
+    },
+    {
+      "label": "capture-lead-arc",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-lead-arc-a23",
+        "--state",
+        "cv-lead-arc",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-lead-arc-a23.log"
+    },
+    {
+      "label": "capture-comp",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-comp-a23",
+        "--state",
+        "cv-comp",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-comp-a23.log"
+    },
+    {
+      "label": "capture-micro-count",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-micro-count-a23",
+        "--state",
+        "cv-micro-count",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-micro-count-a23.log"
+    },
+    {
+      "label": "capture-micro-interval",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-micro-interval-a23",
+        "--state",
+        "cv-micro-interval",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-micro-interval-a23.log"
+    },
+    {
+      "label": "capture-layers",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-layers-a23",
+        "--state",
+        "cv-layers",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-layers-a23.log"
+    },
+    {
+      "label": "capture-stale",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-stale-a23",
+        "--state",
+        "cv-stale",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-stale-a23.log"
+    },
+    {
+      "label": "capture-error",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-error-a23",
+        "--state",
+        "cv-error",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-error-a23.log"
+    },
+    {
+      "label": "capture-rectangle",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-rectangle-a23",
+        "--state",
+        "cv-rectangle",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-rectangle-a23.log"
+    },
+    {
+      "label": "capture-transformed",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-transformed-a23",
+        "--state",
+        "cv-transformed",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-transformed-a23.log"
+    },
+    {
+      "label": "capture-step",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-step-a23",
+        "--state",
+        "cv-step",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-step-a23.log"
+    },
+    {
+      "label": "capture-workspace",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-workspace-a23",
+        "--state",
+        "cv-workspace",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-workspace-a23.log"
+    },
+    {
+      "label": "capture-result",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-result-a23",
+        "--state",
+        "cv-result",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-result-a23.log"
+    },
+    {
+      "label": "capture-empty",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-empty-a23",
+        "--state",
+        "cv-empty",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-empty-a23.log"
+    },
+    {
+      "label": "capture-display-menu",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/capture-qt-workspace.py",
+        "cv45-display-menu-a23",
+        "--state",
+        "cv-display-menu",
+        "--review-build",
+        "r45"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-capture-display-menu-a23.log"
+    },
+    {
+      "label": "comparison",
+      "command": [
+        "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+        "tools/compare-craft-viewport.py",
+        "--attempt",
+        "a23"
+      ],
+      "exitCode": 0,
+      "log": "debug_output/craft-viewport-comparison-a23.log"
+    }
+  ],
+  "pairs": "docs/reviews/qt-craft-viewport/comparisons-a23/PAIRS.json",
+  "pairCount": 17,
+  "inspectedPairCount": 17,
+  "supplementaryStep": "debug_output/qt-workspace-r02/cv45-step-a23/client.png",
+  "requiredRemaining": [
+    "Exact F02 supported-source target revision or separately authorized composite producer.",
+    "F04 concrete target alignment and exact error presentation QA.",
+    "User review/implementation acceptance; full workspace remains open."
+  ],
+  "outsideScope": [
+    "Picked Start/Microjoint",
+    "Physical placed Result CAM paths",
+    "Machining timing",
+    "Native numeric TubeKit solver parity",
+    "Machine/hardware"
+  ],
+  "nativeComputerUse": "UNVERIFIED: failed to write kernel assets / os error 3; authorized exact-app Pillow/GDI used",
+  "fontIcons": "ACCEPTED_COSMETIC",
+  "desktopFinal": {
+    "status": "PASS_SCOPED_BEHAVIOR",
+    "directory": "debug_output/craft-viewport-r45-desktop-a23",
+    "binarySha256": "4426749F3CC02069B669F7B9752C2272F2036458EEEC9D835D07DAF7342471F1",
+    "pid": 8900,
+    "beforeApply": "debug_output/craft-viewport-r45-desktop-a23/before-apply.json",
+    "afterApply": "debug_output/craft-viewport-r45-desktop-a23/after-apply.json",
+    "verification": "debug_output/craft-viewport-r45-desktop-a23/BEHAVIOR-CHECK.json",
+    "savedFixtureSha256": "AD135A8F020E1B0BCB760987959180CF00B00733DA7592095990ED42F024047E",
+    "closedNormally": true,
+    "pidExitVerified": true,
+    "nativeFrame": [
+      1382,
+      744
+    ],
+    "client": [
+      1366,
+      705
+    ],
+    "dpr": 1,
+    "sameContextNormalizedCapture": [
+      1366,
+      768
+    ],
+    "transport": "Authorized exact-app Pillow/GDI; native initialization failed before/after one reset"
+  },
+  "pendingTarget": {
+    "baselineId": "CV-R02-P1",
+    "review": "docs/drafts/qt-craft-viewport/R02/review/CV-R02-P1/REVIEW.html",
+    "approval": "NOT_REVIEWED",
+    "states": 18,
+    "functions": 8,
+    "artifactCount": 120,
+    "snapshotSha256": "46155DDC6C8C566F23A08996D03C9DFB0E5BEE0CD56B4F15D2661A52CB5189E3",
+    "results": "docs/reviews/qt-craft-viewport/R02-RESULTS.md"
+  }
+}

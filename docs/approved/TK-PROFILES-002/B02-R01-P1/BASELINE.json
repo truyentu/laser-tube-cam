@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "format": "inspire-1",
+  "screen_id": "TK-PROFILES-002",
+  "baseline_id": "TK-PROFILES-002-B02-R01-P1",
+  "name": "Standard profiles · B02 R01",
+  "date": "2026-11-09",
+  "approval": {
+    "layout": "APPROVED",
+    "function_map": "APPROVED",
+    "decision": "duyệt,Batch tiếp theo là **B03 Craft**, rồi Nest → Sort/Simulation → Files/Export.",
+    "scope": "B02 R01-P1 as presented: 12 English visual variants and five target function contracts (TK-P21, TK-P22, TK-P23, TK-P24, TK-P25). Preserve SPEC proposals, source gaps, fixture/schematic-only demo and implementation dependencies; no OEM algorithm/validation, Qt/CAM implementation, hardware acceptance, R02 function approval or future batch/destination approval.",
+    "actor": "user",
+    "destination_screen_layouts_approved": false,
+    "inherited_function_ids": []
+  },
+  "implementation_verified": false,
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "TK-P21",
+      "title": "Choose standard profile",
+      "trigger": "Chooser → Square/Rectangle/Ellipse/Stadium",
+      "input": "Profile enum",
+      "condition": "Chooser open",
+      "result": "Open corresponding observed section fields",
+      "cancel": "Back → chooser; Cancel returns to context",
+      "data_effect": "Staged profile only",
+      "evidence": "OBSERVED all four branches, fields and session values; wording normalized in target",
+      "source": "15-chooser / 16-square-section / 21-rectangle-section / 26-ellipse-section / 31-stadium-section"
+    },
+    {
+      "id": "TK-P22",
+      "title": "Section input and radius",
+      "trigger": "Enter numbers → Next",
+      "input": "mm; side(s)/axes/radius; Stadium radius read-only",
+      "condition": "Profile selected",
+      "result": "Stage dimensions; open tube/end page",
+      "cancel": "Proposed invalid inputs remain on section page",
+      "data_effect": "No part until final Next",
+      "evidence": "OBSERVED field counts/values and disabled Stadium R20 at H40. Native numeric fields, finite positive dims, ordered sides, 0≤r≤short/2 and Stadium r=H/2 update are PROPOSED; not OEM ranges",
+      "source": "16 / 21 / 26 / 31 section PNGs; manual PDF13 establishes chooser only"
+    },
+    {
+      "id": "TK-P23",
+      "title": "Tube and end-surface input",
+      "trigger": "Length/wall, X/Z, angle → Next",
+      "input": "mm/degrees; observed L100/t2/Z0 both ends",
+      "condition": "Valid staged section",
+      "result": "Stage tube and active end values; final Next commits",
+      "cancel": "Back returns to same section; proposed validation stays on ends page",
+      "data_effect": "Values only; no angled geometry calculation",
+      "evidence": "OBSERVED matching pages for four profiles; numeric editing, retention, exclusive ±90° angle bound and 0<t<short/2 are proposed envelope checks, not full solid validation",
+      "source": "18-square-ends-settled / 23-rectangle-ends-settled / 28-ellipse-ends-settled / 32-stadium-ends"
+    },
+    {
+      "id": "TK-P24",
+      "title": "Create additional standard part",
+      "trigger": "Final Next",
+      "input": "Staged profile/dimensions, requested1",
+      "condition": "Proposed valid inputs",
+      "result": "Append part, keep earlier parts, display new part/two schematic contours",
+      "cancel": "Target Cancel/errors preserve existing library/current; repeated names not resolved",
+      "data_effect": "In-page array; no automatic Craft/Nest/Sort/Export",
+      "evidence": "OBSERVED Stadium appends second group/current Oblate Width80 X R20; target Stadium naming normalized. Square/Rectangle/Ellipse final creation and naming are PROPOSED, not observed",
+      "source": "32-stadium-ends → 33-stadium-created; B01 Circle is prior source context"
+    },
+    {
+      "id": "TK-P25",
+      "title": "Wizard Back, Cancel and current part",
+      "trigger": "Back / Cancel / close / Escape; select library item",
+      "input": "Staged vs committed values",
+      "condition": "Wizard or loaded review",
+      "result": "Back retains target staging; exits discard staging and preserve parts/current; library item changes current",
+      "cancel": "No new part on Cancel; existing quantity unchanged",
+      "data_effect": "Preview current/selection separate from committed part data",
+      "evidence": "OBSERVED Back navigation for Square/Rectangle/Ellipse. Edited-value retention and non-Circle Cancel/close/Escape are proposed; library simplified, no collapse/group merge rules",
+      "source": "19/20,24/25,29/30 debug Back images; current-source result 33/40"
+    }
+  ],
+  "approved_function_ids": [
+    "TK-P21",
+    "TK-P22",
+    "TK-P23",
+    "TK-P24",
+    "TK-P25"
+  ],
+  "unreviewed_function_ids": [],
+  "sources": [
+    {
+      "id": "TK-MANUAL",
+      "path": "raytools/TubeKit.pdf",
+      "revision": "edition/build match unknown",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "TK-LIVE-B02",
+      "path": "ui-reference/tubekit/B02-source/OBSERVATIONS.json",
+      "revision": "2.0.0.53437",
+      "sha256": "CEDD9CBC829CE928FDE3145470467AD56DBA8ADCACEECA96CAA25CDB04F1CB03"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "b02.css",
+      "sha256": "D5487D874889F2A40E63423DCD2D3D4F20E16FA1968FF6462F0248701C04F089"
+    },
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "0FC7283AF107B6184633CD9BF0B7A293A7C276A5FA1497449BCA976A4F7D2576"
+    },
+    {
+      "path": "CHECKS.json",
+      "sha256": "0C38DADCF896931A305CEAA684AEB15080216DB0ED1326C7D024D68E8C5E2172"
+    },
+    {
+      "path": "fixture-tool/CMakeLists.txt",
+      "sha256": "CA61E9509FD3BACEF32BE2B10D77E82BC2E1F7A1BB3CEAFCFFF253D4BD1BF02A"
+    },
+    {
+      "path": "fixture-tool/fixture.cpp",
+      "sha256": "3D9F5033158ED4CC5766E70FE31AB9B66DC471CDFBDCFC473955B294A7B01B40"
+    },
+    {
+      "path": "fixtures/ong25_segments4.step",
+      "sha256": "F6EACDBFA7D101A6297EBB16CCE8F610899F78E8FAB499B5B9425A8AED5EE12E"
+    },
+    {
+      "path": "fixtures/straight-D50-t2-L200-X.step",
+      "sha256": "D38D57EEF746442C20E3E2AB35176FE6F51325DB8154610183745F8D54A89785"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "DABBCDA0F1DE0A35839708F8AEB82171DD96D1F5F4A792411D10FCF57C4FFAD6"
+    },
+    {
+      "path": "manual/SOURCE_MAP.json",
+      "sha256": "CF69C1DFAB47663575434AF2C544D5AA2888491899CE9952C0AA8ECBF478BF80"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-012.png",
+      "sha256": "6E944456ED5486A5230E446DF34B92CA0DA887B1E6A41596D6BC35A9DB0D9D26"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-012.png.json",
+      "sha256": "CF87E8C99ECD4C882216738A80BA27097A02762CDD3781778106B9E087C7453B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-012.txt",
+      "sha256": "7E4D090228809752931E0C587389EA5E788DFFCAC2992565435396B7ABD44073"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-013.png",
+      "sha256": "C1F8F48F3A02BE52D0E3C323A8E4E4DD82ECAF54BD4C1C7A952419B223E3BEAB"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-013.png.json",
+      "sha256": "0A84B6944A6ED85AA70D61EF63BC8A04288F0915EA88B230861655E5F624D71C"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-013.txt",
+      "sha256": "02E3751D150CFC78C28D55184FD75F554629081D8492C1514EF1D6D407810377"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "6C6577A390FDB695984D3293E94A4C5E9A1E264FE8A0FA8013F565DCE72F6A03"
+    },
+    {
+      "path": "prototype.js",
+      "sha256": "8B5B0C855D548F5AE034CBA8FB251237009D5A2B7628F72F9B9D4FFA081A9582"
+    },
+    {
+      "path": "qa/ellipse-flow.png",
+      "sha256": "9B045A348F9085E0152173744E826A2C018D342C750D90D89471649D61B34923"
+    },
+    {
+      "path": "qa/ellipse-flow.png.json",
+      "sha256": "E8548E7DBF85E9F788C9AC3BD24C2E4DFF8833905BBDDAC19231FF9DDA8BEA8C"
+    },
+    {
+      "path": "qa/import-flow.png",
+      "sha256": "DBEBA205663084F4597EB12B817F40C3418F4B4477AF0FE890CBE3FA99DA0D6B"
+    },
+    {
+      "path": "qa/import-flow.png.json",
+      "sha256": "02185354A0B0563B9D3EF67C3842BBFC8F6321B48EF590978563ACFAC5E0F5AC"
+    },
+    {
+      "path": "qa/profile-flow.png",
+      "sha256": "6026D50E8F61215FEBE8619D6B95C4D86837AD203ECD559E6A57F4E8D087E5F5"
+    },
+    {
+      "path": "qa/profile-flow.png.json",
+      "sha256": "E7F827C0B9ED120A78B3189EA851CE4FF4FF80F5159EB3EB053877202791B2EF"
+    },
+    {
+      "path": "qa/stadium-flow.png",
+      "sha256": "8BBD32F8D169CEC362426F02B402CF746417878CDDFC64F9C925913F433E1C68"
+    },
+    {
+      "path": "qa/stadium-flow.png.json",
+      "sha256": "9587FAA1CC73276C6E2AE40AD84424058802C1673B1756EC3296CAD12930C49E"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "E26BAF0A82F3FD8D4503A52D68C62D5A0AF3B2A8B8EFB38BF9C6009C0B83D820"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "B885912CC8A2FB327DDC85B1C26F5E3EFD155A9E1CC5F1BE8000C1AAA1124BE4"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens-v2/chooser.png",
+      "sha256": "ED2F00003F37B522A88C876DCFD60F812445F53AC90373A8C6FC0A95E4A28004"
+    },
+    {
+      "path": "screens-v2/chooser.png.json",
+      "sha256": "CBA182E00CE8E06754F9AF6800DD2B5A770A6768760168C48FF4FE42101103EC"
+    },
+    {
+      "path": "screens-v2/ellipse-ends.png",
+      "sha256": "F1FE1DEA07D9F5D9E987F1E217AFE9A7EFD93C5B0B4615085296360C72DD543A"
+    },
+    {
+      "path": "screens-v2/ellipse-ends.png.json",
+      "sha256": "13B0AD0769D80C56A5BE05AECAD4FD7618DAC8ADAAD9F6E6D05DA55B4782A692"
+    },
+    {
+      "path": "screens-v2/ellipse-section.png",
+      "sha256": "C61D2FE2B5F7B5E08FBDB7A428B400EF3117BFD3AC99E6A1D8470439B07DFF6E"
+    },
+    {
+      "path": "screens-v2/ellipse-section.png.json",
+      "sha256": "06E2D8464449D499BC145A9898EAC370689FF9E6C56868D57E00EC1555724A35"
+    },
+    {
+      "path": "screens-v2/ends-error.png",
+      "sha256": "90B02A1EE52CB69C935EBA790E6AD207AF65C0836611008F84B37BF3EFD2745B"
+    },
+    {
+      "path": "screens-v2/ends-error.png.json",
+      "sha256": "B3E84356CF6687E148BA2BF9B678D9479404F119243E3AB2A16D40A6EC4FA25F"
+    },
+    {
+      "path": "screens-v2/profile-error.png",
+      "sha256": "6C0ACC1C8D8DECC07D56769BD64354D5D7F71B72D0CABC3123AC2B7901D17323"
+    },
+    {
+      "path": "screens-v2/profile-error.png.json",
+      "sha256": "86A82EFA3B6C65185AB1C15681CEAB476E999CB91E2010AF828B735FF3FF04EC"
+    },
+    {
+      "path": "screens-v2/rectangle-ends.png",
+      "sha256": "4ECE45B64A6A0947A92F67FE8C516C9D7A94D6C927D0E87121F236946CE39BC9"
+    },
+    {
+      "path": "screens-v2/rectangle-ends.png.json",
+      "sha256": "CA62CE1174DC7163850F9A94005F9697A4D9FAF178690D5A9CE0FDF9A78C3DB0"
+    },
+    {
+      "path": "screens-v2/rectangle-section.png",
+      "sha256": "49AC68464CC7F4816AFD0AA1786F4F3D76481F3879D96C75D3E7DF1C6A70F7B9"
+    },
+    {
+      "path": "screens-v2/rectangle-section.png.json",
+      "sha256": "390496FB9569A8A61B86586F9E820EE69CC1008D72C0E9B9E8E776A950696BD2"
+    },
+    {
+      "path": "screens-v2/square-ends.png",
+      "sha256": "15B076D36C4F58C84A96BD3272F73B9289BAC1B1ED156A6C42E8823898D321CA"
+    },
+    {
+      "path": "screens-v2/square-ends.png.json",
+      "sha256": "F905229846F48EA39F2A2C32255FF42BD9DD330DFA830912540A340EB0DD4387"
+    },
+    {
+      "path": "screens-v2/square-section.png",
+      "sha256": "1526F1DA8A2F2E152E28910685FD4EF38439B4E543992B70458BABE2C6E27770"
+    },
+    {
+      "path": "screens-v2/square-section.png.json",
+      "sha256": "A2228B9490801C8F44D0920FC23CC7AD3EA619C2D08DB2976E4DC79DA8E15D1F"
+    },
+    {
+      "path": "screens-v2/stadium-created.png",
+      "sha256": "3433FF020D0102FD371958E7F6104329FC3AAA07FF8AE317F68637DB97A2225A"
+    },
+    {
+      "path": "screens-v2/stadium-created.png.json",
+      "sha256": "60FD4BFC224540D1E45917CE0D14CF0FA7609F77E1A4645DEC56B90C481DAA85"
+    },
+    {
+      "path": "screens-v2/stadium-ends.png",
+      "sha256": "AE967A4028A351AAD7B63C4DC421690978FAD74110402CF10C165C7450D96BE8"
+    },
+    {
+      "path": "screens-v2/stadium-ends.png.json",
+      "sha256": "E9D6446B3EC8191D25B6419598F45FC3366A4DBBE0FA54AA04A5EF4474D02690"
+    },
+    {
+      "path": "screens-v2/stadium-section.png",
+      "sha256": "AC335178D749A118DAEE660B1BC077FCA9C258B7A632F84DE1D3E092934F91DC"
+    },
+    {
+      "path": "screens-v2/stadium-section.png.json",
+      "sha256": "EE0F98A739CFD65BD95064548B10711CEE3D05B3D262262B12041AC328977F7F"
+    },
+    {
+      "path": "source/05-open-fresh.png",
+      "sha256": "05D144056A35E5D355B509F803D14DA2DE965DAF87FBBDFE4DD50711682D8198"
+    },
+    {
+      "path": "source/05-open-fresh.png.json",
+      "sha256": "C46AFEAB2282B7DC40642E07B03D6F7ED0B51D496977BAA73599AF37461C6D13"
+    },
+    {
+      "path": "source/08-step-selected.png",
+      "sha256": "0A75124060197DD890A8E67A3EEA6355AE400FA9B15266A55E4887703BB3B830"
+    },
+    {
+      "path": "source/08-step-selected.png.json",
+      "sha256": "11DDB00EDB2E0C390290665A8614EDC79AB44699CA6D0FFF6BD7E6E170F026BD"
+    },
+    {
+      "path": "source/09-step-z.png",
+      "sha256": "388FA55B5A8A0DCA1E39FCF9A374B032191EDE1895D6703E6315EE1D7EA3A3A5"
+    },
+    {
+      "path": "source/09-step-z.png.json",
+      "sha256": "B5E0D380CC94AF1FE1287E45A6A672A0BF6E607A1AD55A453F7848122E9CFF83"
+    },
+    {
+      "path": "source/11-profile-option.png",
+      "sha256": "36BF75EB10DAE6FD4DE76F51F9C93193435EBB7A779D9D7D163C1045C2DDAB9C"
+    },
+    {
+      "path": "source/11-profile-option.png.json",
+      "sha256": "EDD7150147B5C8F66C1DF854BF8583911CE55D6E3A2AA099E022553EAB60D0F3"
+    },
+    {
+      "path": "source/13-import-result.png",
+      "sha256": "81BCCF4907E1AB7F8A50AB0E7F54A873767211607F5593F75E2EF0B9D95B4F75"
+    },
+    {
+      "path": "source/13-import-result.png.json",
+      "sha256": "64386F80F31BB6A29DE2772B8697DB8AB1FDC73B5D8DB1AFF8CF2B2FA35A15ED"
+    },
+    {
+      "path": "source/15-chooser.png",
+      "sha256": "D69C48AD195A05A4DC0D9E149E76A2DA19AC72529B6FBC68ECB037BE5FCB171A"
+    },
+    {
+      "path": "source/15-chooser.png.json",
+      "sha256": "9492F55410DF92AB5FA917E3B917DAA362D07876E8461AEDB67ACFF200BAECAD"
+    },
+    {
+      "path": "source/16-square-section.png",
+      "sha256": "02397C9C1E9EF8695B1C6B22BD57BC97A3C7CBB55511D8D9F2293EDE97E2C75B"
+    },
+    {
+      "path": "source/16-square-section.png.json",
+      "sha256": "78ACE967494898322AD9E00125576B0A10B26D67E77B324A934E27F5F796F9DE"
+    },
+    {
+      "path": "source/18-square-ends-settled.png",
+      "sha256": "EC9437F8A448A42F2CB63DABB3C1B99F2E8EC3A7BC2FE7B1D5D6BA819EA5BB1A"
+    },
+    {
+      "path": "source/18-square-ends-settled.png.json",
+      "sha256": "D9A6DDCEFDE899E66E570E36B1BE3CE7F3284AC6DE68E4CC7CF53082DF4FCC6D"
+    },
+    {
+      "path": "source/21-rectangle-section.png",
+      "sha256": "4A154BE0ECE0B4B5C6C325C7661DD3801B5495D49FF550C4D9A2FCDA662FF84B"
+    },
+    {
+      "path": "source/21-rectangle-section.png.json",
+      "sha256": "414571003D8E55CAA119BF8C5AA257C1BB9D446C86945F44C974889021712F25"
+    },
+    {
+      "path": "source/23-rectangle-ends-settled.png",
+      "sha256": "6403D28C7052945F89C758E7189F484E0A68FF378FCC911B2B15AEF4B12A5879"
+    },
+    {
+      "path": "source/23-rectangle-ends-settled.png.json",
+      "sha256": "06ED748AB4A863284EB9BD2DFE36E0B0C48CBB350116B16616F3678A645E96D7"
+    },
+    {
+      "path": "source/26-ellipse-section.png",
+      "sha256": "03DFDF7CC0882F7BA24C8C7398E0C9BC26430D1F62EEB5E9149FE07BCA9438C9"
+    },
+    {
+      "path": "source/26-ellipse-section.png.json",
+      "sha256": "929D61126D2C5DC23E525C13805F17A1F0EF63A86B0C059C1EFA86E1CF4564E0"
+    },
+    {
+      "path": "source/28-ellipse-ends-settled.png",
+      "sha256": "C18D0C3D785413ADCCB7E081CF7B1BB806B13F9145EC80884E1DF11D20ADCA68"
+    },
+    {
+      "path": "source/28-ellipse-ends-settled.png.json",
+      "sha256": "732D7B0D12E8D1E9D7F0F36BEC509F231887A272470256A64F96E943852518BA"
+    },
+    {
+      "path": "source/31-stadium-section.png",
+      "sha256": "799EC52476A935ECD14BF15C78DD7DF44E52CEEA67DDDE9587D67E6E9BD2DCBB"
+    },
+    {
+      "path": "source/31-stadium-section.png.json",
+      "sha256": "ADF858A5CB3BC70319029D5988E555E423E753E072B9CBBC85206A221CBD07DE"
+    },
+    {
+      "path": "source/32-stadium-ends.png",
+      "sha256": "FF8402102EF9CFB146840FFF9AFE0FBEEE9F321EF1A39810323E6A30F86536C0"
+    },
+    {
+      "path": "source/32-stadium-ends.png.json",
+      "sha256": "8481D505FD9741084062EA79FEA781401878465F68D3424181732AD478BF553F"
+    },
+    {
+      "path": "source/33-stadium-created.png",
+      "sha256": "3C1C55BF657F44D50BFAE751C78A76B2A12531CBFEF817F1AB7ACA00652E1DB1"
+    },
+    {
+      "path": "source/33-stadium-created.png.json",
+      "sha256": "D182F0A51319AA950824747ABFEC527BDA240AB53096BF3663C3D292FD00800D"
+    },
+    {
+      "path": "source/39-straight-ready.png",
+      "sha256": "F52AC5E9BE4EFFA37913DE04599478337C65FF6F62DB27DA43270922C42870C4"
+    },
+    {
+      "path": "source/39-straight-ready.png.json",
+      "sha256": "DBE2BA05C2F8297300A19813BBB0E59240927AE205A2CCCCE7F4B59EDED416CD"
+    },
+    {
+      "path": "source/40-import-complete.png",
+      "sha256": "56E99F5862E47B1803368CB26860CBDBFFD4C8142DC0A23985C35247F6E3D255"
+    },
+    {
+      "path": "source/40-import-complete.png.json",
+      "sha256": "9B1780D49B87B135CB57002F89FEB191CBF675391C33D0D321851603947971DC"
+    },
+    {
+      "path": "source/42-reopen-import.png",
+      "sha256": "59418B5130706653B804A49B5737CF2013580FE7878706580B5F8BDEB8F80E3C"
+    },
+    {
+      "path": "source/42-reopen-import.png.json",
+      "sha256": "40F7EE6BDEC0AA783B8D51E8914AC8BAAD90BDDC7975FB5901063FF5AE1D2FFB"
+    },
+    {
+      "path": "source/43-import-cancel.png",
+      "sha256": "09558C0FF1B468837AEAED3D1C48F744FE159731E9A2A0B8AAB45F9E6C9D9B00"
+    },
+    {
+      "path": "source/43-import-cancel.png.json",
+      "sha256": "C07579C0EB08546E1C4689629BCA858C4996F991720E5A50913CC874AB2A3F50"
+    },
+    {
+      "path": "source/OBSERVATIONS.json",
+      "sha256": "CEDD9CBC829CE928FDE3145470467AD56DBA8ADCACEECA96CAA25CDB04F1CB03"
+    },
+    {
+      "path": "source/SOURCE-STUDY.md",
+      "sha256": "B4291D7ADDE5320451C96F1FB65F28E3E568AC6F95E24D7045CAD2B3D45C3DFD"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "4EAE0FBD2C0F11CEEBD869260463F091B64F50BCDB68ED3B3D21E57FFCC32AB7"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "4ABF6CD1641B5703054F3A2C2975EFD9E420C11A0708D5D43B693841EED88E1E"
+    },
+    {
+      "path": "REVIEW_SNAPSHOT.json",
+      "sha256": "AB3451D773F5D364D663D8F718F96E40D85AB7714B49A2ED5C2A069468BAC16A"
+    }
+  ]
+}

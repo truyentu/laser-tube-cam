@@ -1,0 +1,50 @@
+[
+  {
+    "type": "click",
+    "selector": "#profile-circle"
+  },
+  {
+    "type": "click",
+    "selector": "#diameter-back"
+  },
+  {
+    "type": "assertText",
+    "selector": "#standard-dialog",
+    "text": "Rectangle"
+  },
+  {
+    "type": "click",
+    "selector": "[data-profile=\"Square\"]"
+  },
+  {
+    "type": "assertText",
+    "selector": "#info-message",
+    "text": "outside this Circle review"
+  },
+  {
+    "type": "click",
+    "selector": "#info-ok"
+  },
+  {
+    "type": "assertText",
+    "selector": "#standard-dialog",
+    "text": "Circle"
+  },
+  {
+    "type": "click",
+    "selector": "#chooser-cancel"
+  },
+  {
+    "type": "click",
+    "selector": "#tool-file"
+  },
+  {
+    "type": "click",
+    "selector": "#new-project"
+  },
+  {
+    "type": "assertText",
+    "selector": "#empty-library",
+    "text": "No parts"
+  }
+]

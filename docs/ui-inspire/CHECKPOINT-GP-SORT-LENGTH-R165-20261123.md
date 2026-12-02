@@ -1,0 +1,17 @@
+# GP R165 Sort Fractional length checkpoint
+
+Updated:23-Nov-2026 Asia/Bangkok. Research only. User requested Sort60/100 with Flycut Segment unchanged.
+
+444 questions:309 RECORDED_BOUNDED/91 inherited/17 OPEN/8 BLOCKED_EVIDENCE/6 N/A/13 DEFERRED;115 baseline IDs retained;25 exact residuals. Full GP PARTIAL; master EXECUTING;18/36 packages DONE_BOUNDED; Qt UNCHANGED.
+
+R165 qualifies an external Sort length discriminator on the same four Arc groups: Face100 orders Right-low,Right-high,Bottom-low,Bottom-high; Face60 orders Right-low,Bottom-low,Right-high,Bottom-high. Yet Arc Flycut with its own SegmentON60/Y/SurfaceOFF returns Bottom-low,Bottom-high,Right-low,Right-high under both external100 and60, with the same visible membership/routes. Raw physical-slot order is controlled and menu strategy Y in both arms. No external-length effect observed in this bounded OFF case; universal independence/internal algorithm and Surface ON behavior remain OPEN. No new Square trial, fixture or coverage-row closure.
+
+[R165 report](../graphic-process/native-evidence/GP-SORT-LENGTH-R165-20261123.md) · [25 residuals](../graphic-process/behavior-survey/handoff/R165-RESIDUAL-HANDOFF.md) · [Research QA](../../debug_output/gp-sort-length-r165-20261123/DOC-EVIDENCE-QA.json)
+
+R165/083: original gp08-arc-array-r0-20261119 active,80x80/R0/t2/L200/eight circles/two ends; no selection/menu/modal/pick/retained own unit. All7 established task history units individually undone; protected next R corner adjust/lower history untouched. External Sort100 reopened072,Cancel073; Arc0.001/Max200/X/SegmentOFF60/SurfaceON reopened081,Cancel082. Restoration Confirm079 reports requirements-not-met/Cancel and creates no established own history unit; no Undo sent for that failure. Square/Batch/Bridge unchanged; inherited Lead/Profile obligations separate. Sort menu mark last observed Face071 versus starting Y025; selection-mark rollback not claimed. Square2/6,Arc4/4/sourcechecksOFF; old locked Results402/600,Count1/two placements/remnants0/198 preserved. Pre-existing unsaved user TubeKit PID18940/main16779300/exact C:/RayToolSoftWare/TubeKit/TubeKit.exe retained for workspace preservation/continuation; no agent-created app. Guarded Pillow main1364x726/window[23,-12,1387,714],editor1188x732; native screenshots/client/DPI/monitor inherited UNVERIFIED. Last input082;083 capture-only. No Save/Export/Delete/kill/discard/product/helper/algorithm/security/approved/prepared change or product build/test.
+
+## Resume boundary
+
+The remaining source-backed branch is SurfaceON under external Sort60, using the qualified independent Face60/100 contrast and matched raw order/Arc SegmentON60. Compare against SurfaceON/external100 evidence from R163; require matched current controls before any stronger claim. R165 qualifies OFF-only absence of effect, not general independence. Do not replay R165 OFF60/100, unchanged R163/R164 arrays, R5 exceptions, normalized Arc-anchor or blocked Check-lead capture. Preserve25 residual gates; Square Surface and generic eligibility stay OPEN.
+
+Fresh inventory/capture/view required. No approval pending. All80 PNGs in this batch opened. Failed after-captures008/018 and capture019 reconciled without mutation replay. Source hash/receipt/count/link QA is separate from native behavior and product acceptance. Do not replay one-shot sync or Undo protected history.

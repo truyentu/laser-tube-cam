@@ -1,0 +1,435 @@
+{
+  "wave_id": "WAVE-2B",
+  "title": "Geometric Sort (Y / Face / Static 4-Arrow), Advanced Auto/Manual Nest & Auto Merge (r55)",
+  "spec_path": "docs/plans/qt-cam/35-wave2b-sort-nest-merge-spec.md",
+  "plan_path": "docs/plans/qt-cam/35-wave2b-sort-nest-merge.md",
+  "cmake_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+  "ctest_exe": "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+  "node_exe": "C:/Program Files/nodejs/node.exe",
+  "python_exe": "C:/Users/admin/.agents/skills/inspire/.runtime/python/python.exe",
+  "build_dir": "out/build/windows-cam",
+  "core_build_dir": "out/build/windows-core",
+  "configuration": "Debug",
+  "max_status_lines": 150,
+  "max_debug_attempts": 4,
+  "supervisor_inbox": "docs/plans/qt-cam/SUPERVISOR-INBOX.json",
+  "audit_log_path": "debug_output/wave2b-baseline/gate-events.jsonl",
+  "pinned_binaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r54.exe": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8"
+  },
+  "updated_at": "2026-11-25T03:36:37+00:00",
+  "hard_constraints": [
+    "4-AXIS VERTICAL/NORMAL CUTTING HEAD ONLY: every SurfaceNode and CamEvaluatedPoint MUST keep |normal.x| < 1e-9 everywhere; BUILD_MACHINE_MODE=OFF; NEVER implement 5-axis bevel head tilt.",
+    "SECTION SYMMETRY LAW: Angle L and Channel U lock rotationDeg == 0 and flipZ == false; Rectangle/Ellipse/Stadium/HBeam allow rotationDeg in {0, 180} and flipZ in {false, true}; Square allows rotationDeg in {0, 90, 180, 270} and flipZ in {false, true}; Circle allows finite rotationDeg and flipZ in {false, true}.",
+    "Preserve approved UI outer dimensions and existing widget names of NestDialog (820x516, B04), resultSortMenu (250x159) & faceSortDialog (430x240, B05), mergeEntryMenu (width 203, MM), StandardPartDialog (B02), and RibbonToolbar/camPlayback (height 43, B07). Zero clipped controls at 1366x768 DPR 1.0.",
+    "On ApprovedToolButton in Qt6, QAction::setMenu attaches the popup to button->defaultAction()->menu(), NOT button->menu() (nullptr).",
+    "Every state-changing Nest, Manual Placement, Sort, and Merge mutation must push an atomic Undo/Redo snapshot; no-op commands (unchanged order, empty static selection, duplicate tail merge failure) MUST NOT add dummy Undo entries or increment contentRevision.",
+    "NEVER run git commands (git is not installed on this workstation) and NEVER write UTF-8 BOM into JSON files.",
+    "NEVER delete any file or directory without explicit user approval.",
+    "NEVER modify docs/approved/ or overwrite laser-tube-cam-ui-r51.exe, laser-tube-cam-ui-pc-r01.exe, laser-tube-cam-ui-r52.exe, laser-tube-cam-ui-r53.exe, or laser-tube-cam-ui-r54.exe.",
+    "Keep docs/PROJECT_STATUS.md and docs/QT_CAPABILITY_STATUS.md strictly under 150 lines; do NOT prepend micro-logs."
+  ],
+  "milestones": [
+    {
+      "id": "W2B-M1",
+      "title": "Domain Schema (flipZ, coEdgeWithPrev), Axial Support Math, .ltcp G3/G4 & Unified Result History",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/project_layers.h",
+        "src/core/result_workflow.h",
+        "src/core/result_workflow.cpp",
+        "src/core/cam_project.cpp",
+        "src/core/cam_job_path_checks.cpp",
+        "src/core/cam_job_consumer.cpp",
+        "src/io/LtcpAuthoring.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T20:39:09+00:00",
+      "summary": "RED schema/API and identical-nest no-op observed; analytic touch/co-edge qualification, flip transforms, legacy-safe codec and unified Result history verified: core 366/366, G4 geometry 147/147.",
+      "completed_at": "2026-11-24T20:55:51+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2B-M2",
+      "title": "Geometric Sort Engine (Sort along Y, Sort by face S-Form & Static 4-Arrow Reorder)",
+      "status": "DONE",
+      "build_targets": [
+        "ordering_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "ordering_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/ordering_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ordering/ResultOrderOptimizer.h",
+        "src/ordering/ResultOrderOptimizer.cpp",
+        "src/ordering/CMakeLists.txt",
+        "tests/test_ordering.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T20:55:51+00:00",
+      "summary": "RED optimizer API and sparse-face S-form observed; all 8 profiles, stock-frame flip/roll, clockwise ties, nested topology/cycle safety, active-face S-form travel reduction and static permutation/no-op history verified: ordering 27/27; G4 148/148.",
+      "completed_at": "2026-11-24T21:04:45+00:00",
+      "verification_steps": [
+        {
+          "step": "build:ordering_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:ordering_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2B-M3",
+      "title": "Advanced Auto Nest (NS-01..02 Multi-Stock, Rotation & Common-Line) & Manual 6-Action Producer (NS-03)",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/result_workflow.h",
+        "src/core/result_workflow.cpp",
+        "src/ui/DocumentController.h",
+        "src/ui/DocumentController.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 2,
+      "started_at": "2026-11-24T21:04:45+00:00",
+      "attempt_notes": [
+        {
+          "attempt": 1,
+          "at": "2026-11-24T21:16:49+00:00",
+          "note": "Root cause: an added locked guard in editableManualResult contradicts existing ManualEdit contract (locked retention blocks Nest/Sort, but permits manual placement edits). Remove this unrequested guard; preserve legacy tests and test new rejection atomicity with stale state instead."
+        },
+        {
+          "attempt": 2,
+          "at": "2026-11-24T21:23:03+00:00",
+          "note": "Isolated existing G4 PortableOpen/ActualSharp SEH: symbolized trace points to NestRequest sourcePartsByPart map destruction in DocumentController destructor; recompiling a failing translation unit alone made PortableOpen pass. Investigate inconsistent incremental object layout after header extension, without weakening tests or deleting artifacts."
+        }
+      ],
+      "summary": "RED advanced Nest/manual APIs and disabled contour fixture observed; GREEN core 371/371 and G4 150/150. Multi-stock/tail-safe atomic inventory, Identical co-edge 304/300, analytic miter/roll, all-eight symmetry, repeats and unified history verified. Header ABI dependency rebuild resolved isolated legacy G4 SEH without logic/test weakening.",
+      "completed_at": "2026-11-24T21:31:05+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2B-M4",
+      "title": "Auto Merge Producer & Qualified Pseudo-Cutting Selection Integration (NS-04)",
+      "status": "DONE",
+      "build_targets": [
+        "core_tests",
+        "layer_ui_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "core_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/core_tests.exe"
+        },
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/core/result_workflow.h",
+        "src/core/result_workflow.cpp",
+        "tests/test_merge.cpp",
+        "tests/test_view_pseudo.cpp"
+      ],
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T21:31:05+00:00",
+      "summary": "RED merge/qualified pseudo selection and stale/locked atomicity; GREEN ResultAutoMerge 3/3, ViewPseudo Wave2B 2/2, core 374/374, layer UI 209/209; stable-ID alias fix and availability >=1 validation verified.",
+      "completed_at": "2026-11-24T22:25:32+00:00",
+      "verification_steps": [
+        {
+          "step": "build:core_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:core_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2B-M5",
+      "title": "Qt UI Dialogs/Menus (B04/B05/MM) & 3-Cycle .ltcp G3/G4 Persistence",
+      "status": "DONE",
+      "build_targets": [
+        "layer_ui_tests",
+        "persistence_ui_tests",
+        "g4_geometry_tests"
+      ],
+      "test_commands": [
+        {
+          "name": "layer_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/layer_ui_tests.exe"
+        },
+        {
+          "name": "persistence_ui_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe"
+        },
+        {
+          "name": "g4_geometry_tests_direct",
+          "kind": "exe",
+          "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe"
+        }
+      ],
+      "required_files": [
+        "src/ui/RibbonToolbar.cpp",
+        "src/ui/MainWindow.cpp",
+        "src/ui/MainWindowManualMerge.cpp",
+        "src/ui/dialogs/LayerDialogs.h",
+        "src/ui/dialogs/LayerDialogs.cpp",
+        "tests/test_workflow_ui.cpp",
+        "tests/test_layer_ui.cpp",
+        "tests/test_manual_merge_ui.cpp",
+        "tests/test_g3_reconstruction.cpp"
+      ],
+      "required_file_substrings": {
+        "src/ui/RibbonToolbar.cpp": [
+          "merge-auto"
+        ],
+        "src/ui/MainWindow.cpp": [
+          "sortResultAlongY",
+          "sortResultByFace",
+          "reviewMoveFirst",
+          "reviewMoveEarlier",
+          "reviewMoveLater",
+          "reviewMoveLast"
+        ],
+        "src/ui/dialogs/LayerDialogs.cpp": [
+          "nestAddStockRow",
+          "nestRemoveStockRow",
+          "placementRotateCw",
+          "placementRotateCcw",
+          "placementFlipZ"
+        ],
+        "tests/test_workflow_ui.cpp": [
+          "reviewMoveFirst",
+          "reviewMoveLast"
+        ],
+        "tests/test_layer_ui.cpp": [
+          "nestAddStockRow",
+          "placementFlipZ"
+        ],
+        "tests/test_manual_merge_ui.cpp": [
+          "merge-auto",
+          "autoMergeDialog"
+        ],
+        "tests/test_g3_reconstruction.cpp": [
+          "flipZ",
+          "coEdgeWithPrev"
+        ]
+      },
+      "require_full_regression": false,
+      "require_baseline_verify": false,
+      "debug_attempts": 0,
+      "started_at": "2026-11-24T22:25:32+00:00",
+      "summary": "RED approved B04/B05/MM dialog and 3-cycle G3/G4 persistence contracts; GREEN layer_ui 209/209, persistence_ui 41/41, g4_geometry 150/150; real sort/nest/merge producers and bounds verified.",
+      "completed_at": "2026-11-25T00:53:32+00:00",
+      "verification_steps": [
+        {
+          "step": "build:layer_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:persistence_ui_tests",
+          "rc": 0
+        },
+        {
+          "step": "build:g4_geometry_tests",
+          "rc": 0
+        },
+        {
+          "step": "test:layer_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:persistence_ui_tests_direct",
+          "rc": 0
+        },
+        {
+          "step": "test:g4_geometry_tests_direct",
+          "rc": 0
+        }
+      ]
+    },
+    {
+      "id": "W2B-M6",
+      "title": "Side-by-Side Build (r55), Full CTest Regression, 15/15 Baselines & Visual QA Closure",
+      "status": "DONE",
+      "build_targets": [
+        "ALL_BUILD"
+      ],
+      "test_commands": [
+        {
+          "name": "full_windows_cam_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-cam"
+        },
+        {
+          "name": "full_windows_core_ctest",
+          "kind": "ctest_all",
+          "build_dir": "out/build/windows-core"
+        },
+        {
+          "name": "python_tools_tests",
+          "kind": "python_unittest"
+        }
+      ],
+      "required_files": [
+        "src/ui/Wave2BDiagnostics.h",
+        "src/ui/Wave2BDiagnostics.cpp",
+        "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r55.exe",
+        "docs/reviews/qt-wave2b/R55-VERIFICATION.md",
+        "docs/reviews/qt-wave2b/R55-EVIDENCE.json"
+      ],
+      "required_file_substrings": {
+        "src/ui/Wave2BDiagnostics.cpp": [
+          "autoMergeDialog",
+          "applyAutoMerge",
+          "sortResultByFace"
+        ]
+      },
+      "evidence_markdown": "docs/reviews/qt-wave2b/R55-VERIFICATION.md",
+      "evidence_json": "docs/reviews/qt-wave2b/R55-EVIDENCE.json",
+      "require_full_regression": true,
+      "require_baseline_verify": true,
+      "debug_attempts": 0,
+      "started_at": "2026-11-25T00:53:32+00:00",
+      "summary": "W2B-M6 DONE: side-by-side r55 856C18EBEFFB21E9980118F9653597ED9D596CE084446DFF78C779BE98025873 (10,204,160 bytes); 8 final production diagnostic states (nest-10..static-08) plus desktop-04.png captured and visually inspected at 1366x768 DPR1 with unclipped camPlayback reorder controls and multi-section NestDialog stock row protection; CAM CTest 842/842, core CTest 472/472, Python 113/113, baseline 15/15 PASS; pinned r51/pc-r01/r52/r53/r54 and StandardPartDialog unchanged.",
+      "completed_at": "2026-11-25T03:36:37+00:00",
+      "verification_steps": [
+        {
+          "step": "build:ALL_BUILD",
+          "rc": 0
+        },
+        {
+          "step": "build:windows-core",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_cam_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:full_windows_core_ctest",
+          "rc": 0
+        },
+        {
+          "step": "test:python_tools_tests",
+          "rc": 0
+        },
+        {
+          "step": "baseline_verify",
+          "rc": 0
+        }
+      ]
+    }
+  ]
+}

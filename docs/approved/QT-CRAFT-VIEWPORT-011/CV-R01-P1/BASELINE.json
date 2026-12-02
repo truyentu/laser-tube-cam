@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "format": "inspire-1",
+  "screen_id": "QT-CRAFT-VIEWPORT-011",
+  "baseline_id": "CV-R01-P1",
+  "name": "Craft / Layer Viewport V1",
+  "date": "2026-11-14",
+  "approval": {
+    "layout": "APPROVED",
+    "function_map": "APPROVED",
+    "decision": "ok,duyệt,tiếp theo",
+    "scope": "Exact presented CV-R01-P1 Craft/Layer Viewport V1: 17 visual states and eight complete CV-01 through CV-08 contracts at English en-US client 1366x768/DPR1. Approves the proposed current-part read-only overlay representation inheriting B07/SL shell: committed start marker, separate lead roles, raw-versus-compensated reference, beam-off gap indication, assigned-layer styling, stable selection, explicit authoring boundary and stale/context isolation. Fonts and equivalent icons remain ACCEPTED_COSMETIC. This is UI/function design approval only; native TubeKit numeric solver parity, picked tools, physical placed Result paths, OCCT/Qt implementation, same-context binary QA, engine, machine and hardware acceptance remain separate T03-T06 gates. Native nonzero Compensation Apply and exact OEM displacement remain OPEN as documented in T01.",
+    "actor": "user",
+    "destination_screen_layouts_approved": false,
+    "inherited_function_ids": []
+  },
+  "implementation_verified": false,
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "CV-01",
+      "title": "Current source cache only",
+      "trigger": "Source/cache refresh",
+      "input": "Paired immutable raw/crafted paths, qualified part/epoch/input stamp and captured layer styles",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Current complete supported source cache; raw normalization limited to demand/Craft stamps",
+      "result": "Show complete sampled geometry; missing/stale/invalid clears old CAM decoration and retains source boundaries",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "No partial or foreign scene; scoped reason visible",
+      "data_effect": "Read-only cache/scene; no derived generation on view",
+      "source": "G4 technical cache contract; manual34/38; T01 source study",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-02",
+      "title": "Committed path start",
+      "trigger": "Existing Display → Path starting",
+      "input": "First committed motion node for each contour; lead entry if LeadIn exists, otherwise first Cut/Engrave node",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "CV-01 current scene and Path starting ON",
+      "result": "White square at actual motion entry; no marker on raw/no-cache scene",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Toggle OFF removes marker; unavailable scene never substitutes boundary traversal as Craft start",
+      "data_effect": "View only; document/Craft/revisions unchanged",
+      "source": "Manual34 white marker; native22/24; precise lead-entry semantics PROPOSED",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-03",
+      "title": "Separate real lead segments",
+      "trigger": "Successful existing Lead Apply",
+      "input": "Actual LeadIn and LeadOut segments; independently optional Line or Line+Arc",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Committed current source geometry",
+      "result": "LeadIn solid red; LeadOut dashed red; sample each separate segment without synthetic joining",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel/failed Apply preserves prior valid scene; no lead drawn when role absent",
+      "data_effect": "Display only; existing explicit Apply owns authoring change",
+      "source": "B03 style + native23/24; red/dashed roles are approved-style adaptation, exact OEM trajectory OPEN",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-04",
+      "title": "Raw vs compensated geometry",
+      "trigger": "Successful existing Compensation Apply",
+      "input": "mm offset and each assigned LayerId",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Valid supported typed cache; actual geometric nonzero offset",
+      "result": "Thin white raw reference; actual path uses assigned layer. Zero offset does not add coincident raw wire",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel/no-op/invalid offset cannot replace valid scene",
+      "data_effect": "No modification of analytic curves or source geometry",
+      "source": "Manual38 white/green; B03/SL adaptation. Native nonzero Apply OPEN",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-05",
+      "title": "Beam-off microjoint gap",
+      "trigger": "Successful existing Microjoint Apply",
+      "input": "Count or Interval mm; width mm; move-start from committed segment order",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Valid typed roles; distinct gap endpoints",
+      "result": "Omit cutting wire through each gap; draw orange dashed indicator over gap only; marker follows actual entry order",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel/invalid keeps prior scene; no invented cutting connection",
+      "data_effect": "Rendering does not change gap count/width or authoring intent",
+      "source": "Manual40/41; native36/43 visible interruptions. Orange dashed indicator PROPOSED",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-06",
+      "title": "Assigned layers and stable selection",
+      "trigger": "Contour click/background, existing layer swatch",
+      "input": "Qualified ContourRef→LayerId, captured eight-layer styles, selection and active view LayerId",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Current part scene; valid refs",
+      "result": "Each Cut/Engrave follows its assignment; selected dotted wire/purple ordinal. Lead/Gap retain role styles. Single swatch click view-only",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Foreign refs rejected; decorations do not add selectable contours",
+      "data_effect": "Selection/swatch never Assign, filter, dirty, stale or alter cache",
+      "source": "SL-02/SL-04, B07; native37 dotted selection",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-07",
+      "title": "View-only and explicit authoring boundary",
+      "trigger": "Display/selection/camera; existing Craft Apply/Cancel",
+      "input": "Current committed scene and staged authoring draft",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Current context and existing operation token",
+      "result": "Display changes only view; successful changed Apply revision once; unchanged Apply no revision",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Cancel discards draft; unsupported/invalid Apply preserves committed scene and revisions",
+      "data_effect": "No implicit Generate/Apply/Nest/Sort/Export; demand/order/placements/source bytes unchanged by view",
+      "source": "B03/B07/G4 contracts; HTML harness only demonstrates local behavior",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "CV-08",
+      "title": "Context and stale isolation",
+      "trigger": "Part/Result/source/New/Open transition or cache invalidation",
+      "input": "Source/Result context and validated cache identity",
+      "units": "Geometry mm / angles deg; view flags unitless",
+      "condition": "Resolve scene for exact active source only",
+      "result": "Clear old CAM overlay immediately on unavailable/source switch; Result keeps existing source-boundary presentation; camera preserved on view-only changes",
+      "cancel": "Existing Cancel/Close/Escape commits nothing; see scoped error behavior.",
+      "error": "Context-raced Apply rejected; failed Apply keeps previous current scene; stale loaded cache not resurrected",
+      "data_effect": "No physical placed Result CAM, machining timing or fake Result for source",
+      "source": "G4 current/stale contracts; native initial Result/source contexts; exact Qt QA pending",
+      "review_status": "NOT_REVIEWED"
+    }
+  ],
+  "approved_function_ids": [
+    "CV-01",
+    "CV-02",
+    "CV-03",
+    "CV-04",
+    "CV-05",
+    "CV-06",
+    "CV-07",
+    "CV-08"
+  ],
+  "unreviewed_function_ids": [],
+  "sources": [
+    {
+      "id": "input-1",
+      "path": "approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119F184563C663FBFC566EFC971889743625FAF026849BD8B3ADB305C0F0957"
+    },
+    {
+      "id": "input-2",
+      "path": "approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4"
+    },
+    {
+      "id": "input-3",
+      "path": "approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266DB5FA5D11F031C61AE48F4723055C0325EC06C31E42077C1BF1220C0F010"
+    },
+    {
+      "id": "input-4",
+      "path": "raytools/TubeKit.pdf",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CAPTURE-MATRIX.json",
+      "sha256": "1A3A0258730BCFCA683F9C71866529D97ED543D21B813188849976D3F17AC7B7"
+    },
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "C435908EA900ECD47F62383CBFC5B9364A29511CF20830466936E480E227BCB8"
+    },
+    {
+      "path": "FIXTURES.json",
+      "sha256": "21C73B90AEEAF28693BE3FA9BA6019F2F2C8DB2A37BA9EB8A180312F398C8719"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "0FEAC33ABC4C531A52D7862225DD985CB449CBC4FB8A93103D27426E3F43B14B"
+    },
+    {
+      "path": "INHERITANCE.json",
+      "sha256": "184E63D0A909F5E69723A7163F43239E2C3C6CCE3F96E9D7D5EAD8632B18FE87"
+    },
+    {
+      "path": "layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "45ED48538AE294446E00F171FF4D5E110A3F17FC01688FA941E643E6A37DCCF4"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "3B1C68BD83B0EE73014864504BB1BD0BE3DB63AF24FE3A708A134D9EA5074A26"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "67F9935F5BA1D31186A76789681E3175770F3A3DB4F44245314AAC5AC6B7C7F8"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens-v3/comp.png",
+      "sha256": "498EAFC6832C0DC363164367D814D3F0828206D8A26FDA990FF0015261270AB0"
+    },
+    {
+      "path": "screens-v3/display-menu.png",
+      "sha256": "524231515873358A8F0286D19DC25C3139CB98DB0AFA315120321AED903455FC"
+    },
+    {
+      "path": "screens-v3/empty.png",
+      "sha256": "F44AC8661257BAC3AB328A280F213AAA320785C8DF644E69703D40EE4938A1C9"
+    },
+    {
+      "path": "screens-v3/error.png",
+      "sha256": "0F80359BD525E1658E1B04F44A82C0DBC1F41AACB052E790FA4A3E1BD4D0D105"
+    },
+    {
+      "path": "screens-v3/layers.png",
+      "sha256": "CBD9E9DD1FEE79F9D80A151EFF90DA916FC54CD2CF8AA643C347637647CEE2DF"
+    },
+    {
+      "path": "screens-v3/lead-arc.png",
+      "sha256": "6038B4155474670C0DE2184DBAECACA223223CBA06D07144863A8746153E6FC0"
+    },
+    {
+      "path": "screens-v3/lead-line.png",
+      "sha256": "174C86B5799FF7FA631C3F54443E27DC54BF0F6B6A29CF26E5787DBCF18F593C"
+    },
+    {
+      "path": "screens-v3/micro-count.png",
+      "sha256": "35295D9AC44C6255CF02ADB9E7732501C8C25BE9C034BB0FBB6CDF8A9812BB21"
+    },
+    {
+      "path": "screens-v3/micro-interval.png",
+      "sha256": "F26450851737A74E3C656DCD108FF0B893F99843D6B85F3328339CD170261E4C"
+    },
+    {
+      "path": "screens-v3/raw.png",
+      "sha256": "87056517B6DC75F765FFDA55D4E84B15E00B87976C7C1E4931CF21BEE540912D"
+    },
+    {
+      "path": "screens-v3/rectangle.png",
+      "sha256": "6D210A6971CEA5F3E6D9D62E40C1D76424225FB92CCA0A758A19A162C3DBCC10"
+    },
+    {
+      "path": "screens-v3/stale.png",
+      "sha256": "22DE0F50ED437D47C98A6ACB50D1E7AADAA30673651300E8DE71F16DA174E066"
+    },
+    {
+      "path": "screens-v3/start.png",
+      "sha256": "B4E70DB5348A74B2AB268A28E78D74064C1D3F446A9F068C6E6057C35C06E683"
+    },
+    {
+      "path": "screens-v3/starts-off.png",
+      "sha256": "C776E692223171759D2F382590C09F11B2747E70A34D350CE3B1325191C927E8"
+    },
+    {
+      "path": "screens-v3/transformed.png",
+      "sha256": "797F0E2A1C791E072A0B612DD3F6415A2B3E49A2DFDAF137C0EFD4A825F49F37"
+    },
+    {
+      "path": "screens-v4/result.png",
+      "sha256": "812333CFB77CF59086D0F327C3C1678C1ECB7F918F88207C8D25DCDD7B8080FF"
+    },
+    {
+      "path": "screens-v4/workspace.png",
+      "sha256": "F0CEAE28C815399F16F7AA7F7EF2B44245434463416DAC63F2C12C197176DB13"
+    },
+    {
+      "path": "source/b07-part.png",
+      "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950"
+    },
+    {
+      "path": "source/manual-38.png",
+      "sha256": "83E538AFE8B6264F2B895609C48FDE2ED8FF597D64AF7A346CFD97D830411202"
+    },
+    {
+      "path": "source/native/01-main.png",
+      "sha256": "0CED11ED63524F8367F250E3EDAA4DDC8A3BDA0051163ABBA33945BA8E70042C"
+    },
+    {
+      "path": "source/native/01-main.png.json",
+      "sha256": "2A0BC2A2E9BC5B58C3182AB64D71C14B3F6ECF7B34878285AB8E9BF06B4115F4"
+    },
+    {
+      "path": "source/native/18-square-created.png",
+      "sha256": "3CE516217C725959DBE5E28624333066FACDF0713E7A9395CA501661A372F5E1"
+    },
+    {
+      "path": "source/native/18-square-created.png.json",
+      "sha256": "1D3DFAEB9F80495EE9016AB1758B35F6935B7B0B93684E30EB00F29F676E3D82"
+    },
+    {
+      "path": "source/native/20-start-dialog.png",
+      "sha256": "F1783E709D1922240239AF17867084277D7C331957FFF6392E77C21EA4549BCE"
+    },
+    {
+      "path": "source/native/20-start-dialog.png.json",
+      "sha256": "F5475CCBC4B04FBCBAA9DB20AA553EA502EC1C78D67B898C3F5DC5C32F9F04A1"
+    },
+    {
+      "path": "source/native/21-start-all.png",
+      "sha256": "E8DBF76EA821E79AF248D6E21D2580118B011785700139BDF98529F47134F7D9"
+    },
+    {
+      "path": "source/native/21-start-all.png.json",
+      "sha256": "17E9ED6473EFA9DEF237FA126AAF2948AD83C652D50026C16AA8A2299E24F03F"
+    },
+    {
+      "path": "source/native/22-start-applied.png",
+      "sha256": "8173150AD5FA1D8AD9E7325EA2471E763C938CB719C5D2B8F9B99C6409FD30F2"
+    },
+    {
+      "path": "source/native/22-start-applied.png.json",
+      "sha256": "2255A2436BC6543E9834E782E692C9B6D3B415544AFA7D1FB5360DF3A1668EBD"
+    },
+    {
+      "path": "source/native/23-lead-dialog.png",
+      "sha256": "F47690D4833DE14E3B1D81FFE91FFF6F8AEEB775F6F2ED5EC27C9978CD71B3CC"
+    },
+    {
+      "path": "source/native/23-lead-dialog.png.json",
+      "sha256": "51DE77D79BA5CF33C8F9C5F30610F45F3384D219EC923302AAAE54FD22FEA308"
+    },
+    {
+      "path": "source/native/24-lead-applied.png",
+      "sha256": "6FD3E9855CB764E6E0C7786A67062DF7A6F770A548859A65EF7E8B6C43A4A5BB"
+    },
+    {
+      "path": "source/native/24-lead-applied.png.json",
+      "sha256": "5E685AA71F259D18CB0C0321D1ACB25E449F0410D23D7C02A7FB71F31E42E5AA"
+    },
+    {
+      "path": "source/native/25-comp-dialog.png",
+      "sha256": "5D00CD15B5EC4D6FDE15E70FC08EF22A5498383F8AD049B2B029D59EE5ACC6AB"
+    },
+    {
+      "path": "source/native/25-comp-dialog.png.json",
+      "sha256": "36B8D495DAA067284464DC41CE8AE6E1C43FB573DB7C666E7CD550344853BFC2"
+    },
+    {
+      "path": "source/native/26-comp-cancel.png",
+      "sha256": "6FD3E9855CB764E6E0C7786A67062DF7A6F770A548859A65EF7E8B6C43A4A5BB"
+    },
+    {
+      "path": "source/native/26-comp-cancel.png.json",
+      "sha256": "0F6541F9AB9A2E8F7AB980909FB2E51BFBBF09EE58D39A7EC02D7CD734887593"
+    },
+    {
+      "path": "source/native/28-micro-dialog.png",
+      "sha256": "AEDE417B6DE8918541A183E4BB4F67BA7B1E940B3032638594C96FBEA482C194"
+    },
+    {
+      "path": "source/native/28-micro-dialog.png.json",
+      "sha256": "4B8B3F8986FE2F72749633340C7D283772ABB9DDF7CB7569B801CAFC43C4FCAD"
+    },
+    {
+      "path": "source/native/29-micro-all.png",
+      "sha256": "D1B26FC8764E033E61CEFD382CFD5180DF80DEB0BC351B7CD0BA25543A145881"
+    },
+    {
+      "path": "source/native/29-micro-all.png.json",
+      "sha256": "73955AF1E6F2069A5A4712892190B9612DEA5643A0466AA7F631C12C8541816B"
+    },
+    {
+      "path": "source/native/30-micro-count-applied.png",
+      "sha256": "4E31905E7B7313D58D7BA622D6DA21ADA14D4D69FEB5574368EF67878640481F"
+    },
+    {
+      "path": "source/native/30-micro-count-applied.png.json",
+      "sha256": "EC98D84D2113C81401B71E6DFFAA18175728286676D2BAC959A3E12462282B29"
+    },
+    {
+      "path": "source/native/31-display-menu.png",
+      "sha256": "BAF2D496A2F1D12D181E5BCD52C18B6D6F54253FE03BA385F97ED9D2C6C85824"
+    },
+    {
+      "path": "source/native/31-display-menu.png.json",
+      "sha256": "685A468E8301C3D61C4BE02D86CC0C30B0514A73505E63CC2716B6A48B487061"
+    },
+    {
+      "path": "source/native/32-processing-path-on.png",
+      "sha256": "32B1F4D4FE94ED4DE08EE4C5FD7BECDFDA0478ECEFC6488969E5134FC7B96055"
+    },
+    {
+      "path": "source/native/32-processing-path-on.png.json",
+      "sha256": "129AEFF361D075816B88CC337878464AA04BB2E62FB930C770A510261844421C"
+    },
+    {
+      "path": "source/native/35-display-menu.png",
+      "sha256": "718C7979DE88FE5C173D2880D01EE24DF6DD6FBAF9451399C87B7ED940AB0E84"
+    },
+    {
+      "path": "source/native/35-display-menu.png.json",
+      "sha256": "E195BA385CCDD41BB87931B2730F7BA5B05B4CCA30E17F79C260E988DEBB270C"
+    },
+    {
+      "path": "source/native/36-wireframe.png",
+      "sha256": "969A6C6D2D0493A4152F790E129B65BF204989BB4476EC4432C1BFDFDB936705"
+    },
+    {
+      "path": "source/native/36-wireframe.png.json",
+      "sha256": "A231C9AE206DFB6AA764B701CB0670CF84262826493938E5281C1182292DF37C"
+    },
+    {
+      "path": "source/native/37-selected.png",
+      "sha256": "D6BA6A81AF7D0C550BF54FCAF88A04FC01A56FCE90BB6C51A171D5A9DFB1DC8B"
+    },
+    {
+      "path": "source/native/37-selected.png.json",
+      "sha256": "6E5C92DCC995F31F0FFDF37F26C439C615E95393C3CF12D69726CCE67C3F1CD6"
+    },
+    {
+      "path": "source/native/40-micro-selected.png",
+      "sha256": "4707EF8477530498DF23B3AB694AE1BF0C38397AD0429845DACD2E3F87154016"
+    },
+    {
+      "path": "source/native/40-micro-selected.png.json",
+      "sha256": "99EE7A1355153796B383B5F8829290A90E0A0DDC79C846403262D647CD0E260C"
+    },
+    {
+      "path": "source/native/41-micro-interval.png",
+      "sha256": "BEAB6B2F7A8ADB908112B140937BF16B04330BA2CC0110DBE840978053AF3756"
+    },
+    {
+      "path": "source/native/41-micro-interval.png.json",
+      "sha256": "1BB2D21B58540770B5F6760133D9B70E3CF437CF60946B19B4DF02CD95CEBAF4"
+    },
+    {
+      "path": "source/native/42-micro-interval-applied.png",
+      "sha256": "7770234D79A4EF82B5CE2EBC01E55E5ABF7742340CDF14C4B580A2D8FBF132FC"
+    },
+    {
+      "path": "source/native/42-micro-interval-applied.png.json",
+      "sha256": "6678E1755C218E977D13E49F7DC2303263B431CE5BBEDA7D751145F3AA45BF28"
+    },
+    {
+      "path": "source/native/43-interval-deselected.png",
+      "sha256": "BBB1986862C4F58D85B119D3A5E0B04DE9566CD0B840F3C942627933EE74FF27"
+    },
+    {
+      "path": "source/native/43-interval-deselected.png.json",
+      "sha256": "3774A619D763067454B69A958604A3149B424551174F475CC856D978DD18569A"
+    },
+    {
+      "path": "source/native/49-final-source.png",
+      "sha256": "9B5515FFEE0B39D5B14B4626B72B7D0AFA2892F4512A3EAF486D5A5F0D10FC54"
+    },
+    {
+      "path": "source/native/49-final-source.png.json",
+      "sha256": "AB33ACAF5EC0E099208CFA296B576373895C45CFE2F181DC6F2A2B9D024044C0"
+    },
+    {
+      "path": "source/native/OBSERVATIONS.json",
+      "sha256": "BAF731D223A78E9C9D51A0D8EB301191926770F6AAF9843EA74AEA9A9224893C"
+    },
+    {
+      "path": "source/sl-workspace.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "C2FC4A20EF165F68C436BB7E44A0E8426F88B5A6A0578C585F40EDAD552A9C41"
+    },
+    {
+      "path": "T01-SOURCE-STUDY.md",
+      "sha256": "C46BCD238DEB397948CA98CC0C78C28CBE40764735987594697540FC4B7CCDBA"
+    },
+    {
+      "path": "UI-DELTA.md",
+      "sha256": "20D2C09F016F42820C9CC72DBD610B80AF4C0F76F4D8CEFBC9DD9005A295B3ED"
+    },
+    {
+      "path": "viewport.css",
+      "sha256": "2F96CF367B61ADF93331B5215D0A9B84D81FC825464856421D2F5749C0B00C7C"
+    },
+    {
+      "path": "viewport.js",
+      "sha256": "B9B368D1DF6061280802417AC04BC6DC213F7FA91A639E1FF21B987006E33EC7"
+    },
+    {
+      "path": "workflow-checks-v4.png",
+      "sha256": "0CCB9F9519F5E2330B4209E73E454FA628CC10C3EC9CFBDD9BC96BAA92CF6817"
+    },
+    {
+      "path": "workflow-demo.html",
+      "sha256": "650A7FC1EC37D704DF9C80C32722F75729A73339A01BA97E81AAB67C4271F3F3"
+    },
+    {
+      "path": "REVIEW_SNAPSHOT.json",
+      "sha256": "308E8D5ED44B08580E3445891055D50360E707F06ECBBEB7BD70EB9A5E27A2E9"
+    }
+  ]
+}

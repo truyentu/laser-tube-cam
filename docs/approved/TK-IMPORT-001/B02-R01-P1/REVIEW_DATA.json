@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "data": [
+    {
+      "key": "parts[]",
+      "origin": "Local fixtures / staged user input",
+      "unit": "mm, degrees, integer parts",
+      "ownership": "In-page review only, no persistence"
+    },
+    {
+      "key": "staged_profile / staged_import",
+      "origin": "User form",
+      "unit": "mm/degrees/axis/flags",
+      "ownership": "Uncommitted until final Next/Open; Cancel preserves existing parts"
+    },
+    {
+      "key": "current / selected_contours",
+      "origin": "Review interaction",
+      "unit": "Local array index / contour IDs",
+      "ownership": "View/selection; separate from requested quantity"
+    },
+    {
+      "key": "Results",
+      "origin": "Not generated",
+      "unit": "none",
+      "ownership": "Future Nest batch"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Main → Add",
+      "to": "Import / Standard Part",
+      "status": "B02 draft NOT_REVIEWED"
+    },
+    {
+      "from": "Open / final Next",
+      "to": "Main with appended part",
+      "status": "Local fixture only; no automatic process/nesting"
+    },
+    {
+      "from": "Cancel",
+      "to": "Existing main context",
+      "status": "Preserve committed parts/current"
+    },
+    {
+      "from": "Craft → Nest → Sort/Simulation → Files/Export",
+      "to": "Following review batches",
+      "status": "Not implemented by B02; .ltcp primary / CAM–Machine boundary retained"
+    }
+  ],
+  "open_items": [
+    "Manual/build revision match UNKNOWN; session values are not established factory defaults.",
+    "eedf import, arbitrary models/units, Y/Manual direction results, outer-wall/nested-hole/marking-layer consequences remain OPEN.",
+    "Square/Rectangle/Ellipse final OEM creation, OEM validation, numeric editing, nonzero end calculations and duplicate naming remain OPEN.",
+    "HTML uses fixed schematic SVG, no real CAD/STEP parser, Craft, nesting, sorting, persistence or hardware integration.",
+    "Native plugin capture remains NOT_FIXED; authorized TubeKit fallback used. Existing approved R02 bytes remain unchanged."
+  ],
+  "screen_id": "TK-IMPORT-001",
+  "title": "Import parts · B02 R01",
+  "functions": [
+    {
+      "id": "TK-I01",
+      "title": "Open Import and choose file",
+      "trigger": "Plus → Add from file; select a file row",
+      "input": "STEP/STP; eedf described by manual",
+      "condition": "CAM workspace",
+      "result": "Open file/preview/options window; selecting a file does not add a part",
+      "cancel": "Cancel/close/Escape preserves committed parts/current part",
+      "data_effect": "Staged filename only",
+      "evidence": "OBSERVED dialog and STEP selection; target fixture list, close/Escape and option reset PROPOSED; no actual file reading",
+      "source": "PDF12/13; 05-open-fresh / 39-straight-ready / 43-import-cancel"
+    },
+    {
+      "id": "TK-I02",
+      "title": "Recognize section and extrusion direction",
+      "trigger": "File selection; Auto/X/Y/Z radio",
+      "input": "Axis enum; source geometry/units",
+      "condition": "Import open",
+      "result": "Recognized section or failure text with preview; user checks agreement before Open",
+      "cancel": "Failed target fixture stays open with proposed explanatory error",
+      "data_effect": "No part before successful Open",
+      "evidence": "OBSERVED Auto success for straight fixture; failed original on Auto/X/Z. Target fixture axis switches are staged demonstrations, not recognition calculations; Y and Manual branch OPEN",
+      "source": "08-step-selected / 09-step-z / 39-straight-ready; PDF12/13"
+    },
+    {
+      "id": "TK-I03",
+      "title": "Import options",
+      "trigger": "Toggle Profile / section steel, nested-hole, outer-wall, marking layer",
+      "input": "Boolean flags; lead-in/out mm",
+      "condition": "Import open; lead fields enabled only for section steel",
+      "result": "Stage options; target commit retains selected values on in-page fixture",
+      "cancel": "Cancel discards target staged choices; no committed part mutation",
+      "data_effect": "No real layer, hole or process calculation",
+      "evidence": "OBSERVED fields and Profile enabling lead fields3mm. Source persisted Profile across return/reopen; target resets on fresh open. Other option consequences and bounds PROPOSED/OPEN",
+      "source": "11-profile-option / 35-open debug / 39-straight-ready; PDF12/13"
+    },
+    {
+      "id": "TK-I04",
+      "title": "Commit recognized import",
+      "trigger": "Open",
+      "input": "Fixture source name, D50/t2/L200 mm and option values",
+      "condition": "Successful fixture; proposed non-negative finite leads when section steel",
+      "result": "Append one part and make it current, retain existing parts, Results empty",
+      "cancel": "Empty/failed/invalid proposed leads stay in dialog; create nothing",
+      "data_effect": "In-page array only; no STEP parser or disk write",
+      "evidence": "OBSERVED successful append, source filename and dimensions. Target validation, repeated import/collision policy and error staying open PROPOSED",
+      "source": "39-straight-ready → 40-import-complete"
+    },
+    {
+      "id": "TK-I05",
+      "title": "Preview visibility and Cancel",
+      "trigger": "Preview checkbox; Cancel",
+      "input": "View boolean / exit",
+      "condition": "Import open",
+      "result": "Toggle schematic preview; Cancel returns to preserved library/current",
+      "cancel": "Close/Escape use same target Cancel; imported local fixture unchanged",
+      "data_effect": "View/staging only",
+      "evidence": "OBSERVED Preview checkbox and Cancel retaining three parts. Preview-off behavior, close/Escape adaptation PROPOSED",
+      "source": "42-reopen-import / 43-import-cancel; PDF12"
+    }
+  ],
+  "variants": [
+    {
+      "id": "import-empty",
+      "page": "Import",
+      "state": "import-empty",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/05-open-fresh.png",
+        "page": "source/05-open-fresh.png",
+        "label": "OBSERVED · Open, no selection",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-empty",
+        "image": "screens-v2/import-empty.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "Source picker structure; fixed workspace fixtures and normalized English labels. No actual file browser/parser."
+    },
+    {
+      "id": "import-preview",
+      "page": "Import",
+      "state": "import-preview",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/39-straight-ready.png",
+        "page": "source/39-straight-ready.png",
+        "label": "OBSERVED · Circle D50 recognized, Auto",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-preview",
+        "image": "screens-v2/import-preview.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "Source-backed straight D50/t2/L200 fixture; white preview with magenta contours. SVG fixed, not a renderer."
+    },
+    {
+      "id": "import-auto-error",
+      "page": "Import",
+      "state": "import-auto-error",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/08-step-selected.png",
+        "page": "source/08-step-selected.png",
+        "label": "OBSERVED · extrusion direction not recognized",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-auto-error",
+        "image": "screens-v2/import-auto-error.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "Original STEP Auto failure observed. Source wording retained; target color adapted."
+    },
+    {
+      "id": "import-section-error",
+      "page": "Import",
+      "state": "import-section-error",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/09-step-z.png",
+        "page": "source/09-step-z.png",
+        "label": "OBSERVED · Section identification error, Z",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-section-error",
+        "image": "screens-v2/import-section-error.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "Section failure observed. Target Open keeps dialog and displays a proposed explanatory error; OEM returned main/Cancel for the tested X/Profile attempt."
+    },
+    {
+      "id": "import-options",
+      "page": "Import",
+      "state": "import-options",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/11-profile-option.png",
+        "page": "source/11-profile-option.png",
+        "label": "OBSERVED · Profile enables lead lengths",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-options",
+        "image": "screens-v2/import-options.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "Profile means section steel; three-mm values observed. Geometry/process outcomes remain untested."
+    },
+    {
+      "id": "import-validation",
+      "page": "Import",
+      "state": "import-validation",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/05-open-fresh.png",
+        "page": "source/05-open-fresh.png",
+        "label": "CONTEXT ONLY · no OEM empty-file error captured",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=import-validation",
+        "image": "screens-v2/import-validation.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "PROPOSED empty-selection error; source is ordinary picker context."
+    },
+    {
+      "id": "imported",
+      "page": "Import",
+      "state": "imported",
+      "language": "en-US",
+      "profile": "CAM",
+      "source": {
+        "image": "source/40-import-complete.png",
+        "page": "source/40-import-complete.png",
+        "label": "OBSERVED · third part appended/current",
+        "note": "Actual TubeKit 2.0.0.53437 image; viewed in this session."
+      },
+      "draft": {
+        "html": "prototype.html?state=imported",
+        "image": "screens-v2/imported.png"
+      },
+      "function_ids": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "note": "Multi-part library retained, current imported D50/t2/L200. Target group/thumbnail layout simplified, no CAD result."
+    }
+  ]
+}

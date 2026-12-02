@@ -1,0 +1,8 @@
+# GP master checkpoint — R02 continuous R93
+
+2026-11-22. **GP-SURVEY-CLOSEOUT-R01 / EXECUTING / R02_CONTINUOUS_R93.**
+User requested remaining-GP plan and continuous execution. R02 supplements R01; all115 baseline OPEN/BLOCKED IDs preserved in REMAINING-R02.json. R03 Count0/fractional, R05–R06 closure lower bounds and R82–R85 Clear repeats inherited, not replayed. NewR92 Count−1→Tab1/Confirm/reopen1/ownUndo; Interval200 on F40 perimeter120 logsCancel/reopen200. Batch memory restored. NewR93 same-contour Batch4+Lead: Outer/Inner moves Lead outside/keeps4gaps; ClearMicrojoint closesgaps/keeps outsideLead; separate UndoRedo/UndoToggle/Lead/Batch. Arrow-placement residual retained, exact geometry OPEN.
+Own process0/imports2 protected at R93/024; nextUndoAddFromFile DO NOT RUN. Zoomed FullView/no selection/modal, Results empty/checksOFF. Responsive retained agent-created18940/main16779300/exact TubeKit.exe, no new launch/close. Nativecapture inheritedUNVERIFIED/not retried; exact-appPillow/guardedclicks/nativekeys usable; indexed numeric cache refused before dispatch, physical entry used. Client/DPI/monitor unverified. Full survey PARTIAL;16/36 packages DONE_BOUNDED; Qt UNCHANGED. No Save/Export/product/helper/algorithm/approved/security changes or product tests.
+Next eligible B1: GP08 Square Segment0 actual execution after prior blur-only evidence; qualify array import and native Z recognition, preserve existing imports. Continue B1→B2→B3→B4→B5→B6, no per-GP approval pause.
+
+[Plan](../graphic-process/plans/2026-11-22-gp-remaining-behavior-r02.md) / [R92](../graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R92-20261122.md) / [R93](../graphic-process/native-evidence/GP-MASTER-CONTINUOUS-R93-20261122.md).

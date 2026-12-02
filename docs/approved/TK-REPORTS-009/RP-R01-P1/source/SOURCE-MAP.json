@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "manual": "manual/SOURCE_MAP.json",
+  "observations": "OBSERVATIONS.json",
+  "live": [
+    {
+      "id": "003-file-menu",
+      "path": "live/003-file-menu.png",
+      "sha256": "327f9f92cc4c97c1d75ae1924ff70164ef7f9052af6bc056a9c11fb5d0afa160"
+    },
+    {
+      "id": "004-report-scope-menu",
+      "path": "live/004-report-scope-menu.png",
+      "sha256": "1a5816961568f8373e5a5298dc1be8349399cfe7608f73b10a4d2c172bf67d17"
+    },
+    {
+      "id": "006-report-simple",
+      "path": "live/006-report-simple.png",
+      "sha256": "13012af649006d558eb6a856719f30ae2bf36ed8ef3b46c4b86c6d20965d38f0"
+    },
+    {
+      "id": "007-report-maximized",
+      "path": "live/007-report-maximized.png",
+      "sha256": "c1c935ee881faeade0dbf8c4eab93fa23932b00fe96ba39bfed094bd82439c1d"
+    },
+    {
+      "id": "008-detailed-top",
+      "path": "live/008-detailed-top.png",
+      "sha256": "3759236243ab5a6a97224a375ef8b51b23bb5db80fa55ea618bb2525e273a87c"
+    },
+    {
+      "id": "009-detailed-summary",
+      "path": "live/009-detailed-summary.png",
+      "sha256": "7c4ee5d9c2ccbfca93da63fdc6eed70f469392e04ac5df5b79a622d6dacac82a"
+    },
+    {
+      "id": "010-detailed-summary-right",
+      "path": "live/010-detailed-summary-right.png",
+      "sha256": "7c1d1bea5a1779204016ac46c9efd00fb2c89caafda207a48061dfa2f3549f32"
+    },
+    {
+      "id": "011-detailed-list-page2",
+      "path": "live/011-detailed-list-page2.png",
+      "sha256": "8b53e30a10c815569eb2739c17ada2325530544cec9bc6a20e5f769bfabb8be0"
+    },
+    {
+      "id": "013-simple-list",
+      "path": "live/013-simple-list.png",
+      "sha256": "ad75a7d5bf16c384c5d94b4e6d915bc1e67a14f03eaa3b9c213fd6872f3f94b6"
+    },
+    {
+      "id": "014-simple-part-tube-right",
+      "path": "live/014-simple-part-tube-right.png",
+      "sha256": "06ddb3f942a0e9d52f555a7dcf9b22e56095ed124b6e956385155922f59690a0"
+    },
+    {
+      "id": "017-pricing-config",
+      "path": "live/017-pricing-config.png",
+      "sha256": "f92bd9d248d091f2e1f7a5d7d8402952b408eed39def64dfccfba593ee11c7bd"
+    },
+    {
+      "id": "019-report-closed",
+      "path": "live/019-report-closed.png",
+      "sha256": "11b03cac059e5868e7994bfc9ec93cff04e07176ebc5abbc6949cb49a2027ecd"
+    },
+    {
+      "id": "021-current1-checked0",
+      "path": "live/021-current1-checked0.png",
+      "sha256": "8aabeb9eb681d504ab90299a1761bbdb1ca3ecb26613e7f4bbbb63deaa0a60fe"
+    },
+    {
+      "id": "024-report-checked-recovered",
+      "path": "live/024-report-checked-recovered.png",
+      "sha256": "442b674de7d401db3510e694493c036aec617a24b7bbf16f79ca18f7e47b355d"
+    },
+    {
+      "id": "028-context-restored",
+      "path": "live/028-context-restored.png",
+      "sha256": "b8e8a002ad990a36b455efb8bf12d88587851c1d156146abb7c4b1269b26d92e"
+    }
+  ]
+}

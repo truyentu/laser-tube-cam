@@ -1,0 +1,265 @@
+{
+  "candidate": "docs/drafts/tubekit/B05/R02",
+  "status": "PASS",
+  "steps": 98,
+  "results": [
+    {
+      "name": "state-sort-menu",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-sort-menu.png"
+    },
+    {
+      "name": "state-sort-face",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-sort-face.png"
+    },
+    {
+      "name": "state-sort-manual",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022135775Z/state-sort-manual.png"
+    },
+    {
+      "name": "state-sort-applied",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-sort-applied.png"
+    },
+    {
+      "name": "state-simulation-playing",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-simulation-playing.png"
+    },
+    {
+      "name": "state-simulation-selected",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-simulation-selected.png"
+    },
+    {
+      "name": "state-simulation-stopped",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-simulation-stopped.png"
+    },
+    {
+      "name": "state-sort-face-invalid",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-sort-face-invalid.png"
+    },
+    {
+      "name": "state-sort-stale",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-sort-stale.png"
+    },
+    {
+      "name": "state-simulation-complete",
+      "status": "PASS",
+      "checks": 0,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/state-simulation-complete.png"
+    },
+    {
+      "name": "stable-geometry",
+      "status": "PASS",
+      "checks": 9,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/stable-geometry.png"
+    },
+    {
+      "name": "manual-stage-locks",
+      "status": "PASS",
+      "checks": 22,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/manual-stage-locks.png"
+    },
+    {
+      "name": "face-confirm-cancel",
+      "status": "PASS",
+      "checks": 21,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/face-confirm-cancel.png"
+    },
+    {
+      "name": "selected-playback",
+      "status": "PASS",
+      "checks": 21,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/selected-playback.png"
+    },
+    {
+      "name": "all-playback-complete",
+      "status": "PASS",
+      "checks": 12,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/all-playback-complete.png"
+    },
+    {
+      "name": "stale-sort-guard",
+      "status": "PASS",
+      "checks": 8,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/stale-sort-guard.png"
+    },
+    {
+      "name": "empty-current-guard",
+      "status": "PASS",
+      "checks": 5,
+      "errors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1366,
+        "scrollHeight": 768,
+        "brokenImages": []
+      },
+      "image": "debug_output/tubekit-b05-r02-qa-20261110T022000236Z/empty-current-guard.png"
+    }
+  ],
+  "visual_inspection": "All17 selected PNGs actually opened with view_image:10states+7flowresults. Earlier overlapping manual banner was inspected and corrected; selected recapture opened.",
+  "source_app_verification": false,
+  "native_source_evidence": "Separate source/OBSERVATIONS.json:28 native app captures +3manual pages actually inspected. Browser QA is not native solver verification."
+}

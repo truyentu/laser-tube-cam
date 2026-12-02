@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-ADD-DRAW-015",
+  "baseline_id": "AD-R01-P1",
+  "name": "Add part & Draw part (Smart Draw 100% TubeKit Alignment)",
+  "created_at": "2026-11-25T14:18:14.399Z",
+  "approval": "NOT_REVIEWED",
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "AD-01",
+      "title": "Empty library panel & anchored + Add part menu",
+      "trigger": "Empty workspace sidebar or top-left + ▾ split button",
+      "input": "One of 7 native entries: Add from file(U), Add standard part(V), Add wrapping part(W), Draw part (X), Add railing part, Quick create part, Dismantling of stair railings",
+      "condition": "Stopped offline CAM workspace; not busy with generation or playback",
+      "result": "Empty workspace shows all 7 icon+text buttons; + ▾ opens anchored 7-item icon popup directly below + ▾. Selecting an implemented workflow opens its modal/editor; out-of-scope modules preserve document state cleanly.",
+      "cancel": "Escape or clicking outside closes + ▾ popup with zero document/selection mutation",
+      "data_effect": "UI navigation only until final Confirm/Next/Open inside target workflow",
+      "source": "01-empty-sidebar.png; 02-add-popup.png; TubeKit.pdf p.11, p.18",
+      "evidence": "All 7 entries, icons, order and mnemonics OBSERVED in live EmpowerTubekit PID 13132."
+    },
+    {
+      "id": "AD-02",
+      "title": "Unified Standard part & Add wrapping part 3-step wizards",
+      "trigger": "Add standard part(V) or Add wrapping part(W) -> Choose profile -> Section -> Parameters -> Next",
+      "input": "5 closed profiles (Circle, Square, Rectangle, Ellipse, Stadium shape); outer dimensions (Page 1); Standard ends (Length, Thickness, Left/Right X or Z angle) or Wrap parameters (DXF file, Rotate angle, Wrap para group incl. Nested hole recognition, Part para Tube thickness)",
+      "condition": "Finite positive dimensions, Stadium width > height, valid wall < half minor dimension, existing readable DXF file for Wrap",
+      "result": "Appends one parametric or wrapped source part to library without auto-running Craft/Nest/Sort",
+      "cancel": "Back retains staged values; Cancel/×/Escape discards staged wizard with zero library/revision change",
+      "data_effect": "On final Next: appends 1 LibraryPart and increments contentRevision once",
+      "source": "03-wrap-chooser.png; 04-wrap-section.png; 05-wrap-params.png; 21-std-chooser.png; 22-std-ends.png; TubeKit.pdf pp.13-14",
+      "evidence": "Wizard 511x348 / 511x369 layouts, 1-row 5-shape chooser, and Wrap/Part para groupboxes OBSERVED."
+    },
+    {
+      "id": "AD-03",
+      "title": "Draw part — Main tube 12-profile extrusion base & QAT",
+      "trigger": "Draw part (X) -> Main tube ▾ (or Para Type) -> Apply; QAT New / Open / Save / Undo / Redo",
+      "input": "12 profiles: Circle, Rectangle, Waist shape (Oblate), Ellipse, Angle steel, U steel, Hot-rolled angle steel, Hot-rolled U steel, Flat steel, H steel, C steel, T steel; Section dimensions + Extrusion base Length (mm)",
+      "condition": "Main tube enabled before base commit (or Base node selected in Resource tree); finite positive section dimensions and length",
+      "result": "Live purple 3D preview + 2D schematic; Apply commits Extrusion base--<Profile> node, disables Main tube button, and enables Branch, Sharp V-groove, Cut and Confirm. QAT Open/Save round-trip .eedf.",
+      "cancel": "QAT Undo reverts committed editor step; closing Draw part via × discards uncommitted editor session",
+      "data_effect": "Local editor transaction until Confirm; Save writes user-chosen .eedf only",
+      "source": "06-draw-empty.png; 07-draw-main-menu.png; 08-draw-main-rect.png; 09-draw-main-csteel.png; TubeKit.pdf pp.14-15",
+      "evidence": "All 12 profiles, PropertyGrid rows, QAT 5 buttons and enablement transitions OBSERVED."
+    },
+    {
+      "id": "AD-04",
+      "title": "Draw part — Branch extrusion cuts, X/Y array & Create nested holes",
+      "trigger": "Branch ▾ -> Circle / Rectangle / Waist shape / Ellipse / Nested hole -> Apply",
+      "input": "Extrusion cut (Mark, Through completely, Extrusion length, Reverse extrusion, Reverse cut), Translation XYZ, Rotate XYZ, Array (Enable, Arrange by X/Y branch, Offset X, Array count X, Offset Y, Array count Y), Section; or Create nested holes 2D layout",
+      "condition": "Requires committed Extrusion base in Resource tree",
+      "result": "Shows bounded translucent green 3D extruded cutter(s) intersecting purple base; Apply appends/updates Extrusion cut--<Shape> node (or Nested hole feature) in Resource tree; Mark assigns non-through Layer 8 marking contours",
+      "cancel": "Switching tools or closing Create nested holes discards unapplied cutter preview without mutating Resource tree",
+      "data_effect": "Local editor feature list until Confirm",
+      "source": "10-draw-branch-menu.png; 11-draw-branch-cut-array.png; 12-draw-nested-holes.png; TubeKit.pdf p.15",
+      "evidence": "5 Branch items, Reverse cut, Offset(X/Y)/Array count(X/Y), and Create nested holes window OBSERVED."
+    },
+    {
+      "id": "AD-05",
+      "title": "Draw part — 6-type V-groove extrusion cuts",
+      "trigger": "Sharp V-groove ▾ -> Sharp / Round / Left 90° / Right 90° / Cut bottom V-groove / Bottom release hole -> Apply",
+      "input": "Type-specific Shape para (Mark, V angle, Bend r, Bend k-factor, Bottom cut, Left/Right angles, release hole dimensions), Position para (Bottom distance Z, Distance Y, Y rotate), and Y-axis Array",
+      "condition": "Requires committed Extrusion base; valid non-self-intersecting V cutter parameters within 4-axis mechanical constraints",
+      "result": "Renders bounded translucent green V-cutter wedge and 2D bend/release schematic; Apply commits Extrusion cut--<V-groove> to Resource tree",
+      "cancel": "Unapplied V-groove preview discarded on tool switch or Confirm/Close",
+      "data_effect": "Local editor feature list until Confirm",
+      "source": "13-draw-vgroove-menu.png; 14-draw-vgroove-round.png; 15-draw-vgroove-cutbottom.png; TubeKit.pdf pp.16-17",
+      "evidence": "All 6 V-groove menu entries, PropertyGrid schemas and 2D schematics OBSERVED; k-factor/release formulas PARTIAL/PROPOSED for 4-axis OCCT."
+    },
+    {
+      "id": "AD-06",
+      "title": "Draw part — Arc tube top, Plane Cut, Resource tree, View 8-preset & Confirm/Re-edit",
+      "trigger": "Cut ▾ -> Arc tube top / Cut; Resource tree right-click; View ▾; Confirm ✓; Part card ✎",
+      "input": "Arc tube top (Center x, Interval L, Radius r, Y rotate, Reverse); Cut (Translate XYZ, Rotate XYZ, Left cutting surface); Tree Copy/Delete/Hidden feature; 8 View presets",
+      "condition": "Cut/Confirm require committed base; tree context menu applies only to non-base features",
+      "result": "Confirm ignores unapplied green preview, builds final solid + 4-axis Cut/Mark contours, imports/updates LibraryPart with ✎ re-edit badge, and marks affected unlocked Results stale on re-edit",
+      "cancel": "Draw part × preserves prior LibraryPart and CAM workspace unchanged",
+      "data_effect": "Confirm creates or updates 1 LibraryPart; View presets are camera-only",
+      "source": "16-draw-cut-arc.png; 17-draw-cut-plane.png; 18-draw-tree-context.png; 19-draw-view-menu.png; 20-confirmed-part-card.png; 23-draw-cut-menu.png; TubeKit.pdf pp.17-18",
+      "evidence": "Cut menu, tree context menu, 8-item View menu, Confirm ignore-unapplied behavior and ✎ re-edit OBSERVED."
+    }
+  ],
+  "sources": [
+    {
+      "id": "TubeKit-manual",
+      "path": "raytools/TubeKit.pdf",
+      "model": "TubeKit",
+      "revision": "PDF pp.11-25",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "MM-R02-P2",
+      "path": "approved/TK-MERGE-014/MM-R02-P2/BASELINE.json",
+      "model": "Inherited CAM shell",
+      "sha256": "AEC4202A4E350FCDE1F930CA37665F9BB1764AD1ECBD6225B6122FF0588247F9"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "add-draw.css",
+      "sha256": "F77394339E4821C21A4511DB8D3145F17BBD27702BC725D30F3B8E6B03878CCA"
+    },
+    {
+      "path": "add-draw.js",
+      "sha256": "56827F9CF314B68F96804CE958DB17EEE97B51224579BAACDABCE5CE057FFD51"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "7923BFFDC3E61D8EE79E1B2656F363B0C22174B9736BFD7C8B45DA7E8BB96A68"
+    },
+    {
+      "path": "INHERITANCE.json",
+      "sha256": "566E213B0D07556970C3296626EDECEA2938DDD814A708DD9766B4B348CDA6C3"
+    },
+    {
+      "path": "layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "manual-merge.css",
+      "sha256": "F1954B22DDCF308B2CB1D89EC59076E2ED00A5531A542DC32C8F783BD44046B9"
+    },
+    {
+      "path": "manual-merge.js",
+      "sha256": "58F1CEBEED67AA598E4DA42662487060B2A42753149884917D28D81122E7B0BB"
+    },
+    {
+      "path": "MISMATCH-AUDIT-R56.md",
+      "sha256": "C350FAF236AD98D8BACCD1BC4CDF08AF0A407F45A2F8C4E3D01F492DB9BC1815"
+    },
+    {
+      "path": "OBSERVATIONS.json",
+      "sha256": "40C36FEE2B3D45F6F2227BCD834257CA0DE5A178FBD945719A3319BA0956B785"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "6E9D3A7E0269AD4B6597898202138F1D0207A54D17CB52633E7CFAAD8FA5769A"
+    },
+    {
+      "path": "QA-REPORT-r2.json",
+      "sha256": "D00DB57766B7FA516E69B3412D4FD9AE8AC6D2C2DF46B13FB1543EFA74B0D476"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "78116FC08432624ED8B7B99FE8CF56D8CF900E1901DF75116E17A65A6D3B4CFA"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "7F4988C44696CF2B5197205ED1C8BC8370399E7EEC894F2D41670C0EB5E27731"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens-r2/01-empty-sidebar.png",
+      "sha256": "8A4A3B868F35FF49C096624F1721BD4294D94391DD36A27E9CBBF309E4734BC1"
+    },
+    {
+      "path": "screens-r2/02-add-popup.png",
+      "sha256": "7929D152C203C2167EBC1A3B4D485B48CA778DC30DCCC0E0385B8714F87E8952"
+    },
+    {
+      "path": "screens-r2/03-std-chooser.png",
+      "sha256": "F133F6F5290280377DFD681A7DE11C7FFD76D8A8C43F02F76DC8D6AB7D79DC60"
+    },
+    {
+      "path": "screens-r2/04-std-ends.png",
+      "sha256": "59106E78ACB92A834DDFC089061FB48FAAA54EA22B2DA3FE5703FFE724812BFA"
+    },
+    {
+      "path": "screens-r2/05-wrap-chooser.png",
+      "sha256": "6E6EF4C5441C1F3B6F956BA77AD09DB2E7A19F9861351A271657BEAA996B95A8"
+    },
+    {
+      "path": "screens-r2/06-wrap-section.png",
+      "sha256": "06973720E0062451E5E74ADFD88B68B890ACFB570006885EA9EE0303D9B469AF"
+    },
+    {
+      "path": "screens-r2/07-wrap-params.png",
+      "sha256": "114328D232BBEA6E1BDF1DBF36A3AACEACFBC97AD723CCA6C6DBEF28E5B9A2AA"
+    },
+    {
+      "path": "screens-r2/08-draw-empty.png",
+      "sha256": "158F176A15575395C9983CAD7B820C0969AC2C053AECF28BBD8DA8B04F32B61F"
+    },
+    {
+      "path": "screens-r2/09-draw-main-menu.png",
+      "sha256": "8A8F46AE4D4B4204AD6B78C466C4B2883C07D81CCC8B62BFBD9C821F5A975A30"
+    },
+    {
+      "path": "screens-r2/10-draw-main-rect.png",
+      "sha256": "DBFA2C68D08E0EF683E419296A0E91C87A4276F6BB59BDCCA54B70F11A67C4C7"
+    },
+    {
+      "path": "screens-r2/11-draw-main-csteel.png",
+      "sha256": "CD71BF6C6788AAA971C9B1131A3E630F456E4CB395646D80BDE4DCF5E5A1827C"
+    },
+    {
+      "path": "screens-r2/12-draw-branch-menu.png",
+      "sha256": "677009B4397235538F3A87C72AA64DDFAAB44CB4120D882906E3DB6FDD9F9227"
+    },
+    {
+      "path": "screens-r2/13-draw-branch-cut-array.png",
+      "sha256": "293BEE07C958343039B98873DEC3A6692521A3DE05AEFCE9DE23725797D9CDC9"
+    },
+    {
+      "path": "screens-r2/14-draw-nested-holes.png",
+      "sha256": "898531DFE18DC6919FFEBB1D5A31D7C39D1F945B51318D426019AEF385B9DC05"
+    },
+    {
+      "path": "screens-r2/15-draw-vgroove-menu.png",
+      "sha256": "1DAF6E264349F1DFB0B20D6EC705A4FB35E2468E78592BE482C55BCDBC6057BC"
+    },
+    {
+      "path": "screens-r2/16-draw-vgroove-round.png",
+      "sha256": "7C4C3179552AA0D20060650B6C0F67E190B400A024491F2A4A55CACC427A03B8"
+    },
+    {
+      "path": "screens-r2/17-draw-vgroove-cutbottom.png",
+      "sha256": "83CE55A22B5C6C1ADBD51C5F2F785F98D2ACBBF817C5BDFD4244BBAC3CB716B6"
+    },
+    {
+      "path": "screens-r2/18-draw-cut-menu.png",
+      "sha256": "11A1693D3B03027DD56DBA90C066585A06A33918471D85111E320BD008CDB871"
+    },
+    {
+      "path": "screens-r2/19-draw-cut-arc.png",
+      "sha256": "76C24033EB0744D2C50B89D0819631D16810419848209D5DC8521E2962E1A14E"
+    },
+    {
+      "path": "screens-r2/20-draw-cut-plane.png",
+      "sha256": "20FD9893E9DFA0BD707579515E2D4C37FA380C0F8967102B7681C35CB7163ECB"
+    },
+    {
+      "path": "screens-r2/21-draw-view-menu.png",
+      "sha256": "0B2A84C22C68DCABAC2DD2D9DAA20E0FAA2FBFC55E69AAE4C5606B2E854AC530"
+    },
+    {
+      "path": "screens-r2/22-confirmed-part-card.png",
+      "sha256": "F9115139979C7BC92AA03CDCB7B105B78140C8BE5543E330CB55A1CC2B4F68B7"
+    },
+    {
+      "path": "source/manual/page-011.png",
+      "sha256": "F69CCC1AA1B0E092B73FEA4948770456E4F28AD39773CD121C42591C542B1A7F"
+    },
+    {
+      "path": "source/manual/page-011.txt",
+      "sha256": "96A74A9F3E46B49CBD3A07F480AD46EC3D9934A23AB5C85A74586510A727088F"
+    },
+    {
+      "path": "source/manual/page-012.png",
+      "sha256": "DA6BD60DCB23673FB6B7592943046919F8A7EB67A7B4168879165CF232EF94B5"
+    },
+    {
+      "path": "source/manual/page-012.txt",
+      "sha256": "7E4D090228809752931E0C587389EA5E788DFFCAC2992565435396B7ABD44073"
+    },
+    {
+      "path": "source/manual/page-013.png",
+      "sha256": "6355B600D0E67DD34829EE1A88F8781A4DA177A79EADCCDABD21E759CEE1D55F"
+    },
+    {
+      "path": "source/manual/page-013.txt",
+      "sha256": "02E3751D150CFC78C28D55184FD75F554629081D8492C1514EF1D6D407810377"
+    },
+    {
+      "path": "source/manual/page-014.png",
+      "sha256": "6E10EC52D8FB63D35F5B02414E429608CD88F62FBA4A8E48F4D3261917D1467A"
+    },
+    {
+      "path": "source/manual/page-014.txt",
+      "sha256": "C5BFBE006432591C5525508A28F5373A867F8EABAC4CDAA694CD6D0F835AE793"
+    },
+    {
+      "path": "source/manual/page-015.png",
+      "sha256": "7BB6FEE472DED3F18F15708C2E649DDCD0BBAFEBCC99878FBFEAED8962DDC60B"
+    },
+    {
+      "path": "source/manual/page-015.txt",
+      "sha256": "F1165BA1B7125E0E82F3710659DA5B46C9ECF2D90DE8497B822FFACEE887E16B"
+    },
+    {
+      "path": "source/manual/page-016.png",
+      "sha256": "401A94B7E26CED8AED3698B54784AAE8FD7FB31122D6A504BCA77F2A260EBF9F"
+    },
+    {
+      "path": "source/manual/page-016.txt",
+      "sha256": "F7AAB2922A3EF98FA9E24E8917374B4B171B96DC166517DEFDD87C8B7F44CA47"
+    },
+    {
+      "path": "source/manual/page-017.png",
+      "sha256": "F2E3ABAF335C8B5D537A644C4EB5FE12240B84C49235A8551D397BD4320E05ED"
+    },
+    {
+      "path": "source/manual/page-017.txt",
+      "sha256": "3A1E49B0219970119E06B97D93C328479ED920D963BDD5FFE4076BDCB28A5E2A"
+    },
+    {
+      "path": "source/manual/page-018.png",
+      "sha256": "E9EC053EF73F07D0AAA05EA310BDE607BC8EFD63449F61D4F6384BFB29D4A8FB"
+    },
+    {
+      "path": "source/manual/page-018.txt",
+      "sha256": "E6ED88F0DB6C6435C4CBCC69199C9A0ABA5F8682EB39D53830CEB0263B1E73B4"
+    },
+    {
+      "path": "source/native/01-empty-sidebar.png",
+      "sha256": "600AE3B6E7A211C0DB0AA4FBEC494F0FFB1C362FC6857CC2D9A5482825A6E982"
+    },
+    {
+      "path": "source/native/02-add-popup.png",
+      "sha256": "7DF817B9EE696B2D1A57878FE47A50FCF54DF0DB294E0332A3786176C6A13632"
+    },
+    {
+      "path": "source/native/03-wrap-chooser.png",
+      "sha256": "46E3472214E839B9A556C0482F7B3701BDB37906118387FB0CECB50DDF2893A8"
+    },
+    {
+      "path": "source/native/04-wrap-section.png",
+      "sha256": "7D5655FDEB22192C01DC84E64B0669CFB8D6A84E6726E6A2FCA59532B1E42553"
+    },
+    {
+      "path": "source/native/05-wrap-params.png",
+      "sha256": "85B8184BE7503C7C0A0EB54AF15C1E42EB30752AFD329E07FB9F1F57C5ACB4B1"
+    },
+    {
+      "path": "source/native/06-draw-empty.png",
+      "sha256": "DFDDC178E60CB4C27BA28A27DFBEE6200321E73E341E038C90ACF62ADE67A3F8"
+    },
+    {
+      "path": "source/native/07-draw-main-menu.png",
+      "sha256": "A457FAEAF5CEE7BBBBDC98E1DCF13DD7DA5693FA9746711A17A13FA0A1145DBA"
+    },
+    {
+      "path": "source/native/08-draw-main-rect.png",
+      "sha256": "25A00D4BBF266209479F606E81CFE05EFA7D8DA99F3EE5B535B0F4F0455B8334"
+    },
+    {
+      "path": "source/native/09-draw-main-csteel.png",
+      "sha256": "8E0C693AA22652F4FB9D62800F93A8AD4B7F4AC6421ECBA165315DDE84BAFB32"
+    },
+    {
+      "path": "source/native/10-draw-branch-menu.png",
+      "sha256": "23AD6E46FC0A942D29A12F26D21BB37A6FDAF375EEE5EA4723064033C43A1947"
+    },
+    {
+      "path": "source/native/11-draw-branch-cut-array.png",
+      "sha256": "4B0AFD62421EE617294019BFEDD63FAA4D00AA648050C6C01966B0B46D845870"
+    },
+    {
+      "path": "source/native/12-draw-nested-holes.png",
+      "sha256": "7B9ABBFFD52F9FA5207C2BA57DB6C01928C5E8591F3DAF0BBFA576B0BD82B2A5"
+    },
+    {
+      "path": "source/native/13-draw-vgroove-menu.png",
+      "sha256": "9EC7BDE5B458349B53B544CBCA77612F5D5277C489F050E2E1028F3056880CF8"
+    },
+    {
+      "path": "source/native/14-draw-vgroove-round.png",
+      "sha256": "252C67B2478AD34DAC133121FD54A662DFB930E93CE7B09C9034C36AD2913124"
+    },
+    {
+      "path": "source/native/15-draw-vgroove-cutbottom.png",
+      "sha256": "A6D02707BAD6AC5F0FE208B2F614EA1A6D8939B3C0A3865D1761868E9B9DCFEE"
+    },
+    {
+      "path": "source/native/16-draw-cut-arc.png",
+      "sha256": "0BE078BB69622142778D40FB16E10EB8012563AE2DD86D36132FC319A035B8BA"
+    },
+    {
+      "path": "source/native/17-draw-cut-plane.png",
+      "sha256": "F76D0F108797574C5C4D53400EAB58A4DF20ED68D2A1EB3FE5D0F5247A501098"
+    },
+    {
+      "path": "source/native/18-draw-tree-context.png",
+      "sha256": "1E74E1221E4172654202AE81D93472709421104620093B79EDBE52A1B66ACA28"
+    },
+    {
+      "path": "source/native/19-draw-view-menu.png",
+      "sha256": "905E9421E08444A8578CB4C4472BFAA92EEA01FDE809285307BF7461EE6EEB90"
+    },
+    {
+      "path": "source/native/20-confirmed-part-card.png",
+      "sha256": "5105820BA3D7B1BE9A8C5893BD6B6DB22EC2940CDB1CCFAD30E8F9CE2DC2E6AE"
+    },
+    {
+      "path": "source/native/21-std-chooser.png",
+      "sha256": "D69C48AD195A05A4DC0D9E149E76A2DA19AC72529B6FBC68ECB037BE5FCB171A"
+    },
+    {
+      "path": "source/native/22-std-ends.png",
+      "sha256": "E37A5C273CBA13018DD90D3FCD3142918DB7186A3EFC92831A85AC4523705FD1"
+    },
+    {
+      "path": "source/native/23-draw-cut-menu.png",
+      "sha256": "D9C23FBC271B7637075585DE71D1E61E359C500B470826F587E1480C0BDAC31C"
+    },
+    {
+      "path": "SOURCE-STUDY.md",
+      "sha256": "D9B0F7567DA1E301AA62E19A5DF0EE775D2A69B2CF3A369C74C56FA56067A761"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "6CBEE766381AE2C508BDDFB224F7365EAC55C1E1C9DE438F4279CA013133202F"
+    },
+    {
+      "path": "view.css",
+      "sha256": "565307F087EFDE534ADC0036943370B7318090EED1D37AA2511491412DF97A45"
+    },
+    {
+      "path": "view.js",
+      "sha256": "B316F940951D5F62DFD7D87F50E8B8C60044F2619631EF22F58817B0BB8A933D"
+    },
+    {
+      "path": "viewport.css",
+      "sha256": "BDBCAAA5DF2A07714CF34DDAC28D92ADA802EFC7C165ECC802BD9D1247309D27"
+    },
+    {
+      "path": "viewport.js",
+      "sha256": "28476D2C2F2D33B8C25053A66C2B0B6BC2F1AB27788E8813593C32509249835C"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "37357E91628911B2144F4F1D88D61939CBF8F95B162896142F701D510AAD9D11"
+    },
+    {
+      "path": "workflow-checks-r2.png",
+      "sha256": "EAEC6DF516228FDEF6491370E59F70E68C58B2E200853E06F6121D5D9029A658"
+    },
+    {
+      "path": "workflow-checks.json",
+      "sha256": "73FEB0B1E444AFF6C2777E2744EBC8F479B924A1D0F51646A937371CD1D647A3"
+    }
+  ]
+}

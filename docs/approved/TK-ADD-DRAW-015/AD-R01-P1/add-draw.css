@@ -1,0 +1,954 @@
+/* AD-R01-P1 — 100% TubeKit-faithful Add Part, Standard/Wrap Wizards & Smart Draw (Draw part) */
+
+/* 1. Split + button & Empty-State 7-Button Sidebar */
+.part-tools #tool-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 33px;
+  min-width: 40px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: #1ca038;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+}
+.part-tools #tool-add .add-caret {
+  font-size: 9px;
+  color: #444;
+  margin-top: 3px;
+}
+.part-tools #tool-add:hover,
+.part-tools #tool-add.menu-open {
+  background: #dceaf8;
+  border-color: #7da2ce;
+}
+
+#ad-empty-panel {
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#ad-empty-panel .ad-empty-heading {
+  font-size: 14px;
+  color: #1f2328;
+  margin: 2px 0 4px;
+}
+.ad-entry-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  background: #fafafa;
+  border: 1px solid #a8a8a8;
+  padding: 0 10px 0 42px;
+  font-size: 13.5px;
+  color: #1c1c1c;
+  justify-content: center;
+  text-align: center;
+}
+.ad-entry-btn:hover:not(:disabled) {
+  background: #e6f0fb;
+  border-color: #5b87bd;
+}
+.ad-entry-btn.ad-focus-ring {
+  outline: 1px dotted #333;
+  outline-offset: -3px;
+  border-color: #3b6ea5;
+}
+.ad-entry-btn .ad-entry-ico {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-entry-btn .ad-entry-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+body.ad-empty-library #library-note,
+body.ad-empty-library .selection-tools,
+body.ad-empty-library .result-inspector {
+  display: none !important;
+}
+
+/* 2. Anchored + Add Part Popup Menu */
+#ad-add-popup {
+  position: fixed;
+  left: 3px;
+  top: 170px;
+  width: 196px;
+  background: #ffffff;
+  border: 1px solid #b6b6b6;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.22);
+  padding: 3px 2px;
+  z-index: 120;
+}
+.ad-popup-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 34px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0 8px 0 6px;
+  font-size: 12px;
+  color: #1b1b1b;
+  text-align: left;
+  white-space: nowrap;
+}
+.ad-popup-item:hover {
+  background: #e5f1fb;
+  border-color: #a8cde9;
+}
+.ad-popup-item svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* 3. Drawn Part Card with Re-Edit Pen Button */
+.ad-drawn-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #d2d2d2;
+  padding: 5px 6px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.ad-drawn-card {
+  display: grid;
+  grid-template-columns: 16px 66px 1fr;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border-bottom: 1px solid #dcdcdc;
+  padding: 8px 6px;
+}
+.ad-drawn-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ad-drawn-title {
+  color: #d92626;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ad-drawn-dims {
+  color: #d92626;
+  font-size: 11px;
+}
+.ad-drawn-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #d92626;
+}
+.ad-drawn-qty {
+  width: 68px;
+  height: 21px;
+  border: 1px solid #ccc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  background: #fff;
+  color: #d92626;
+}
+.ad-icon-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+.ad-icon-btn:hover {
+  background: #e5f1fb;
+  border-color: #9ec3e6;
+}
+
+/* 4. Native Standard Part & Add Wrapping Part Wizards (511x348 / 511x369) */
+#ad-wizard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.08);
+}
+.ad-wizard {
+  width: 511px;
+  height: 369px;
+  background: #f0f0f0;
+  border: 1px solid #7a8a99;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  display: grid;
+  grid-template-rows: 30px 62px 1fr 48px;
+  color: #111;
+  font: 12px "Segoe UI", Arial, sans-serif;
+}
+.ad-wizard.ad-std-size {
+  height: 348px;
+}
+.ad-wiz-titlebar {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #222;
+}
+.ad-wiz-winbtns {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #333;
+}
+.ad-wiz-close {
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  padding: 2px 6px;
+  line-height: 1;
+}
+.ad-wiz-close:hover {
+  background: #e81123;
+  color: #fff;
+}
+.ad-wiz-header {
+  background: #f0f0f0;
+  border-bottom: 1px solid #a0a0a0;
+  padding: 6px 8px;
+}
+.ad-wiz-header strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+.ad-wiz-header span {
+  font-size: 11.5px;
+  color: #222;
+}
+.ad-wiz-body {
+  background: #f0f0f0;
+  position: relative;
+  padding: 10px 12px;
+}
+.ad-wiz-shapes-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 6px 10px 10px;
+}
+.ad-shape-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 6px 4px;
+  width: 92px;
+  font-size: 11.5px;
+  color: #111;
+}
+.ad-shape-tile:hover {
+  background: #e3eef9;
+  border-color: #9dc0e0;
+}
+.ad-shape-tile svg {
+  width: 84px;
+  height: 68px;
+}
+.ad-sec-grid {
+  display: grid;
+  grid-template-columns: 156px 1fr;
+  gap: 18px;
+  align-items: center;
+  height: 100%;
+  padding: 4px 10px;
+}
+.ad-sec-sketch {
+  width: 146px;
+  height: 146px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-sec-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ad-field-row {
+  display: grid;
+  grid-template-columns: 182px 128px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.ad-combo-num {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  background: #fff;
+  border: 1px solid #999;
+  padding: 0 4px 0 6px;
+}
+.ad-combo-num input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font-size: 12px;
+  background: transparent;
+}
+.ad-combo-num .ad-drop-arrow {
+  font-size: 9px;
+  color: #555;
+  padding-left: 4px;
+}
+.ad-wrap-p2 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+.ad-dxf-bar {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 6px;
+  align-items: center;
+}
+.ad-dxf-bar button {
+  height: 25px;
+  background: #f7f7f7;
+  border: 1px solid #777;
+  font-size: 12px;
+}
+.ad-dxf-bar input {
+  height: 25px;
+  background: #efefef;
+  border: 1px solid #999;
+  padding: 0 6px;
+  font-size: 11.5px;
+  color: #555;
+}
+.ad-dxf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 0 82px;
+  font-size: 12px;
+}
+.ad-wrap-cols {
+  display: grid;
+  grid-template-columns: 204px 164px 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+.ad-groupbox {
+  border: 1px solid #d0d0d0;
+  padding: 8px 7px 6px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ad-groupbox legend {
+  font-size: 12px;
+  color: #111;
+  padding: 0 3px;
+}
+.ad-gb-row {
+  display: grid;
+  grid-template-columns: 96px 88px;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+}
+.ad-gb-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ad-wizard fieldset label.ad-gb-check {
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  margin: 2px 0 0;
+}
+.ad-wizard fieldset label.ad-gb-check > input[type="checkbox"] {
+  grid-column: auto;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+.ad-wizard fieldset label.ad-end-radio {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 11.5px;
+}
+.ad-wrap-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+}
+.ad-wrap-preview-box {
+  width: 102px;
+  height: 118px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-std-p2 {
+  display: grid;
+  grid-template-columns: 174px 1fr;
+  gap: 10px;
+  height: 100%;
+}
+.ad-std-3dsketch {
+  background: #e4e4e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-std-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ad-std-toprows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 24px;
+}
+.ad-std-toprow {
+  display: grid;
+  grid-template-columns: 52px 92px 118px;
+  align-items: center;
+  gap: 6px;
+}
+.ad-std-ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ad-end-gb {
+  border: 1px solid #d4d4d4;
+  padding: 6px 8px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ad-end-gb legend {
+  font-size: 11.5px;
+  padding: 0 3px;
+}
+.ad-end-radio {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+}
+.ad-wiz-footer {
+  border-top: 1px solid #a0a0a0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+}
+.ad-wiz-btn {
+  min-width: 74px;
+  height: 27px;
+  background: #f9f9f9;
+  border: 1px solid #8c8c8c;
+  font-size: 12px;
+}
+.ad-wiz-btn.primary {
+  background: #e5f1fb;
+  border: 1.5px solid #0067c0;
+}
+.ad-wiz-spacer {
+  flex: 1;
+}
+
+/* 5. Full-Workspace Draw Part (Smart Draw) Window (1366x768) */
+#ad-draw-window {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #f0f0f0;
+  display: grid;
+  grid-template-rows: 28px 98px minmax(0, 1fr);
+  font: 12px "Segoe UI", Arial, sans-serif;
+  color: #1e1e1e;
+}
+.ad-draw-titlebar {
+  background: #4f6d96;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  align-items: center;
+  padding: 0 6px;
+}
+.ad-qat {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.ad-qat-btn {
+  width: 24px;
+  height: 22px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+.ad-qat-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.ad-qat-btn:disabled {
+  opacity: 0.45;
+}
+.ad-qat-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.ad-draw-title {
+  text-align: center;
+  font-size: 12px;
+}
+.ad-draw-winctrls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+.ad-draw-winbtn {
+  width: 28px;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+}
+.ad-draw-winbtn.close:hover {
+  background: #e81123;
+}
+
+/* Draw Part Ribbon */
+.ad-draw-ribbon {
+  background: #e4e5e7;
+  border-bottom: 1px solid #b8babc;
+  display: flex;
+  align-items: stretch;
+  padding: 3px 4px 2px;
+  gap: 2px;
+}
+.ad-rgroup {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  border-right: 1px solid #c5c7ca;
+  padding: 2px 6px 18px;
+}
+.ad-rgroup-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  text-align: center;
+  font-size: 11px;
+  color: #333;
+}
+.ad-rbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 50px;
+  height: 72px;
+  padding: 3px 5px 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 2px;
+  font-size: 11px;
+  line-height: 1.12;
+  color: #1d1d1d;
+  gap: 3px;
+}
+.ad-rbtn.wide {
+  min-width: 66px;
+}
+.ad-rbtn svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.ad-rbtn:hover:not(:disabled),
+.ad-rbtn.open {
+  background: #d3e3f5;
+  border-color: #93b5dc;
+}
+.ad-rbtn:disabled {
+  color: #989a9e;
+}
+.ad-rbtn:disabled svg {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.ad-rcaret {
+  font-size: 9px;
+  color: #555;
+  line-height: 1;
+}
+
+/* Draw Part Body: 258px Left Dock + Full Right 3D Viewport */
+.ad-draw-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 4px;
+  background: #f0f0f0;
+  min-height: 0;
+  padding: 2px 0 0 2px;
+}
+.ad-left-dock {
+  display: grid;
+  grid-template-rows: 176px 238px minmax(0, 1fr);
+  gap: 5px;
+  min-height: 0;
+}
+.ad-dock-card {
+  background: #f5f5f5;
+  border: 1px solid #c9c9c9;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ad-dock-hdr {
+  height: 23px;
+  background: #dadada;
+  color: #1c1c1c;
+  font-weight: 700;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  padding: 0 7px;
+  border-bottom: 1px solid #c6c6c6;
+  flex-shrink: 0;
+}
+
+/* Resource Tree */
+.ad-tree-box {
+  flex: 1;
+  background: #ffffff;
+  margin: 4px;
+  border: 1px solid #b8b8b8;
+  padding: 2px;
+  overflow: auto;
+}
+.ad-tree-node {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  color: #111;
+}
+.ad-tree-node.child {
+  padding-left: 20px;
+  border-color: #ececec;
+}
+.ad-tree-node.selected {
+  background: #bde0f2;
+  border-color: #8cc2df;
+}
+.ad-tree-node.hidden-feat {
+  color: #888;
+  font-style: italic;
+}
+
+/* 2-Column CAD PropertyGrid inside Para */
+.ad-para-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 3px 4px 4px;
+  gap: 4px;
+}
+.ad-propgrid {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #b5b5b5;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 11.5px;
+}
+.ad-pg-type {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  border-bottom: 1px solid #d6d6d6;
+  height: 22px;
+  align-items: center;
+  background: #eaeaea;
+}
+.ad-pg-type > span {
+  padding-left: 12px;
+  color: #222;
+}
+.ad-pg-type select {
+  height: 20px;
+  border: 0;
+  background: #ffffff;
+  font-size: 11.5px;
+  padding: 0 3px;
+  width: 100%;
+}
+.ad-pg-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+  padding: 0 8px 0 12px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #dcdcdc;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.ad-pg-cat i {
+  font-style: normal;
+  font-size: 10px;
+  color: #555;
+}
+.ad-pg-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  height: 21px;
+  border-bottom: 1px solid #e5e5e5;
+  align-items: center;
+}
+.ad-pg-row.focused {
+  background: #dbeeff;
+}
+.ad-pg-lbl {
+  padding: 0 4px 0 20px;
+  border-right: 1px solid #e5e5e5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1e1e1e;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.ad-pg-val {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 5px;
+  background: #fff;
+}
+.ad-pg-val.check-cell {
+  justify-content: center;
+}
+.ad-pg-val input[type="text"] {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  text-align: right;
+  font-size: 11.5px;
+  background: transparent;
+  color: #111;
+}
+.ad-pg-val input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+}
+.ad-para-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 28px;
+  padding-right: 14px;
+}
+.ad-apply-btn {
+  width: 66px;
+  height: 26px;
+  background: #ffffff;
+  border: 1.5px solid #2b5b8e;
+  font-size: 13px;
+  color: #111;
+}
+.ad-apply-btn:hover {
+  background: #e5f1fb;
+}
+
+/* Preview 2D Engineering Schematic */
+.ad-preview-box {
+  flex: 1;
+  background: #efefef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 4px;
+}
+.ad-preview-box svg {
+  width: 236px;
+  height: 146px;
+}
+
+/* Right 3D CAD Viewport */
+.ad-cad-viewport {
+  position: relative;
+  background: #000000;
+  min-height: 0;
+  overflow: hidden;
+}
+.ad-cad-viewport svg.ad-cad-scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Draw Part Dropdown Menus & Context Menu */
+.ad-draw-popup {
+  position: fixed;
+  z-index: 260;
+  background: #ffffff;
+  border: 1px solid #b6b6b6;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.28);
+  padding: 3px 2px;
+  min-width: 158px;
+}
+.ad-draw-popup button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 26px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0 10px 0 6px;
+  font-size: 12px;
+  color: #181818;
+  text-align: left;
+  white-space: nowrap;
+}
+.ad-draw-popup button:hover {
+  background: #e4f0fb;
+  border-color: #a5cbe8;
+}
+.ad-draw-popup button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* 6. Sub-Window: Create nested holes (994x710) */
+#ad-nested-modal {
+  position: fixed;
+  left: 186px;
+  top: 14px;
+  width: 994px;
+  height: 712px;
+  z-index: 280;
+  background: #f0f0f0;
+  border: 1px solid #48678f;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  display: grid;
+  grid-template-rows: 28px 94px minmax(0, 1fr);
+}
+.ad-nested-body {
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  gap: 4px;
+  padding: 2px;
+  min-height: 0;
+}
+.ad-nested-left {
+  display: grid;
+  grid-template-rows: 1fr 228px;
+  gap: 5px;
+  min-height: 0;
+}
+.ad-nested-list {
+  flex: 1;
+  background: #fff;
+  margin: 4px;
+  border: 1px solid #bbb;
+  padding: 2px;
+}
+.ad-nested-item {
+  height: 22px;
+  background: #00b7b7;
+  color: #111;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+.ad-nested-canvas {
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+.ad-nested-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/qt-craft-viewport/R02/prototype.html?state=error",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "waitFor",
+      "selector": "html[data-ready=true]",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#selection-summary",
+      "text": "2 source contours",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#cv-error-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#cv-error-dialog [role=alert]",
+      "text": "Joint count must be a positive integer",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#cv-joint-count",
+      "value": "1.5",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\42ca4784-4924-421f-8e2e-6575fe6984e3",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\drafts\\qt-craft-viewport\\R02\\final-screens\\error.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

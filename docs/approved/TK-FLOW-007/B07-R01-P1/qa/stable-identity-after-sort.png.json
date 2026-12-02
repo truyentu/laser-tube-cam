@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B07/R01/prototype.html?state=workspace",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "waitFor",
+      "selector": "#contour-1[data-contour-key=\"r2:slot1 → p0:c1\"]",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-sort",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sort-manual",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#contour-4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#manual-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contours>g:first-child #contour-1[data-contour-key=\"r2:slot1 → p0:c1\"]",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#contours>g:first-child .contour-order",
+      "text": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-save",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-new",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-open",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#open-saved",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "waitFor",
+      "selector": "#contour-1[data-contour-key=\"r2:slot1 → p0:c1\"]",
+      "timeout_ms": 1000,
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "Order: 4 → 1 → 2 → 3",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\16bc73d3-9656-4a7f-b804-58aa92d4c8a3",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b07-qa-20261110T120308492Z\\stable-identity-after-sort.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

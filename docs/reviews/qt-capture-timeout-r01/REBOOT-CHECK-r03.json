@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-11T03:37:26+07:00",
+  "trigger": "User restarted Windows and requested another test",
+  "computer_use_package": "26.1103.60933",
+  "javascript_session_reset": true,
+  "status": "SCREENSHOT_TIMEOUT_PERSISTS",
+  "initial_qt_windows": 0,
+  "app_launches": 1,
+  "executable": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+  "returned_windows_after_launch": [
+    {"historical_id": 329322, "title": "laser_asking", "role": "selected actual Qt main"},
+    {"historical_id": 67380, "role": "executable-path-title console/startup window; not selected"}
+  ],
+  "screenshot_attempts": [
+    {"elapsed_ms": 2768, "error": "FrameArrived timed out: timed out waiting on channel"},
+    {"elapsed_ms": 6032, "fresh_selection": true, "foreground_activation": true, "error": "window capture timed out: timed out waiting on channel"}
+  ],
+  "accessibility": {"status": "RETURNED", "elapsed_ms": 338, "title": "laser_asking", "tree_returned": true},
+  "native_screenshot_produced": false,
+  "conclusion": "Screenshot failure persists after reboot. First request explicitly timed out waiting for FrameArrived; exact reason no frame arrived remains unconfirmed.",
+  "document_input": false,
+  "process_termination": false,
+  "source_build_or_security_changes": false,
+  "window_id_warning": "Evidence only; fresh inventory required before reuse. Pre-reboot process/window IDs are historical."
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B02/R01/prototype.html?state=ellipse-section",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#parameters-back",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#dim-0",
+      "value": "40",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "50",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#diameter-error",
+      "text": "at least",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#dim-1",
+      "value": "20",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#diameter-next",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#create-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "Ellipse 40 × 20",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\345ce8b0-4809-4575-afc2-8d3590540fdb",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02-qa-20261108T232006013Z\\ellipse-flow.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

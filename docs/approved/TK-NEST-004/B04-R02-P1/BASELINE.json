@@ -1,0 +1,774 @@
+{
+  "schema_version": 1,
+  "format": "inspire-1",
+  "screen_id": "TK-NEST-004",
+  "baseline_id": "TK-NEST-004-B04-R02-P1",
+  "name": "B04 Nest · R02 source-verified review",
+  "date": "2026-11-10",
+  "approval": {
+    "layout": "APPROVED",
+    "function_map": "APPROVED",
+    "decision": "approved B04 và tiếp tục,app tubekit vẫn đang ready",
+    "scope": "B04 NEST-R02-P1 as presented: all 11 English states and 6 target function contracts TK-N01…TK-N06. Preserve SPEC limitations: schematic geometry and length-only fixture calculation, no production solver; native move/remove/rotation outcomes, general numeric ranges/errors, repeats>1 and multi-profile behavior remain OPEN. General replacement outside checked scope is PROPOSED. No OEM algorithm validation, Qt/CAM implementation, hardware acceptance, B01 R02 function approval, or B05/B06 destination approval.",
+    "actor": "user",
+    "destination_screen_layouts_approved": false,
+    "inherited_function_ids": []
+  },
+  "implementation_verified": false,
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "TK-N01",
+      "title": "Part demand and Nest scope",
+      "trigger": "Edit Requested; check library parts; open Nest",
+      "input": "Demand integer0..9999; All/Checked parts",
+      "condition": "Parts loaded; editing stopped",
+      "result": "Update local demand; mark existing Nest stale; checked scope is library IDs",
+      "cancel": "Invalid quantity restores prior value; Cancel Nest preserves demand/results",
+      "data_effect": "Part demand and check set, separate from result repeats",
+      "evidence": "OBSERVED checkbox scope and quantity1→3; MANUAL PDF63. Native general bounds, invalid restore and target stale blocking remain PROPOSED.",
+      "source": "10-auto-part-only.png;12-part-checked.png;14-part-only-checked.png;18-quantity-popup.png;20-quantity-committed.png;PDF63"
+    },
+    {
+      "id": "TK-N02",
+      "title": "Stock length, availability, gap and reserved tail",
+      "trigger": "Edit Nest dialog",
+      "input": "Stock length mm>0, availability integer0..9999, gap/tail mm>=0, tail<stock",
+      "condition": "Nonempty scope and each requested part fits usable stock",
+      "result": "Stage explicit stock parameters and rotation/utilization intent",
+      "cancel": "Invalid/empty scope does not commit; Cancel discards fields",
+      "data_effect": "Staged configuration only",
+      "evidence": "OBSERVED Auto6000/999/gap2/tail0; manual stock6000/count1. Target ranges and direct numeric entry PROPOSED.",
+      "source": "09-auto-all.png;16-manual-stock.png;PDF63-64"
+    },
+    {
+      "id": "TK-N03",
+      "title": "Confirm Auto Nest fixture",
+      "trigger": "Confirm valid Auto nest",
+      "input": "Scope, demand, stock parameters",
+      "condition": "Enough fixture capacity after retained locked placements",
+      "result": "Replace all unlocked results, retain locked rows; create per-section fixture rows; no automatic Sort",
+      "cancel": "Insufficient availability/fit: dialog stays, no results changed; Cancel keeps rows",
+      "data_effect": "Length-only capacity; repeated fixture patterns; remnant=stock-used span; utilization=used span/stock, including inter-part gaps.",
+      "evidence": "OBSERVED simple Confirm and locked same-profile rebuild. General replacement outside checked scope, capacity/errors and geometric optimization remain PROPOSED/OPEN.",
+      "source": "15-auto-result.png;35-auto-result-locked.png;39-lock-rebuild-result.png"
+    },
+    {
+      "id": "TK-N04",
+      "title": "Create manual stock",
+      "trigger": "Orange stock button; section and parameters; Confirm",
+      "input": "Section and stock/gap/tail; target creates one repeat",
+      "condition": "Parts loaded, positive available stock, valid fields",
+      "result": "Append empty current stock; insertion is a separate action",
+      "cancel": "Cancel leaves all results; invalid form stays open",
+      "data_effect": "One empty local stock record; Available is capacity, not repeats",
+      "evidence": "OBSERVED Confirm appends an empty manual stock and retains prior Auto result. Tube count1 observed; general count/repeats and target Available rule remain PROPOSED/OPEN.",
+      "source": "16-manual-stock.png;17-manual-empty.png;PDF64"
+    },
+    {
+      "id": "TK-N05",
+      "title": "Place and adjust a fixture placement",
+      "trigger": "Check one part; Place; click Pn → move/remove",
+      "input": "One checked same-profile part; current stock",
+      "condition": "Stopped, fresh results, unplaced demand and usable length",
+      "result": "Insert one local placement; move earlier/later or remove; demand remains unchanged",
+      "cancel": "Mismatch/excess demand/no space/stale: notice, no mutation; close menu cancels",
+      "data_effect": "Placement list and derived fixed order; rotation/common-line deferred",
+      "evidence": "OBSERVED native insertion and solid-body six-button menu. Native Remove mutation/move/rotation not established; target move/remove checks PROPOSED.",
+      "source": "21-part-active.png;22-manual-inserted.png;29-solid-body-click.png;31-placement-window.png;33-placement-settled.png;PDF64-65"
+    },
+    {
+      "id": "TK-N06",
+      "title": "Result selection, repeats and rebuild locks",
+      "trigger": "Click result; checkbox Lock; reopen Nest",
+      "input": "Current result ID, checked result IDs, rebuild lock",
+      "condition": "Results exist; stopped",
+      "result": "Show current stock, placement count, repeats, remnant and utilization; locked rows survive rebuild",
+      "cancel": "Cancel Nest preserves rows and order; checks do not select contours",
+      "data_effect": "Result selection vs library checks vs contour selection remain separate",
+      "evidence": "OBSERVED one locked-result retention/rebuild and metrics span202/remnant5798/util3.367%. Multi-profile/outside-scope policy and arbitrary CAD accounting OPEN.",
+      "source": "35-auto-result-locked.png;39-lock-rebuild-result.png;40-resumed-main.png"
+    }
+  ],
+  "approved_function_ids": [
+    "TK-N01",
+    "TK-N02",
+    "TK-N03",
+    "TK-N04",
+    "TK-N05",
+    "TK-N06"
+  ],
+  "unreviewed_function_ids": [],
+  "sources": [
+    {
+      "id": "TK-MANUAL",
+      "path": "raytools/TubeKit.pdf",
+      "revision": "UNKNOWN edition/build match",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "TK-LIVE-B04-R02",
+      "path": "ui-reference/tubekit/B04-R02-source/OBSERVATIONS.json",
+      "revision": "Focused Circle/native Nest study",
+      "sha256": "969C2D1EE69E1F8F6D45285EF9444F2E9FB46C808779161942B586C430C75A5F"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CAPTURE-REPORT.json",
+      "sha256": "48612B54C7EBF6D6CE0E483A94A6362DBF749D0D444BC91536AECD2BC92BE00D"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "3BE2CF564D1E5D7EA58B0D7E815A99A2500452880F91D59A9A390B2D1BA2B27D"
+    },
+    {
+      "path": "flow.js",
+      "sha256": "73AC47DFDD018A1F2CFC4EAF0226BB3F927B373A312034D8640FEA3A9DF699E9"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "A1805F1AD8749CFA072D64274395EF2EBC46FDE7BEC7179D744ABEFFECBD459D"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-062.png",
+      "sha256": "B253CA02DA4C175109391732D8A3715B39BF00389AED37AE9406C49DCCF77126"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-062.png.json",
+      "sha256": "D32CDFFCFF42BC338255B1AA9CCEA3A0959242BB09B745EB6A46AD12E766DBBB"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-062.txt",
+      "sha256": "CCA0F7CE4C3E6FADC8DFB6C986590B09507A783A9802A633E9D27A895124AD90"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-063.png",
+      "sha256": "D964C00822D46A6F9376C36BC221E76F115DEE0B88ED47B9A18FE95F9371EFE9"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-063.png.json",
+      "sha256": "C91D6EAEEAB71FEE4F4CC6BD4713C0CFF8F816E71F1FE7E3FE574759AD2FAC40"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-063.txt",
+      "sha256": "F3630F314EE59364EEC7F42930F7E68874BA908420E88AD35DA94F0B8A3B866C"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-064.png",
+      "sha256": "E7654AAE5BBBCE1C4430E1E7D4431FBC6B24B0FD5A8956FBA93D27634975F18F"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-064.png.json",
+      "sha256": "DAC69DF258AAAB26720570B7C38FE78A160CE2357B99C104EFDF826162BAE071"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-064.txt",
+      "sha256": "728EE29C731BF36F9DE585FE99F05995AC5D42731096DED7E9A3033D2CC7BF4B"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-065.png",
+      "sha256": "AEBA5FBFF9655A8A66443F23CBA53BDAA3FBB61BC6011DFC1709501C886472BC"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-065.png.json",
+      "sha256": "A6D53244035DAE0D73601A767E400FF4D82653F3C03850E25B247D668404B0CF"
+    },
+    {
+      "path": "manual/TK-MANUAL-pdf-065.txt",
+      "sha256": "9B818957F1B42D4C074C2789DEB50B31B64DD8B29A57159079C57FFB6B21FA48"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "64E586BFD5826461FCCFB48D915D12FA890CE4D58CFE000F324B65E77057B8B6"
+    },
+    {
+      "path": "qa/flow-manual.png",
+      "sha256": "536EFEE413027E25875F579393D687A10F8E688174915EEB8E66FB89E7629E16"
+    },
+    {
+      "path": "qa/flow-manual.png.json",
+      "sha256": "5E540F6F087613E5D73B13D3EB1623282151FA567EC3259BA1354035F2919F81"
+    },
+    {
+      "path": "qa/flow-nest.png",
+      "sha256": "485D35785E8C5D44CB8FEAB43AC057E5B04057C05AC95DD7F0FDA0DEEAC2E12C"
+    },
+    {
+      "path": "qa/flow-nest.png.json",
+      "sha256": "34F12F55AEC3B01227E78421D697B1EEEDB9FEA339AC93DC5A14BAD6D98E7818"
+    },
+    {
+      "path": "qa/flow-stale-manual-placement.png",
+      "sha256": "CA37ECC0E22E0664C52F8A2B1F96BDB5DF82A420AB962BDFECC6451C9359DFCF"
+    },
+    {
+      "path": "qa/flow-stale-manual-placement.png.json",
+      "sha256": "4C3A4D0836C3269E15376022F32E5F10953B0344DCEF34486BAE571117E5B811"
+    },
+    {
+      "path": "qa/manual-and-outside-scope-warning.png",
+      "sha256": "489E02C52C9F103E022EF0A122458BD1CEF90B09DAF8E2810850551D8FE4E98E"
+    },
+    {
+      "path": "qa/manual-and-outside-scope-warning.png.json",
+      "sha256": "3085C3F193A686D1DFE22BD196E46AAA97958FE86DFE330E5EFC11B84A9FBD37"
+    },
+    {
+      "path": "qa/native-span-and-locked-rebuild.png",
+      "sha256": "BDF512EE0CAEE097EEE54C4DD8C8A23F86FB2B6DFF4DECC8BE2697371714F325"
+    },
+    {
+      "path": "qa/native-span-and-locked-rebuild.png.json",
+      "sha256": "460012384003BDA0A07CD7345D51B6DCD7E5408158A1B8CD16DCE1B701D7665D"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "423C01C517DB0A060095B4F486CE2C19E463BB0B4527D8782A688BAFB60CF97C"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "B6628BBEBC1555126FB6A83005D8424C1D476D77EDE8405C034360D2697978BB"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "screens/loaded.png",
+      "sha256": "C4C029E51BE24E67EC444372A711B1F18597E3CD602E51B647D5A3D6049A28B4"
+    },
+    {
+      "path": "screens/loaded.png.json",
+      "sha256": "CE106D8247A2AD696D28DBC399F1BC7A63D1C819439D1516A4A82CB70300BBDC"
+    },
+    {
+      "path": "screens/lock-rebuild.png",
+      "sha256": "C96E8F3717BFA033E7311814E5B75672BFAFE81631E7B0287EFC81A3CECD5C6C"
+    },
+    {
+      "path": "screens/lock-rebuild.png.json",
+      "sha256": "4C9EC2A1B8EFCC0297721F105CFAD8CD9EDA9431855C8A05C0DBC1264625BFCB"
+    },
+    {
+      "path": "screens/manual-empty.png",
+      "sha256": "11EB74CB33E4458B1FA4FBC5926B16B01B4DC2A45F5B509C6F7466DCAE2F6CFC"
+    },
+    {
+      "path": "screens/manual-empty.png.json",
+      "sha256": "7B089DDD198D99A2BFFBF7A814F71E2F46ADF096E941C8EBADD0B4F36DC17320"
+    },
+    {
+      "path": "screens/manual-placed.png",
+      "sha256": "5C6BFA9E086B26F28852EB34039EE09FB5525FD4CA1FBC1047CE2902C871C204"
+    },
+    {
+      "path": "screens/manual-placed.png.json",
+      "sha256": "3C1A6ACFCF526936815721FDC59453FE3F6DA2B80F0DA1D06F91D8ECAFFDB8C6"
+    },
+    {
+      "path": "screens/manual-stock.png",
+      "sha256": "E24D38512261892D2E851731185A19926F60715964291932BDDEF1F8342CC183"
+    },
+    {
+      "path": "screens/manual-stock.png.json",
+      "sha256": "FF3AC47465319D92226C2378441AFE75BB4BFCBDAE381DA522F945C85590A688"
+    },
+    {
+      "path": "screens/nest-insufficient.png",
+      "sha256": "A07A6F60A68BEC25631FBB7AC3DB3AF86F89EB3D1FC53650398563BB1B187E10"
+    },
+    {
+      "path": "screens/nest-insufficient.png.json",
+      "sha256": "F374F6D8A62F53100A925902D866B35F40263C5C375E9F5CCD279685A925C44C"
+    },
+    {
+      "path": "screens/nest-invalid.png",
+      "sha256": "55D126A6E95685D7A70BF7FA843AA19C732732EE75B1563476649577445E633C"
+    },
+    {
+      "path": "screens/nest-invalid.png.json",
+      "sha256": "F0126B4A14B29BAD276FBEAA2ADCA1414122B6AEBBE8D381D0E48FFE2EAD7B3C"
+    },
+    {
+      "path": "screens/nest-selected.png",
+      "sha256": "E77703AF257A3294E01386CCF62EF26A0E88ED8726AAD2BACE7BAF117A6CC9E3"
+    },
+    {
+      "path": "screens/nest-selected.png.json",
+      "sha256": "49E119AED58B0219E38D6FBE74C72EADAD81CA0023DF4DFA5CA3982404FAA0CB"
+    },
+    {
+      "path": "screens/nest.png",
+      "sha256": "3BE6A3A5D47861ED89AD6349421A170C137F9C006BC3DB4A8606AF98A97FC895"
+    },
+    {
+      "path": "screens/nest.png.json",
+      "sha256": "276621100DE44B800AACF342E0099186199699CA9B5EA60CD10AF5E85FE6C5D6"
+    },
+    {
+      "path": "screens/nested.png",
+      "sha256": "C5419E992C27001C64B7FDBFFF126AAC9F11F4DE20D2635123893840613A8164"
+    },
+    {
+      "path": "screens/nested.png.json",
+      "sha256": "42ABE2FB8F94664980844B0664B2E4DB847AF542FFF724FCC484D02C5A00E9D5"
+    },
+    {
+      "path": "screens/placement-menu.png",
+      "sha256": "4A98D61F53D2EFA12CB270708549BD3BB86591E6BA208E2417A15B693385D95D"
+    },
+    {
+      "path": "screens/placement-menu.png.json",
+      "sha256": "5F0974C633DCDF09DCBC9C8BC5E9C5ED22E913E786A1020733CEE5C5DEA9A54E"
+    },
+    {
+      "path": "source/01-main.png",
+      "sha256": "6A5A1E166C15813D9F850CEC49CE7DBA288723E3BFAB7D20F37148782185BCB3"
+    },
+    {
+      "path": "source/01-main.png.json",
+      "sha256": "C80EE98D280C6D9D239EE06E2E620E05B601A9B6BD45C9089D0099A88E27D719"
+    },
+    {
+      "path": "source/01-main.png.json.action.json",
+      "sha256": "3711ACA60D140100028B38175507B3734DD0800AE45E6B0DA7C249F65B9BBF92"
+    },
+    {
+      "path": "source/04-main-restarted.png",
+      "sha256": "87C3754997BAB3165DCF818774563E6B9F11BC905E3868DC9353952046BE92F5"
+    },
+    {
+      "path": "source/04-main-restarted.png.json",
+      "sha256": "EDC0172C8B9BAADA2DEAA273A3D3865E55DC481C7A371A6476418165B2430910"
+    },
+    {
+      "path": "source/04-main-restarted.png.json.action.json",
+      "sha256": "B8064684EF7F7CF8EAD46E3BCF2AC23FF4E6046AFCDF54C4E930F60D2EA2E3FC"
+    },
+    {
+      "path": "source/05-chooser.png",
+      "sha256": "D69C48AD195A05A4DC0D9E149E76A2DA19AC72529B6FBC68ECB037BE5FCB171A"
+    },
+    {
+      "path": "source/05-chooser.png.json",
+      "sha256": "B9F7251728676B8124946F34D9DFF8912123AA983DBEAB0CED3335FA52BA5F43"
+    },
+    {
+      "path": "source/05-chooser.png.json.action.json",
+      "sha256": "EB1F0212D58EF06AA7F086BB3395A00005665F2DE278167DF9B0914A0FA1D6FF"
+    },
+    {
+      "path": "source/06-diameter.png",
+      "sha256": "A2F1311D8538E99C34A2F3223EAFE920668525E07F23F477D9FE8971B8FC7B52"
+    },
+    {
+      "path": "source/06-diameter.png.json",
+      "sha256": "A50223EA6A31DAB6A5E6D34DF64F877F891F8D6DFF478F5374CD494EA68C1822"
+    },
+    {
+      "path": "source/06-diameter.png.json.action.json",
+      "sha256": "E079108F8B7E6D656CCD5FB0A9D38A5646F5ACE9DB98DBE73E156352CB1E0A0B"
+    },
+    {
+      "path": "source/07-parameters.png",
+      "sha256": "F5FA6A711EBDA1AF546C22558359BBD7DBE0090EE7A104637C523E8022443739"
+    },
+    {
+      "path": "source/07-parameters.png.json",
+      "sha256": "9ED5BA530B5BE27950A11338318AA25E7E2876ECC523F8AF36E67C6743CD70BB"
+    },
+    {
+      "path": "source/07-parameters.png.json.action.json",
+      "sha256": "BBB38BB7D4FA7D13AC3400E7EAD03CE5107D0C8FA78FAAAE4A7EAB58D5C69640"
+    },
+    {
+      "path": "source/08-circle-created.png",
+      "sha256": "4FA9424FEE191CC1FA1BBF90AF084F7BA7D9CF1D1C4CFDB1C457B27553E96F59"
+    },
+    {
+      "path": "source/08-circle-created.png.json",
+      "sha256": "11939993CF5A26CC9A7B647C738F94E51291562FA9559AB50279A54B97E87B22"
+    },
+    {
+      "path": "source/08-circle-created.png.json.action.json",
+      "sha256": "F5A638AA82A604DD6CC611EAF8AA1B940AF12E6153887B6091B04ABF46385A68"
+    },
+    {
+      "path": "source/09-auto-all.png",
+      "sha256": "893B47759D482EB03FD04BDB0444308AB31469DE7B60E348F7B2D0F3818F8437"
+    },
+    {
+      "path": "source/09-auto-all.png.json",
+      "sha256": "653F833B799D0392A627CE3B611BD6DC0CC9F51F4D268AD3C9423761EBFCF16F"
+    },
+    {
+      "path": "source/09-auto-all.png.json.action.json",
+      "sha256": "ACE42C0A406FD1D1409EC8677A492E605B97F976B2C3F81B1BB47C2A211E44D4"
+    },
+    {
+      "path": "source/10-auto-part-only.png",
+      "sha256": "1EAB3C9071673DD47FE55A8869271524AB822AEE2232907DE5B09E5F79E0A5C9"
+    },
+    {
+      "path": "source/10-auto-part-only.png.json",
+      "sha256": "6964249511FA1F1E4BB771E326B5F09BDAFAF572A37B9E59A8BD21FB3B8EFFEE"
+    },
+    {
+      "path": "source/10-auto-part-only.png.json.action.json",
+      "sha256": "097256BEA2F8C0E20D41EB2FB203C5ED5EC574B6754AE901B57232601A9ACC8A"
+    },
+    {
+      "path": "source/11-auto-cancel.png",
+      "sha256": "19337600CB7285B96C633F8FCAC3BE6DB47D29122E9A495B4597975B363FDD82"
+    },
+    {
+      "path": "source/11-auto-cancel.png.json",
+      "sha256": "8261286C9F16EAEAACE07E126B0AEF69B91531460F537BB1D4284CA90B828AC0"
+    },
+    {
+      "path": "source/11-auto-cancel.png.json.action.json",
+      "sha256": "C5351F4BF44527C2D397908B3E3067E9648B2099BF0F7D174AC34A97E1A2754C"
+    },
+    {
+      "path": "source/12-part-checked.png",
+      "sha256": "55AF6049124A3A5FAD24B80DB409777C412EE7AA11FE2DAB031D9B6800DBBA2E"
+    },
+    {
+      "path": "source/12-part-checked.png.json",
+      "sha256": "BD1E419AC5D0852F1C2BC468AEEBEA3963595581056262483402EF7EDA05AE82"
+    },
+    {
+      "path": "source/12-part-checked.png.json.action.json",
+      "sha256": "61F20D7C0A87EC9FCDBB03478178B8213C13CC183FC9B0268601241D86411F1A"
+    },
+    {
+      "path": "source/13-auto-checked.png",
+      "sha256": "893B47759D482EB03FD04BDB0444308AB31469DE7B60E348F7B2D0F3818F8437"
+    },
+    {
+      "path": "source/13-auto-checked.png.json",
+      "sha256": "644800F76A70F55B82C4627184F16C3214AD4EABD917460D9FE3AB51480CD5A6"
+    },
+    {
+      "path": "source/13-auto-checked.png.json.action.json",
+      "sha256": "E565531A6CE86A714EBDDD32002393B76321A331477B9F953BEB3A5799176105"
+    },
+    {
+      "path": "source/14-part-only-checked.png",
+      "sha256": "8C5B8B8D835221DEDA351B499A59CF46182803EDC1968938CC51A14782230E8F"
+    },
+    {
+      "path": "source/14-part-only-checked.png.json",
+      "sha256": "0BF50B140D18F5E27597F9F4E0005D6DBBE59460316F377F7D5FA8C4852E22A4"
+    },
+    {
+      "path": "source/14-part-only-checked.png.json.action.json",
+      "sha256": "05F8E2F29A9E0AD422CF0034697AF9BC357923975C4DF307DF234E0884B455FF"
+    },
+    {
+      "path": "source/15-auto-result.png",
+      "sha256": "B9D9C5A45CA5ABAE413D20A35E3DE567846D22CCC2280463CF6B761405021298"
+    },
+    {
+      "path": "source/15-auto-result.png.json",
+      "sha256": "1A6EB85D127E08D01F1CF504B703723EAF6F064420B834A1EEDFEA868062A236"
+    },
+    {
+      "path": "source/15-auto-result.png.json.action.json",
+      "sha256": "F9E6E205102CB80B5BA873EFF99405BB4B613CFF3DF1F551B89B4D11614060B1"
+    },
+    {
+      "path": "source/16-manual-stock.png",
+      "sha256": "4593271A3AA0C8490BA5AD594035B25B325827CDBF2A77AD208D97AE340AB044"
+    },
+    {
+      "path": "source/16-manual-stock.png.json",
+      "sha256": "92B13D5A4845631A850D678CAE9C8FA269F208965A7135D2629E9AEBDB46E609"
+    },
+    {
+      "path": "source/16-manual-stock.png.json.action.json",
+      "sha256": "46CE987F194FA3A1396D0C275F2E8A61433D8470B3ACDF76DEAF3EACBD3B7E04"
+    },
+    {
+      "path": "source/17-manual-empty.png",
+      "sha256": "B14A971A364904196E694A258FAE83654FE8F3D4EFD108FFA6DE97E32567BFA9"
+    },
+    {
+      "path": "source/17-manual-empty.png.json",
+      "sha256": "32C5C4CFD7E7A2CE7F242FE070400492187F04290E247672D11023E9CFE1B1B1"
+    },
+    {
+      "path": "source/17-manual-empty.png.json.action.json",
+      "sha256": "FCF06297C1852E45A1C1369CB4416BF727F48E2AC0D14CE6E345A37B40455F71"
+    },
+    {
+      "path": "source/18-quantity-popup.png",
+      "sha256": "EEFD4800E66B31AACA1CF63A308778AFCCE6A47CA157E67E8D658FAEC3D0619E"
+    },
+    {
+      "path": "source/18-quantity-popup.png.json",
+      "sha256": "9D7929FD2D3E0AA34917080E5B9A593C37B2BA76C4E2778797AFFB1406A5D4A8"
+    },
+    {
+      "path": "source/18-quantity-popup.png.json.action.json",
+      "sha256": "B36A54FAFCE934202E0400EA213EE4D0C40EF209E3A349B334EC517D51F8ADC5"
+    },
+    {
+      "path": "source/19-quantity-three.png",
+      "sha256": "DE36F7B7A78310115F7CEBA68E19B9BB43F43D0EF4FC2DCF98CA2243AC43291C"
+    },
+    {
+      "path": "source/19-quantity-three.png.json",
+      "sha256": "C9F5DA0F2CE070FD798D1ED2E0AF276F8866AA9D082456AB3E62198FC66C27A7"
+    },
+    {
+      "path": "source/19-quantity-three.png.json.action.json",
+      "sha256": "CD68EFEFD0F3CF5C36D603DAEB21F909E59A3552D2A9D8F0C89DE4ED8EDA9D1D"
+    },
+    {
+      "path": "source/20-quantity-committed.png",
+      "sha256": "B06053085D180FAA16BF6AB7226DEEDAFE7DBECAEEDEED50BC2CDD0E5A894110"
+    },
+    {
+      "path": "source/20-quantity-committed.png.json",
+      "sha256": "7932599A1889ADFB93F2084457996EBCA7B7BC21F07EC774FBDCCC541FBC66CD"
+    },
+    {
+      "path": "source/20-quantity-committed.png.json.action.json",
+      "sha256": "AC79F93BF0D4073682B744C4FB229F6E59B1CD12A494930BB269F212CE5F3DB3"
+    },
+    {
+      "path": "source/21-part-active.png",
+      "sha256": "527B92A9D8F3ED2EE080681F83F42DCBED913895E2911199BC13A1B5A7CFDA83"
+    },
+    {
+      "path": "source/21-part-active.png.json",
+      "sha256": "CBDF30C38F6EF20E4769529DEFCD9898DA35FF8E4C52B7160054E7D1B661A945"
+    },
+    {
+      "path": "source/21-part-active.png.json.action.json",
+      "sha256": "A312B1BD93FC2770A9BEE4E0FCA92664F36455F162C1586F3D311F39A98EE302"
+    },
+    {
+      "path": "source/22-manual-inserted.png",
+      "sha256": "5E5D945264272046BCB5A9E8541D9E2D92035DE39A7187B5692BBC76DBE5E424"
+    },
+    {
+      "path": "source/22-manual-inserted.png.json",
+      "sha256": "163BE59E4FCA872FC22D2AA02F5E2EC117D243D5ACA26C1D087930C2275BF7F4"
+    },
+    {
+      "path": "source/22-manual-inserted.png.json.action.json",
+      "sha256": "E3DEDA46CABAFB0F4E46D4E58DDC6C966AF66317C7464F135FFD5D9187CE91DC"
+    },
+    {
+      "path": "source/23-placement-click.png",
+      "sha256": "BE0DAF5CACDE52ABEB0C699CEA039E4478AC5A5214597AEA5EA91CF540140000"
+    },
+    {
+      "path": "source/23-placement-click.png.json",
+      "sha256": "4CF7A2A500F73E956596B261DECE50B5779F7451F23F5FCEE2D6E58EEEF0F6C6"
+    },
+    {
+      "path": "source/23-placement-click.png.json.action.json",
+      "sha256": "ABCAD533BB51D4FA47C33340074147A2E29136411B27FE807C9230D0851F614E"
+    },
+    {
+      "path": "source/24-select-menu.png",
+      "sha256": "24706287207CA33FFC1BF037674DFADCC068FCD0AF9FCBFAFB6CF4BB208D7D2E"
+    },
+    {
+      "path": "source/24-select-menu.png.json",
+      "sha256": "5BA798446D009E3A9503F36D7F1A6522307ED9562154ED7EAB1A9D32B8257853"
+    },
+    {
+      "path": "source/24-select-menu.png.json.action.json",
+      "sha256": "0FD609E6C783D39A5A5ABFAB5F3F9009F9148EDA3805AB24EEFB4B1EE550F592"
+    },
+    {
+      "path": "source/25-select-menu-closed.png",
+      "sha256": "AF3D747880E1EC8C3C9863029565208022CDDA90F4D6AD0CFDED10491161A5A4"
+    },
+    {
+      "path": "source/25-select-menu-closed.png.json",
+      "sha256": "56031D7BC519B0F26DEA82D12D389485DE2CC241D5471173F234D4462A2E7D22"
+    },
+    {
+      "path": "source/25-select-menu-closed.png.json.action.json",
+      "sha256": "5B74C5F0A73645C82BD4467C34AC3F07EF135424983C8A2377152587D41E8EEA"
+    },
+    {
+      "path": "source/26-display-menu.png",
+      "sha256": "DCB697C14729DB598663E416F76821FF39194D3ACE518241436EDB9E18BF3895"
+    },
+    {
+      "path": "source/26-display-menu.png.json",
+      "sha256": "2A3C42F08304703C36A207229394D929D89E7C489AAFBB739645A3043B2F8CEF"
+    },
+    {
+      "path": "source/26-display-menu.png.json.action.json",
+      "sha256": "8C121514BE8503A51080884496DB49FC689580086C49CAB4B8DB263AE0834382"
+    },
+    {
+      "path": "source/27-render-mode.png",
+      "sha256": "E99B2FCE656EA0BACA1C50C2FA16922C6285881787FDA3B134C38D96785BC233"
+    },
+    {
+      "path": "source/27-render-mode.png.json",
+      "sha256": "4F0E358E14E428891007C725A373C1924F1EAAB3C88A59D7D7EC6F247A4A7F37"
+    },
+    {
+      "path": "source/27-render-mode.png.json.action.json",
+      "sha256": "5A6DF09E5F37D5182B35E72369B61C0C15F3CE32373ED14EAE6336BF3440F734"
+    },
+    {
+      "path": "source/28-placement-popup.png",
+      "sha256": "CFC1E9BBFFA7E872ACD95F7C69AA85423B953D2BFBA4D03AFF64142F834189A9"
+    },
+    {
+      "path": "source/28-placement-popup.png.json",
+      "sha256": "E5F8334DCA21832C4F8BAD19EC4F0F8C555E2CEE37B033DAEB8FEB675F5FFB96"
+    },
+    {
+      "path": "source/28-placement-popup.png.json.action.json",
+      "sha256": "C08F82E19B307A6F5E04353684D34BF1D0EC19268B27AF06883126EABE7C0355"
+    },
+    {
+      "path": "source/29-solid-body-click.png",
+      "sha256": "0EC6769A5BAC450FBAE7AA8FFF00C414B4B8A89EF4C10BC099CA6378B1665595"
+    },
+    {
+      "path": "source/29-solid-body-click.png.json",
+      "sha256": "F7D523449D7CCBEC17D506BBAF6BFF7938C2A2E366B8D626DE9C0990031C1389"
+    },
+    {
+      "path": "source/29-solid-body-click.png.json.action.json",
+      "sha256": "EB95973299E4B685692EC23DF933A8F4B6A696E9455B86ECBD6243DABC685E1C"
+    },
+    {
+      "path": "source/31-placement-window.png",
+      "sha256": "4CE5547B3544237409927B00333FE15F1FEBCB3AD26917F27218EE01BACEEEF6"
+    },
+    {
+      "path": "source/31-placement-window.png.json",
+      "sha256": "05599D95397E743D7CD1F9450208CBD9822ED2E606C018E75A7278E7439E615A"
+    },
+    {
+      "path": "source/31-placement-window.png.json.action.json",
+      "sha256": "FBED6459ECC999BD696AA905E99B56F36B1DBBBC8BF2C6E34C956ED7D0B53332"
+    },
+    {
+      "path": "source/32-placement-removed.png",
+      "sha256": "AE29810E4AE7E745E04E0F435EEAABBC400FE004A5D7949DA9ADC97FFCE46738"
+    },
+    {
+      "path": "source/32-placement-removed.png.json",
+      "sha256": "A2129BD82BD0465CC6BCB6FAB46A0969ACC1388EC00FBCE8070452CB6A9C709F"
+    },
+    {
+      "path": "source/33-placement-settled.png",
+      "sha256": "803D34CD4F92FF0E33F18D9D35C52233F02DD8938C75FED805A5066CD90F8B42"
+    },
+    {
+      "path": "source/33-placement-settled.png.json",
+      "sha256": "E0359E91BE6BDAC8C2539AFE64359096DB8E046B8DE05EFE78396C3E7FF1E28D"
+    },
+    {
+      "path": "source/34-before-lock.png",
+      "sha256": "551E4152C8510BDC510EAE4E4AC2C925F56776F5DADB59BD6F570E5FB12C4379"
+    },
+    {
+      "path": "source/34-before-lock.png.json",
+      "sha256": "517728A9480457CDCB9D0F36D40645C611CF92CB5923D0439ED3CD03BEA3B6E2"
+    },
+    {
+      "path": "source/34-before-lock.png.json.action.json",
+      "sha256": "B558F1F5EA64F2705EF6F293337064D756165E5A121D854C79CB78BDBC7563C0"
+    },
+    {
+      "path": "source/35-auto-result-locked.png",
+      "sha256": "8B4E720473DACA26DF9A9C66854456E8830B481A061F98539943222B98D17534"
+    },
+    {
+      "path": "source/35-auto-result-locked.png.json",
+      "sha256": "6380A4ADB9F775A8D2CB1BCAB9624EF625ACDC3AC8EDD1759252026C45C1BD90"
+    },
+    {
+      "path": "source/35-auto-result-locked.png.json.action.json",
+      "sha256": "9EEFD0633002C1E9BD16E5C48CD76DC9C3CF27560659CD1709A1E041B84927B9"
+    },
+    {
+      "path": "source/37-lock-fresh.png",
+      "sha256": "1AAF17CF739131B2643BB9A724A1DF4C297B5B1F0128A3B1F0DFB4894E41F0D4"
+    },
+    {
+      "path": "source/37-lock-fresh.png.json",
+      "sha256": "43D86403114205E63199E3D82F7B1E92749BBDB8602770E7EC667E74F6F4AD2B"
+    },
+    {
+      "path": "source/37-lock-fresh.png.json.action.json",
+      "sha256": "DF8A1BD7A90ABE6324144A00BF96441A1CC3697F5F55172EA25CF6DA89BA381D"
+    },
+    {
+      "path": "source/38-rebuild-dialog.png",
+      "sha256": "9C03511A5C05E696B9081CFC4D654A8C0D5D80B92FFDC550AA0BE95E43E28FE2"
+    },
+    {
+      "path": "source/38-rebuild-dialog.png.json",
+      "sha256": "9886A44E9F31E554371A0A465FB06D316C5FDDB79FED5F83475961F87CDAC6CC"
+    },
+    {
+      "path": "source/38-rebuild-dialog.png.json.action.json",
+      "sha256": "8F08A5C77D65DE6ED732F7BC736204A665D623A6D4ECC9E0BAF8F79C8FBF008A"
+    },
+    {
+      "path": "source/39-lock-rebuild-result.png",
+      "sha256": "76FE1FF89578AFBACB053D0AF9798F21A1079061570F0C02B0ABC649BA3F586C"
+    },
+    {
+      "path": "source/39-lock-rebuild-result.png.json",
+      "sha256": "ECB7D1780D729715BD5D077F709341D25545CB031FE74D7D0BCCB04922C4D5ED"
+    },
+    {
+      "path": "source/40-resumed-main.png",
+      "sha256": "28331DC0162C7F620BF05F48F864B3C511DE0D2220C151A82633D5F1EA0240C2"
+    },
+    {
+      "path": "source/40-resumed-main.png.json",
+      "sha256": "35517BA08D435134692C052028056F951E991D3BEC3B335B6B412F727939FAC7"
+    },
+    {
+      "path": "source/LIVE-CAPTURE-INVENTORY.json",
+      "sha256": "D0F418C76A2ABC428B8D170DF4298691C56FEFAE2332FCB27A2260ACEAEAB16D"
+    },
+    {
+      "path": "source/OBSERVATIONS.json",
+      "sha256": "969C2D1EE69E1F8F6D45285EF9444F2E9FB46C808779161942B586C430C75A5F"
+    },
+    {
+      "path": "source/SOURCE-STUDY.md",
+      "sha256": "A4F5BFE748B8975FC38A92E321DF5FBAEC2B32F75A75E923CE0B20567A54F323"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "F9B75A4A0FAE7B90A068E5BA7597568484E7533A89CDCDC264F0A8EA2728D6E3"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "CE8EF9808B9042BD9FE522A1A65E11BE6570DE9076213B8E8A0A2A7B48193622"
+    },
+    {
+      "path": "VISUAL-QA.md",
+      "sha256": "3D91817C2D4BAD4040DDB273E5FC673F8E5F983F5E0B55B478CD3257859970BC"
+    },
+    {
+      "path": "REVIEW_SNAPSHOT.json",
+      "sha256": "219B4AB35FE4FF2A672CA875B3602E0DC6B62BB5DDC5D7328BC9FB473F70BB73"
+    }
+  ]
+}

@@ -1,0 +1,3609 @@
+{
+  "generatedAt": "2026-11-14T20:25:07.765825+07:00",
+  "status": "T11_T12_M5_GREEN_SUPPORTED_G4_ENGINEERING_VERIFIED_REVIEW_READY",
+  "userImplementationAcceptance": "PENDING; no new approval fabricated",
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r44.exe",
+    "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+    "bytes": 7276032
+  },
+  "build": {
+    "configuration": "Debug",
+    "machine": "OFF",
+    "OCCT": "ON",
+    "allTargetExit": 0,
+    "finalProductExit": 0,
+    "lastDelta": "BasicCraftDialogs explanatory copy only; affected96 rerun after final rebuild"
+  },
+  "tests": {
+    "fullRegression": {
+      "passed": 634,
+      "failed": 0,
+      "phase": "before final copy-only change"
+    },
+    "finalAffected": {
+      "passed": 96,
+      "failed": 0
+    },
+    "resumeFocusedExport": {
+      "passed": 22,
+      "failed": 0
+    },
+    "desktopPure": {
+      "passed": 55,
+      "failed": 0
+    },
+    "inspireNode": {
+      "passed": 25,
+      "skipped": 2,
+      "failed": 0
+    },
+    "selectedBaselinePackages": 12,
+    "overlapNote": "Do not sum overlapping runs"
+  },
+  "logs": [
+    {
+      "path": "debug_output/g4-t12-final-all-build-a01.log",
+      "sha256": "01e9f16413e6cc08db871065ca403d076e48488020f14149d5da299b7bd672bb",
+      "bytes": 12764
+    },
+    {
+      "path": "debug_output/g4-t12-final-product-build-a01.log",
+      "sha256": "ac0c5842f695cf539940d08bf9a40db691061482463e104e2e71082ae5a772fa",
+      "bytes": 5304
+    },
+    {
+      "path": "debug_output/g4-t12-final-ctest-a02.log",
+      "sha256": "537d2aeb6f5ae98a20d11d088b13dedbb5664bbff58e074e1278a13d19931d2b",
+      "bytes": 256414
+    },
+    {
+      "path": "debug_output/g4-t12-final-ctest-a02.xml",
+      "sha256": "26ecc2b32e29d5b581cae607e3fba1914a48d35ee88b801919ea98e299be2390",
+      "bytes": 531975
+    },
+    {
+      "path": "debug_output/g4-t12-final-copy-build-a01.log",
+      "sha256": "56bcbf3a6503e25bf3c5a8325741f3b548bd26b0e4247f710f486b0708fe3587",
+      "bytes": 10780
+    },
+    {
+      "path": "debug_output/g4-t12-final-copy-ctest-a01.log",
+      "sha256": "f921cb3a3e1945b41efd9309dd1b185fd7f99b42d137cb4524395bbb71e14573",
+      "bytes": 40170
+    },
+    {
+      "path": "debug_output/g4-t12-resume-focused-a01.log",
+      "sha256": "a4d946f8256475a7c0e27b21b8dc11abd7459163a079731e9a845d72cc06fba8",
+      "bytes": 4704
+    },
+    {
+      "path": "debug_output/g4-t12-resume-helper-a01.log",
+      "sha256": "58047e5b518bdae7da5848c3d8cac249ae095fd246aefeab0ab088a7a87c0a45",
+      "bytes": 19350
+    },
+    {
+      "path": "debug_output/g4-t12-final-inspire-tests-a01.log",
+      "sha256": "b48cd4681d9960fa48636e50b2699528d3120df1534b42c6fb26a0553c79070d",
+      "bytes": 4448
+    },
+    {
+      "path": "debug_output/g4-t12-resume-baselines-a01.log",
+      "sha256": "b72273072f26adaa8fecbdf612197500db135876ad29ae5a8b86f395a4495731",
+      "bytes": 2952
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "aa957b585d87a1ef0e6a7cf0ddebc99634ac2f426168390fdac2b722893f2dd6",
+      "bytes": 1772
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "sha256": "155fcb5dd7dc049792125d8ae5e7138c34e348b7a063e1e6670e5d0159646fae",
+      "bytes": 4060
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "sha256": "f210977fcff73d8d28ca901b4851e092525b75e9c0c93cca4bf71180b51632b3",
+      "bytes": 1848
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "sha256": "98e1fd7c3b6ad14c990f8122a578e11e11fe6da4d79ee1565b0fa49bc06b0402",
+      "bytes": 3516
+    },
+    {
+      "path": "src/compensation/CamCraftJoints.cpp",
+      "sha256": "b9272b42d6787813ae4034b5ea29d318b32234d98b755e75cfbdb6c8a8579a34",
+      "bytes": 3690
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "sha256": "b9cb87be932de47bd68689299bcaeb0319b72dd513cff9a599f6bfd6825668c7",
+      "bytes": 4752
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "sha256": "da094a3072d3a5a89d883f4219c679310f88a8834773fa28e2272cad39ac2a39",
+      "bytes": 4237
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "sha256": "7a064ac1b85e45fbbe7b775489308f881db1de1a24b5a6070447d5623ccdcf57",
+      "bytes": 5783
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "sha256": "8d78cff8c0318dd7164d0ba8b7a3f7ccb129858e938e2b9f61d20eee2f42ad38",
+      "bytes": 6257
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.h",
+      "sha256": "c09b72226bb852f99414c158781fdbdf2b7216c411791e2619ceba0cbe5b1c1c",
+      "bytes": 257
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "sha256": "f5f96b4cec059a14518b2a2f9f022fd6dd1f3f4800abae0a5015a3931f8a62ad",
+      "bytes": 7861
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "sha256": "4cf6afc5704e42d40f20f6a3c882146162ea19c1e330d85e7fd4609efc52c8c7",
+      "bytes": 2031
+    },
+    {
+      "path": "src/compensation/CMakeLists.txt",
+      "sha256": "a219e207ad7ed300a07d92f2d8470c3ed49714279cc7fc05b9b93911ab76be77",
+      "bytes": 604
+    },
+    {
+      "path": "src/compensation/CompensationStage.cpp",
+      "sha256": "b9586665c2cb498225e56bf10695b175d47a72075580216166a4454265ec6a68",
+      "bytes": 9394
+    },
+    {
+      "path": "src/compensation/CompensationStage.h",
+      "sha256": "84ab815ff25e4006877d9a88a29949ac1b893dcb4cca76386958ec41a6b9cb8b",
+      "bytes": 1507
+    },
+    {
+      "path": "src/core/cam_ids.h",
+      "sha256": "5b3a8b77061fc52f85f2b01bf64d4252e5dcfe02691056820368797b24380b47",
+      "bytes": 1359
+    },
+    {
+      "path": "src/core/cam_job.h",
+      "sha256": "11d159890382dc612623f2a1e31dc51ab8bcdbc4cf9d4bdf994c95c174ac29fd",
+      "bytes": 880
+    },
+    {
+      "path": "src/core/cam_job_assembly.cpp",
+      "sha256": "90e56f267338a7bcb11741138c5e7784cebff19b570ad140dede28af5da396ca",
+      "bytes": 2222
+    },
+    {
+      "path": "src/core/cam_job_assembly.h",
+      "sha256": "20174ab9669ed43c9186190117431a20792d26a9c69ef5382510fc3058af3adf",
+      "bytes": 416
+    },
+    {
+      "path": "src/core/cam_job_checks.h",
+      "sha256": "0d3b02a9ca7ad8d2033c5d32c4b7efe7b3545dc0e36fc954aca33a516c9ab183",
+      "bytes": 296
+    },
+    {
+      "path": "src/core/cam_job_consumer.cpp",
+      "sha256": "2fefa23f49259e9935ff1b256edfe26d0a68e8be7dfd0d01411b296fb9ca1db4",
+      "bytes": 6497
+    },
+    {
+      "path": "src/core/cam_job_consumer.h",
+      "sha256": "ebd8e769a5c331bfa36254f9c94409ff6b5029d0f7997f0a8b3ad2c58c1096bb",
+      "bytes": 383
+    },
+    {
+      "path": "src/core/cam_job_path_checks.cpp",
+      "sha256": "b7fb20888ff4c93bab9b7b43a4570c17c796e3a047da758498a0166fb78830bb",
+      "bytes": 8902
+    },
+    {
+      "path": "src/core/cam_job_validation.cpp",
+      "sha256": "8be86284fb0690b93e957d87d857dd5ea3961b4ea621b6cc61a5eb4ac68b94ee",
+      "bytes": 5333
+    },
+    {
+      "path": "src/core/cam_part.h",
+      "sha256": "3968349e6d35fc2ee568a3ab9be8d9af779bf6c15e9fb1b93e280ac590275ff5",
+      "bytes": 1411
+    },
+    {
+      "path": "src/core/cam_path.h",
+      "sha256": "449069e08ea8220628e21918d8b313452857e749f1f151d0f7154557cfe9a905",
+      "bytes": 801
+    },
+    {
+      "path": "src/core/cam_path_cache.h",
+      "sha256": "72b232dbb7ece5a6ef707241a945075f8f00a315e71499c38c3975b84a88467b",
+      "bytes": 408
+    },
+    {
+      "path": "src/core/cam_path_validation.cpp",
+      "sha256": "3ea669d4e5d9a398a230d5a4ecd43df66c5901456c1030cde26a5b37e8b204e9",
+      "bytes": 6558
+    },
+    {
+      "path": "src/core/cam_path_validation.h",
+      "sha256": "a8f3af963c4fcd3fe2bef4a32c69b801bd66775a56af5d5210528ce5724e919e",
+      "bytes": 298
+    },
+    {
+      "path": "src/core/cam_profile.h",
+      "sha256": "afe8f313692ab166264a1e9c3fe18c853c2d38da183821461c1c8ccf49b85883",
+      "bytes": 1527
+    },
+    {
+      "path": "src/core/cam_project.cpp",
+      "sha256": "549b1ad027f22b3171fbbe553377a6a1a443eb9ab3f51309e3b3c8bb1b4e748f",
+      "bytes": 14477
+    },
+    {
+      "path": "src/core/cam_project.h",
+      "sha256": "ab364ed45bf338ac347e2ae7a1fe4dc206f7b02b07e006e2cbb020be7ab4eef4",
+      "bytes": 1677
+    },
+    {
+      "path": "src/core/cam_result.h",
+      "sha256": "2318c6a934905deac098d0101b03c00a684f5561405a1569811654518636010e",
+      "bytes": 1011
+    },
+    {
+      "path": "src/core/cam_source_paths.h",
+      "sha256": "4f57987288f1381ab44c318c5d77ab14660d286004e6d653636866454bb6f97f",
+      "bytes": 796
+    },
+    {
+      "path": "src/core/cam_surface.cpp",
+      "sha256": "4fd62411239595a2cb73e04a98049a29e1dcc2e9abe551a3f23583a19ae4d44f",
+      "bytes": 6245
+    },
+    {
+      "path": "src/core/cam_surface.h",
+      "sha256": "858520b0ac2c502f3d6d538aa2a3a00e9350a0883cae90c7ed102b75c5288dc0",
+      "bytes": 499
+    },
+    {
+      "path": "src/core/CMakeLists.txt",
+      "sha256": "82339328a01464824fecd7b4ac23c3949d239b7c40c6c7fc96955d5a5c50250f",
+      "bytes": 806
+    },
+    {
+      "path": "src/core/contour.cpp",
+      "sha256": "167f3328dc095301c39fb4e73aa8f1e592d0d61d0c928106cb17bc53b9e97d11",
+      "bytes": 707
+    },
+    {
+      "path": "src/core/contour.h",
+      "sha256": "4543afed30b15ec869fc733f999b9d053abda65ee8aae5e1640461f4b228b18e",
+      "bytes": 818
+    },
+    {
+      "path": "src/core/craft_intent.cpp",
+      "sha256": "ed39f4df75680b8ccb0ccc077e9d1eddadc8d5b800b185d8ab2dc3a0ed9a5cf6",
+      "bytes": 10523
+    },
+    {
+      "path": "src/core/craft_intent.h",
+      "sha256": "118a7c9fd0b76e8dd78104b849a8512639da39aa8fb6bd4b38192b825c533efb",
+      "bytes": 3148
+    },
+    {
+      "path": "src/core/cut_feature.cpp",
+      "sha256": "1038a9e049feffbe7ac9f6d5e48824d3b21ceeb3933117a56d80b1e397789b9c",
+      "bytes": 1268
+    },
+    {
+      "path": "src/core/cut_feature.h",
+      "sha256": "d731aed0b95709140494224c8bd3cca7565362894e6ed3ea734527bae0a930c5",
+      "bytes": 2038
+    },
+    {
+      "path": "src/core/cut_side.cpp",
+      "sha256": "6083cffe42957f68d3dd9b046ed0db79c3b4b19f3b6155f5bd1c6dffd55b2575",
+      "bytes": 839
+    },
+    {
+      "path": "src/core/cut_side.h",
+      "sha256": "7717b94a9a0d0e45a100618da6a5eb835fc10f20597389fed759f3e1dd6e77a2",
+      "bytes": 1937
+    },
+    {
+      "path": "src/core/document_state.cpp",
+      "sha256": "ec0eb97fe4f924f716d6c5295c38d6c2d24fdb73a87b6ad1e461dbaa44dcbdf4",
+      "bytes": 2014
+    },
+    {
+      "path": "src/core/document_state.h",
+      "sha256": "b825da1431196d019157d23bd707fa6554fc7e37dfeef6706f49a7c7b573bc13",
+      "bytes": 2061
+    },
+    {
+      "path": "src/core/import_options.h",
+      "sha256": "fa01731872d442ff5627fe435794e351886ae6ced35973899cc86a3d3b44759f",
+      "bytes": 825
+    },
+    {
+      "path": "src/core/imported_geometry.h",
+      "sha256": "f779bfcd8f93036952673cd147ac7032d1cec8f300a58e599e33bd98fd62c8c6",
+      "bytes": 1345
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "bytes": 2507
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "bytes": 1432
+    },
+    {
+      "path": "src/core/layer_import.cpp",
+      "sha256": "0011bc4f4c797959ebae1f74120b1768cc4bf4b1751163e31cc9050b71ed3cb2",
+      "bytes": 1524
+    },
+    {
+      "path": "src/core/layer_import.h",
+      "sha256": "a966b941752317144ed232c698d69ea34cf5095f88b51ba8b54213f2c31af245",
+      "bytes": 486
+    },
+    {
+      "path": "src/core/layer_preview.cpp",
+      "sha256": "fd425e206c8762bdd4e78d0d4a8e9e03d65172e5a12ad0a66ac721f291111c03",
+      "bytes": 2537
+    },
+    {
+      "path": "src/core/layer_preview.h",
+      "sha256": "bfac6b8c108b1f251687861a7f568905c2ab3292926853bc1b751ca64d91d58d",
+      "bytes": 823
+    },
+    {
+      "path": "src/core/math_types.cpp",
+      "sha256": "66a8f4075ba256eb0961c7e8b7a93c24e3b52874faa67e68bc06d6ead15e991e",
+      "bytes": 2413
+    },
+    {
+      "path": "src/core/math_types.h",
+      "sha256": "3d744b654c01c587ab844020bcf887c03c2847d191d1f51f36502c2c82853aad",
+      "bytes": 3082
+    },
+    {
+      "path": "src/core/part_draw_spec.h",
+      "sha256": "c148d1a58874b052792f534ca4401ff24f51ce033b08c949de1f8492e4ff4cda",
+      "bytes": 2006
+    },
+    {
+      "path": "src/core/pipeline_state.h",
+      "sha256": "ac00843581e6be0c9d0cd5a001062dd7bf13c5dc142aedce0e7c695687a14b01",
+      "bytes": 643
+    },
+    {
+      "path": "src/core/process_params.h",
+      "sha256": "88731fa33d9d17b9710fe2a1164b8dcff8f69bb5362817375c5604711f66e28d",
+      "bytes": 3114
+    },
+    {
+      "path": "src/core/project_layers.cpp",
+      "sha256": "9f46f376cdbfe43202fa84f02de265eb74ccf4a5de272e8030932c97aafc2f8f",
+      "bytes": 12669
+    },
+    {
+      "path": "src/core/project_layers.h",
+      "sha256": "baa4aea2dcce913bf52fd9b9cac915c44adf2ee42e8587644284af88c18b3d53",
+      "bytes": 4796
+    },
+    {
+      "path": "src/core/report_snapshot.cpp",
+      "sha256": "34dbe794e33eb3d489cfd1a0eb926b514fe86c6b06cd9c15a6573edb8322b450",
+      "bytes": 6111
+    },
+    {
+      "path": "src/core/report_snapshot.h",
+      "sha256": "a066f27a758879fd0acc3874b57dd48653d19877c074872a6830b3166b05429d",
+      "bytes": 1240
+    },
+    {
+      "path": "src/core/result.h",
+      "sha256": "3bccc9b8a306490ad80e71173bf6781c8d620bc0184ac89abf3dd35132167a93",
+      "bytes": 846
+    },
+    {
+      "path": "src/core/result_scene.cpp",
+      "sha256": "5356b92e196972b4634f8fc36b9af4be70b4d35227d5f8594debf8c69b1bd848",
+      "bytes": 5540
+    },
+    {
+      "path": "src/core/result_scene.h",
+      "sha256": "edf95a742301740f41908980172d6add5c84827b2393ff717308d93e409b84a9",
+      "bytes": 802
+    },
+    {
+      "path": "src/core/result_workflow.cpp",
+      "sha256": "dad76da140140166e8012c1a1250569ae2aa066a4c24bd1ae2524261a2b6203d",
+      "bytes": 27588
+    },
+    {
+      "path": "src/core/result_workflow.h",
+      "sha256": "dc23fd05e4bf072efbf5ab56384460a72da0e17b27d64875973064418c964f21",
+      "bytes": 4167
+    },
+    {
+      "path": "src/core/selection_manager.cpp",
+      "sha256": "ad054905e38dc7396107e23c42a189c63f92d0d2558e772ab924ade8ebbe8a49",
+      "bytes": 1475
+    },
+    {
+      "path": "src/core/selection_manager.h",
+      "sha256": "a79eda96cfd7f9f24097af354d6fd8aa0aa72ac620a06aa92d3c7f9dcc2078de",
+      "bytes": 1032
+    },
+    {
+      "path": "src/core/source_asset.h",
+      "sha256": "c5ac26f92ba53960dfd122d834f477d27682d4ee3b30210a584671e683a77ceb",
+      "bytes": 438
+    },
+    {
+      "path": "src/core/source_curve.h",
+      "sha256": "8b421065f1f6c2d3feec0ef1d026b53cd541c1caa1ef79be110d624ab3527901",
+      "bytes": 1480
+    },
+    {
+      "path": "src/core/tolerances.h",
+      "sha256": "a2d398024c551574b7f131c14b96ccf6bfe7eb9f7e1492b568ddbd3f0a80819e",
+      "bytes": 2226
+    },
+    {
+      "path": "src/core/toolpath.h",
+      "sha256": "b01b4a4ed47dd0d95b656b6b42be1c931482ef427194d754370b4a152e83848e",
+      "bytes": 2332
+    },
+    {
+      "path": "src/core/tube_document.h",
+      "sha256": "a4ac47f466e742a768a30edfab52627df466a0a22a0bb1ff4032bac70d2d2921",
+      "bytes": 2458
+    },
+    {
+      "path": "src/core/tube_profile.cpp",
+      "sha256": "afe1ce26cd05900f689ef57db7a4f2aae41634d70abf63ab19b71e138666f46c",
+      "bytes": 1536
+    },
+    {
+      "path": "src/core/tube_profile.h",
+      "sha256": "de407423674299b60194025cef8044d3fd1e204b1415eff88ac59b9eead68843",
+      "bytes": 1039
+    },
+    {
+      "path": "src/core/types.h",
+      "sha256": "762bb3c81bc50383b8dfddcde30b60e791c09f3ca4444d3067c826357409febe",
+      "bytes": 1534
+    },
+    {
+      "path": "src/geometry/api/CMakeLists.txt",
+      "sha256": "9189db1ece10a8eb250c03de2adc51379beb77bcfae1fb5eec4a6d0defbd686c",
+      "bytes": 306
+    },
+    {
+      "path": "src/geometry/api/GeometryFactory.h",
+      "sha256": "62b5a303c32cdd32d76af0890ad68aee2f16376b3398f8ba1cd43057bbbc3abd",
+      "bytes": 630
+    },
+    {
+      "path": "src/geometry/api/ICurveOperations.h",
+      "sha256": "9e539d8334a65b21645c954653c5f3a6fccad70ff3a52a2bf341a63904585677",
+      "bytes": 994
+    },
+    {
+      "path": "src/geometry/api/IDxfReader.h",
+      "sha256": "d705686b0ec14006e777df6d5b6177fdb7eec3ca9cc11ab0f3d25fa63b2a5193",
+      "bytes": 1418
+    },
+    {
+      "path": "src/geometry/api/IPartBuilder.h",
+      "sha256": "88542669aecf587c630db454a160f730f682ac0b32f82a0e0443e661a93bcd8b",
+      "bytes": 736
+    },
+    {
+      "path": "src/geometry/api/IStepReader.h",
+      "sha256": "8330f732e2d6feb958eb0e76d9b02d468e4970d63049e69241068f1be32fa9ba",
+      "bytes": 627
+    },
+    {
+      "path": "src/geometry/api/ISurfaceMapper.h",
+      "sha256": "dd4152996029b284d23db99de4041c3d1d7fa1eababf61e45143d980e417c746",
+      "bytes": 750
+    },
+    {
+      "path": "src/geometry/api/ITubeAnalyzer.h",
+      "sha256": "a63d5144725cca6cd00eebf984aef9fd55e7b2ad98fbfd96e3c50f4c068b67f3",
+      "bytes": 2325
+    },
+    {
+      "path": "src/geometry/occt/CMakeLists.txt",
+      "sha256": "2a22694aba62201e8ddaf0cd4e5cd2220c1e72a0f6ea895e1afdcd4f0d9f83a9",
+      "bytes": 1497
+    },
+    {
+      "path": "src/geometry/occt/DxfReader.cpp",
+      "sha256": "e30cd2e1570c218cdc8837621dce4f788d0f27b35182da82608a05b168e41093",
+      "bytes": 9207
+    },
+    {
+      "path": "src/geometry/occt/DxfReader.h",
+      "sha256": "a45a85ec5c5326bcc51da112a3d029fe42adc64533011bc55b79cd7842b7c47f",
+      "bytes": 859
+    },
+    {
+      "path": "src/geometry/occt/GeometryFactoryImpl.cpp",
+      "sha256": "a440da70b61f8f61867e6570ac1659c4a9061c353cdfc8ae5b61013768b88cf0",
+      "bytes": 1219
+    },
+    {
+      "path": "src/geometry/occt/OcctCurveOperations.cpp",
+      "sha256": "3dae932b8899cfaf3de75c5cee93689269e2e451449e09ff7a955d1efc8fb7f8",
+      "bytes": 6550
+    },
+    {
+      "path": "src/geometry/occt/OcctCurveOperations.h",
+      "sha256": "91813e7f69c32664aaf16bba6dcf4742fef0b4cf5547fcaccc6a1834b205664a",
+      "bytes": 896
+    },
+    {
+      "path": "src/geometry/occt/OcctPartBuilder.cpp",
+      "sha256": "c52a7e60c7ceb841c10c7d06da970a579da3c412abec980fa0b225eb10e3fca8",
+      "bytes": 6515
+    },
+    {
+      "path": "src/geometry/occt/OcctPartBuilder.h",
+      "sha256": "0f3b8cb8d860077d4735e24c0477814233222ee8cfbb65c1f31a6790a972bc4c",
+      "bytes": 750
+    },
+    {
+      "path": "src/geometry/occt/OcctSourceCurves.cpp",
+      "sha256": "43d08a7bf9db63805e9067e8de7bf892411e9cb4956166bc527e648468ae2287",
+      "bytes": 7105
+    },
+    {
+      "path": "src/geometry/occt/OcctStepReader.cpp",
+      "sha256": "d1869e218d3ffcc50b9d7e5f84fb519eebb362923d7b0d4401dc0f251a241f62",
+      "bytes": 2744
+    },
+    {
+      "path": "src/geometry/occt/OcctStepReader.h",
+      "sha256": "8c70d9e6f927f465560f77035dde7e20c848f81d1555a66a644b6695fe19c57b",
+      "bytes": 447
+    },
+    {
+      "path": "src/geometry/occt/OcctSurfaceMapper.cpp",
+      "sha256": "99577dd8b183faf6ad8b0bdd336acb8ca4936b6ff59fe95ff4212880d5c87415",
+      "bytes": 12313
+    },
+    {
+      "path": "src/geometry/occt/OcctSurfaceMapper.h",
+      "sha256": "9a4d0fe116cf7351bb0e98072f52ebfd770f86fe50650ed29a35febfb071674a",
+      "bytes": 1436
+    },
+    {
+      "path": "src/geometry/occt/OcctTubeAnalyzer.cpp",
+      "sha256": "a49d32f013c18cf2e6e988f2c3a03748667c60b3434c6069736ada7d56d98467",
+      "bytes": 32705
+    },
+    {
+      "path": "src/geometry/occt/OcctTubeAnalyzer.h",
+      "sha256": "46188cec92a78230986a4157364cfe88ef10e0c82fd35c24dc8f465770ff9a40",
+      "bytes": 3163
+    },
+    {
+      "path": "src/import/CMakeLists.txt",
+      "sha256": "0d243858b4f70405e9157f63e5b00f731a21e361cd8d44501ee4841c337cb9f3",
+      "bytes": 417
+    },
+    {
+      "path": "src/import/ContourBuilder.cpp",
+      "sha256": "88bb2c9094655bf20ff4324b2f0a73997e919892e2b010f93488ab0d40626eca",
+      "bytes": 5303
+    },
+    {
+      "path": "src/import/ContourBuilder.h",
+      "sha256": "904be52c6cd25efd990fa1cfeee0b6dbf9aac11736fa269290915ee1a9160d35",
+      "bytes": 1341
+    },
+    {
+      "path": "src/import/DxfImportStage.cpp",
+      "sha256": "f8acd556c42ce1d61371dc3587987244880f557c3a3ba0b1979611584bc2850f",
+      "bytes": 3148
+    },
+    {
+      "path": "src/import/DxfImportStage.h",
+      "sha256": "2036e8b01c7b28ceec074afbf941b059445edac017b33d78546984c7008532e2",
+      "bytes": 951
+    },
+    {
+      "path": "src/import/SourceEntityCurves.cpp",
+      "sha256": "6a9b4320f43a79080ddaaf627445672d6727c83d1caa14d911e6359f1ba07d18",
+      "bytes": 1718
+    },
+    {
+      "path": "src/import/SourceEntityCurves.h",
+      "sha256": "ae40612c5d22d011ecf0f83bd69154620e80a16763fbaa44488f5942064d19bc",
+      "bytes": 259
+    },
+    {
+      "path": "src/import/StepImportStage.cpp",
+      "sha256": "2125bd2dc7761bb3205e8f733a427de2cc60c2a44df430f6fe345dd3275a6311",
+      "bytes": 1900
+    },
+    {
+      "path": "src/import/StepImportStage.h",
+      "sha256": "a3d7f9f30bed479bc676a6dfdb1624768fcc993b6a6c6161bee360e386fc562c",
+      "bytes": 757
+    },
+    {
+      "path": "src/io/AtomicFileStore.cpp",
+      "sha256": "02ae4a0104e184a48cd053b4cd0a7321ae2db54a18b427f54a9f4cf580ed38ac",
+      "bytes": 614
+    },
+    {
+      "path": "src/io/Base64.cpp",
+      "sha256": "39d5e838aba2bda6f719c21df61bba7ff13879284d3b8c326933efccedf03322",
+      "bytes": 7344
+    },
+    {
+      "path": "src/io/Base64.h",
+      "sha256": "71177975aacc704d7b3452ae82ff317a77de483f79bbaa0252d7365e8a00b92d",
+      "bytes": 388
+    },
+    {
+      "path": "src/io/CamJobCodec.cpp",
+      "sha256": "22fc342690c18099d53df9a1143f6a69495fce8cd496af37300c65400adfbafa",
+      "bytes": 6642
+    },
+    {
+      "path": "src/io/CamJobCodec.h",
+      "sha256": "e244304ab4fb6424db257107204ddc1dfff06a5cbda2f3940b9fd0127e05f720",
+      "bytes": 482
+    },
+    {
+      "path": "src/io/CamJobJson.h",
+      "sha256": "ceeddd357e4a1e17c991bb494300b16b9b5458b4d2a682d7868d2910833c2916",
+      "bytes": 271
+    },
+    {
+      "path": "src/io/CamJobValidation.cpp",
+      "sha256": "516dd78d0917a64efe537c7fbb12fa4600fcd23ab508297cee7f71e9dd389186",
+      "bytes": 6898
+    },
+    {
+      "path": "src/io/CMakeLists.txt",
+      "sha256": "12d59635991212f64982cc307f3b901b72d7bf5eb9537782d7a304a2a96cc78f",
+      "bytes": 814
+    },
+    {
+      "path": "src/io/IAtomicFileStore.h",
+      "sha256": "b3edbe29248b7607c0017377dd74b558ce4787fe56b3da873d78ddba6e7e0134",
+      "bytes": 1090
+    },
+    {
+      "path": "src/io/JobFile.cpp",
+      "sha256": "d9bed1fb7106778e8991018f3cfd8302c30dce5ce57ed7c090c20118d1b6c19b",
+      "bytes": 608
+    },
+    {
+      "path": "src/io/JobFile.h",
+      "sha256": "fc6a4d420668ca4d5e0b06edd36ec4359076de698543d293501914b93f04411a",
+      "bytes": 684
+    },
+    {
+      "path": "src/io/LtcpAuthoring.cpp",
+      "sha256": "39761eb295e2b3657b3e5bd55a67a464090e28ad4c4b532dffa290fbe72fb54f",
+      "bytes": 15704
+    },
+    {
+      "path": "src/io/LtcpAuthoring.h",
+      "sha256": "3aeb62e5a691b6f3d90098b082900e57f3c4d213ea957b3ab05ece924a673787",
+      "bytes": 385
+    },
+    {
+      "path": "src/io/LtcpFormat.h",
+      "sha256": "813065264c939d9ceec3fdc62c63ed0b395b92973675f6150329e3e52988e677",
+      "bytes": 1604
+    },
+    {
+      "path": "src/io/LtcpJob.h",
+      "sha256": "a805f8682dfa3ed294c6b8533fc14c1597a7d6a38dabb9a276cf714812faf829",
+      "bytes": 1102
+    },
+    {
+      "path": "src/io/LtcpJsonPointer.h",
+      "sha256": "1193f1b61fd480d5cf416bcba4a03428e72e10dde229db5ab39acc87b518591a",
+      "bytes": 294
+    },
+    {
+      "path": "src/io/LtcpPreflight.cpp",
+      "sha256": "246cbbc089835823e63e344ccf2f191176682a30cd0ee25a74560ec7d13edc8d",
+      "bytes": 4213
+    },
+    {
+      "path": "src/io/LtcpPreflight.h",
+      "sha256": "5e17e3c55b5722082c9517fb38bb0490fcce32a32925ece1bfe0ab1ef669168b",
+      "bytes": 196
+    },
+    {
+      "path": "src/io/LtcpReader.cpp",
+      "sha256": "9dfdb2f12fb0089f5f587c48d038d6ef8b78c874caf19bb5b582b341ba52adf0",
+      "bytes": 12452
+    },
+    {
+      "path": "src/io/LtcpReader.h",
+      "sha256": "38f4846a7e451d932631eadebfc32f02d23d285e81bc79dd66c46a43be8a0a77",
+      "bytes": 299
+    },
+    {
+      "path": "src/io/LtcpTypes.h",
+      "sha256": "95583f8f628e31e4c1657bf8383d2f7825c7f984c3e95035faf5cb18361c298d",
+      "bytes": 1601
+    },
+    {
+      "path": "src/io/LtcpValidation.cpp",
+      "sha256": "d3512414cb65bac99ad1dada1355914f10b418ebc2a95c58de08c4555b19e1ba",
+      "bytes": 6001
+    },
+    {
+      "path": "src/io/LtcpValidation.h",
+      "sha256": "28b978b9b0ea3878830f4f318ce4bd81ae19cfcae9e918723b407dc8fb475504",
+      "bytes": 324
+    },
+    {
+      "path": "src/io/LtcpWriter.cpp",
+      "sha256": "806bb03a095549d76674060611ac0533047e88c56c773d11f9f70e19b9e34d98",
+      "bytes": 4929
+    },
+    {
+      "path": "src/io/LtcpWriter.h",
+      "sha256": "f59c43eddfe3392712d509d68d4c24f82d7689c4a428bbfb5de91f44081c99a3",
+      "bytes": 238
+    },
+    {
+      "path": "src/io/ProjectFile.cpp",
+      "sha256": "1d17f0abcdb63c003aa59ce8ff33f5a8928cb26a05278bb258a688e1ffe00d6e",
+      "bytes": 767
+    },
+    {
+      "path": "src/io/ProjectFile.h",
+      "sha256": "e2f464074c334b392fdeba8f3419cc10bfbb56cbfdd11c92b4e50b1b8a2d9790",
+      "bytes": 839
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.cpp",
+      "sha256": "4feff62d490f398a3933d7634dbff72e272af8393acf7d3de343caae429bed67",
+      "bytes": 3030
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.h",
+      "sha256": "986ba90ab86c10666ccdd5abf53842fca374dcc6301f7ea090c044adf0087706",
+      "bytes": 294
+    },
+    {
+      "path": "src/machine/CMakeLists.txt",
+      "sha256": "86852eab415c3cd48bed8f455831d4b58c8609acaa1e159f4f2814e4c069de6f",
+      "bytes": 340
+    },
+    {
+      "path": "src/machine/KinematicsStage.cpp",
+      "sha256": "ebc0f3114176d5573f2161dc710391b1c34137e6fab16634be54bfe4c92093bc",
+      "bytes": 4306
+    },
+    {
+      "path": "src/machine/KinematicsStage.h",
+      "sha256": "399cb4dbcacc97f31b3b30ae64ee1d8d11d562fdaa3e7b085d59f6f6e8043af2",
+      "bytes": 1222
+    },
+    {
+      "path": "src/ordering/CMakeLists.txt",
+      "sha256": "1f4f77aa7aa747bf4b389c4e6211089cb81475fde1497f202b9caf7585b4216a",
+      "bytes": 330
+    },
+    {
+      "path": "src/ordering/OrderingStage.cpp",
+      "sha256": "e31ed95cc76c908ffbea7922cdf6e83fd60f15f43ba6dbee955805c05f361304",
+      "bytes": 17650
+    },
+    {
+      "path": "src/ordering/OrderingStage.h",
+      "sha256": "c9f0a25ee838ece6e808856ef5944bda236f619f812bf303b874a082d1d974a5",
+      "bytes": 3464
+    },
+    {
+      "path": "src/pipeline/CamGeneration.cpp",
+      "sha256": "bf5c663b472c378a6e01a7325bce49fcf43045f743f3c8025367a77e4fb46b58",
+      "bytes": 3042
+    },
+    {
+      "path": "src/pipeline/CamGeneration.h",
+      "sha256": "bfc55d9d15bc5c19d7dc92cc03bcd7f823ca416cadf0a71ac4d98c7fc45bd498",
+      "bytes": 783
+    },
+    {
+      "path": "src/pipeline/CMakeLists.txt",
+      "sha256": "25790c0a52c880b78e600e022834a42eba8d0376eb520653da6a518f550e175e",
+      "bytes": 1038
+    },
+    {
+      "path": "src/pipeline/PipelineRunner.cpp",
+      "sha256": "241d566245f5808d3713e60c8b757c514068c879ba927db7230b8c0f3bf2f2df",
+      "bytes": 6042
+    },
+    {
+      "path": "src/pipeline/PipelineRunner.h",
+      "sha256": "074e4b968f5c8a94b9c9fb4808ef397507edefe444dbbf68d03ca3bebbc22a0f",
+      "bytes": 180
+    },
+    {
+      "path": "src/pipeline/SourceCurveProvenance.cpp",
+      "sha256": "8dd8a5189d3703d3c24d9572a5678a4dcfad70701ff0a4cbb968cd2da4126a2d",
+      "bytes": 2729
+    },
+    {
+      "path": "src/pipeline/SourceGeometry.cpp",
+      "sha256": "bb6353d72bca394a5cf2f25e985de663146c6ec0e7878d25a6cd2106e070db0b",
+      "bytes": 4406
+    },
+    {
+      "path": "src/pipeline/SourceGeometry.h",
+      "sha256": "e38e142356cf66104f4d16ae98970520fcc8d938bef197d086d5d29e17200bfa",
+      "bytes": 575
+    },
+    {
+      "path": "src/postprocessor/api/CMakeLists.txt",
+      "sha256": "52c9d7e07c1a96e703f4786f69f1a15a7c78e622dc41c578c97b9156bcc358fd",
+      "bytes": 223
+    },
+    {
+      "path": "src/postprocessor/api/IPostProcessor.h",
+      "sha256": "9409292f1a4151c7b29f6ff6d0f47d2c62f15eec8af294df73e41e6e1954045f",
+      "bytes": 1148
+    },
+    {
+      "path": "src/postprocessor/custom/CMakeLists.txt",
+      "sha256": "ddc05bf7f82031b7d77af3f782f4d80cbcae0448bef4f4f8b5f97ad033066d86",
+      "bytes": 414
+    },
+    {
+      "path": "src/postprocessor/custom/CustomPostProcessor.cpp",
+      "sha256": "823db291c95e673becfef13d983e9006b907d324d283c77adb8d5c34415168d3",
+      "bytes": 7860
+    },
+    {
+      "path": "src/postprocessor/custom/CustomPostProcessor.h",
+      "sha256": "0fc86bae7b19cfdd9dbfe74895f5892fd6c942fb0e984db76da37f386c10369b",
+      "bytes": 873
+    },
+    {
+      "path": "src/postprocessor/PostProcessorRegistry.h",
+      "sha256": "b8da1728a25f0d655ea99f5eab79dd45f0a48a47f41d462e4fac1d0c1a1df644",
+      "bytes": 998
+    },
+    {
+      "path": "src/recognition/CMakeLists.txt",
+      "sha256": "c61330be5267800cd896efcb8330435a302f78c3d016dde96bc3fae4644abe1d",
+      "bytes": 396
+    },
+    {
+      "path": "src/recognition/FeatureClassifier.cpp",
+      "sha256": "2fe0cbdf7b910481b7f2b93d1befbf678622dd8db62841e883ba57897404a253",
+      "bytes": 3630
+    },
+    {
+      "path": "src/recognition/FeatureClassifier.h",
+      "sha256": "654d50f3f0db0a907cb06a832a960de46870046eda391d3298c55aacbf7f26ed",
+      "bytes": 987
+    },
+    {
+      "path": "src/recognition/RecognitionStage.cpp",
+      "sha256": "eed3094c5f2e22ff4ff844cb615b5fda602d874271e5f1de1ad006b50393a9bd",
+      "bytes": 6625
+    },
+    {
+      "path": "src/recognition/RecognitionStage.h",
+      "sha256": "a403a132a9c3be65bfaba1cd7b0b954a85e7df0a65801b461f4c79454791e529",
+      "bytes": 861
+    },
+    {
+      "path": "src/toolpath/CamChartPrimitives.cpp",
+      "sha256": "0418d8b32ff7c7d3459c26e3a19b4a64f6dbfd4b5e20a72aa9347762f9c10c40",
+      "bytes": 7963
+    },
+    {
+      "path": "src/toolpath/CamEdgeProjection.cpp",
+      "sha256": "63f7132aed12fa008c6c2e7a65af034ec9bfbe5fcc5c585bb7d37e714933f11d",
+      "bytes": 6194
+    },
+    {
+      "path": "src/toolpath/CamPathBuilder.h",
+      "sha256": "a365a925ba90afce1cca6515ae6bcd7e792a3ef3b62bfd6571f7baed84681ba2",
+      "bytes": 808
+    },
+    {
+      "path": "src/toolpath/CamPathProducer.cpp",
+      "sha256": "d809fd473b061ced280066c111de443ab4356ae1482f8a04c30bb680bbe7750a",
+      "bytes": 7556
+    },
+    {
+      "path": "src/toolpath/CamPathProducer.h",
+      "sha256": "8d0323a7eee1c17fe4aabeb8c689071a567f805b5608d4853a479ffdb3aa8cdf",
+      "bytes": 441
+    },
+    {
+      "path": "src/toolpath/CMakeLists.txt",
+      "sha256": "007cd4accf324e7b185a3841248ed85edbec88eb28536acc37c4570c742d3f1a",
+      "bytes": 473
+    },
+    {
+      "path": "src/toolpath/DirectionAssigner.cpp",
+      "sha256": "a1c3fc6d3b6515d43a3dd977418e4e259f01d74c66de587dcfa0c066cc0c3998",
+      "bytes": 2526
+    },
+    {
+      "path": "src/toolpath/DirectionAssigner.h",
+      "sha256": "2614451fffa540a9c8d814aa92efb32c8b6ed539396e5ff8a5a2d8de76be01d6",
+      "bytes": 383
+    },
+    {
+      "path": "src/toolpath/StartPointSelector.cpp",
+      "sha256": "c5f96e27c74662bed1a552139cb484e0ae2929e8014144d5ef21867a784dde5e",
+      "bytes": 6344
+    },
+    {
+      "path": "src/toolpath/StartPointSelector.h",
+      "sha256": "17da21e433c0490e6d30f4d35374efd1e7e7355919ee60805a3641255869986c",
+      "bytes": 972
+    },
+    {
+      "path": "src/toolpath/ToolpathStage.cpp",
+      "sha256": "e03d52e65984432f140ccab3d51c7d498d4ad3c86df4ded69a3440950060d1d1",
+      "bytes": 4961
+    },
+    {
+      "path": "src/toolpath/ToolpathStage.h",
+      "sha256": "aa85fb4ba516f79ee4461afbd39ee5c20f6febc37e4b7d567c3c266cfa4d1b16",
+      "bytes": 1420
+    },
+    {
+      "path": "src/ui/AcceptedSourceFile.cpp",
+      "sha256": "8955bfda6a2309e4463c30e1187c3feb4433b01687f048345ff7c6fa667ad709",
+      "bytes": 1141
+    },
+    {
+      "path": "src/ui/AcceptedSourceFile.h",
+      "sha256": "08a9459d7ce3acd1a33bff37d0cefd5050b2f84e6e7d81141da317b6e9169261",
+      "bytes": 534
+    },
+    {
+      "path": "src/ui/AlarmBar.cpp",
+      "sha256": "5c4f978f15632751fd120f7b866d9c738bd7d164b0895ded7cf53c01705d385d",
+      "bytes": 1047
+    },
+    {
+      "path": "src/ui/AlarmBar.h",
+      "sha256": "ec3f73d158aef2fabcdf55040af17dcfba1c3b72d577d5d3d699b22de632b0e7",
+      "bytes": 399
+    },
+    {
+      "path": "src/ui/AnimationController.cpp",
+      "sha256": "3be81c029a1b54e87187aa7382465a69eecf3ca597ae478c0be4f56d6e8e5504",
+      "bytes": 5013
+    },
+    {
+      "path": "src/ui/AnimationController.h",
+      "sha256": "186c148a6e458ba456147dbd45c1d129d520a096251a1ea237559a758e1e4dc7",
+      "bytes": 1466
+    },
+    {
+      "path": "src/ui/CamGenerationFlow.cpp",
+      "sha256": "0cfbb6e4ffc66a38ad577cca24446226e3440b7198db6778b2d4f9fb8fa0eaaf",
+      "bytes": 5675
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "sha256": "59210f1a2220d3a1cbdd47c4b53f47e823d185dac0ce44d272542f9c378390f1",
+      "bytes": 5736
+    },
+    {
+      "path": "src/ui/dialogs/BasicCraftDialogs.cpp",
+      "sha256": "02844ec81e564a841889cb8cae7daef9f2419dc25505c45a8902119f681b75c2",
+      "bytes": 19872
+    },
+    {
+      "path": "src/ui/dialogs/BasicCraftDialogs.h",
+      "sha256": "be65835a93748c7513039ae9af8ad7e8d57d02362f3817bfba06a8abfe1fb2b7",
+      "bytes": 1430
+    },
+    {
+      "path": "src/ui/dialogs/ImportDialog.cpp",
+      "sha256": "98bd0d1bd39be0c537c77bc4ceb9321102f2b14e568b348db014d53782742402",
+      "bytes": 18968
+    },
+    {
+      "path": "src/ui/dialogs/ImportDialog.h",
+      "sha256": "4f61ae964822dedf3f4c45be55fca542c462bca15a5f71b1a2465ab684c09217",
+      "bytes": 2857
+    },
+    {
+      "path": "src/ui/dialogs/ImportLayerDialog.cpp",
+      "sha256": "dbbab0ce127c3259f9f532a09c32e41577631dd40cc1f0654cf7b17e35f1067c",
+      "bytes": 5489
+    },
+    {
+      "path": "src/ui/dialogs/ImportLayerDialog.h",
+      "sha256": "4e97b03f9f1104ba50cf02c116cd889ab5cc65fac50c0d6f0fdf510c5e73bf50",
+      "bytes": 471
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "0a6ad90674a05627bedce0b498d3ccc67ac68b9f44d7885c6cab6d519a509fef",
+      "bytes": 53697
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "sha256": "c47a7533742174b3ee5fa2920c1eeee907bad7466bf3fc0b0d51d09c3100a1cd",
+      "bytes": 3304
+    },
+    {
+      "path": "src/ui/dialogs/MachineConfigDialog.cpp",
+      "sha256": "6ba1bd7c5b34198a0dfc723f6ae7061e6ef99426522988c842a8c7099eee4c92",
+      "bytes": 6113
+    },
+    {
+      "path": "src/ui/dialogs/MachineConfigDialog.h",
+      "sha256": "f94a78daa2e1582a2fcc8b4ec48f4b1379a2867bc51ecf04ff2d362b2840863c",
+      "bytes": 1292
+    },
+    {
+      "path": "src/ui/dialogs/PostProcessorDialog.cpp",
+      "sha256": "9798ed423fdc39374541920c7ed397555b9c11a7a538d5b682468c9bc2885912",
+      "bytes": 5321
+    },
+    {
+      "path": "src/ui/dialogs/PostProcessorDialog.h",
+      "sha256": "ca876aafb14b5fad92b47f34145d07d9746249d0e1a85a98949da877fccb7e23",
+      "bytes": 1023
+    },
+    {
+      "path": "src/ui/dialogs/PreferencesDialog.cpp",
+      "sha256": "5a666095976b31d4fe9f4e7ac0895d9838d692bf4508fd234a89a0f400cba5d3",
+      "bytes": 3854
+    },
+    {
+      "path": "src/ui/dialogs/PreferencesDialog.h",
+      "sha256": "bcdaa277f32f43134e852d6ab751fb4fbc193bdc154822ff36ecbd45817e97e6",
+      "bytes": 808
+    },
+    {
+      "path": "src/ui/dialogs/ReportsDialog.cpp",
+      "sha256": "a9bd1661c2ad6ad29186027f44afecefb5a287491f11156f902720ed86e6a02b",
+      "bytes": 21784
+    },
+    {
+      "path": "src/ui/dialogs/ReportsDialog.h",
+      "sha256": "0849ad761b7ec99001688056b3d9a607408704e02af7b9150697d32a5caefd6c",
+      "bytes": 1011
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.cpp",
+      "sha256": "ff46b1f1fb5dc9323a8731ceb57eb67d4c37995de6d2c7d3076c23124610871b",
+      "bytes": 12412
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.h",
+      "sha256": "cf61c7365eed995414f0404e250842e08d1b50b0d8635f4f67d9d9c5a49d8673",
+      "bytes": 1798
+    },
+    {
+      "path": "src/ui/dialogs/StandardPartDialog.cpp",
+      "sha256": "5978d5c0c3cba697b0aca2dcbff0e625539db3558670563844f4c9ec45126da2",
+      "bytes": 17566
+    },
+    {
+      "path": "src/ui/dialogs/StandardPartDialog.h",
+      "sha256": "cba4a40ea1f89b963e1c388977fb123e4ad886f9dccb2a1d571683f4857c3783",
+      "bytes": 1028
+    },
+    {
+      "path": "src/ui/DocumentController.cpp",
+      "sha256": "9cfc9963a6265fa1a43491ca9f107f5ee7b51ad40ce97c1a403ff3cfee598971",
+      "bytes": 52235
+    },
+    {
+      "path": "src/ui/DocumentController.h",
+      "sha256": "8802c9688aae0fa65f0cc0fed91444e4abeb79d65d5387a8250c091abd825f00",
+      "bytes": 9795
+    },
+    {
+      "path": "src/ui/FeatureTreeWidget.cpp",
+      "sha256": "4c57fd7d46a5a38dd7cf32c2390140276af807273d13968d3fede090e7bfe69e",
+      "bytes": 4178
+    },
+    {
+      "path": "src/ui/FeatureTreeWidget.h",
+      "sha256": "5bb7b4aebd598b07b78acf44014b2241fce064c9a440da6a6d09ed539895038b",
+      "bytes": 1213
+    },
+    {
+      "path": "src/ui/JobDiagnostics.cpp",
+      "sha256": "2538cc76931e10f690e1e46cab85824e476003df6773bc43672a391bb38cc6bb",
+      "bytes": 16126
+    },
+    {
+      "path": "src/ui/JobDiagnostics.h",
+      "sha256": "6d2b74e7bbc0852d8a8b687c616cf4fb128e227895f8983963ac3a6efad01dac",
+      "bytes": 174
+    },
+    {
+      "path": "src/ui/JobExportFlow.cpp",
+      "sha256": "bbe0c37e1e3b859589f0fff39c45ee435d698297f1d528bdf4e9ba4937964d79",
+      "bytes": 5378
+    },
+    {
+      "path": "src/ui/JobExportFlow.h",
+      "sha256": "9901de8e79d59ce1ef82008f1adeb486ba67cf6e57196c92b2c593989309f8b1",
+      "bytes": 393
+    },
+    {
+      "path": "src/ui/LayerContextWidget.cpp",
+      "sha256": "b681412d08eaa58ff541a0ce3a1bbd150e71d9ad89ae4f23da2d0afbb51869b6",
+      "bytes": 14914
+    },
+    {
+      "path": "src/ui/LayerContextWidget.h",
+      "sha256": "e0c92a03f90c903516d09c237bb5765daa5efd6043a366a07fed2c9383b825c6",
+      "bytes": 1184
+    },
+    {
+      "path": "src/ui/LayerPanelWidget.cpp",
+      "sha256": "fbdf30e6ad5f72752e3b895c76aac739eb32e3a08f2f86d550469cbbb8d71794",
+      "bytes": 2741
+    },
+    {
+      "path": "src/ui/LayerPanelWidget.h",
+      "sha256": "fd832b41c9fbb278c545d3db024f77bcffc96ab8c513d40c1131d96846710f5d",
+      "bytes": 743
+    },
+    {
+      "path": "src/ui/LayerReviewFixture.h",
+      "sha256": "18e83b2bc4490ad89c9eafd7c247a7aebb5bc249ac8030704c85af0a9b0e416c",
+      "bytes": 1952
+    },
+    {
+      "path": "src/ui/LayerReviewScene.cpp",
+      "sha256": "5e2e1869721bca4eb8dd1b40fd26bd3fc7f39ad75ac7944b8f941150d62b125d",
+      "bytes": 7211
+    },
+    {
+      "path": "src/ui/LayerReviewScene.h",
+      "sha256": "ee9b7fb68fd607a40a69fbee75645de0abab4a5e28f4ac8a5976d93e31585139",
+      "bytes": 302
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "e10b79dd53d16ae2cb8b32a6b2b5f6097d400c4643ccfa016bb86cdd69aa2bf8",
+      "bytes": 22205
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.h",
+      "sha256": "17e531c9f1d1e97b5ac877fb9d1173589038152f1dfa506334ca09cf0e9011e8",
+      "bytes": 179
+    },
+    {
+      "path": "src/ui/LibraryCheckBox.h",
+      "sha256": "64d130c932e63c711e98cccfec69b75b1382e716abcd0f98d238a47d49dd7c86",
+      "bytes": 1634
+    },
+    {
+      "path": "src/ui/LinuxCncComm.cpp",
+      "sha256": "bfe423df500f6ff000e97924c6e93a1baa983afbdd2d6a88051f9bdc3184879c",
+      "bytes": 10589
+    },
+    {
+      "path": "src/ui/LinuxCncComm.h",
+      "sha256": "0bf1ba4680ef1acce3226e1187b56bc20c0351919f65497bcc33b221aed1fcad",
+      "bytes": 2795
+    },
+    {
+      "path": "src/ui/LogWidget.cpp",
+      "sha256": "f266e7f811e385c789fffd8f1c4d245398d5f1f2f0f5154145542e9e4bb1661c",
+      "bytes": 3063
+    },
+    {
+      "path": "src/ui/LogWidget.h",
+      "sha256": "2bebec2d689bf9f1341a60a9e5914efd0ffbec3b1c1479d794f63a4f87ee78ed",
+      "bytes": 670
+    },
+    {
+      "path": "src/ui/MachineControlPanel.cpp",
+      "sha256": "b4af0ff4ff23ecce6654e094ba7760b10f1853bffb78011a8b6704227e6ffe02",
+      "bytes": 10129
+    },
+    {
+      "path": "src/ui/MachineControlPanel.h",
+      "sha256": "61d005de8f231d497cb9c41effd67abae667298c41c0865e691f77096c64a3a7",
+      "bytes": 1531
+    },
+    {
+      "path": "src/ui/MachineStatus.h",
+      "sha256": "bf4c6f5fb9cf4c67704a12900590f8ddc5604c3196cf09e5f94999a2b39abe9e",
+      "bytes": 802
+    },
+    {
+      "path": "src/ui/MachineStatusBar.cpp",
+      "sha256": "e638c9955190373095b35d2b4a2347be84b4c4623a31b58fdab176f6a34c1ab7",
+      "bytes": 5016
+    },
+    {
+      "path": "src/ui/MachineStatusBar.h",
+      "sha256": "268d53b51c43a92fe0af80c9b7ef9f08295967938b6ba181f0285817545d682c",
+      "bytes": 1109
+    },
+    {
+      "path": "src/ui/main.cpp",
+      "sha256": "1c3f20a759e9faf1639764178b7ecacc7c1efcca0fcfc46656d5d513681f1557",
+      "bytes": 2280
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "da6aa960ee42a70fd74767797a93fb2a98aad82fefab2da7f4460a82eb3b719a",
+      "bytes": 114175
+    },
+    {
+      "path": "src/ui/MainWindow.h",
+      "sha256": "bab53a76c3d03a64578553b7ef7913fecf5e2991ea1aca39bb9d54922fb99254",
+      "bytes": 5726
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.cpp",
+      "sha256": "84eaee528c18c8ea3bbbebe5a98cdc6c8c7265e7967a5acf81fcba368bd72ff9",
+      "bytes": 12470
+    },
+    {
+      "path": "src/ui/NestingResultsWidget.h",
+      "sha256": "ef19e56daaa5f41c669c48339183fd57282a0fdfe58a65d40168a8878fbbd36e",
+      "bytes": 1349
+    },
+    {
+      "path": "src/ui/ParamsPanel.cpp",
+      "sha256": "272cd6141497ef95d97e02acabd70d926f2897348ed8aa64dc29442408783309",
+      "bytes": 11031
+    },
+    {
+      "path": "src/ui/ParamsPanel.h",
+      "sha256": "4671b1db8d05bc47dfdfdaeb0f91b028236cfe1542dfab326f6742df1da851af",
+      "bytes": 1959
+    },
+    {
+      "path": "src/ui/PartsListWidget.cpp",
+      "sha256": "a575a13eb27ebf41258d2db40996ef50a931d987fa49a69f35163a2d779f46e7",
+      "bytes": 26605
+    },
+    {
+      "path": "src/ui/PartsListWidget.h",
+      "sha256": "a2567d770165e0c99cc28327459bc56a9ee5554864715fb973b9764ba6e6caeb",
+      "bytes": 3827
+    },
+    {
+      "path": "src/ui/PersistenceDiagnostics.cpp",
+      "sha256": "0b217980543dedc7d52edc6004be9acd61f47f84d5f1cdd000ea94062045600f",
+      "bytes": 5527
+    },
+    {
+      "path": "src/ui/PersistenceDiagnostics.h",
+      "sha256": "f0f03da8bbcae5636f83d70316413752a2c696db9c261d357fb4e2634263cbba",
+      "bytes": 181
+    },
+    {
+      "path": "src/ui/PipelineWorker.cpp",
+      "sha256": "8ea67b2a08dbf2ebcce77b83790f0a08fe552df8bcab7b812315310bc0bc585e",
+      "bytes": 1375
+    },
+    {
+      "path": "src/ui/PipelineWorker.h",
+      "sha256": "99035e46aab75e906ec0b452e0c42c98c572b1e901eecac2883096b08b9fbcce",
+      "bytes": 910
+    },
+    {
+      "path": "src/ui/PlacementStripWidget.cpp",
+      "sha256": "5f44dcf4ed990896a124a20dfbdfe9ebf826210ea7b633f57655e0bc96d1057d",
+      "bytes": 2792
+    },
+    {
+      "path": "src/ui/PlacementStripWidget.h",
+      "sha256": "3673167d38b3e7eb1580df027895d26976cd01915bb64d41dcd215c79c611388",
+      "bytes": 449
+    },
+    {
+      "path": "src/ui/PortableProjectCapture.cpp",
+      "sha256": "7d0357978e47151a02a6cc24d54444501f4c6986e812fb0b3519b0c207ee44c8",
+      "bytes": 6480
+    },
+    {
+      "path": "src/ui/PortableProjectCapture.h",
+      "sha256": "ba230d48afb82a4a197a20cf6fc26d8140f5966b1d3061a80a25974812d80c3a",
+      "bytes": 315
+    },
+    {
+      "path": "src/ui/PortableProjectRestore.cpp",
+      "sha256": "4df561eb565bc5a7513c9799613a0116041922d56cd080dad67581cf2c239f56",
+      "bytes": 8536
+    },
+    {
+      "path": "src/ui/PortableProjectRestore.h",
+      "sha256": "19577b38cb648ac3adfd309c970cc1efa9fbc12a7cac3eef027c6da9f638ed5a",
+      "bytes": 156
+    },
+    {
+      "path": "src/ui/ProjectPersistence.cpp",
+      "sha256": "121bdfef0f97e40733f7565fdfcfb7caf486e0429bbc8e330043b2991f344eb0",
+      "bytes": 4581
+    },
+    {
+      "path": "src/ui/ProjectSessionFlow.cpp",
+      "sha256": "610ba1aed82fe744ec1249a3b929da0e0940a8cc28840b25fccdf958c7c504ee",
+      "bytes": 11212
+    },
+    {
+      "path": "src/ui/ProjectSessionFlow.h",
+      "sha256": "53d190403c0227d2b03db4387f60561697e4130f0550b64bcdf185242f313edf",
+      "bytes": 1027
+    },
+    {
+      "path": "src/ui/resources.qrc",
+      "sha256": "09cbf58c933ea0ab8d4785dd25b27c27c897e1b8934c7f4c829a9aa2b5b8bdd5",
+      "bytes": 8751
+    },
+    {
+      "path": "src/ui/RibbonGroup.cpp",
+      "sha256": "1805518df03e42b9725126cd66881afda94658a3005a3adb44abeb8ae93b8882",
+      "bytes": 2062
+    },
+    {
+      "path": "src/ui/RibbonGroup.h",
+      "sha256": "f932ce07a7388dde67dba5930ee5f58c9804f367454d011018c0c1b077145431",
+      "bytes": 473
+    },
+    {
+      "path": "src/ui/RibbonToolbar.cpp",
+      "sha256": "0d2a86c77666c9fad28febab35569603aa35e7f895cf67126e28965a88b440ec",
+      "bytes": 15410
+    },
+    {
+      "path": "src/ui/RibbonToolbar.h",
+      "sha256": "aeaaf6ded07dfe4be4de8c32b5d7c048e9f56a0bc25ac166ffe37509b46f8626",
+      "bytes": 2305
+    },
+    {
+      "path": "src/ui/RibbonToolbarLayout.cpp",
+      "sha256": "6cb03953b967ba161b2a114409591cf9067c4f10ac484c2f0a3477320c448a22",
+      "bytes": 1352
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "9339e638f716f3ba47bca6dce71e7699f6efe242f80792c2b853bbfab573cb15",
+      "bytes": 61467
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "sha256": "25fd2d1c8939b3d5306e75e86502c655d4ab6276088bfd291d41fa91ed1f3542",
+      "bytes": 3969
+    },
+    {
+      "path": "src/unwrap/CMakeLists.txt",
+      "sha256": "f9f1de0b4351c646553908dfb1c7a243918d17f05935d37e993b65c5db955486",
+      "bytes": 331
+    },
+    {
+      "path": "src/unwrap/UnwrapStage.cpp",
+      "sha256": "3cac2753750d969e8a1204a11b57aa36fef703eb81e6a53f0c94ea31ff82b9e9",
+      "bytes": 2674
+    },
+    {
+      "path": "src/unwrap/UnwrapStage.h",
+      "sha256": "69b40547f66a6cbbde8620d60e6b8b779760abc23814e096aa8098e43c327fc5",
+      "bytes": 712
+    },
+    {
+      "path": "src/wrapping/CMakeLists.txt",
+      "sha256": "ff7d0a8ab90983dad090e19d70e4a1010f8b1092ee98e9360e74bb13231e2262",
+      "bytes": 342
+    },
+    {
+      "path": "src/wrapping/DxfWrapStage.cpp",
+      "sha256": "0b7ad90f55b0b73504378981433ba64affe25d1cd87532a1094dcf58978c8899",
+      "bytes": 6671
+    },
+    {
+      "path": "src/wrapping/DxfWrapStage.h",
+      "sha256": "4b483ae47ff6850473daa0bdbbadee66e175236fcb4e0701564423d69b5183e6",
+      "bytes": 971
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "731a9768967708c7db31175bfee5907286e8793b2b35923ccef731ac1b4c7e46",
+      "bytes": 12971
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "sha256": "e1f5b13d53f38ad800384edbb5a7933d10ec2c4b5513b732c62372685a383363",
+      "bytes": 3349
+    },
+    {
+      "path": "tests/g4_job_fixture.h",
+      "sha256": "49ee544ad28c2369c2b9c7572e32bbd23a8db17c95cac66e8bed943ff26a7bb3",
+      "bytes": 2150
+    },
+    {
+      "path": "tests/g4_path_fixtures.h",
+      "sha256": "131fc7a75df30701c55d46ae8ff4d4fd0effec4cdba13b16aa041bec3e46723d",
+      "bytes": 876
+    },
+    {
+      "path": "tests/g4_producer_fixtures.h",
+      "sha256": "4114b15bb9dc8db9919d40299a3589ee4763d971b3816c8582b044aa84c9a0a8",
+      "bytes": 2369
+    },
+    {
+      "path": "tests/qt_persistence_main.cpp",
+      "sha256": "132537860f43a40cad74a2b45d70b2887b4b56202ea8911ef66f704bec5613ab",
+      "bytes": 182
+    },
+    {
+      "path": "tests/r5_authoring_fixture.h",
+      "sha256": "6201d3b84c355b548d3ba23132f23d291ef2a30451907021a4b20aff44e33094",
+      "bytes": 1344
+    },
+    {
+      "path": "tests/test_atomic_store.cpp",
+      "sha256": "4f4c1e26a9175653645e60c9c16ea0555d6710da9ed7f08a1a31eb924a9003e3",
+      "bytes": 4622
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "sha256": "9917467efe39bab187417fa75834ad59ca8d2bbcd5815a5600f3dcd2e099891b",
+      "bytes": 6557
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "sha256": "8115718db0cd7ca40284aeacb1d9d65bdeffc1d666db946c48544312d841f3d1",
+      "bytes": 6365
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "sha256": "6614b720d4c870b190a4d963bb6779546366c836b8bb1319dc76ec9dcf8a3b57",
+      "bytes": 5848
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "sha256": "68b6ecf19360e1f09787ab3c4622458d5e17557341773ded3e444fd881cbdb53",
+      "bytes": 4780
+    },
+    {
+      "path": "tests/test_cam_curve_provenance.cpp",
+      "sha256": "3351986132ea452461c0421e01957dab4ec0131d9b463a470c4b5145e64c427e",
+      "bytes": 17916
+    },
+    {
+      "path": "tests/test_cam_generation_ui.cpp",
+      "sha256": "a26933068a3ed5967e013fe7536668503f81bb27768b4a4590c73116786f2763",
+      "bytes": 11440
+    },
+    {
+      "path": "tests/test_cam_job_actual.cpp",
+      "sha256": "930dcdbaae0e3011878bc1be5dcf2b75a1dfeb2114a59ecd1639b03ade252179",
+      "bytes": 6694
+    },
+    {
+      "path": "tests/test_cam_job_assembly.cpp",
+      "sha256": "02e1dd5c5fbf5272b74be36d74ddf2f800d233cb798b819297f1617b31c8ec45",
+      "bytes": 4615
+    },
+    {
+      "path": "tests/test_cam_job_codec.cpp",
+      "sha256": "d2c7b179d1b47dade0dee52df5b033650a3f625d79dd6788751cd66ae9c845df",
+      "bytes": 6818
+    },
+    {
+      "path": "tests/test_cam_job_consumer.cpp",
+      "sha256": "da9fe2487088666a8ab19040e1b251528887c67de6ba761dfcd37ddc64a9f302",
+      "bytes": 4824
+    },
+    {
+      "path": "tests/test_cam_job_rejection.cpp",
+      "sha256": "35f5bcba7c32c54fe46f9c3217d42b9fa8dfb9d2314cc6d6b22410c13ea6c13c",
+      "bytes": 9450
+    },
+    {
+      "path": "tests/test_cam_path.cpp",
+      "sha256": "d4bb55970a8e0bb90ea8fa3f906fe3a74e7066fa854d604cf072581163f8589d",
+      "bytes": 6993
+    },
+    {
+      "path": "tests/test_cam_path_producer.cpp",
+      "sha256": "56aca4f423485aaade34acb715cdf676337a5a0c2ded18fefcf44e860d5f2926",
+      "bytes": 10619
+    },
+    {
+      "path": "tests/test_cam_producer_edges.cpp",
+      "sha256": "e133d1dd31c767a754027171d5a3f8624967711656fb88ca1877828d664b0dd8",
+      "bytes": 8969
+    },
+    {
+      "path": "tests/test_cam_producer_sources.cpp",
+      "sha256": "3c23856b120627d9e22a28e1dbf2dd24f999a3e46f4a56066ee75a1ee9a5c3b5",
+      "bytes": 5379
+    },
+    {
+      "path": "tests/test_cam_project.cpp",
+      "sha256": "9385461f7d5225833725a04bc7a960cddb9b8ab588a8de3ab687dc4ccb9b688d",
+      "bytes": 3111
+    },
+    {
+      "path": "tests/test_cam_surface.cpp",
+      "sha256": "fbffdcce556d3583cfb02817f7794c0d8170ad451771951b57a5189b1f00d023",
+      "bytes": 7687
+    },
+    {
+      "path": "tests/test_compensation.cpp",
+      "sha256": "ddd951be3b4a95239c0f09b896c8f86c5c5fd06f2dd0ad3d92f704916f691f4f",
+      "bytes": 11957
+    },
+    {
+      "path": "tests/test_contour.cpp",
+      "sha256": "600d147d95f24087c159b13901496e031222ba68ad400920342c4842a109bb71",
+      "bytes": 2450
+    },
+    {
+      "path": "tests/test_contour_builder.cpp",
+      "sha256": "817a1b9dd0cbf0981ce277c70d9c9abbc90aa92675a898862e066b6d0f947d2c",
+      "bytes": 3029
+    },
+    {
+      "path": "tests/test_craft_intent.cpp",
+      "sha256": "b09e953745a61df49f174b34d00127a5b32d290d23d4d987385cd8ed1ce51a17",
+      "bytes": 5372
+    },
+    {
+      "path": "tests/test_craft_ui.cpp",
+      "sha256": "882abf91becb10e75a8ed11084ec24adf5e8bf4b67363f89e8cee6a7088a531d",
+      "bytes": 3502
+    },
+    {
+      "path": "tests/test_curve_operations.cpp",
+      "sha256": "2ed2f85a407948d0baa628edf3fa40ac44cf37259863a57a6daa19288de3af72",
+      "bytes": 3052
+    },
+    {
+      "path": "tests/test_cut_feature.cpp",
+      "sha256": "cf90bbe5be8ec394c7e81735c46627e33408e9b5b2c2c3cd40dc0c69319642be",
+      "bytes": 3104
+    },
+    {
+      "path": "tests/test_cut_side.cpp",
+      "sha256": "4007dcf0eaa9479adb05e3156861a683c369cff70ea13eec56b70db552faf53f",
+      "bytes": 4886
+    },
+    {
+      "path": "tests/test_document_state.cpp",
+      "sha256": "478d390d828b1ab7bef5d758efff8b6360b8cabcc4d8129dbddf24e7e9c8335b",
+      "bytes": 2248
+    },
+    {
+      "path": "tests/test_dxf_import.cpp",
+      "sha256": "704fe385fce5d4b561f6209210ebc46a64adc697b5f77c0442285e807b0b446a",
+      "bytes": 2825
+    },
+    {
+      "path": "tests/test_dxf_reader.cpp",
+      "sha256": "aa7d5b892cf56a998275a93d45cbe2388f4c7ba136721f065d4780215ac89ffb",
+      "bytes": 2874
+    },
+    {
+      "path": "tests/test_dxf_wrap.cpp",
+      "sha256": "3323ad9f759654d51502ed61becf439731ba1803d5e5f6956c085f17225a5398",
+      "bytes": 3162
+    },
+    {
+      "path": "tests/test_g3_reconstruction.cpp",
+      "sha256": "804298a39e1c936a2ca3daec1781621acfee50208632346df369a40f5d6c4d63",
+      "bytes": 20950
+    },
+    {
+      "path": "tests/test_import_options.cpp",
+      "sha256": "187ba2b706c327c09b8d3a4aa0141ab50ae377adf185b489b2c1bf4fdfad494e",
+      "bytes": 4568
+    },
+    {
+      "path": "tests/test_import_ui.cpp",
+      "sha256": "b77e8cf886c6b89ab1498f4f85338cfedeb90392144ec7541b68d467f0b7a3ef",
+      "bytes": 9652
+    },
+    {
+      "path": "tests/test_job_export.cpp",
+      "sha256": "dfb6ef1242d0f82da6c330120fdb2022ecfe55b925c0e0f8dbb22b4c6854b308",
+      "bytes": 3624
+    },
+    {
+      "path": "tests/test_job_export_edges_ui.cpp",
+      "sha256": "dd46198b598792319ee88b414bb181e2bffd794ba9e6e903c2b98dd7d02206d0",
+      "bytes": 8734
+    },
+    {
+      "path": "tests/test_job_export_ui.cpp",
+      "sha256": "308cb528aeb4c966a6b6b2975d056e697815197a93676020fe806d183982ea4e",
+      "bytes": 9311
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "sha256": "d7d10faf787a8e4036827bdf53bf32bc10945ba41e494232e98272d4575a747d",
+      "bytes": 9477
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "sha256": "68aaacd6cf7f2c788ea238f944923338d6872d137acc45be5f6f8fd2b565e1f1",
+      "bytes": 4710
+    },
+    {
+      "path": "tests/test_kinematics.cpp",
+      "sha256": "9a7942e5e3ea4cdbfb64706598c2362afcda0da5532d98505835f5a5fcb6478e",
+      "bytes": 3418
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "9a43de6ad9c8b0c2e736dcc4b6d26bde73ec189f840f6326c14fac0a1c039cef",
+      "bytes": 84070
+    },
+    {
+      "path": "tests/test_ltcp.cpp",
+      "sha256": "b7fba23c72bfd04186de600d1e2b9d83273347dd56bcc4ddcee3971df4ef2d35",
+      "bytes": 5918
+    },
+    {
+      "path": "tests/test_math_types.cpp",
+      "sha256": "5b9d8d163acf518d415b202abf6cee7613193e70d5bac5e15e0182c390fedaab",
+      "bytes": 5128
+    },
+    {
+      "path": "tests/test_ordering.cpp",
+      "sha256": "b293f1c4d36841fbff9758a2479804d4de93faee7b7f31ebdc7dee87a8217ea1",
+      "bytes": 15721
+    },
+    {
+      "path": "tests/test_part_builder.cpp",
+      "sha256": "5a1c2e9e064550dc37ba9e2c884b088061bf7c604f994afe22e1f3d9f21c0032",
+      "bytes": 3375
+    },
+    {
+      "path": "tests/test_part_draw_spec.cpp",
+      "sha256": "5dc2fcd63a1a872e15635ccbdef3fb0df43a660371feb9fda6d8587d3c3a2448",
+      "bytes": 2477
+    },
+    {
+      "path": "tests/test_persistence_edges.cpp",
+      "sha256": "1c77416f2e82f34fb60eab8f0c3e065b9238eb2998b030d0eaf2d6c550dc761d",
+      "bytes": 6169
+    },
+    {
+      "path": "tests/test_persistence_ui.cpp",
+      "sha256": "9052d040ba17298f1c1a6811046ccd927179ddf93799b0950a97f93631d8b2e1",
+      "bytes": 3938
+    },
+    {
+      "path": "tests/test_pipeline.cpp",
+      "sha256": "9d1e8f6d34de9d5d83499ca18e306804f8a59735429005f6c371b08d5c0b1e6e",
+      "bytes": 4803
+    },
+    {
+      "path": "tests/test_pipeline_state.cpp",
+      "sha256": "4c368b57213a9210e0b26d67c1489ad954d9aa95c110e9865b9c34639c9c3c00",
+      "bytes": 1645
+    },
+    {
+      "path": "tests/test_postprocessor.cpp",
+      "sha256": "af1979ae9e01eeb9750efeb8ce7c4e0e111bdbc79f41321fcac75dc1ec01fb40",
+      "bytes": 2865
+    },
+    {
+      "path": "tests/test_project_controller_file.cpp",
+      "sha256": "997f71983664dbeb68dd19a47fb125468f25a4b5087e25933bef42c0ef84e0c1",
+      "bytes": 6610
+    },
+    {
+      "path": "tests/test_project_disk_flow.cpp",
+      "sha256": "3dcd21f1549e3a5afdbd219c571a96b9a02a5be87f218272ab24b8e05e6740ed",
+      "bytes": 3925
+    },
+    {
+      "path": "tests/test_project_file.cpp",
+      "sha256": "bde4842866139ee9494752df076dd10784a2fec7daec5c3109e1b9f37602e1ba",
+      "bytes": 5183
+    },
+    {
+      "path": "tests/test_project_layers.cpp",
+      "sha256": "e66af9119e1b836c139a4476e1d8be138062c6f222ca5da0efe31dd7a4aed957",
+      "bytes": 30238
+    },
+    {
+      "path": "tests/test_r5_authoring.cpp",
+      "sha256": "fbb341ad9908d93c7c8c79ea26c07edf211c1abe7d64ecf194d421b331f23cbb",
+      "bytes": 5813
+    },
+    {
+      "path": "tests/test_r5_codec.cpp",
+      "sha256": "67891471fb9004a139eb4f6b1b24a7de6a2626c509de51ebd89119eed3e31020",
+      "bytes": 12378
+    },
+    {
+      "path": "tests/test_recognition.cpp",
+      "sha256": "b8b92a8f606d7652225e4a904d30dba49e62582e15ba878ab581d927cda39087",
+      "bytes": 2518
+    },
+    {
+      "path": "tests/test_report_snapshot.cpp",
+      "sha256": "2662c3191992fc5bb97f7bf25df55acc0d85445f22a92339528230a0595daab2",
+      "bytes": 7036
+    },
+    {
+      "path": "tests/test_reports_dialog_ui.cpp",
+      "sha256": "02b8632e9e87349289b0c68a005fd9daa6eba7d4c96f21102c4a4a87b77f5f8f",
+      "bytes": 9500
+    },
+    {
+      "path": "tests/test_reports_ui.cpp",
+      "sha256": "f1f0266531d1add0304e7107031833054c82748ed80493ee10b0e856b647de5e",
+      "bytes": 2180
+    },
+    {
+      "path": "tests/test_result.cpp",
+      "sha256": "df94ccfae084df9b7708f0a0c845784b258bea9ef42b599f78e62df0aef301d2",
+      "bytes": 819
+    },
+    {
+      "path": "tests/test_selection_manager.cpp",
+      "sha256": "6aff33b93125a291d8b0830515f1a285d610e9ddca6df54aa2f6920598c447b2",
+      "bytes": 4361
+    },
+    {
+      "path": "tests/test_surface_mapper.cpp",
+      "sha256": "b7a7f5b95a0c19bf1332a54a2e055eacf9b120739bde6a89ba46adae048e5762",
+      "bytes": 3837
+    },
+    {
+      "path": "tests/test_toolpath.cpp",
+      "sha256": "51cd49984fb4aa443f15c0cb1bd75113bcc6608e8b2c275b0b1b55a7d4a01392",
+      "bytes": 3610
+    },
+    {
+      "path": "tests/test_tube_profile.cpp",
+      "sha256": "612d73c33c0d484fa96e48bbf0ec0fd75696c5513218b1f14d50818258a96c9a",
+      "bytes": 2865
+    },
+    {
+      "path": "tests/test_unwrap.cpp",
+      "sha256": "3dd77716f5fc032f0b3e78d7978349145519085b2beea34d7adcfb876b1a9511",
+      "bytes": 2314
+    },
+    {
+      "path": "tests/test_viewport_overlay.cpp",
+      "sha256": "3db1fcb4608b955fa05b1f2cd12369f6009979bf15997bd78a44a5f26d667a4f",
+      "bytes": 4057
+    },
+    {
+      "path": "tests/test_workflow_ui.cpp",
+      "sha256": "9cc1d765ebeed92e1be3a2e66e065c502b930a8b7c91edb0a35860a3c0df3756",
+      "bytes": 20462
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "ef0fd2c478130bf6aaa184e861bbd88b657bb87f12d84efc3d0ec3a1fc38128f",
+      "bytes": 10868
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "dd161d8b650a9425843cd027f2e21ef36e02b3361b2eaa4e393a96d5dfb27325",
+      "bytes": 7552
+    },
+    {
+      "path": "tools/tubekit_desktop.py",
+      "sha256": "16b1db0067d73042baaad35308c1139279074d93d675448c4ad576edd87de8e7",
+      "bytes": 27365
+    }
+  ],
+  "authority": [
+    {
+      "path": "docs/APPROVALS.md",
+      "sha256": "74b9cb04bdd883189c67ec32291331e5f8a598854c7469d1a105ad95d0cbed9a",
+      "bytes": 24581
+    },
+    {
+      "path": "docs/decisions/2026-11-14-qt-g4-job.md",
+      "sha256": "79badcbbe7781bc442bdd6bd5c1e47cafa50f49c88f301c018365d2fd6aa7742",
+      "bytes": 4559
+    },
+    {
+      "path": "docs/approval-decisions/2026-11-14-g4-export-r01-p3.json",
+      "sha256": "73f459f77d6f204d36f0b9fae732bdc7e332b3c176b2ddadc5581af390ec8e33",
+      "bytes": 1663
+    },
+    {
+      "path": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/BASELINE.json",
+      "sha256": "784f0a238a877a1544ff3802ee0a1a5b604c4f0e9e412bbba5bfdbe4567d0ded",
+      "bytes": 20019
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "bytes": 16573
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/UI-DELTA-INPUTS.json",
+      "sha256": "f5187ef90ca3242ef6d005104724226d4d2e4162f2383f9615593451dda511b4",
+      "bytes": 4237
+    }
+  ],
+  "preserved": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "bytes": 6262272,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "bytes": 6215168,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "bytes": 17274,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "bytes": 18768,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "bytes": 29507,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "bytes": 30414,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "bytes": 25665,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "bytes": 35927,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "bytes": 31723,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "bytes": 29372,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "bytes": 30752,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "bytes": 20415,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "bytes": 24054,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "bytes": 1432,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "bytes": 2507,
+      "matchesPriorPin": true
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "bytes": 16573,
+      "matchesPriorPin": true
+    }
+  ],
+  "unchangedAdapterProjectAndCodec": [
+    {
+      "path": "src/io/IAtomicFileStore.h",
+      "sha256": "b3edbe29248b7607c0017377dd74b558ce4787fe56b3da873d78ddba6e7e0134",
+      "bytes": 1090
+    },
+    {
+      "path": "src/io/AtomicFileStore.cpp",
+      "sha256": "02ae4a0104e184a48cd053b4cd0a7321ae2db54a18b427f54a9f4cf580ed38ac",
+      "bytes": 614
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.h",
+      "sha256": "986ba90ab86c10666ccdd5abf53842fca374dcc6301f7ea090c044adf0087706",
+      "bytes": 294
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.cpp",
+      "sha256": "4feff62d490f398a3933d7634dbff72e272af8393acf7d3de343caae429bed67",
+      "bytes": 3030
+    },
+    {
+      "path": "src/io/ProjectFile.h",
+      "sha256": "e2f464074c334b392fdeba8f3419cc10bfbb56cbfdd11c92b4e50b1b8a2d9790",
+      "bytes": 839
+    },
+    {
+      "path": "src/io/ProjectFile.cpp",
+      "sha256": "1d17f0abcdb63c003aa59ce8ff33f5a8928cb26a05278bb258a688e1ffe00d6e",
+      "bytes": 767
+    },
+    {
+      "path": "src/io/CamJobCodec.h",
+      "sha256": "e244304ab4fb6424db257107204ddc1dfff06a5cbda2f3940b9fd0127e05f720",
+      "bytes": 482
+    },
+    {
+      "path": "src/io/CamJobCodec.cpp",
+      "sha256": "22fc342690c18099d53df9a1143f6a69495fce8cd496af37300c65400adfbafa",
+      "bytes": 6642
+    },
+    {
+      "path": "src/io/CamJobValidation.cpp",
+      "sha256": "516dd78d0917a64efe537c7fbb12fa4600fcd23ab508297cee7f71e9dd389186",
+      "bytes": 6898
+    }
+  ],
+  "finalCaptures": [
+    {
+      "started_at": "2026-11-14T13:01:38.218541+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-form",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 24380,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:01:49.137276+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-form",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:01:49.450067+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-preview",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 22288,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:01:58.856528+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-preview",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:01:59.187215+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-all",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 11396,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:02:07.291947+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-all",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:02:07.547536+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-checked",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 23840,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:02:15.824188+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-checked",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:02:16.113462+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-unchecked",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 2292,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:02:24.960172+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-unchecked",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:02:25.333256+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-unsupported",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 17744,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:02:35.079161+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-unsupported",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:02:35.406224+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-busy",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": true,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 24260,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:02:45.306620+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "busyDirectGrab": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "error": "",
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "jobPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-busy-d01/tube-job.ltcp",
+        "readBackResults": 1,
+        "receipt": "File: C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-busy-d01/tube-job.ltcp\nBytes: 7785 · Project save state unchanged.",
+        "state": "g4-export-busy",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": true,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:02:45.562850+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-success",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": true,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 12724,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:02:54.477540+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "error": "",
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "jobPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-success-d01/tube-job.ltcp",
+        "readBackResults": 1,
+        "receipt": "File: C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-success-d01/tube-job.ltcp\nBytes: 7785 · Project save state unchanged.",
+        "state": "g4-export-success",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": true,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:02:54.750757+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-write-error",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 9020,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:03:03.638927+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "error": "Cannot open atomic project destination\nExisting file was preserved. Choose another destination or retry.",
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "receipt": "",
+        "state": "g4-export-write-error",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:03:03.923948+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-context-changed",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": false,
+      "fileSaved": false,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 22896,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:03:13.554544+00:00",
+      "jobDiagnostic": {
+        "authoringUnchanged": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "fixtureSha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+        "state": "g4-export-context-changed",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": false,
+      "editableProjectSaved": false,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    },
+    {
+      "started_at": "2026-11-14T13:03:13.968348+00:00",
+      "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+      "sha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869",
+      "client": [
+        1366,
+        768
+      ],
+      "DPR": 1,
+      "state": "g4-export-engine",
+      "scene": "occt",
+      "solverRun": false,
+      "fileImported": true,
+      "fileSaved": true,
+      "build": "windows-cam Debug; Machine OFF; existing project; optional side-by-side executable name",
+      "capture_method": "App-owned QWidget render + actual OCCT framebuffer; native frame/desktop occlusion excluded",
+      "pid": 14212,
+      "exit_code": 0,
+      "completed_at": "2026-11-14T13:03:41.107101+00:00",
+      "jobDiagnostic": {
+        "actualApplyAssignNestSort": true,
+        "clientHeight": 768,
+        "clientWidth": 1366,
+        "devicePixelRatio": 1,
+        "dirtyPreserved": true,
+        "exports": [
+          {
+            "bytes": 13045,
+            "evaluatedPoints": 624,
+            "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-engine-d01/job-0.ltcp",
+            "results": 1,
+            "sha256": "fbab6ba85e8a909ca5e1cf869646c89190d88ff9758d73686a4c9fcdfbcb85f1",
+            "sources": 1
+          },
+          {
+            "bytes": 9450,
+            "evaluatedPoints": 226,
+            "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-engine-d01/job-1.ltcp",
+            "results": 1,
+            "sha256": "5c948ec3794fda41e591ee2fdbce3cd952c23870133e67bfb35591ebe21483d3",
+            "sources": 1
+          },
+          {
+            "bytes": 651745,
+            "evaluatedPoints": 6220,
+            "path": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/g4-r44-final-engine-d01/job-2.ltcp",
+            "results": 8,
+            "sha256": "2e7e2a26d60cc0c9a9b93550de088730d793adf977d182031308fb618f2553f9",
+            "sources": 7
+          }
+        ],
+        "fixtureSha256": "509a79b805bf4c553c5c36dd13106d91a949297aa5d6a0d981cb00650e8238ff",
+        "projectPathPreserved": true,
+        "sourceFixture": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g3-r43-binary-a01/mixed.ltcp",
+        "sourceReconstructedOnThisBinary": true,
+        "state": "g4-export-engine",
+        "success": true,
+        "transport": "app-owned final-binary Qt driver"
+      },
+      "jobFilesWritten": true,
+      "editableProjectSaved": true,
+      "boundedLengthNest": true,
+      "solverRunMeaning": "No geometric/collision solver; actual bounded length accounting and CAM producers recorded separately"
+    }
+  ],
+  "visualComparisons": [
+    {
+      "state": "form",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/form.png",
+      "referenceSha256": "e43691e949885bdd43718ecf8e9f08d7610688acab8f1f7f7ca2f7def84fa5bd",
+      "crop": [
+        373,
+        184,
+        993,
+        584
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-form-d01/resultExportDialog.png",
+      "actualSha256": "2356e9263aaa02d29005e7fa50843a28dad9eac0df8fdd12d50245e691b4dc70",
+      "comparison": "debug_output/g4-r44-comparisons-d01/form.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/form.png",
+        "sha256": "d97cd9cd069ff636e6d0e999bef9d33a14be9de1e5ddef566d4fcdb3f05c6a8e",
+        "bytes": 30490
+      }
+    },
+    {
+      "state": "preview",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/preview.png",
+      "referenceSha256": "8930d4db60f2a9cf170d28b0be498c83d634d3016d476877b327513a2c8a1b32",
+      "crop": [
+        273,
+        140,
+        1093,
+        628
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-preview-d01/resultExportDialog.png",
+      "actualSha256": "64f5fb78c7c3cdc6a4d99258794edee33a08aa210d280d25ca2d8ef49a90486f",
+      "comparison": "debug_output/g4-r44-comparisons-d01/preview.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/preview.png",
+        "sha256": "742cac90d12468e7723f0738603204ec7bcb808c0eac4c3bee23c6d72fd304de",
+        "bytes": 45262
+      }
+    },
+    {
+      "state": "all",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/all.png",
+      "referenceSha256": "22eb7d5204be5cdc7ac521389bc4f11e7f5f5ad23cbdf73ecaab4beccf9818de",
+      "crop": [
+        273,
+        140,
+        1093,
+        628
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-all-d01/resultExportDialog.png",
+      "actualSha256": "8b886d1e2a9fff3c9c14b9c7554afbc4559cf59d401e496abf4736afbea9d280",
+      "comparison": "debug_output/g4-r44-comparisons-d01/all.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/all.png",
+        "sha256": "fd24a264d20104eb501bff6838eb77c502990db5ef37d7f4dc524b42ae8714db",
+        "bytes": 57311
+      }
+    },
+    {
+      "state": "write-error",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/write-error.png",
+      "referenceSha256": "3261e7ade41b918d687620310f44cfe91e5863cd2a4b967917e9208d683e8f7d",
+      "crop": [
+        273,
+        140,
+        1093,
+        628
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-write-error-d01/resultExportDialog.png",
+      "actualSha256": "c8659850a6713775527bfd3e19e4194e8d012686245dc4337f330d1905463273",
+      "comparison": "debug_output/g4-r44-comparisons-d01/write-error.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/write-error.png",
+        "sha256": "adb6ebebf12c04c78f398e92f8d19ce71be99693eade3cd0d1455660e5e8d4e3",
+        "bytes": 50652
+      }
+    },
+    {
+      "state": "success",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/success.png",
+      "referenceSha256": "737e3a7c34c6c208976f645137be2fb7e95e98b5c7a4259239fd334576094800",
+      "crop": [
+        273,
+        140,
+        1093,
+        628
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-success-d01/resultExportDialog.png",
+      "actualSha256": "b90e51d1fbde88c988d414fd6f928f73a7d9c39993d2f3e81622e1227c39e404",
+      "comparison": "debug_output/g4-r44-comparisons-d01/success.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/success.png",
+        "sha256": "13a36b61b8b091d43a4edc7e923a828ba29b0f46ae55f7a97935ee383a3db1b5",
+        "bytes": 51253
+      }
+    },
+    {
+      "state": "context-changed",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/context-changed.png",
+      "referenceSha256": "9155d5f12f70895bc8e2c9151beab8474b967a6158887ab402b52b942a2bddd6",
+      "crop": [
+        273,
+        140,
+        1093,
+        628
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-context-changed-d01/resultExportDialog.png",
+      "actualSha256": "cebec3cca409d850bd857fcea4215714b21cfb051824207011856a99ae6ece48",
+      "comparison": "debug_output/g4-r44-comparisons-d01/context-changed.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/context-changed.png",
+        "sha256": "0d594ecf94df562713748cda33abaacd01454f1c66002ec383b88d45a7894167",
+        "bytes": 49359
+      }
+    },
+    {
+      "state": "unsupported",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/unsupported.png",
+      "referenceSha256": "65aa279de8c495fe426e70ba59d4e81100d9cbbfc544ce3314a7199041b15ca3",
+      "crop": [
+        373,
+        156,
+        993,
+        612
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-unsupported-d01/resultExportDialog.png",
+      "actualSha256": "e4b9e113428bab2aa733086d7702fda816bcf92571bccc106b061df566bbccd3",
+      "comparison": "debug_output/g4-r44-comparisons-d01/unsupported.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/unsupported.png",
+        "sha256": "aa4c425c67949a771e4f5dcfe41f518f453cb3a74104a023c8cfeae70db444e9",
+        "bytes": 36334
+      }
+    },
+    {
+      "state": "busy",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/busy.png",
+      "referenceSha256": "958f7e6da874cf00d7f28da03eae118a8f75d7bfea40285ea685ee3adfc1ad46",
+      "crop": [
+        273,
+        140,
+        1093,
+        628
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-busy-d01/busy-before-write.png",
+      "actualSha256": "f7ead57f6a20443690639b28d86e71f0be7c86562ca6864bb573a26e7db24722",
+      "comparison": "debug_output/g4-r44-comparisons-d01/busy.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/busy.png",
+        "sha256": "6705af7ce991e368b4cc18abeef77220d2f40d0a9b2fcb166453699b776834c6",
+        "bytes": 45848
+      }
+    },
+    {
+      "state": "unchecked",
+      "reference": "docs/approved/QT-G4-EXPORT-010/G4-EXPORT-R01-P3/screens-v3/unchecked.png",
+      "referenceSha256": "30a23d5453da2f1ea80e6e297fcf5bf64291efc5fa18a71c880f59d258d3e3e6",
+      "crop": [
+        373,
+        156,
+        993,
+        612
+      ],
+      "actual": "debug_output/qt-workspace-r02/g4-r44-final-unchecked-d01/resultExportDialog.png",
+      "actualSha256": "326f8445c0796cbd47500609ee8cbecc320b1b6e918397403551f30112b5780d",
+      "comparison": "debug_output/g4-r44-comparisons-d01/unchecked.png",
+      "status": "PASS_SCOPED_MODAL_LAYOUT_STATE",
+      "reviewedAt": "2026-11-14T20:25:07.765825+07:00",
+      "reviewer": "Codex inline; actual comparison PNG opened",
+      "wholeWorkspace": "CONTEXT_MISMATCH",
+      "cosmetic": "ACCEPTED_COSMETIC",
+      "comparisonPin": {
+        "path": "debug_output/g4-r44-comparisons-d01/unchecked.png",
+        "sha256": "28bff53a4eab1618676253614dd667c76f30865e4323f371ddf0c0d0ba8e69d8",
+        "bytes": 33933
+      }
+    }
+  ],
+  "desktop": [
+    {
+      "scope": "all",
+      "pid": 16940,
+      "launch": {
+        "PID": 16940,
+        "Executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+        "SHA256": "6E1ED6D98838CB7290AC5FB34F19553BF8E3728EF3F4E667FC571CDA0DAF9869"
+      },
+      "result": {
+        "authoringUnchanged": true,
+        "dialogResult": 1,
+        "dirty": false,
+        "dirtyUnchanged": true,
+        "evaluatedPoints": 954,
+        "jobPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g4-r44-desktop-all-final-a01/tube-job.ltcp",
+        "jobSha256": "1a2c74429136cf556bad9a209620364cc72d9fa2ad59465087191d9883a59127",
+        "outputExists": true,
+        "projectPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g4-r44-desktop-all-final-a01/editable-fixture.ltcp",
+        "projectPathUnchanged": true,
+        "results": 2,
+        "state": "desktop-finished",
+        "strictReadBack": true,
+        "success": true
+      },
+      "job": {
+        "path": "debug_output/g4-r44-desktop-all-final-a01/tube-job.ltcp",
+        "sha256": "1a2c74429136cf556bad9a209620364cc72d9fa2ad59465087191d9883a59127",
+        "bytes": 9282
+      },
+      "artifacts": [
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/01-all-preview.png",
+          "sha256": "e9fcdbbb764b75276175b5b4df077c1470359760373508313640f44d8757d94f",
+          "bytes": 24819
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/01-all-preview.png.json",
+          "sha256": "5bb73dfd1241b8e1ad2170c848ad5b84655c167724b08801edae15405dc56950",
+          "bytes": 1136
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/01-all-preview.png.json.action.json",
+          "sha256": "4c24ea2237c03b18dffc63408939d3053633bcc05c5c88cc3dfa3411f2d4c76d",
+          "bytes": 1617
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/01-capture.log",
+          "sha256": "be93bb2beee561e2b296ec8e7f709f33fd3730bda24dd70dd3de79b56611f3d8",
+          "bytes": 2278
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/02-destination.png",
+          "sha256": "c128ffefa0aa702ef55a815e7ee33d451f01059d8cc1b4dd9f217d546aeb4ef1",
+          "bytes": 26255
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/02-destination.png.json",
+          "sha256": "6223365ce1b2e2aac1300a0a3d6f0d0d13185f2b3ba9192a3b3d0aff2a17858d",
+          "bytes": 1135
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/02-destination.png.json.action.json",
+          "sha256": "dd0eef44024bd498a0e0205a47e15e1a1afb6a4ec865927e30e2a76774485cf9",
+          "bytes": 1612
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/02-input.log",
+          "sha256": "7e46b3dc74e40ea86c3957c82f8276d8b13c26f6a33723be155510b862e95c63",
+          "bytes": 3240
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/03-cancel.png",
+          "sha256": "e9fcdbbb764b75276175b5b4df077c1470359760373508313640f44d8757d94f",
+          "bytes": 24819
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/03-cancel.png.json",
+          "sha256": "2e154fdb4e2a3c4979649d6c24180135c36ac8c31b4f321e9a00af6aab7ef5c0",
+          "bytes": 1130
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/03-cancel.png.json.action.json",
+          "sha256": "b92916c9ec45cba5a11231e351074ed265313970c92c8efcb799f0370d33912d",
+          "bytes": 1606
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/03-input.log",
+          "sha256": "4e0104b402047f37c71c011115fc977f62ebba1ee355c43dff882e78ce248ea4",
+          "bytes": 3230
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/04-input.log",
+          "sha256": "efc8fc2359732fe85a5f3dc3d74a1fb4163413a62c7487858c6fb04f097dcb15",
+          "bytes": 3218
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/04-saveas.png",
+          "sha256": "77218eb93dd19a74b5268e23a15f62e625080523c2410be6aee7c2516a2872d7",
+          "bytes": 26245
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/04-saveas.png.json",
+          "sha256": "56500416cc39c41da4d180f0744ab0581e085ae2d5017e41b327ba994c0adf88",
+          "bytes": 1129
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/04-saveas.png.json.action.json",
+          "sha256": "62604e73643e5c575048ff784c64596bfece51c9a49fe23f62019f8d0be43ebb",
+          "bytes": 1608
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/05-input.log",
+          "sha256": "bda8d19c7c3be01a61b09ede201d81dedd66b02a4760306ed7af9fc15b21952b",
+          "bytes": 3222
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/05-success.png",
+          "sha256": "36974c890975fba75d8dfe3d4d17fafc98ebc3b4576f252c532ffa9ab7cddb8b",
+          "bytes": 25250
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/05-success.png.json",
+          "sha256": "b60238a485b8be201b48bf9163504d58b5f7cfa6610a3c29b7add85891e47e37",
+          "bytes": 1131
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/05-success.png.json.action.json",
+          "sha256": "f155fb9e73dd553b30127f71bdf29d699b935d1f925707888d1d2fe9ad5f8196",
+          "bytes": 1605
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/06-input.log",
+          "sha256": "e8fb8daae2d9551626ec1299e4501e3772a519437f46da92697d0b6890c1b949",
+          "bytes": 3216
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/06-reopen.png",
+          "sha256": "f0144e3553800e242bbbc94c88ae781352e1ac0dcbd4a9329311522a9e8bb1f2",
+          "bytes": 28339
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/06-reopen.png.json",
+          "sha256": "c4d9e873caefd24109c15a52d91313c225104bb6a1e50da1540e5238a8ccd718",
+          "bytes": 1127
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/06-reopen.png.json.action.json",
+          "sha256": "c2e3a35dfebdc6afc520e4994667144ff73a9833bf27fe58b5609d06c565fce6",
+          "bytes": 1602
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/07-input.log",
+          "sha256": "8cc3aa3774a68210c2048a9e0303aa24ec525cb6dbec717cf6d1395aa0a921a7",
+          "bytes": 3210
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/07-overwrite.png",
+          "sha256": "5f478b63827790a1405f802ef508c2ac34756c6f7c8c355c2974a35522f7a34f",
+          "bytes": 4178
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/07-overwrite.png.json",
+          "sha256": "c1d7922aec77d6e3a350fa2cd6f49f5cf4f201bee373869e85bdd2bfdc096744",
+          "bytes": 1125
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/07-overwrite.png.json.action.json",
+          "sha256": "ee91d738677c0fc30b51627907f1a1109d2b3ac211205eebdfc5b8feac253054",
+          "bytes": 1604
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/08-input.log",
+          "sha256": "45575be00fb397ba843673fd7f819ec4b808d25d49d28bc6a25542a6c19ae5ed",
+          "bytes": 3214
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/08-no.png",
+          "sha256": "eed01be6094d61bab39180921f9c7417a6b6065b588c12f43fc09daf7c4462af",
+          "bytes": 28300
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/08-no.png.json",
+          "sha256": "7b7aa45fc8e7ae76abba298ddd66c7ae766ed0231d88379cd2f5642636a5c7f7",
+          "bytes": 1124
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/08-no.png.json.action.json",
+          "sha256": "18669997e0f42d41d3468527d720e3a6434e1022cfc9f31d81151262337d1b07",
+          "bytes": 1609
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/09-after-cancel.png",
+          "sha256": "36974c890975fba75d8dfe3d4d17fafc98ebc3b4576f252c532ffa9ab7cddb8b",
+          "bytes": 25250
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/09-after-cancel.png.json",
+          "sha256": "c1468dc9a6730ff37dd7f7b092219fea916c188176f07b37b0c4eb9cb12a9d16",
+          "bytes": 1136
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/09-after-cancel.png.json.action.json",
+          "sha256": "31a00df66d72c014d1bc494aa64cf08b7c83d9691e8674cbc249616a39dc37d4",
+          "bytes": 1599
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/09-input.log",
+          "sha256": "73ffb5ec4dc7f9a0c4bfad8c3b273be7932f1ea7ca75e8e21bca2cb9363e6805",
+          "bytes": 3224
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/10-done.png",
+          "sha256": "1e345e191eca313a84fd07ad48fbc488272961335e05356316b4f133cc33ed4c",
+          "bytes": 93524
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/10-done.png.json",
+          "sha256": "fd5ed03bbe1ced641f1c34bcae237ede81918ecf856557dac4adfa3e9e029ec7",
+          "bytes": 1116
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/10-done.png.json.action.json",
+          "sha256": "6dda390c0f251f5e841be48ba7ceb2e4ab05e27978f5529aa34d62372a426fc8",
+          "bytes": 434
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/10-input.log",
+          "sha256": "e7b1b878f61bf6db5b6b1f1df24494daa94dcc3cbcfd1d5472313bc09713c5ee",
+          "bytes": 3204
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/11-input.log",
+          "sha256": "69512ad397ef27e8f3fb55e03d4b82f761aa4e63c215ab05ebe0f0cf516dd3eb",
+          "bytes": 3016
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/editable-fixture.ltcp",
+          "sha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+          "bytes": 7337
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/job-after-overwrite-cancel.json",
+          "sha256": "9fb583394b7fb5697217d956f4772cf78d70468426bff081874ba7d01ce398e0",
+          "bytes": 269
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/job-before-overwrite.json",
+          "sha256": "9fb583394b7fb5697217d956f4772cf78d70468426bff081874ba7d01ce398e0",
+          "bytes": 269
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/job-diagnostic.json",
+          "sha256": "c2af4599f8b65f8ad9ad6ad7a2b58c8ba02da35f3593c4d0794da44b7dd7a4ce",
+          "bytes": 675
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/launch.json",
+          "sha256": "e73de345ab7fd41ab69c61776fc58d138a5427d339ebde64ec4bd54ed1a640c4",
+          "bytes": 273
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-all-final-a01/tube-job.ltcp",
+          "sha256": "1a2c74429136cf556bad9a209620364cc72d9fa2ad59465087191d9883a59127",
+          "bytes": 9282
+        }
+      ],
+      "currentFixtureNote": "Current fixture explicitly saved again after later Craft0->1; export receipt predates that separate authoring mutation."
+    },
+    {
+      "scope": "checked",
+      "pid": 23896,
+      "launch": {
+        "PID": 23896,
+        "Executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+        "SHA256": "6E1ED6D98838CB7290AC5FB34F19553BF8E3728EF3F4E667FC571CDA0DAF9869"
+      },
+      "result": {
+        "authoringUnchanged": true,
+        "dialogResult": 1,
+        "dirty": false,
+        "dirtyUnchanged": true,
+        "evaluatedPoints": 318,
+        "jobPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g4-r44-desktop-checked-final-a01/tube-job.ltcp",
+        "jobSha256": "b5ade0c4d2ec12491505ea16aaadaad19208eeeca80d9776d48ab1a1d2ddc209",
+        "outputExists": true,
+        "projectPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g4-r44-desktop-checked-final-a01/editable-fixture.ltcp",
+        "projectPathUnchanged": true,
+        "results": 1,
+        "state": "desktop-finished",
+        "strictReadBack": true,
+        "success": true
+      },
+      "job": {
+        "path": "debug_output/g4-r44-desktop-checked-final-a01/tube-job.ltcp",
+        "sha256": "b5ade0c4d2ec12491505ea16aaadaad19208eeeca80d9776d48ab1a1d2ddc209",
+        "bytes": 7203
+      },
+      "artifacts": [
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/01-capture.log",
+          "sha256": "9ca1e7c807c003e47500a28d19b476f0e6acd8c6c63fee2b3443bacb39da4b92",
+          "bytes": 2272
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/01-preview.png",
+          "sha256": "bc6a3128af6597bd88fbbd697342f5e00f3b5e7622abf85b670f51836d6c0933",
+          "bytes": 18751
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/01-preview.png.json",
+          "sha256": "1544d44d86a6a187b3f476d6f25ef3327be6fcb4ea9b694929ecea5bcb1ea584",
+          "bytes": 1133
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/01-preview.png.json.action.json",
+          "sha256": "d02250b01083079d25ea828c696497dda14b34179454392aca09b155d41203f2",
+          "bytes": 1622
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/02-destination.png",
+          "sha256": "a5e10c246719e492ee206973d16c6e862e860ad143e1a389e430d6221cf61e3b",
+          "bytes": 25967
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/02-destination.png.json",
+          "sha256": "ed99c23c4d0c8ec31c9669bcf2fe6d9112aab15ca9fa47ac014047d7de8acd45",
+          "bytes": 1140
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/02-input.log",
+          "sha256": "a34dc2c29971088f7257a2327d2747e377ed7014011bba4fda260ea0f499bbba",
+          "bytes": 3250
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/03-resume-destination.png",
+          "sha256": "a5e10c246719e492ee206973d16c6e862e860ad143e1a389e430d6221cf61e3b",
+          "bytes": 25967
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/03-resume-destination.png.json",
+          "sha256": "47ba74fbd5e0456169fe8cbb0ac602c6aa2331cc155d205d6430a918ed7d9df6",
+          "bytes": 1147
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/03-resume-destination.png.json.action.json",
+          "sha256": "056027df72c5414443a59e16eaa2591a0e2218ce2c15d1b9f7a337517713a286",
+          "bytes": 1627
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/04-written.png",
+          "sha256": "b155934e13e2ad6f3d12b2ddd0e12d90b128b100ce8cea155c18e393abb57b91",
+          "bytes": 22001
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/04-written.png.json",
+          "sha256": "52ef7551ea7840dc2cd73cbcb30b7061d15252747d4150672567437a3aa94a06",
+          "bytes": 1134
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/04-written.png.json.action.json",
+          "sha256": "fb5b3fa55118c3cdf7f86b60f1bf6b34515114a930edbdead86a22e57eb70c33",
+          "bytes": 1622
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/05-receipt-scroll.png",
+          "sha256": "4e868d6f1ffbd53f496e3c1ad2fe0ed41a3c99e572aef5717957d5b482c94825",
+          "bytes": 22515
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/05-receipt-scroll.png.json",
+          "sha256": "91fd61c7920671f611b5b4e18bac60aec53a5d10b353d0e396c211920af59326",
+          "bytes": 1140
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/05-receipt-scroll.png.json.action.json",
+          "sha256": "007ed70b50c9f19ba539c169d36e863df00a7ae69e0f8ea85411adfc81a6e496",
+          "bytes": 1608
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/06-done.png",
+          "sha256": "fd15b687bdec75ff33ae3a392cbb741a1eef2a4c34e0ca9d092a085116606f8e",
+          "bytes": 93072
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/06-done.png.json",
+          "sha256": "63da5e78ca48b5f80330f09e3810586266d1c95d8af8e35ef4bf37a560417e43",
+          "bytes": 1119
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/06-done.png.json.action.json",
+          "sha256": "fb7e2c316af20613b2e6ec5638f0fd95c72696a0376343971a2a00f55ec97304",
+          "bytes": 438
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/editable-fixture.ltcp",
+          "sha256": "fa69392fb5e43400baa05af71458f311331ffede3c52d98a23731dd0cd568723",
+          "bytes": 7337
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/job-diagnostic.json",
+          "sha256": "8321617d05dcf8f6cb94d1908d0aa1c961de693d0aad6740926cb90f0fe64f61",
+          "bytes": 683
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/launch.json",
+          "sha256": "a5e5217cb9287544b078d4fc1ee13c9213dd07930a12751a46ea3e660870f113",
+          "bytes": 273
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-checked-final-a01/tube-job.ltcp",
+          "sha256": "b5ade0c4d2ec12491505ea16aaadaad19208eeeca80d9776d48ab1a1d2ddc209",
+          "bytes": 7203
+        }
+      ],
+      "currentFixtureNote": "Current fixture explicitly saved again after later Craft0->1; export receipt predates that separate authoring mutation."
+    },
+    {
+      "scope": "current",
+      "pid": 14632,
+      "launch": {
+        "PID": 14632,
+        "Executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r44.exe",
+        "SHA256": "6E1ED6D98838CB7290AC5FB34F19553BF8E3728EF3F4E667FC571CDA0DAF9869",
+        "State": "g4-export-desktop",
+        "CreatedAt": "2026-11-14T20:12:31.0312182+07:00"
+      },
+      "result": {
+        "authoringUnchanged": true,
+        "dialogResult": 1,
+        "dirty": false,
+        "dirtyUnchanged": true,
+        "evaluatedPoints": 636,
+        "jobPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g4-r44-desktop-current-final-a01/tube-job.ltcp",
+        "jobSha256": "448548b46d4e89a5cee7b6b3c1e5112579efe9134d3db481ca651854d7cf3f4f",
+        "outputExists": true,
+        "projectPath": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/g4-r44-desktop-current-final-a01/editable-fixture.ltcp",
+        "projectPathUnchanged": true,
+        "results": 1,
+        "state": "desktop-finished",
+        "strictReadBack": true,
+        "success": true
+      },
+      "job": {
+        "path": "debug_output/g4-r44-desktop-current-final-a01/tube-job.ltcp",
+        "sha256": "448548b46d4e89a5cee7b6b3c1e5112579efe9134d3db481ca651854d7cf3f4f",
+        "bytes": 7785
+      },
+      "artifacts": [
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/01-form.png",
+          "sha256": "f20bfbf5ddf88b82fbebc66d6a37087e72a2aa6ed0ed04c096b8dc7b7a6189f4",
+          "bytes": 11557
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/01-form.png.json",
+          "sha256": "20849e237de96a49483ed1f5d0809b37fb458e326862b5d4513f808dd42fea87",
+          "bytes": 1131
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/01-form.png.json.action.json",
+          "sha256": "45e9d21023be30cb63df7c2c667941724417967ec4df1699a62b4004ee17e337",
+          "bytes": 1612
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/02-preview.png",
+          "sha256": "060adb84a404bc084b4a3e737494ab89819f3bb2145a034f9982440b2dc33fd4",
+          "bytes": 19239
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/02-preview.png.json",
+          "sha256": "e3b217840d53dc80333c229bc006d1f213fe4970a5a700a52e2589d8fc286a53",
+          "bytes": 1133
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/02-preview.png.json.action.json",
+          "sha256": "6940d4a152aa0b676b4a33f788d51d818867218a40da765b5a6bf6cdbee075aa",
+          "bytes": 1615
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/03-saveas.png",
+          "sha256": "004814fa87fd7eb23517d46e673e49a5abd417a74badf542db820aa55cc65e39",
+          "bytes": 26165
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/03-saveas.png.json",
+          "sha256": "8e7e08305d5e890b2ed0ef488812e7d9074da19923eb04cc2eaf56d63c66bc2f",
+          "bytes": 1133
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/03-saveas.png.json.action.json",
+          "sha256": "b9b144955fb5b1c832429296bf1fa9391a218b16d25329f2f12f54d172110083",
+          "bytes": 1614
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/04-written.png",
+          "sha256": "f8641a72d0acbe281325da6dd07ca49c877aa89017c964dedd45c00b1abb3701",
+          "bytes": 22659
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/04-written.png.json",
+          "sha256": "e663dfdd94add75e9d68d0fabb49dd1672bb65d4ce67cc38c3d96cb1bf8937b3",
+          "bytes": 1133
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/04-written.png.json.action.json",
+          "sha256": "ac040b854c1af65df3678f7bd3cac0942e0eee67555929500ab30e65810f6dbb",
+          "bytes": 1601
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/05-done.png",
+          "sha256": "f827ac17814c02f315f27448930cc9810a9e55d653b228f61ba59afc9e5929e9",
+          "bytes": 93088
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/05-done.png.json",
+          "sha256": "0b6cead8348a7cdfe5bd328317c6b60563e6c4f428461a66661a974f7c5b0757",
+          "bytes": 1119
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/05-done.png.json.action.json",
+          "sha256": "244a434c81012627efc9c953f7ce4daeea6dc688f41150f3532ad475ad000fd2",
+          "bytes": 1597
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/06-part.png",
+          "sha256": "7f89823a92a33dc2e7c044865d9ba2ee7ec934dff4f8f97538af6924f21be926",
+          "bytes": 83126
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/06-part.png.json",
+          "sha256": "9446619ff3964740fdc51e75430de8cf096f481ab2de12db660391d4c7504879",
+          "bytes": 1118
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/06-part.png.json.action.json",
+          "sha256": "6669bb35522ff706a88bad041de20737cbfb5391337b323224e15129eb859fea",
+          "bytes": 449
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/09-start-notice.png",
+          "sha256": "bcbe24f2ae2ebb62f9900a79216dd2075e6059075e1fda79be82011054210f0f",
+          "bytes": 2075
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/09-start-notice.png.json",
+          "sha256": "a443237638d2009ea3f5e1210cec15a26eeb2df3b002d00b60d2d28319c8a6c3",
+          "bytes": 1128
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/09-start-notice.png.json.action.json",
+          "sha256": "717ba6e47770151aba914c2e21bc9702f6383373b37ea371116d40a87b7d6d16",
+          "bytes": 1622
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/10-start-dialog.png",
+          "sha256": "cd6da6a143d395868aaa6439f29093ce22ece5b9cf9fdebbaf07c5d0c4590914",
+          "bytes": 22076
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/10-start-dialog.png.json",
+          "sha256": "8affb6b7ca168b7cedfec12a340a1c77629baed321ae4ccb7720233b0fcbd66d",
+          "bytes": 1136
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/10-start-dialog.png.json.action.json",
+          "sha256": "c9659721b81289e6b8d8770d66c29a4399e12230a46e7ebd05b12e97789f4530",
+          "bytes": 2425
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/11-scope-menu.png",
+          "sha256": "eb1a088a689a5e0420ef510aa198825d51b3421a6a10973ad8783503e5ee77ce",
+          "bytes": 23046
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/11-scope-menu.png.json",
+          "sha256": "31f7236b15f8dfaeaf1a9a8e9ce9bc6dd05fe65cff8a691727f9237644ee6899",
+          "bytes": 1880
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/11-scope-menu.png.json.action.json",
+          "sha256": "36981452a792142a50abe89098a2dc9c238622b90215035e9f4cdfdadcdd2e4c",
+          "bytes": 1624
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/12-all-scope.png",
+          "sha256": "7418f963311bd77cfa95db17c5188ececdfdac4b3bf0849dc3d775677dee00e8",
+          "bytes": 22192
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/12-all-scope.png.json",
+          "sha256": "64dedadf437731e3a9c0a5ef4b64735c6b7d265b19aacccfbcac5ab399a6cd88",
+          "bytes": 1133
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/12-all-scope.png.json.action.json",
+          "sha256": "e76972b2a7797f6b3c9d6d54608e94403686e7a3361425d286fd6856d6bfb0b1",
+          "bytes": 455
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/14-after-apply.png",
+          "sha256": "28ed82eb47df0c52712778d660955c773b09a8d4beafb0bff842f894d85d2749",
+          "bytes": 83497
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/14-after-apply.png.json",
+          "sha256": "00704e437dfb5c3267f8d9d6df08981684f4edd2fb2295517b58385392142a7a",
+          "bytes": 1127
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/14-after-apply.png.json.action.json",
+          "sha256": "3ef74d49c1fa0f97a28556d6067fa22315d730f6c77355a13bc9076661d9b2ba",
+          "bytes": 1615
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/15-stale-result.png",
+          "sha256": "96ff42312ae0f892dff10e6bf6dbd66ed9af876cb4e416f2131b9a8cec57ae3f",
+          "bytes": 62575
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/15-stale-result.png.json",
+          "sha256": "ddccca39bd1bb067f3115605cef3a8add38dc895df5d046d44106ea519860c1b",
+          "bytes": 1129
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/15-stale-result.png.json.action.json",
+          "sha256": "97e217f38db06d14e44fc9d5dc82d8981fabcf0fe80c490973c1911233e3ced1",
+          "bytes": 435
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/17-files.png",
+          "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+          "bytes": 6988
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/17-files.png.json",
+          "sha256": "d5fb87735f6fbe621c53a62995ccb24e4ea4b376714a5765c37aabff0b5a46d3",
+          "bytes": 1111
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/17-files.png.json.action.json",
+          "sha256": "197d2f0f05e68359c7d52d5a06cea3eab32fac7441efa7a09f37610fea1e7aa2",
+          "bytes": 1617
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/18-stale-form.png",
+          "sha256": "f20bfbf5ddf88b82fbebc66d6a37087e72a2aa6ed0ed04c096b8dc7b7a6189f4",
+          "bytes": 11557
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/18-stale-form.png.json",
+          "sha256": "d9185fd18e3364af0b63adae359b458da8354ee7b62f7512ed8d277d2dce4b56",
+          "bytes": 1137
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/18-stale-form.png.json.action.json",
+          "sha256": "abc37763b8ce18f9dcbbe03ce9a539bd9eaab41681b5731a38423ac335684a42",
+          "bytes": 1623
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/19-stale-error.png",
+          "sha256": "6e0cc1789d7ee067bca7cdd088e733d3c2c5173082c0e62b34c25fcaae06b5b4",
+          "bytes": 12882
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/19-stale-error.png.json",
+          "sha256": "5c8fb61298fe5ac77b7332a99be4da3e3bc4f41b1f4a7f0adccdd992387f87d5",
+          "bytes": 1138
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/19-stale-error.png.json.action.json",
+          "sha256": "2b6ce0258ace9fb2519f898b9cb47c8845996f5f8d6bd35cdcd703bdd4ecb873",
+          "bytes": 1609
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/20-canceled.png",
+          "sha256": "258cd3785d926ab2cf2c7f6d5c8d363e57c15d00c7151fc81a8af889b41518ec",
+          "bytes": 62694
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/20-canceled.png.json",
+          "sha256": "dde5688dc50d3996d5711ecb4ddbcc9286fe8dba6d342ebc1237ea8ec7ca8e46",
+          "bytes": 1123
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/20-canceled.png.json.action.json",
+          "sha256": "bed42ac45e28090ee0e9f87e82b1af5f25fbf1295a6c2d119c834bc23f5f428b",
+          "bytes": 1599
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/21-files-save.png",
+          "sha256": "517ac464bed43e7d79eacdb3b4b842d9537aa586ded6fa7ed3c3ad691a6194dd",
+          "bytes": 6988
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/21-files-save.png.json",
+          "sha256": "14a8d44584052a01bc5262dbc8a420fcf3285a87a02ec0930af2fc8cfb3bb0ec",
+          "bytes": 1115
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/21-files-save.png.json.action.json",
+          "sha256": "675772e8a4f4ea08edcaf6aae5dd22659b1ec4f75d99f65b65e5e7a52bf0162e",
+          "bytes": 443
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/23-save-project.png",
+          "sha256": "8ec9c6d36af5606c4d92f6fc4c9687e8a5054820803c5e80b65455b3b29d81ed",
+          "bytes": 12861
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/23-save-project.png.json",
+          "sha256": "accce43e64600eb9921b5ef7096ad1f5fba18bd6b2b336becb0c1a68d71cf908",
+          "bytes": 1124
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/23-save-project.png.json.action.json",
+          "sha256": "7087cd94d8db87e1e40fd5d774af2ae13f941bc8f0f033d750fbe20c955455fe",
+          "bytes": 1608
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/24-saved.png",
+          "sha256": "b68c8a1e823e1636f5bec76117f69d722d21cabae9d9f7bba2fe744e06328442",
+          "bytes": 62448
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/24-saved.png.json",
+          "sha256": "733c0cbd0eddf49f3dbda9e47383d6b95342896234a14cefb1ec13a7f4997e8c",
+          "bytes": 1121
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/24-saved.png.json.action.json",
+          "sha256": "c6b6b8e287ecc944ed298d708d7e1d32716d8115cdc71dfa92594d174c20dcb6",
+          "bytes": 439
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/editable-fixture.ltcp",
+          "sha256": "6598912d4082b50f9985e06906c097834562b04813bb33e16fd60b4f507b927a",
+          "bytes": 9345
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/job-diagnostic.json",
+          "sha256": "e866b988ab506eee7e2f816541d300860827adfd6e478d307746d85dccede0ba",
+          "bytes": 683
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/launch.json",
+          "sha256": "95630d00ba144167b99ac19c7f853fd780f297260ffd24b2c0ae5719d82c245f",
+          "bytes": 365
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "debug_output/g4-r44-desktop-current-final-a01/tube-job.ltcp",
+          "sha256": "448548b46d4e89a5cee7b6b3c1e5112579efe9134d3db481ca651854d7cf3f4f",
+          "bytes": 7785
+        }
+      ],
+      "currentFixtureNote": "Current fixture explicitly saved again after later Craft0->1; export receipt predates that separate authoring mutation."
+    }
+  ],
+  "engineJobs": [
+    {
+      "path": "debug_output/qt-workspace-r02/g4-r44-final-engine-d01/job-0.ltcp",
+      "sha256": "fbab6ba85e8a909ca5e1cf869646c89190d88ff9758d73686a4c9fcdfbcb85f1",
+      "bytes": 13045,
+      "results": 1,
+      "sources": 1,
+      "evaluatedPoints": 624
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/g4-r44-final-engine-d01/job-1.ltcp",
+      "sha256": "5c948ec3794fda41e591ee2fdbce3cd952c23870133e67bfb35591ebe21483d3",
+      "bytes": 9450,
+      "results": 1,
+      "sources": 1,
+      "evaluatedPoints": 226
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/g4-r44-final-engine-d01/job-2.ltcp",
+      "sha256": "2e7e2a26d60cc0c9a9b93550de088730d793adf977d182031308fb618f2553f9",
+      "bytes": 651745,
+      "results": 8,
+      "sources": 7,
+      "evaluatedPoints": 6220
+    }
+  ],
+  "engineRequiredMatrix": [
+    [
+      "Straight Round / sharp Square-Rectangle",
+      "T03/T05 + final engine",
+      "PASS"
+    ],
+    [
+      "G3 parametric through holes",
+      "T04/T05/T06 actual sources + final engine reconstructed mixed fixture",
+      "PASS"
+    ],
+    [
+      "Embedded hollow Round STEP/options",
+      "T04/T05/T06 portable edges + final engine",
+      "PASS"
+    ],
+    [
+      "Qualified DXF LINE/ARC/CIRCLE/transforms/tiling",
+      "T04/T05/T09 + final transformed-arc numeric oracle",
+      "PASS"
+    ],
+    [
+      "Closed Cut / open-closed Engrave / assigned layers",
+      "T05/T06/T09 actual producers, final regression",
+      "PASS"
+    ],
+    [
+      "Absent Craft means raw without defaults",
+      "T05/T06/T07/T11 regressions",
+      "PASS"
+    ],
+    [
+      "Start Angle/Priority/avoidance",
+      "T06 numeric + T07 atomic Apply + final desktop Craft0->1",
+      "PASS"
+    ],
+    [
+      "Lead None/Straight/Arc/placement options",
+      "T06 actual source numeric/intersection tests + final regression",
+      "PASS"
+    ],
+    [
+      "Compensation Inward/Outward/Automatic/no-op",
+      "T06 analytic geometry + T07 no-op/revision",
+      "PASS"
+    ],
+    [
+      "Microjoint Count/Interval/range/moveStart",
+      "T06 tiny-span/partition/beam-off tests + final regression",
+      "PASS"
+    ],
+    [
+      "Unsupported recipes/degenerate/closed-only on open/invalid leads reject",
+      "T05/T06/T09/T11 typed rejection + final unsupported capture",
+      "PASS_REJECTION"
+    ]
+  ],
+  "fixturePins": [
+    {
+      "path": "debug_output/g3-r43-binary-a01/mixed.ltcp",
+      "sha256": "8db33706f4d01adbb39be8b2c3dc271f8f8c188f4aee079fa628ad2f56e6fe02",
+      "bytes": 137307
+    },
+    {
+      "path": "tests/fixtures/ltcp/g4-line-arc-circle.dxf",
+      "sha256": "183b16213ca27d9a7febbed074197796fb77963f082d09beb9b5e62b11b6835c",
+      "bytes": 202
+    },
+    {
+      "path": "tests/fixtures/ltcp/g4-open-engrave.dxf",
+      "sha256": "37173075b3a14bff7a97afd4b760a75f68ee4fcd5b3910b803f6ea80e7a1bd94",
+      "bytes": 131
+    },
+    {
+      "path": "debug_output/qt-workspace-r02/g4-r44-final-engine-d01/fixture.ltcp",
+      "sha256": "509a79b805bf4c553c5c36dd13106d91a949297aa5d6a0d981cb00650e8238ff",
+      "bytes": 142810
+    }
+  ],
+  "sourceDossier": "T03-T10 results/evidence retain their original dates and scopes; not rerun claims",
+  "finalProcesses": [
+    {
+      "ProcessId": 19852,
+      "Name": "TubeKit.exe",
+      "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+    }
+  ],
+  "processCheckAt": "2026-11-14T20:25:07.765825+07:00",
+  "agentQaProcessesRetained": [],
+  "userTubeKit": "PID19852 untouched",
+  "freeBytes": 5381947392,
+  "limits": [
+    "Full workspace CONTEXT_MISMATCH; native CUA UNVERIFIED os error3",
+    "No downstream Machine/EPF/EEDF/G-code/hardware acceptance",
+    "Physical Craft/layer viewport preview and picked point tools remain QT-G02 gaps",
+    "Advanced CAD/Nest/Sort/timing/Reports output remain separate; full R5/product acceptance OPEN"
+  ],
+  "operations": "No agents/worktree/commit/delete/install/security/provider/installed-skill or approved-byte mutation",
+  "implementationViewer": {
+    "status": "PASS",
+    "checks": 28,
+    "metrics": {
+      "innerWidth": 1366,
+      "innerHeight": 1000,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1366,
+      "scrollHeight": 1000,
+      "brokenImages": []
+    },
+    "image": {
+      "width": 1366,
+      "height": 1000
+    },
+    "imageOpened": true,
+    "note": "28 action/assertion checks across9states;19 assertions+9 selections, no product input",
+    "reviewArtifactPins": [
+      {
+        "path": "docs/reviews/qt-g4-job/REVIEW.html",
+        "sha256": "4535ce3e90e0ce1c90c847ddd76d16d8df3d2ff3b8f7d905d4e8065596c01c41"
+      },
+      {
+        "path": "docs/reviews/qt-g4-job/REVIEW.md",
+        "sha256": "484d474be9982148584b184069dbb223d29cc0b3ce1e615700f8c34bf5579112"
+      },
+      {
+        "path": "docs/reviews/qt-g4-job/DESKTOP.md",
+        "sha256": "f70900d1d6d56020dccb21aa7b033a56b8ced46b869e2d77b52a94356cc7a72d"
+      },
+      {
+        "path": "docs/reviews/qt-g4-job/VISUAL-QA.md",
+        "sha256": "f4d91c536577102fe1ecc41ec9c1a9350611ae05cdbcf3d87be266937ca7f295"
+      },
+      {
+        "path": "docs/reviews/qt-g4-job/CODE-REVIEW.md",
+        "sha256": "21c6f6baaa6ae5d7e93fe5f6e5a7b0820beff7202b7064a9d7626731d3a7416e"
+      },
+      {
+        "path": "docs/ui-inspire/CURRENT.md",
+        "sha256": "cd67874d1fa508cc8a149d655aad0669aa54eaa4f5e0649da6c5067084ff9cb2"
+      },
+      {
+        "path": "OPEN-QT-REVIEW.html",
+        "sha256": "baefdb5205f7b515acdc138517f2ad9b1534deea0485e7bda5862e582b9d2ebf"
+      }
+    ],
+    "sourceArtifactAudit": {
+      "checkedAt": "2026-11-14T20:27:57.197773+07:00",
+      "status": "PASS",
+      "sourceFiles": 346,
+      "modalStates": 9,
+      "desktopRuns": 3,
+      "reviewLocalLinks": 63,
+      "binarySha256": "6e1ed6d98838cb7290ac5fb34f19553bf8e3728ef3f4e667fc571cda0daf9869"
+    }
+  }
+}

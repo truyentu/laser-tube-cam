@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-SORT-005",
+  "title": "B05 Sort / Simulation · R02 actual-app study",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "TK-S01",
+      "title": "Sort along Y",
+      "trigger": "Sort → Sort along Y axis",
+      "input": "Current result and contour IDs",
+      "condition": "Nonempty, fresh current result; stopped",
+      "result": "Apply fixture natural ID order; no placement/demand change",
+      "cancel": "Unavailable context shows notice",
+      "data_effect": "Current result order only; no geometric sorting solver",
+      "evidence": "OBSERVED Y command/log on simple Circle; MANUAL Y/clockwise rule. Geometric result OPEN; natural-ID demo PROPOSED.",
+      "source": "03-strategies.png;04-sort-y-result.png;PDF71-72"
+    },
+    {
+      "id": "TK-S02",
+      "title": "Sort by face",
+      "trigger": "Sort → Sort by face → Confirm",
+      "input": "Positive finite segment length mm",
+      "condition": "Fresh nonempty current result; stopped",
+      "result": "Store face-sort intent/segment; fixture natural order",
+      "cancel": "Invalid stays open; Cancel/close/Escape preserves old order",
+      "data_effect": "Order metadata; no face grouping/S-path optimizer",
+      "evidence": "OBSERVED Fractional length100mm dialog and Confirm/log. Target Segment label/validation/natural fixture sequence PROPOSED; native face optimization OPEN.",
+      "source": "08-face-dialog.png;09-face-confirmed.png;PDF72"
+    },
+    {
+      "id": "TK-S03",
+      "title": "Manual sequence",
+      "trigger": "Manual sort; click contours; Finish order",
+      "input": "Unique contour IDs in desired order",
+      "condition": "Fresh current result; stopped",
+      "result": "Commit clicked order then append unclicked IDs in prior fixture ID order",
+      "cancel": "Cancel/Escape discards staged order. Target explicit Finish replaces right-click → End sort; native Back/cancel semantics OPEN.",
+      "data_effect": "Per-result order only, selection and placements distinct",
+      "evidence": "OBSERVED mode/color/number changes and right-click menu → End sort/log. Full custom order/cancel OPEN; target explicit controls/remaining-ID rule PROPOSED.",
+      "source": "13-manual-start.png;14-manual-picked.png;17-manual-right-finished.png;18-manual-end-sort.png;PDF72"
+    },
+    {
+      "id": "TK-S04",
+      "title": "Simulation selected/all and controls",
+      "trigger": "Simulate; Speed; seek; Stop",
+      "input": "Current order; selected contour IDs or all;1/2/4x;0..100%",
+      "condition": "Fresh nonempty result, no manual order in progress",
+      "result": "Animate schematic marker through current-order subset; disable editing while playing; Stop retains progress and document",
+      "cancel": "Stop ends timer; no Nest/order mutation; selection retained",
+      "data_effect": "Transient ordinal marker/timer only; static seek marks a contour ordinal, not a computed toolpath. Target retains stopped progress; native later slider was at left.",
+      "evidence": "OBSERVED all/current and selected4 starts, head/edit locks, speed-button input, seek response and Stop. Exact multipliers/timing and full paths OPEN; target timer/retained percentage PROPOSED.",
+      "source": "21-simulation-all.png;22-simulation-controls.png;23-speed-forward.png;24-seek-back.png;25-simulation-stopped.png;26-contour-selected.png;28-selected-simulation.png;29-selected-progress.png;PDF77"
+    },
+    {
+      "id": "TK-S05",
+      "title": "Keep Nest, Sort and playback separate",
+      "trigger": "Select result; edit demand; explicit next action",
+      "input": "Current result/stale/manual/playback flags",
+      "condition": "User starts each operation",
+      "result": "Stale results block Sort/Simulate/Export until explicit Nest; playback never regenerates Nest",
+      "cancel": "Canceled sorting preserves prior sequence",
+      "data_effect": "No automatic pipeline or machine commands",
+      "evidence": "ADR-003; OBSERVED demand/result metrics retained after Sort/Simulation/Stop. Stale and staged-manual safeguards PROPOSED.",
+      "source": "01-ready.png;18-manual-end-sort.png;25-simulation-stopped.png;ADR-003"
+    }
+  ],
+  "data": [
+    {
+      "key": "parts[].demand",
+      "origin": "Review fixture / explicit user edits",
+      "unit": "pieces",
+      "ownership": "Part library; distinct from placements and result repeats"
+    },
+    {
+      "key": "results[].placements / repeats",
+      "origin": "Explicit fixture Nest / manual place",
+      "unit": "part IDs / stock count",
+      "ownership": "Local result; no geometric nesting solver"
+    },
+    {
+      "key": "results[].tail / remnant",
+      "origin": "User reserved tail / length-only arithmetic",
+      "unit": "mm",
+      "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+    },
+    {
+      "key": "results[].order",
+      "origin": "Explicit Sort or fixed initial fixture order",
+      "unit": "contour IDs",
+      "ownership": "Current result; never inferred from geometry"
+    },
+    {
+      "key": "saved / dirty / stale",
+      "origin": "Explicit local actions",
+      "unit": "flags / tab-only snapshot",
+      "ownership": "No storage, serialization, file parser or machine I/O"
+    },
+    {
+      "key": "manual staged IDs / selected IDs / simulation scope",
+      "origin": "Explicit contour picks and Play",
+      "unit": "contour IDs / ordinal percent",
+      "ownership": "Separate staging/selection/playback; geometry positions stable while order numbers change"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Part library → explicit Nest",
+      "to": "B04 Auto/manual stock and result context",
+      "status": "B04 R02 approved separately, immutable baseline TK-NEST-004-B04-R02-P1"
+    },
+    {
+      "from": "Selected result → explicit Sort / Simulate",
+      "to": "B05 ordering/playback only",
+      "status": "B05 separate pending scope"
+    },
+    {
+      "from": "Files → explicit New/Open/Save/Export",
+      "to": "B06 tab-only fixtures / summary",
+      "status": "B06 separate pending scope; no file written"
+    }
+  ],
+  "open_items": [
+    "Manual edition/build match UNKNOWN. The retained source session was previously identified as 2.0.0.53437; About was not rechecked.",
+    "Y and Face100mm commands were observed in the log on a simple Circle result. Geometric Y/clockwise correctness, face grouping/S-shaped travel, multi-profile behavior and arbitrary contour optimization remain OPEN. Target auto sorting uses natural fixture IDs only.",
+    "Native Manual mode, contour color/number changes and right-click → End sort were observed. Full custom order, Back, Set starting point and native cancellation semantics remain OPEN. Explicit target Finish/Cancel, duplicate suppression and appending remaining natural IDs are PROPOSED.",
+    "All/current and selected-contour4 simulation, moving virtual head, disabled editing, speed-button input, seek-back response and Stop were observed. Exact speed multipliers/timing, slider drag, full selected path isolation and arbitrary CAD trajectories remain OPEN. Target1/2/4× and timer/marker are schematic proposals.",
+    "Native Stop restored editing and retained demand/result metrics. A later controls capture showed progress at the left. Target retains stopped percentage; this is a deliberate PROPOSED difference. Static target seek shows an ordinal marker only, not computed geometry.",
+    "Positive finite face-segment validation, stale blocking and manual/playback edit locks are target proposals. Native numeric editing/errors and broad input limits were not tested.",
+    "No Qt/CAM implementation, solver, path/time/collision/interference acceptance, disk persistence, machine connection or machine operation. B06 remains separate pending scope. B04 approved baseline remains immutable.",
+    "Native Computer Use coordinate/right-click failed with coordinate input geometry unavailable. Authorized TubeKit-only Win32/Pillow fallback supports guarded right-click;16 pure helper tests PASS. This does not repair native capture."
+  ],
+  "variants": [
+    {
+      "id": "sort-menu",
+      "page": "Sort",
+      "state": "sort-menu",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/03-strategies.png",
+        "page": "source/03-strategies.png",
+        "label": "OBSERVED · three strategies",
+        "note": "Target keeps a centered menu and explicit controls. Source compact ribbon popup differs."
+      },
+      "draft": {
+        "html": "prototype.html?state=sort-menu",
+        "image": "screens/sort-menu.png"
+      },
+      "function_ids": [
+        "TK-S01",
+        "TK-S02",
+        "TK-S03"
+      ],
+      "note": "Target keeps a centered menu and explicit controls. Source compact ribbon popup differs."
+    },
+    {
+      "id": "sort-face",
+      "page": "Sort",
+      "state": "sort-face",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/08-face-dialog.png",
+        "page": "source/08-face-dialog.png",
+        "label": "OBSERVED · Face100mm",
+        "note": "Fractional length becomes Segment length; target validator/fixture order is proposed."
+      },
+      "draft": {
+        "html": "prototype.html?state=sort-face",
+        "image": "screens/sort-face.png"
+      },
+      "function_ids": [
+        "TK-S02"
+      ],
+      "note": "Fractional length becomes Segment length; target validator/fixture order is proposed."
+    },
+    {
+      "id": "sort-manual",
+      "page": "Sort",
+      "state": "sort-manual",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/14-manual-picked.png",
+        "page": "source/14-manual-picked.png",
+        "label": "OBSERVED · staged manual mode",
+        "note": "Native colors/numbers change; target stable contour positions, picked green, explicit Finish/Cancel; full native custom order remains OPEN."
+      },
+      "draft": {
+        "html": "prototype.html?state=sort-manual",
+        "image": "screens/sort-manual.png"
+      },
+      "function_ids": [
+        "TK-S03"
+      ],
+      "note": "Native colors/numbers change; target stable contour positions, picked green, explicit Finish/Cancel; full native custom order remains OPEN."
+    },
+    {
+      "id": "sort-applied",
+      "page": "Sort",
+      "state": "sort-applied",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/18-manual-end-sort.png",
+        "page": "source/18-manual-end-sort.png",
+        "label": "OBSERVED CONTEXT · End manual sort",
+        "note": "Target custom4→1→2→3 is proposed, not the native result in this image."
+      },
+      "draft": {
+        "html": "prototype.html?state=sort-applied",
+        "image": "screens/sort-applied.png"
+      },
+      "function_ids": [
+        "TK-S01",
+        "TK-S03",
+        "TK-S05"
+      ],
+      "note": "Target custom4→1→2→3 is proposed, not the native result in this image."
+    },
+    {
+      "id": "simulation-playing",
+      "page": "Simulation",
+      "state": "simulation-playing",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/22-simulation-controls.png",
+        "page": "source/22-simulation-controls.png",
+        "label": "OBSERVED · current-result playback",
+        "note": "Native solid head versus schematic ordinal marker/timer; no trajectory/time validation."
+      },
+      "draft": {
+        "html": "prototype.html?state=simulation-playing",
+        "image": "screens/simulation-playing.png"
+      },
+      "function_ids": [
+        "TK-S04"
+      ],
+      "note": "Native solid head versus schematic ordinal marker/timer; no trajectory/time validation."
+    },
+    {
+      "id": "simulation-selected",
+      "page": "Simulation",
+      "state": "simulation-selected",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/28-selected-simulation.png",
+        "page": "source/28-selected-simulation.png",
+        "label": "OBSERVED · selected contour4 starts",
+        "note": "Source selected4 begins at far end; target explicit selected scope and schematic marker."
+      },
+      "draft": {
+        "html": "prototype.html?state=simulation-selected",
+        "image": "screens/simulation-selected.png"
+      },
+      "function_ids": [
+        "TK-S04"
+      ],
+      "note": "Source selected4 begins at far end; target explicit selected scope and schematic marker."
+    },
+    {
+      "id": "simulation-stopped",
+      "page": "Simulation",
+      "state": "simulation-stopped",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/25-simulation-stopped.png",
+        "page": "source/25-simulation-stopped.png",
+        "label": "OBSERVED · Stop returns editing",
+        "note": "Target retains35% for inspection; native later slider at left. Deliberate target difference."
+      },
+      "draft": {
+        "html": "prototype.html?state=simulation-stopped",
+        "image": "screens/simulation-stopped.png"
+      },
+      "function_ids": [
+        "TK-S04",
+        "TK-S05"
+      ],
+      "note": "Target retains35% for inspection; native later slider at left. Deliberate target difference."
+    },
+    {
+      "id": "sort-face-invalid",
+      "page": "Sort",
+      "state": "sort-face-invalid",
+      "language": "en-US",
+      "function_ids": [
+        "TK-S02"
+      ],
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/08-face-dialog.png",
+        "page": "source/08-face-dialog.png",
+        "label": "CONTEXT ONLY · normal Face form",
+        "note": "No native error captured. Positive finite validation is PROPOSED."
+      },
+      "note": "No native error captured. Positive finite validation is PROPOSED.",
+      "draft": {
+        "html": "prototype.html?state=sort-face-invalid",
+        "image": "screens/sort-face-invalid.png"
+      }
+    },
+    {
+      "id": "sort-stale",
+      "page": "Sort",
+      "state": "sort-stale",
+      "language": "en-US",
+      "function_ids": [
+        "TK-S05"
+      ],
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/01-ready.png",
+        "page": "source/01-ready.png",
+        "label": "CONTEXT ONLY · normal current result",
+        "note": "Native stale blocking not established. Target demand change blocks Sort/Simulate until Nest rebuild."
+      },
+      "note": "Native stale blocking not established. Target demand change blocks Sort/Simulate until Nest rebuild.",
+      "draft": {
+        "html": "prototype.html?state=sort-stale",
+        "image": "screens/sort-stale.png"
+      }
+    },
+    {
+      "id": "simulation-complete",
+      "page": "Simulation",
+      "state": "simulation-complete",
+      "language": "en-US",
+      "function_ids": [
+        "TK-S04"
+      ],
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/29-selected-progress.png",
+        "page": "source/29-selected-progress.png",
+        "label": "OBSERVED CONTEXT · editing restored later",
+        "note": "Target Complete100% label and static ordinal marker are proposals; native image has no target percentage label."
+      },
+      "note": "Target Complete100% label and static ordinal marker are proposals; native image has no target percentage label.",
+      "draft": {
+        "html": "prototype.html?state=simulation-complete",
+        "image": "screens/simulation-complete.png"
+      }
+    }
+  ]
+}

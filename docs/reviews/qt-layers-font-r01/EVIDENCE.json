@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-11T11:44:17.069878+00:00",
+  "baseline": {
+    "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+    "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010"
+  },
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+    "sha256": "37b6b86b3bb090de5b23cf72874dec9b1721b1b22bfa38f7603f3e149cedc9b5"
+  },
+  "source": [
+    {
+      "path": "src/ui/dialogs/LayerDialogs.cpp",
+      "sha256": "09ffecc212ba35cc82a41ee4a8d8d4ff683381d881d90a4053281be43cfad0b6"
+    },
+    {
+      "path": "src/ui/dialogs/LayerDialogs.h",
+      "sha256": "2fda55787a0f3f0d4aecd96a567b0ea843cd439f74384b4640003f42865b57c1"
+    },
+    {
+      "path": "src/ui/LayoutDiagnostics.cpp",
+      "sha256": "8b54d0ba26b9d8eb0972e1ec140b2c1df5424ac8697cfbaf09da7f7e6d1ed66b"
+    },
+    {
+      "path": "tests/test_layer_ui.cpp",
+      "sha256": "ded8ee4966503195c357ea337ef93961f372a1cd8c7c51bfff9388bebce38303"
+    },
+    {
+      "path": "src/ui/resources.qrc",
+      "sha256": "09cbf58c933ea0ab8d4785dd25b27c27c897e1b8934c7f4c829a9aa2b5b8bdd5"
+    },
+    {
+      "path": "tools/generate-layer-control-artwork.py",
+      "sha256": "e96fac9720d32f287e255b535bcb7b507c1c47517b4a6667e10a80b4a39e9b8a"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron-disabled.png",
+      "sha256": "f576fb0e96cd8b5d221aa3c7d9f78fff64857051a536c7d1744dbf6d3de6d779"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron-disabled@2x.png",
+      "sha256": "bcde911fa54e946d82ef298558171f547fdcfe68e7008f3bfc3d8203717553c5"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron.png",
+      "sha256": "bdce8eb9997db0bbb3a31be6445eec14228f1b2bed0a8d15aad8262185ac255a"
+    },
+    {
+      "path": "src/ui/resources/layer-chevron@2x.png",
+      "sha256": "1e351f52f45413259280bdf0533d29c0d7ba382cbbcf3ce4f9d44f36ebf5f29d"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-checked.png",
+      "sha256": "e09ee1439412aa51c65abac94f770e1d6ad9e89e4565738a700aabbbe980a823"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-checked@2x.png",
+      "sha256": "372db11459f2c3c4ef4064b041a37bc0ae46cadf89ab141a551702881c1228c6"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-unchecked.png",
+      "sha256": "a72949067ba9556959291241d6fd0bb8cff9fb339016385ccfb23d3e0b574833"
+    },
+    {
+      "path": "src/ui/resources/layer-radio-unchecked@2x.png",
+      "sha256": "d97684601feaf895831d7abc01bf57959f0d71e658e987852ef8e26ccc241cc8"
+    },
+    {
+      "path": "src/ui/MainWindow.cpp",
+      "sha256": "9d4318e978bf76f31d3636d1fc20a5b2826ba7e6e78b4f0ca5287ddef38cccf7"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "ce944bd892d6b10dafdb06a8430f06762b26d74472fb16f787fef766ce81ce46"
+    }
+  ],
+  "checks": [
+    {
+      "path": "debug_output/qt-layers-font-r01/BUILD-final.log",
+      "sha256": "6ec73f04430d8909d632b1bc67c38487335e463a260f0a23ce16547430b94aae"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/CTEST-final.log",
+      "sha256": "2d62d05fab080f019717b7f2de27e971fbf19c95807bc7b5e267ed2872ce7683"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/CAPTURES-final.log",
+      "sha256": "5775c8531e3a5dd5586428bbc604b446d8e317ef27f886f76e05252a963f6a4b"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/FONT-PROBE-RESULTS.json",
+      "sha256": "5b5421e930841bd51807c1a4212354748d9aadae66faff39a2b10334eaf637a4"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/CHEVRON-FIT.json",
+      "sha256": "afe154e5f0da6740eb524abf32e50b2089540aa5a3bfa1342104b28202bddca2"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/EXPERIMENT-MEASUREMENTS.json",
+      "sha256": "dbf0a6d5bf2865b4f1e66866b087626615f02041d9badb6db2b0d4a80b64d1c5"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/probe/probe.cpp",
+      "sha256": "36db74b8932fb819b995bf46fe81f5a94aec808b4a26c28db28bb1cb309d2ac2"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/probe/CMakeLists.txt",
+      "sha256": "971be246ce60ecb44c3c5a8ae046c5184a1b2b3de5f27ff9becb2bbc062d1705"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/analyze-font.py",
+      "sha256": "00a85f55f4bcbe41e1092f263a2c9c0929809953652098aeecc5b74b19de731a"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/probe-chevron-fit.py",
+      "sha256": "b3811d776dc76b548fff9508c0a4da7fa1c7739a637fb8004fac45d2d88fcc4b"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/assemble-final-review.py",
+      "sha256": "b499e59dbe1552766255f4df7a6078d627ceb3ff9eb4a5b223db11880acd78a7"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/finalize-review.py",
+      "sha256": "42d76c0b89ef91da5db272f8808c2938bde4ff94047e7a408b1dd49cd7fd3e8b"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/BROWSER-QA.json",
+      "sha256": "baf07722418cd3237ce7ed08ad97db403cc7c1f6f6af650109867fd72bd5f788"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/check-review.mjs",
+      "sha256": "5577462a526112ce0ce09681b059e4f0f8bd543cb061eceab79436732b65f395"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/APPROVAL-INTEGRITY.json",
+      "sha256": "2eeadd88fd7cc9733ff3e044909b26d1342ef718d594911ad29957eb7df48c46"
+    },
+    {
+      "path": "debug_output/inspire-browser/314a43c5-efa9-4f35-a16e-9d8109e45726/browser.log",
+      "sha256": "7d69d73deab46de82203e734e616666fc455569608aee0b8804b7afa165a9072"
+    }
+  ],
+  "previous_bytes": [
+    {
+      "path": "debug_output/qt-layers-font-r01/before-tested.exe",
+      "sha256": "18dc5f97c50dca2131766769e7b53b1af779c7aa3b5b1f12008e4cbb25582822"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/before-LayerDialogs.cpp",
+      "sha256": "e5e5e3abddac52076a5373cb82f70221b3cd40ff16e5408aad4770b82a6d051f"
+    }
+  ],
+  "diagnostics": {
+    "path": "docs/reviews/qt-layers-font-r01/DIAGNOSTICS.json",
+    "sha256": "2427b18e5bfd29165824ca92a6caff7645db8d45d10815575204863cffd9f3a9"
+  },
+  "detail_images": [
+    {
+      "path": "docs/reviews/qt-layers-font-r01/details/checkedRadio.png",
+      "sha256": "e15c711125cf028f2e4033447a724ea385638444a0fd91c2d1855f6804c7c8e3"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/details/countCaption.png",
+      "sha256": "a8c05b302a7399238a144cda601a4a8a1475ff2a693023384c3a101653806f3a"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/details/dialogTitle.png",
+      "sha256": "ad030ec71b21ae686ce0b3123d6cd4e792f06623de4b13c844fed3796ae801e8"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/details/targetChevron.png",
+      "sha256": "547dce148a03b1edd26f8a5c98be900306b3acecab0c743d85495d7a7476d2b5"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/details/uncheckedRadio.png",
+      "sha256": "d77fafa62ca66c174ea7d9791cb66f2ead4a5abf3c018d601ca6fc6dbd51a849"
+    }
+  ],
+  "shell_images": [
+    {
+      "path": "docs/reviews/qt-layers-font-r01/shell/workspace-bottom.png",
+      "sha256": "111ddfb4d4b4433aa6e54ef2d79d2f656643d9cdf6eb4cf8acc0f942ba89f846"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/shell/workspace-layers.png",
+      "sha256": "e33d1dc730fdfb1da90eba7e6676c356e91ed0c12676269e2738129e622cd76d"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/shell/workspace-result-bottom.png",
+      "sha256": "efa7257ac91e7651e71738fdf34dfe1441ea527671b43d43c4715858f1da3ad1"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/shell/workspace-result-layers.png",
+      "sha256": "e33d1dc730fdfb1da90eba7e6676c356e91ed0c12676269e2738129e622cd76d"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/shell/workspace-result-ribbon.png",
+      "sha256": "1980d37f5d90d419257610de3fd7cceefcbb74952c695b596e428238e40df467"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/shell/workspace-ribbon.png",
+      "sha256": "1980d37f5d90d419257610de3fd7cceefcbb74952c695b596e428238e40df467"
+    }
+  ],
+  "states": [
+    {
+      "state": "editor",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+        "sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-editor/client.png",
+        "sha256": "f325b1f3cb48fdc74a571d08ef54c655fdd7ee32a174c547ad57c530095de8bc"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-editor/projectLayersDialog.png",
+        "sha256": "a3f356972e3ca164ae4a47a70a87dd11f12cb399d13680f1603db808e0f705f4"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-editor/RUN.json",
+        "sha256": "ed3e7cf812b8b550fee10007eead5fd43977e290105c7f719f70d086bffdcc81"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-editor/layout.json",
+        "sha256": "eb6a2b0d813d994b8d20239a594e611c8a4c91fb325ca388804626bda209dd70"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-editor/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-font-r01/reference-crops/editor.png",
+        "sha256": "c5f4fbe166d4b977e6d632ca094ec4debb645d306c2c54be61cc6cab32ffaa43"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-font-r01/pairs/editor.png",
+        "sha256": "a26775eaf058394da16737c37543d3285fc99d0ee3ce9bcb4bce1ae65b9fed55"
+      },
+      "image_review": "Opened final exact-reference/native-size pair and actual full client; see per-region findings. No whole-dialog acceptance.",
+      "full_state": "CONTEXT_MISMATCH",
+      "scoped_layout": "Hierarchy/controls/geometry retained in five inspected dialogs; text/edge residual remains",
+      "strict_dialog_fidelity": "FAIL; residual native font/raster edge not waived"
+    },
+    {
+      "state": "engrave",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+        "sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-engrave/client.png",
+        "sha256": "4d64e03694c758a0027dba3c67a55be00cb33dd0ea8772a8d575233a99e6a28a"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-engrave/projectLayersDialog.png",
+        "sha256": "c346a598fea04dcb9795c44df25d26bee0bdebc0eac66ac43dbb551767c3d4d9"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-engrave/RUN.json",
+        "sha256": "671bdeb5f4fd42b78cac8abbef59d08c8f44a9167cf5ff7306df4ed4ef79aea5"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-engrave/layout.json",
+        "sha256": "54121b4dfa33c43425559caf97465caa3837b0de2c31e40fe424448c08a87da9"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-engrave/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-font-r01/reference-crops/engrave.png",
+        "sha256": "b623e339d180012e7c03dd25506eb98d934ceb41345b9169f0718cfafc32e27b"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-font-r01/pairs/engrave.png",
+        "sha256": "376acc6f82778d8e40695823535b4deb742fb795fb1de8f2bf9ccad0a40e668a"
+      },
+      "image_review": "Opened final exact-reference/native-size pair and actual full client; see per-region findings. No whole-dialog acceptance.",
+      "full_state": "CONTEXT_MISMATCH",
+      "scoped_layout": "Hierarchy/controls/geometry retained in five inspected dialogs; text/edge residual remains",
+      "strict_dialog_fidelity": "FAIL; residual native font/raster edge not waived"
+    },
+    {
+      "state": "invalid",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+        "sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3"
+      },
+      "crop_bounds": [
+        191,
+        54,
+        1175,
+        719
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-invalid/client.png",
+        "sha256": "94f01e10c7ede68c9f98d58f98db81958c3eccb1595c7d6f197fecfe1d84e3db"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-invalid/projectLayersDialog.png",
+        "sha256": "c0a13be01beb9cfc7f4f5c9c4c851173c9dd62c6be06d751673a3c9600abaf76"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-invalid/RUN.json",
+        "sha256": "f14ef9fd1dbdf139c58402e3736e6e394f77bb1c1db3554d117fc290280bd582"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-invalid/layout.json",
+        "sha256": "2bed84dfb43aa644ee3a56cc26463c9c7546725131f17f617ac3a968416688f6"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-invalid/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-font-r01/reference-crops/invalid.png",
+        "sha256": "802b0db1f4c143c852d926943362e40897ceb659993d3fe6b7b7e3f863109302"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-font-r01/pairs/invalid.png",
+        "sha256": "b4cbfa4c81ef53bf2b85603717385073ddcb69ddafb2855801ef76e81c1dc744"
+      },
+      "image_review": "Opened final exact-reference/native-size pair and actual full client; see per-region findings. No whole-dialog acceptance.",
+      "full_state": "CONTEXT_MISMATCH",
+      "scoped_layout": "Hierarchy/controls/geometry retained in five inspected dialogs; text/edge residual remains",
+      "strict_dialog_fidelity": "FAIL; residual native font/raster edge not waived"
+    },
+    {
+      "state": "assign",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+        "sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-assign/client.png",
+        "sha256": "5b62ab1d7aca5f26436bdec6e94840dc365602b96f844b3e8d04f98df24d0c44"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-assign/assignLayerDialog.png",
+        "sha256": "bc5bf1749a90c021d345bde923964f9576355a934b94632b38b7664810e329e9"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-assign/RUN.json",
+        "sha256": "8666d3ea4b81159b8022fdd6987caa8d493224b04480476beeb5bf2157bbe1d1"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-assign/layout.json",
+        "sha256": "560a442b2a7c4274158f2af469d849feba4524cf88d1666106c44436e95dd3f1"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-assign/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-font-r01/reference-crops/assign.png",
+        "sha256": "c1ea5a4e5df5f3c163b8e0a33c86202c4992b59e7fc4d6018af1e4c9a4a75750"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-font-r01/pairs/assign.png",
+        "sha256": "d06c28a6408852cc66237888c193337545fc16b765962a1df4bc90263734c6f7"
+      },
+      "image_review": "Opened final exact-reference/native-size pair and actual full client; see per-region findings. No whole-dialog acceptance.",
+      "full_state": "CONTEXT_MISMATCH",
+      "scoped_layout": "Hierarchy/controls/geometry retained in five inspected dialogs; text/edge residual remains",
+      "strict_dialog_fidelity": "FAIL; residual native font/raster edge not waived"
+    },
+    {
+      "state": "no-selection",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+        "sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6"
+      },
+      "crop_bounds": [
+        360,
+        135,
+        1006,
+        637
+      ],
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-no-selection/client.png",
+        "sha256": "5b80d17151415e43cdadfaad2d3485be401e04cf97d19af8c3f64b7aaaecd233"
+      },
+      "dialog": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-no-selection/assignLayerDialog.png",
+        "sha256": "1802e30c574cbf3ccb4714daa099fea0f6738ebae2a7c84e57afd48a7f440406"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-no-selection/RUN.json",
+        "sha256": "358cf6a41692e6318d7ffc940b0b682d2f90e0aab825bfae769fca83e0145bf9"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-no-selection/layout.json",
+        "sha256": "90d5d3132e0b4b7b7acaf19bc299d369bc7515fc1a8f7abf9b859e35273dd611"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-no-selection/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "comparison_crop": {
+        "path": "docs/reviews/qt-layers-font-r01/reference-crops/no-selection.png",
+        "sha256": "5ca92448589afcdd6c926340c3b2c70fea5935d1376e27ba796352c9f466468b"
+      },
+      "pair": {
+        "path": "docs/reviews/qt-layers-font-r01/pairs/no-selection.png",
+        "sha256": "ef732b7241342cd884473917dcdc0a8930d19ca72dcc6d307a380bcfc39ed5a3"
+      },
+      "image_review": "Opened final exact-reference/native-size pair and actual full client; see per-region findings. No whole-dialog acceptance.",
+      "full_state": "CONTEXT_MISMATCH",
+      "scoped_layout": "Hierarchy/controls/geometry retained in five inspected dialogs; text/edge residual remains",
+      "strict_dialog_fidelity": "FAIL; residual native font/raster edge not waived"
+    }
+  ],
+  "shell_context": [
+    {
+      "state": "workspace",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+      },
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace/client.png",
+        "sha256": "ccd72c83160f5e680b94b872597eeff1c79fff2b0f53ee945ad89e9eff6f83ac"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace/RUN.json",
+        "sha256": "c9d4401d40b7f1b4e6de82cdd00e0c6003b5a5873f0ab33769c245a562646f7c"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace/layout.json",
+        "sha256": "5beab01e3a453ff835640f7888d1e64a3112306f7585a12738117800f2f062df"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reference_scope": "Workspace chrome/context only; no exact approved closed-result state.",
+      "full_state": "CONTEXT_MISMATCH",
+      "image_review": "Actual full client and three regional context pairs opened; reference is not an exact production fixture"
+    },
+    {
+      "state": "workspace-result",
+      "reference": {
+        "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/workspace.png",
+        "sha256": "ce0a8195dff3a2119996700c76c065182963574f5ef486ef55745ecd98d54997"
+      },
+      "client": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace-result/client.png",
+        "sha256": "ddec84817ae537aa360533b3c2c44b2104462fd119e24fc1996390f80a33ad7b"
+      },
+      "run": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace-result/RUN.json",
+        "sha256": "dbfa62145d43ae4244dc3db043bb06864101c1e9cb6968162c348f8a4428bf2e"
+      },
+      "layout": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace-result/layout.json",
+        "sha256": "0d7fbde1c21d88e6c3d7154de0fcad2444f4a46a99c770514be120dce337ebf4"
+      },
+      "process_log": {
+        "path": "debug_output/qt-workspace-r02/font-final-r01-workspace-result/process.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reference_scope": "Workspace chrome/context only; no exact approved closed-result state.",
+      "full_state": "CONTEXT_MISMATCH",
+      "image_review": "Actual full client and three regional context pairs opened; reference is not an exact production fixture"
+    }
+  ],
+  "visual_assessment": "Heading and chevron improved; small captions/radio retained. Strict whole-dialog FAIL; full workspace CONTEXT_MISMATCH. No implementation acceptance.",
+  "build_result": "Final build exit0;57/57post-link relevant CTests PASS; no subsequent product source edits",
+  "runtime_scope": "1366x768client/DPR1; app-owned live QWidget and OCCT framebuffer; no native frame",
+  "inspected_at": "2026-11-11T11:57:23.647277+00:00",
+  "inspection_scope": {
+    "final_dialog_pairs": 5,
+    "final_full_clients": 7,
+    "detail_images": 5,
+    "shell_regional_pairs": 6,
+    "reviewer": "Codex image tool during this ongoing run",
+    "automatic_acceptance": false
+  },
+  "shell_geometry": {
+    "path": "docs/reviews/qt-layers-font-r01/SHELL-GEOMETRY.json",
+    "sha256": "8c3f6cd210ba76eb8f8240210bd6b9d759275bbadf0deac19848931fdebd6cb8"
+  },
+  "desktop_evidence": {
+    "path": "docs/reviews/qt-layers-desktop-r08/EVIDENCE.json",
+    "sha256": "bfbb9dbc96c9375df35e514c1651e82a4d0cbd559b4fe97a58a1ee931e3128c0"
+  },
+  "browser_screenshots": [
+    {
+      "path": "debug_output/qt-layers-font-r01/browser-entry.png",
+      "sha256": "4808d7f3e335f6ecaa80bdf2c5ee2a393072a9b2ae3d6fc82e17c0f1b9cd7d28"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/browser-pairs.png",
+      "sha256": "72b72f77cea293cd8a23e1d38c5606aa2f156bc7e7eca013c7166d98b745b9b2"
+    },
+    {
+      "path": "debug_output/qt-layers-font-r01/browser-desktop.png",
+      "sha256": "cdd7bc0b692a0af1edbcbf0539b5239a27b90228d8f7cc5041c811dcca153ab1"
+    }
+  ],
+  "review_documents": [
+    {
+      "path": "docs/reviews/qt-layers-font-r01/FINDINGS.md",
+      "sha256": "ff55bb291aad1b1cf0785d931b0218fbe955a40f319bc5d84b039b77f64de0c4"
+    },
+    {
+      "path": "docs/reviews/qt-layers-font-r01/REVIEW.html",
+      "sha256": "c5cc8c8485218c5e072eb66ff5eb62dc7ef33f9c2262970d608ae624c922c9b1"
+    },
+    {
+      "path": "docs/reviews/qt-layers-desktop-r08/FINDINGS.md",
+      "sha256": "191e85643c0db228033b64798a986f07e7687cca06839e5820a54f3d847fb0e9"
+    },
+    {
+      "path": "docs/reviews/qt-layers-desktop-r08/REVIEW.html",
+      "sha256": "60293bd9bd178ffe74ead1eae97483819e0e0d82efd2d0cce233cdc604596c2f"
+    },
+    {
+      "path": "OPEN-QT-REVIEW.html",
+      "sha256": "e4c3d41e8ee87d4bd1617909d6eee9af49aadd53865bef8dcd42f0a63714edd6"
+    }
+  ],
+  "browser_review": "3screenshots opened;3pages/51images loaded;no outer-page overflow orJSerror"
+}

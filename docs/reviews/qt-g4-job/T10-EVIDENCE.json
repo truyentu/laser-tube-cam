@@ -1,0 +1,635 @@
+{
+  "generatedAt": "2026-11-14T17:56:34.878224+07:00",
+  "status": "T10_GREEN_M4_GREEN_G4_OPEN",
+  "scope": "Plan27 T10 atomic detached cam-job export/read; no Qt capability release",
+  "observedExitCodes": {
+    "finalBuild": 0,
+    "coreDirect": 0,
+    "atomicDirect": 0,
+    "focusedCtest": 0
+  },
+  "tests": {
+    "core": {
+      "tests": 318,
+      "failures": 0,
+      "errors": 0,
+      "receipt": {
+        "path": "debug_output/g4-t10-final-core.json",
+        "sha256": "95706cfe1b6e06535d7e26533d2332cee8055ea2a2fd65210b9062fb3fef1fe9",
+        "bytes": 136350
+      }
+    },
+    "atomic": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "receipt": {
+        "path": "debug_output/g4-t10-final-atomic.json",
+        "sha256": "c87b467d8aa39f872a107f1c730ae4df3b75892edc2834792383246ea22d33c4",
+        "bytes": 4770
+      }
+    }
+  },
+  "redReceipts": [
+    {
+      "tests": 11,
+      "failures": 11,
+      "errors": 0,
+      "receipt": {
+        "path": "debug_output/g4-t10-stub-red-core.json",
+        "sha256": "60591f421abfa88eb70387bf53c0f94a6288439c8a29cc968130c53a4b4bd43d",
+        "bytes": 9508
+      }
+    },
+    {
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "receipt": {
+        "path": "debug_output/g4-t10-stub-red-disk.json",
+        "sha256": "2e6b84efee620118b501c6b887169c38906af19d92e1a99f6bcae8e6d6422979",
+        "bytes": 2302
+      }
+    }
+  ],
+  "ctest": {
+    "total": 21,
+    "overlapsDirectSuites": true
+  },
+  "code": [
+    {
+      "path": "src/io/JobFile.h",
+      "sha256": "fc6a4d420668ca4d5e0b06edd36ec4359076de698543d293501914b93f04411a",
+      "bytes": 684
+    },
+    {
+      "path": "src/io/JobFile.cpp",
+      "sha256": "d9bed1fb7106778e8991018f3cfd8302c30dce5ce57ed7c090c20118d1b6c19b",
+      "bytes": 608
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "sha256": "d7d10faf787a8e4036827bdf53bf32bc10945ba41e494232e98272d4575a747d",
+      "bytes": 9477
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "sha256": "68aaacd6cf7f2c788ea238f944923338d6872d137acc45be5f6f8fd2b565e1f1",
+      "bytes": 4710
+    },
+    {
+      "path": "src/io/CMakeLists.txt",
+      "sha256": "12d59635991212f64982cc307f3b901b72d7bf5eb9537782d7a304a2a96cc78f",
+      "bytes": 814
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "907fdef8150e689c8462c713bbfeeda41abd4204c403c45f5b63f3a19201be2a",
+      "bytes": 12753
+    }
+  ],
+  "preserved": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "bytes": 6262272,
+      "matchesInput": true
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "bytes": 6215168,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "bytes": 17274,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "bytes": 18768,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "bytes": 29507,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "bytes": 30414,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "bytes": 25665,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "bytes": 35927,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "bytes": 31723,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "bytes": 29372,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "bytes": 30752,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "bytes": 20415,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "bytes": 24054,
+      "matchesInput": true
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "bytes": 1432,
+      "matchesInput": true
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "bytes": 2507,
+      "matchesInput": true
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.cpp",
+      "sha256": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd",
+      "bytes": 7292,
+      "matchesInput": true
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "bytes": 16573,
+      "matchesInput": true
+    }
+  ],
+  "unchangedAdapterProjectAndCodec": [
+    {
+      "path": "src/io/IAtomicFileStore.h",
+      "sha256": "b3edbe29248b7607c0017377dd74b558ce4787fe56b3da873d78ddba6e7e0134",
+      "bytes": 1090,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/AtomicFileStore.cpp",
+      "sha256": "02ae4a0104e184a48cd053b4cd0a7321ae2db54a18b427f54a9f4cf580ed38ac",
+      "bytes": 614,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.h",
+      "sha256": "986ba90ab86c10666ccdd5abf53842fca374dcc6301f7ea090c044adf0087706",
+      "bytes": 294,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.cpp",
+      "sha256": "4feff62d490f398a3933d7634dbff72e272af8393acf7d3de343caae429bed67",
+      "bytes": 3030,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/ProjectFile.h",
+      "sha256": "e2f464074c334b392fdeba8f3419cc10bfbb56cbfdd11c92b4e50b1b8a2d9790",
+      "bytes": 839,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/ProjectFile.cpp",
+      "sha256": "1d17f0abcdb63c003aa59ce8ff33f5a8928cb26a05278bb258a688e1ffe00d6e",
+      "bytes": 767,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/CamJobCodec.h",
+      "sha256": "e244304ab4fb6424db257107204ddc1dfff06a5cbda2f3940b9fd0127e05f720",
+      "bytes": 482,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/CamJobCodec.cpp",
+      "sha256": "22fc342690c18099d53df9a1143f6a69495fce8cd496af37300c65400adfbafa",
+      "bytes": 6642,
+      "matchesInput": true
+    },
+    {
+      "path": "src/io/CamJobValidation.cpp",
+      "sha256": "516dd78d0917a64efe537c7fbb12fa4600fcd23ab508297cee7f71e9dd389186",
+      "bytes": 6898,
+      "matchesInput": true
+    }
+  ],
+  "executables": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/core_tests.exe",
+      "sha256": "1299fb4cb9dc20b8245eab0524dfd652efad3967c286cb61928ede3c049fa6cd",
+      "bytes": 7995392
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/atomic_store_tests.exe",
+      "sha256": "afdd1b426be6447b481ca4d6bf88380e87f6a4e89f7eb87c808a2c00d8d2c7b4",
+      "bytes": 4609536
+    }
+  ],
+  "logs": [
+    {
+      "path": "debug_output/g4-t10-api-red-build-a01.log",
+      "sha256": "88764fd69f7e7cfe28549c57a982300b37630ee4d9187a7033f9ca8e124f7975",
+      "bytes": 3600
+    },
+    {
+      "path": "debug_output/g4-t10-stub-red-build-a01.log",
+      "sha256": "2bda2374096ed8cb729670c3b80e1d1c29dd281614b935458b29ad5c3a96578c",
+      "bytes": 7942
+    },
+    {
+      "path": "debug_output/g4-t10-stub-red-build-a02.log",
+      "sha256": "9531078b0a2b43f8f216f7b4aa688ad9cd6d56c82ba0db53bef8bcfb8c5d679e",
+      "bytes": 1784
+    },
+    {
+      "path": "debug_output/g4-t10-stub-red-core.log",
+      "sha256": "6f14d5aecb6dcc7282ae61315f6d96f375c68beda978d4e1de66c1d6c8fdc34b",
+      "bytes": 10562
+    },
+    {
+      "path": "debug_output/g4-t10-stub-red-disk.log",
+      "sha256": "7065fee6f7fc01a80f3141e6bdd470b5e624b665ba24f8e8623881f5f634ac6d",
+      "bytes": 3020
+    },
+    {
+      "path": "debug_output/g4-t10-final-build-a01.log",
+      "sha256": "2b9e8bcaa7f7f407124594dfe87e5f841253ad36bc22f37d628fbd4f0cb08819",
+      "bytes": 3200
+    },
+    {
+      "path": "debug_output/g4-t10-final-core.log",
+      "sha256": "1fba1762c0295f507a9fbbadf49f1fec499cb4bf761659e8570c2af081f4484d",
+      "bytes": 87114
+    },
+    {
+      "path": "debug_output/g4-t10-final-atomic.log",
+      "sha256": "a2f50ba923cdc3d108413a3a6c91578d8bc38b6c2dbc298940ad8b8414d7393e",
+      "bytes": 4080
+    },
+    {
+      "path": "debug_output/g4-t10-final-ctest.log",
+      "sha256": "1504e1c0784434f95d5d7d1a34bc7e725ab61eca0dbe94c125e0e30ca06f04fa",
+      "bytes": 8424
+    }
+  ],
+  "fileCaps": [
+    {
+      "path": "src/io/JobFile.h",
+      "lines": 16,
+      "limit": 100,
+      "pass": true
+    },
+    {
+      "path": "src/io/JobFile.cpp",
+      "lines": 15,
+      "limit": 300,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "lines": 177,
+      "limit": 400,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "lines": 97,
+      "limit": 400,
+      "pass": true
+    }
+  ],
+  "functionCaps": [
+    {
+      "path": "src/io/JobFile.cpp",
+      "line": 4,
+      "lines": 6,
+      "pass": true
+    },
+    {
+      "path": "src/io/JobFile.cpp",
+      "line": 10,
+      "lines": 5,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 24,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 25,
+      "lines": 6,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 31,
+      "lines": 8,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 39,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 41,
+      "lines": 7,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 48,
+      "lines": 6,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 55,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 56,
+      "lines": 4,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 60,
+      "lines": 4,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 64,
+      "lines": 4,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 70,
+      "lines": 10,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 80,
+      "lines": 6,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 86,
+      "lines": 8,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 94,
+      "lines": 8,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 102,
+      "lines": 10,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 112,
+      "lines": 12,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 124,
+      "lines": 5,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 129,
+      "lines": 12,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 141,
+      "lines": 9,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 150,
+      "lines": 11,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file.cpp",
+      "line": 161,
+      "lines": 17,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 14,
+      "lines": 11,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 25,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 26,
+      "lines": 4,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 35,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 39,
+      "lines": 2,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 41,
+      "lines": 3,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 44,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 45,
+      "lines": 1,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 47,
+      "lines": 3,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 50,
+      "lines": 3,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 56,
+      "lines": 14,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 70,
+      "lines": 13,
+      "pass": true
+    },
+    {
+      "path": "tests/test_job_file_disk.cpp",
+      "line": 83,
+      "lines": 15,
+      "pass": true
+    }
+  ],
+  "trailingWhitespace": [],
+  "compilerFindings": [],
+  "diskEvidence": [
+    {
+      "path": "debug_output/g4-t10-job-file-11740-1794653639574/commit-failure.ltcp",
+      "sha256": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be",
+      "bytes": 15
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-11740-1794653639574/short-write.ltcp",
+      "sha256": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be",
+      "bytes": 15
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-15440-1794653639665/bounded.ltcp",
+      "sha256": "31c3cb9d2906c7f166fb879fb82d01b1fa9eeee0859441b6235dab6e51c00d44",
+      "bytes": 5758
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-15440-1794653639665/editable.ltcp",
+      "sha256": "2a80362e59adcd633bc2c3cf9c2ca9d4779d9289d1c15a39246ed08cef41b0ef",
+      "bytes": 2336
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-23560-1794653637270/bounded.ltcp",
+      "sha256": "31c3cb9d2906c7f166fb879fb82d01b1fa9eeee0859441b6235dab6e51c00d44",
+      "bytes": 5758
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-23560-1794653637270/commit-failure.ltcp",
+      "sha256": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be",
+      "bytes": 15
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-23560-1794653637270/editable.ltcp",
+      "sha256": "2a80362e59adcd633bc2c3cf9c2ca9d4779d9289d1c15a39246ed08cef41b0ef",
+      "bytes": 2336
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-23560-1794653637270/job-\u1ed1ng.ltcp",
+      "sha256": "31c3cb9d2906c7f166fb879fb82d01b1fa9eeee0859441b6235dab6e51c00d44",
+      "bytes": 5758
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-23560-1794653637270/short-write.ltcp",
+      "sha256": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be",
+      "bytes": 15
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-24500-1794653639453/job-\u1ed1ng.ltcp",
+      "sha256": "31c3cb9d2906c7f166fb879fb82d01b1fa9eeee0859441b6235dab6e51c00d44",
+      "bytes": 5758
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-4592-1794653592227/job-\u1ed1ng.ltcp",
+      "sha256": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be",
+      "bytes": 15
+    },
+    {
+      "path": "debug_output/g4-t10-job-file-4592-1794653592227/short-write.ltcp",
+      "sha256": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be",
+      "bytes": 15
+    }
+  ],
+  "processes": [
+    {
+      "ProcessId": 19852,
+      "Name": "TubeKit.exe",
+      "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+    }
+  ],
+  "freeBytes": 1704329216,
+  "boundaries": [
+    "Detached file API cannot commitSave or change editable project path",
+    "T11 owns current-project destination alias guard and UI token recheck before begin",
+    "Late receipt describes exact encoded bytes; no acknowledgment of newer document",
+    "Real QSaveFile short-write/commit-false tests inject faults at store seam, not OS/power-loss failures",
+    "No Qt product build/launch, TubeKit input, production Export or hardware acceptance",
+    "RequiredCapabilityMissing retained; T02 UI-DELTA, T11 and T12 remain",
+    "No agents/worktrees/commits/deletion/install/approved/security/config changes"
+  ]
+}

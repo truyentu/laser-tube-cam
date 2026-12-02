@@ -1,0 +1,750 @@
+{
+  "schema_version": 1,
+  "survey_id": "GP-13-G04-ARC-IN-20261120",
+  "date": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "status": "LINE_ARC_LEAD_IN_REPEAT_TOGGLE_TWO_UNDOS_RECORDED_BOUNDED / GP-13_PARTIAL",
+  "scope": "TubeKit reference behavior only; no LaserTubeCam implementation",
+  "app": {
+    "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "capture_size": [
+      1364,
+      726
+    ],
+    "client_size_dpi_monitor": "not separately measured"
+  },
+  "fixture": {
+    "path": "debug_output/tubekit-b02/fixtures/gp12-clear-square-r0-20261120.step",
+    "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3",
+    "context": "80x80/R0/t2/L200mm,8sharp12x20mm holes; explicitZ; actual log Bottom view; hole5 second row right",
+    "boundary": "09-top-baseline.png filename retained; actual native log says Bottom view. No physical frame mapping inferred."
+  },
+  "manual": {
+    "path": "docs/raytools/TubeKit.pdf",
+    "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+    "physical_pages": [
+      35,
+      36
+    ],
+    "printed_pages": [
+      35,
+      36
+    ],
+    "evidence_reused_from": "debug_output/gp13-lead-side-20261120/manual-035.png and manual-036.png",
+    "authority": "Line+arc type/Angle/Length/Arc radius; exact GP13 command description not located"
+  },
+  "parameters": {
+    "lead_in": "Line+arc",
+    "angle_degrees": 90,
+    "length_mm": 6,
+    "arc_r_mm": 3,
+    "lead_out": "N/A",
+    "scope": "Selected graphic",
+    "cutoff": false,
+    "hole": true,
+    "change_start_position": false
+  },
+  "app_images": [
+    {
+      "path": "debug_output/gp13-arc-in-20261120/01-entry.png",
+      "sha256": "6b25657008f9a73a6a37b5e627523f84cc7cea66eededf2812ecac6eff8b82a2",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/02-add-menu.png",
+      "sha256": "7c6de873a9d61e47127b755212e4677dbbf80a4cc7e2a74c9c1b09419bcbeb8d",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/03-open.png",
+      "sha256": "d413c6eebd95afd88124996a137603051de242e712cee29c857478697d2e4ce3",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/04-reobserve-open.png",
+      "sha256": "c4ede2bc13bc280ef17d5f73f04cdfeac625eb4b0532917f4b081642fd4e2314",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/05-fixture-selected.png",
+      "sha256": "2c11d73fc2e42956fad85873fa8e3f2d117ad91dc1382f3a39db0a13910b5b9c",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/06-explicit-z.png",
+      "sha256": "7fd115c75098ef844d9efb330160830a00b019a1194c7d11702c3caa2f0c30ee",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/07-imported.png",
+      "sha256": "8ac8ad518af8144f33af56c94dfd32dc77fd8ada2112c2d656691f90661ff45a",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/08-view-menu.png",
+      "sha256": "35b0cb3afdb3af302b6a6bd114dc37b90f38d708886ac00267c75a3f34d7488d",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/09-top-baseline.png",
+      "sha256": "597aa1c1c551a757c4c9e8f117a5b2401b90445d201cc9a3dea7d97e262a7a80",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/10-hole5-selected.png",
+      "sha256": "f874aa17c8a2e37b742baac9e9895d9d35e720c2e16e921d31a178dcadcf2c2b",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/11-lead-entry.png",
+      "sha256": "15e48af03448301e233f1ef9c7639fb8ec1bd1bb6a430f4ecc598b25da7f75a6",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/12-in-type-menu.png",
+      "sha256": "bad28aa510584b05f50333aa8675b738fc4f77cc2978b88fa9019667ee71bfb7",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/13-in-line-arc.png",
+      "sha256": "22eb015028dd6860c54e5461c2d596be1eb7291d831aa4dcb55b39c6a2070554",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/14-length6.png",
+      "sha256": "3d3e82565be533281c16ec909b0bc0e792238bfdb217e63d182507038deb0e6f",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/15-out-type-menu.png",
+      "sha256": "d8d1a9d764188ae2da1ea4cd7cc5a2a47a8f49e4bcacac22db5be66373da6e45",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/16-out-na.png",
+      "sha256": "d2a20e2c7ebface155e0cb26445139fd75700fe8394a058dff66c2464ccf9a35",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/17-scope-menu.png",
+      "sha256": "d7ab5ea619690ef6c3d2027d6e56d2a4a2c9056ba6c7b405a143ffecd391323c",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/18-qualified-form.png",
+      "sha256": "f1cdda01b4a48ee072b17f7854ab5ad00e93a139e5621169c29d2fa710e692c3",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/19-lead-arc-applied.png",
+      "sha256": "096b2544db1778ae17b334813490b6421447df1c8daffe76b5e23d9954268dd8",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/20-arc-inside-solid.png",
+      "sha256": "0f2ce5f493459727f8fb1a77604fd1bb0e40eb89772327242672540f0bf095c7",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/21-only-hole5-before-first.png",
+      "sha256": "27bbdab3b98c54a127d15ab39f3306aff5a39ed53384c67d16b496e59b5ac25e",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/22-first-command.png",
+      "sha256": "b6076a16e38f5f046e52f143b0e74f9be7a1d9f980d37f73462b16fdc68a2d41",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/23-arc-outside-solid.png",
+      "sha256": "79dd20a0e7df6a32cb87c1292229735c4946d6dfa36fe4efaaec42e732dcf53f",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/24-only-hole5-before-second.png",
+      "sha256": "37b37c2689cafd1d189cec0582f7b184b4760d062f31b3632bbca2f8e4f3f9b8",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/25-selection-cleared.png",
+      "sha256": "e8b4cf7e1851944b07ba1cbc89e012a4345e74897cfc48be2c9efded9edf93ef",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/26-only-hole5-before-second.png",
+      "sha256": "8ca0a6d8b24d65b0ce3cf20d7bee3f414a69300023b2efd858327b35a73c391d",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/27-second-command.png",
+      "sha256": "f481b63b85e288e2d3402f3c632b90dc7206958831c462a6abd317ca4c469b99",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/28-arc-inside-second-solid.png",
+      "sha256": "9017f17e400b91f53e51469be161642c745f6414bdce39c561ed45716811f81f",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/29-undo-second-outside.png",
+      "sha256": "f43824c22a751d9f5319ff5138e123f8c64e8b5af33b0b92b9bfdb4da4c47a3c",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/30-undo-first-inside.png",
+      "sha256": "4c34d3ccb9a8938009c69a9a1cc117a8b421f2c3075d272e5bd3b843cb5d301b",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/31-undo-set-lead.png",
+      "sha256": "2367ebfb790f2b880d0722b3c673e62bb3980ae36846744dd54b6320c7fdd3be",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/32-hole5-for-restore.png",
+      "sha256": "92c52ffe9c53174e77a5f624f3465fe7ef06f80f5f0d5a11acef938386b7195c",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/33-restore-form.png",
+      "sha256": "688069394a225160d0148099d99b363400df42b96aa5bdda51c1e54db9a062f4",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/34-restore-in-menu.png",
+      "sha256": "c41ea98b209a8d15f297515b55f737bd8a6077216ccfed99f751ee4dcc5244d4",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/35-restore-in-line.png",
+      "sha256": "4df6062fec581b57a6230edd9e8af834bb58a9759e23d63867e909675fddfb08",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/36-length3.png",
+      "sha256": "1cb84ff0ca3cf6f398c6e9f1c8ad2676cc25ab24fd4eb192d4c5702b61d7b5f1",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/37-restore-out-menu.png",
+      "sha256": "e860eb45ad503b86fc3697bd422488954a205327c8b37b724bb3961136a08833",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/38-out-line-restored.png",
+      "sha256": "064281c39075db541dff71c1ef03a80f126eff41e82eecb180a710ab568fd768",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/39-restore-scope-menu.png",
+      "sha256": "d851e4de0d144254225541e3d1e97c915fec0ef2d59105b40d756850a41507f6",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/40-entry-values-restored.png",
+      "sha256": "6f424c7ab005cd50bd9dac8068ce0b0ecf71c6ddfbb9e3a49d8167251520c185",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/41-restore-applied.png",
+      "sha256": "68842407d410dbdf20d37a28b45d2cd3ee20ad1bbc5836ac1995c318f02ced1c",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/42-undo-restore.png",
+      "sha256": "a1d379691129d22a028bff5dcf8b401f605aca8e49f0371c29c0e87d76bc9d66",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/43-restored-form-verified.png",
+      "sha256": "0ea5d1f965532fea7301f471bfcb968defa7e0efd6ddc6c3c072888dace71aaa",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/44-cancel-restored-form.png",
+      "sha256": "2776c4af72b05654f15ac9cdbf450cc38b59aa59ab2a2032f0454ebc6aa50a5a",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/45-undo-import.png",
+      "sha256": "38ce48d6a7311786ecac65238d2ead5a030ad20b0e10d79dbf12ee2526904c25",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "debug_output/gp13-arc-in-20261120/46-final.png",
+      "sha256": "e9389d3169fdb024ae34575964b3367853d47af9e69cc3b11929447d0da031cf",
+      "sidecar_hash_matches": true,
+      "viewed": true
+    }
+  ],
+  "qa": {
+    "scope": "Offline evidence checks; no production build/tests",
+    "app_pngs": 46,
+    "matching_app_png_sidecar_hashes": 46,
+    "visual_attestation": "All 46 app PNGs displayed through view_image during live survey; not established by this script",
+    "successful_fallback_receipts": 42,
+    "failed_fallback_receipts": [
+      {
+        "status": "REFUSED_OR_FAILED",
+        "action": "filename",
+        "source": "debug_output/gp13-arc-in-20261120/03-open.png.json",
+        "source_sha256": "d413c6eebd95afd88124996a137603051de242e712cee29c857478697d2e4ce3",
+        "caller_attests_image_viewed": true,
+        "error": "WM_SETTEXT failed/timed out; reobserve before retry"
+      }
+    ],
+    "receipt_actions": {
+      "click": 29,
+      "escape": 5,
+      "popup-click": 8
+    },
+    "native_set_value_count": 2,
+    "comparisons": [
+      {
+        "label": "First command viewport",
+        "before": 20,
+        "after": 23,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 469,
+        "image_bbox": [
+          854,
+          292,
+          910,
+          324
+        ]
+      },
+      {
+        "label": "Second command restores inside viewport",
+        "before": 20,
+        "after": 28,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo second restores outside viewport",
+        "before": 23,
+        "after": 29,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo first restores inside viewport",
+        "before": 20,
+        "after": 30,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "First command target",
+        "before": 20,
+        "after": 23,
+        "roi": [
+          837,
+          284,
+          916,
+          355
+        ],
+        "different_RGB_pixels": 469,
+        "image_bbox": [
+          854,
+          292,
+          910,
+          324
+        ]
+      },
+      {
+        "label": "Second command target",
+        "before": 20,
+        "after": 28,
+        "roi": [
+          837,
+          284,
+          916,
+          355
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo second target",
+        "before": 23,
+        "after": 29,
+        "roi": [
+          837,
+          284,
+          916,
+          355
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo first target",
+        "before": 20,
+        "after": 30,
+        "roi": [
+          837,
+          284,
+          916,
+          355
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Unselected left holes first command",
+        "before": 20,
+        "after": 23,
+        "roi": [
+          750,
+          210,
+          810,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Unselected left holes second command",
+        "before": 23,
+        "after": 28,
+        "roi": [
+          750,
+          210,
+          810,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Undo Set lead raw viewport",
+        "before": 9,
+        "after": 31,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 12817,
+        "image_bbox": [
+          600,
+          134,
+          726,
+          251
+        ]
+      },
+      {
+        "label": "Undo Set lead scratch array",
+        "before": 9,
+        "after": 31,
+        "roi": [
+          750,
+          210,
+          920,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Entry final raw viewport",
+        "before": 1,
+        "after": 46,
+        "roi": [
+          305,
+          134,
+          1338,
+          600
+        ],
+        "different_RGB_pixels": 13103,
+        "image_bbox": [
+          630,
+          320,
+          756,
+          443
+        ]
+      },
+      {
+        "label": "Entry final original array",
+        "before": 1,
+        "after": 46,
+        "roi": [
+          750,
+          210,
+          920,
+          520
+        ],
+        "different_RGB_pixels": 373,
+        "image_bbox": [
+          750,
+          347,
+          756,
+          416
+        ]
+      },
+      {
+        "label": "Entry final original array and ends",
+        "before": 1,
+        "after": 46,
+        "roi": [
+          730,
+          140,
+          920,
+          590
+        ],
+        "different_RGB_pixels": 2286,
+        "image_bbox": [
+          730,
+          327,
+          756,
+          437
+        ]
+      },
+      {
+        "label": "Entry final eight contour bounds",
+        "before": 1,
+        "after": 46,
+        "roi": [
+          764,
+          210,
+          920,
+          520
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Entry final upper end",
+        "before": 1,
+        "after": 46,
+        "roi": [
+          730,
+          140,
+          920,
+          210
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Entry final lower end",
+        "before": 1,
+        "after": 46,
+        "roi": [
+          730,
+          540,
+          920,
+          590
+        ],
+        "different_RGB_pixels": 0,
+        "image_bbox": null
+      },
+      {
+        "label": "Entry restored full form raw",
+        "before": 11,
+        "after": 43,
+        "roi": [
+          0,
+          0,
+          335,
+          621
+        ],
+        "different_RGB_pixels": 13100,
+        "image_bbox": [
+          135,
+          267,
+          261,
+          390
+        ]
+      },
+      {
+        "label": "Entry restored form body raw",
+        "before": 11,
+        "after": 43,
+        "roi": [
+          0,
+          62,
+          335,
+          621
+        ],
+        "different_RGB_pixels": 13100,
+        "image_bbox": [
+          135,
+          267,
+          261,
+          390
+        ]
+      },
+      {
+        "label": "Scratch array Undo restore raw selection",
+        "before": 9,
+        "after": 42,
+        "roi": [
+          750,
+          210,
+          920,
+          520
+        ],
+        "different_RGB_pixels": 602,
+        "image_bbox": [
+          750,
+          302,
+          878,
+          416
+        ]
+      }
+    ],
+    "zero_diff_comparisons": 12,
+    "entry_log_prefix_preserved": true,
+    "fresh_log_lines": 12,
+    "process_identity_entry_final_equal": true,
+    "final_png_sha256": "e9389d3169fdb024ae34575964b3367853d47af9e69cc3b11929447d0da031cf"
+  },
+  "observations": [
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        18,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28
+      ],
+      "result": "Line+arc Lead-in inside to outside to inside; apparent arc and straight segment change side, marker/label follow free endpoint; same apparent contour junction"
+    },
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        24,
+        25,
+        26
+      ],
+      "result": "Intermediate all-selected cleared then onlyhole5 selected before second command; no command on all-selection"
+    },
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        29,
+        30
+      ],
+      "result": "Two independent GP13 Undos restore outside then inside"
+    },
+    {
+      "kind": "OBSERVED",
+      "frames": [
+        31,
+        40,
+        42,
+        43,
+        45,
+        46
+      ],
+      "result": "All five own history edits undone; entry Lead controls restored; original part/gap4 retained"
+    }
+  ],
+  "recovery": {
+    "filename": "03 WM_SETTEXT failed/timed out; fresh04 empty filename, selected observed file row05 instead; no filename replay",
+    "accessibility": "Open absent from native list; two form states null; one kernel reset exposed actual Lead window and text recovered",
+    "native_capture": "prior UNVERIFIED, not retried; existing authorized fallback/helper/guards/security unchanged"
+  },
+  "limitations": [
+    "Screen pixels only; no native radius/length/3D/topology/flag measurement",
+    "Arc Lead-out, mixed in/out, other angles/radii/targets/scopes/Redo/Clear/cache/disk remain OPEN"
+  ],
+  "process": {
+    "entry": "debug_output/gp13-arc-in-20261120/process-entry.json",
+    "final": "debug_output/gp13-arc-in-20261120/process-final.json",
+    "retained": "User TubeKit23776 for next survey; preexisting R51PID22856 untouched",
+    "created_or_closed_gui_processes": 0
+  },
+  "final": {
+    "image": "debug_output/gp13-arc-in-20261120/46-final.png",
+    "sha256": "e9389d3169fdb024ae34575964b3367853d47af9e69cc3b11929447d0da031cf",
+    "no_input_after": true,
+    "own_edits_undone": 5,
+    "next_undo": "Preexisting Manual microjoint; DO NOT RUN"
+  },
+  "next_proposed": "GP-13-G05: Line+arc Lead-out only, inN/A/90deg/length6/r3/Selected, two commands/per-step Undo; NOT_RUN"
+}

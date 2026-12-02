@@ -4,10 +4,12 @@
 #include <geometry/api/ICurveOperations.h>
 #include <geometry/api/IStepReader.h>
 #include <geometry/api/IDxfReader.h>
+#include <geometry/api/IPartBuilder.h>
 #include "OcctTubeAnalyzer.h"
 #include "OcctSurfaceMapper.h"
 #include "OcctCurveOperations.h"
 #include "OcctStepReader.h"
+#include "OcctPartBuilder.h"
 #include "DxfReader.h"
 
 namespace ltc {
@@ -30,6 +32,10 @@ std::unique_ptr<IStepReader> GeometryFactory::createStepReader() {
 
 std::unique_ptr<IDxfReader> GeometryFactory::createDxfReader() {
     return std::make_unique<DxfReader>();
+}
+
+std::unique_ptr<IPartBuilder> GeometryFactory::createPartBuilder() {
+    return std::make_unique<OcctPartBuilder>();
 }
 
 } // namespace ltc

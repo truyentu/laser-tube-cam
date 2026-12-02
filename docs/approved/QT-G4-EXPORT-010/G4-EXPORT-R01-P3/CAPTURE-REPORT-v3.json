@@ -1,0 +1,86 @@
+{
+  "scope": "HTML fixture only; no Qt/actual file output",
+  "records": [
+    {
+      "name": "form",
+      "state": "form",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 1,
+      "image": "screens-v3/form.png",
+      "report": "screens-v3/form.png.json"
+    },
+    {
+      "name": "preview",
+      "state": "preview",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v3/preview.png",
+      "report": "screens-v3/preview.png.json"
+    },
+    {
+      "name": "all",
+      "state": "all",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 3,
+      "image": "screens-v3/all.png",
+      "report": "screens-v3/all.png.json"
+    },
+    {
+      "name": "write-error",
+      "state": "write-error",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 1,
+      "image": "screens-v3/write-error.png",
+      "report": "screens-v3/write-error.png.json"
+    },
+    {
+      "name": "success",
+      "state": "success",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v3/success.png",
+      "report": "screens-v3/success.png.json"
+    },
+    {
+      "name": "context-changed",
+      "state": "context-changed",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v3/context-changed.png",
+      "report": "screens-v3/context-changed.png.json"
+    },
+    {
+      "name": "unsupported",
+      "state": "unsupported",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v3/unsupported.png",
+      "report": "screens-v3/unsupported.png.json"
+    },
+    {
+      "name": "busy",
+      "state": "busy",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 2,
+      "image": "screens-v3/busy.png",
+      "report": "screens-v3/busy.png.json"
+    },
+    {
+      "name": "unchecked",
+      "state": "unchecked",
+      "group": "screens-v3",
+      "status": "PASS",
+      "checks": 1,
+      "image": "screens-v3/unchecked.png",
+      "report": "screens-v3/unchecked.png.json"
+    }
+  ]
+}

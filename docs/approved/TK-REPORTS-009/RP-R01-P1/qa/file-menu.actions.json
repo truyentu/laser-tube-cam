@@ -1,0 +1,12 @@
+[
+  {
+    "type": "assertText",
+    "selector": "#menu-content",
+    "text": "Nesting report"
+  },
+  {
+    "type": "assertText",
+    "selector": "#menu-content",
+    "text": "Quotation config para"
+  }
+]

@@ -1,0 +1,5316 @@
+{
+  "survey_id": "GP-04-EXTENDED-20261119",
+  "updated_at": "2026-11-19T07:09:31.253700+00:00",
+  "status": "MAX_MIN_ZERO_AND_HALF_CORE_RECORDED_BOUNDED",
+  "full_behavior": "GP-04 PARTIAL",
+  "images": [
+    {
+      "image": "debug_output/gp04-extended-20261119/01-empty.png",
+      "sidecar": "debug_output/gp04-extended-20261119/01-empty.png.json",
+      "sha256": "b6366451aae793867d168f70339743821d6c313a980373923a7a7b19c8548f50",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070858.9898307,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/03-open.png",
+      "sidecar": "debug_output/gp04-extended-20261119/03-open.png.json",
+      "sha256": "28703a1c2d72c0d2ba2f357fa1098fcb0c5ab8e129708db4805467f31640b967",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 49742602,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          0,
+          0,
+          1366,
+          728
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070892.985593,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/04-preview-auto.png",
+      "sidecar": "debug_output/gp04-extended-20261119/04-preview-auto.png.json",
+      "sha256": "adb1f1f7a7a43a7ee00ebed2b21e9f00b593b1a3026176abd28c80a49341842f",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 49742602,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          0,
+          0,
+          1366,
+          728
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070907.2036622,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/05-preview-z.png",
+      "sidecar": "debug_output/gp04-extended-20261119/05-preview-z.png.json",
+      "sha256": "863775fa0fa9a1b2b9ff85d4f6eb3f0ba8ff1cb7f1c79fa617c554fb8ea7ff74",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 49742602,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Open",
+        "rect": [
+          0,
+          0,
+          1366,
+          728
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070922.0806854,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/06-imported.png",
+      "sidecar": "debug_output/gp04-extended-20261119/06-imported.png.json",
+      "sha256": "28c57a217f8cc8c073266f0f37943cc14d15691553a9d3b92216962c389eb1fc",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070937.6765065,
+      "context": "TRANSITION_ONLY"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/07-import-settled.png",
+      "sidecar": "debug_output/gp04-extended-20261119/07-import-settled.png.json",
+      "sha256": "a5afca55a9f95d98f6b3737473f0a517c68d2dba2e6fa05e6c5e4bb8a2c5893e",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070951.0653114,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/08-view-menu.png",
+      "sidecar": "debug_output/gp04-extended-20261119/08-view-menu.png.json",
+      "sha256": "876d5e85b7fd0705283109ea757a23cfb058eea9b1e5f4297410ac4d05d009a8",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070971.746913,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/09-right-view.png",
+      "sidecar": "debug_output/gp04-extended-20261119/09-right-view.png.json",
+      "sha256": "00250fa9e0474c8b709e4106d026f8ef671fdb072ffac5a941026ae9a7b57edf",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795070986.03489,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/10-display-menu.png",
+      "sidecar": "debug_output/gp04-extended-20261119/10-display-menu.png.json",
+      "sha256": "b0711b3bb5888c4166102d92ca332245577209edaede6e34dbbf09bccd94713f",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071005.319525,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/11-render-off.png",
+      "sidecar": "debug_output/gp04-extended-20261119/11-render-off.png.json",
+      "sha256": "8ad61d2014e671dae4dcec812ab4d446511213288df21aa78c1b8640ef8e0dbb",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071021.203278,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/12-view-menu.png",
+      "sidecar": "debug_output/gp04-extended-20261119/12-view-menu.png.json",
+      "sha256": "75f7882f73ed2131a811f8a9297f41f3d566b2551c323026d85c1941c3c0a7dd",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071035.8780048,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/13-flat-face.png",
+      "sidecar": "debug_output/gp04-extended-20261119/13-flat-face.png.json",
+      "sha256": "93f28143bb7fd093506f7ecd8faa9ab0f751d232c99f0eb5752a9b11105a5a4d",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071049.1164198,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/14-hole-selected.png",
+      "sidecar": "debug_output/gp04-extended-20261119/14-hole-selected.png.json",
+      "sha256": "f5ef6b9f4fece651ac7434b278cf1df6258d6a55351919a6862c7441c307411d",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071065.044657,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/16-compensation-entry.png",
+      "sidecar": "debug_output/gp04-extended-20261119/16-compensation-entry.png.json",
+      "sha256": "a18e4eacd4a305c84f6e121d9c3da3de28c81f3bb24e3a54a95da271b0a70dc8",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24906366,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071095.6445827,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/17-selected-scope.png",
+      "sidecar": "debug_output/gp04-extended-20261119/17-selected-scope.png.json",
+      "sha256": "78f788e4fc18d85277fb5ca75e878fa13ee9aac0fe8b1ac62242f92848d58d37",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24906366,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071113.495477,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/18-max-zero.png",
+      "sidecar": "debug_output/gp04-extended-20261119/18-max-zero.png.json",
+      "sha256": "2ce1b88fb437daa033d588dae5427e041bdd40b94b31d171c28caa9916423de5",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071131.1863909,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/19-max-zero-solid.png",
+      "sidecar": "debug_output/gp04-extended-20261119/19-max-zero-solid.png.json",
+      "sha256": "8bf267fe6e27501c39371140455f459800aa9bff3ccd13bded00bc1efbfb0224",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071151.0078158,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/20-undo-max.png",
+      "sidecar": "debug_output/gp04-extended-20261119/20-undo-max.png.json",
+      "sha256": "27ad9363a4a49c7e4fcc061071dd1e6e2b9c463d98ef63f99b23920855e91ffe",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071165.5443945,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/21-hole-selected.png",
+      "sidecar": "debug_output/gp04-extended-20261119/21-hole-selected.png.json",
+      "sha256": "694f5c2634bada8a49c7a20991245d3b7c7d5689a075df98623c7b829ac7ac50",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071193.1179466,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/22-reopen-max.png",
+      "sidecar": "debug_output/gp04-extended-20261119/22-reopen-max.png.json",
+      "sha256": "e6c77d4b010b89a55b61bf2be0287819622ddb1bd3af00a0f24d3aa13c9cd6e7",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 91424208,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071206.2862027,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/23-min-zero-settings.png",
+      "sidecar": "debug_output/gp04-extended-20261119/23-min-zero-settings.png.json",
+      "sha256": "e1f2b68a743cad439073d2ab0951f1394318c269c15834d04b55735ec15d8249",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 91424208,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071220.7882288,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/24-min-zero.png",
+      "sidecar": "debug_output/gp04-extended-20261119/24-min-zero.png.json",
+      "sha256": "083df6afe6a41b273cad5f3975f20aa830bfe848d05ec62598464f82858bb44b",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071236.317796,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/25-min-zero-solid.png",
+      "sidecar": "debug_output/gp04-extended-20261119/25-min-zero-solid.png.json",
+      "sha256": "1f5d5cb1102c555eee2d4eeee50a046caa46ba1abfa062c69a4eec062b025196",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071252.968715,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/26-undo-min.png",
+      "sidecar": "debug_output/gp04-extended-20261119/26-undo-min.png.json",
+      "sha256": "28c7e06e72fb1e4de1006b0925d15b299619d00be049e304ed5a0ce5d27640b7",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071266.359709,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/27-redo-min.png",
+      "sidecar": "debug_output/gp04-extended-20261119/27-redo-min.png.json",
+      "sha256": "4e3e4c5eeefbd50d17129ae23d2b64046b53950578cfebe23a5853fbfe19b936",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071281.0942209,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/28-undo-min-again.png",
+      "sidecar": "debug_output/gp04-extended-20261119/28-undo-min-again.png.json",
+      "sha256": "ea5f2ef7839e31988fd2a82735a4c702d7c2e1b7c3d18e2ee24bc8c2a509b986",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071294.1710558,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/29-selected-control.png",
+      "sidecar": "debug_output/gp04-extended-20261119/29-selected-control.png.json",
+      "sha256": "0ce59c45d8a6e561b807ba7e7ed58bf006406f047d95cabb7b199f8725edfc55",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071314.0460458,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/30-reopen-min.png",
+      "sidecar": "debug_output/gp04-extended-20261119/30-reopen-min.png.json",
+      "sha256": "316673ff95aa97f8cd18502f2ec3e612497363b53e642bd2c0fd4ab836e7d063",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 16255238,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071330.50704,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/31-off-edit.png",
+      "sidecar": "debug_output/gp04-extended-20261119/31-off-edit.png.json",
+      "sha256": "8f770bae6a7f34b0668e7f44a3e3893104ca80c3b28e23659677f7aea066f44d",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 16255238,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071346.4851232,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/32-cancel-off.png",
+      "sidecar": "debug_output/gp04-extended-20261119/32-cancel-off.png.json",
+      "sha256": "0ce59c45d8a6e561b807ba7e7ed58bf006406f047d95cabb7b199f8725edfc55",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071360.4914808,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/33-cancel-reopen.png",
+      "sidecar": "debug_output/gp04-extended-20261119/33-cancel-reopen.png.json",
+      "sha256": "316673ff95aa97f8cd18502f2ec3e612497363b53e642bd2c0fd4ab836e7d063",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 4917648,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071376.4691827,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/34-off-zero-settings.png",
+      "sidecar": "debug_output/gp04-extended-20261119/34-off-zero-settings.png.json",
+      "sha256": "8f770bae6a7f34b0668e7f44a3e3893104ca80c3b28e23659677f7aea066f44d",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 4917648,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071391.5514648,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/35-off-zero-result.png",
+      "sidecar": "debug_output/gp04-extended-20261119/35-off-zero-result.png.json",
+      "sha256": "5948ee2e1aab3de441ef2dd9ccfcd5f9d72b7333c2c17e535521892ee8940737",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071407.0020902,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/36-undo-off-zero.png",
+      "sidecar": "debug_output/gp04-extended-20261119/36-undo-off-zero.png.json",
+      "sha256": "bc87a8d9fd7548c081f210f4b4647cb886b6e265749c4aee18da0efc17ace2fc",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071422.8719203,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/37-selected-kerf.png",
+      "sidecar": "debug_output/gp04-extended-20261119/37-selected-kerf.png.json",
+      "sha256": "5af575c0db4e6c8aa34540dde2bd8885de3b2146c69dec4d9fbb5e1cc8cf8b89",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071443.029574,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/38-reopen-off.png",
+      "sidecar": "debug_output/gp04-extended-20261119/38-reopen-off.png.json",
+      "sha256": "f2e31c4472ae24954d02805163b6fffdd8aa14a161aed983a6e6de367f16b10a",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 7408728,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071457.2629778,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/39-off-half-settings.png",
+      "sidecar": "debug_output/gp04-extended-20261119/39-off-half-settings.png.json",
+      "sha256": "441f343e9e0bafad66f3eb0b9d90a3cd1b99f21ae9a04c9cbc24faa01da863d2",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 7408728,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071490.7342758,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/40-off-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/40-off-half.png.json",
+      "sha256": "bb1fe55e0dd39184adac5f7a420a7a28a150f13b499e4ae769b7ade38291ba45",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071507.8973029,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/41-off-half-solid.png",
+      "sidecar": "debug_output/gp04-extended-20261119/41-off-half-solid.png.json",
+      "sha256": "2660b3ec19dad471a60a3eaf93806ab00359813d50639e9fd218fc1992061760",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071524.4789114,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/42-undo-off-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/42-undo-off-half.png.json",
+      "sha256": "b5df776b2c48f0cf686d6248e6b5933cbc3694c3c5850647fa280d38f69c9f97",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071541.8908443,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/43-selected-max-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/43-selected-max-half.png.json",
+      "sha256": "971afd141584c007c8c817716269d704cfad0aa120672be2ccdb2b035a186b4c",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071558.7816012,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/44-reopen-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/44-reopen-half.png.json",
+      "sha256": "aa091376a176b71c886343b9d9137f2e064bc5bfcbe97469f38f119cc203f6c0",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 8916328,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071578.2823472,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/45-extended-enabled.png",
+      "sidecar": "debug_output/gp04-extended-20261119/45-extended-enabled.png.json",
+      "sha256": "a9427d1dac71997fb39fa621d50d03e8cee9b0b2374bf553a032cdcdbfc5b233",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 8916328,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071594.7204244,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/46-max-half-settings.png",
+      "sidecar": "debug_output/gp04-extended-20261119/46-max-half-settings.png.json",
+      "sha256": "9cd7459787ab972f118de8a86ec5285b482821eea6bad23447017253f66ad50e",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 8916328,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071612.268944,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/47-max-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/47-max-half.png.json",
+      "sha256": "fc459877caf84e3c67b012fb9f8da441d808ad71f3669cdae2a7322985e666ff",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071631.0803437,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/48-max-half-solid.png",
+      "sidecar": "debug_output/gp04-extended-20261119/48-max-half-solid.png.json",
+      "sha256": "49d62569a8ed8160c8c4d71a72de7f5077b049ac0b596cefacc5d03b0483f1c7",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071646.6682415,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/49-undo-max-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/49-undo-max-half.png.json",
+      "sha256": "5d1896710b209c0449695ace1e443b53f6172218a7462bc0d01c6e2f3efdd634",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071665.8924193,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/50-selected-min-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/50-selected-min-half.png.json",
+      "sha256": "43a70fad2e1a69d7c625ad6396d9ac9c38df8ac883298640508624805847a8c2",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071683.4599156,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/51-reopen-max-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/51-reopen-max-half.png.json",
+      "sha256": "96997a606b156fdece6b2e35526563bb01b70e517b4b31905c716987d95f59a6",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 5376400,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071700.7987542,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/52-min-half-settings.png",
+      "sidecar": "debug_output/gp04-extended-20261119/52-min-half-settings.png.json",
+      "sha256": "18aeabf81f4608f6e9258e25828517f295209d15f76c006dbb050a4c536d73f9",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 5376400,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071721.22247,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/53-min-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/53-min-half.png.json",
+      "sha256": "b59dfd37bc6e944850d149eb7b66592fd1f02f9c7a4b4c701fe10824792a5430",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071739.1467166,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/54-min-half-solid.png",
+      "sidecar": "debug_output/gp04-extended-20261119/54-min-half-solid.png.json",
+      "sha256": "f4253f9001756add993fe8079962bef341a8e77c9b907c33543461942d24aa8a",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071758.1899583,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/55-undo-min-half.png",
+      "sidecar": "debug_output/gp04-extended-20261119/55-undo-min-half.png.json",
+      "sha256": "98368f859ad9b3d9350ea1807bf374438c463702e44539dc53e195d413f74b55",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071782.9231253,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/56-restore-entry.png",
+      "sidecar": "debug_output/gp04-extended-20261119/56-restore-entry.png.json",
+      "sha256": "b10a3a4c0fa1b9e205ff518b37dee05b38f5cfe733648cce5a8b823cda990f8b",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 18550514,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071804.8588145,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/57-restore-zero.png",
+      "sidecar": "debug_output/gp04-extended-20261119/57-restore-zero.png.json",
+      "sha256": "01d11003735a768f3118f138cd8db2bfe91e4bd86ccf8cb64d92c236c8f05c96",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 18550514,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071829.998634,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/58-restore-max.png",
+      "sidecar": "debug_output/gp04-extended-20261119/58-restore-max.png.json",
+      "sha256": "18ba3be0a49bdebd541e01e5859b2f23bfbd0ac49577aedce5611442f2543fe8",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 18550514,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071847.8022518,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/59-restored-settings.png",
+      "sidecar": "debug_output/gp04-extended-20261119/59-restored-settings.png.json",
+      "sha256": "d8d3d014428e52a28ba33d73dc763104dd71827ee89966a0a1e8813c48b65313",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 18550514,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071865.621076,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/60-restore-commit.png",
+      "sidecar": "debug_output/gp04-extended-20261119/60-restore-commit.png.json",
+      "sha256": "1ff69ed3708ad63a36775f9612625ff114d792ecb2adfa1661f8d5c410695829",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071883.7142909,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/61-undo-restoration.png",
+      "sidecar": "debug_output/gp04-extended-20261119/61-undo-restoration.png.json",
+      "sha256": "5293c45f5ecc2eed76d3b3d900680d5b1cfecd0e3e5595eec156ccf0834c4e9a",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071901.5080247,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/62-display-restore.png",
+      "sidecar": "debug_output/gp04-extended-20261119/62-display-restore.png.json",
+      "sha256": "76323455e28e0e31665c892c843418fdbb0c981a78a56e2ea8b176a3b1e1bf6a",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071922.5164855,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/63-render-restored.png",
+      "sidecar": "debug_output/gp04-extended-20261119/63-render-restored.png.json",
+      "sha256": "78ffd9d277739e8f55e704a615b6f6725b5e7ddbf7622214dd524d3611e92a25",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071941.200377,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/64-empty.png",
+      "sidecar": "debug_output/gp04-extended-20261119/64-empty.png.json",
+      "sha256": "f2c18b60d6b26385f9ed82f8a585ac1f39864191b62516181768e3f9d3c5bad5",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 24381236,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          -8,
+          -8,
+          1374,
+          736
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795071965.2372744,
+      "context": "OBSERVED"
+    },
+    {
+      "image": "debug_output/gp04-extended-20261119/65-close-modal.png",
+      "sidecar": "debug_output/gp04-extended-20261119/65-close-modal.png.json",
+      "sha256": "1d7289655f259c4a53573d5207946cefacb2ac8ba2fa9c2086981bec3555d53d",
+      "visually_opened": true,
+      "inspection_provenance": "Actual image returned by view_image during GP-04 survey",
+      "window": {
+        "hwnd": 26151550,
+        "pid": 13724,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "",
+        "rect": [
+          455,
+          266,
+          911,
+          461
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "captured_at": 1795072021.5907195,
+      "context": "OBSERVED"
+    }
+  ],
+  "derived_images": [
+    {
+      "image": "debug_output/gp04-extended-20261119/DERIVED-max-min-comparison.png",
+      "sha256": "6150b5c525a3ccb00ae47ea330c6fd3bfd870ad12d9868aa5caf2313b9e96918",
+      "visually_opened": true,
+      "sources": [
+        "debug_output/gp04-extended-20261119/13-flat-face.png",
+        "debug_output/gp04-extended-20261119/19-max-zero-solid.png",
+        "debug_output/gp04-extended-20261119/25-min-zero-solid.png",
+        "debug_output/gp04-extended-20261119/41-off-half-solid.png",
+        "debug_output/gp04-extended-20261119/48-max-half-solid.png",
+        "debug_output/gp04-extended-20261119/54-min-half-solid.png"
+      ],
+      "crop": [
+        790,
+        300,
+        875,
+        425
+      ],
+      "scale": 3,
+      "resampling": "nearest",
+      "scope": "Raster comparison, not native metrology"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-038.png",
+      "sha256": "83e538afe8b6264f2b895609c48fde2ed8ff597d64af7a346cfd97d830411202"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-038.txt",
+      "sha256": "ca0d482bb8c5de5c6ad8f593051b9abc7176e867944078da82ee566b2dbdab91"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-039.png",
+      "sha256": "53b006c4512b3e57fef65f6badbe9da14785a1079fee6c12404275fefd89ea21"
+    },
+    {
+      "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-039.txt",
+      "sha256": "d192b28219a60754598d6695c69535548b36a775a459caff1fb7c3d4522b8400"
+    },
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp04-oblique45-r0-t6-20261119.step",
+      "sha256": "de43523a8da042cb66c18d2eb536e6bb8a14ca8190a4d389dfd48636ca8df65d"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/create-fixture.tcl",
+      "sha256": "bf924148a872aed4cd8baf190faefbff8bb93a74df481dbd34eec999ff1260a4"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/run-fixture.cmd",
+      "sha256": "c52d5fd5925769286c8970920abbd190054eaa67f2c68b0fee18abb2e2dd5a9c"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/fixture-log.txt",
+      "sha256": "b0eae04c583345c072b99791c832f42f34c98b6ec9a3a2796e88189540c64d45"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/FINAL-EMPTY-AX.json",
+      "sha256": "1efe1798031a19a8bf2d40e8e351992aef6660c8544117490523c1d5c30fb9f7"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/PROCESSES-BEFORE.json",
+      "sha256": "632c3d7f573f239906c5e51ab0482f705363cdb33698171d56cec5dcf125e135"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/PROCESSES-AFTER.json",
+      "sha256": "632c3d7f573f239906c5e51ab0482f705363cdb33698171d56cec5dcf125e135"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/WINDOWS-AFTER.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/AX-before-offset.json",
+      "sha256": "7412c46011893f954d665e0409ef468c2494588d94cdbef3343c8941bb18fbaf"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/AX-offset05.json",
+      "sha256": "cfbef9486a638ed1e8e7680f4cf5cc4334e269b3dfb68d2e531bb95b2f1f3dae"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/AX-before-restore.json",
+      "sha256": "2f142f51795f298fb2af5caae5d325f136e54a6e15705a21e95adf138e3ae93b"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/AX-restore-zero.json",
+      "sha256": "fc31f0bc1663bb1f288a47a9ad9c7417840000346d787b5490eea15b3c353b8b"
+    },
+    {
+      "path": "debug_output/gp04-extended-20261119/RASTER-COMPARISON.json",
+      "sha256": "398857afd1cf94a4f6f32ec4f04de6c6652dc62f8a8332a19f674ebe11b6c16d"
+    },
+    {
+      "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    }
+  ],
+  "fallback_actions": [
+    {
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/01-empty.png.json",
+      "source_sha256": "b6366451aae793867d168f70339743821d6c313a980373923a7a7b19c8548f50",
+      "caller_attests_image_viewed": true,
+      "point": [
+        150,
+        240
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one visible TubeKit window named 'Import parts'; found 0",
+      "receipt": "debug_output/gp04-extended-20261119/01-empty.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/03-open.png.json",
+      "source_sha256": "28703a1c2d72c0d2ba2f357fa1098fcb0c5ab8e129708db4805467f31640b967",
+      "caller_attests_image_viewed": true,
+      "point": [
+        273,
+        613
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795070907.2036622,
+        "window": {
+          "hwnd": 49742602,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            0,
+            0,
+            1366,
+            728
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/04-preview-auto.png",
+        "image_size": [
+          1366,
+          728
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "adb1f1f7a7a43a7ee00ebed2b21e9f00b593b1a3026176abd28c80a49341842f",
+        "variance": [
+          1743.410532436787,
+          1849.2225573731241,
+          1633.9524367305853
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 4328714,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              273,
+              614,
+              470,
+              664
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 3803462,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              273,
+              614,
+              475,
+              669
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": {
+          "hwnd": 5374702,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            207,
+            668,
+            763,
+            681
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 49742602,
+          "enabled": true,
+          "parent": {
+            "hwnd": 12452804,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              203,
+              663,
+              783,
+              685
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 49742602,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/03-open.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/04-preview-auto.png.json",
+      "source_sha256": "adb1f1f7a7a43a7ee00ebed2b21e9f00b593b1a3026176abd28c80a49341842f",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1149,
+        638
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795070922.0806854,
+        "window": {
+          "hwnd": 49742602,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Open",
+          "rect": [
+            0,
+            0,
+            1366,
+            728
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/05-preview-z.png",
+        "image_size": [
+          1366,
+          728
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "863775fa0fa9a1b2b9ff85d4f6eb3f0ba8ff1cb7f1c79fa617c554fb8ea7ff74",
+        "variance": [
+          1727.438600116184,
+          1858.4689170532272,
+          1635.4326478028347
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": {
+          "hwnd": 5374702,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "",
+          "rect": [
+            207,
+            668,
+            763,
+            681
+          ],
+          "visible": true,
+          "iconic": false,
+          "class_name": "Edit",
+          "control_id": 1148,
+          "root": 49742602,
+          "enabled": true,
+          "parent": {
+            "hwnd": 12452804,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              203,
+              663,
+              783,
+              685
+            ],
+            "visible": true,
+            "iconic": false,
+            "class_name": "ComboBox",
+            "control_id": 1148,
+            "root": 49742602,
+            "enabled": true
+          }
+        },
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/04-preview-auto.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/05-preview-z.png.json",
+      "source_sha256": "863775fa0fa9a1b2b9ff85d4f6eb3f0ba8ff1cb7f1c79fa617c554fb8ea7ff74",
+      "caller_attests_image_viewed": true,
+      "point": [
+        850,
+        673
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795070937.6765065,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/06-imported.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "28c57a217f8cc8c073266f0f37943cc14d15691553a9d3b92216962c389eb1fc",
+        "variance": [
+          13350.578241576542,
+          13281.016814757328,
+          13348.446867733783
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/05-preview-z.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/07-import-settled.png.json",
+      "source_sha256": "a5afca55a9f95d98f6b3737473f0a517c68d2dba2e6fa05e6c5e4bb8a2c5893e",
+      "caller_attests_image_viewed": true,
+      "point": [
+        116,
+        103
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795070971.746913,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/08-view-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "876d5e85b7fd0705283109ea757a23cfb058eea9b1e5f4297410ac4d05d009a8",
+        "variance": [
+          12045.156594290302,
+          12046.738762223116,
+          12169.689577909945
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 8326504,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              109,
+              218,
+              281
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 8392576,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              109,
+              223,
+              286
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/07-import-settled.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp04-extended-20261119/08-view-menu.png.json",
+      "source_sha256": "876d5e85b7fd0705283109ea757a23cfb058eea9b1e5f4297410ac4d05d009a8",
+      "caller_attests_image_viewed": true,
+      "point": [
+        155,
+        203
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795070986.03489,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/09-right-view.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "00250fa9e0474c8b709e4106d026f8ef671fdb072ffac5a941026ae9a7b57edf",
+        "variance": [
+          8492.288376418648,
+          7050.183537744158,
+          7984.072222634661
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/08-view-menu.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/09-right-view.png.json",
+      "source_sha256": "00250fa9e0474c8b709e4106d026f8ef671fdb072ffac5a941026ae9a7b57edf",
+      "caller_attests_image_viewed": true,
+      "point": [
+        75,
+        104
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071005.319525,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/10-display-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b0711b3bb5888c4166102d92ca332245577209edaede6e34dbbf09bccd94713f",
+        "variance": [
+          8520.467107335064,
+          7088.963342482749,
+          8005.093827083524
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 24644222,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              282,
+              449
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 105582704,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              287,
+              454
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/09-right-view.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp04-extended-20261119/10-display-menu.png.json",
+      "source_sha256": "b0711b3bb5888c4166102d92ca332245577209edaede6e34dbbf09bccd94713f",
+      "caller_attests_image_viewed": true,
+      "point": [
+        139,
+        132
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071021.203278,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/11-render-off.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "8ad61d2014e671dae4dcec812ab4d446511213288df21aa78c1b8640ef8e0dbb",
+        "variance": [
+          13685.265590551084,
+          13591.633353769286,
+          13648.965548626195
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/10-display-menu.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/11-render-off.png.json",
+      "source_sha256": "8ad61d2014e671dae4dcec812ab4d446511213288df21aa78c1b8640ef8e0dbb",
+      "caller_attests_image_viewed": true,
+      "point": [
+        117,
+        104
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071035.8780048,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/12-view-menu.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "75f7882f73ed2131a811f8a9297f41f3d566b2551c323026d85c1941c3c0a7dd",
+        "variance": [
+          13728.058769884376,
+          13661.70578499894,
+          13727.06104544078
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 24775294,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              109,
+              218,
+              281
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 105648240,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              88,
+              109,
+              223,
+              286
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/11-render-off.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp04-extended-20261119/12-view-menu.png.json",
+      "source_sha256": "75f7882f73ed2131a811f8a9297f41f3d566b2551c323026d85c1941c3c0a7dd",
+      "caller_attests_image_viewed": true,
+      "point": [
+        155,
+        227
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071049.1164198,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/13-flat-face.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "93f28143bb7fd093506f7ecd8faa9ab0f751d232c99f0eb5752a9b11105a5a4d",
+        "variance": [
+          13676.583904256613,
+          13581.821061134322,
+          13640.586967309619
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/12-view-menu.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/13-flat-face.png.json",
+      "source_sha256": "93f28143bb7fd093506f7ecd8faa9ab0f751d232c99f0eb5752a9b11105a5a4d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        830,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071065.044657,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/14-hole-selected.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f5ef6b9f4fece651ac7434b278cf1df6258d6a55351919a6862c7441c307411d",
+        "variance": [
+          13675.463937332031,
+          13582.719890914963,
+          13639.55616843437
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/13-flat-face.png.json.action.json"
+    },
+    {
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/14-hole-selected.png.json",
+      "source_sha256": "f5ef6b9f4fece651ac7434b278cf1df6258d6a55351919a6862c7441c307411d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        666,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one visible TubeKit window named 'Cutting compensation'; found 0",
+      "receipt": "debug_output/gp04-extended-20261119/14-hole-selected.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/16-compensation-entry.png.json",
+      "source_sha256": "a18e4eacd4a305c84f6e121d9c3da3de28c81f3bb24e3a54a95da271b0a70dc8",
+      "caller_attests_image_viewed": true,
+      "point": [
+        19,
+        173
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071113.495477,
+        "window": {
+          "hwnd": 24906366,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/17-selected-scope.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "78f788e4fc18d85277fb5ca75e878fa13ee9aac0fe8b1ac62242f92848d58d37",
+        "variance": [
+          1248.6220256072186,
+          1200.5088021277356,
+          1013.133532594999
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/16-compensation-entry.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/17-selected-scope.png.json",
+      "source_sha256": "78f788e4fc18d85277fb5ca75e878fa13ee9aac0fe8b1ac62242f92848d58d37",
+      "caller_attests_image_viewed": true,
+      "point": [
+        271,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071131.1863909,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/18-max-zero.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "2ce1b88fb437daa033d588dae5427e041bdd40b94b31d171c28caa9916423de5",
+        "variance": [
+          13658.866214014162,
+          13564.376916731584,
+          13622.263091136452
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/17-selected-scope.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/18-max-zero.png.json",
+      "source_sha256": "2ce1b88fb437daa033d588dae5427e041bdd40b94b31d171c28caa9916423de5",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1010,
+        452
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071151.0078158,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/19-max-zero-solid.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "8bf267fe6e27501c39371140455f459800aa9bff3ccd13bded00bc1efbfb0224",
+        "variance": [
+          13658.866214014162,
+          13563.54334936657,
+          13622.263091136452
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/18-max-zero.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/19-max-zero-solid.png.json",
+      "source_sha256": "8bf267fe6e27501c39371140455f459800aa9bff3ccd13bded00bc1efbfb0224",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071165.5443945,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/20-undo-max.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "27ad9363a4a49c7e4fcc061071dd1e6e2b9c463d98ef63f99b23920855e91ffe",
+        "variance": [
+          13680.38618861361,
+          13583.689171507342,
+          13642.388487774051
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 4458822,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 8654720,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/19-max-zero-solid.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/20-undo-max.png.json",
+      "source_sha256": "27ad9363a4a49c7e4fcc061071dd1e6e2b9c463d98ef63f99b23920855e91ffe",
+      "caller_attests_image_viewed": true,
+      "point": [
+        830,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071193.1179466,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/21-hole-selected.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "694f5c2634bada8a49c7a20991245d3b7c7d5689a075df98623c7b829ac7ac50",
+        "variance": [
+          13648.147066211808,
+          13555.143784091273,
+          13611.700538376354
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/20-undo-max.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/21-hole-selected.png.json",
+      "source_sha256": "694f5c2634bada8a49c7a20991245d3b7c7d5689a075df98623c7b829ac7ac50",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071206.2862027,
+        "window": {
+          "hwnd": 91424208,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/22-reopen-max.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e6c77d4b010b89a55b61bf2be0287819622ddb1bd3af00a0f24d3aa13c9cd6e7",
+        "variance": [
+          1299.9570868759365,
+          1224.956421150468,
+          1010.4170552405201
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/21-hole-selected.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/22-reopen-max.png.json",
+      "source_sha256": "e6c77d4b010b89a55b61bf2be0287819622ddb1bd3af00a0f24d3aa13c9cd6e7",
+      "caller_attests_image_viewed": true,
+      "point": [
+        226,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071220.7882288,
+        "window": {
+          "hwnd": 91424208,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/23-min-zero-settings.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "e1f2b68a743cad439073d2ab0951f1394318c269c15834d04b55735ec15d8249",
+        "variance": [
+          1232.733670566334,
+          1184.5668720625772,
+          997.0822496821878
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/22-reopen-max.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/23-min-zero-settings.png.json",
+      "source_sha256": "e1f2b68a743cad439073d2ab0951f1394318c269c15834d04b55735ec15d8249",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071236.317796,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/24-min-zero.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "083df6afe6a41b273cad5f3975f20aa830bfe848d05ec62598464f82858bb44b",
+        "variance": [
+          13633.15169484758,
+          13538.837795696289,
+          13597.129585276209
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/23-min-zero-settings.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/24-min-zero.png.json",
+      "source_sha256": "083df6afe6a41b273cad5f3975f20aa830bfe848d05ec62598464f82858bb44b",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1010,
+        452
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071252.968715,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/25-min-zero-solid.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "1f5d5cb1102c555eee2d4eeee50a046caa46ba1abfa062c69a4eec062b025196",
+        "variance": [
+          13633.15169484758,
+          13538.456612433647,
+          13597.129585276209
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/24-min-zero.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/25-min-zero-solid.png.json",
+      "source_sha256": "1f5d5cb1102c555eee2d4eeee50a046caa46ba1abfa062c69a4eec062b025196",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071266.359709,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/26-undo-min.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "28c7e06e72fb1e4de1006b0925d15b299619d00be049e304ed5a0ce5d27640b7",
+        "variance": [
+          13662.847009154022,
+          13566.137717152189,
+          13625.872732628517
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 106106992,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 9111886,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/25-min-zero-solid.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/26-undo-min.png.json",
+      "source_sha256": "28c7e06e72fb1e4de1006b0925d15b299619d00be049e304ed5a0ce5d27640b7",
+      "caller_attests_image_viewed": true,
+      "point": [
+        75,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071281.0942209,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/27-redo-min.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "4e3e4c5eeefbd50d17129ae23d2b64046b53950578cfebe23a5853fbfe19b936",
+        "variance": [
+          13660.667436475358,
+          13563.848423970097,
+          13622.048157633599
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 106106992,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              55,
+              44,
+              187,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 9179008,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              55,
+              44,
+              192,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/26-undo-min.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/27-redo-min.png.json",
+      "source_sha256": "4e3e4c5eeefbd50d17129ae23d2b64046b53950578cfebe23a5853fbfe19b936",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071294.1710558,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/28-undo-min-again.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "ea5f2ef7839e31988fd2a82735a4c702d7c2e1b7c3d18e2ee24bc8c2a509b986",
+        "variance": [
+          13663.712312240159,
+          13566.730812872274,
+          13626.922645419887
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 106106992,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 9374030,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/27-redo-min.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/28-undo-min-again.png.json",
+      "source_sha256": "ea5f2ef7839e31988fd2a82735a4c702d7c2e1b7c3d18e2ee24bc8c2a509b986",
+      "caller_attests_image_viewed": true,
+      "point": [
+        830,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071314.0460458,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/29-selected-control.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "0ce59c45d8a6e561b807ba7e7ed58bf006406f047d95cabb7b199f8725edfc55",
+        "variance": [
+          13631.448771808664,
+          13538.164963554142,
+          13596.223675273486
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/28-undo-min-again.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/29-selected-control.png.json",
+      "source_sha256": "0ce59c45d8a6e561b807ba7e7ed58bf006406f047d95cabb7b199f8725edfc55",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071330.50704,
+        "window": {
+          "hwnd": 16255238,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/30-reopen-min.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "316673ff95aa97f8cd18502f2ec3e612497363b53e642bd2c0fd4ab836e7d063",
+        "variance": [
+          1299.9570868759365,
+          1224.956421150468,
+          1010.4170552405201
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/29-selected-control.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/30-reopen-min.png.json",
+      "source_sha256": "316673ff95aa97f8cd18502f2ec3e612497363b53e642bd2c0fd4ab836e7d063",
+      "caller_attests_image_viewed": true,
+      "point": [
+        14,
+        277
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071346.4851232,
+        "window": {
+          "hwnd": 16255238,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/31-off-edit.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "8f770bae6a7f34b0668e7f44a3e3893104ca80c3b28e23659677f7aea066f44d",
+        "variance": [
+          1207.3913547559837,
+          1158.7808828664786,
+          977.0487841402203
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/30-reopen-min.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/31-off-edit.png.json",
+      "source_sha256": "8f770bae6a7f34b0668e7f44a3e3893104ca80c3b28e23659677f7aea066f44d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        360,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071360.4914808,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/32-cancel-off.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "0ce59c45d8a6e561b807ba7e7ed58bf006406f047d95cabb7b199f8725edfc55",
+        "variance": [
+          13631.448771808664,
+          13538.164963554142,
+          13596.223675273486
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/31-off-edit.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/32-cancel-off.png.json",
+      "source_sha256": "0ce59c45d8a6e561b807ba7e7ed58bf006406f047d95cabb7b199f8725edfc55",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071376.4691827,
+        "window": {
+          "hwnd": 4917648,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/33-cancel-reopen.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "316673ff95aa97f8cd18502f2ec3e612497363b53e642bd2c0fd4ab836e7d063",
+        "variance": [
+          1299.9570868759365,
+          1224.956421150468,
+          1010.4170552405201
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/32-cancel-off.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/33-cancel-reopen.png.json",
+      "source_sha256": "316673ff95aa97f8cd18502f2ec3e612497363b53e642bd2c0fd4ab836e7d063",
+      "caller_attests_image_viewed": true,
+      "point": [
+        14,
+        277
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071391.5514648,
+        "window": {
+          "hwnd": 4917648,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/34-off-zero-settings.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "8f770bae6a7f34b0668e7f44a3e3893104ca80c3b28e23659677f7aea066f44d",
+        "variance": [
+          1207.3913547559837,
+          1158.7808828664786,
+          977.0487841402203
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/33-cancel-reopen.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/34-off-zero-settings.png.json",
+      "source_sha256": "8f770bae6a7f34b0668e7f44a3e3893104ca80c3b28e23659677f7aea066f44d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071407.0020902,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/35-off-zero-result.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5948ee2e1aab3de441ef2dd9ccfcd5f9d72b7333c2c17e535521892ee8940737",
+        "variance": [
+          13633.56939638185,
+          13538.517701086668,
+          13597.777863080042
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/34-off-zero-settings.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/35-off-zero-result.png.json",
+      "source_sha256": "5948ee2e1aab3de441ef2dd9ccfcd5f9d72b7333c2c17e535521892ee8940737",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071422.8719203,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/36-undo-off-zero.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "bc87a8d9fd7548c081f210f4b4647cb886b6e265749c4aee18da0efc17ace2fc",
+        "variance": [
+          13664.786198670881,
+          13568.320934740668,
+          13628.09199645218
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 9703296,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 50397962,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/35-off-zero-result.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/36-undo-off-zero.png.json",
+      "source_sha256": "bc87a8d9fd7548c081f210f4b4647cb886b6e265749c4aee18da0efc17ace2fc",
+      "caller_attests_image_viewed": true,
+      "point": [
+        830,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071443.029574,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/37-selected-kerf.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5af575c0db4e6c8aa34540dde2bd8885de3b2146c69dec4d9fbb5e1cc8cf8b89",
+        "variance": [
+          13632.523825335791,
+          13539.181876983717,
+          13597.393579222275
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/36-undo-off-zero.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/37-selected-kerf.png.json",
+      "source_sha256": "5af575c0db4e6c8aa34540dde2bd8885de3b2146c69dec4d9fbb5e1cc8cf8b89",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071457.2629778,
+        "window": {
+          "hwnd": 7408728,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/38-reopen-off.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f2e31c4472ae24954d02805163b6fffdd8aa14a161aed983a6e6de367f16b10a",
+        "variance": [
+          1264.5710286209344,
+          1188.85260392299,
+          979.3807435120208
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/37-selected-kerf.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/39-off-half-settings.png.json",
+      "source_sha256": "441f343e9e0bafad66f3eb0b9d90a3cd1b99f21ae9a04c9cbc24faa01da863d2",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071507.8973029,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/40-off-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "bb1fe55e0dd39184adac5f7a420a7a28a150f13b499e4ae769b7ade38291ba45",
+        "variance": [
+          13633.30279253685,
+          13538.657184174466,
+          13597.223069306354
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/39-off-half-settings.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/40-off-half.png.json",
+      "source_sha256": "bb1fe55e0dd39184adac5f7a420a7a28a150f13b499e4ae769b7ade38291ba45",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1010,
+        452
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071524.4789114,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/41-off-half-solid.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "2660b3ec19dad471a60a3eaf93806ab00359813d50639e9fd218fc1992061760",
+        "variance": [
+          13631.848691664916,
+          13539.26035058885,
+          13595.709265106752
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/40-off-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/41-off-half-solid.png.json",
+      "source_sha256": "2660b3ec19dad471a60a3eaf93806ab00359813d50639e9fd218fc1992061760",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071541.8908443,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/42-undo-off-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b5df776b2c48f0cf686d6248e6b5933cbc3694c3c5850647fa280d38f69c9f97",
+        "variance": [
+          13665.045280228203,
+          13567.95014842042,
+          13628.18492691397
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 4001194,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 25430654,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/41-off-half-solid.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/42-undo-off-half.png.json",
+      "source_sha256": "b5df776b2c48f0cf686d6248e6b5933cbc3694c3c5850647fa280d38f69c9f97",
+      "caller_attests_image_viewed": true,
+      "point": [
+        830,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071558.7816012,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/43-selected-max-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "971afd141584c007c8c817716269d704cfad0aa120672be2ccdb2b035a186b4c",
+        "variance": [
+          13632.78256302323,
+          13539.3856279619,
+          13597.48638872655
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/42-undo-off-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/43-selected-max-half.png.json",
+      "source_sha256": "971afd141584c007c8c817716269d704cfad0aa120672be2ccdb2b035a186b4c",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071578.2823472,
+        "window": {
+          "hwnd": 8916328,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/44-reopen-half.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "aa091376a176b71c886343b9d9137f2e064bc5bfcbe97469f38f119cc203f6c0",
+        "variance": [
+          1267.4996427816018,
+          1192.664362792829,
+          982.4714562258335
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/43-selected-max-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/44-reopen-half.png.json",
+      "source_sha256": "aa091376a176b71c886343b9d9137f2e064bc5bfcbe97469f38f119cc203f6c0",
+      "caller_attests_image_viewed": true,
+      "point": [
+        14,
+        277
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071594.7204244,
+        "window": {
+          "hwnd": 8916328,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/45-extended-enabled.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "a9427d1dac71997fb39fa621d50d03e8cee9b0b2374bf553a032cdcdbfc5b233",
+        "variance": [
+          1246.3065335131841,
+          1199.1194411414613,
+          1011.2688682281446
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/44-reopen-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/45-extended-enabled.png.json",
+      "source_sha256": "a9427d1dac71997fb39fa621d50d03e8cee9b0b2374bf553a032cdcdbfc5b233",
+      "caller_attests_image_viewed": true,
+      "point": [
+        22,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071612.268944,
+        "window": {
+          "hwnd": 8916328,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/46-max-half-settings.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "9cd7459787ab972f118de8a86ec5285b482821eea6bad23447017253f66ad50e",
+        "variance": [
+          1236.5930560063032,
+          1189.3087672575023,
+          1001.1036394209245
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/45-extended-enabled.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/46-max-half-settings.png.json",
+      "source_sha256": "9cd7459787ab972f118de8a86ec5285b482821eea6bad23447017253f66ad50e",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071631.0803437,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/47-max-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "fc459877caf84e3c67b012fb9f8da441d808ad71f3669cdae2a7322985e666ff",
+        "variance": [
+          13635.073185714722,
+          13540.115330497882,
+          13598.916814768274
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/46-max-half-settings.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/47-max-half.png.json",
+      "source_sha256": "fc459877caf84e3c67b012fb9f8da441d808ad71f3669cdae2a7322985e666ff",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1010,
+        452
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071646.6682415,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/48-max-half-solid.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "49d62569a8ed8160c8c4d71a72de7f5077b049ac0b596cefacc5d03b0483f1c7",
+        "variance": [
+          13634.602675432101,
+          13539.056204250257,
+          13598.371144404287
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/47-max-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/48-max-half-solid.png.json",
+      "source_sha256": "49d62569a8ed8160c8c4d71a72de7f5077b049ac0b596cefacc5d03b0483f1c7",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071665.8924193,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/49-undo-max-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5d1896710b209c0449695ace1e443b53f6172218a7462bc0d01c6e2f3efdd634",
+        "variance": [
+          13667.898095180326,
+          13571.139754047676,
+          13630.67454792761
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 6948742,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 10094926,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/48-max-half-solid.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/49-undo-max-half.png.json",
+      "source_sha256": "5d1896710b209c0449695ace1e443b53f6172218a7462bc0d01c6e2f3efdd634",
+      "caller_attests_image_viewed": true,
+      "point": [
+        830,
+        346
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071683.4599156,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/50-selected-min-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "43a70fad2e1a69d7c625ad6396d9ac9c38df8ac883298640508624805847a8c2",
+        "variance": [
+          13635.643384010347,
+          13542.579806742862,
+          13599.97960819816
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/49-undo-max-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/50-selected-min-half.png.json",
+      "source_sha256": "43a70fad2e1a69d7c625ad6396d9ac9c38df8ac883298640508624805847a8c2",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071700.7987542,
+        "window": {
+          "hwnd": 5376400,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/51-reopen-max-half.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "96997a606b156fdece6b2e35526563bb01b70e517b4b31905c716987d95f59a6",
+        "variance": [
+          1302.8758506434303,
+          1228.758088889549,
+          1013.4981864698882
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/50-selected-min-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/51-reopen-max-half.png.json",
+      "source_sha256": "96997a606b156fdece6b2e35526563bb01b70e517b4b31905c716987d95f59a6",
+      "caller_attests_image_viewed": true,
+      "point": [
+        226,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071721.22247,
+        "window": {
+          "hwnd": 5376400,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/52-min-half-settings.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "18aeabf81f4608f6e9258e25828517f295209d15f76c006dbb050a4c536d73f9",
+        "variance": [
+          1235.6718336789613,
+          1188.3844460877413,
+          1000.1729730206275
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/51-reopen-max-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/52-min-half-settings.png.json",
+      "source_sha256": "18aeabf81f4608f6e9258e25828517f295209d15f76c006dbb050a4c536d73f9",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071739.1467166,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/53-min-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b59dfd37bc6e944850d149eb7b66592fd1f02f9c7a4b4c701fe10824792a5430",
+        "variance": [
+          13635.241707491787,
+          13540.751834827348,
+          13598.304608989602
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/52-min-half-settings.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/53-min-half.png.json",
+      "source_sha256": "b59dfd37bc6e944850d149eb7b66592fd1f02f9c7a4b4c701fe10824792a5430",
+      "caller_attests_image_viewed": true,
+      "point": [
+        1010,
+        452
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071758.1899583,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/54-min-half-solid.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f4253f9001756add993fe8079962bef341a8e77c9b907c33543461942d24aa8a",
+        "variance": [
+          13634.89692638611,
+          13539.926610647633,
+          13597.909255804962
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/53-min-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/54-min-half-solid.png.json",
+      "source_sha256": "f4253f9001756add993fe8079962bef341a8e77c9b907c33543461942d24aa8a",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071782.9231253,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/55-undo-min-half.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "98368f859ad9b3d9350ea1807bf374438c463702e44539dc53e195d413f74b55",
+        "variance": [
+          13668.534730014644,
+          13571.781692817169,
+          13630.756071007307
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 5376326,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 27593640,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/54-min-half-solid.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/55-undo-min-half.png.json",
+      "source_sha256": "98368f859ad9b3d9350ea1807bf374438c463702e44539dc53e195d413f74b55",
+      "caller_attests_image_viewed": true,
+      "point": [
+        665,
+        80
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071804.8588145,
+        "window": {
+          "hwnd": 18550514,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/56-restore-entry.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "b10a3a4c0fa1b9e205ff518b37dee05b38f5cfe733648cce5a8b823cda990f8b",
+        "variance": [
+          1302.8758506434303,
+          1228.758088889549,
+          1013.4981864698882
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/55-undo-min-half.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/57-restore-zero.png.json",
+      "source_sha256": "01d11003735a768f3118f138cd8db2bfe91e4bd86ccf8cb64d92c236c8f05c96",
+      "caller_attests_image_viewed": true,
+      "point": [
+        22,
+        324
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071847.8022518,
+        "window": {
+          "hwnd": 18550514,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/58-restore-max.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "18ba3be0a49bdebd541e01e5859b2f23bfbd0ac49577aedce5611442f2543fe8",
+        "variance": [
+          1233.655149439391,
+          1185.4914567341418,
+          998.013173649265
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/57-restore-zero.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/58-restore-max.png.json",
+      "source_sha256": "18ba3be0a49bdebd541e01e5859b2f23bfbd0ac49577aedce5611442f2543fe8",
+      "caller_attests_image_viewed": true,
+      "point": [
+        18,
+        196
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071865.621076,
+        "window": {
+          "hwnd": 18550514,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "Cutting seam compensation",
+          "rect": [
+            480,
+            169,
+            886,
+            559
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/59-restored-settings.png",
+        "image_size": [
+          406,
+          390
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "d8d3d014428e52a28ba33d73dc763104dd71827ee89966a0a1e8813c48b65313",
+        "variance": [
+          1241.715911811871,
+          1193.5793948435762,
+          1006.1565805944663
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/58-restore-max.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/59-restored-settings.png.json",
+      "source_sha256": "d8d3d014428e52a28ba33d73dc763104dd71827ee89966a0a1e8813c48b65313",
+      "caller_attests_image_viewed": true,
+      "point": [
+        270,
+        370
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071883.7142909,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/60-restore-commit.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "1ff69ed3708ad63a36775f9612625ff114d792ecb2adfa1661f8d5c410695829",
+        "variance": [
+          13636.69412452205,
+          13541.048264182984,
+          13599.29748149721
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/59-restored-settings.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/60-restore-commit.png.json",
+      "source_sha256": "1ff69ed3708ad63a36775f9612625ff114d792ecb2adfa1661f8d5c410695829",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071901.5080247,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/61-undo-restoration.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "5293c45f5ecc2eed76d3b3d900680d5b1cfecd0e3e5595eec156ccf0834c4e9a",
+        "variance": [
+          13668.833348392143,
+          13572.051916980277,
+          13630.576260642732
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 35916750,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              200,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 50987786,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              205,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/60-restore-commit.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/61-undo-restoration.png.json",
+      "source_sha256": "5293c45f5ecc2eed76d3b3d900680d5b1cfecd0e3e5595eec156ccf0834c4e9a",
+      "caller_attests_image_viewed": true,
+      "point": [
+        75,
+        104
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071922.5164855,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/62-display-restore.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "76323455e28e0e31665c892c843418fdbb0c981a78a56e2ea8b176a3b1e1bf6a",
+        "variance": [
+          13712.875058057323,
+          13665.224065722618,
+          13709.99826538584
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 92145104,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              282,
+              449
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 16648454,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              46,
+              109,
+              287,
+              454
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/61-undo-restoration.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "popup-click",
+      "source": "debug_output/gp04-extended-20261119/62-display-restore.png.json",
+      "source_sha256": "76323455e28e0e31665c892c843418fdbb0c981a78a56e2ea8b176a3b1e1bf6a",
+      "caller_attests_image_viewed": true,
+      "point": [
+        139,
+        132
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071941.200377,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/63-render-restored.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "78ffd9d277739e8f55e704a615b6f6725b5e7ddbf7622214dd524d3611e92a25",
+        "variance": [
+          13759.026285308297,
+          13053.38763200614,
+          13735.073039941237
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/62-display-restore.png.json.action.json"
+    },
+    {
+      "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/63-render-restored.png.json",
+      "source_sha256": "78ffd9d277739e8f55e704a615b6f6725b5e7ddbf7622214dd524d3611e92a25",
+      "caller_attests_image_viewed": true,
+      "point": [
+        51,
+        23
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "after": {
+        "schema_version": 1,
+        "captured_at": 1795071965.2372744,
+        "window": {
+          "hwnd": 24381236,
+          "pid": 13724,
+          "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+          "title": "EmpowerTubekit",
+          "rect": [
+            -8,
+            -8,
+            1374,
+            736
+          ],
+          "visible": true,
+          "iconic": false
+        },
+        "image": "debug_output/gp04-extended-20261119/64-empty.png",
+        "image_size": [
+          1382,
+          744
+        ],
+        "method": "Pillow.ImageGrab.screen",
+        "sha256": "f2c18b60d6b26385f9ed82f8a585ac1f39864191b62516181768e3f9d3c5bad5",
+        "variance": [
+          13307.42554584547,
+          13236.174702780749,
+          13292.459773719447
+        ],
+        "model_visual_inspection": "NOT_RECORDED",
+        "purpose": "User-authorized TubeKit reference capture; no design approval",
+        "input_surfaces": [
+          {
+            "hwnd": 92407248,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              160,
+              77
+            ],
+            "visible": true,
+            "iconic": false
+          },
+          {
+            "hwnd": 26020478,
+            "pid": 13724,
+            "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+            "title": "",
+            "rect": [
+              31,
+              44,
+              165,
+              82
+            ],
+            "visible": true,
+            "iconic": false
+          }
+        ],
+        "filename_control": null,
+        "filename_focused": false
+      },
+      "receipt": "debug_output/gp04-extended-20261119/63-render-restored.png.json.action.json"
+    },
+    {
+      "status": "REFUSED_OR_FAILED",
+      "action": "click",
+      "source": "debug_output/gp04-extended-20261119/65-close-modal.png.json",
+      "source_sha256": "1d7289655f259c4a53573d5207946cefacb2ac8ba2fa9c2086981bec3555d53d",
+      "caller_attests_image_viewed": true,
+      "point": [
+        315,
+        176
+      ],
+      "button": "left",
+      "input_result": {
+        "requested": 2,
+        "inserted": 2,
+        "cleanup_requested": 0,
+        "cleanup_inserted": 0
+      },
+      "input_status": "SENT_NOT_YET_VERIFIED",
+      "error": "Expected one visible TubeKit window named 'EmpowerTubekit'; found 0",
+      "receipt": "debug_output/gp04-extended-20261119/65-close-modal.png.json.action.json"
+    }
+  ],
+  "native_actions": [
+    {
+      "action": "set_value",
+      "element": 25,
+      "value": "0.5",
+      "before": "AX-before-offset.json",
+      "after": "AX-offset05.json",
+      "actual_image": "39-off-half-settings.png"
+    },
+    {
+      "action": "set_value",
+      "element": 25,
+      "value": "0",
+      "before": "AX-before-restore.json",
+      "after": "AX-restore-zero.json",
+      "actual_image": "57-restore-zero.png",
+      "blur_verified_image": "58-restore-max.png"
+    },
+    {
+      "action": "Alt_L+F4",
+      "before": "FINAL-EMPTY-AX.json",
+      "after_image": "65-close-modal.png"
+    }
+  ],
+  "transport": {
+    "native_capture": "UNVERIFIED",
+    "native_capture_timeouts": 3,
+    "kernel_resets": 1,
+    "native_list_ax": "WORKING",
+    "fallback": "Authorized exact-app Pillow screen + guarded one-action input",
+    "aftercapture_failures": "01 opened Open (wrong expected title),14 opened Cutting seam compensation (wrong expected title),65 normal exit; recovered without input replay",
+    "limits": "Foreground visible only; main edge-clipped; monitor/DPI/DPR/client dimensions not independently measured"
+  },
+  "manual_images_actually_opened": [
+    38,
+    39
+  ],
+  "observations": [
+    {
+      "probe": "Max0",
+      "settings": "17-selected-scope.png",
+      "result": "19-max-zero-solid.png",
+      "undo": "20-undo-max.png",
+      "result_summary": "Green contour grows on one axial side; opposite extremity retained at raster level"
+    },
+    {
+      "probe": "Min0",
+      "settings": "23-min-zero-settings.png",
+      "result": "25-min-zero-solid.png",
+      "undo": "26-undo-min.png",
+      "redo": "27-redo-min.png",
+      "result_summary": "Green contour shorter than baseline, lens-like; Undo/Redo verified"
+    },
+    {
+      "probe": "Cancel checkbox",
+      "settings": "31-off-edit.png",
+      "cancel": "32-cancel-off.png",
+      "reopen": "33-cancel-reopen.png",
+      "result_summary": "Edited OFF discarded; reopen ON/Min/0; no Compensate log added"
+    },
+    {
+      "probe": "OFF0",
+      "settings": "34-off-zero-settings.png",
+      "result": "35-off-zero-result.png",
+      "undo": "36-undo-off-zero.png",
+      "result_summary": "No visible shape change; Compensate logged and undoable"
+    },
+    {
+      "probe": "OFF0.5",
+      "settings": "39-off-half-settings.png",
+      "result": "41-off-half-solid.png",
+      "undo": "42-undo-off-half.png",
+      "result_summary": "Thin white reference and slightly inward green ellipse in raster"
+    },
+    {
+      "probe": "Max0.5",
+      "settings": "46-max-half-settings.png",
+      "result": "48-max-half-solid.png",
+      "undo": "49-undo-max-half.png",
+      "result_summary": "Larger green envelope and white reference; numeric offset-composition unresolved"
+    },
+    {
+      "probe": "Min0.5",
+      "settings": "52-min-half-settings.png",
+      "result": "54-min-half-solid.png",
+      "undo": "55-undo-min-half.png",
+      "result_summary": "Smaller lens-like green curve and white reference; numeric offset-composition unresolved"
+    }
+  ],
+  "cleanup": {
+    "entry_parameters_restored": "59-restored-settings.png ->60Confirm ->61Undo;0/all/both/Auto/90/ON/Max; disk persistence not tested",
+    "rendering_restored": "63-render-restored.png",
+    "import_undone": "64-empty.png",
+    "normal_close": "65close-modal thenYes; inserted2/2; fresh windows empty and PID13724 gone",
+    "retained": "LaserTubeCam R51 PID22856, untouched",
+    "no_save_export_delete": true
+  },
+  "open": [
+    "Native numeric width/length/coordinates/tolerance",
+    "Kerf combination order and exact output displacement",
+    "90 vs Round corner",
+    "Nonqualifying/empty/mixed/open/cutoff targets and validation",
+    "More thicknesses/angles/curved tube/seam",
+    "Selection/all/checked/nest/source-sharing scope",
+    "Clear/process preservation/cache/provenance/SaveOpen"
+  ],
+  "next_proposed": "GP-01 manual starting-point displacement, then Overcut/Gap/Seal per M2"
+}

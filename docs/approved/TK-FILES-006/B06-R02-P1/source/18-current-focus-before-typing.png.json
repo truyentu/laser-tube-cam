@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794281363.6988933,
+  "window": {
+    "hwnd": 853266,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "Save As",
+    "rect": [
+      0,
+      0,
+      683,
+      480
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b06-live-r02/18-current-focus-before-typing.png",
+  "image_size": [
+    683,
+    480
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "9ba32d4cc194a858086aad386ff841a749d8b570778c1003784faff281d06dff",
+  "variance": [
+    2527.121224666689,
+    2099.55599101744,
+    1810.6529317747854
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [],
+  "filename_control": {
+    "hwnd": 3278852,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "",
+    "rect": [
+      136,
+      369,
+      650,
+      386
+    ],
+    "visible": true,
+    "iconic": false,
+    "class_name": "Edit",
+    "control_id": 1001,
+    "root": 853266,
+    "enabled": true,
+    "parent": {
+      "hwnd": 525602,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        133,
+        366,
+        670,
+        389
+      ],
+      "visible": true,
+      "iconic": false,
+      "class_name": "ComboBox",
+      "control_id": 0,
+      "root": 853266,
+      "enabled": true
+    }
+  },
+  "filename_focused": true
+}

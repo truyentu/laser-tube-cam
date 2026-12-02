@@ -1,5 +1,6 @@
 #include "ContourBuilder.h"
 #include <algorithm>
+#include "SourceEntityCurves.h"
 
 namespace ltc {
 
@@ -10,14 +11,18 @@ bool ContourBuilder::pointsClose(const Vec2& a, const Vec2& b, double tol) const
 std::vector<ContourBuilder::Segment> ContourBuilder::extractSegments(
     const std::vector<DxfEntity>& entities) {
     std::vector<Segment> segs;
-    for (const auto& e : entities) {
+    for (std::size_t entityIndex = 0; entityIndex < entities.size(); ++entityIndex) {
+        const auto &e = entities[entityIndex];
         if (e.points.size() < 2) continue;
         Segment s;
+        s.sourceKeys.insert(e.layer);
         s.start = e.points.front();
-        s.end = e.points.back();
+        s.end = e.type == DxfEntityType::Circle ? e.points.front() : e.points.back();
+        s.curves = entitySourceCurves(e, "dxf:entity:" + std::to_string(entityIndex), decodeBulgedPolylines);
         for (size_t i = 1; i + 1 < e.points.size(); i++) {
             s.interior.push_back(e.points[i]);
         }
+        if (e.type == DxfEntityType::Circle) s.interior.push_back(e.points.back());
         segs.push_back(s);
     }
     return segs;
@@ -31,7 +36,18 @@ int ContourBuilder::removeDuplicates(std::vector<Segment>& segments) {
                         pointsClose(segments[i].end, segments[j].end, dupTolerance)) ||
                        (pointsClose(segments[i].start, segments[j].end, dupTolerance) &&
                         pointsClose(segments[i].end, segments[j].start, dupTolerance));
+            const auto &a = segments[i].interior, &b = segments[j].interior;
+            if (dup && a.size() != b.size()) dup = false;
             if (dup) {
+                bool forward = true, reverse = true;
+                for (std::size_t k = 0; k < a.size(); ++k) {
+                    forward &= pointsClose(a[k], b[k], dupTolerance);
+                    reverse &= pointsClose(a[k], b[b.size()-1-k], dupTolerance);
+                }
+                dup = forward || reverse;
+            }
+            if (dup) {
+                segments[i].sourceKeys.insert(segments[j].sourceKeys.begin(),segments[j].sourceKeys.end());
                 segments.erase(segments.begin() + static_cast<ptrdiff_t>(j));
                 removed++;
             } else {
@@ -42,77 +58,61 @@ int ContourBuilder::removeDuplicates(std::vector<Segment>& segments) {
     return removed;
 }
 
-ContourBuildResult ContourBuilder::buildContours(const std::vector<DxfEntity>& entities) {
-    ContourBuildResult result;
-
-    auto segments = extractSegments(entities);
-    result.removedDuplicates = removeDuplicates(segments);
-
-    std::vector<bool> used(segments.size(), false);
-
-    while (true) {
-        // Find first unused segment
-        int startIdx = -1;
-        for (size_t i = 0; i < segments.size(); i++) {
-            if (!used[i]) { startIdx = static_cast<int>(i); break; }
-        }
-        if (startIdx < 0) break;
-
-        // Build chain from this segment
-        std::vector<Vec2> chain;
-        chain.push_back(segments[startIdx].start);
-        for (const auto& p : segments[startIdx].interior) chain.push_back(p);
-        chain.push_back(segments[startIdx].end);
-        used[startIdx] = true;
-
-        // Extend chain greedily
-        bool extended = true;
-        while (extended) {
-            extended = false;
-            const Vec2 chainEnd = chain.back();
-
-            for (size_t i = 0; i < segments.size(); i++) {
-                if (used[i]) continue;
-
-                if (pointsClose(chainEnd, segments[i].start, gapTolerance)) {
-                    if (!pointsClose(chainEnd, segments[i].start, dupTolerance))
-                        result.closedGaps++;
-                    for (const auto& p : segments[i].interior) chain.push_back(p);
-                    chain.push_back(segments[i].end);
-                    used[i] = true;
-                    extended = true;
-                    break;
-                }
-                if (pointsClose(chainEnd, segments[i].end, gapTolerance)) {
-                    if (!pointsClose(chainEnd, segments[i].end, dupTolerance))
-                        result.closedGaps++;
-                    for (auto it = segments[i].interior.rbegin();
-                         it != segments[i].interior.rend(); ++it)
-                        chain.push_back(*it);
-                    chain.push_back(segments[i].start);
-                    used[i] = true;
-                    extended = true;
-                    break;
-                }
-            }
-        }
-
-        // Check if closed
-        Contour2D contour;
-        contour.points = chain;
-        if (chain.size() >= 3 && pointsClose(chain.front(), chain.back(), gapTolerance)) {
-            contour.isClosed = true;
-            contour.direction = ContourDirection::Unknown;
-            result.closedContours.push_back(contour);
-        } else {
-            contour.isClosed = false;
-            contour.direction = ContourDirection::Unknown;
-            result.openContours.push_back(contour);
-            result.openChains++;
-        }
+void ContourBuilder::appendSegment(const Segment &s, bool reverse, Chain &chain) const {
+    auto &points = chain.contour.points;
+    if (points.empty()) points.push_back(reverse ? s.end : s.start);
+    if (reverse) {
+        points.insert(points.end(), s.interior.rbegin(), s.interior.rend());
+        points.push_back(s.start);
+        for (auto it = s.curves.rbegin(); it != s.curves.rend(); ++it)
+            chain.contour.sourceCurves.push_back(reversedSourceCurve(*it));
+    } else {
+        points.insert(points.end(), s.interior.begin(), s.interior.end());
+        points.push_back(s.end);
+        chain.contour.sourceCurves.insert(chain.contour.sourceCurves.end(), s.curves.begin(), s.curves.end());
     }
-
-    return result;
+    chain.sourceKeys.insert(s.sourceKeys.begin(), s.sourceKeys.end());
 }
 
+bool ContourBuilder::extendChain(const std::vector<Segment> &segments, std::vector<bool> &used,
+                                  Chain &chain, int &gaps) const {
+    const auto end = chain.contour.points.back();
+    for (std::size_t i = 0; i < segments.size(); ++i) {
+        if (used[i]) continue;
+        const bool forward = pointsClose(end, segments[i].start, gapTolerance);
+        const bool reverse = pointsClose(end, segments[i].end, gapTolerance);
+        if (!forward && !reverse) continue;
+        if (!pointsClose(end, forward ? segments[i].start : segments[i].end, dupTolerance)) ++gaps;
+        appendSegment(segments[i], !forward, chain);
+        used[i] = true;
+        return true;
+    }
+    return false;
+}
+
+ContourBuildResult ContourBuilder::buildContours(const std::vector<DxfEntity>& entities) {
+    ContourBuildResult result;
+    auto segments = extractSegments(entities);
+    result.removedDuplicates = removeDuplicates(segments);
+    std::vector<bool> used(segments.size(), false);
+    for (std::size_t i = 0; i < segments.size(); ++i) {
+        if (used[i]) continue;
+        Chain chain;
+        appendSegment(segments[i], false, chain);
+        used[i] = true;
+        while (!pointsClose(chain.contour.points.front(), chain.contour.points.back(), gapTolerance) &&
+               extendChain(segments, used, chain, result.closedGaps)) {}
+        auto &contour = chain.contour;
+        contour.isClosed = contour.points.size() >= 3 && pointsClose(contour.points.front(), contour.points.back(), gapTolerance);
+        if (contour.isClosed) {
+            result.closedContours.push_back(std::move(contour));
+            result.closedSourceKeys.push_back(std::move(chain.sourceKeys));
+        } else {
+            result.openContours.push_back(std::move(contour));
+            result.openSourceKeys.push_back(std::move(chain.sourceKeys));
+            ++result.openChains;
+        }
+    }
+    return result;
+}
 } // namespace ltc

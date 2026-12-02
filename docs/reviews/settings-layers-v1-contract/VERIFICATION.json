@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-10T22:32:30.479964+07:00",
+  "errors": [],
+  "checks": {
+    "fixed_layers": 8,
+    "complete_function_contracts": 4,
+    "planned_acceptance_scenarios": 24,
+    "acceptance_tests_executed": 0,
+    "unchanged_input_pins": 19,
+    "unchanged_source_evidence_artifacts": 99,
+    "manual_original_sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+    "local_documents_checked": 5,
+    "local_links": 60,
+    "palette": "User selected8, same first8colors as B07, protected fallback roles valid",
+    "placeholder_scan": "No TBD/TODO in SPEC"
+  },
+  "selected_baselines": {
+    "count": 9,
+    "artifacts": 1321,
+    "exit_code": 0,
+    "result": {
+      "status": "PASS",
+      "errors": [],
+      "checked": [
+        {
+          "screen": "TK-IMPORT-001",
+          "baseline": "TK-IMPORT-001-B02-R01-P1",
+          "artifacts": 86
+        },
+        {
+          "screen": "TK-PROFILES-002",
+          "baseline": "TK-PROFILES-002-B02-R01-P1",
+          "artifacts": 96
+        },
+        {
+          "screen": "TK-CRAFT-003",
+          "baseline": "TK-CRAFT-003-B03-R01-P1",
+          "artifacts": 140
+        },
+        {
+          "screen": "TK-NEST-004",
+          "baseline": "TK-NEST-004-B04-R02-P1",
+          "artifacts": 164
+        },
+        {
+          "screen": "TK-SORT-005",
+          "baseline": "TK-SORT-005-B05-R02-P1",
+          "artifacts": 137
+        },
+        {
+          "screen": "TK-FILES-006",
+          "baseline": "TK-FILES-006-B06-R02-P1",
+          "artifacts": 203
+        },
+        {
+          "screen": "TK-MAIN-001",
+          "baseline": "TK-MAIN-001-B07-R01-P1",
+          "artifacts": 165
+        },
+        {
+          "screen": "TK-PART-001",
+          "baseline": "TK-PART-001-B07-R01-P1",
+          "artifacts": 165
+        },
+        {
+          "screen": "TK-FLOW-007",
+          "baseline": "TK-FLOW-007-B07-R01-P1",
+          "artifacts": 165
+        }
+      ]
+    }
+  },
+  "output_pins": [
+    {
+      "path": "docs/spec-tubekit-settings-layers-v1.md",
+      "sha256": "f4fa3cd7ee09ecaa1c1aa95460e47dd08216fa387915174c8d6125249a3a71f2"
+    },
+    {
+      "path": "docs/contracts/tubekit-settings-layers-v1.json",
+      "sha256": "b0c98279550e074d9168781bc2d7463b7d8f4332bcf8e3a35c3707aea1689972"
+    },
+    {
+      "path": "docs/plan-tubekit-settings-layers-v1.md",
+      "sha256": "ba87dacae4694cb83bc4c6ac6f66530aef8d68f607108737d6ed20c8cb3fae6c"
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "845e35ae510aa35fb41f79c3b8bd5466abd7cfaa803bf960c110b8af2f8c65cb"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "9e5e649d2e1a36492988621788974b19c53d7728bfdc8436ab49a5b8e208d430"
+    },
+    {
+      "path": "docs/reviews/settings-layers-v1-contract/REVIEW.md",
+      "sha256": "46b1242a2bfc1a15c27da4eb1fa9fdb0e42e200f77dd23441c46d4c3b8b1a6e9"
+    },
+    {
+      "path": "docs/reviews/settings-layers-v1-contract/INPUT-PINS.json",
+      "sha256": "a16e06458453b85391bafe8423189f6b9bb40f87e7b386565df063be4c437d74"
+    }
+  ],
+  "limits": [
+    "Content self-review is in REVIEW.md; this report checks structure/consistency/bytes/paths only",
+    "PROJECT_STATUS local links limited to latest checkpoint",
+    "24acceptance scenarios are PLANNED_NOT_RUN; no product build/tests/native input/new images/HTML",
+    "No exact UI/function approval inferred from user8layer choice",
+    "Source survey VERIFICATION is historical; its old mutable checkpoint pins are not replaced",
+    "No Git commit; Git unavailable on PATH"
+  ]
+}

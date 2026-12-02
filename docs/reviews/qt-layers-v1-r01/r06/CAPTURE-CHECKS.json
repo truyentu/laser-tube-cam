@@ -1,0 +1,729 @@
+{
+  "scope": "Actual QWidget + OCCT framebuffer + actual WindowModal QDialog grabs; OS occlusion/native frame excluded. Seeded core model fixture, no solver.",
+  "baseline": "TK-LAYERS-008-SL-R02-P1",
+  "baseline_sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+  "status": "FAIL",
+  "checks": [
+    {
+      "state": "editor",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/editor.png",
+      "reference_sha256": "3112687e5a74fa9bb7d3ceab4d8578b4d32c7631b30cdd707bf22008156475a1",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-editor/client.png",
+      "actual_sha256": "56469610e655464877529183b566ac30a80d93969d57f24ce19da677da493732",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-editor/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": true
+    },
+    {
+      "state": "invalid",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/invalid.png",
+      "reference_sha256": "5cb8ff62c73615b967ef99f50ff2205d9bd728fe129a6d045fc5fb02afa633a3",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-invalid/client.png",
+      "actual_sha256": "7ac50a3d356454e4bf92b526b2f2885c84013e5eb3daed02b809af25a5388650",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-invalid/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": false
+    },
+    {
+      "state": "engrave",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/engrave.png",
+      "reference_sha256": "06d851a87467dd22732b2db3fb27723fa095d91175c229a4bdf669b81893e6ed",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-engrave/client.png",
+      "actual_sha256": "56134283bfb289f12a0ddcf765cfe70e1c5e06276cc1a37895b2a08bc8207d7d",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-engrave/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": true
+    },
+    {
+      "state": "assign",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/assign.png",
+      "reference_sha256": "0acf3e91a368ab74606b63d86b48bb27c1eb7c8d7a9d8bb8a3fcc726c8521601",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-assign/client.png",
+      "actual_sha256": "ad25ed1e4b129cdb9ed0831c18ad0d92bfea3765f3a8b3150138ca690b77018a",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-assign/assignLayerDialog.png",
+          "name": "assignLayerDialog",
+          "rect": {
+            "height": 502,
+            "width": 646,
+            "x": 360,
+            "y": 135
+          }
+        }
+      ],
+      "library_layout": true
+    },
+    {
+      "state": "all",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/all.png",
+      "reference_sha256": "815fdc7a486c7e7bb0eb9cbd400690ebe2b8f8a3c4387bec34ec0ccb10de2dac",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-all/client.png",
+      "actual_sha256": "5e1b71c477a40590bdc8814a72c56141ec6c9c896b9d756584a74fabd4bddfd4",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-all/assignLayerDialog.png",
+          "name": "assignLayerDialog",
+          "rect": {
+            "height": 502,
+            "width": 646,
+            "x": 360,
+            "y": 135
+          }
+        }
+      ],
+      "library_layout": true
+    },
+    {
+      "state": "mixed",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/mixed.png",
+      "reference_sha256": "673a2e9f4f9ab836921fc855846b455483350292f8453e87532a19ef1a251b01",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-mixed/client.png",
+      "actual_sha256": "a9195447eac7fcfca83bce782b2869ac762fc2d1731a9e84db366d175a701066",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-mixed/assignLayerDialog.png",
+          "name": "assignLayerDialog",
+          "rect": {
+            "height": 502,
+            "width": 646,
+            "x": 360,
+            "y": 135
+          }
+        }
+      ],
+      "library_layout": true
+    },
+    {
+      "state": "no-selection",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/no-selection.png",
+      "reference_sha256": "0afd9956c5fdbf3e9e23f6bbc252c53eb7d0199806b6ce02bdb7f5ac33b86bb6",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-no-selection/client.png",
+      "actual_sha256": "a3f4f9855aacf835a76a3a67abb9c85f9347f5cd821831ff85c729981ab10b05",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-no-selection/assignLayerDialog.png",
+          "name": "assignLayerDialog",
+          "rect": {
+            "height": 502,
+            "width": 646,
+            "x": 360,
+            "y": 135
+          }
+        }
+      ],
+      "library_layout": true
+    },
+    {
+      "state": "metadata",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/metadata.png",
+      "reference_sha256": "59e5ec93727bc49c7d2835e09966e8a257da70fa32a305ee5d149f76a6125a24",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-metadata/client.png",
+      "actual_sha256": "b0fc4dc59f4d49566bdddd65eb6b628bfb922c9134ee1bcf01b1f48c93cb25df",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-metadata/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": false
+    },
+    {
+      "state": "suggestions",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/suggestions.png",
+      "reference_sha256": "3b8e68b7d7a355c24d2145d81c4fe921cab1ddc16c2a00a30882d6a4b31c7dce",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-suggestions/client.png",
+      "actual_sha256": "500a911efd698c25aebf64df1e17e2c02ca11efb24ce09152db6a620afd38ad5",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-suggestions/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": false
+    },
+    {
+      "state": "intent",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/intent.png",
+      "reference_sha256": "a573e907b52aa6f64c75154d8b5035d01d93332b105f9077c1d660257a3ee3ea",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-intent/client.png",
+      "actual_sha256": "13fe7360a8e46b99173a496c92b7f45b0768fcc1bd30edf630cd22c2c56340a9",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-intent/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": false
+    },
+    {
+      "state": "stale",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/stale.png",
+      "reference_sha256": "fb4b7fd9b04fbcb9f71eb54a4f6214682c30b00150006f8f7aa562c4112f641a",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-stale/client.png",
+      "actual_sha256": "0b73154761c8ef57493426d7a7533189cf71f7e2b274a0fb1ac0efa667fb84cb",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 1,
+        "parts": [
+          {
+            "craftRevision": 1,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": true
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": true
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [],
+      "library_layout": false
+    },
+    {
+      "state": "result",
+      "client": true,
+      "process": true,
+      "dialog": true,
+      "visual": "REQUIRES_IMAGE_INSPECTION",
+      "fullState": "CONTEXT_MISMATCH",
+      "reference": "../../../approved/TK-LAYERS-008/SL-R02-P1/qa/screens-r02/result.png",
+      "reference_sha256": "58146a83eaf4c494706ceedc98d0a8eb878cf2864c31d7fe1bd3fb43f3e37543",
+      "actual": "../../../../debug_output/qt-workspace-r02/layers-r06-result/client.png",
+      "actual_sha256": "10808987953dd1fe891234289aab91c1e483969a6e06b70859708596b1e8a646",
+      "executable_sha256": "434081da28e4d488546a31fe3741a55e70a0c8f56f860c9b65c2a049ffda642e",
+      "model": {
+        "contentRevision": 0,
+        "parts": [
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pA"
+          },
+          {
+            "craftRevision": 0,
+            "epoch": 1,
+            "id": "pB"
+          }
+        ],
+        "results": [
+          {
+            "id": "rA",
+            "locked": true,
+            "placements": 1,
+            "stale": false
+          },
+          {
+            "id": "rB",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          },
+          {
+            "id": "rC",
+            "locked": false,
+            "placements": 2,
+            "stale": false
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "actualQtDialogGrab": "C:/Users/admin/Documents/coding_project/general_asking/laser_asking/debug_output/qt-workspace-r02/layers-r06-result/projectLayersDialog.png",
+          "name": "projectLayersDialog",
+          "rect": {
+            "height": 665,
+            "width": 984,
+            "x": 191,
+            "y": 54
+          }
+        }
+      ],
+      "library_layout": true
+    }
+  ]
+}

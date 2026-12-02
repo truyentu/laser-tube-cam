@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-REPORTS-009",
+  "states": [
+    {
+      "id": "RP-workspace",
+      "query": "",
+      "source": null,
+      "evidence": "Exact B07 selected shell, only review badge changed",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/workspace.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-file-menu",
+      "query": "report=file-menu",
+      "source": "003-file-menu",
+      "evidence": "B07 menu adaptation adds2entries",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/file-menu.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-simple",
+      "query": "fixture=native&report=simple",
+      "source": "007-report-maximized",
+      "evidence": "Simple native fixture layout, target unknowns/adaptations explicit",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/simple.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-detailed",
+      "query": "fixture=native&report=detailed",
+      "source": "008-detailed-top",
+      "evidence": "Detailed adds Summary before Nest list",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/detailed.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-detailed-summary",
+      "query": "fixture=native&report=detailed-summary",
+      "source": "010-detailed-summary-right",
+      "evidence": "Regional summary columns; no native grand total claim",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/detailed-summary.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-simple-list",
+      "query": "fixture=native&report=simple-list",
+      "source": "013-simple-list",
+      "evidence": "List consolidated by source ID adaptation",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/simple-list.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-detailed-list",
+      "query": "fixture=native&report=detailed-list",
+      "source": "011-detailed-list-page2",
+      "evidence": "Detailed list; source different scroll offset",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/detailed-list.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-native-totals",
+      "query": "fixture=native&report=simple-totals",
+      "source": "010-detailed-summary-right",
+      "evidence": "Proposed totals reconcile native visible rows",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/native-totals.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-shared",
+      "query": "fixture=shared&report=simple-totals",
+      "source": "019-report-closed",
+      "evidence": "Target shared-stock arithmetic, source context only",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/shared.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-repeats",
+      "query": "fixture=repeats&report=simple-totals",
+      "source": null,
+      "evidence": "PROPOSED repeats>1 native OPEN",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/repeats.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-weighted",
+      "query": "fixture=weighted&report=simple-totals",
+      "source": null,
+      "evidence": "PROPOSED weighted totals",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/weighted.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-empty",
+      "query": "fixture=empty&report=simple",
+      "source": null,
+      "evidence": "PROPOSED no-result behavior, exact empty Main excluded",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/empty.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-stale",
+      "query": "fixture=stale&report=simple",
+      "source": null,
+      "evidence": "PROPOSED stale gate; no numerical report",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/stale.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-no-current",
+      "query": "fixture=no-current&report=simple",
+      "source": null,
+      "evidence": "PROPOSED fixed All results even no current",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/no-current.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-checked",
+      "query": "fixture=checked&report=simple",
+      "source": "024-report-checked-recovered",
+      "evidence": "current1/checked0 still All; native fixture-bounded evidence",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/checked.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-quotation",
+      "query": "fixture=native&report=quotation",
+      "source": "017-pricing-config",
+      "evidence": "Visible destination replaced with scoped reason, editable pricing deferred",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/quotation.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-output",
+      "query": "fixture=native&report=output",
+      "source": "007-report-maximized",
+      "evidence": "Visible output reason; no file/printing producer",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/output.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-simple-right",
+      "query": "fixture=native&report=simple-right",
+      "source": "014-simple-part-tube-right",
+      "evidence": "Right edge columns readable via native-style horizontal scroll",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/simple-right.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-summary-right",
+      "query": "fixture=native&report=detailed-summary-right",
+      "source": "010-detailed-summary-right",
+      "evidence": "Right edge unknown Cutting length/Price columns retained",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/summary-right.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-list-right",
+      "query": "fixture=native&report=simple-list-right",
+      "source": "013-simple-list",
+      "evidence": "Right edge thumbnail column and source counts",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/list-right.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-roundtrip",
+      "query": "",
+      "source": null,
+      "evidence": "Open/templates/no-op/notice/Close preserves B07 workspace",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/roundtrip.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-deferred-actions",
+      "query": "fixture=native&report=simple",
+      "source": null,
+      "evidence": "All7deferred controls reason/return; no mutation",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/deferred-actions.png",
+      "viewed": true,
+      "browser": "PASS"
+    },
+    {
+      "id": "RP-busy",
+      "query": "",
+      "source": null,
+      "evidence": "Busy playback prevents entry; no new report snapshot",
+      "capture": "debug_output/reports-v1-20261113/qa-a03/busy.png",
+      "viewed": true,
+      "browser": "PASS"
+    }
+  ],
+  "layout_variants": 20,
+  "behavior_only": 3
+}

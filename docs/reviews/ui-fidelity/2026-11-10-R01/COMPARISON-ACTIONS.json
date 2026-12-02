@@ -1,0 +1,8 @@
+[
+  {"type":"assertText","selector":".warning","text":"R01 REQUIRES REVISION"},
+  {"type":"assertText","selector":"tbody","text":"FAIL"},
+  {"type":"fill","selector":"#mix","value":"20"},
+  {"type":"assertValue","selector":"#mix","value":"20"},
+  {"type":"fill","selector":"#mix","value":"50"},
+  {"type":"assertValue","selector":"#mix","value":"50"}
+]

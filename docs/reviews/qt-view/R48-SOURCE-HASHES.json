@@ -1,0 +1,73 @@
+{
+  "scope": "Relevant source/diagnostic/guard files audited for R48; not a VCS change list",
+  "files": [
+    {
+      "path": "src/ui/MainWindowView.cpp",
+      "sha256": "2CB3633C24341E9AC1DF5A16D90D536227E7B3595431AD84B66CC2C854F58972"
+    },
+    {
+      "path": "src/ui/ViewTools.h",
+      "sha256": "37ABE9912A587AD7ABBBBACEAE8FBFCBB8460BE2F92590DB4B483FDC163A3E60"
+    },
+    {
+      "path": "src/ui/ViewTools.cpp",
+      "sha256": "B63A341EA4C977F83C4D45729BF752FBCA0E9B2AC975106C41D33329925907C2"
+    },
+    {
+      "path": "src/ui/ViewPathScene.h",
+      "sha256": "550A60D99A590C939568D642BA5A297CF4DAE96E319A6B788436C5D6EBCEC438"
+    },
+    {
+      "path": "src/ui/ViewPathScene.cpp",
+      "sha256": "9761970056F3A87450A4469C2BEF9F13BF54A5E1DCDCF5BFAAEA5F2E5680CF60"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.h",
+      "sha256": "383FC92EEAD7388DCB029CB4EA28B0268F1EDB4F09E3A787E40F50CF2A660653"
+    },
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "BF8F68E6E67AC858688558DE1330548C066D600B720DEB25C7F635ADE1F85424"
+    },
+    {
+      "path": "src/ui/ViewDiagnostics.cpp",
+      "sha256": "582CCC2AC241C2AE988B8303A101B3C9DC3C4C42CDF1EE4996F5918358A7486B"
+    },
+    {
+      "path": "src/ui/CMakeLists.txt",
+      "sha256": "7067F524FCA354846AAAD35B254E6F993B4267880D66818F3277A919F19EA29B"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "912FA5AC75B5C36A42B04FACBB31789E0D41948FF29DF7F4F863FBF0D0C31161"
+    },
+    {
+      "path": "tests/test_view_tools_ui.cpp",
+      "sha256": "5B16DB2AE63B628096651675A08D63851B7B0CF23E2FF8D8215B53B3E6E80ABD"
+    },
+    {
+      "path": "tests/fixtures/ltcp/view-rect-faces.dxf",
+      "sha256": "D626AE0C5BEB6955C582E29AC95CA13CDE6BC7E47CC7225649B01704E9EFC76F"
+    },
+    {
+      "path": "tools/qa-view-qt.py",
+      "sha256": "7493037EFD347E4603AC807BE6312CB229AFA49F8D71D7A68182BC30A8232F2F"
+    },
+    {
+      "path": "tools/qt_desktop.py",
+      "sha256": "F13A5C14160E489E5780193B324561786213D64D43DC16B58F4A105F1D0F8599"
+    },
+    {
+      "path": "tools/capture-qt-workspace.py",
+      "sha256": "8957D1F056BF5AE39625B4E3742C79BDC5230A34CD87D32C7D5F4C650F48B2E8"
+    },
+    {
+      "path": "tools/prepare-view-r48-review.py",
+      "sha256": "CC44A50332E9A07F60A02FE16E03779BBA946B4714CEA43B4FE592D0C8B95157"
+    },
+    {
+      "path": "tools/tests/test_qt_desktop.py",
+      "sha256": "20347881E577AF029A64854A43EB43C7EDE83A298CF081D37E3573A399618762"
+    }
+  ]
+}

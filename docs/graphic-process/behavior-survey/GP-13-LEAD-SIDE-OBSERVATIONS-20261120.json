@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "survey_id": "GP-13-G01-LEAD-SIDE-20261120",
+  "status": "LEAD_IN_SIDE_CHANGE_SINGLE_UNDO_RECORDED_BOUNDED / GP-13_PARTIAL",
+  "date": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "scope": "TubeKit native reference behavior only",
+  "manual": {
+    "source": {
+      "path": "docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    "physical_pages": [
+      35,
+      36
+    ],
+    "printed_pages": [
+      35,
+      36
+    ],
+    "text_read_and_full_images_viewed": true,
+    "exact_GP13_description": "not located; pages35-36 support Lead parameters only"
+  },
+  "app": {
+    "executable": {
+      "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "title": "EmpowerTubekit",
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "capture_size": [
+      1364,
+      726
+    ],
+    "client_size_dpi_monitor": "not separately measured"
+  },
+  "fixture": {
+    "path": "debug_output/tubekit-b02/fixtures/gp12-clear-square-r0-20261120.step",
+    "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+  },
+  "app_images": [
+    {
+      "path": "debug_output/gp13-lead-side-20261120/01-entry.png",
+      "sha256": "267c60ddff7a0032c6814f924fcae955b0fc350bdf0c5c96808fdb087222b181",
+      "viewed_in_continuation": true,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/02-add-menu.png",
+      "sha256": "962c702a598eab1f7d55f062412fc1d476a3e812d4de6210a0c0c99013a17798",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/03-open.png",
+      "sha256": "7a5a99b535560dd2a43eaa1d6cdcbdb039704f032770c7e926dd9758e2702e95",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/04-fixture-selected.png",
+      "sha256": "c2352dc829ef8664c6412daee4d437a9ed14d204387f44ebc9e36db43f7f5cad",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/05-explicit-z.png",
+      "sha256": "7fd115c75098ef844d9efb330160830a00b019a1194c7d11702c3caa2f0c30ee",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/06-imported.png",
+      "sha256": "bfbf569f596a037e386a62b6e4f65e44c2736f8f6a7d2dc51696724f3d3d381d",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/07-view-menu.png",
+      "sha256": "0d6a4a5c4aef6dcdb46f12d1e264a7dc1285be370b8e3cbdb31b7b4963634c48",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/08-planar-baseline.png",
+      "sha256": "6c86159f80cad0c82323e18a7b80378f7202bc3e7420dcda732db605904e5a4e",
+      "viewed_in_continuation": true,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/09-hole5-selected.png",
+      "sha256": "e1a40ce329428381e40c7142f130f93a2a215dd3d992352b483cf4c6fa05630e",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/10-lead-form-entry.png",
+      "sha256": "15e48af03448301e233f1ef9c7639fb8ec1bd1bb6a430f4ecc598b25da7f75a6",
+      "viewed_in_continuation": true,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/11-in6.png",
+      "sha256": "4308f3345eb757545693b3859c36703bd4fb099d7ca6dbddc447770b8cc018ef",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/12-scope-menu.png",
+      "sha256": "d8aa889e2e3d09d04f152c427b65ca243c18bbb76e1cf53dfede053d35369044",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/13-selected-scope.png",
+      "sha256": "bc3be774ac853c20e34b4152be03faa2dbe41ec0a2b7ca7d4059590723312b05",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/14-out-type-menu.png",
+      "sha256": "9f89855cade3864de015ce398eae34c86ea1d3b1e0c2d0190e5ff2febf9d36f2",
+      "viewed_in_continuation": false,
+      "phase": "inherited_preparation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/15-resume-lead.png",
+      "sha256": "9f89855cade3864de015ce398eae34c86ea1d3b1e0c2d0190e5ff2febf9d36f2",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/16-out-na.png",
+      "sha256": "756b15c1b56884a239a469dc9b931860addd3521b74ab316af39005093ee98e2",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/17-lead-applied.png",
+      "sha256": "707e6dba3960d56799c77fd5b26a24d7c1cdd0e1d5e302ec12a6a6890bf01285",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/18-before-command-solid.png",
+      "sha256": "582468d8971bee685a4da73627f921c8fc45f4fcdbf87bf488160311dba6d6ad",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/19-hole5-selected.png",
+      "sha256": "1a96a63aa64f1829f9aef04ed24c8ba48ef82025d5a9f2656e385bd5281bff74",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/20-outer-inner-executed.png",
+      "sha256": "dbfec8ee434334f78b06d61ee28949fcbc85873069f0634e05c0cc2e76cc3c81",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/21-after-command-solid.png",
+      "sha256": "0bbab14b639f6c77ea9a83a3536509acd457f718d5f5992c948520db3283f767",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/22-undo-outer-inner.png",
+      "sha256": "15e5ffbc0a9ef2e5a01b780d86d4025cb561a605a0dfb847c784d26b8aeb3fa1",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/23-undo-lead.png",
+      "sha256": "1b5e64f62cd5ae9a491e384143f91d156e3fb5ceb93eec3d4d50bdd1b9cc6300",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/24-cleanup-selected.png",
+      "sha256": "8b45c53b9a5d96e2a587266f4101cef41e76deb67588b8f0303473fa17463228",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/25-lead-reopened.png",
+      "sha256": "7abc8a507af759a119f7414c3d34cbb50f4b0eb7cc466678d220e30a20e563d6",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/26-in3-restored.png",
+      "sha256": "d23aff0baf5b8fe1791a7b54758858aa3f6608578ba55d59348a4ad4849727c6",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/27-restore-scope-menu.png",
+      "sha256": "91315e6d29deb4428f72c925f776c183ac4ebb94961d46f5e5438e6c3de35ec5",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/28-restore-all.png",
+      "sha256": "03ad8a308078b0f579119d8f5f2e3ffcf847c878a74c91233db28f69f48bc27b",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/29-restore-out-menu.png",
+      "sha256": "389ee421765cde7e49f2716357f58d857ba2d074fd9507769269af45ffc5105a",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/30-entry-form-restored.png",
+      "sha256": "4bc39615f2c341d01006faa7c86307cb33e39c3407c635f77ded787e97a878ed",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/31-restore-form-applied.png",
+      "sha256": "488b26d555b1efa42d61261029db9f384e248693d5bd19256c5c291e4d6cd2ba",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/32-undo-restore-lead.png",
+      "sha256": "4167491d6ae8903d13072b3665cdc000e23307127cbdbdff1f421dbe4f9927c2",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/33-entry-form-verified.png",
+      "sha256": "3f50a875e0e05cb1c3de40645bfe10be8cd67c0002c17e5162d27da628154847",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/34-cancel-restored-form.png",
+      "sha256": "e95e4ab4afa1c7308fe19fe9b93fa8ace4712aa1200675bc77b6cc6baea3c013",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/35-undo-import.png",
+      "sha256": "1c4b8b9381a95ee999f5f6db836214ecceb4805703366b192e8795806736ef98",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/36-final.png",
+      "sha256": "f9cac722bbca4fb287ecf1321fa7101ff9fe1f045b83ef2ce5638a16a99c8b3e",
+      "viewed_in_continuation": true,
+      "phase": "continuation"
+    }
+  ],
+  "app_images_total": 36,
+  "app_images_viewed_in_continuation": 25,
+  "inherited_images_not_reopened": 11,
+  "manual_images": [
+    {
+      "path": "debug_output/gp13-lead-side-20261120/manual-035.png",
+      "sha256": "6988d4eb26353d3cdd46c54dc6d980a1ecf3d9a023e0c34f71a60239e9631f2d"
+    },
+    {
+      "path": "debug_output/gp13-lead-side-20261120/manual-036.png",
+      "sha256": "410d72f99a313d59efc4ccd1ee0673862bb51177b869335c3bb16bee9b3c877b"
+    }
+  ],
+  "derived_images": [
+    {
+      "path": "debug_output/gp13-lead-side-20261120/comparison-lead-side.png",
+      "sha256": "57a7c57cd48b45924b64ce711f9d428ae2019dbf26db2724e5249b42b1105c11"
+    }
+  ],
+  "qa": {
+    "path": "debug_output/gp13-lead-side-20261120/QA.json",
+    "sha256": "7e814b6dec9fbe057588a2e7d1eac6df0c0feece5c4c9731dd8107636af58715"
+  },
+  "fresh_log": {
+    "path": "debug_output/gp13-lead-side-20261120/fresh-log.txt",
+    "sha256": "5d979e1193ae6e033b01e57dc90d6102d3b0799c8d642a14cd0550dc8bad4f1a"
+  },
+  "comparisons": [
+    {
+      "a": "18-before-command-solid.png",
+      "b": "21-after-command-solid.png",
+      "roi": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "label": "before/after viewport",
+      "different_rgb_pixels": 432,
+      "diff_bbox_relative": [
+        555,
+        164,
+        598,
+        194
+      ]
+    },
+    {
+      "a": "18-before-command-solid.png",
+      "b": "22-undo-outer-inner.png",
+      "roi": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "label": "one Undo restores viewport",
+      "different_rgb_pixels": 0,
+      "diff_bbox_relative": null
+    },
+    {
+      "a": "18-before-command-solid.png",
+      "b": "21-after-command-solid.png",
+      "roi": [
+        840,
+        290,
+        914,
+        355
+      ],
+      "label": "target including label",
+      "different_rgb_pixels": 432,
+      "diff_bbox_relative": [
+        20,
+        8,
+        63,
+        38
+      ]
+    },
+    {
+      "a": "18-before-command-solid.png",
+      "b": "21-after-command-solid.png",
+      "roi": [
+        765,
+        302,
+        791,
+        347
+      ],
+      "label": "unselected hole4",
+      "different_rgb_pixels": 0,
+      "diff_bbox_relative": null
+    },
+    {
+      "a": "08-planar-baseline.png",
+      "b": "23-undo-lead.png",
+      "roi": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "label": "Undo lead returns scratch baseline",
+      "different_rgb_pixels": 0,
+      "diff_bbox_relative": null
+    },
+    {
+      "a": "08-planar-baseline.png",
+      "b": "34-cancel-restored-form.png",
+      "roi": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "label": "cleanup scratch; selected contour remains",
+      "different_rgb_pixels": 229,
+      "diff_bbox_relative": [
+        545,
+        168,
+        573,
+        213
+      ]
+    },
+    {
+      "a": "10-lead-form-entry.png",
+      "b": "33-entry-form-verified.png",
+      "roi": null,
+      "label": "entry and reopened restored form",
+      "different_rgb_pixels": 6781,
+      "diff_bbox_relative": [
+        178,
+        0,
+        304,
+        62
+      ]
+    },
+    {
+      "a": "01-entry.png",
+      "b": "36-final.png",
+      "roi": [
+        305,
+        134,
+        1338,
+        600
+      ],
+      "label": "entry/final original viewport",
+      "different_rgb_pixels": 0,
+      "diff_bbox_relative": null
+    },
+    {
+      "a": "01-entry.png",
+      "b": "36-final.png",
+      "roi": [
+        735,
+        140,
+        913,
+        590
+      ],
+      "label": "entry/final array and ends",
+      "different_rgb_pixels": 0,
+      "diff_bbox_relative": null
+    },
+    {
+      "a": "10-lead-form-entry.png",
+      "b": "33-entry-form-verified.png",
+      "roi": [
+        0,
+        62,
+        335,
+        621
+      ],
+      "label": "form controls and body, title hover excluded explicitly",
+      "different_rgb_pixels": 0,
+      "diff_bbox_relative": null
+    }
+  ],
+  "observed": [
+    "Selected planar hole5; Line lead-in90deg/6mm; Lead-outN/A; change-startOFF; cutoffOFF/holeON; selected scope",
+    "Before18 line extends left inside hole from right-edge junction; after20/21 extends right outside at same apparent junction; marker and serial5 follow lead endpoint",
+    "One Undo22 logs Outer/Inner cut; whole viewport RGB equals18",
+    "Only432 viewport RGB pixels differ18/21 in image bbox[860,298,903,328]; no other viewport differences",
+    "Undo lead23 restores scratch viewport08 exactly; entry/restored form controls/body RGB10=33 below y62; raw title/cursor differences retained",
+    "All4ownhistoryedits undone; final36 original1part/gap4 kept; entry/finalviewportRGB0diff"
+  ],
+  "input_summary": {
+    "fallback_receipts_total": 31,
+    "inherited_preparation": 12,
+    "continuation": 19,
+    "actions": {
+      "click": 23,
+      "popup-click": 6,
+      "escape": 2
+    },
+    "all_after_captures_success": true,
+    "native_set_value_total": 2,
+    "native_set_value_continuation": 1,
+    "new_fallback_refusals_or_replays": 0
+  },
+  "qa_summary": {
+    "png_hashes_matching": 36,
+    "fresh_log_lines": 10,
+    "raster_comparisons": 10,
+    "zero_rgb_comparisons": 6,
+    "process_entry_final_equal": true
+  },
+  "classification": {
+    "manual": "Lead parameter definitions, not GP13 command semantics",
+    "observed": "single-command lead-side change and visible Undo restoration",
+    "inferred": "potential inside/outside lead-side control; general behavior not established",
+    "proposed": "G02 repeat same command without intervening Undo",
+    "approved": "existing exact-app input authorization only; no new design/implementation acceptance",
+    "open": [
+      "second-command toggle versus one-way behavior",
+      "Lead-out and Line+arc/other-angle behavior",
+      "native coordinates/physical lengths/direction/normal/metadata",
+      "other contours and scope/checked/nest/source-sharing",
+      "Redo/Clear/cache/disk"
+    ]
+  },
+  "recovery": {
+    "timeouts": 3,
+    "runtime_resets": 1,
+    "status": "UNVERIFIED"
+  },
+  "final": {
+    "image": {
+      "path": "debug_output/gp13-lead-side-20261120/36-final.png",
+      "sha256": "f9cac722bbca4fb287ecf1321fa7101ff9fe1f045b83ef2ce5638a16a99c8b3e"
+    },
+    "state": "Original gp08-square-array;1part;checksOFF;Results empty;no selection/menu/modal;gap4 preserved",
+    "input_after_final_image": false,
+    "next_undo": "Preexisting Manual microjoint - DO NOT RUN",
+    "own_history_edits_undone": 4,
+    "processes_created_or_closed": 0,
+    "retained": "User TubeKit23776 for next survey; preexisting R51PID22856 untouched",
+    "save_export_product_algorithm_approval_changes": false
+  },
+  "next_question": "PROPOSED GP-13-G02: on same scratch hole with outside Lead-in, execute command a second time; compare side/junction/marker and Undo each command; not run"
+}

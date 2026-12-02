@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const base='docs/drafts/tubekit/B05/R02';
+let js=fs.readFileSync(base+'/flow.js','utf8');
+function replace(a,b){assert(js.includes(a),'Missing expected authoring text: '+a);js=js.replace(a,b);}
+replace("$('#app').classList.toggle('sim-active',s.playing);","$('#app').classList.toggle('sim-active',s.playing);$('#app').classList.toggle('manual-active',!!s.manual);$('#sim-progress').disabled=!!s.manual;$('#sim-speed').disabled=!!s.manual;const previewScope=s.playing?(s.simScope||[]):activeOrder().filter(id=>!s.selected.size||s.selected.has(id));$('#sim-scope').textContent=(s.selected.size?'Selected '+previewScope.length+' / '+activeOrder().length:'All '+previewScope.length)+' contours';");
+replace("s.progress>=100?'Complete':'Idle'","s.progress>=100?'Complete':s.progress>0?'Stopped':'Idle'");
+replace("Order: ${activeOrder().join(' → ')}${s.stale?","Order: ${activeOrder().join(' → ')}${r.strategy?'\\nSort: '+r.strategy+(r.segment&&r.strategy==='face'?' · '+r.segment+' mm':''):''}${s.stale?");
+replace("const list=r?(s.manual?orderFor(r):activeOrder()):p?[1,2]:[];","const list=r?orderFor(r):p?[1,2]:[];");
+replace("const simIndex=(s.simScope||[]).indexOf(id),done=s.playing&&simIndex>=0&&simIndex<Math.floor(s.simScope.length*s.progress/100);","const simIndex=previewScope.indexOf(id),done=!s.manual&&s.progress>0&&simIndex>=0&&simIndex<Math.floor(previewScope.length*s.progress/100);");
+replace("${done?'done':''}\"","${done?'done':''} ${s.manual?.includes(id)?'manual-picked':''}\"");
+replace("${s.manual?(s.manual.indexOf(id)>=0?s.manual.indexOf(id)+1:'·'):id}","${s.manual?(s.manual.indexOf(id)>=0?s.manual.indexOf(id)+1:'·'):(r?activeOrder().indexOf(id)+1:id)}");
+replace("${s.playing&&simIndex>=0&&simIndex===Math.min(s.simScope.length-1,Math.floor(s.simScope.length*s.progress/100))?","${!s.manual&&(s.playing||s.progress>0)&&simIndex>=0&&simIndex===Math.min(previewScope.length-1,Math.floor(previewScope.length*s.progress/100))?");
+replace("s.selected.has(id)?s.selected.delete(id):s.selected.add(id);","s.selected.has(id)?s.selected.delete(id):s.selected.add(id);s.progress=0;");
+replace("#tool-nest,#tool-sort,#tool-file'))el.disabled=s.playing;","#tool-nest,#tool-sort,#tool-file,#parts-list button,#results button,#placement-strip button,#sort-context,#export-current'))el.disabled=s.playing||!!s.manual;");
+replace("function open(kind){if(s.playing)return;","function open(kind){if(s.playing||s.manual)return;");
+replace("function sortMenu(){if(!current()","function sortMenu(){if(s.playing||s.manual)return;if(!current()");
+replace("if(s.playing||s.stale)return;menu('Placement ","if(s.playing||s.manual||s.stale)return;menu('Placement ");
+replace("function place(){if(s.playing)return;","function place(){if(s.playing||s.manual)return;");
+replace("function fileMenu(){menu('Files'","function fileMenu(){if(s.playing||s.manual)return;menu('Files'");
+replace("const states=['loaded','nest','nest-selected','nest-invalid','nest-insufficient','nested','manual-stock','manual-empty','manual-placed','lock-rebuild','placement-menu'];",`function sourceFixture(){s.parts=[copy(initial[0])];s.results=[];s.current=-1;s.currentPart=0;nesting(cfg());s.results[0].locked=true;s.parts[0].demand=3;nesting(cfg());}
+ const states=['sort-menu','sort-face','sort-manual','sort-applied','simulation-playing','simulation-selected','simulation-stopped','sort-face-invalid','sort-stale','simulation-complete'];`);
+replace("function reviewMenu(){menu(","function reviewMenu(){stop();menu(");
+replace("get('state')||'loaded'","get('state')||'nested'");
+replace("nesting(cfg());s.current=s.results.length-1;render();}","sourceFixture();s.current=s.results.length-1;render();}");
+replace("if(v==='sort-manual'){s.manual=[2];render();}if(v==='sort-applied'){current().order=[2,1];","if(v==='sort-manual'){s.manual=[4];render();}if(v==='sort-applied'){current().order=[4,1,2,3];");
+replace("s.selected.add(2);s.simScope=[2];","s.selected.add(4);s.simScope=[4];");
+replace("if(v==='simulation-stopped'){s.progress=35;render();}","if(v==='simulation-stopped'){s.progress=35;render();}if(v==='simulation-complete'){s.progress=100;render();}if(v==='sort-face-invalid'){open('face');$('#segment-length').value=0;confirm();}if(v==='sort-stale'){s.parts[0].demand=4;s.stale=true;render();sortMenu();}");
+fs.writeFileSync(base+'/flow.js',js);
+let html=fs.readFileSync(base+'/prototype.html','utf8');assert(html.includes('<input id="sim-progress"'));html=html.replace('<input id="sim-progress"','<span id="sim-scope" aria-live="polite"></span><input id="sim-progress"');fs.writeFileSync(base+'/prototype.html',html);
+fs.appendFileSync(base+'/flow.css','\n.manual-active .contour-path{stroke:#888}.manual-active .contour-path.manual-picked{stroke:#00ef00;stroke-width:2}.manual-active #parts-list,.manual-active .part-tools{opacity:.45;pointer-events:none}.manual-active #placement-strip{opacity:.4}#sim-scope{font-size:10px;white-space:nowrap;min-width:82px}.manual-active .ribbon button{opacity:.45}#sequence-banner{width:365px}.contour-order{pointer-events:none}\n');
+console.log('B05 focused changes written to mutable R02 only.');

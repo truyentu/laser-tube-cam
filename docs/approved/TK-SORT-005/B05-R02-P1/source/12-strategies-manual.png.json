@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "captured_at": 1794276635.4044774,
+  "window": {
+    "hwnd": 263684,
+    "pid": 8080,
+    "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+    "title": "EmpowerTubekit",
+    "rect": [
+      -8,
+      -8,
+      1374,
+      736
+    ],
+    "visible": true,
+    "iconic": false
+  },
+  "image": "debug_output/tubekit-b05-live-r02/12-strategies-manual.png",
+  "image_size": [
+    1382,
+    744
+  ],
+  "method": "Pillow.ImageGrab.screen",
+  "sha256": "bd53065fd7698c02e31ac84103ffc69cda4ed8e619b5e184d72935415d40d36d",
+  "variance": [
+    11762.017566034057,
+    11697.977664292375,
+    12243.121352770682
+  ],
+  "model_visual_inspection": "NOT_RECORDED",
+  "purpose": "User-authorized TubeKit reference capture; no design approval",
+  "input_surfaces": [
+    {
+      "hwnd": 2622666,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1020,
+        208,
+        1172,
+        284
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 919538,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1020,
+        208,
+        1177,
+        289
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 2163910,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1016,
+        131,
+        1223,
+        230
+      ],
+      "visible": true,
+      "iconic": false
+    },
+    {
+      "hwnd": 6882574,
+      "pid": 8080,
+      "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "title": "",
+      "rect": [
+        1016,
+        131,
+        1228,
+        235
+      ],
+      "visible": true,
+      "iconic": false
+    }
+  ],
+  "filename_control": null
+}

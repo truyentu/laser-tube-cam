@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B02/R01/prototype.html?state=import-empty",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#import-open",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-error",
+      "text": "Select a file",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-failed",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-recognition",
+      "text": "Extrusion direction",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#axis-z",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-recognition",
+      "text": "Section identification error",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#import-open",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-error",
+      "text": "Cannot import",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#section-steel",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#import-lead-in",
+      "value": "4",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#import-lead-in",
+      "value": "4",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#import-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#import-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "1 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-import",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-straight",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#import-recognition",
+      "text": "Circle D50",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#preview-toggle",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#preview-toggle",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#import-open",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#import-dialog",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "straight-D50-t2-L200-X",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-spec",
+      "text": "L 200 mm",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#add-menu",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#menu-import",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#import-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-summary",
+      "text": "2 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-part-name",
+      "text": "straight-D50-t2-L200-X",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\f0878b52-122d-435d-b5f8-f9599040dfc8",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02-qa-20261108T232006013Z\\import-flow.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

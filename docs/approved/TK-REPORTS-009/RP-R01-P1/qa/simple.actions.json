@@ -1,0 +1,21 @@
+[
+  {
+    "type": "assertText",
+    "selector": "#rp-preview",
+    "text": "Part info:"
+  },
+  {
+    "type": "assertText",
+    "selector": "#rp-preview",
+    "text": "Tube info:"
+  },
+  {
+    "type": "assertText",
+    "selector": "#rp-preview",
+    "text": "Nest list:"
+  },
+  {
+    "type": "waitFor",
+    "selector": "#rp-save-template:disabled"
+  }
+]

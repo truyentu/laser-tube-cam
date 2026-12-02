@@ -17,6 +17,7 @@ struct DxfImportOutput {
     std::vector<Contour2D>      cutContours;
     std::vector<Contour2D>      engraveContours;
     std::vector<Contour2D>      markContours;
+    std::vector<std::string>    cutSourceKeys, engraveSourceKeys, markSourceKeys;
     std::vector<std::pair<int,int>> nesting;
 
     int     totalEntities = 0;
@@ -28,8 +29,15 @@ struct DxfImportOutput {
 
 class DxfImportStage {
 public:
+    explicit DxfImportStage(bool decodeBulgedPolylines = false, double arcSagittaMm = 0.0)
+        : decodeBulgedPolylines_(decodeBulgedPolylines), arcSagittaMm_(arcSagittaMm) {}
+
     DxfImportOutput execute(const std::filesystem::path& dxfFile,
                             IDxfReader& reader);
+
+private:
+    bool decodeBulgedPolylines_ = false;
+    double arcSagittaMm_ = 0.0;
 };
 
 } // namespace ltc

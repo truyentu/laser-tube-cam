@@ -1,0 +1,405 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "select viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "select no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "layer viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "layer no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "advanced viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "advanced no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "advanced labels contained",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid labels contained",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "display viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "display no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "theme viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "theme no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "language viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "language no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "view viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "view no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "front viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "front no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "measure-ready viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "measure-ready no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "measure-first viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "measure-first no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "measure-result viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "measure-result no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "empty viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "empty no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty geometry-dependent entries disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "View fixture ready",
+      "status": "PASS"
+    },
+    {
+      "name": "Select all qualified fixture refs",
+      "status": "PASS"
+    },
+    {
+      "name": "Reverse all yields none",
+      "status": "PASS"
+    },
+    {
+      "name": "Layer query selects without assignment",
+      "status": "PASS"
+    },
+    {
+      "name": "Staged Cancel retains selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid advanced retains old selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid Advanced commits matched set",
+      "status": "PASS"
+    },
+    {
+      "name": "Rendering toggles actual fixture body",
+      "status": "PASS"
+    },
+    {
+      "name": "Front preset retains selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Dark preference",
+      "status": "PASS"
+    },
+    {
+      "name": "English V1 other language explicit disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "View controls preserve content/Craft/bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "Measure first point pending",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape clears pending measurement",
+      "status": "PASS"
+    },
+    {
+      "name": "Two model fixture points produce distance/deltas",
+      "status": "PASS"
+    },
+    {
+      "name": "Measurement never edits document",
+      "status": "PASS"
+    },
+    {
+      "name": "Right click cancels measure",
+      "status": "PASS"
+    },
+    {
+      "name": "Context clears measurement state",
+      "status": "PASS"
+    },
+    {
+      "name": "Context race rejected",
+      "status": "PASS"
+    }
+  ],
+  "captures": [
+    {
+      "state": "workspace",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/workspace.png",
+      "sha256": "231E27CF3C305577BF08A781A9B71D64BA094F5E62941C10F8A86D78B23477A7",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "select",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/select.png",
+      "sha256": "4CD70AF33A991093FA7D81EC42AB0A84D5489C7AD0B380811AA71E5A2276C875",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "layer",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/layer.png",
+      "sha256": "8033346C64C91561E67B5C5ECB5A92F8FA8252782198C3AB3A4BF4253AAF78A2",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "advanced",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/advanced.png",
+      "sha256": "DCB1621935763E95D916CA6BC936585886C306274F8AEA3D32BF3730EE50271C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "invalid",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/invalid.png",
+      "sha256": "50E08DCC10DF3228F4D17DD3E24DA340F85FE32F7B7073AC1DD9676A9DD3A6B7",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "display",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/display.png",
+      "sha256": "FDEDE14983EDD7A116932D6B6FCA5EA2841B5BE82071CA2375B52E63A6B29445",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "theme",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/theme.png",
+      "sha256": "8E57C3DA0096CE3198034227467D274935127F5209E36E22654A64194AAF9318",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "language",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/language.png",
+      "sha256": "8FD59E047838782C88352DCCF271925BFD22B384C4FFC03BA2A17A3EA0DED015",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "view",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/view.png",
+      "sha256": "F7D485B72D33A3070C09D748C929A8D22F4BE1376E49934AE311BFDDDC3DE377",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "front",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/front.png",
+      "sha256": "82F118A1D20BE077A751C535BF8EA5E59BF27DCCF436F70D0B70027153338A27",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "measure-ready",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/measure-ready.png",
+      "sha256": "3DEBC7830D5BEEE4C4802E408617A9A3F48ACC8B66C468328C30AC757F94E976",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "measure-first",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/measure-first.png",
+      "sha256": "9C8F68DF4F84DB875489DDDFDFA7B169AC985E8B35226AC56BE371C52A3D47BA",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "measure-result",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/measure-result.png",
+      "sha256": "D22C262F7F34B6E7C569D9AF8FF0F753DB2951B2D44DAB7B66B58AB7D35EE808",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "state": "empty",
+      "file": "docs/drafts/tubekit-view/R01/screens-r2/empty.png",
+      "sha256": "20825C4B319AB70B9D1B33E2201F43817E93AE6C4A47613968830540D65B1759",
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    }
+  ],
+  "browserErrors": [],
+  "productTestRun": false
+}

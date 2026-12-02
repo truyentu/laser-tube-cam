@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "id": "GP-05-CLEAR-SCOPE",
+  "status": "CLEAR_SELECTED_PRESERVES_UNSELECTED_RECORDED_BOUNDED",
+  "full_behavior": "GP-05 PARTIAL; GP-12 PARTIAL",
+  "updated_at": "2026-11-19T14:35:27.144088+00:00",
+  "sources": [
+    {
+      "path": "docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "debug_output/tubekit-b02/fixtures/gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": {
+    "section": "2.3.5",
+    "physical_page": 40,
+    "printed_page": 40,
+    "text_read": true,
+    "full_image_opened": true,
+    "path": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.png",
+    "sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05"
+  },
+  "context": {
+    "exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "window_rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "image_size": [
+      1364,
+      726
+    ],
+    "dpi": "NOT_FRESHLY_MEASURED",
+    "fixture": "Reused80x80/R0/t2/L200; eight12x20mm planarholes/twoends",
+    "targets": "Hole2 selected; hole3 unselected control; same part/face",
+    "recipe": "One manual size2mm/OFF microjoint on bottom edge of each",
+    "part_checks": "OFF",
+    "results": "empty",
+    "batch_parameters": "Inherited/untouched; not reopened"
+  },
+  "trial": {
+    "before": "08-exit-both-gaps.png",
+    "selection": "09-selected-only-hole2.png",
+    "menu": "10-clear-menu.png",
+    "clear": "11-clear-only-hole2.png",
+    "solid_confirmation": "13-clear-solid-confirmation.png",
+    "undo_clear": "14-undo-clear-both-gaps.png",
+    "cleanup": [
+      "15-undo-hole3-pick.png",
+      "16-restored-two-holes.png"
+    ],
+    "final": "18-final-whole-part.png",
+    "observed": "Clear removes hole2 microjoint; unselected hole3 microjoint remains. UndoClear restores hole2 without changing hole3.",
+    "visible_gap_counts_hole2_hole3": {
+      "08": [
+        1,
+        1
+      ],
+      "11": [
+        0,
+        1
+      ],
+      "13": [
+        0,
+        1
+      ],
+      "14": [
+        1,
+        1
+      ],
+      "15": [
+        1,
+        0
+      ],
+      "16": [
+        0,
+        0
+      ]
+    }
+  },
+  "selection_detour": {
+    "image": "12-clear-unselected-control.png",
+    "observed": "Blank-area click intended to deselect instead shows all visible contours selected; filename is not an observed-state label.",
+    "recovery": "Fresh list_apps/AX; one guarded Escape13 clears selection. No Clear was executed with that all-selected state.",
+    "meaning": "No evidence of All-selection Clear behavior or generalized blank-click semantics"
+  },
+  "raster_checks": {
+    "predicate": "G>180,R<80,B<80",
+    "control_roi": [
+      604,
+      144,
+      716,
+      324
+    ],
+    "target_roi": [
+      944,
+      144,
+      1057,
+      324
+    ],
+    "changed_mask_pixels": {
+      "control09_vs_clear11": 0,
+      "control09_vs_clear_solid13": 0,
+      "control09_vs_undo14": 0,
+      "target_baseline03_vs_clear13": 0,
+      "target_gap08_vs_undo14": 0,
+      "target_baseline03_vs_cleanup16": 0,
+      "control_baseline03_vs_cleanup16": 0
+    },
+    "boundary": "Same-frame green contour only; not hidden metadata, exact3D or NC equivalence"
+  },
+  "images": [
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/01-entry.png",
+      "sha256": "eab2fce4e0ee3120ddae67df396a752c26a703d4f6f7ae7664fd62259d307308",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/01-entry.png.json",
+        "sha256": "c655c36758e7b9b1f901432be76f1f5083a30ab8ed5656957aef8df8c7fee5ed"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/02-zoom.png",
+      "sha256": "790f6321665bed663d4531760559788fd3f9cb963b6ec4692565ac7f2cd12c96",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/02-zoom.png.json",
+        "sha256": "3739e3681c09e4548a4ae2450e207b7fe7fb00b5a76e162d8ed0752181a137fa"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/03-two-hole-baseline.png",
+      "sha256": "9e8f771a6f4b7cc173e3c3b2f0e1bf91fca30d89f2ede07877e34ebda0e34cb3",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/03-two-hole-baseline.png.json",
+        "sha256": "2f457ea0405941dd2bc481c8bc1c3a409ec292cc2bd89b6db3fee3bfb52630b2"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/04-manual-dialog.png",
+      "sha256": "9b6f9c8a4ac4e7c42f4355a0e1c9f12b4f842e2d7fa3fcf02d0aa7cb245e94a7",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/04-manual-dialog.png.json",
+        "sha256": "f9b73f4c39d4f205a9787c478e1342b17c28bca4888aa1a08de741b1f9d2f48b"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/05-manual-mode.png",
+      "sha256": "1c9154f0852543cf49cf664951a47bb36a51ff5662aadd302d928855a28b0738",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/05-manual-mode.png.json",
+        "sha256": "66c5765b705ca472243f61043f993abcfa65e26135051a514009ff00f841ec9f"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/06-hole2-gap.png",
+      "sha256": "bd729fea62f736c038ad20f679ce48652ebcf5ddde7ad7e23cf880a9b9ad21f5",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/06-hole2-gap.png.json",
+        "sha256": "2057bb6ccbd328285bedd8f57dbf769d19f4fb6bfe1f70b6ed9d863c9044eaa1"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/07-both-holes-gap.png",
+      "sha256": "b5ac7aed249ebac21a139d6374479baf50852501510d601f392051f8aa415b95",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/07-both-holes-gap.png.json",
+        "sha256": "69994d6a891743268d7a150d2ad1b55c8b041afc8429354c5f7e84fbf69e0525"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/08-exit-both-gaps.png",
+      "sha256": "fc383d8751bbe65c6f82341aadfbdfa732b4cade7f9c445a7d786cf5b078523f",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/08-exit-both-gaps.png.json",
+        "sha256": "3c137af05a96352eea1e4743ce500a2b23816b3199e33c57e63579ed3472e3c1"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/09-selected-only-hole2.png",
+      "sha256": "e135c6f35665d7f666caff105d8b52012dc17672f3fb24452e9b635b31821521",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/09-selected-only-hole2.png.json",
+        "sha256": "64e099e3f0f402ab63cafa44ce0294699113b33e96bac16f67b70434d6b13dc2"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/10-clear-menu.png",
+      "sha256": "d5ceaa4ec2cfba90250a07e8902fef0919265ff049e6b4b115ba8b34b71a5975",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/10-clear-menu.png.json",
+        "sha256": "c88eec70ee0f51b1c58c0d946f6ee8fe4e83b1782b30212fe18daae1c27282bb"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/11-clear-only-hole2.png",
+      "sha256": "99b40af7c2c7f296829d44ba8622f2e588edc555559c3e715195a6a0c406149b",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/11-clear-only-hole2.png.json",
+        "sha256": "965a497be7309f55b44305cf5c0a800f16e0f0acc89fce0ccd5b03f0fa2e5c13"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/12-clear-unselected-control.png",
+      "sha256": "476b9373567e3fcee2772422657ca07b9dc5489358db2c79fa7714db287ee5b4",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/12-clear-unselected-control.png.json",
+        "sha256": "caf1207741268d687f10157decee9c2fb640d13c1661986697c0162c702ed3a4"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/13-clear-solid-confirmation.png",
+      "sha256": "6a5a196f8ef80497cbe776d4c4ba9fb37a1d42e95628457f3ed3365aa924c140",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/13-clear-solid-confirmation.png.json",
+        "sha256": "b39a07abfc7b2a0104b5f2f3f9d1d87a07ccc3417858118c43e5c3f7d18f20cf"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/14-undo-clear-both-gaps.png",
+      "sha256": "a440d7cb95e98a043c1e451ec15c3f89e05fa3c040e3df9875c825f92c022a42",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/14-undo-clear-both-gaps.png.json",
+        "sha256": "7a6f70d9f1e6ba41e7eefc1f26a84df18908ec7176bfe64c69789a879720587c"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/15-undo-hole3-pick.png",
+      "sha256": "a95dde4133d148d34e2a58d788b4c1a192d9655d3e224fde1594a8c7d347ed1e",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/15-undo-hole3-pick.png.json",
+        "sha256": "aa561fcd118d5a2cb52dfcf7590f56e9d6c2933dc639fc8724a25f996f80d455"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/16-restored-two-holes.png",
+      "sha256": "16a0771637b1a3f629ebf9c9b7eec3d26c7c77e1c71388406d5d2259ec408fa4",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/16-restored-two-holes.png.json",
+        "sha256": "30aa075cbf020fc57e5e7796be018309a063edd127baa24c30f7543bca2f4b97"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/17-zoom-out.png",
+      "sha256": "cc551d50b2bafab8c767c5786fcda6cc842e4bb1bc9a9884c09ac961cc24382f",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/17-zoom-out.png.json",
+        "sha256": "86e804bfe7934c842631699fc3acca5ec97948d61cff593e47cdbaa47794bab5"
+      }
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/18-final-whole-part.png",
+      "sha256": "10e261e7a54a761cfb6a21b99ecdd13b6b9c093dc21a2f219e2b6ea58380d785",
+      "opened": true,
+      "sidecar": {
+        "path": "debug_output/gp05-clear-scope-20261119/18-final-whole-part.png.json",
+        "sha256": "45caff2e96f4e5f6f157ef8549a0b959dcac89f1192151ead26304f62dca121d"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/03-two-hole-baseline.png.json.action.json",
+      "sha256": "3193f13a8eca336514f27bad1b30c4ba3831bd0878fbd303e85e167b1c516f1b"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/04-manual-dialog.png.json.action.json",
+      "sha256": "b1351efe7b3c8b63d0ca57e21b497d06ef2c2d5226ffd7b9f6d9d5dfa4f6ad65"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/05-manual-mode.png.json.action.json",
+      "sha256": "5fa6c74af769ef9d8a2f9c5be99c99b64c4825c021c469484294e737ed17b6c5"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/06-hole2-gap.png.json.action.json",
+      "sha256": "3ab4ab3bd7119669af4391eeba7af1d916be3e2693c74a466f9448649fedeba2"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/07-both-holes-gap.png.json.action.json",
+      "sha256": "e690625b64d698bb9bbf9681e3a157083b234a7f4eef5ac9eb8f77f70d365b92"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/08-exit-both-gaps.png.json.action.json",
+      "sha256": "ffa9c3a9926265dff10a28a0b8de0a58b601f62aae36f487dd76f9776bb382b1"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/09-selected-only-hole2.png.json.action.json",
+      "sha256": "343a42b6477cef4d3ba69f54fc89f55e88debfc134addff4003cd00beebee986"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/10-clear-menu.png.json.action.json",
+      "sha256": "581afca4f256a404cc3b29cba750a30db45fde3751723ef6a83a1c32498a2da7"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/11-clear-only-hole2.png.json.action.json",
+      "sha256": "ef61629cd862e6e39a445bb108605ce9ba1af9485dcd4520edc7b88ce5e828cb"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/12-clear-unselected-control.png.json.action.json",
+      "sha256": "c52df4986fb422c7fe1cc6c59e9cc85f229cb1b20b32a1519ce22b1ed970319e"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/13-clear-solid-confirmation.png.json.action.json",
+      "sha256": "2f997139ebb96de007debef7386de5261091b7fb9cb652704b7d6c95a1e6e4da"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/14-undo-clear-both-gaps.png.json.action.json",
+      "sha256": "e2e1d719a9c0cc682ea929cddf21c9a5fae7437f5d7d3c0ebd157f083fc00fb2"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/15-undo-hole3-pick.png.json.action.json",
+      "sha256": "a4ae5e1abb0c81b0a2953651ecafa41b3929335c8ee66c96b31cf87ab5592c27"
+    }
+  ],
+  "logs": [
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/ENTRY-LOG.txt",
+      "sha256": "aaf4ebbf8fd0f12aa8144a630f668052259541af58b4ba301e93b4e1019fba40"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/FINAL-LOG.txt",
+      "sha256": "1dc47433dc2b22bd0a54582e8cc9ef067806fcc0d7d0837f65567f70b274e6bb"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/LOG-DELTA.txt",
+      "sha256": "5c66396104cf78bd3ac23d5b2f66efa727e17c071c0336fd6913edbd5bd45013"
+    },
+    {
+      "path": "debug_output/gp05-clear-scope-20261119/FINAL-PROCESSES.json",
+      "sha256": "8f8347e8413f4ac42171b2ecd0b075a78a77b5c9d4cdae258a020881458a8a1f"
+    }
+  ],
+  "transport": {
+    "route": "Existing exact-app guarded Pillow/Win32 helper unchanged",
+    "success_after_images": 13,
+    "actions": {
+      "click": 10,
+      "escape": 2,
+      "popup-click": 1
+    },
+    "failures": 0,
+    "pre_input_refusals": 0,
+    "unknown_input_outcomes": 0,
+    "input_replays": 0,
+    "native_scroll": 4,
+    "native_capture": "UNVERIFIED inherited; no new attempt/reset",
+    "native_AX": "Entry exact prefix of final;6-line fresh delta matches screenshots",
+    "escape_packet_counts": "Not reported by helper; after-images/log reviewed",
+    "helper_or_security_changed": false
+  },
+  "restoration": "Three own edits Undone; both visible contours/start markers and whole-part framing restored. History differs.",
+  "process_hygiene": {
+    "created": [],
+    "closed": [],
+    "retained": [
+      {
+        "pid": 23776,
+        "reason": "User instance/fixture retained for next survey"
+      },
+      {
+        "pid": 22856,
+        "reason": "Preexisting LaserTubeCamR51 untouched"
+      }
+    ]
+  },
+  "open": [
+    "Another independent process on same selected graphic",
+    "Empty/no-process/repeated Clear and history",
+    "Part/multiselect/checked/nest/source sharing; Batch/end/pseudo/other targets",
+    "First-slot actual geometry/NC/cache/disk",
+    "Prior end10 start-marker rollback discrepancy, untouched"
+  ],
+  "next_proposed": "GP-05 Clear with an independent process on same hole, e.g. qualified lead; inspect preservation and Undo.",
+  "no_save_export_import_file_deletion_or_product_changes": true,
+  "approval_changed": false,
+  "production_build_tests": "NOT_RUN"
+}

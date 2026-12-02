@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-15T07:57:51.894505+00:00",
+  "status": "APPROVED_PRODUCER_CONSUMERS_VERIFIED_AUTHORING_UI_OPEN",
+  "fullEndToEndManualMergeUiComplete": false,
+  "designAuthority": "TK-VIEW-012/VW-R01-P1 + technical VIEW-PSEUDO-MP/MP-R01; no new UI approval",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r49.exe",
+    "sha256": "81BB685EF485E0D629DA849C99C1C98D65BBA47DD3CE478567330538F239ADBA",
+    "configuration": "Debug / Machine OFF"
+  },
+  "baseline": {
+    "id": "TK-VIEW-012/VW-R01-P1",
+    "sha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140"
+  },
+  "build": {
+    "allTargets": true,
+    "exitCode": 0,
+    "log": "debug_output/view-pseudo-r49-resume-build.log"
+  },
+  "tests": {
+    "ctest": {
+      "passed": 714,
+      "total": 714,
+      "failed": 0,
+      "serial": true,
+      "seconds": 346.57,
+      "log": "debug_output/view-pseudo-r49-resume-ctest.log"
+    },
+    "repeat": {
+      "passed": 100,
+      "test": "ViewPseudo.ControllerMergePublishesQualifiedViewRefsAndUndoRedo",
+      "log": "debug_output/view-pseudo-r49-final-repeat100.log"
+    },
+    "helpers": {
+      "passed": 60,
+      "log": "debug_output/view-pseudo-r49-helpers.log",
+      "scope": "Data-only desktop guards"
+    },
+    "baselines": {
+      "passed": 14,
+      "report": "debug_output/view-pseudo-r49-resume-baselines.json"
+    }
+  },
+  "visual": {
+    "states": 29,
+    "approvedPairs": 14,
+    "supplementaryActual": 15,
+    "allOpened": true,
+    "client": [
+      1366,
+      768
+    ],
+    "DPR": 1,
+    "manifest": "docs/reviews/qt-view/comparisons-r49c03/PAIRS.json",
+    "status": "PASS_SCOPED_UI; supplementary PASS_ACTUAL_SUPPORTED_CONTEXT; font/icon ACCEPTED_COSMETIC"
+  },
+  "desktop": "docs/reviews/qt-view/R49-DESKTOP.json",
+  "sourceHashes": "docs/reviews/qt-view/R49-SOURCE-HASHES.json",
+  "viewer": {
+    "status": "PASS",
+    "checks": 30,
+    "report": "debug_output/view-r49-review-c04/QA.json",
+    "openedPngs": ["debug_output/view-r49-review-c04/01-select.png", "debug_output/view-r49-review-c04/02-pseudo-advanced.png"],
+    "boundary": "Browser link/image smoke only; separate from product verification. First assembly check found a missing evidence link, fixed before the final run."
+  },
+  "native": {
+    "status": "UNVERIFIED",
+    "currentAttempt": "node_repl initialization failed: kernel assets os error3",
+    "fallback": "User-authorized exact-app guarded GDI worked; no security/provider changes"
+  },
+  "remaining": [
+    "Exact Manual Merge authoring source-to-target UI package, approval and Qt binding",
+    "OEM algorithms/arbitrary CAD/full-workspace/native and user implementation acceptance",
+    "English-only approved exclusion; full Auto Merge/output extension/Machine/hardware outside scope"
+  ],
+  "processes": {
+    "normalCloseReturned": true,
+    "processExited": true,
+    "pid": 22720,
+    "remaining": [
+      {
+        "ProcessId": 19852,
+        "Name": "TubeKit.exe",
+        "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+      },
+      {
+        "ProcessId": 16104,
+        "Name": "laser-tube-cam-ui-r46.exe",
+        "ExecutablePath": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r46.exe"
+      }
+    ],
+    "executable": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r49.exe"
+  },
+  "partCorrection": "DEFERRED; no transition"
+}

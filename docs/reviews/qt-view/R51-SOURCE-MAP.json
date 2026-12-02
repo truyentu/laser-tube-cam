@@ -1,0 +1,46 @@
+{
+  "revision": "R51",
+  "date": "2026-11-15",
+  "authority": ["VW-R01-P1", "MP-R01", "MM-R02-P2"],
+  "baseline": {
+    "manualMergeEvidence": "docs/reviews/qt-manual-merge/R50-EVIDENCE.json",
+    "manualMergeBinarySha256": "0EA37650AF52C1C544E96BBAB963C9418D698A671A0915171889A229FBBE0B3E",
+    "viewBaseline": "docs/approved/TK-VIEW-012/VW-R01-P1/BASELINE.json",
+    "viewBaselineSha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140",
+    "manualMergeBaselineSha256": "AEC4202A4E350FCDE1F930CA37665F9BB1764AD1ECBD6225B6122FF0588247F9",
+    "selectedTarget": "docs/approved/TK-MERGE-014/MM-R02-P2/BASELINE.json",
+    "viewAudit": "docs/reviews/qt-view/FUNCTION-MATRIX-R02.md"
+  },
+  "context": {
+    "client": [1366, 768],
+    "dpr": 1,
+    "language": "en-US",
+    "cosmeticPolicy": "Font rasterization and equivalent icons are ACCEPTED_COSMETIC"
+  },
+  "included": [
+    "UI/layout/state/workflow corrections",
+    "controlled scene and fixture parity",
+    "supported View producer contracts",
+    "grouped Result export presentation policy"
+  ],
+  "excluded": [
+    "Auto Merge",
+    "optional layer override",
+    "arbitrary CAD/OEM parity",
+    "Machine/hardware acceptance",
+    "Part correction"
+  ],
+  "evidenceLabels": [
+    "OBSERVED",
+    "MANUAL",
+    "INFERRED",
+    "APPROVED",
+    "OPEN",
+    "DEFERRED",
+    "EXCLUDED"
+  ],
+  "transport": {
+    "nativeComputerUse": "UNVERIFIED after OS error 3",
+    "authorizedFallback": "Pillow/GDI exact TubeKit executable/PID/window scope"
+  }
+}

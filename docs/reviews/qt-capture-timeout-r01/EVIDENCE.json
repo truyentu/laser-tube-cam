@@ -1,0 +1,32 @@
+{
+  "date_local": "2026-11-11",
+  "timezone": "Asia/Bangkok",
+  "scope": "Diagnose native Computer Use screenshot timeout; no product change",
+  "status": "FAILURE_OPERATION_ISOLATED_LOWER_LEVEL_CAUSE_OPEN",
+  "app": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r02.exe",
+  "main_title": "laser_asking",
+  "historical_returned_window_ids": {
+    "qt_main": 1379178,
+    "startup_console": 5769950,
+    "warning": "Diagnostic history only; select fresh windows before any input"
+  },
+  "checks": [
+    {"operation": "fresh selection, actual Qt main screenshot", "elapsed_ms": 6027, "error": "window capture timed out: timed out waiting on channel"},
+    {"operation": "fresh selection, activate actual Qt main then screenshot", "activation_returned": true, "elapsed_ms": 6471, "error": "window capture timed out: timed out waiting on channel"},
+    {"operation": "actual Qt main accessibility only", "elapsed_ms": 453, "result": "TREE_RETURNED", "observed_title": "laser_asking"},
+    {"operation": "Explorer comparison screenshot", "elapsed_ms": 300074, "error": "Computer Use app approval timed out", "capture_result": "NOT_TESTED_APPROVAL_TIMED_OUT"},
+    {"operation": "WMI process observation", "error": "Get-CimInstance Access denied; HRESULT 0x80041003", "result": "NO_WMI_DATA"},
+    {"operation": "Get-Process observation", "processes": [{"id": 27156, "main_title": "laser_asking", "responding": true}, {"id": 22640, "main_title": "", "responding": true}]}
+  ],
+  "confirmed_previous_selection_error": true,
+  "selection_error_is_sufficient_cause": false,
+  "screenshot_failure_reproduced_on_correct_qt_main": true,
+  "global_capture_failure_proven": false,
+  "driver_or_qt_root_cause_proven": false,
+  "native_screenshot_produced": false,
+  "new_app_launch": false,
+  "document_input": false,
+  "process_termination": false,
+  "security_or_provider_changes": false,
+  "product_source_changed": false
+}

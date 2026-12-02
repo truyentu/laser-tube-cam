@@ -1,0 +1,536 @@
+{
+  "lead-commit-cancel": [
+    "selected",
+    [
+      {
+        "type": "click",
+        "selector": "#tool-lead"
+      },
+      {
+        "type": "fill",
+        "selector": "#inType",
+        "value": "arc"
+      },
+      {
+        "type": "fill",
+        "selector": "#inRadius",
+        "value": "4"
+      },
+      {
+        "type": "fill",
+        "selector": "#inLength",
+        "value": "-1"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "Proposed validation"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "Lead: none"
+      },
+      {
+        "type": "fill",
+        "selector": "#inLength",
+        "value": "5"
+      },
+      {
+        "type": "fill",
+        "selector": "#scope",
+        "value": "selected"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#craft-dialog"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "Lead: arc / line · 5 / 3 mm"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-2",
+        "text": "Lead: none"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-lead"
+      },
+      {
+        "type": "assertValue",
+        "selector": "#inLength",
+        "value": "5"
+      },
+      {
+        "type": "fill",
+        "selector": "#inLength",
+        "value": "99"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-cancel"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "5 / 3 mm"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-lead"
+      },
+      {
+        "type": "assertValue",
+        "selector": "#inLength",
+        "value": "5"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-cancel"
+      }
+    ]
+  ],
+  "selection-and-auto": [
+    "selected",
+    [
+      {
+        "type": "click",
+        "selector": "#select-clear"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-start"
+      },
+      {
+        "type": "click",
+        "selector": "#batch-start"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "Select at least one"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "Start: original"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-cancel"
+      },
+      {
+        "type": "click",
+        "selector": "#review-states"
+      },
+      {
+        "type": "click",
+        "selector": "#review-hole"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-comp"
+      },
+      {
+        "type": "fill",
+        "selector": "#distance",
+        "value": ".15"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "outward 0.15 mm"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-2",
+        "text": "outward 0.15 mm"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-3",
+        "text": "inward 0.15 mm"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-comp"
+      },
+      {
+        "type": "fill",
+        "selector": "#distance",
+        "value": "-.1"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "non-negative"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-cancel"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-3",
+        "text": "inward 0.15 mm"
+      }
+    ]
+  ],
+  "micro-count-interval-filter": [
+    "selected",
+    [
+      {
+        "type": "click",
+        "selector": "#tool-micro"
+      },
+      {
+        "type": "click",
+        "selector": "#batch-micro"
+      },
+      {
+        "type": "fill",
+        "selector": "#count",
+        "value": "1.5"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "integer count"
+      },
+      {
+        "type": "fill",
+        "selector": "#count",
+        "value": "3"
+      },
+      {
+        "type": "fill",
+        "selector": "#width",
+        "value": "2"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "3 × 2 mm"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-2",
+        "text": "Microjoint: none"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-micro"
+      },
+      {
+        "type": "click",
+        "selector": "#batch-micro"
+      },
+      {
+        "type": "fill",
+        "selector": "#mode",
+        "value": "interval"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#count-field"
+      },
+      {
+        "type": "fill",
+        "selector": "#interval",
+        "value": "0"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "positive interval"
+      },
+      {
+        "type": "fill",
+        "selector": "#interval",
+        "value": "10"
+      },
+      {
+        "type": "fill",
+        "selector": "#range",
+        "value": "between"
+      },
+      {
+        "type": "fill",
+        "selector": "#min",
+        "value": "200"
+      },
+      {
+        "type": "fill",
+        "selector": "#max",
+        "value": "100"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "ordered"
+      },
+      {
+        "type": "fill",
+        "selector": "#max",
+        "value": "300"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "No contours match"
+      },
+      {
+        "type": "fill",
+        "selector": "#min",
+        "value": "0"
+      },
+      {
+        "type": "fill",
+        "selector": "#scope",
+        "value": "all"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "interval 10 mm"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-2",
+        "text": "interval 10 mm"
+      }
+    ]
+  ],
+  "placement-and-priority": [
+    "selected",
+    [
+      {
+        "type": "click",
+        "selector": "#tool-start"
+      },
+      {
+        "type": "click",
+        "selector": "#manual-start"
+      },
+      {
+        "type": "click",
+        "selector": "#contour-2"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-2",
+        "text": "Manual position"
+      },
+      {
+        "type": "click",
+        "selector": "#exit-tool"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#tool-banner"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-start"
+      },
+      {
+        "type": "click",
+        "selector": "#batch-start"
+      },
+      {
+        "type": "click",
+        "selector": "[data-priority=\"far\"]"
+      },
+      {
+        "type": "click",
+        "selector": "[data-up=\"1\"]"
+      },
+      {
+        "type": "fill",
+        "selector": "#method",
+        "value": "priority"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "Start: Far end"
+      },
+      {
+        "type": "click",
+        "selector": "#tool-micro"
+      },
+      {
+        "type": "click",
+        "selector": "#manual-micro"
+      },
+      {
+        "type": "click",
+        "selector": "#contour-1"
+      },
+      {
+        "type": "click",
+        "selector": "#contour-1"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "2 manually placed"
+      },
+      {
+        "type": "click",
+        "selector": "#exit-tool"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#tool-banner"
+      },
+      {
+        "type": "assertText",
+        "selector": "#status",
+        "text": "placed edits retained"
+      }
+    ]
+  ],
+  "lead-conditional-filters": [
+    "selected",
+    [
+      {
+        "type": "click",
+        "selector": "#tool-lead"
+      },
+      {
+        "type": "fill",
+        "selector": "#inType",
+        "value": "none"
+      },
+      {
+        "type": "assertHidden",
+        "selector": "#in-values"
+      },
+      {
+        "type": "fill",
+        "selector": "#outType",
+        "value": "arc"
+      },
+      {
+        "type": "fill",
+        "selector": "#outRadius",
+        "value": "0"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "positive arc radius"
+      },
+      {
+        "type": "fill",
+        "selector": "#outRadius",
+        "value": "3"
+      },
+      {
+        "type": "click",
+        "selector": "#sectionPosition"
+      },
+      {
+        "type": "fill",
+        "selector": "#sectionAngle",
+        "value": "45"
+      },
+      {
+        "type": "click",
+        "selector": "#holePosition"
+      },
+      {
+        "type": "fill",
+        "selector": "#holeSide",
+        "value": "far"
+      },
+      {
+        "type": "click",
+        "selector": "#cutoff"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#form-error",
+        "text": "No contours match"
+      },
+      {
+        "type": "click",
+        "selector": "#cutoff"
+      },
+      {
+        "type": "click",
+        "selector": "#craft-apply"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-1",
+        "text": "Lead: none / arc"
+      },
+      {
+        "type": "assertText",
+        "selector": "#summary-2",
+        "text": "Lead: none / arc"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Manual Merge R01 — UI review handoff</title>
+<style>
+body{font:14px Segoe UI,Arial,sans-serif;background:#eef1f4;color:#17202a;margin:0;padding:28px}
+main{max-width:980px;margin:auto;background:#fff;border:1px solid #c7d0d8;padding:28px 34px}
+h1{margin:0 0 8px;font-size:24px}h2{margin-top:26px;font-size:17px}
+.status{display:inline-block;background:#fff4cc;border:1px solid #d2b44c;padding:5px 9px;font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border:1px solid #c7d0d8;padding:8px;vertical-align:top;text-align:left}th{background:#edf2f6}
+code{background:#f2f4f6;padding:1px 4px}li{margin:6px 0}
+</style>
+<main>
+<h1>Manual Merge R01 — UI review handoff</h1>
+<p class="status">WRITTEN HANDOFF ONLY / NOT_REVIEWED · exact package not prepared; implementation not inserted into Qt</p>
+<p>Inherit the approved VW-R01-P1 shell. Technical behavior is the approved
+MP-01…06 producer contract; this package requests a separate exact
+source-to-target review for one narrow authoring surface.</p>
+<h2>Review target</h2>
+<table><tr><th>Region</th><th>Target behavior</th></tr>
+<tr><td>Entry</td><td>Enable only for a fresh Result with eligible contiguous placements.</td></tr>
+<tr><td>Placement range</td><td>Show stable occurrence IDs and stock order; reject noncontiguous or already merged members.</td></tr>
+<tr><td>Provenance</td><td>Show internal cutoff count and source-stamp guarded Result; never edit source layer/color or synthesize geometry.</td></tr>
+<tr><td>Footer</td><td>Apply commits once; Cancel, close and rejected confirmation preserve bytes and revision.</td></tr>
+<tr><td>Result feedback</td><td>Qualified Pseudo refs become selectable; grouped export reports unsupported capability.</td></tr></table>
+<h2>Required states</h2>
+<p><code>fresh-empty</code>, <code>fresh-eligible</code>, <code>range-selected</code>,
+<code>invalid-range</code>, <code>stale-or-locked</code>, <code>already-merged</code>,
+<code>confirm-success</code>, <code>cancel</code>, <code>late-token</code>, <code>undo-redo</code>.</p>
+<h2>Acceptance</h2>
+<ul><li>Record exact baseline/state IDs and inspect a same-context Qt capture at 1366×768, en-US, DPR1.</li>
+<li>Missing controls, clipping or hierarchy changes fail; equivalent icons and font raster differences are <code>ACCEPTED_COSMETIC</code>.</li>
+<li>Cover producer, persistence, undo/redo, stale/cancel and grouped-export behavior. OEM algorithm, machine and hardware acceptance remain separate.</li></ul>
+</main>
+</html>

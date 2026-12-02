@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "id": "GP-12-CLEAR-COMPENSATION",
+  "survey_date": "2026-11-20",
+  "recorded_at": "2026-11-20T11:20:34.192468+07:00",
+  "status": "CLEAR_COMPENSATION_PRESERVES_MICROJOINT_UNDO_RECORDED_BOUNDED",
+  "full_behavior": "GP-12/GP-03/GP-05 PARTIAL",
+  "sources": [
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\raytools\\TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8"
+    },
+    {
+      "path": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+      "sha256": "608f2b4715f66ebf32e421b5d97ae7ede1f3c5090c48df2ca1247e525021a0ba"
+    },
+    {
+      "path": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b02\\fixtures\\gp08-square-array-r0-20261119.step",
+      "sha256": "f194fc388d1bd7ac35ce2c9f9d3bfef5112098f5514a7e508ac3ea81c6437aa3"
+    }
+  ],
+  "manual": [
+    {
+      "physical_page": 37,
+      "printed_page": 37,
+      "section": "2.3.3",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-037.png",
+      "image_sha256": "5c1b1ded70926dc05d41673bd7fe4e472fa0fe562068b37d5e3808ec241cd8c1",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-037.txt",
+      "text_sha256": "374e58e879be8218423a82cf0ed546c5e16cfac75cf097f1e55043eacb10ef9b"
+    },
+    {
+      "physical_page": 38,
+      "printed_page": 38,
+      "section": "2.3.3",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-038.png",
+      "image_sha256": "83e538afe8b6264f2b895609c48fde2ed8ff597d64af7a346cfd97d830411202",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-038.txt",
+      "text_sha256": "ca0d482bb8c5de5c6ad8f593051b9abc7176e867944078da82ee566b2dbdab91"
+    },
+    {
+      "physical_page": 40,
+      "printed_page": 40,
+      "section": "2.3.5",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.png",
+      "image_sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-040.txt",
+      "text_sha256": "58d11630db6ce76b7630ce9101533003ada5440425c49721fc3ce8cecffa1631"
+    },
+    {
+      "physical_page": 48,
+      "printed_page": 48,
+      "section": "2.3.12",
+      "text_read": true,
+      "full_image_opened": true,
+      "image": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.png",
+      "image_sha256": "d9938133cd5e1cd9895e55cfccbbd618875f99bdb9d579f7af9bc6f17d7812db",
+      "text": "docs/graphic-process/behavior-survey/manual/TK-MANUAL-pdf-048.txt",
+      "text_sha256": "56bedebc00c60e29e21abee07500540f5aa470e63d28016918efb219cb1591ba"
+    }
+  ],
+  "context": {
+    "exe": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+    "pid": 23776,
+    "main_hwnd": 8064638,
+    "rect": [
+      20,
+      0,
+      1384,
+      726
+    ],
+    "image_size": [
+      1364,
+      726
+    ],
+    "dpi": "NOT_FRESHLY_MEASURED",
+    "build": "2.0.0.53437 inherited; About not reopened",
+    "fixture": "Reused rectangular80x80/R0/t2/L200, eight12x20holes/two ends; no new import",
+    "scope": "Only hole5 selected; part/library checksOFF, Results empty; renderingOFF",
+    "entry_drift": "01 is earlier entry. Fresh02/04 already contain gap on hole4 and visible 04:29:46 Redo: Manual microjoint. Origin of that intervening Redo not established; preserved as preexisting state."
+  },
+  "parameters": {
+    "compensation": "2mm, selected graphic, Auto,90deg, extendedOFF; cutoff/holeON",
+    "microjoint": "Manual2mm/auto-startOFF; one pick at bottom of compensated hole5",
+    "application_order": "Compensation first, then Microjoint; reverse order not tested",
+    "restored": "0mm/All/Auto/90deg/extendedON/Max/cutoffON/holeON;30 PNG byte-identical to07. Manual2/OFF unchanged"
+  },
+  "observed": {
+    "before": "16 solid compensated contour with one gap and white reference;17 only5 selected",
+    "clear": "19 Clear compensation logs Delete compensation;20 original-size contour retains gap; no warning/dialog",
+    "undo": "21 one actual Undo logs Undo: Delete compensation; inset compensation and gap return",
+    "control": "Preexisting unselected hole4 gap retained across setup/Clear/Undo/cleanup",
+    "geometry_boundary": "Display only. In20 row386 and21 row378 missing green atx864..872 inclusive; edge returns by8 raster rows.16vs21 has exactly3 red-marker-to-green overlay differences. No native endpoint measurement, physical width/projection/formula assertion."
+  },
+  "restoration": {
+    "own_edits_undone": 4,
+    "undo_steps": [
+      "21 Delete compensation",
+      "22 Manual microjoint",
+      "23 Compensate",
+      "29 Compensate (zero parameter-restore application28)"
+    ],
+    "latest_app_image": "37-final.png: whole part/no selection/modal/checksOFF/Results empty; preexisting4gap retained,5closed; zoom restored",
+    "after_interruption": "Fresh inventory and36 capture; one scroll+240 to37; no repeated geometry command. Same process IDs remained observable; no claim of Save/Open persistence or a proven full OS reboot.",
+    "history": "Changed. Next Undo belongs to preexisting Manual microjoint; do not execute.",
+    "hidden_geometry_metadata_cache_nc_disk": "UNVERIFIED"
+  },
+  "transport": {
+    "doctor": "PASS before survey",
+    "native_input_actions": {
+      "scroll": 2,
+      "set_value": 2
+    },
+    "receipt_count": 23,
+    "receipt_statuses": {
+      "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED": 20,
+      "REFUSED_OR_FAILED": 3
+    },
+    "fallback_actions": {
+      "click": 20,
+      "escape": 2,
+      "popup-click": 1
+    },
+    "all_input_packets": "23 packets, each requested2/inserted2; zero replays",
+    "capture_failures": "Three input receipts have after-capture failures:05 wrong expected title,11 modal occlusion,30 foreground. Inputs already sent; no retry. Fresh07/13 recover first two;36 later confirms final Cancel closed modal.",
+    "native_capture": "UNVERIFIED after3timeout attempts including1reset; no further native capture retries",
+    "ax_history": "Stale relative to visible log; excluded from current history proof",
+    "fallback_recovery": "Standalone capture also refused during pre-interruption foreground/occlusion; fresh36 after resume succeeds with unchanged guards/helper/security"
+  },
+  "images": [
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/01-entry.png",
+      "sha256": "77853d3affd7d013bb0ffd631305549294f0e0b3b6ea9017ef84a48456cb4eb3",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795119096.4338324,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/02-resume.png",
+      "sha256": "aba29acff8cbe8ea7afbfbee8f3a054ba39bfce58ea21792133b2e3098172d33",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795126929.0429385,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/03-before-zoom.png",
+      "sha256": "aba29acff8cbe8ea7afbfbee8f3a054ba39bfce58ea21792133b2e3098172d33",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795126958.5651698,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/04-zoom.png",
+      "sha256": "0007c339b40aff9f57a6742c452e7df31049eab1e2aa99f0de9ac2b7ea3c8821",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795126972.3190525,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/05-select5.png",
+      "sha256": "ff576cc63d6ace0c79a2975909e2eb3f78935ae2b32aa82acafb397b7daae721",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795126985.4682355,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/07-comp-form-recovered.png",
+      "sha256": "8b80471823c1ccedfd0734177eb51c146e2cd73048ffa341a1b0f2407173d92e",
+      "window": {
+        "hwnd": 21235396,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127017.9237463,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/08-comp2.png",
+      "sha256": "b9a4039b880a7a6abb72dc2062c3a88593db3f6c5857ea14aa87dc1d34d56001",
+      "window": {
+        "hwnd": 21235396,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127031.3870049,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/09-comp-selected.png",
+      "sha256": "545de5fa1a8f160f0e84004719ab42b107e9da63f5fec64c2ec84d4cb7b480dd",
+      "window": {
+        "hwnd": 21235396,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127042.2945817,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/10-comp-ready.png",
+      "sha256": "57beb649f882a4a7e957c9c7490ed823c465a2d8815e2d78bf3d7eb6b24896da",
+      "window": {
+        "hwnd": 21235396,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127052.7706513,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/11-comp-applied.png",
+      "sha256": "ac4e52a61512f859c9da7c5ac19b0c76b557ff6ddc550833a52591cc46cdce6a",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127065.198706,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/13-micro-form-recovered.png",
+      "sha256": "a2e4e001e38a98aad26eeaed8dd53289c316b0a0c1a2e8b66ca17938442785bb",
+      "window": {
+        "hwnd": 9437934,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Set microjoint size",
+        "rect": [
+          524,
+          255,
+          841,
+          472
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        317,
+        217
+      ],
+      "captured_at": 1795127093.3577623,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/14-placing.png",
+      "sha256": "2e0296ac3a7c5ef6253eb0ed7671adc987b3c16576b732230331f0f0d152516b",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127104.2869256,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/15-comp-micro-gap.png",
+      "sha256": "54272fe2041e37c05e5435b783b0cca97006d0ed4b083965e310c38f78866c5c",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127115.178066,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/16-comp-micro-solid.png",
+      "sha256": "665b66a7c889dc63e60d4bf4058b1ace4042ed5178c5d51db632fc07879f1e82",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127125.636383,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/17-selected-comp-micro.png",
+      "sha256": "89c35b1359557573d7b0aef078b856d4d036af18374f62b3242075bcff9c6005",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127145.233321,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/18-clear-menu.png",
+      "sha256": "57460f67efffaa9b315c5b9a14361943fc0298018538d4dc4a5a9219010305ca",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127164.0532148,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/19-clear-comp.png",
+      "sha256": "d874343f0b28d06c68b7706a899f2a529111c0be842685d7c49485c3db18ce2d",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127176.276984,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/20-clear-comp-solid.png",
+      "sha256": "270111dc69db63f3e349a5495bf6cbd36389e1ea22ef5f34ca5a6c838d62e093",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127188.965334,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/21-undo-clear-comp.png",
+      "sha256": "add3e0e50d5b486b8a6b9084d07f28cea11a6998f29e0184b042315489873b2e",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127204.8361547,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/22-undo-own-micro.png",
+      "sha256": "489d28aa83893fcae254771b1f7001377ceadf306be796a0cf84debc2ea6c497",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127242.8469074,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/23-undo-own-comp.png",
+      "sha256": "979cecde7b373b08b917225097b4c39a7f1922a5d15a5c6cece95ce433ee5741",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127253.6128068,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/24-restore-form.png",
+      "sha256": "aad6abcecaf9d93b806480fcbaadb70dcc98438410b27efabfd0a72cb53303d0",
+      "window": {
+        "hwnd": 13635470,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127270.817599,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/25-restore-zero.png",
+      "sha256": "0a238b715878df2b73b73772ed7565aa90517479ffe35993d29c3b618cb537bb",
+      "window": {
+        "hwnd": 13635470,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127285.9829025,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/26-restore-all.png",
+      "sha256": "c3553bd1b80248150bee1f88cb39f4b3d93b56c2922bc111094746e3a66063e9",
+      "window": {
+        "hwnd": 13635470,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127301.050429,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/27-restored-ready.png",
+      "sha256": "a9e0d911a52bf44f47bbd7a82212cf36dcd1bf488e8fc70d96721d0d2faeec5a",
+      "window": {
+        "hwnd": 13635470,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127312.8232472,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/28-restore-apply.png",
+      "sha256": "b2ea27c6d19d49475925efaced769f9d82ce81e8197134aa73d5385102910c6d",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127324.8277478,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/29-undo-restore.png",
+      "sha256": "d2dafe12015d218a2496a8ccc9cd082815517f457813fa6717a6f113085a72be",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795127337.5960152,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/30-form-verified.png",
+      "sha256": "8b80471823c1ccedfd0734177eb51c146e2cd73048ffa341a1b0f2407173d92e",
+      "window": {
+        "hwnd": 19335770,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "Cutting seam compensation",
+        "rect": [
+          480,
+          169,
+          886,
+          559
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        406,
+        390
+      ],
+      "captured_at": 1795127351.178759,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/36-post-interruption.png",
+      "sha256": "f4943c07451e3f51229480999bf6f4ed2db1d3d3637f41cad4880348fde900d7",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795148179.1900606,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    },
+    {
+      "path": "debug_output/gp12-clear-compensation-20261120/37-final.png",
+      "sha256": "1e72c0d13d0d2316649fd2fcf20b5907a2cf706e3ae43964277fe993c42164af",
+      "window": {
+        "hwnd": 8064638,
+        "pid": 23776,
+        "exe": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe",
+        "title": "EmpowerTubekit",
+        "rect": [
+          20,
+          0,
+          1384,
+          726
+        ],
+        "visible": true,
+        "iconic": false
+      },
+      "dimensions": [
+        1364,
+        726
+      ],
+      "captured_at": 1795148208.7415419,
+      "visually_opened": true,
+      "note": "01 inherited entry reopened; 02+ current continuation"
+    }
+  ],
+  "derived_comparison": {
+    "path": "debug_output/gp12-clear-compensation-20261120/COMPARISON-16-20-21.png",
+    "sha256": "78e805fbbad19ccbf851335f05655979c1c8e94c062f1168b7dacd94562f7d50",
+    "opened": true,
+    "type": "Labeled crop enlargement of real16/20/21; not independent native evidence"
+  },
+  "visual_log_transcript": [
+    {
+      "image_prefix": "11",
+      "text": "(11/20 05:24:21) Command: Compensate"
+    },
+    {
+      "image_prefix": "11",
+      "text": "(11/20 05:24:21) Complete"
+    },
+    {
+      "image_prefix": "14",
+      "text": "(11/20 05:25:00) Command: Microjoint"
+    },
+    {
+      "image_prefix": "16",
+      "text": "(11/20 05:25:22) Command: Cancel microjoint"
+    },
+    {
+      "image_prefix": "19",
+      "text": "(11/20 05:26:13) Command: Delete compensation"
+    },
+    {
+      "image_prefix": "21",
+      "text": "(11/20 05:26:41) Undo: Delete compensation"
+    },
+    {
+      "image_prefix": "22",
+      "text": "(11/20 05:27:19) Undo: Manual microjoint"
+    },
+    {
+      "image_prefix": "23",
+      "text": "(11/20 05:27:30) Undo: Compensate"
+    },
+    {
+      "image_prefix": "28",
+      "text": "(11/20 05:28:41) Command: Compensate"
+    },
+    {
+      "image_prefix": "28",
+      "text": "(11/20 05:28:41) Complete"
+    },
+    {
+      "image_prefix": "29",
+      "text": "(11/20 05:28:54) Undo: Compensate"
+    }
+  ],
+  "log_boundary": "11 lines transcribed from inspected PNGs; not a fresh full AX log or prefix-equality proof",
+  "raster_checks": {
+    "preexisting_hole4_04_11": {
+      "a": "04-zoom.png",
+      "b": "11-comp-applied.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "preexisting_hole4_04_16": {
+      "a": "04-zoom.png",
+      "b": "16-comp-micro-solid.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "preexisting_hole4_04_20": {
+      "a": "04-zoom.png",
+      "b": "20-clear-comp-solid.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "preexisting_hole4_04_21": {
+      "a": "04-zoom.png",
+      "b": "21-undo-clear-comp.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "preexisting_hole4_04_23": {
+      "a": "04-zoom.png",
+      "b": "23-undo-own-comp.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "preexisting_hole4_04_28": {
+      "a": "04-zoom.png",
+      "b": "28-restore-apply.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "preexisting_hole4_04_29": {
+      "a": "04-zoom.png",
+      "b": "29-undo-restore.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "target5_restored_23": {
+      "a": "04-zoom.png",
+      "b": "23-undo-own-comp.png",
+      "roi_xyxy": [
+        844,
+        298,
+        915,
+        391
+      ],
+      "green_pixels_a": 301,
+      "green_pixels_b": 301,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "target5_restored_28": {
+      "a": "04-zoom.png",
+      "b": "28-restore-apply.png",
+      "roi_xyxy": [
+        844,
+        298,
+        915,
+        391
+      ],
+      "green_pixels_a": 301,
+      "green_pixels_b": 301,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "target5_restored_29": {
+      "a": "04-zoom.png",
+      "b": "29-undo-restore.png",
+      "roi_xyxy": [
+        844,
+        298,
+        915,
+        391
+      ],
+      "green_pixels_a": 301,
+      "green_pixels_b": 301,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "undo_target16_21": {
+      "a": "16-comp-micro-solid.png",
+      "b": "21-undo-clear-comp.png",
+      "roi_xyxy": [
+        844,
+        298,
+        915,
+        391
+      ],
+      "green_pixels_a": 266,
+      "green_pixels_b": 269,
+      "changed_green_pixels": 3,
+      "difference_bbox_xyxy": [
+        873,
+        378,
+        876,
+        379
+      ]
+    },
+    "clear_changes_target16_20": {
+      "a": "16-comp-micro-solid.png",
+      "b": "20-clear-comp-solid.png",
+      "roi_xyxy": [
+        844,
+        298,
+        915,
+        391
+      ],
+      "green_pixels_a": 266,
+      "green_pixels_b": 283,
+      "changed_green_pixels": 549,
+      "difference_bbox_xyxy": [
+        847,
+        301,
+        899,
+        388
+      ]
+    },
+    "zoomed_viewport_restored04_29": {
+      "a": "04-zoom.png",
+      "b": "29-undo-restore.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1337,
+        599
+      ],
+      "green_pixels_a": 1945,
+      "green_pixels_b": 1945,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "post_interruption_target29_36": {
+      "a": "29-undo-restore.png",
+      "b": "36-post-interruption.png",
+      "roi_xyxy": [
+        844,
+        298,
+        915,
+        391
+      ],
+      "green_pixels_a": 301,
+      "green_pixels_b": 364,
+      "changed_green_pixels": 63,
+      "difference_bbox_xyxy": [
+        850,
+        301,
+        882,
+        303
+      ]
+    },
+    "post_interruption_control29_36": {
+      "a": "29-undo-restore.png",
+      "b": "36-post-interruption.png",
+      "roi_xyxy": [
+        674,
+        298,
+        745,
+        391
+      ],
+      "green_pixels_a": 345,
+      "green_pixels_b": 345,
+      "changed_green_pixels": 0,
+      "difference_bbox_xyxy": null
+    },
+    "entry02_final37_viewport": {
+      "a": "02-resume.png",
+      "b": "37-final.png",
+      "roi_xyxy": [
+        305,
+        134,
+        1337,
+        599
+      ],
+      "green_pixels_a": 2327,
+      "green_pixels_b": 2230,
+      "changed_green_pixels": 97,
+      "difference_bbox_xyxy": [
+        853,
+        300,
+        880,
+        318
+      ]
+    }
+  },
+  "undo_overlay_differences": [
+    {
+      "xy": [
+        873,
+        378
+      ],
+      "before_rgb": [
+        255,
+        0,
+        0
+      ],
+      "after_rgb": [
+        0,
+        223,
+        0
+      ]
+    },
+    {
+      "xy": [
+        874,
+        378
+      ],
+      "before_rgb": [
+        255,
+        0,
+        0
+      ],
+      "after_rgb": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "xy": [
+        875,
+        378
+      ],
+      "before_rgb": [
+        255,
+        0,
+        0
+      ],
+      "after_rgb": [
+        0,
+        255,
+        0
+      ]
+    }
+  ],
+  "raster_boundary": "Whole zoomed viewport04vs29 zero green-mask difference. Post-resume29vs36 target63 pixels at[850,301,882,303] where cursor halo had covered top edge.02vs37 viewport97 pixels at[853,300,880,318], current cursor/halo. Differences retained, not masked. No whole-image equality.",
+  "processes": {
+    "retained_preexisting": [
+      23776,
+      22856
+    ],
+    "created": [],
+    "closed": [],
+    "reason": "TubeKit retained for ongoing reference survey; user R51 untouched; post-interruption inventory saved separately"
+  },
+  "remaining": [
+    "Exact physical gap endpoints/width/remap policy; reverse application order; Shrink/Expand/Round/extended and curved/seam/corner targets",
+    "Clear compensation empty/no-process/repeat/multiselect/checked/all/nest/source-sharing",
+    "Other8visible Clear branches and broader process/cache/NC/SaveOpen behavior"
+  ],
+  "next_proposed": "GP-12 — Clear leadin trên contour có Lead-in + Microjoint; kiểm phần được giữ lại và một Undo. Chưa chạy.",
+  "product_build_tests": "NOT_RUN; no product/helper/SDK/OCCT/approval changes"
+}

@@ -1,0 +1,45 @@
+{
+  "status": "CAPTURED_VISUAL_INSPECTION_REQUIRED",
+  "binary": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\out\\build\\windows-cam\\bin\\Debug\\laser-tube-cam-ui-r49.exe",
+  "binarySha256": "81BB685EF485E0D629DA849C99C1C98D65BBA47DD3CE478567330538F239ADBA",
+  "baseline": "TK-VIEW-012/VW-R01-P1",
+  "baselineManifestSha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140",
+  "preexistingWindows": [],
+  "instancePolicy": "Each state requires its own closed deterministic diagnostic; no user app is reused or closed",
+  "states": [
+    {
+      "state": "pseudo-selected",
+      "run": "debug_output/qt-workspace-r02/vw49-pseudo-selected-r49c02/RUN.json",
+      "pid": 18156,
+      "actual": "debug_output/qt-workspace-r02/vw49-pseudo-selected-r49c02/client.png",
+      "actualSha256": "2F719BA05953C2DDB4FFF5B7ADF7E027A3400E9F790E4B99BB71C30E951E0EB9",
+      "visualStatus": "UNVERIFIED",
+      "imageViewed": false,
+      "projectInvariant": true,
+      "processExited": true
+    },
+    {
+      "state": "pseudo-select",
+      "run": "debug_output/qt-workspace-r02/vw49-pseudo-select-r49c02/RUN.json",
+      "pid": 14000,
+      "actual": "debug_output/qt-workspace-r02/vw49-pseudo-select-r49c02/client.png",
+      "actualSha256": "347E8DD3198AEFE5872F3DC352B9D45322EF8E70F51DB1C8D0A9603EA35C1299",
+      "visualStatus": "UNVERIFIED",
+      "imageViewed": false,
+      "projectInvariant": true,
+      "processExited": true
+    },
+    {
+      "state": "pseudo-advanced",
+      "run": "debug_output/qt-workspace-r02/vw49-pseudo-advanced-r49c02/RUN.json",
+      "pid": 14372,
+      "actual": "debug_output/qt-workspace-r02/vw49-pseudo-advanced-r49c02/client.png",
+      "actualSha256": "58E731A0197C5F5051CD4852C7617295A5E4A4CBFC671FE7CB01A74E713100E7",
+      "visualStatus": "UNVERIFIED",
+      "imageViewed": false,
+      "projectInvariant": true,
+      "processExited": true
+    }
+  ],
+  "finalWindows": []
+}

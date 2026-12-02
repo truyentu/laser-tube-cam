@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "contract_id": "TUBEKIT-SETTINGS-LAYERS-V1",
+  "status": "CONTRACT_READY_FOR_REVIEW",
+  "design_approval": "NOT_REVIEWED",
+  "registry_modified": false,
+  "spec": "docs/spec-tubekit-settings-layers-v1.md",
+  "path_base": "project root",
+  "planning_ids_not_registry_ids": true,
+  "user_decisions": [
+    {
+      "scope": "fixed catalogue count only",
+      "value": 8,
+      "user_quote": "8 layer c? ??nh (?? xu?t)",
+      "date": "2026-11-10"
+    }
+  ],
+  "target": {
+    "language": "en-US",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "cam_machine_separate": true
+  },
+  "catalogue": {
+    "fixed_count": 8,
+    "dynamic_add_delete_reorder": false,
+    "name_max_codepoints": 40,
+    "name_trimmed_nonempty_no_controls": true,
+    "duplicate_display_names_colors_allowed": true,
+    "color_format": "#RRGGBB",
+    "initially_all_visible": true,
+    "individual_visibility_controls": "DEFERRED",
+    "layers": [
+      {
+        "id": "layer-01",
+        "slot": 1,
+        "name": "Default Cut",
+        "color": "#00FF00",
+        "intent": "cut",
+        "role": "default-cut",
+        "intent_editable": false,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-02",
+        "slot": 2,
+        "name": "Layer 2",
+        "color": "#FFFF00",
+        "intent": "cut",
+        "role": null,
+        "intent_editable": true,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-03",
+        "slot": 3,
+        "name": "Layer 3",
+        "color": "#0000FF",
+        "intent": "cut",
+        "role": null,
+        "intent_editable": true,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-04",
+        "slot": 4,
+        "name": "Layer 4",
+        "color": "#8383FF",
+        "intent": "cut",
+        "role": null,
+        "intent_editable": true,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-05",
+        "slot": 5,
+        "name": "Layer 5",
+        "color": "#00FFFF",
+        "intent": "cut",
+        "role": null,
+        "intent_editable": true,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-06",
+        "slot": 6,
+        "name": "Layer 6",
+        "color": "#FF00FF",
+        "intent": "cut",
+        "role": null,
+        "intent_editable": true,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-07",
+        "slot": 7,
+        "name": "Layer 7",
+        "color": "#FF0000",
+        "intent": "cut",
+        "role": null,
+        "intent_editable": true,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      },
+      {
+        "id": "layer-08",
+        "slot": 8,
+        "name": "Mark / Engrave",
+        "color": "#FF7F38",
+        "intent": "engrave",
+        "role": "default-mark",
+        "intent_editable": false,
+        "suggested": {
+          "feedrate": null,
+          "power": null,
+          "pierceTime": null
+        }
+      }
+    ]
+  },
+  "assignment": {
+    "reference_fields": [
+      "partId",
+      "topologyEpoch",
+      "localContourId"
+    ],
+    "scopes": [
+      "selected",
+      "all-current-part"
+    ],
+    "default_scope": "selected",
+    "geometry_filters": [
+      "all",
+      "cutoff",
+      "hole",
+      "mark"
+    ],
+    "initial_target": "layer-01",
+    "result_context_allowed": false,
+    "checks_and_view_visibility_are_scope": false,
+    "apply_only_differing_bindings": true,
+    "whole_contour_only": true
+  },
+  "suggestions": {
+    "units": {
+      "feedrate": "mm/min",
+      "power": "W",
+      "pierceTime": "ms"
+    },
+    "optional_fields": [
+      "feedrate",
+      "power",
+      "pierceTime"
+    ],
+    "blank_means": null,
+    "validation": {
+      "feedrate": "finite >0",
+      "power": "finite >0",
+      "pierceTime": "finite >=0 for Cut; unset for Engrave",
+      "parse": "Complete en-US numeric input; no partial/comma/unit/nonfinite strings",
+      "machine_maximum": "Not invented; engine capability/range checked separately"
+    },
+    "resolution": "assigned-layer suggestions only",
+    "numeric_fallback": null,
+    "legacy_defaults_used": false,
+    "cut_required": [
+      "feedrate",
+      "power",
+      "pierceTime"
+    ],
+    "engrave_required": [
+      "feedrate",
+      "power"
+    ],
+    "engrave_piercing": "not applicable; disabled/unset",
+    "incomplete_valid_data_can_be_saved": true,
+    "unsupported_preview": "UNAVAILABLE, no fresh output",
+    "intent_change_clears_all_suggestions_in_draft": true
+  },
+  "revision_policy": {
+    "name_color": "content once; no Craft bump or geometric result stale",
+    "assignment": "content once; current part Craft once; affected result stale",
+    "intent_suggestions": "content once; each referring part Craft once; affected result stale",
+    "unused_layer_process_change": "content once; no part/result bump",
+    "reasons": [
+      "LayerAssignmentChanged",
+      "LayerIntentChanged",
+      "LayerSuggestionsChanged"
+    ],
+    "separate_process_revision": false,
+    "suggestions_only_policy": "Deliberately conservative aggregate Craft invalidation, including affected Nest",
+    "preserve": [
+      "geometry",
+      "topologyEpoch",
+      "demand",
+      "result rows",
+      "locks",
+      "placements",
+      "committed order"
+    ],
+    "no_commit": [
+      "cancel",
+      "invalid",
+      "no-op",
+      "view-only"
+    ],
+    "auto_stages": false
+  },
+  "functions": [
+    {
+      "id": "SL-01",
+      "title": "Edit project layers",
+      "trigger": [
+        "Settings > Project layers",
+        "Layer-panel Settings"
+      ],
+      "input": "Catalogue row name/color/intent and SL-03 suggestions",
+      "units": "See SL-03",
+      "precondition": "Stopped/not busy; captured generation/content token matches. No current part required.",
+      "result": "Atomic Apply all changed rows and close; content revision once; deduplicated affected-part Craft revision for process edits.",
+      "cancel": "Cancel/close/Escape discards complete draft including edits on other rows.",
+      "error": "Invalid/protected field or context token mismatch keeps dialog open and commits nothing. No-op disabled.",
+      "data_effect": "CamProject catalogue; name/color metadata separated from process edits.",
+      "evidence": "PROPOSED target adaptation; native source09-15 is mapping context only."
+    },
+    {
+      "id": "SL-02",
+      "title": "Assign contour layer",
+      "trigger": [
+        "Explicit Assign layer action"
+      ],
+      "input": "Captured current PartId/epoch/selection; Selected or All current-part contours; geometry filter All/Cutoff/Hole/Mark; target LayerId (initial L1)",
+      "units": "Counts are unique contour references, not placements/repeats",
+      "precondition": "Stopped/not busy; current Part context; current inventory; full references and captured selection/context/document token valid.",
+      "result": "Preview matched/changed counts, Mixed before state and affected results; Apply changes only differing target refs atomically and closes.",
+      "cancel": "Cancel/close/Escape preserves bindings, selection and revisions.",
+      "error": "No targets/already assigned disables Apply; cross-part/unknown layer/epoch or context change rejects whole request. Result/no-part context disabled.",
+      "data_effect": "Part ContourRef->LayerId; geometry/kind/demand/order/locks preserved; affected results stale.",
+      "evidence": "PROPOSED whole-contour simplification; manual55-56 describes segment layers; B07 identity and per-part Craft boundaries preserved."
+    },
+    {
+      "id": "SL-03",
+      "title": "Optional preview suggestions",
+      "trigger": [
+        "Suggestions section in SL-01"
+      ],
+      "input": "Optional feedrate, power, pierceTime; intent change clears staged values",
+      "units": {
+        "feedrate": "mm/min",
+        "power": "W",
+        "pierceTime": "ms"
+      },
+      "precondition": "Same draft/Apply/token as SL-01; valid incomplete suggestions may persist.",
+      "result": "Assigned-layer-only resolution; Cut requires3fields; Engrave feedrate/power and no piercing. Missing fields/capability means unavailable preview.",
+      "cancel": "Shared editor Cancel discards all changes.",
+      "error": "Nonfinite/partial/invalid unit numeric or nonpositive feed/power/negative time rejects commit; Engrave pierceTime must be unset.",
+      "data_effect": "Optional project suggestions, no real recipe or implicit CAM execution; conservative affected-part Craft revision.",
+      "evidence": "PROPOSED ADR-002/003 adaptation; recipe editor not observed in surveyed native states."
+    },
+    {
+      "id": "SL-04",
+      "title": "Settings ownership and view-only swatch",
+      "trigger": [
+        "Settings summary",
+        "Single-click swatch"
+      ],
+      "input": "View LayerId only; fixed unit/language summary",
+      "units": {
+        "length": "mm",
+        "angle": "deg",
+        "language": "en-US"
+      },
+      "precondition": "Swatch stopped per existing workspace guards; editor guards via SL-01.",
+      "result": "Swatch changes WorkspaceState only; no assignment/default/dirty/stale. Summary read-only.",
+      "cancel": "Editor Cancel returns prior context; no pending destination or draft survives New/Open.",
+      "error": "Invalid LayerId/busy rejects input; dirty New/Open follows B06/B07 Save/Discard/Cancel.",
+      "data_effect": "View state versus project process data kept separate.",
+      "evidence": "APPROVED B07 TK-F10 view-only behavior; new settings entry/summary PROPOSED."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "SL-A01",
+      "scenario": "New catalogue/roles/visible/clean",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A02",
+      "scenario": "Rename/recolor keeps assignments/freshness",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A03",
+      "scenario": "Invalid name/color/protected intent rejected",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A04",
+      "scenario": "Cross-row draft Cancel/close/Escape/no-op",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A05",
+      "scenario": "Swatch view versus Create default",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A06",
+      "scenario": "Same c1 different parts isolated assignment",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A07",
+      "scenario": "All-current-part geometry filter and count",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A08",
+      "scenario": "Selected-empty/filter-empty/already-assigned",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A09",
+      "scenario": "Result/no-part Assign disabled; settings inspect",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A10",
+      "scenario": "Mixed binding preview and atomic Apply/Cancel",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A11",
+      "scenario": "Unknown/cross-part/epoch/context/selection/generation rejection",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A12",
+      "scenario": "Shared intent edit clears suggestions and bumps once per part",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A13",
+      "scenario": "Unused-layer edit no result invalidation",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A14",
+      "scenario": "Unset suggestions and no implicit fallback",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A15",
+      "scenario": "Finite numeric validation and explicit0ms",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A16",
+      "scenario": "Engrave no-pierce/capability-aware unavailable",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A17",
+      "scenario": "Suggestions conservative stale policy",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A18",
+      "scenario": "Cancel/error preserves revisions and selection",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A19",
+      "scenario": "Import marking/mapping/acknowledgment/Cancel",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A20",
+      "scenario": "Mixed-segment or unsupported import blocked truthfully",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A21",
+      "scenario": "Stale lock Nest/export/playback guards; Save keeps stale",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A22",
+      "scenario": "Multi-row transaction deduplicates revision/reasons",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A23",
+      "scenario": "Snapshot round-trip/invalid snapshot atomicity",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    },
+    {
+      "id": "SL-A24",
+      "scenario": "Dirty New/Open Cancel and fixed summary",
+      "status": "PLANNED_NOT_RUN",
+      "details": "See same ID in spec acceptance matrix"
+    }
+  ],
+  "open_native": [
+    "selected-contour/different-layer assignment",
+    "total cardinality/rename/color/recipe location",
+    "changed-value Cancel/Confirm/validation/persistence",
+    "manual edition and live build match"
+  ],
+  "deferred": [
+    "dynamic catalogue",
+    "segment/topology editing",
+    "unit conversion/editable language/tolerance tuning",
+    "material/gas/machine recipe library",
+    "individual visibility tools",
+    "global/part/contour suggestion overrides",
+    "split preview-only revision",
+    "hardware/controller operation"
+  ],
+  "io_boundaries": {
+    "html": "B07-style tab-only deep-copy fixture, no real file claim",
+    "future_project": "all8records plus active bindings; strict validation before replace",
+    "future_job": "referenced-layer closure subset only; machine-neutral optional suggestions",
+    "technical_gates": [
+      "G0 envelope/version/assets",
+      "ADR-002 normal/arc before production exchange"
+    ],
+    "power_adapter_gate": "CLPoint/MachinePoint legacy power comments allow W or percent; target W requires explicit engine adapter validation before fresh preview"
+  },
+  "implementation_started": false,
+  "import_policy": {
+    "no_layer_evidence": "all new contours -> layer-01",
+    "recognize_marking_off": "Ignore source layer/marking semantics; mapping table disabled; all new contours -> layer-01",
+    "recognize_marking_on": "Explicit supported source-key->target table first; otherwise verified Mark -> layer-08, cutting -> layer-01",
+    "unknown_source_key": "Requires preview warning + acknowledgment of verified Mark->L8 or other->L1 fallback",
+    "mixed_segment_mapping": "Reject without flatten/split in V1",
+    "unknown_target_id": "Reject before commit",
+    "unsupported_reader_capability": "Disable option with reason; never claim mapping preserved",
+    "cancel": "No append or mutation",
+    "structural_guard_precedes_options": true
+  }
+}

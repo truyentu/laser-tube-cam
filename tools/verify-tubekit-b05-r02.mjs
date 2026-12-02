@@ -1,0 +1,21 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import {readRegistry,verifyProject} from '../docs/skills/inspire/scripts/project.mjs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').toUpperCase();
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
+const base='docs/drafts/tubekit/B05/review/SORT-R02-P1',m=read(base+'/REVIEW_SNAPSHOT.json'),d=read(base+'/REVIEW_DATA.json');
+assert.equal(m.screen_id,'TK-SORT-005');assert.equal(m.baseline_id,'TK-SORT-005-B05-R02-P1');assert.equal(m.approval,'NOT_REVIEWED');assert.equal(d.variants.length,10);assert.equal(d.functions.length,5);assert.deepEqual(d.functions,m.functions);assert.deepEqual(read(base+'/FUNCTIONS.json').functions,m.functions);
+assert.deepEqual(walk(base).map(p=>path.relative(base,p).replaceAll('\\','/')).sort(),m.artifacts.map(a=>a.path).concat('REVIEW_SNAPSHOT.json').sort());
+for(const a of m.artifacts)assert.equal(sha(base+'/'+a.path),a.sha256.toUpperCase(),'B05 package drift: '+a.path);
+for(const s of m.sources)assert.equal(sha('docs/'+s.path),s.sha256.toUpperCase());
+const local=url=>{assert(!/^[a-z]+:|^\/\//i.test(url));const p=path.resolve(base,decodeURIComponent(url.split(/[?#]/)[0]));assert(!path.relative(path.resolve(base),p).startsWith('..'));assert(fs.statSync(p).isFile());};
+for(const v of d.variants){assert.equal(v.language,'en-US');for(const u of [v.source.image,v.source.page,v.draft.html,v.draft.image])local(u);const png=fs.readFileSync(base+'/'+v.draft.image);assert.equal(png.readUInt32BE(16),1366);assert.equal(png.readUInt32BE(20),768);}
+const embedded=JSON.parse(fs.readFileSync(base+'/REVIEW.html','utf8').match(/<script id="inspire-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);assert.deepEqual(embedded.data,d);
+const obs=read(base+'/source/OBSERVATIONS.json');assert.equal(obs.images.length,28);assert.deepEqual(obs.manual.physical_pages,[71,72,77]);for(const i of obs.images){assert.equal(i.viewed,true);assert.equal(sha(base+'/source/'+i.file),i.sha256);}
+const q=read(base+'/CAPTURE-REPORT.json');assert.equal(q.status,'PASS');assert.equal(q.steps,98);assert.equal(q.results.length,17);for(const r of q.results){assert.equal(r.status,'PASS');assert.equal(r.metrics.scrollWidth,1366);assert.equal(r.metrics.scrollHeight,768);assert.equal(r.errors.length,0);}
+const registry=readRegistry(process.cwd()).registry,e=registry.screens.find(x=>x.id==='TK-SORT-005');assert.equal(e.layout,'APPROVED');assert.equal(e.functions,'APPROVED');assert.equal(e.baseline_id,m.baseline_id);assert.equal(e.draft,base.replace('docs/','')+'/REVIEW.html');
+const frozen='docs/approved/TK-SORT-005/B05-R02-P1';for(const a of m.artifacts)assert.equal(sha(frozen+'/'+a.path),a.sha256.toUpperCase(),'Frozen B05 differs from reviewed bytes: '+a.path);assert.equal(sha(frozen+'/REVIEW_SNAPSHOT.json'),sha(base+'/REVIEW_SNAPSHOT.json'));
+for(const file of ['OPEN-REVIEW.html','docs/drafts/INDEX.html',base+'/REVIEW.html'])for(const x of fs.readFileSync(file,'utf8').matchAll(/(?:href|src)="([^"#]+)"/g)){assert(!/^[a-z]+:/i.test(x[1]));assert(fs.statSync(path.resolve(path.dirname(file),decodeURIComponent(x[1].split(/[?#]/)[0]))).isFile());}
+const prior=[];for(const [b,k]of [['B04','NEST'],['B05','SORT'],['B06','FILES']]){const p=`docs/drafts/tubekit/${b}/review/${k}-R01-P1`,old=read(p+'/REVIEW_SNAPSHOT.json');for(const a of old.artifacts)assert.equal(sha(p+'/'+a.path),a.sha256.toUpperCase());prior.push({batch:b,artifacts:old.artifacts.length});}
+const approved=verifyProject(process.cwd());assert.equal(approved.status,'PASS');assert.equal(approved.checked.length,9);
+const final='docs/drafts/tubekit/B05/R02/FINAL-PACKAGE-QA.json';if(fs.existsSync(final)){const p=read(final);assert.equal(p.status,'PASS');assert.equal(p.steps,82);assert.equal(p.results.length,7);assert(p.results.every(x=>x.status==='PASS'&&x.errors.length===0));}
+console.log(JSON.stringify({status:'PASS',candidate:base,states:10,functions:5,artifacts:m.artifacts.length,source_images:28,manual_pages:3,authoring_steps:98,hashes:'PASS',inventory:'PASS',links:'PASS',preserved_R01:prior,approved:approved.checked},null,2));

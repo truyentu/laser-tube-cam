@@ -5,6 +5,7 @@
 #include <geometry/api/ITubeAnalyzer.h>
 #include <geometry/api/ICurveOperations.h>
 #include <geometry/api/IStepReader.h>
+#include <geometry/api/IPartBuilder.h>
 #include <recognition/RecognitionStage.h>
 #include <wrapping/DxfWrapStage.h>
 #include <unwrap/UnwrapStage.h>
@@ -55,6 +56,20 @@ void PipelineRunner::rebuildFrom(TubeDocument& doc, PipelineStage stage) {
             auto result = wrapStage.execute(doc.importedGeom, doc.profile, *mapper);
             if (result.success) {
                 doc.features = std::move(result.features);
+            }
+        } else if (doc.importedGeom.isDrawn() && doc.importedGeom.drawSpec) {
+            // Vẽ part parametric → dựng shape → inject vào analyzer → Recognition (tái dùng)
+            auto builder = GeometryFactory::createPartBuilder();
+            auto buildResult = builder->buildInto(*doc.importedGeom.drawSpec, *analyzer);
+            if (buildResult.isOk()) {
+                analyzer->healTopology(tol::healing);
+                RecognitionStage recogStage;
+                auto result = recogStage.execute(*analyzer, doc.profile);
+                if (result.success) {
+                    doc.features = std::move(result.features);
+                    doc.seamAngle = result.seamAngle;
+                    mapper->setSeamAngle(doc.seamAngle);
+                }
             }
         }
         doc.pipelineState.stageValid[1] = true;

@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B04/R02/prototype.html?state=loaded",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#part-check-2",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#new-stock",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#stock-profile",
+      "value": "2",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#stock-length-2",
+      "value": "500",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "0 placements",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#place-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#context-summary",
+      "text": "1 placements",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-2",
+      "text": "0 unplaced",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#place-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#dialog-content",
+      "text": "already placed",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-cancel",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#placement-0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#remove-placement",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-2",
+      "text": "1 unplaced",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#place-part",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#remaining-2",
+      "text": "0 unplaced",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\4dc1f3bf-9ecb-4b71-a076-2ecc459d1a6e",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b04-focused-qa-20261109T164214672Z\\flow-manual.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

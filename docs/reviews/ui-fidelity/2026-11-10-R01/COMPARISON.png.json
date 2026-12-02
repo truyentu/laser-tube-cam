@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/reviews/ui-fidelity/2026-11-10-R01/COMPARISON.html",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1600,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1600,
+    "innerHeight": 1000,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1585,
+    "scrollHeight": 2049,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1600,
+    "height": 1000
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "assertText",
+      "selector": ".warning",
+      "text": "R01 REQUIRES REVISION",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "tbody",
+      "text": "FAIL",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#mix",
+      "value": "20",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#mix",
+      "value": "20",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#mix",
+      "value": "50",
+      "status": "PASS"
+    },
+    {
+      "type": "assertValue",
+      "selector": "#mix",
+      "value": "50",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\2c44a694-b59b-4d3e-b8d8-6994c21df9b9",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\docs\\reviews\\ui-fidelity\\2026-11-10-R01\\COMPARISON.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

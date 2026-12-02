@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r09.exe",
+    "sha256": "966f849e15bcd051d690d8aa25ddccd64653400f702e6096ce9916b625f99359"
+  },
+  "images": [
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/01-main.png",
+        "sha256": "add394b25f31b7cb5e4c84fc33625311fc174e9b5c122d720a9f635de13ce07d"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/01-main.png.json",
+        "sha256": "12a07078147f1feac6d01c7b2a3b9cf6f7e633c70a94e09fec68db6cb8b4d92e"
+      },
+      "pid": 19316,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451105.2865646,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/02-editor.png",
+        "sha256": "85c2840fb19c86671775d802859023e142de05ba2368c3fb1091c496682882e6"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/02-editor.png.json",
+        "sha256": "d7e1a2ede71dc2a73da5df563d05db0a7682940d1afb691544fe2a591d07db2d"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451120.3643112,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/03-name-focused.png",
+        "sha256": "af706cfcd5d25ff942480c26d2442aa35f7f3ecfd424fc6b7b03aa0f3f03d33f"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/03-name-focused.png.json",
+        "sha256": "32e89fbc1b5a37b3b29bca81fbaa5c9e7b0fe6561dd80aaf6e4702c8a7adc675"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451171.2315495,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/04-resume-editor.png",
+        "sha256": "c03c9fd774599834825c39474fbad62468061824dcdad59f8a4e32845e5f2100"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/04-resume-editor.png.json",
+        "sha256": "ef6130c608a7b6d8c907c78376ab8afd8e85427b54ae29bedc3edfd56fca7a24"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451319.5765107,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/05-name-selected.png",
+        "sha256": "5352254621ab50c10f1c6f91e2aab7a274b967ea98dba56965062447602fff58"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/05-name-selected.png.json",
+        "sha256": "4201320498dafeed16e0ce618476f977a8ced8dcdf3e5a354e6ff8e4e41f41e0"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451339.1202579,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/06-name-invalid.png",
+        "sha256": "e13d9ae2bee2e6dc91299aff365f285fdcc2d7f8683ad078c6b36131459115da"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/06-name-invalid.png.json",
+        "sha256": "2d91c6fb8278e6f4c1cff8b2f1aeb1671733384709af86675c89a84a490a3c13"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451349.6358776,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/07-invalid-apply.png",
+        "sha256": "f24c22c231b59121fe35679442cffe1c9416c92245fe8e702ecaf539cd52ec6e"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/07-invalid-apply.png.json",
+        "sha256": "5b261039804b3d27f131f4005f59721fd0f27d9b5755505452a5b93f4a9b18c1"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451373.0344236,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/08-name-staged.png",
+        "sha256": "f3b594666c765c3cd251cc34aa3e32d6420bbdf6be63e5824c086f1ae7c0cb81"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/08-name-staged.png.json",
+        "sha256": "d73f45a9743a27935548039fa922aca8858979df565df9b01b436fbf4bb58e0c"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451382.863957,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/09-engrave.png",
+        "sha256": "affb60b30db38c2eb73cf8279c2ec7cf87e8303e9fe7e04b134061c95a3c07e5"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/09-engrave.png.json",
+        "sha256": "8527018758e90d9d117cbb1207feb6d25b56519b1505d8ef658ac633c9954831"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451393.7739964,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/10-default-cut.png",
+        "sha256": "f731040b9c8369fe099272c67e48e857fa23cd64fa4c23ac4d8fb1424dbf4427"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/10-default-cut.png.json",
+        "sha256": "8dfa4db7656e8bb936963b8b4bdb91b866cbdeedb3f5439af9f04884e7f2783a"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451405.3549826,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/11-draft-retained.png",
+        "sha256": "d327329e7b8ed64ed2afb9e0026e4f1ba14a956df99e111ff32fa6c7a15f1d78"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/11-draft-retained.png.json",
+        "sha256": "ee62f821e9743b8d4af877a5f61bf711465269f7735a471e72f039bc032387a2"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451416.527043,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/12-editor-cancel.png",
+        "sha256": "fbd50fcff87de20f7886ad70f9b849d7d073691875d0c5a6a3b5b174ea96add2"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/12-editor-cancel.png.json",
+        "sha256": "a019ef3032d122d431e39189cf530fcc86d3c85e992c75809516727c94b4c66a"
+      },
+      "pid": 19316,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451427.701702,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/13-editor-rollback.png",
+        "sha256": "85c2840fb19c86671775d802859023e142de05ba2368c3fb1091c496682882e6"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/13-editor-rollback.png.json",
+        "sha256": "9a9d7ad76a63add6b6acaa39cef3848a9de1fab1ac2952474d4ae2dc82f8b401"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451440.167001,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/14-editor-noop.png",
+        "sha256": "85c2840fb19c86671775d802859023e142de05ba2368c3fb1091c496682882e6"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/14-editor-noop.png.json",
+        "sha256": "31b0ca3ec7696548df344fe2a18306d78a1ac1c390adf881b13c7d887d7df583"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451450.1317816,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/15-main-clean.png",
+        "sha256": "24a4c93a01cca29694b434c580b2b98cd803bcd5279ef4b114c6886e62a667fa"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/15-main-clean.png.json",
+        "sha256": "77cb872a1af0c89d556a33b202f66cc0129a241d7bfb6fe031f2729226dffe2c"
+      },
+      "pid": 19316,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451460.21494,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/16-file-menu.png",
+        "sha256": "983057d4469c46d7c4268a45fccb76ab71467ea804fb00e72a9ab4eab9eebdae"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/16-file-menu.png.json",
+        "sha256": "17f7115fb4eba7956391355a5441bc462990de01795bb6a135c10115d726327d"
+      },
+      "pid": 19316,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451474.120772,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/17-dxf-dialog.png",
+        "sha256": "c3afb18c12a45ca11075d4415ba2944cb56b83152bbf13524b72a5f88a7fbfed"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/17-dxf-dialog.png.json",
+        "sha256": "e9a4531c49744b6eaf97bfb81c3a25a58f0fae4ba539d9b984d7431d1f6d28d2"
+      },
+      "pid": 19316,
+      "title": "Open DXF File",
+      "size": [
+        683,
+        480
+      ],
+      "captured_at": 1794451487.3706048,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/18-filename-focus.png",
+        "sha256": "41230e36248ac95965093769c164aca6644671ff0d492b14384929774d1a2f0d"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/18-filename-focus.png.json",
+        "sha256": "2325195958f297bec497f5ef415f43825bfbff5893451398c918131f29643135"
+      },
+      "pid": 19316,
+      "title": "Open DXF File",
+      "size": [
+        683,
+        480
+      ],
+      "captured_at": 1794451503.0139616,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/19-filename-entered.png",
+        "sha256": "e2a13c91a9ebd496ad0554d592949888231626c26a505391a9c7ef7e59d93327"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/19-filename-entered.png.json",
+        "sha256": "2477d756a8138e38a6d29bc23e883bc11f03e3befe2948d89a74e44ce22aeabb"
+      },
+      "pid": 19316,
+      "title": "Open DXF File",
+      "size": [
+        683,
+        480
+      ],
+      "captured_at": 1794451517.7901995,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/20-imported.png",
+        "sha256": "541a34efdd083536e9a4fe913a3374e52188881e704de787f28b13108cdc5fe1"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/20-imported.png.json",
+        "sha256": "3cfa0cba9b85a50ea0f68e067cbae39ca5ce48fb7e554cd53a32bf86cf7445b0"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451528.4354775,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/21-process-menu.png",
+        "sha256": "c4b37cd91d34b33c013388c6757cef950d1fec242e5f594e9a918a609d3847ce"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/21-process-menu.png.json",
+        "sha256": "851bf8a9724bbb7fd0fe9632a5360c7b6a212c158c97d5e2a24100f0cdd01d59"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451540.9026606,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/22-selected-empty.png",
+        "sha256": "c14f0941b68dea33fc04df26cd5d66e5ff8093dafa59791f168ce4944114a7cf"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/22-selected-empty.png.json",
+        "sha256": "bc14b9858160927c2e21e0c33a11564f6a6f042410c57c261333dbb81fe7f291"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451552.7126803,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/23-all-noop.png",
+        "sha256": "0652ae255ceef84a2a00cbf1614c8a54206b475186877da26dfccdd2733c2b27"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/23-all-noop.png.json",
+        "sha256": "b07a8069f8e6dc4253c261f28ae495ea502dd737c68bd5dbf7e7efd701f2bddf"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451563.5622082,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/24-disabled-apply.png",
+        "sha256": "0652ae255ceef84a2a00cbf1614c8a54206b475186877da26dfccdd2733c2b27"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/24-disabled-apply.png.json",
+        "sha256": "9a9a4d2e286564feaeb9cc2ac2c1f428478b37be98d3b5dc2cf78089891b3e3e"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451574.250939,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/25-targets.png",
+        "sha256": "0b942418edfa0c458577dc4c14bc3f290a97a1a6899e0e042cb6326c5623c267"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/25-targets.png.json",
+        "sha256": "3bf2831025c9efbc27c31b5d337687e8a54ebf53f8e16614b39f4852c7ef920b"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451585.751502,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/26-target-l2-pending.png",
+        "sha256": "307e96811dd93615827689745b72fc9a0b9df1f32cbc32066ce59b96e5cf5e9a"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/26-target-l2-pending.png.json",
+        "sha256": "77abb4ddc3394855fc5c52aa48fadabb2fbb3ddc4f3e8e462c288a9c0e5ae916"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451596.5631268,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/29-filter-popup.png",
+        "sha256": "c8e0b961894d57031b3582bd20af45b4b3dc175e29d3cf253ff4207bdbce9702"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/29-filter-popup.png.json",
+        "sha256": "108f91b45757f341e7f649fa1dddc10da5dbb31061a4509a84a745af04a3092a"
+      },
+      "pid": 19316,
+      "title": "Laser Tube CAM",
+      "size": [
+        315,
+        64
+      ],
+      "captured_at": 1794451630.973704,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/30-filter-zero.png",
+        "sha256": "3e452a1d4cdc1c0ecc1d1b6e496e5fd0d41b91fd8d8bb78ead95ce4d104c0972"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/30-filter-zero.png.json",
+        "sha256": "a534dd087d548bb3942a7ea2f79c6c11776e3bad1048f04886ab6726221c1a84"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451643.6448057,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/31-filter-hole.png",
+        "sha256": "a54545410e986ad5490928929e9ed850fdcc6d7b001b3201d56699d80e17f66a"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/31-filter-hole.png.json",
+        "sha256": "16c5c780929bed64f1482e6b53e06c6a189383132005c95a76b9b7840472fe78"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451663.5695136,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/32-pending-cancel.png",
+        "sha256": "a09bbe3cb2e7108fef197168011934c310f3ed2aa623b048ea3e75be906307d5"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/32-pending-cancel.png.json",
+        "sha256": "dfaaa2189ae8a9fb072536f29615eb7d87b0311fc7634bd1bbdb9fd65ba4524c"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451675.5858662,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/33-select-menu.png",
+        "sha256": "32c4ee82e901f332bc7a73e4ba2ac64e7cbaa3759fbf1f725861e5146a1cc030"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/33-select-menu.png.json",
+        "sha256": "3b5b8cb91f95dd3dbcec7ed5fe6dca9665adbcc689963e83b5a7730223d99f6f"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451689.4229486,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/34-selected-one.png",
+        "sha256": "457801630e84584178b807cf867f8f8ca235bd943c2dc989d37943fc96c0ca0e"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/34-selected-one.png.json",
+        "sha256": "9e06162c47d3b6bd42a694ffb5a266801c7ad501bdc1afa86ec387fb779e6d72"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451700.4896557,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/35-unchecked-selected.png",
+        "sha256": "a4ae34a153b90a759718ab97a80493f081e28d3f787287d1eef52310bb0cd38a"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/35-unchecked-selected.png.json",
+        "sha256": "f8de9b4f4de6fbb4ce17d08c2e55459060ee5c679e561615b81cb15757134378"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451716.1926825,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/36-process-selected.png",
+        "sha256": "a881c44f38d9934da56322e2415a5867cd9f3835279be9131ba29ddcc87bf97f"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/36-process-selected.png.json",
+        "sha256": "b5f62ac93a5dee40e3bff8f8e6a0fbc2360bac9a62e78b9d1e1078244e515821"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451731.1211555,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/37-selected-one-assign.png",
+        "sha256": "b416cf3a6179b00e796cbc8f8967376bfff9fd9ea3604fe65f0ce52c8bf8984c"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/37-selected-one-assign.png.json",
+        "sha256": "f1f8a08a7b29743080f2fdd6b918557587786f163b09f56e24f4d8fdcfbfec54"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451741.8436475,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/38-selected-targets.png",
+        "sha256": "d609db6c589f2c4b6fb53dc44ad9fe566d1ce16b8b0d239cabd5c3caabb8f2e3"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/38-selected-targets.png.json",
+        "sha256": "38085d69915c6fbc2347bdc3be4a2abd5e3d8dec8f61b9eba8446c62bad99942"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451753.3219528,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/39-selected-ready.png",
+        "sha256": "dcacded1daf759e33489815dbb1590fb34a9757b1033dbcfa6a956838db6b411"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/39-selected-ready.png.json",
+        "sha256": "2ecbe010004dbde5cee2b6c09e270432a5bf349816b4402c3c27f370f3af8a09"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451765.7544062,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/40-assigned-l2.png",
+        "sha256": "e1504b77396bcb8b14adc874dfe236f048a299a6f07b7e65d7e9829d6dea6d04"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/40-assigned-l2.png.json",
+        "sha256": "97bdae5a2c1126ad397027c15f4898451796d8252f5352066ddc8f2b566f5efc"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451777.3413963,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/41-reopen-menu.png",
+        "sha256": "45fc84d9bf6d8544429d01fea309c2682099c34bd624ddd2e7b339827807f32b"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/41-reopen-menu.png.json",
+        "sha256": "3b2b1f0441faff81e1cdab8e47578197a51a0810b774607ec17de644d1d84c9b"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451794.3145807,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/42-before-l2.png",
+        "sha256": "2f7c4bb58bf4d2b909426bc7b0d0846eeea0d77f2ec8d795a2362b33a8fcf9c8"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/42-before-l2.png.json",
+        "sha256": "11f3ba5cc7d630d7c48ca826045eedbfe69eebb1f1289ca5bc8c36280f855430"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451805.8759658,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/43-reopen-targets.png",
+        "sha256": "28f3d00166080aca270203b2ebd2799fcf0f5fd14bca32b9be6e13f6f5c57e3c"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/43-reopen-targets.png.json",
+        "sha256": "90078539368ce887af6e1e53bc9366d86fb75e57191ca9b87d52fb9fe9f98453"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451817.2748277,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/44-post-apply-noop.png",
+        "sha256": "fbde6b6c03c0c863f4c327efb78b35566d97a7725825b23aa4bff853cc3ff4d2"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/44-post-apply-noop.png.json",
+        "sha256": "50f7677fb9ad18b7c8e882e2ea12ffff767960459e1d8251565185650ecb8915"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451828.941909,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/45-post-noop-disabled.png",
+        "sha256": "fbde6b6c03c0c863f4c327efb78b35566d97a7725825b23aa4bff853cc3ff4d2"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/45-post-noop-disabled.png.json",
+        "sha256": "6349d01c51f177df86675d99735f6f056b89028c17f8cb439f9a65706181a258"
+      },
+      "pid": 19316,
+      "title": "Assign contour layer",
+      "size": [
+        646,
+        502
+      ],
+      "captured_at": 1794451840.85488,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/46-assign-final-cancel.png",
+        "sha256": "11d5777018933da395d5799e55b0829702fb97a763ff3318e2a48af883853309"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/46-assign-final-cancel.png.json",
+        "sha256": "6b03be9f13f1ac78adbded09aaae317e1db3955696f295eb0bee7c2705f4e1be"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451858.4450293,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/47-view-l4.png",
+        "sha256": "9f1d8a17eeecc92c7328fcb326ab7856db23035a87a2e661b447bc2a6a02396b"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/47-view-l4.png.json",
+        "sha256": "cf1ea4086c6959a0811520dff21c5cc500bfbd32bdcd96d3e3cf18ffad19e508"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451877.5343704,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/48-editor-independent-view.png",
+        "sha256": "85c2840fb19c86671775d802859023e142de05ba2368c3fb1091c496682882e6"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/48-editor-independent-view.png.json",
+        "sha256": "407af369104af82e32e42d260abb8b95e2015e32e8fbdc20208612ece5ca48a3"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451888.8177297,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/49-metadata-focus.png",
+        "sha256": "c03c9fd774599834825c39474fbad62468061824dcdad59f8a4e32845e5f2100"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/49-metadata-focus.png.json",
+        "sha256": "6b5fcb67a9438ff90d87dad639cea37a300a1ce601239a6e84106690762d674b"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451903.5857968,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/50-metadata-staged.png",
+        "sha256": "d4a17d5a472d488831ea18fc4b0fcab05c91331c8754ffc1f240f2e535bfa5a2"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/50-metadata-staged.png.json",
+        "sha256": "b410bc3acf52969e8f8daa48ac267761c6a58cc61d1f11ed1133e50c4ebe9749"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451914.313592,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/51-metadata-applied.png",
+        "sha256": "fec78daac85b1d4f8bcaeda3f4f682f8de62e46cc2e224fdd3daaac0a8eeb6d1"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/51-metadata-applied.png.json",
+        "sha256": "8f4c82b24d361b0e4585fef594141f5119c434269e6f8454edba66d725b4d76f"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451928.8096244,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/52-metadata-readback.png",
+        "sha256": "fa72aa38d3848c71a2fd63519ddb969c29c0400a8254b7f271268c45c6223ace"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/52-metadata-readback.png.json",
+        "sha256": "799915016246c72736e406c708b0d5624a7f16182db2e4df6d316a23b0c5a448"
+      },
+      "pid": 19316,
+      "title": "Project layers",
+      "size": [
+        984,
+        665
+      ],
+      "captured_at": 1794451942.8201861,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/53-final-qa-state.png",
+        "sha256": "1baf7ac782fc7488137776627e0b7144ecb0a9eb794d3e67090c79af325fabb2"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/53-final-qa-state.png.json",
+        "sha256": "819dd3847be76e41fb931d12bb90f370d00147158bbf7b3ff128a7bd902bf696"
+      },
+      "pid": 19316,
+      "title": "laser_asking *",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794451957.7816088,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/54-sort-instance-main.png",
+        "sha256": "0d2bc3de536cf70aa0a4357526f55a10cfd8459fd4a6a31ae2a7991ba29db426"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/54-sort-instance-main.png.json",
+        "sha256": "e9c312de0c1d773d884edf52142a19f37c248ac01eacf8ccd4028bec6c6897ad"
+      },
+      "pid": 21000,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794452079.3504229,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/55-sort-empty-menu.png",
+        "sha256": "46db9663046c6ac3c5a6a2df62afe5cea2f01d1a253bc0a568e6ffde8b40e53d"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/55-sort-empty-menu.png.json",
+        "sha256": "80fa036cb4bdb89cef53cc9d8b014a786bcdb6f69b77c5c1f8ccdd03afe705ef"
+      },
+      "pid": 21000,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794452096.7181754,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    },
+    {
+      "image": {
+        "path": "debug_output/qt-sl-r09-gdi02/56-sort-escape.png",
+        "sha256": "b7990ecdb0c9488bf4a3f36d2edbc6a85989c6e0b0ffeffa7480002f0feaab56"
+      },
+      "capture": {
+        "path": "debug_output/qt-sl-r09-gdi02/56-sort-escape.png.json",
+        "sha256": "41760ba065e7f9afe0806db09933ceb835e551779b3385d20125eb8d5d9e8186"
+      },
+      "pid": 21000,
+      "title": "laser_asking",
+      "size": [
+        1382,
+        744
+      ],
+      "captured_at": 1794452117.0450878,
+      "visualInspection": "Opened and inspected during this QA run; sidecar NOT_RECORDED is unchanged historical helper output."
+    }
+  ],
+  "guardedReceipts": [
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/01-main.png.json.action.json",
+      "sha256": "a6b35c5ce545eafa007f9348eb9592d62711b53d3363fdd7831b4738b3553bf7"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/02-editor.png.json.action.json",
+      "sha256": "a297b1803f04c0848ed6c03605728dafc030e0b81c56ae55dfaeb5cee963d786"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/06-name-invalid.png.json.action.json",
+      "sha256": "fcb4f0650f9a63f5c62fa917f404e0716d12929eab0c2a3cb346a48f72919515"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/08-name-staged.png.json.action.json",
+      "sha256": "5482558811bbec1d81a6b4d67d44494f45e74a59b1be7b4d4dfaa2d1ba9407e5"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/09-engrave.png.json.action.json",
+      "sha256": "bd7ae2a7292aa6bc0deba6f6342c262956ed57e22e1c48c09e0cd44d7cb15a20"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/10-default-cut.png.json.action.json",
+      "sha256": "e1d78992452a05c30781726f1da303eb663c3d50a0e897ad0367a145c3ba6fb3"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/11-draft-retained.png.json.action.json",
+      "sha256": "0d1b53be61dccf056df3a9d21a44aff1fb38804ae9b2cc828ecc238719cb3af5"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/12-editor-cancel.png.json.action.json",
+      "sha256": "3e6de5d9fc9ae74e7fa3dd67c87dbd601530911c8c2e38bb8115daf19c4b44b5"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/13-editor-rollback.png.json.action.json",
+      "sha256": "03ee27e7854e551afb77c05cf7e98666c3eb6b04faecc8b40d2880b4305243a5"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/14-editor-noop.png.json.action.json",
+      "sha256": "713410c274867349de1dc8811cbdac19afc33edba6bd740d4edd5d5e08c5e45c"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/15-main-clean.png.json.action.json",
+      "sha256": "e06203652935a5795675ec1d4132e134fda41db01989045afd98a66b8f5221de"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/16-file-menu.png.json.action.json",
+      "sha256": "b69d2aed27b08d2b499a9bdfe2734318297e43bb323ce2d2a7a71b5861dee18a"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/17-dxf-dialog.png.json.action.json",
+      "sha256": "2ee31b7eca91ca8248b1a47c24dc86186abc0170ab8e84af23be239c79fb336f"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/19-filename-entered.png.json.action.json",
+      "sha256": "6bad0ded43139be4e32ffcb528ef1c4d9ceb47ebc864c6aac49339f48083296f"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/20-imported.png.json.action.json",
+      "sha256": "da3c6d4e8dd6f423f616b3cdd0740900295d97adb7d0007671a2336dbfd6e6aa"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/21-process-menu.png.json.action.json",
+      "sha256": "fca9cd8b0a4113dc67062ea8cd0286d33b7542594833eee1bafac02131792a22"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/22-selected-empty.png.json.action.json",
+      "sha256": "7a91a7351b6f96d31c7e2f758abdb9bd3288d481e29a8ae2d45ab24e31c95104"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/23-all-noop.png.json.action.json",
+      "sha256": "c9ce0c056cd58dbc1445fe98585a572d3c1630e82fae2aff78b89cd4a77aac00"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/24-disabled-apply.png.json.action.json",
+      "sha256": "61823936e51674d609de78592b3d9b9b0c753f14cadd12bacf2a663fc2c2d6a2"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/25-targets.png.json.action.json",
+      "sha256": "7f15fe580306a783fb8ab6a51d8226f2de062da4865d8a0c03cd7fc38e04a569"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/26-target-l2-pending.png.json.action.json",
+      "sha256": "b80347cd3f77ff8cfcb77e9b28b0a0457323d7932a19bdede96d8dd5a2df45c4"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/29-filter-popup.png.json.action.json",
+      "sha256": "0c5cecfa6b024ee9fcdc9f0acba712ef1610578d18fa53fbf23dc6731c86f10c"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/31-filter-hole.png.json.action.json",
+      "sha256": "f8961111a91f4a6801c8fdd2b9a7ec2b310291fdfd990916c5461a0d608d9e29"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/32-pending-cancel.png.json.action.json",
+      "sha256": "f907fd68eb38e700ef7a0d4d44e1a168532481e64fbfe5c67601dc53d0e36e06"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/33-select-menu.png.json.action.json",
+      "sha256": "392b61946fe72272e27477757c6009d4f1720ac6d0265edb0dc80dd05a2bca28"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/34-selected-one.png.json.action.json",
+      "sha256": "3fc076e507f56398fc0d8d408540b4d49d8a640d4e5875a46b4608e125f79357"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/35-unchecked-selected.png.json.action.json",
+      "sha256": "ce575bcd3cc7c4f03bd4762e8fb08b86326f9e0479ac154a37598c4e5e955fa2"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/36-process-selected.png.json.action.json",
+      "sha256": "e730be96c2e0eb02b11e96f61652167133e644e1b559ea9513fc64165be2f44c"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/37-selected-one-assign.png.json.action.json",
+      "sha256": "b0cf57e3d5e3dee50e8c89c722fb0eaf26c13a4dcb57220ea9c6f622458038da"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/38-selected-targets.png.json.action.json",
+      "sha256": "3fbafb6897cb9c9a771270d64f54a8a4dd32e9e43d6830d628ddef18556b8072"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/39-selected-ready.png.json.action.json",
+      "sha256": "b59263e0aafc018f91ff0ff8e0e9aae2769df0520aab201832ac4a64b9c6563f"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/40-assigned-l2.png.json.action.json",
+      "sha256": "f01bf8d580f25566f1dd64e7e4d238d6da18b7ba65db9846252efa21aa047b58"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/41-reopen-menu.png.json.action.json",
+      "sha256": "d6c67b8ce00e8413123e1c8d8ece2ab180e6bdf6a9cfad7429360ddf6069af07"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/42-before-l2.png.json.action.json",
+      "sha256": "355d1627574b134f9e36dc14405f40c27c27a0eb60e20dbae4f97c9ee5106d39"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/43-reopen-targets.png.json.action.json",
+      "sha256": "e40ddf52da1ad94d7048bcf32ee7fd5396edaac0f5caa25ae6debf32a19a9718"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/44-post-apply-noop.png.json.action.json",
+      "sha256": "ee96dd2c11cd42d1efdfa0079b9da1d5ecdcc479e955a3c20070f2f0c701be59"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/45-post-noop-disabled.png.json.action.json",
+      "sha256": "5c000e3e1ca4ab429993e1a2e5d8e8e62326b4ecc7e17c668dd69e8089ef1688"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/46-assign-final-cancel.png.json.action.json",
+      "sha256": "34968d68bc99cfb25ebc99ca4f5dee362eca673310deecc8ced8cef33ce2268d"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/47-view-l4.png.json.action.json",
+      "sha256": "31d4068322e21444d73bff7e137751e74c7e2beeaf9955d6bdeba8c795af75a7"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/48-editor-independent-view.png.json.action.json",
+      "sha256": "91cc48bf696b8551ddd09e4b8649dbdf0faf34ced2d6c38ec57f727cec1abdee"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/50-metadata-staged.png.json.action.json",
+      "sha256": "d75df255eb1b5a09686fa71f78bef38c0529510efd20b96b628add5243bca2bf"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/51-metadata-applied.png.json.action.json",
+      "sha256": "2069e23ccf12e1ffef1c56950942ea628909d1af4af83f1af82cab6abbabf243"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/52-metadata-readback.png.json.action.json",
+      "sha256": "5df5f22f8af496e59601887db5673a0457098bd62b7a5cbcab6a72b7c20374b2"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/54-sort-instance-main.png.json.action.json",
+      "sha256": "0b14a331268521cf92746cdfb957d2f69e897ed7385ee6185a420a045b5a4988"
+    },
+    {
+      "path": "debug_output/qt-sl-r09-gdi02/55-sort-empty-menu.png.json.action.json",
+      "sha256": "23e627408b89b5128acc0c0b1c78a17d3552defeed39b5faedd5037d25f4cd49"
+    }
+  ],
+  "native": {
+    "path": "debug_output/qt-sl-r09-gdi02/NATIVE-ACTIONS.json",
+    "sha256": "374599dceb9e1bcb1cc3bf02c8d223bf91aab71658e0fa4ddd33565658fe5334"
+  },
+  "checks": [
+    {
+      "name": "Editor catalogue/roles",
+      "result": "PASS",
+      "pngNumbers": "02,09,10,13",
+      "observed": "8 layers; L1/L8 intent protected, L8 pierce disabled/unset."
+    },
+    {
+      "name": "Invalid Name/Apply",
+      "result": "PASS",
+      "pngNumbers": "05,06,07",
+      "observed": "Empty Name rejected on Apply, error/red field displayed; dialog remains open."
+    },
+    {
+      "name": "Row staging/Cancel/reopen",
+      "result": "PASS",
+      "pngNumbers": "08,09,10,11,12,13",
+      "observed": "Draft retained across rows; Cancel removes all edits; reopen Layer 2 and zero changes."
+    },
+    {
+      "name": "Editor no-op",
+      "result": "PASS",
+      "pngNumbers": "13,14,15",
+      "observed": "No changes disabled; click leaves dialog/state unchanged; Cancel returns clean workspace."
+    },
+    {
+      "name": "Actual DXF import",
+      "result": "PASS_SCOPED",
+      "pngNumbers": "17,19,20",
+      "observed": "Legacy one-contour QA import only; not approved multipart/mapping import."
+    },
+    {
+      "name": "Selected0/All1/no-op",
+      "result": "PASS",
+      "pngNumbers": "22,23,24",
+      "observed": "Selected0 gives 0/0/None, All1 gives 1/0/L1; Apply disabled."
+    },
+    {
+      "name": "8 targets/filter/pending Cancel",
+      "result": "PASS",
+      "pngNumbers": "25,26,29,30,31,32",
+      "observed": "8 targets; Cutoff0, Hole1; Cancel retains L1/Craft0."
+    },
+    {
+      "name": "Library checks vs selection",
+      "result": "PASS_SCOPED",
+      "pngNumbers": "33,34,35,37",
+      "observed": "Select all gives selected1; unchecking Library does not change source selection/matching count. One-part fixture."
+    },
+    {
+      "name": "Selected Apply/revision",
+      "result": "PASS",
+      "pngNumbers": "39,40",
+      "observed": "L1→L2, Craft0→1; no result/solver produced."
+    },
+    {
+      "name": "Reopen/post-Apply no-op/Cancel",
+      "result": "PASS",
+      "pngNumbers": "42,44,45,46",
+      "observed": "Before L2; target L2 gives changed0/disabled; final Cancel retains L2/Craft1."
+    },
+    {
+      "name": "View-only swatch/editor independence",
+      "result": "PASS_SCOPED",
+      "pngNumbers": "46,47,48",
+      "observed": "ViewL4 leaves assignmentL2/Craft1; editor opens L2 independently. Dirty was already true, so clean-marker assertion uses prior core/UI tests."
+    },
+    {
+      "name": "Metadata Apply/readback",
+      "result": "PASS",
+      "pngNumbers": "50,51,52,53",
+      "observed": "Name Layer 2 QA committed; reopen shows it with no changes; Craft remains1."
+    },
+    {
+      "name": "Library Sort/Escape",
+      "result": "PASS_SCOPED",
+      "pngNumbers": "54,55,56",
+      "observed": "Library Sort popup opens and Escape dismisses without dirtying clean empty app; not geometric production Sort."
+    },
+    {
+      "name": "Lifecycle",
+      "result": "PASS",
+      "pngNumbers": "53,56",
+      "observed": "Exact test PIDs19316/21000 closed gracefully and final process/window inventory empty."
+    }
+  ],
+  "finalProcesses": 0
+}

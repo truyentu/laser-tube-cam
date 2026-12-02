@@ -9,7 +9,7 @@
 namespace ltc {
 
 enum class DxfEntityType {
-    Line, Arc, Circle, LWPolyline, Spline, Ellipse, Point, Text
+    Line, Arc, Circle, LWPolyline, Spline, Ellipse, Point, Text, Unsupported
 };
 
 struct DxfEntity {
@@ -22,6 +22,11 @@ struct DxfEntity {
     Vec2                center;
     double              startAngle = 0.0;
     double              endAngle = 0.0;
+    std::string         sourceKey;
+    bool                hasBulge = false;
+    bool                isClosedPolyline = false;
+    std::vector<Vec2>   rawVertices;
+    std::vector<double> vertexBulges;
 };
 
 enum class DxfLayerPurpose {
@@ -46,6 +51,7 @@ class IDxfReader {
 public:
     virtual ~IDxfReader() = default;
 
+    virtual void setArcSagittaMm(double /*sagittaMm*/) {}
     virtual DxfImportResult import(const std::filesystem::path& path) = 0;
     virtual DxfLayerPurpose classifyLayer(const std::string& layerName) = 0;
 };

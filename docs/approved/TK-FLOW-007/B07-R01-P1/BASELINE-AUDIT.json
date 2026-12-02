@@ -1,0 +1,1184 @@
+{
+  "date": "2026-11-10",
+  "status": "AUDITED",
+  "baselines": [
+    {
+      "id": "TK-MAIN-001",
+      "baseline": "TK-MAIN-001-B01-R02-UI1",
+      "manifest": "docs/approved/TK-MAIN-001/B01-R02-UI1/BASELINE.json",
+      "sha256": "A108A93A4AC83963B3AB0928EF66730D6CC8C232A3DEC54D2BC22A810780F7A6",
+      "layout": "APPROVED",
+      "functions_status": "NOT_REVIEWED",
+      "approved_functions": [],
+      "pending_functions": [
+        "TK-F01",
+        "TK-F05",
+        "TK-F06",
+        "TK-F07",
+        "TK-F08",
+        "TK-F09",
+        "TK-F10",
+        "TK-F11",
+        "TK-F12"
+      ],
+      "variants": [
+        "loaded",
+        "selected",
+        "add-menu"
+      ],
+      "functions": [
+        {
+          "id": "TK-F01",
+          "title": "Open Add menu / Standard Part",
+          "trigger": "Plus → Add standard part; empty library entry",
+          "input": "Entry choice",
+          "condition": "CAM workspace",
+          "result": "Open chooser; preserve current part/selection",
+          "cancel": "Menu close / chooser Cancel preserves context",
+          "data_effect": "No part created until final Next",
+          "evidence": "OBSERVED entry/menu; target reset of staged defaults PROPOSED",
+          "source": "01-chooser / 21-pinned-menu / 31-cancel-main; manual PDF13"
+        },
+        {
+          "id": "TK-F05",
+          "title": "Library checkbox and current part",
+          "trigger": "Checkbox / part thumbnail",
+          "input": "Current fixture / library boolean",
+          "condition": "Part loaded",
+          "result": "Checkbox changes library selection independently of current part and contour selection",
+          "cancel": "Uncheck retains current viewport; thumbnail keeps displayed part",
+          "data_effect": "Preview context only",
+          "evidence": "OBSERVED unchecked library with current/contour context; target gestures PROPOSED",
+          "source": "09-main-loaded / 11-contour-settled / manual PDF5,9"
+        },
+        {
+          "id": "TK-F06",
+          "title": "Select / clear contour",
+          "trigger": "Click end-contour hit area; background; Select menu",
+          "input": "Start/end fixture contour IDs",
+          "condition": "Current part exists",
+          "result": "Dotted contour + magenta sequence; background clears; target Select all supports both",
+          "cancel": "Click-again toggle/all/clear and larger hit areas are PROPOSED",
+          "data_effect": "Selection only; library checkbox/quantity retained",
+          "evidence": "OBSERVED click and background responses; target additions PROPOSED",
+          "source": "09-main-loaded / 11-contour-settled / 12-clear-selection"
+        },
+        {
+          "id": "TK-F07",
+          "title": "Requested part quantity",
+          "trigger": "Change Requested field",
+          "input": "Integer 1–9999, proposed preview bounds",
+          "condition": "Part exists",
+          "result": "Update demand and library summary; results remain empty",
+          "cancel": "Reject invalid quantity, restore previous value",
+          "data_effect": "Part demand separate from nest result repetitions",
+          "evidence": "PROPOSED bounds and binding; source displays 1 / 1",
+          "source": "09-main-loaded; manual PDF7,73"
+        },
+        {
+          "id": "TK-F08",
+          "title": "Display overlays",
+          "trigger": "Display menu toggles",
+          "input": "Sequence numbers, starting points, axes",
+          "condition": "Workspace",
+          "result": "Toggle illustrated overlays",
+          "cancel": "Toggle again restores; part data retained",
+          "data_effect": "View preferences in this page only",
+          "evidence": "MANUAL context and PROPOSED demo toggles",
+          "source": "Manual PDF10; source 09 sequence/axis visible"
+        },
+        {
+          "id": "TK-F09",
+          "title": "Preview view preset",
+          "trigger": "View → Isometric / Front / Fit",
+          "input": "Illustration preset",
+          "condition": "Part exists",
+          "result": "Change/reset fixed SVG presentation",
+          "cancel": "No geometry, quantity or selection mutation",
+          "data_effect": "View only, not CAD camera",
+          "evidence": "PROPOSED schematic behavior",
+          "source": "Manual PDF10 view context"
+        },
+        {
+          "id": "TK-F10",
+          "title": "Active preview layer",
+          "trigger": "Click palette",
+          "input": "Layer 1–10",
+          "condition": "Workspace",
+          "result": "Change active layer status",
+          "cancel": "Choose another palette entry",
+          "data_effect": "Does not assign process or reassign contours",
+          "evidence": "PROPOSED behavior; palette OBSERVED",
+          "source": "09-main-loaded palette"
+        },
+        {
+          "id": "TK-F11",
+          "title": "New preview",
+          "trigger": "File → New preview",
+          "input": "Confirm / Cancel",
+          "condition": "Confirmation if local fixture exists",
+          "result": "Confirm clears only this HTML page fixture",
+          "cancel": "Cancel preserves all local fixture context",
+          "data_effect": "In-page memory only, no files deleted",
+          "evidence": "PROPOSED",
+          "source": "R02 review behavior; source Save/dirty state OPEN"
+        },
+        {
+          "id": "TK-F12",
+          "title": "Deferred scope notice",
+          "trigger": "Click deferred entry or enabled ribbon tool",
+          "input": "Tool label",
+          "condition": "Review workspace",
+          "result": "Explain scope; preserve current context",
+          "cancel": "OK returns to context or chooser",
+          "data_effect": "No CAD/process/nesting/file effects",
+          "evidence": "Review harness mechanism",
+          "source": "B01 scope and roadmap"
+        }
+      ],
+      "data": [
+        {
+          "key": "part",
+          "origin": "Observed field meanings; target local schema",
+          "unit": "mm / degrees",
+          "ownership": "HTML in-page fixture; not product engine"
+        },
+        {
+          "key": "staged_circle",
+          "origin": "Target user input",
+          "unit": "mm / degrees / X or Z",
+          "ownership": "Wizard only until final Next; Cancel preserves committed part"
+        },
+        {
+          "key": "requested_quantity",
+          "origin": "Target user input; proposed 1–9999",
+          "unit": "integer parts",
+          "ownership": "Demand, separate from nest repetitions"
+        },
+        {
+          "key": "selected_contours",
+          "origin": "Target interaction",
+          "unit": "fixture start/end IDs",
+          "ownership": "Viewport selection, separate from library checkbox/current part"
+        },
+        {
+          "key": "nesting_results",
+          "origin": "Not generated",
+          "unit": "none",
+          "ownership": "Future P3 batch"
+        }
+      ],
+      "open": [
+        "User approved basic layout only: loaded, selected, add-menu. Excluded pending layouts: empty. All functions remain NOT_REVIEWED; OEM semantics/calculations remain unverified.",
+        "OEM numeric validation, edited-value persistence, axis switching/nonzero end angles and naming/collision rules remain OPEN. No source file saved. Manual revision match unknown.",
+        "Fixed schematic SVG and icons; no CAD import, geometry calculation, Nest, Sort, export or Qt implementation.",
+        "Factory defaults are not established: 100/100/2 are observed session values."
+      ],
+      "spec": "docs/approved/TK-MAIN-001/B01-R02-UI1/SPEC.md"
+    },
+    {
+      "id": "TK-PART-001",
+      "baseline": "TK-PART-001-B01-R02-UI1",
+      "manifest": "docs/approved/TK-PART-001/B01-R02-UI1/BASELINE.json",
+      "sha256": "F9C1E80189A59C2B8FB00EDA3340FDFB139269B34CFE07E0D609D83805C8BEDC",
+      "layout": "APPROVED",
+      "functions_status": "NOT_REVIEWED",
+      "approved_functions": [],
+      "pending_functions": [
+        "TK-F02",
+        "TK-F03",
+        "TK-F04",
+        "TK-F13",
+        "TK-F14"
+      ],
+      "variants": [
+        "chooser",
+        "diameter",
+        "parameters"
+      ],
+      "functions": [
+        {
+          "id": "TK-F02",
+          "title": "Choose standard profile",
+          "trigger": "Single click Circle",
+          "input": "Circle; 4 deferred profile choices",
+          "condition": "Chooser open",
+          "result": "Open diameter page",
+          "cancel": "Back returns to chooser; deferred profiles show a review notice",
+          "data_effect": "Staged profile only",
+          "evidence": "OBSERVED Circle gesture/transition; other branches deferred",
+          "source": "01-chooser / 02-diameter"
+        },
+        {
+          "id": "TK-F03",
+          "title": "Wizard Back / Cancel / close",
+          "trigger": "Back or Cancel; close/Escape",
+          "input": "No committed data",
+          "condition": "Wizard open",
+          "result": "Parameters Back → diameter; diameter Back → chooser; Cancel → main",
+          "cancel": "Original part/quantity/selection preserved; edited-value retention/reset and close/Escape are PROPOSED",
+          "data_effect": "Only staged values; Cancel creates no part",
+          "evidence": "OBSERVED Back and diameter Cancel; other exits/adaptation PROPOSED",
+          "source": "30-back-diameter / 31-cancel-main; earlier live fallback diameter Back"
+        },
+        {
+          "id": "TK-F04",
+          "title": "Create local standard part",
+          "trigger": "Final Next on tube parameters",
+          "input": "Diameter, length, wall; active left/right end-axis and angle",
+          "condition": "Valid target inputs; no existing demo part",
+          "result": "Close wizard, auto-name Circle D{diameter}, create one in-memory part, show two schematic contours",
+          "cancel": "Proposed invalid inputs stay on page; existing part leads to notice and is preserved",
+          "data_effect": "Writes local fixture, quantity 1; no automatic Nest/Sort/Export",
+          "evidence": "OBSERVED final Next/result; schema/validation/one-part limit PROPOSED",
+          "source": "06-cutting → 09-main-loaded"
+        },
+        {
+          "id": "TK-F13",
+          "title": "Circle diameter step",
+          "trigger": "Numeric entry → Next",
+          "input": "mm; observed 100; target finite >0",
+          "condition": "Circle selected",
+          "result": "Stage diameter and open parameters",
+          "cancel": "Proposed invalid value stays on diameter page; Back retains staging",
+          "data_effect": "No part committed",
+          "evidence": "OBSERVED page/unit/Next; HTML numeric entry and validation PROPOSED",
+          "source": "02-diameter; 24-keypad shows clipped OEM calculator"
+        },
+        {
+          "id": "TK-F14",
+          "title": "Tube and end-surface parameters",
+          "trigger": "Edit length/wall; choose X/Z and angle",
+          "input": "mm/degrees; observed L100/t2, Z0 both ends",
+          "condition": "Diameter staged",
+          "result": "Retain staged values through Back; final Next uses active angle fields",
+          "cancel": "Target: L>0; 0<t<D/2; finite angles strictly between -90° and 90°",
+          "data_effect": "Numbers only: SVG does not scale or calculate angled ends",
+          "evidence": "OBSERVED fields/current values; edits/ranges/axis behavior PROPOSED",
+          "source": "06-cutting / 30-back-diameter; OEM numeric editing unverified"
+        }
+      ],
+      "data": [
+        {
+          "key": "part",
+          "origin": "Observed field meanings; target local schema",
+          "unit": "mm / degrees",
+          "ownership": "HTML in-page fixture; not product engine"
+        },
+        {
+          "key": "staged_circle",
+          "origin": "Target user input",
+          "unit": "mm / degrees / X or Z",
+          "ownership": "Wizard only until final Next; Cancel preserves committed part"
+        },
+        {
+          "key": "requested_quantity",
+          "origin": "Target user input; proposed 1–9999",
+          "unit": "integer parts",
+          "ownership": "Demand, separate from nest repetitions"
+        },
+        {
+          "key": "selected_contours",
+          "origin": "Target interaction",
+          "unit": "fixture start/end IDs",
+          "ownership": "Viewport selection, separate from library checkbox/current part"
+        },
+        {
+          "key": "nesting_results",
+          "origin": "Not generated",
+          "unit": "none",
+          "ownership": "Future P3 batch"
+        }
+      ],
+      "open": [
+        "User approved basic layout only: chooser, diameter, parameters. Excluded pending layouts: diameter-error, parameter-error. All functions remain NOT_REVIEWED; OEM semantics/calculations remain unverified.",
+        "OEM numeric validation, edited-value persistence, axis switching/nonzero end angles and naming/collision rules remain OPEN. No source file saved. Manual revision match unknown.",
+        "Fixed schematic SVG and icons; no CAD import, geometry calculation, Nest, Sort, export or Qt implementation.",
+        "Factory defaults are not established: 100/100/2 are observed session values."
+      ],
+      "spec": "docs/approved/TK-PART-001/B01-R02-UI1/SPEC.md"
+    },
+    {
+      "id": "TK-IMPORT-001",
+      "baseline": "TK-IMPORT-001-B02-R01-P1",
+      "manifest": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7E073EDDFC7CD83F17711E42A5849872E17032C333F1A20DA4EECFD46BC6BFF8",
+      "layout": "APPROVED",
+      "functions_status": "APPROVED",
+      "approved_functions": [
+        "TK-I01",
+        "TK-I02",
+        "TK-I03",
+        "TK-I04",
+        "TK-I05"
+      ],
+      "pending_functions": [],
+      "variants": [
+        "import-empty",
+        "import-preview",
+        "import-auto-error",
+        "import-section-error",
+        "import-options",
+        "import-validation",
+        "imported"
+      ],
+      "functions": [
+        {
+          "id": "TK-I01",
+          "title": "Open Import and choose file",
+          "trigger": "Plus → Add from file; select a file row",
+          "input": "STEP/STP; eedf described by manual",
+          "condition": "CAM workspace",
+          "result": "Open file/preview/options window; selecting a file does not add a part",
+          "cancel": "Cancel/close/Escape preserves committed parts/current part",
+          "data_effect": "Staged filename only",
+          "evidence": "OBSERVED dialog and STEP selection; target fixture list, close/Escape and option reset PROPOSED; no actual file reading",
+          "source": "PDF12/13; 05-open-fresh / 39-straight-ready / 43-import-cancel"
+        },
+        {
+          "id": "TK-I02",
+          "title": "Recognize section and extrusion direction",
+          "trigger": "File selection; Auto/X/Y/Z radio",
+          "input": "Axis enum; source geometry/units",
+          "condition": "Import open",
+          "result": "Recognized section or failure text with preview; user checks agreement before Open",
+          "cancel": "Failed target fixture stays open with proposed explanatory error",
+          "data_effect": "No part before successful Open",
+          "evidence": "OBSERVED Auto success for straight fixture; failed original on Auto/X/Z. Target fixture axis switches are staged demonstrations, not recognition calculations; Y and Manual branch OPEN",
+          "source": "08-step-selected / 09-step-z / 39-straight-ready; PDF12/13"
+        },
+        {
+          "id": "TK-I03",
+          "title": "Import options",
+          "trigger": "Toggle Profile / section steel, nested-hole, outer-wall, marking layer",
+          "input": "Boolean flags; lead-in/out mm",
+          "condition": "Import open; lead fields enabled only for section steel",
+          "result": "Stage options; target commit retains selected values on in-page fixture",
+          "cancel": "Cancel discards target staged choices; no committed part mutation",
+          "data_effect": "No real layer, hole or process calculation",
+          "evidence": "OBSERVED fields and Profile enabling lead fields3mm. Source persisted Profile across return/reopen; target resets on fresh open. Other option consequences and bounds PROPOSED/OPEN",
+          "source": "11-profile-option / 35-open debug / 39-straight-ready; PDF12/13"
+        },
+        {
+          "id": "TK-I04",
+          "title": "Commit recognized import",
+          "trigger": "Open",
+          "input": "Fixture source name, D50/t2/L200 mm and option values",
+          "condition": "Successful fixture; proposed non-negative finite leads when section steel",
+          "result": "Append one part and make it current, retain existing parts, Results empty",
+          "cancel": "Empty/failed/invalid proposed leads stay in dialog; create nothing",
+          "data_effect": "In-page array only; no STEP parser or disk write",
+          "evidence": "OBSERVED successful append, source filename and dimensions. Target validation, repeated import/collision policy and error staying open PROPOSED",
+          "source": "39-straight-ready → 40-import-complete"
+        },
+        {
+          "id": "TK-I05",
+          "title": "Preview visibility and Cancel",
+          "trigger": "Preview checkbox; Cancel",
+          "input": "View boolean / exit",
+          "condition": "Import open",
+          "result": "Toggle schematic preview; Cancel returns to preserved library/current",
+          "cancel": "Close/Escape use same target Cancel; imported local fixture unchanged",
+          "data_effect": "View/staging only",
+          "evidence": "OBSERVED Preview checkbox and Cancel retaining three parts. Preview-off behavior, close/Escape adaptation PROPOSED",
+          "source": "42-reopen-import / 43-import-cancel; PDF12"
+        }
+      ],
+      "data": [
+        {
+          "key": "parts[]",
+          "origin": "Local fixtures / staged user input",
+          "unit": "mm, degrees, integer parts",
+          "ownership": "In-page review only, no persistence"
+        },
+        {
+          "key": "staged_profile / staged_import",
+          "origin": "User form",
+          "unit": "mm/degrees/axis/flags",
+          "ownership": "Uncommitted until final Next/Open; Cancel preserves existing parts"
+        },
+        {
+          "key": "current / selected_contours",
+          "origin": "Review interaction",
+          "unit": "Local array index / contour IDs",
+          "ownership": "View/selection; separate from requested quantity"
+        },
+        {
+          "key": "Results",
+          "origin": "Not generated",
+          "unit": "none",
+          "ownership": "Future Nest batch"
+        }
+      ],
+      "open": [
+        "Manual/build revision match UNKNOWN; session values are not established factory defaults.",
+        "eedf import, arbitrary models/units, Y/Manual direction results, outer-wall/nested-hole/marking-layer consequences remain OPEN.",
+        "Square/Rectangle/Ellipse final OEM creation, OEM validation, numeric editing, nonzero end calculations and duplicate naming remain OPEN.",
+        "HTML uses fixed schematic SVG, no real CAD/STEP parser, Craft, nesting, sorting, persistence or hardware integration.",
+        "Native plugin capture remains NOT_FIXED; authorized TubeKit fallback used. Existing approved R02 bytes remain unchanged."
+      ],
+      "spec": "docs/approved/TK-IMPORT-001/B02-R01-P1/SPEC.md"
+    },
+    {
+      "id": "TK-PROFILES-002",
+      "baseline": "TK-PROFILES-002-B02-R01-P1",
+      "manifest": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "EEDF910F5999B68DD2A569A44901AFCB516DD1E108E9AB0E9E32D4088688A4B0",
+      "layout": "APPROVED",
+      "functions_status": "APPROVED",
+      "approved_functions": [
+        "TK-P21",
+        "TK-P22",
+        "TK-P23",
+        "TK-P24",
+        "TK-P25"
+      ],
+      "pending_functions": [],
+      "variants": [
+        "chooser",
+        "square-section",
+        "square-ends",
+        "rectangle-section",
+        "rectangle-ends",
+        "ellipse-section",
+        "ellipse-ends",
+        "stadium-section",
+        "stadium-ends",
+        "stadium-created",
+        "profile-error",
+        "ends-error"
+      ],
+      "functions": [
+        {
+          "id": "TK-P21",
+          "title": "Choose standard profile",
+          "trigger": "Chooser → Square/Rectangle/Ellipse/Stadium",
+          "input": "Profile enum",
+          "condition": "Chooser open",
+          "result": "Open corresponding observed section fields",
+          "cancel": "Back → chooser; Cancel returns to context",
+          "data_effect": "Staged profile only",
+          "evidence": "OBSERVED all four branches, fields and session values; wording normalized in target",
+          "source": "15-chooser / 16-square-section / 21-rectangle-section / 26-ellipse-section / 31-stadium-section"
+        },
+        {
+          "id": "TK-P22",
+          "title": "Section input and radius",
+          "trigger": "Enter numbers → Next",
+          "input": "mm; side(s)/axes/radius; Stadium radius read-only",
+          "condition": "Profile selected",
+          "result": "Stage dimensions; open tube/end page",
+          "cancel": "Proposed invalid inputs remain on section page",
+          "data_effect": "No part until final Next",
+          "evidence": "OBSERVED field counts/values and disabled Stadium R20 at H40. Native numeric fields, finite positive dims, ordered sides, 0≤r≤short/2 and Stadium r=H/2 update are PROPOSED; not OEM ranges",
+          "source": "16 / 21 / 26 / 31 section PNGs; manual PDF13 establishes chooser only"
+        },
+        {
+          "id": "TK-P23",
+          "title": "Tube and end-surface input",
+          "trigger": "Length/wall, X/Z, angle → Next",
+          "input": "mm/degrees; observed L100/t2/Z0 both ends",
+          "condition": "Valid staged section",
+          "result": "Stage tube and active end values; final Next commits",
+          "cancel": "Back returns to same section; proposed validation stays on ends page",
+          "data_effect": "Values only; no angled geometry calculation",
+          "evidence": "OBSERVED matching pages for four profiles; numeric editing, retention, exclusive ±90° angle bound and 0<t<short/2 are proposed envelope checks, not full solid validation",
+          "source": "18-square-ends-settled / 23-rectangle-ends-settled / 28-ellipse-ends-settled / 32-stadium-ends"
+        },
+        {
+          "id": "TK-P24",
+          "title": "Create additional standard part",
+          "trigger": "Final Next",
+          "input": "Staged profile/dimensions, requested1",
+          "condition": "Proposed valid inputs",
+          "result": "Append part, keep earlier parts, display new part/two schematic contours",
+          "cancel": "Target Cancel/errors preserve existing library/current; repeated names not resolved",
+          "data_effect": "In-page array; no automatic Craft/Nest/Sort/Export",
+          "evidence": "OBSERVED Stadium appends second group/current Oblate Width80 X R20; target Stadium naming normalized. Square/Rectangle/Ellipse final creation and naming are PROPOSED, not observed",
+          "source": "32-stadium-ends → 33-stadium-created; B01 Circle is prior source context"
+        },
+        {
+          "id": "TK-P25",
+          "title": "Wizard Back, Cancel and current part",
+          "trigger": "Back / Cancel / close / Escape; select library item",
+          "input": "Staged vs committed values",
+          "condition": "Wizard or loaded review",
+          "result": "Back retains target staging; exits discard staging and preserve parts/current; library item changes current",
+          "cancel": "No new part on Cancel; existing quantity unchanged",
+          "data_effect": "Preview current/selection separate from committed part data",
+          "evidence": "OBSERVED Back navigation for Square/Rectangle/Ellipse. Edited-value retention and non-Circle Cancel/close/Escape are proposed; library simplified, no collapse/group merge rules",
+          "source": "19/20,24/25,29/30 debug Back images; current-source result 33/40"
+        }
+      ],
+      "data": [
+        {
+          "key": "parts[]",
+          "origin": "Local fixtures / staged user input",
+          "unit": "mm, degrees, integer parts",
+          "ownership": "In-page review only, no persistence"
+        },
+        {
+          "key": "staged_profile / staged_import",
+          "origin": "User form",
+          "unit": "mm/degrees/axis/flags",
+          "ownership": "Uncommitted until final Next/Open; Cancel preserves existing parts"
+        },
+        {
+          "key": "current / selected_contours",
+          "origin": "Review interaction",
+          "unit": "Local array index / contour IDs",
+          "ownership": "View/selection; separate from requested quantity"
+        },
+        {
+          "key": "Results",
+          "origin": "Not generated",
+          "unit": "none",
+          "ownership": "Future Nest batch"
+        }
+      ],
+      "open": [
+        "Manual/build revision match UNKNOWN; session values are not established factory defaults.",
+        "eedf import, arbitrary models/units, Y/Manual direction results, outer-wall/nested-hole/marking-layer consequences remain OPEN.",
+        "Square/Rectangle/Ellipse final OEM creation, OEM validation, numeric editing, nonzero end calculations and duplicate naming remain OPEN.",
+        "HTML uses fixed schematic SVG, no real CAD/STEP parser, Craft, nesting, sorting, persistence or hardware integration.",
+        "Native plugin capture remains NOT_FIXED; authorized TubeKit fallback used. Existing approved R02 bytes remain unchanged."
+      ],
+      "spec": "docs/approved/TK-PROFILES-002/B02-R01-P1/SPEC.md"
+    },
+    {
+      "id": "TK-CRAFT-003",
+      "baseline": "TK-CRAFT-003-B03-R01-P1",
+      "manifest": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119F184563C663FBFC566EFC971889743625FAF026849BD8B3ADB305C0F0957",
+      "layout": "APPROVED",
+      "functions_status": "APPROVED",
+      "approved_functions": [
+        "TK-C01",
+        "TK-C02",
+        "TK-C03",
+        "TK-C04",
+        "TK-C05",
+        "TK-C06",
+        "TK-C07",
+        "TK-C08",
+        "TK-C09",
+        "TK-C10"
+      ],
+      "pending_functions": [],
+      "variants": [
+        "selected",
+        "start-menu",
+        "start-batch",
+        "start-tool",
+        "start-applied",
+        "lead-line",
+        "lead-arc",
+        "lead-applied",
+        "comp",
+        "comp-applied",
+        "micro-count",
+        "micro-interval",
+        "micro-tool",
+        "micro-applied",
+        "no-selection",
+        "invalid-lead",
+        "invalid-micro",
+        "filter-empty"
+      ],
+      "functions": [
+        {
+          "id": "TK-C01",
+          "title": "Contour selection and current-part scope",
+          "trigger": "Click contour; Select all / Clear selection",
+          "input": "Contour IDs, current part",
+          "condition": "Loaded fixture",
+          "result": "Toggle selected set without changing demand, parts or Results",
+          "cancel": "Background clears selection; no craft removal",
+          "data_effect": "Selection only; library selection vs contour selection distinct",
+          "evidence": "OBSERVED click contour1 dotted/purple; target toggle/all/clear and button hit area PROPOSED",
+          "source": "17-selected.png; R02 selection context"
+        },
+        {
+          "id": "TK-C02",
+          "title": "Place starting point",
+          "trigger": "Starting point → Place on contour; click contour",
+          "input": "Contour ID / eventual geometric point",
+          "condition": "Placement mode active",
+          "result": "Fixed illustrative start marker; subsequent clicks continue mode",
+          "cancel": "Exit / Escape / right-click ends mode, prior placed edits retained",
+          "data_effect": "Local per-contour start metadata",
+          "evidence": "MANUAL direct positioning/exits; source live manual mode NOT executed. HTML click maps to fixed schematic point, not actual coordinate picking; persistence on exit PROPOSED",
+          "source": "PDF34"
+        },
+        {
+          "id": "TK-C03",
+          "title": "Batch starting points",
+          "trigger": "Starting point → Batch; Apply",
+          "input": "Selected/all current part, accuracy mm, cutoff angle degrees, near/far/long-side/max-Z priority, avoidance flags",
+          "condition": "Matching graphics; proposed finite positive accuracy and angle0..360; enabled priority",
+          "result": "Commit metadata to matching contours; fixed near/far marker illustration",
+          "cancel": "Invalid/no selection/no match stays open, no commit; Cancel discards staged",
+          "data_effect": "Per-contour start intent only; no geometric solver",
+          "evidence": "OBSERVED dialog fields/Cancel; MANUAL near/far Y=0. Shared cutoff/hole priority list, target selected validation, Apply results, last-applied retention PROPOSED",
+          "source": "03-start-batch.png; PDF34"
+        },
+        {
+          "id": "TK-C04",
+          "title": "Lead-in and lead-out",
+          "trigger": "Lead; set type/angle/length/radius; Apply",
+          "input": "Independent None/Straight/Straight+Arc; mm/degrees",
+          "condition": "Active fields finite; length≥0, radius>0 for arc, angle0..360 proposed",
+          "result": "Commit lead metadata; fixed solid/dashed red illustrative lead markers",
+          "cancel": "Invalid keeps staged dialog, no change; Cancel preserves prior commit",
+          "data_effect": "Per-contour lead settings; zero length omits that illustrated lead",
+          "evidence": "OBSERVED Line/Line+arc/N/A,90°/3mm,conditional radius3mm,Cancel and later Confirm/log Set lead. Exact OEM trajectory OPEN; target validation and schematic effects PROPOSED",
+          "source": "05-lead.png / 06-lead-types.png / 07-lead-arc.png / 18-lead-selected.png / 19-lead-applied.png; PDF35/36"
+        },
+        {
+          "id": "TK-C05",
+          "title": "Lead position and application filters",
+          "trigger": "Toggle optional cutoff/hole position, choose scope/types",
+          "input": "Cutoff clockwise-from-Z angle; hole near/far/long-side/vertex; selected/all, cutoff/hole",
+          "condition": "Loaded current part, matching contour type",
+          "result": "Stage and commit intent only to matching contours",
+          "cancel": "No matching type or selected empty: explanatory proposed error, no commit",
+          "data_effect": "No hole/position solver; other current-part contours untouched",
+          "evidence": "OBSERVED control layout; MANUAL angle orientation and scope. Target current-part boundary, errors, preview behavior PROPOSED; outside-sheet/check-lead deferred",
+          "source": "05-lead.png; PDF36/37"
+        },
+        {
+          "id": "TK-C06",
+          "title": "Kerf compensation",
+          "trigger": "Compensation → distance/style/scope → Apply",
+          "input": "mm nonnegative finite; Automatic/Inward/Outward; cutoff/hole filters",
+          "condition": "Matching selected/all current-part contours",
+          "result": "Record inward for hole / outward for cutoff on Automatic; fixed white-original/green-offset illustration",
+          "cancel": "Invalid/no selection/no match commits nothing; Cancel preserves original",
+          "data_effect": "Per-contour offset intent only; no real offset/overlap calculation",
+          "evidence": "OBSERVED value0mm,Auto/Shrink/Expand,scope,extended/corner options and Cancel. MANUAL semantics; no source Apply. Extended/max/min/corner deferred. Half-kerf guidance is not target default",
+          "source": "09-comp.png; PDF37/38"
+        },
+        {
+          "id": "TK-C07",
+          "title": "Place microjoint",
+          "trigger": "Microjoints → Place on contour; click contour",
+          "input": "Contour ID; review-only width1mm",
+          "condition": "Placement mode active",
+          "result": "Store one illustrative joint per click; inspector counts clicks",
+          "cancel": "Exit / Escape / right-click stops mode; placed edits retained",
+          "data_effect": "Local microjoint metadata; single marker illustrates presence, not count/position",
+          "evidence": "MANUAL tool/exits; source manual mode not executed. Click mapping, width, counting and retaining edits on exit PROPOSED",
+          "source": "PDF40"
+        },
+        {
+          "id": "TK-C08",
+          "title": "Batch microjoint count or interval",
+          "trigger": "Microjoints → Batch; method, parameters; Apply",
+          "input": "Count positive integer or interval>0mm; uncut width>0mm; move-start flag",
+          "condition": "Matching contours; target finite checks",
+          "result": "Commit intent to matching contours; one orange presence marker, fixed start illustration",
+          "cancel": "Invalid stays open and commits nothing; Cancel discards staging",
+          "data_effect": "No interval-count/distribution/topology calculation",
+          "evidence": "OBSERVED count5,width1,interval10,auto-modify flag and Cancel. No source Apply; target envelope checks/effects PROPOSED",
+          "source": "13-micro-count.png / 15-micro-interval.png; PDF40/41"
+        },
+        {
+          "id": "TK-C09",
+          "title": "Microjoint type and path-length filters",
+          "trigger": "Set selected/all, cutoff/pseudo/hole, range min/max",
+          "input": "Contour trajectory length mm; below/above/between/any",
+          "condition": "Ordered nonnegative range when enabled; matching type/scope",
+          "result": "Apply only matching local contour records; optional review-only hole exercises filtering",
+          "cancel": "No match remains in dialog, no commit; Cancel leaves all records",
+          "data_effect": "Fixture lengths157.08/125.66mm; between includes endpoints as target proposal",
+          "evidence": "OBSERVED fields; MANUAL path length definition. Fixture numbers/range inclusivity PROPOSED; pseudo-cutoff absent; source hole effect OPEN",
+          "source": "13-micro-count.png / 15-micro-interval.png; PDF42"
+        },
+        {
+          "id": "TK-C10",
+          "title": "Apply / Cancel / tool exit boundaries",
+          "trigger": "Apply; Cancel; close; Escape; explicit Exit; right-click viewport",
+          "input": "Staged vs committed data; current selection",
+          "condition": "Form dialog or placement mode",
+          "result": "Apply explicitly commits scope; successful dialog closes; placement remains until exit",
+          "cancel": "Cancel/close/Escape discards current form only; placement exit keeps placed edits",
+          "data_effect": "Page-local state only; no disk, Nest or machine commands",
+          "evidence": "Source Cancel observed across all four dialogs, Lead Confirm. Target Escape/close equivalence, last-applied settings and placement exit retention PROPOSED. Button Cancel/Exit tested; physical Escape/right-click not exercised by DOM harness",
+          "source": "03/04,07/08,09/10,15/16,18/19; manual34/40"
+        }
+      ],
+      "data": [
+        {
+          "key": "selectedContourIds",
+          "origin": "User selection",
+          "unit": "Contour IDs",
+          "ownership": "Current part view; demand unchanged"
+        },
+        {
+          "key": "stagedCraft",
+          "origin": "Form input",
+          "unit": "mm/degrees/enums/flags",
+          "ownership": "Uncommitted until Apply; Cancel discards"
+        },
+        {
+          "key": "contours[].start/lead/comp/micro",
+          "origin": "Explicit Apply / placement clicks",
+          "unit": "Metadata only",
+          "ownership": "Page-local, no persistence; geometry is fixed illustration"
+        },
+        {
+          "key": "contour.pathLength",
+          "origin": "Review fixtures",
+          "unit": "mm along trajectory",
+          "ownership": "Filter demonstration only, not measured model geometry"
+        },
+        {
+          "key": "parts / demand / Results",
+          "origin": "B02 context",
+          "unit": "parts/mm",
+          "ownership": "Unchanged by Craft; Results not nested"
+        }
+      ],
+      "open": [
+        "Manual/build match UNKNOWN; source numeric editing/ranges/validation not observed.",
+        "Source direct placement and batch Starting Point/Compensation/Microjoint Apply results remain OPEN.",
+        "Target form ranges, error wording, staged retention, shared priority UI, fixture filters and illustrative marks are PROPOSED.",
+        "Extended/corner compensation, Reverse/Overcut/Clear, outside-sheet/interference checks and advanced Craft DEFERRED.",
+        "Fixed geometry/no CAD solver; interval count, offset/lead/joint trajectories and actual click coordinates not calculated.",
+        "Physical Escape/right-click and full keyboard navigation not exercised by existing DOM capture harness; Cancel/Exit button flows tested.",
+        "No target implementation, persistence, Nest, Sort, export or hardware acceptance. .ltcp and CAM/Machine separation remain decisions."
+      ],
+      "spec": "docs/approved/TK-CRAFT-003/B03-R01-P1/SPEC.md"
+    },
+    {
+      "id": "TK-NEST-004",
+      "baseline": "TK-NEST-004-B04-R02-P1",
+      "manifest": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74C220F4C9876A5F86A7D2DF4A70370DF3DF22B91D34092E766D3C5C0D19CB77",
+      "layout": "APPROVED",
+      "functions_status": "APPROVED",
+      "approved_functions": [
+        "TK-N01",
+        "TK-N02",
+        "TK-N03",
+        "TK-N04",
+        "TK-N05",
+        "TK-N06"
+      ],
+      "pending_functions": [],
+      "variants": [
+        "loaded",
+        "nest",
+        "nest-selected",
+        "nest-invalid",
+        "nest-insufficient",
+        "nested",
+        "manual-stock",
+        "manual-empty",
+        "manual-placed",
+        "lock-rebuild",
+        "placement-menu"
+      ],
+      "functions": [
+        {
+          "id": "TK-N01",
+          "title": "Part demand and Nest scope",
+          "trigger": "Edit Requested; check library parts; open Nest",
+          "input": "Demand integer0..9999; All/Checked parts",
+          "condition": "Parts loaded; editing stopped",
+          "result": "Update local demand; mark existing Nest stale; checked scope is library IDs",
+          "cancel": "Invalid quantity restores prior value; Cancel Nest preserves demand/results",
+          "data_effect": "Part demand and check set, separate from result repeats",
+          "evidence": "OBSERVED checkbox scope and quantity1→3; MANUAL PDF63. Native general bounds, invalid restore and target stale blocking remain PROPOSED.",
+          "source": "10-auto-part-only.png;12-part-checked.png;14-part-only-checked.png;18-quantity-popup.png;20-quantity-committed.png;PDF63"
+        },
+        {
+          "id": "TK-N02",
+          "title": "Stock length, availability, gap and reserved tail",
+          "trigger": "Edit Nest dialog",
+          "input": "Stock length mm>0, availability integer0..9999, gap/tail mm>=0, tail<stock",
+          "condition": "Nonempty scope and each requested part fits usable stock",
+          "result": "Stage explicit stock parameters and rotation/utilization intent",
+          "cancel": "Invalid/empty scope does not commit; Cancel discards fields",
+          "data_effect": "Staged configuration only",
+          "evidence": "OBSERVED Auto6000/999/gap2/tail0; manual stock6000/count1. Target ranges and direct numeric entry PROPOSED.",
+          "source": "09-auto-all.png;16-manual-stock.png;PDF63-64"
+        },
+        {
+          "id": "TK-N03",
+          "title": "Confirm Auto Nest fixture",
+          "trigger": "Confirm valid Auto nest",
+          "input": "Scope, demand, stock parameters",
+          "condition": "Enough fixture capacity after retained locked placements",
+          "result": "Replace all unlocked results, retain locked rows; create per-section fixture rows; no automatic Sort",
+          "cancel": "Insufficient availability/fit: dialog stays, no results changed; Cancel keeps rows",
+          "data_effect": "Length-only capacity; repeated fixture patterns; remnant=stock-used span; utilization=used span/stock, including inter-part gaps.",
+          "evidence": "OBSERVED simple Confirm and locked same-profile rebuild. General replacement outside checked scope, capacity/errors and geometric optimization remain PROPOSED/OPEN.",
+          "source": "15-auto-result.png;35-auto-result-locked.png;39-lock-rebuild-result.png"
+        },
+        {
+          "id": "TK-N04",
+          "title": "Create manual stock",
+          "trigger": "Orange stock button; section and parameters; Confirm",
+          "input": "Section and stock/gap/tail; target creates one repeat",
+          "condition": "Parts loaded, positive available stock, valid fields",
+          "result": "Append empty current stock; insertion is a separate action",
+          "cancel": "Cancel leaves all results; invalid form stays open",
+          "data_effect": "One empty local stock record; Available is capacity, not repeats",
+          "evidence": "OBSERVED Confirm appends an empty manual stock and retains prior Auto result. Tube count1 observed; general count/repeats and target Available rule remain PROPOSED/OPEN.",
+          "source": "16-manual-stock.png;17-manual-empty.png;PDF64"
+        },
+        {
+          "id": "TK-N05",
+          "title": "Place and adjust a fixture placement",
+          "trigger": "Check one part; Place; click Pn → move/remove",
+          "input": "One checked same-profile part; current stock",
+          "condition": "Stopped, fresh results, unplaced demand and usable length",
+          "result": "Insert one local placement; move earlier/later or remove; demand remains unchanged",
+          "cancel": "Mismatch/excess demand/no space/stale: notice, no mutation; close menu cancels",
+          "data_effect": "Placement list and derived fixed order; rotation/common-line deferred",
+          "evidence": "OBSERVED native insertion and solid-body six-button menu. Native Remove mutation/move/rotation not established; target move/remove checks PROPOSED.",
+          "source": "21-part-active.png;22-manual-inserted.png;29-solid-body-click.png;31-placement-window.png;33-placement-settled.png;PDF64-65"
+        },
+        {
+          "id": "TK-N06",
+          "title": "Result selection, repeats and rebuild locks",
+          "trigger": "Click result; checkbox Lock; reopen Nest",
+          "input": "Current result ID, checked result IDs, rebuild lock",
+          "condition": "Results exist; stopped",
+          "result": "Show current stock, placement count, repeats, remnant and utilization; locked rows survive rebuild",
+          "cancel": "Cancel Nest preserves rows and order; checks do not select contours",
+          "data_effect": "Result selection vs library checks vs contour selection remain separate",
+          "evidence": "OBSERVED one locked-result retention/rebuild and metrics span202/remnant5798/util3.367%. Multi-profile/outside-scope policy and arbitrary CAD accounting OPEN.",
+          "source": "35-auto-result-locked.png;39-lock-rebuild-result.png;40-resumed-main.png"
+        }
+      ],
+      "data": [
+        {
+          "key": "parts[].demand",
+          "origin": "Review fixture / explicit user edits",
+          "unit": "pieces",
+          "ownership": "Part library; distinct from placements and result repeats"
+        },
+        {
+          "key": "results[].placements / repeats",
+          "origin": "Explicit fixture Nest / manual place",
+          "unit": "part IDs / stock count",
+          "ownership": "Local result; no geometric nesting solver"
+        },
+        {
+          "key": "results[].tail / remnant",
+          "origin": "User reserved tail / length-only arithmetic",
+          "unit": "mm",
+          "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+        },
+        {
+          "key": "results[].order",
+          "origin": "Explicit Sort or fixed initial fixture order",
+          "unit": "contour IDs",
+          "ownership": "Current result; never inferred from geometry"
+        },
+        {
+          "key": "saved / dirty / stale",
+          "origin": "Explicit local actions",
+          "unit": "flags / tab-only snapshot",
+          "ownership": "No storage, serialization, file parser or machine I/O"
+        },
+        {
+          "key": "results[].used_span / utilization",
+          "origin": "Length-only fixture sum(part lengths)+inter-part gaps; native two-part example202/6000",
+          "unit": "mm / percent",
+          "ownership": "Display convention follows source example; no general CAD/common-line solver validation"
+        }
+      ],
+      "open": [
+        "Manual edition/current-build match UNKNOWN. Native quantity 1→3 was observed; general numeric bounds/errors and stock-field editing remain OPEN.",
+        "Native Manual stock Confirm, insertion and six-button placement popup were observed. Remove click did not establish a mutation; move/rotation outcomes remain OPEN. Target move/remove fixture behavior is PROPOSED.",
+        "One checked Circle example established lock retention and replacement of its unlocked manual result. Outside-checked-scope/multi-profile replacement and general optimizer behavior remain PROPOSED or OPEN.",
+        "Source two-part example uses span202 including gap2: remnant5798, utilization3.367%. The target now uses this length-span convention; this does not validate arbitrary CAD/common-line/rotation accounting.",
+        "Insufficient-stock, fit errors, demand range0..9999, stale blocking and manual one-repeat availability rule are target proposals. Native manual Tube count>1 and general result repeats remain OPEN.",
+        "Geometry is schematic. No Qt/CAM solver, disk persistence, machine connection or hardware acceptance. B05/B06 functions remain separate pending scopes."
+      ],
+      "spec": "docs/approved/TK-NEST-004/B04-R02-P1/SPEC.md"
+    },
+    {
+      "id": "TK-SORT-005",
+      "baseline": "TK-SORT-005-B05-R02-P1",
+      "manifest": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "DA25513895ACA9560B3EB18E6AA3915E3605498C27D5B1A418D43C5AF28A9B27",
+      "layout": "APPROVED",
+      "functions_status": "APPROVED",
+      "approved_functions": [
+        "TK-S01",
+        "TK-S02",
+        "TK-S03",
+        "TK-S04",
+        "TK-S05"
+      ],
+      "pending_functions": [],
+      "variants": [
+        "sort-menu",
+        "sort-face",
+        "sort-manual",
+        "sort-applied",
+        "simulation-playing",
+        "simulation-selected",
+        "simulation-stopped",
+        "sort-face-invalid",
+        "sort-stale",
+        "simulation-complete"
+      ],
+      "functions": [
+        {
+          "id": "TK-S01",
+          "title": "Sort along Y",
+          "trigger": "Sort → Sort along Y axis",
+          "input": "Current result and contour IDs",
+          "condition": "Nonempty, fresh current result; stopped",
+          "result": "Apply fixture natural ID order; no placement/demand change",
+          "cancel": "Unavailable context shows notice",
+          "data_effect": "Current result order only; no geometric sorting solver",
+          "evidence": "OBSERVED Y command/log on simple Circle; MANUAL Y/clockwise rule. Geometric result OPEN; natural-ID demo PROPOSED.",
+          "source": "03-strategies.png;04-sort-y-result.png;PDF71-72"
+        },
+        {
+          "id": "TK-S02",
+          "title": "Sort by face",
+          "trigger": "Sort → Sort by face → Confirm",
+          "input": "Positive finite segment length mm",
+          "condition": "Fresh nonempty current result; stopped",
+          "result": "Store face-sort intent/segment; fixture natural order",
+          "cancel": "Invalid stays open; Cancel/close/Escape preserves old order",
+          "data_effect": "Order metadata; no face grouping/S-path optimizer",
+          "evidence": "OBSERVED Fractional length100mm dialog and Confirm/log. Target Segment label/validation/natural fixture sequence PROPOSED; native face optimization OPEN.",
+          "source": "08-face-dialog.png;09-face-confirmed.png;PDF72"
+        },
+        {
+          "id": "TK-S03",
+          "title": "Manual sequence",
+          "trigger": "Manual sort; click contours; Finish order",
+          "input": "Unique contour IDs in desired order",
+          "condition": "Fresh current result; stopped",
+          "result": "Commit clicked order then append unclicked IDs in prior fixture ID order",
+          "cancel": "Cancel/Escape discards staged order. Target explicit Finish replaces right-click → End sort; native Back/cancel semantics OPEN.",
+          "data_effect": "Per-result order only, selection and placements distinct",
+          "evidence": "OBSERVED mode/color/number changes and right-click menu → End sort/log. Full custom order/cancel OPEN; target explicit controls/remaining-ID rule PROPOSED.",
+          "source": "13-manual-start.png;14-manual-picked.png;17-manual-right-finished.png;18-manual-end-sort.png;PDF72"
+        },
+        {
+          "id": "TK-S04",
+          "title": "Simulation selected/all and controls",
+          "trigger": "Simulate; Speed; seek; Stop",
+          "input": "Current order; selected contour IDs or all;1/2/4x;0..100%",
+          "condition": "Fresh nonempty result, no manual order in progress",
+          "result": "Animate schematic marker through current-order subset; disable editing while playing; Stop retains progress and document",
+          "cancel": "Stop ends timer; no Nest/order mutation; selection retained",
+          "data_effect": "Transient ordinal marker/timer only; static seek marks a contour ordinal, not a computed toolpath. Target retains stopped progress; native later slider was at left.",
+          "evidence": "OBSERVED all/current and selected4 starts, head/edit locks, speed-button input, seek response and Stop. Exact multipliers/timing and full paths OPEN; target timer/retained percentage PROPOSED.",
+          "source": "21-simulation-all.png;22-simulation-controls.png;23-speed-forward.png;24-seek-back.png;25-simulation-stopped.png;26-contour-selected.png;28-selected-simulation.png;29-selected-progress.png;PDF77"
+        },
+        {
+          "id": "TK-S05",
+          "title": "Keep Nest, Sort and playback separate",
+          "trigger": "Select result; edit demand; explicit next action",
+          "input": "Current result/stale/manual/playback flags",
+          "condition": "User starts each operation",
+          "result": "Stale results block Sort/Simulate/Export until explicit Nest; playback never regenerates Nest",
+          "cancel": "Canceled sorting preserves prior sequence",
+          "data_effect": "No automatic pipeline or machine commands",
+          "evidence": "ADR-003; OBSERVED demand/result metrics retained after Sort/Simulation/Stop. Stale and staged-manual safeguards PROPOSED.",
+          "source": "01-ready.png;18-manual-end-sort.png;25-simulation-stopped.png;ADR-003"
+        }
+      ],
+      "data": [
+        {
+          "key": "parts[].demand",
+          "origin": "Review fixture / explicit user edits",
+          "unit": "pieces",
+          "ownership": "Part library; distinct from placements and result repeats"
+        },
+        {
+          "key": "results[].placements / repeats",
+          "origin": "Explicit fixture Nest / manual place",
+          "unit": "part IDs / stock count",
+          "ownership": "Local result; no geometric nesting solver"
+        },
+        {
+          "key": "results[].tail / remnant",
+          "origin": "User reserved tail / length-only arithmetic",
+          "unit": "mm",
+          "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+        },
+        {
+          "key": "results[].order",
+          "origin": "Explicit Sort or fixed initial fixture order",
+          "unit": "contour IDs",
+          "ownership": "Current result; never inferred from geometry"
+        },
+        {
+          "key": "saved / dirty / stale",
+          "origin": "Explicit local actions",
+          "unit": "flags / tab-only snapshot",
+          "ownership": "No storage, serialization, file parser or machine I/O"
+        },
+        {
+          "key": "manual staged IDs / selected IDs / simulation scope",
+          "origin": "Explicit contour picks and Play",
+          "unit": "contour IDs / ordinal percent",
+          "ownership": "Separate staging/selection/playback; geometry positions stable while order numbers change"
+        }
+      ],
+      "open": [
+        "Manual edition/build match UNKNOWN. The retained source session was previously identified as 2.0.0.53437; About was not rechecked.",
+        "Y and Face100mm commands were observed in the log on a simple Circle result. Geometric Y/clockwise correctness, face grouping/S-shaped travel, multi-profile behavior and arbitrary contour optimization remain OPEN. Target auto sorting uses natural fixture IDs only.",
+        "Native Manual mode, contour color/number changes and right-click → End sort were observed. Full custom order, Back, Set starting point and native cancellation semantics remain OPEN. Explicit target Finish/Cancel, duplicate suppression and appending remaining natural IDs are PROPOSED.",
+        "All/current and selected-contour4 simulation, moving virtual head, disabled editing, speed-button input, seek-back response and Stop were observed. Exact speed multipliers/timing, slider drag, full selected path isolation and arbitrary CAD trajectories remain OPEN. Target1/2/4× and timer/marker are schematic proposals.",
+        "Native Stop restored editing and retained demand/result metrics. A later controls capture showed progress at the left. Target retains stopped percentage; this is a deliberate PROPOSED difference. Static target seek shows an ordinal marker only, not computed geometry.",
+        "Positive finite face-segment validation, stale blocking and manual/playback edit locks are target proposals. Native numeric editing/errors and broad input limits were not tested.",
+        "No Qt/CAM implementation, solver, path/time/collision/interference acceptance, disk persistence, machine connection or machine operation. B06 remains separate pending scope. B04 approved baseline remains immutable.",
+        "Native Computer Use coordinate/right-click failed with coordinate input geometry unavailable. Authorized TubeKit-only Win32/Pillow fallback supports guarded right-click;16 pure helper tests PASS. This does not repair native capture."
+      ],
+      "spec": "docs/approved/TK-SORT-005/B05-R02-P1/SPEC.md"
+    },
+    {
+      "id": "TK-FILES-006",
+      "baseline": "TK-FILES-006-B06-R02-P1",
+      "manifest": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "FD79874B950F5F11096D21EB416D91B4FA06D05F496777E7A65228877216F539",
+      "layout": "APPROVED",
+      "functions_status": "APPROVED",
+      "approved_functions": [
+        "TK-E01",
+        "TK-E02",
+        "TK-E03",
+        "TK-E04",
+        "TK-E05"
+      ],
+      "pending_functions": [],
+      "variants": [
+        "files-menu",
+        "save",
+        "open",
+        "dirty",
+        "dirty-save",
+        "save-invalid",
+        "open-retained",
+        "new-empty",
+        "export-current",
+        "export-selected",
+        "export-all",
+        "export-unchecked",
+        "export-invalid",
+        "export-empty",
+        "export-stale",
+        "export-preview"
+      ],
+      "functions": [
+        {
+          "id": "TK-E01",
+          "title": "New/Open dirty boundary",
+          "trigger": "Files → New or Open",
+          "input": "Unsaved local demand/results/order",
+          "condition": "Stopped",
+          "result": "Offer Save snapshot / Discard / Cancel; New creates empty tab state; Open offers fixture/retained snapshot",
+          "cancel": "Cancel either dirty or save dialog preserves document and clears pending destination",
+          "data_effect": "Page-local document only; no native project parser",
+          "evidence": "PROPOSED dirty transition; native project New/Open/Save not located on inspected surfaces. No absence/parity claim.",
+          "source": "02-file-ribbon.png context ONLY;46-final-ready.png;ADR-003"
+        },
+        {
+          "id": "TK-E02",
+          "title": "Retain/open review snapshot",
+          "trigger": "Files → Save; Retain snapshot; Open retained",
+          "input": "Filename *.review.json, no path",
+          "condition": "Valid demo name",
+          "result": "Retain demand/stock/order snapshot in same tab; clear dirty indicator; Open restores it",
+          "cancel": "Invalid filename keeps dialog; Cancel preserves state; reload loses snapshot",
+          "data_effect": "Deep copy of demand/results/stock/order/config/stale/current; clears transient checks/selection/playback on Open; excludes Craft/CAD/file bytes. Reload loses snapshot.",
+          "evidence": "PROPOSED tab-only deep copy; no native project Save or .review.json format claim.",
+          "source": "42-all-package-save-as.png context ONLY is export;ADR-003"
+        },
+        {
+          "id": "TK-E03",
+          "title": "Export current/checked/all results",
+          "trigger": "Export → choose scope/name → Build review preview",
+          "input": "*.ltcp name; current, checked or all result IDs",
+          "condition": "Stopped; fresh; at least one chosen nonempty result",
+          "result": "Show scope/count/placement repeats/order summary for selected result set",
+          "cancel": "Empty/no checked result/stale/invalid extension stays open, no commit; Cancel preserves document",
+          "data_effect": "Read-only review summary; no LTCP serialization or disk write",
+          "evidence": "OBSERVED current/selected/all menus, current EPF write, checked task-package Save As/Cancel and all task-package write; payload membership OPEN. Unified target scope/.ltcp/explicit unchecked error PROPOSED.",
+          "source": "09-result-export-scopes.png;18–20 current save;32-no-checked-export.png;34-current-vs-checked.png;36–44 package scopes;PDF73-75;ADR-002/003"
+        },
+        {
+          "id": "TK-E04",
+          "title": "Review export boundary and format meaning",
+          "trigger": "Inspect export preview; Done/Cancel",
+          "input": "Human-readable preview summary",
+          "condition": "Valid scoped result set",
+          "result": "Display requested .ltcp intent, exact scoped result counts/repeats/stock/spacing/tail/span/remnant/order; distinguish source .epf/.eedf",
+          "cancel": "Done/Cancel closes preview; no file or document mutation",
+          "data_effect": "No motion toolpaths/layers/normals output; downstream validation remains OPEN",
+          "evidence": "MANUAL formats; OBSERVED EPF files/log/hash only. Payload and round-trip OPEN; target summary PROPOSED.",
+          "source": "20-keyboard-save-result.png;44-all-package-saved.png;OBSERVATIONS.json;PDF73-75"
+        },
+        {
+          "id": "TK-E05",
+          "title": "Dialog Apply/Cancel and filename validation",
+          "trigger": "Confirm, Cancel, close, Escape",
+          "input": "Current staged form and pending New/Open intent",
+          "condition": "Dialog open",
+          "result": "Only explicit confirmation changes local demo state",
+          "cancel": "Cancel/close/Escape discards staging; failed validation keeps form and prior results; cancel save clears pending action",
+          "data_effect": "No incidental data commit, no external messages or machine operation",
+          "evidence": "OBSERVED native Save As/Select folder Cancel and dropdown Escape; target filename/errors/staging proposed. Physical Escape in HTML remains untested.",
+          "source": "07-task-cancel.png;28-folder-dropdown-closed.png;29-parts-export-cancel.png;39-selected-package-cancel.png"
+        }
+      ],
+      "data": [
+        {
+          "key": "parts[].demand",
+          "origin": "Review fixture / explicit user edits",
+          "unit": "pieces",
+          "ownership": "Part library; distinct from placements and result repeats"
+        },
+        {
+          "key": "results[].placements / repeats",
+          "origin": "Explicit fixture Nest / manual place",
+          "unit": "part IDs / stock count",
+          "ownership": "Local result; no geometric nesting solver"
+        },
+        {
+          "key": "results[].tail / remnant",
+          "origin": "User reserved tail / length-only arithmetic",
+          "unit": "mm",
+          "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+        },
+        {
+          "key": "results[].order",
+          "origin": "Explicit Sort or fixed initial fixture order",
+          "unit": "contour IDs",
+          "ownership": "Current result; never inferred from geometry"
+        },
+        {
+          "key": "saved / dirty / stale",
+          "origin": "Explicit local actions",
+          "unit": "flags / tab-only snapshot",
+          "ownership": "No storage, serialization, file parser or machine I/O"
+        }
+      ],
+      "open": [
+        "Manual edition/build match UNKNOWN. The retained app session was identified earlier as2.0.0.53437; About was not rechecked.",
+        "Project New/Open/Save and dirty prompts were not found on inspected native surfaces. This is not proof of global absence. Target project actions, tab-only .review.json retention and filename validation remain PROPOSED.",
+        "Native current-result and all-results task-package exports created new EPF files. File length/hash/log are verified; proprietary payload, result membership, units, layers, normals, toolpaths, repetitions and downstream/round-trip acceptance remain OPEN. No decryption attempted.",
+        "Checked result task-package scope reached Save As and was canceled. Native export-selected with none checked silently closed the menu. Target explicit error is a deliberate PROPOSED adaptation. Target checkbox changes do not change current result; native checkbox click did.",
+        "Parts export folder dialog offers .epf/.eedf, then canceled. Actual part EEDF generation/reimport remains OPEN. Part drawing and task/nesting package are separate source concepts.",
+        "Target .ltcp follows ADR-002/003, is a human-readable summary in this HTML only. No LTCP specification, serializer, parser, disk write, CAD/Craft geometry, layers/normals/toolpath output or machine-ready file is implemented.",
+        "Snapshot is a page-local deep copy of demand/results/stock/order/stale/config/current context, excludes selection/checks/playback/CAD/Craft. Reload loses it. Open fixture intentionally offers a separate static three-profile fixture.",
+        "Native input uses authorized TubeKit-only Win32/Pillow fallback. Modern Save As initially ignored WM_SETTEXT binding and created one new Documents EPF; preserved unchanged. Guarded Unicode typing fixed subsequent scratch saves. Native Computer Use capture is still NOT_FIXED.",
+        "No Qt/CAM implementation, machine connection/operation, production solver or toolpath/time/collision acceptance. Seven selected baselines remain immutable; B06 UI/functions NOT_REVIEWED."
+      ],
+      "spec": "docs/approved/TK-FILES-006/B06-R02-P1/SPEC.md"
+    }
+  ]
+}

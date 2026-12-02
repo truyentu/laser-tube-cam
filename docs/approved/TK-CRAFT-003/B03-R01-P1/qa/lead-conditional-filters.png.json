@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B03/R01/prototype.html?state=selected",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-lead",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#inType",
+      "value": "none",
+      "status": "PASS"
+    },
+    {
+      "type": "assertHidden",
+      "selector": "#in-values",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#outType",
+      "value": "arc",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#outRadius",
+      "value": "0",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "positive arc radius",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#outRadius",
+      "value": "3",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#sectionPosition",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#sectionAngle",
+      "value": "45",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#holePosition",
+      "status": "PASS"
+    },
+    {
+      "type": "fill",
+      "selector": "#holeSide",
+      "value": "far",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#cutoff",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#form-error",
+      "text": "No contours match",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#cutoff",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#craft-apply",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-1",
+      "text": "Lead: none / arc",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#summary-2",
+      "text": "Lead: none / arc",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\0729e318-e806-40e8-b2de-219e0864648c",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b03-qa-20261109T025943004Z\\lead-conditional-filters.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

@@ -1,0 +1,980 @@
+{
+  "updatedAt": "2026-11-14T18:19:08.142825+00:00",
+  "plan": "docs/plans/qt-cam/28-craft-layer-viewport.md",
+  "status": "T05/T06 M4 GREEN within approved current-part V1; implementation review ready",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r46.exe",
+    "sha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+    "configuration": "Debug; Machine OFF; OCCT ON"
+  },
+  "baseline": {
+    "id": "QT-CRAFT-VIEWPORT-011/CV-R02-P1",
+    "manifestSha256": "9069E1A76657E2E26A344B999F1F8384CA57690BE0E20EADCDA917DF9F287FE5",
+    "decision": "docs/approval-decisions/2026-11-15-qt-craft-viewport-r02.json",
+    "scope": "Design/function target approved; no inferred user Qt implementation acceptance"
+  },
+  "verification": {
+    "allTargetBuildExitCode": 0,
+    "ctest": {
+      "passed": 663,
+      "failed": 0
+    },
+    "focusedCraftViewer": {
+      "passed": 13,
+      "failed": 0,
+      "overlapsFullSuite": true
+    },
+    "desktopGuards": {
+      "passed": 57,
+      "failed": 0
+    },
+    "selectedBaselines": 13,
+    "normalizedClient": [
+      1366,
+      768
+    ],
+    "DPR": 1,
+    "inspectedPairs": 18
+  },
+  "logPins": [
+    {
+      "path": "debug_output/craft-viewport-r46-final-b27-build.log",
+      "sha256": "61F46D35938315C6D875091A1841DAF575243604B9F7B5F76739D174FC215467"
+    },
+    {
+      "path": "debug_output/craft-viewport-r46-final-b27-ctest.log",
+      "sha256": "097543CEB6BA5737DC5DF78BAED8CC8542964F22BBC5E79BE14BE541A3A43163"
+    },
+    {
+      "path": "debug_output/craft-viewport-r46-closed-serial-RED.log",
+      "sha256": "C0381E7AED04F1E9B48BB0662B13545398170DF95A0830B1ADE7E2408D4FA954"
+    },
+    {
+      "path": "debug_output/craft-viewport-r46-closed-serial-GREEN.log",
+      "sha256": "C0540A58470689D5C21FC2960D0B3C6B74430021E787FC368BAD60730EB7D29F"
+    },
+    {
+      "path": "debug_output/craft-viewport-r46-b27-helper.log",
+      "sha256": "F3201F2221EA9EC5C4B526C7C67962C35F77B35EBB5382057B4C166289C4F604"
+    },
+    {
+      "path": "debug_output/craft-viewport-r46-b27-baselines.log",
+      "sha256": "96B4B287D3F5DA391790785F25077EBEBCCDA143D0B47DF7684AE936B32DD7AC"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "src/ui/TubeViewerWidget.cpp",
+      "sha256": "F3B70439B9FC411FAB3A992E246ADDEE3264967304350639FBB7936B7860E6A9"
+    },
+    {
+      "path": "src/ui/CraftViewportDiagnostics.cpp",
+      "sha256": "B1CF03341D7E3DCA0062227622E8AED3F408238870FEF443B9360B720DE0C47E"
+    },
+    {
+      "path": "tests/test_cam_viewer_ui.cpp",
+      "sha256": "565C7E01BE63C52865E6D184CF09CE676E86339ED8CC89D1D9632596945EE5B7"
+    },
+    {
+      "path": "tests/test_craft_ui.cpp",
+      "sha256": "710208D445166054444BB800F2012D1C4CF7DD3757D314FC928F2336A1AFA0AD"
+    },
+    {
+      "path": "tools/check-craft-viewport-error.py",
+      "sha256": "3864BAE86C84E587E10493673E1337AEF866C9206784BABABD3BA21B50E5CF33"
+    }
+  ],
+  "pairs": {
+    "baseline": "QT-CRAFT-VIEWPORT-011/CV-R02-P1",
+    "baselineManifestSha256": "9069E1A76657E2E26A344B999F1F8384CA57690BE0E20EADCDA917DF9F287FE5",
+    "pairLayout": "Exact unscaled 1366x768 images; approved LEFT / actual RIGHT",
+    "states": [
+      {
+        "state": "raw",
+        "variant": "CV-R02-raw",
+        "functions": [
+          "CV-01"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/raw.png",
+        "targetSha256": "AA27DC00A4226188546D813E315BC7ABA7859D1A4407C20B56B7925477859921",
+        "actual": "debug_output/qt-workspace-r02/cv46-raw-r02b27/client.png",
+        "actualSha256": "5915169C06369183DBCE4303250CB692D4123E88D178815E3BD70B1FB18A97B0",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/raw.png",
+        "pairSha256": "3C2906BD8F3082CF61F871B5C94DEF56586B9FD2E3792C0ECD6AFED4C04AF0CE",
+        "run": "debug_output/qt-workspace-r02/cv46-raw-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F01",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Source boundaries only; explicit unavailable CAM status and no committed Path Starts.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "start",
+        "variant": "CV-R02-start",
+        "functions": [
+          "CV-02"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/start.png",
+        "targetSha256": "E598DF7EFDA6E8C9DD35963A1E15500606BDEC7DBEB70943B9077DC4A7EA78A8",
+        "actual": "debug_output/qt-workspace-r02/cv46-start-r02b27/client.png",
+        "actualSha256": "726197EBEA084974E17954EFE8E6E702EFBE189E5DC6F51A7F46FCD6489A78EC",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/start.png",
+        "pairSha256": "0DD05F600ED79EF25D1F4AD3CAE0A3DE06D0DAD1F1A57E898DDC10DDBAF4625B",
+        "run": "debug_output/qt-workspace-r02/cv46-start-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F01",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Two cutoff serials visible with real committed starts; closed-loop anchor correction verified.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "starts-off",
+        "variant": "CV-R02-starts-off",
+        "functions": [
+          "CV-02",
+          "CV-07"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/starts-off.png",
+        "targetSha256": "19404B5BC78718F2208393210662113A342704CF70044E4799FE9010A4F5B0B2",
+        "actual": "debug_output/qt-workspace-r02/cv46-starts-off-r02b27/client.png",
+        "actualSha256": "604BF795E9999E92CD92403BD82FB804F42EAEDEBC212EF5A21FB7DDA40F84DF",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/starts-off.png",
+        "pairSha256": "3C412DB4E127463FC8445BFF7F45E25F2B0268B6E74E31C9F95EE8AF3CC69DF4",
+        "run": "debug_output/qt-workspace-r02/cv46-starts-off-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F01",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Path Start markers off; serials and committed cut paths remain.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "lead-line",
+        "variant": "CV-R02-lead-line",
+        "functions": [
+          "CV-02",
+          "CV-03"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/lead-line.png",
+        "targetSha256": "DE9CDDCDE54923484A56FC247C8721AED8D41408DC7C4FF92B8CAD41277175AF",
+        "actual": "debug_output/qt-workspace-r02/cv46-lead-line-r02b27/client.png",
+        "actualSha256": "9F0A2E7C9C1B6FF0B2F3D8157514784A8A7D7288026924CB8A951ABA3081F407",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/lead-line.png",
+        "pairSha256": "E984DC72377E0BBFEF672EF3DE4A650E090ECFE49AC0B967A0117D00FBA511DE",
+        "run": "debug_output/qt-workspace-r02/cv46-lead-line-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Actual F02-B hole/L2 plus open mark/L8; independent red lead segments.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "lead-arc",
+        "variant": "CV-R02-lead-arc",
+        "functions": [
+          "CV-03"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/lead-arc.png",
+        "targetSha256": "1F1C1A875E78B17D32F1DF151ED3731F4E68FD757A50FF9F634512ECB5264764",
+        "actual": "debug_output/qt-workspace-r02/cv46-lead-arc-r02b27/client.png",
+        "actualSha256": "09A1383E1630235CCE43BE245634E08C935812EC8533F214552349C7DEC531F7",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/lead-arc.png",
+        "pairSha256": "60259E637D01FB4492C027DB098846CD50AD7CAFD2092088A079CC6CBEB3E182",
+        "run": "debug_output/qt-workspace-r02/cv46-lead-arc-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Actual F02-B; arc lead remains sampled from typed analytic geometry.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "comp",
+        "variant": "CV-R02-comp",
+        "functions": [
+          "CV-04"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/comp.png",
+        "targetSha256": "03B5C713427232637F05B079EDD67531212C091DE904CC8DBAC3D5E46DD8719B",
+        "actual": "debug_output/qt-workspace-r02/cv46-comp-r02b27/client.png",
+        "actualSha256": "645F03A5C62FC0A9043644D986D2B056C926872B644D8E382FD4D3A4A1907B23",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/comp.png",
+        "pairSha256": "310BF2BD44EDAFCBEE641EF7C137E00FA9C73D83ED044D1968A42E43169049AC",
+        "run": "debug_output/qt-workspace-r02/cv46-comp-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "White raw compensation reference plus assigned-layer offset path; no fabricated cutoff contours.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "micro-count",
+        "variant": "CV-R02-micro-count",
+        "functions": [
+          "CV-05"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/micro-count.png",
+        "targetSha256": "B622BCC19220782DAC087E612DAAAA58A1629080D908E42CEEA72186516E57D0",
+        "actual": "debug_output/qt-workspace-r02/cv46-micro-count-r02b27/client.png",
+        "actualSha256": "ABCFFA9474ED03E916298D966E627E15517866285CC9BB59099951BC41BF38F4",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/micro-count.png",
+        "pairSha256": "835F3F0A6D2269A4E164B997DDCE1CBB1E05B686D7971DC123C9038C9073358F",
+        "run": "debug_output/qt-workspace-r02/cv46-micro-count-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F01",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Two actual end contours; separate beam-off dotted gaps and committed starts.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "micro-interval",
+        "variant": "CV-R02-micro-interval",
+        "functions": [
+          "CV-05"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/micro-interval.png",
+        "targetSha256": "FEA561D23DD617DD7D67857C5471E398AFA0AE910FFDE34E44AC41240BE1ADA4",
+        "actual": "debug_output/qt-workspace-r02/cv46-micro-interval-r02b27/client.png",
+        "actualSha256": "4F55075F04604C35172C5FF22CC4E07E247C361017D5FE32ECCA0408AFBB6B93",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/micro-interval.png",
+        "pairSha256": "39356CA15903B2B721F4FD9A3D1D94278E8F41B616EB47A9021F194DFFC24241",
+        "run": "debug_output/qt-workspace-r02/cv46-micro-interval-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F01",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Interval gaps retain cut/gap distinction and serials.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "layers",
+        "variant": "CV-R02-layers",
+        "functions": [
+          "CV-06",
+          "CV-07"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/layers.png",
+        "targetSha256": "92A123B9A7E50A12AC7CE16A8186F4B97090C57C79EDEA28C943FBBFAC1366B4",
+        "actual": "debug_output/qt-workspace-r02/cv46-layers-r02b27/client.png",
+        "actualSha256": "C451284A55DB96107F4CCE33C0196D5EBC3629066249317827A32C0CE9B33779",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/layers.png",
+        "pairSha256": "4DD8DBC7EB55FFF1EF8B0249535F4F5263C7F5CDFC6B13FD6714A27003D075E3",
+        "run": "debug_output/qt-workspace-r02/cv46-layers-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Qualified hole selection changes wire/serial style; mark remains independently layer-colored.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "stale",
+        "variant": "CV-R02-stale",
+        "functions": [
+          "CV-01",
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/stale.png",
+        "targetSha256": "8216A46C0278E8A99BB8679470CE6AB9A8DCECFC9CDDA3D4087C18D67DC6D298",
+        "actual": "debug_output/qt-workspace-r02/cv46-stale-r02b27/client.png",
+        "actualSha256": "A32A660EB7F9DC433F26CFB00D7B7C53C0B4FF2339FE34D9D6E794E2DF0A0811",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/stale.png",
+        "pairSha256": "B7F6DA34C1441A8C107D12B532E4B48B2A0BCE7F0B7FC8524C7FA517D91187BE",
+        "run": "debug_output/qt-workspace-r02/cv46-stale-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Assignment invalidates current CAM; no retained typed wires/starts masquerading as fresh.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "error",
+        "variant": "CV-R02-error",
+        "functions": [
+          "CV-07",
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/error.png",
+        "targetSha256": "C29887557E33C515E4D48292D95139B00EBF5F3D32708E05F24650B713F3C0FA",
+        "actual": "debug_output/qt-workspace-r02/cv46-error-r02b27/client.png",
+        "actualSha256": "F1F5DB84A14A370A3986B3E31745CE9FDD098E518521922748D20CCCF9FC4E41",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/error.png",
+        "pairSha256": "2567AF0530A2FF752D5550484F2B23B90333B7E9155181B112495B0DE42B4C68",
+        "run": "debug_output/qt-workspace-r02/cv46-error-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Real Microjoint form, count1.5, inline error, Apply/Cancel; prior valid F02-B scene and revisions retained.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "rectangle",
+        "variant": "CV-R02-rectangle",
+        "functions": [
+          "CV-01"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/rectangle.png",
+        "targetSha256": "B9CEA621E59ED966382064FE4BE8021E29E01C9C60AC31C6F71295800A61DA4C",
+        "actual": "debug_output/qt-workspace-r02/cv46-rectangle-r02b27/client.png",
+        "actualSha256": "E7406EF6B116C5913601B5D91F45C85F3D4E5B4DDF40649975EDA2DB9702E40E",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/rectangle.png",
+        "pairSha256": "09103E0ACB84CFD2C66E8F3D577F6A308433D801E1033B2E5174B8AEAD808ADB",
+        "run": "debug_output/qt-workspace-r02/cv46-rectangle-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F03 actual portable Rectangle60x40/t2/L200",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Actual portable Rectangle60x40 end contours and face-aware physical samples.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "transformed",
+        "variant": "CV-R02-transformed",
+        "functions": [
+          "CV-01",
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/transformed.png",
+        "targetSha256": "26696734A6605A86F8C4C20A849A44BFB0F7F09DE2AEB7CAFE9FEF84B4BF3CA9",
+        "actual": "debug_output/qt-workspace-r02/cv46-transformed-r02b27/client.png",
+        "actualSha256": "448DF6540294ED205016E86472CF77B435F5ADFA2FD7E4E2806F113EFB575E72",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/transformed.png",
+        "pairSha256": "65D43D33ABDC4E9398D0716D478A9767BF40483463731A444114CBFD01613BE6",
+        "run": "debug_output/qt-workspace-r02/cv46-transformed-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F04 actual accepted DXF, x+5 and seam+20deg once",
+        "context": "CV-R02-P1/F04 actual analytic loops and one wrap transform; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Actual F04 two analytic DXF loops; one x+5/seam+20deg wrap transform.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "workspace",
+        "variant": "CV-R02-workspace",
+        "functions": [
+          "CV-06",
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/workspace.png",
+        "targetSha256": "17A948655847CC0F4091FCFF30072376E53FD97CDD658CEED61E1C01E53F6087",
+        "actual": "debug_output/qt-workspace-r02/cv46-workspace-r02b27/client.png",
+        "actualSha256": "219939A5A6F5F0DCED68A0FE243A152475EC8F5BBA4B3625E002715CA60EA422",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/workspace.png",
+        "pairSha256": "73E3DE088A2FE0B35006611E176D36E09A52B43707ED468D1C604228764059EB",
+        "run": "debug_output/qt-workspace-r02/cv46-workspace-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F05",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Actual F05 demand3, one locked manual placement and two auto placements, matching Results columns.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "result",
+        "variant": "CV-R02-result",
+        "functions": [
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/result.png",
+        "targetSha256": "D169B91C0611F140C0EA687341D8C1A8C0DAFF31ADBFF761361E0F8A7026A588",
+        "actual": "debug_output/qt-workspace-r02/cv46-result-r02b27/client.png",
+        "actualSha256": "1DF629425DBC1C0D3A2CE7C7B73F360A5B0B6DFC1AFAD75DBC2080627C9CB913",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/result.png",
+        "pairSha256": "218380CDC8023234C4735863350C77FB7C4AFE386F716BD85E41E3A336F74B32",
+        "run": "debug_output/qt-workspace-r02/cv46-result-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F05",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Source overlay cleared; existing Result boundary/playback presentation retained. No physical placed CAM claim.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "empty",
+        "variant": "CV-R02-empty",
+        "functions": [
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/empty.png",
+        "targetSha256": "37FA6B2B7060D4CDD0FC5730F7BAA6D6BB0ECA3071B22BECFDB521ED10F4AC3A",
+        "actual": "debug_output/qt-workspace-r02/cv46-empty-r02b27/client.png",
+        "actualSha256": "E75E9E8CD99ED34412661AE8931B47945E7D795B4D20702A1863D26842C3DCEE",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/empty.png",
+        "pairSha256": "B98DD0863AA6C7D2D1EBC38BF192D2649C278E9AD350476D5D824F203764D47B",
+        "run": "debug_output/qt-workspace-r02/cv46-empty-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F01",
+        "context": "Same source recipe; OCCT projection separately pinned",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "New context clears source CAM/starts; baseline scope only, no retroactive B07 exact-empty approval.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "display-menu",
+        "variant": "CV-R02-display-menu",
+        "functions": [
+          "CV-07"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/display-menu.png",
+        "targetSha256": "DAABC430B300B7BC9AB7DD177CD40E91D4C7C21147F86DC885A46EEA02D2E0AE",
+        "actual": "debug_output/qt-workspace-r02/cv46-display-menu-r02b27/client.png",
+        "actualSha256": "2050C30CD7253BF7DBE68091035E82E4D96551414A48611EB50BB96E006924F7",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/display-menu.png",
+        "pairSha256": "53DD38901FEE2B1A6FF0F83E752D859D5CF64AB070340CA992B3BF116D3B98EC",
+        "run": "debug_output/qt-workspace-r02/cv46-display-menu-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Four ordered checkable entries in compact dropdown under Display; no extra heading/shade.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      },
+      {
+        "state": "error-dismissed",
+        "variant": "CV-R02-error-dismissed",
+        "functions": [
+          "CV-07",
+          "CV-08"
+        ],
+        "target": "docs/approved/QT-CRAFT-VIEWPORT-011/CV-R02-P1/final-screens/error-dismissed.png",
+        "targetSha256": "5F9C8BF72C32B1346CD3638CA128EE106A4F92FC02AB8DDB53F871BD77C71DAA",
+        "actual": "debug_output/qt-workspace-r02/cv46-error-dismissed-r02b27/client.png",
+        "actualSha256": "7634E781DCBDA5D488F7DC3DBF9209D3A96E583CF3320604917E48AA18DBDAE8",
+        "pair": "docs/reviews/qt-craft-viewport/comparisons-r02b27/error-dismissed.png",
+        "pairSha256": "475F07EED958DBC5F351785A6AC2132CD8843114D53D3B89F3D2089B7695F66D",
+        "run": "debug_output/qt-workspace-r02/cv46-error-dismissed-r02b27/RUN.json",
+        "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+        "fixture": "F02-B actual DXF hole + open mark",
+        "context": "CV-R02-P1/F02-B source recipe; visual comparison required",
+        "visualStatus": "PASS_SCOPED_UI_AND_OVERLAY",
+        "imageViewed": true,
+        "reviewedAt": "2026-11-14T18:19:08.142825+00:00",
+        "reviewer": "Codex inline; each actual paired PNG opened",
+        "wholeState": "Scoped CV-R02 target; no full-product/native pixel-equivalence claim",
+        "cosmetic": "ACCEPTED_COSMETIC: font and equivalent icons",
+        "findings": [
+          "Actual Cancel removes the form and reveals the same committed F02-B scene.",
+          "Ribbon groups/order, Library/current context, Results columns, layer strip and dialog/footer hierarchy retained.",
+          "Illustrative SVG projection/purple fill differs from real OCCT camera/shading as declared by approved R02. Review labels/log text are harness metadata; source identity/state are pinned separately."
+        ]
+      }
+    ]
+  },
+  "desktop": {
+    "status": "PASS",
+    "updatedAt": "2026-11-14T18:18:55.703684+00:00",
+    "binarySha256": "7C983CD51AA001217A89D38CFA6174E1ADB4EC8A23935B2206401877094E7DCE",
+    "route": "User-authorized exact-app Pillow/GDI; native init failed os error3 before/after one reset",
+    "initialQtWindows": [],
+    "ownedPids": [
+      17696,
+      26124
+    ],
+    "closedPids": [
+      17696,
+      26124
+    ],
+    "agentProcessesRemaining": [],
+    "userAppRetained": {
+      "pid": 19852,
+      "executable": "C:/RayToolSoftWare/TubeKit/TubeKit.exe",
+      "mutated": false
+    },
+    "changedApply": {
+      "status": "PASS",
+      "changedApply": "content+1/Craft+1; scene current",
+      "selection": "one contour; no serialized mutation",
+      "unchangedApply": "no content/Craft/generation/project mutation",
+      "cancel": "staged draft discarded; prior scene/project retained",
+      "scope": "Desktop receipts require separately inspected actual before/after PNGs; no native transport or full visual acceptance"
+    },
+    "errorCase": {
+      "observed": "Live guarded Apply preserves inline count1.5 error and Cancel reveals prior scene; clean title",
+      "limitation": "No mutation signal emitted on reject/Cancel, so signal-driven desktop JSON is not a fresh poll. Final app-owned error/error-dismissed diagnostics and real-dialog unit regression independently check immutable scene/project/revisions."
+    },
+    "images": [
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/01-raw.png",
+        "sha256": "6DDC573A6ED25005C548BB21A8091C2BD36C591F9EBBAC737D46051688E213A4",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\01-raw.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/02-start.png",
+        "sha256": "BCBE24F2AE2EBB62F9900A79216DD2075E6059075E1FDA79BE82011054210F0F",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\02-start.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/03-batch.png",
+        "sha256": "CD6DA6A143D395868AAA6439F29093CE22ECE5B9CF9FDEBBAF07C5D0C4590914",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\03-batch.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/04-scope.png",
+        "sha256": "EB1A088A689A5E0420EF510AA198825D51B3421A6A10973AD8783503E5EE77CE",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\04-scope.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/05-all.png",
+        "sha256": "7418F963311BD77CFA95DB17C5188ECECDFDAC4B3BF0849DC3D775677DEE00E8",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\05-all.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/06-applied.png",
+        "sha256": "EF0C8CD67F89F63E9AFD7158D9516788D04BBFCDB5F2470F6ECBA759C7B9A69D",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\06-applied.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/07-selected.png",
+        "sha256": "583D7E38746DDCDFA105409FDC0F0530DFA0765394D3983CF43CC5FC190675CC",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\07-selected.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/08-display.png",
+        "sha256": "9373E40C8D6614AA58653FFDCC8904F78C6EF388E2F7E92DD645D56513D45E29",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\08-display.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/10-display-target.png",
+        "sha256": "41E1C2DD02FB03AB01654229E087FC90E324AD2939DE0FE2DF7BB08811254A9D",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\10-display-target.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/11-rendering-off.png",
+        "sha256": "7C69694B1D3FBB38F9B5507690DCFAD7CAE510C30B89C4E2AB874AFDFE478755",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\11-rendering-off.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/12-reopen-start.png",
+        "sha256": "BCBE24F2AE2EBB62F9900A79216DD2075E6059075E1FDA79BE82011054210F0F",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\12-reopen-start.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/13-noop-draft.png",
+        "sha256": "7418F963311BD77CFA95DB17C5188ECECDFDAC4B3BF0849DC3D775677DEE00E8",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\13-noop-draft.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/14-noop.png",
+        "sha256": "00414A1EB602AB35C70E0EEBF72D60234EE0887B2093DC906C5E07758C94B5C0",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\14-noop.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/15-start.png",
+        "sha256": "BCBE24F2AE2EBB62F9900A79216DD2075E6059075E1FDA79BE82011054210F0F",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\15-start.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/16-cancel-draft.png",
+        "sha256": "7418F963311BD77CFA95DB17C5188ECECDFDAC4B3BF0849DC3D775677DEE00E8",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\16-cancel-draft.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/17-staged.png",
+        "sha256": "D4684EEDBEA708C4D4A65D528345A08E4BBA36FD8FDCA0E35479DB5E91551E78",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\17-staged.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/18-cancelled.png",
+        "sha256": "8C51226BA20021119F77B785C29E6FD1CE04342A9AB4BBA57E11451F7EA62140",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\18-cancelled.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/19-files.png",
+        "sha256": "517AC464BED43E7D79EACDB3B4B842D9537AA586DED6FA7ED3C3AD691A6194DD",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\19-files.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/20-save.png",
+        "sha256": "659825C9B0895BEEAA5D3F36D67844E09E27F6B0A2D64FB00328DE30DDB732F8",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\20-save.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/21-saved.png",
+        "sha256": "23731FF762C7720F6A4528CE5D7B9268E4675C916FAACA43671CE21B1EF9AF75",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-b27\\21-saved.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-error-b27/01-rejected-dialog.png",
+        "sha256": "A91F65DCD6A4E9A17021A11B92EA5623B4707C87CDE3959120A3D1DDCCBDA79D",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-error-b27\\01-rejected-dialog.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-error-b27/02-live-reject.png",
+        "sha256": "A91F65DCD6A4E9A17021A11B92EA5623B4707C87CDE3959120A3D1DDCCBDA79D",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-error-b27\\02-live-reject.png.json"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-error-b27/03-cancelled.png",
+        "sha256": "77291FEB30C7E6DDE1E24D794B084572967B58A698D82F73194B0D330A37A898",
+        "viewed": true,
+        "sidecar": "debug_output\\craft-viewport-r46-desktop-error-b27\\03-cancelled.png.json"
+      }
+    ],
+    "actions": [
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/01-raw.png.json.action.json",
+        "sha256": "FC142EA63A5635776D0D73C908D515B293E6D08C27A788BC169F5ED4D0B0AFD8",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/02-start.png.json.action.json",
+        "sha256": "1033C8CDC113929E12FF3DEA028BEE9A000D5B0BCAB93A1088065CE30F19059D",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/03-batch.png.json.action.json",
+        "sha256": "335C8690B92F91B558883E4F6F6301A158369A49188FB24F7E40E231AC843E9F",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/04-scope.png.json.action.json",
+        "sha256": "2C474E8840C6D5AF0E084784B61E9CB0E1105CBE24AFF511480771DF0ADCAE42",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/05-all.png.json.action.json",
+        "sha256": "A230D019F0C6329F9CE9B465A6205EB58004C7CA1DAF8D00294A6629D3B227E2",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/06-applied.png.json.action.json",
+        "sha256": "8DCAD24405B724D29CB270677A3494A887014D4EEA5AAD4A5908827922639B00",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/07-selected.png.json.action.json",
+        "sha256": "A816A9FF4F2A12E22B6D2E3094798A25DE0BAA4382BE20ECDE6DAB2B4536D847",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/08-display.png.json.action.json",
+        "sha256": "F3E858C50D083E091DD2C06C63E53B865C934C5C040CA72A8EBA1AE1D4008FDD",
+        "status": "REFUSED_OR_FAILED",
+        "inputStatus": null,
+        "error": "Another window owns foreground or action point"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/10-display-target.png.json.action.json",
+        "sha256": "D77F8699102439E19674D0CBEAF88AA63FDBEE1E76AE559B2D20604B3D9122A7",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/11-rendering-off.png.json.action.json",
+        "sha256": "15E19919B1CB01E75735DF322BF2B627C33C289BD967F1A2E80423AF7424C6EB",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/12-reopen-start.png.json.action.json",
+        "sha256": "3192AB17A259D28C9705C3460B1EED5D87DA5DB22DC01E619B1D88AE038FB1EF",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/13-noop-draft.png.json.action.json",
+        "sha256": "5B9AE6DA88ECD7C7245685F927381A68F08D6931080FE93A29E165F1E073E67A",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/14-noop.png.json.action.json",
+        "sha256": "6DB16FC204AC00CBE2A08A2937043E95589FA75F0590C1020CC32C7C54A255C6",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/15-start.png.json.action.json",
+        "sha256": "163AB13FB3774E6273ADA225186325465CB2C777D3DB70047741B35399A992B0",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/16-cancel-draft.png.json.action.json",
+        "sha256": "B742307773F412A501BCA876A95710A5DE337F825A2CAFD219D8677734F06BC8",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/17-staged.png.json.action.json",
+        "sha256": "EC0658F36D397AB31B0E030AB98C5B380E8B6CB83DD08B584FE5F56336515BE6",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/18-cancelled.png.json.action.json",
+        "sha256": "2D6453CE3BB7C5833184012A0655402D28A68DBAD029D80865B36E6DDCCE6FBD",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/19-files.png.json.action.json",
+        "sha256": "648FBDDA959C35853CDF86B9FDBAF90126DC2A8E20AD48CB78C987D07E2C8287",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/20-save.png.json.action.json",
+        "sha256": "DB5419AACEAD5F474133FEF064225BF7C568168C877BB536BE08BCF6D99919C8",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-b27/21-saved.png.json.action.json",
+        "sha256": "60039E50FAF0F7E60C5A47AEE756B6ABD210946014A980CE6F0B306942A06163",
+        "status": "REFUSED_OR_FAILED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": "Expected one exact Qt window 'laser_asking'; found 0"
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-error-b27/01-rejected-dialog.png.json.action.json",
+        "sha256": "D7461A394F2DA6C3647E34E7C56C22359A030E81B04290D1346F006829DD24F0",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-error-b27/02-live-reject.png.json.action.json",
+        "sha256": "DE4B5586499F3A97F04DF8869737402F165DB4B35D75A38177AFB878EC19BFF8",
+        "status": "CAPTURED_AFTER_INPUT_VISUAL_CHECK_REQUIRED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": null
+      },
+      {
+        "path": "debug_output/craft-viewport-r46-desktop-error-b27/03-cancelled.png.json.action.json",
+        "sha256": "5B4ED7FB988DBAE5A78F05F392B6EFA00C3FC0CE02CCF08AFC46FE29AE0434DB",
+        "status": "REFUSED_OR_FAILED",
+        "inputStatus": "SENT_NOT_YET_VERIFIED",
+        "error": "Expected one exact Qt window 'laser_asking'; found 0"
+      }
+    ],
+    "imageCount": 23,
+    "desktopWindowPixels": [
+      1382,
+      744
+    ],
+    "desktopClientPixels": [
+      1366,
+      705
+    ],
+    "DPR": 1,
+    "captureLimits": "Foreground five-point occlusion checks; no minimized/other-DPI proof. Normalized1366x768 captures are separate.",
+    "cleanup": "Both clean agent QA windows closed through custom Close button; after-capture found0 as expected. Exact PID disappearance and empty target inventory verified.",
+    "savedFixture": {
+      "path": "debug_output/craft-viewport-r46-desktop-b27/editable-fixture.ltcp",
+      "sha256": "AD135A8F020E1B0BCB760987959180CF00B00733DA7592095990ED42F024047E"
+    },
+    "recovery": "One menu input refused before send: Display owned the point. Fresh exact Display capture used for the subsequent click; no guard relaxed."
+  },
+  "remaining": [
+    "User implementation acceptance is separate.",
+    "QT-G02 picked Start/Microjoint and physical placed Result CAM remain OPEN.",
+    "QT-G08 untested full-workspace contexts remain OPEN; exact tested CV-R02 states only.",
+    "Native CUA UNVERIFIED/os error3; Pillow/GDI is the verified exact-app route.",
+    "No OEM numeric solver/full product, machining timing, Machine or hardware acceptance."
+  ],
+  "reviewViewer": {
+    "checksPassed": 7,
+    "errors": [],
+    "brokenImages": [],
+    "imageOpened": true,
+    "viewport": [
+      1366,
+      900
+    ],
+    "report": "debug_output/craft-viewport-r46-final-review.png.json",
+    "reportSha256": "3B17F6071846AD16F40B7492DB3DD021509FA82EAF9D21E2CBA73545830B3F7A",
+    "screenshot": "debug_output/craft-viewport-r46-final-review.png",
+    "screenshotSha256": "593F2C91AF1212FA55723A4B40B19FD7C2142331C38583900FA364A310FAA050"
+  }
+}

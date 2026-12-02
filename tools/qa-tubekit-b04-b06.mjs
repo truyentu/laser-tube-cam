@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {capture} from '../docs/skills/inspire/scripts/capture.mjs';
+const base='docs/drafts/tubekit/B04-B06/R01',out='debug_output/tubekit-b04-b06-package-qa-'+new Date().toISOString().replace(/[-:.]/g,'');
+const C=selector=>({type:'click',selector}),F=(selector,value)=>({type:'fill',selector,value}),T=(selector,text)=>({type:'assertText',selector,text}),H=selector=>({type:'assertHidden',selector}),W=selector=>({type:'waitFor',selector});
+const nest='docs/drafts/tubekit/B04/review/NEST-R01-P1',sort='docs/drafts/tubekit/B05/review/SORT-R01-P1',files='docs/drafts/tubekit/B06/review/FILES-R01-P1';
+const jobs=[{name:'entry',url:'OPEN-REVIEW.html',full:true,actions:[T('h1','Nest'),T('#pending-notice','NOT_REVIEWED'),T('#b04','9 states'),T('#b05','7 states'),T('#b06','10 states'),T('#b03','APPROVED'),T('#b02','APPROVED'),T('#r02','6 layouts')]},
+ {name:'index',url:'docs/drafts/INDEX.html',full:true,actions:[T('body','TK-NEST-004'),T('body','TK-SORT-005'),T('body','TK-FILES-006'),T('body','TK-CRAFT-003-B03-R01-P1')]},
+ {name:'approved-b03',url:'docs/approved-view/TK-CRAFT-003.html',full:true,actions:[T('body','APPROVED'),T('body','TK-CRAFT-003-B03-R01-P1'),F('#select-page','Lead'),F('#select-state','lead-arc'),T('#source-label','Line+arc')]}];
+for(const [name,dir,page,state,id,detail] of [['nest-viewer',nest,'Nest','nest','TK-N03','Replace all unlocked'],['sort-viewer',sort,'Sort','sort-face','TK-S02','segment'],['files-viewer',files,'Export','export-current','TK-E03','ltcp']])jobs.push({name,url:dir+'/REVIEW.html',full:true,actions:[T('#footer','NOT_REVIEWED'),F('#select-page',page),F('#select-state',state),C('#function-list [data-function-id="'+id+'"]'),T('#function-detail',detail),C('[data-tab="data"]'),T('#data-panel','parts[].demand'),C('[data-tab="navigation"]'),T('#navigation-panel','B04'),C('[data-tab="open"]'),T('#open-panel','UNKNOWN'),C('#show-live'),W('#draft-frame'),H('#draft-stage'),C('#show-image'),H('#live-stage'),C('[data-tab="functions"]')]});
+const checks=JSON.parse(fs.readFileSync(base+'/CHECKS.json','utf8'));
+for(const [name,[state,actions]] of Object.entries(checks)){const dir=['nest','manual','stale-manual-placement'].includes(name)?nest:['files','export','save-cancel-pending'].includes(name)?files:sort;jobs.push({name,url:dir+'/prototype.html?state='+state,actions});}
+const results=[];
+for(const job of jobs){const r=await capture({project:process.cwd(),width:1366,height:768,...job,out:out+'/'+job.name+'.png'});const row={name:job.name,status:r.status,checks:r.checks.length,errors:r.errors,failed:r.checks.filter(x=>x.status!=='PASS'),image:out+'/'+job.name+'.png',metrics:r.metrics};results.push(row);console.log(JSON.stringify(row));assert.equal(r.status,'PASS',JSON.stringify(row));if(!job.full){assert.equal(r.metrics.scrollWidth,1366);assert.equal(r.metrics.scrollHeight,768);}}
+const report={status:'PASS',steps:results.reduce((n,r)=>n+r.checks,0),results,report:out+'/SUMMARY.json'};
+fs.writeFileSync(out+'/SUMMARY.json',JSON.stringify(report,null,2)+'\n');fs.writeFileSync(base+'/FINAL-QA-REPORT.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:'PASS',steps:report.steps,scenarios:results.length,report:report.report}));

@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "TK-I01",
+      "title": "Open Import and choose file",
+      "trigger": "Plus → Add from file; select a file row",
+      "input": "STEP/STP; eedf described by manual",
+      "condition": "CAM workspace",
+      "result": "Open file/preview/options window; selecting a file does not add a part",
+      "cancel": "Cancel/close/Escape preserves committed parts/current part",
+      "data_effect": "Staged filename only",
+      "evidence": "OBSERVED dialog and STEP selection; target fixture list, close/Escape and option reset PROPOSED; no actual file reading",
+      "source": "PDF12/13; 05-open-fresh / 39-straight-ready / 43-import-cancel"
+    },
+    {
+      "id": "TK-I02",
+      "title": "Recognize section and extrusion direction",
+      "trigger": "File selection; Auto/X/Y/Z radio",
+      "input": "Axis enum; source geometry/units",
+      "condition": "Import open",
+      "result": "Recognized section or failure text with preview; user checks agreement before Open",
+      "cancel": "Failed target fixture stays open with proposed explanatory error",
+      "data_effect": "No part before successful Open",
+      "evidence": "OBSERVED Auto success for straight fixture; failed original on Auto/X/Z. Target fixture axis switches are staged demonstrations, not recognition calculations; Y and Manual branch OPEN",
+      "source": "08-step-selected / 09-step-z / 39-straight-ready; PDF12/13"
+    },
+    {
+      "id": "TK-I03",
+      "title": "Import options",
+      "trigger": "Toggle Profile / section steel, nested-hole, outer-wall, marking layer",
+      "input": "Boolean flags; lead-in/out mm",
+      "condition": "Import open; lead fields enabled only for section steel",
+      "result": "Stage options; target commit retains selected values on in-page fixture",
+      "cancel": "Cancel discards target staged choices; no committed part mutation",
+      "data_effect": "No real layer, hole or process calculation",
+      "evidence": "OBSERVED fields and Profile enabling lead fields3mm. Source persisted Profile across return/reopen; target resets on fresh open. Other option consequences and bounds PROPOSED/OPEN",
+      "source": "11-profile-option / 35-open debug / 39-straight-ready; PDF12/13"
+    },
+    {
+      "id": "TK-I04",
+      "title": "Commit recognized import",
+      "trigger": "Open",
+      "input": "Fixture source name, D50/t2/L200 mm and option values",
+      "condition": "Successful fixture; proposed non-negative finite leads when section steel",
+      "result": "Append one part and make it current, retain existing parts, Results empty",
+      "cancel": "Empty/failed/invalid proposed leads stay in dialog; create nothing",
+      "data_effect": "In-page array only; no STEP parser or disk write",
+      "evidence": "OBSERVED successful append, source filename and dimensions. Target validation, repeated import/collision policy and error staying open PROPOSED",
+      "source": "39-straight-ready → 40-import-complete"
+    },
+    {
+      "id": "TK-I05",
+      "title": "Preview visibility and Cancel",
+      "trigger": "Preview checkbox; Cancel",
+      "input": "View boolean / exit",
+      "condition": "Import open",
+      "result": "Toggle schematic preview; Cancel returns to preserved library/current",
+      "cancel": "Close/Escape use same target Cancel; imported local fixture unchanged",
+      "data_effect": "View/staging only",
+      "evidence": "OBSERVED Preview checkbox and Cancel retaining three parts. Preview-off behavior, close/Escape adaptation PROPOSED",
+      "source": "42-reopen-import / 43-import-cancel; PDF12"
+    }
+  ]
+}

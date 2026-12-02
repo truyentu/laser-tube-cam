@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "url": "file:///C:/Users/admin/Documents/coding_project/general_asking/laser_asking/docs/drafts/tubekit/B06/R02/prototype.html?state=nested",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "requested_viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "metrics": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1366,
+    "scrollHeight": 768,
+    "brokenImages": []
+  },
+  "image": {
+    "width": 1366,
+    "height": 768
+  },
+  "full": false,
+  "checks": [
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-open",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#discard-changes",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#open-fixture",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#open-preview",
+      "text": "3-part",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#dialog-confirm",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#library-note",
+      "text": "3 part types",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#results-empty",
+      "text": "No nesting results",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#document-title",
+      "text": "Tube job fixture",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#tool-file",
+      "status": "PASS"
+    },
+    {
+      "type": "click",
+      "selector": "#file-new",
+      "status": "PASS"
+    },
+    {
+      "type": "assertText",
+      "selector": "#viewport-title",
+      "text": "Empty CAM workspace",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\b6eb9794-8c13-484a-aee3-dd7873c7716e",
+  "output": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\tubekit-b06-r02-qa-20261110T070645368Z\\dirty-discard-fixture.png",
+  "model_visual_inspection": "NOT_RECORDED"
+}

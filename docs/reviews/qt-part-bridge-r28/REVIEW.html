@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R28 — B04 / Qt controls và workflow</title>
+<style>body{margin:20px;font:15px Segoe UI,Arial;background:#eef2f5;color:#243747}p{max-width:1200px;line-height:1.5}a{color:#12618b}select{padding:7px}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0;background:white;padding:8px}img{width:100%;height:auto}figcaption{padding:8px}code{overflow-wrap:anywhere}</style>
+<h1>R28 — Nest / Manual stock / Placement</h1>
+<p>Đối chiếu selected B04 với ảnh Qt thật ở client 1366×768, DPR1. Controls/layout và behavior được đánh giá riêng. Font được bỏ qua; icon tương đương được chấp nhận. Full workspace <b>CONTEXT_MISMATCH</b>; các geometric options còn capability-disabled. Xem <a href="REVIEW.md">findings và giới hạn</a>, <a href="EVIDENCE.json">manifest</a>, <a href="../../../docs/ui-inspire/CURRENT.md">checkpoint</a>.</p>
+<label>State <select id="state"></select></label>
+<main><figure><figcaption id="baselineLabel"></figcaption><a id="baselineLink"><img id="baseline" alt="Exact selected approved PNG"></a></figure><figure><figcaption id="actualLabel"></figcaption><a id="actualLink"><img id="actual" alt="Actual final-binary Qt capture"></a></figure></main>
+<script>
+const states=[['nest-dialog','nest','Auto nest'],['nest-selected','nest-selected','Checked scope'],['nest-invalid','nest-invalid','Invalid tail'],['nest-insufficient','nest-insufficient','Insufficient stock'],['manual-stock','manual-stock','Create manual stock'],['manual-place','manual-placed','Placed part'],['placement-menu','placement-menu','Placement menu'],['placement-moved','placement-menu','Moved placement — different context'],['placement-removed','manual-empty','Removed last placement — empty stock']];
+const select=document.querySelector('#state');
+states.forEach(([id,,label])=>select.add(new Option(label,id)));
+function show(){const [id,reference,label]=states.find(s=>s[0]===select.value);const approved=`../../approved/TK-NEST-004/B04-R02-P1/screens/${reference}.png`;const actual=`../../../debug_output/qt-workspace-r02/r28-final-${id}/client.png`;document.querySelector('#baseline').src=approved;document.querySelector('#baselineLink').href=approved;document.querySelector('#actual').src=actual;document.querySelector('#actualLink').href=actual;document.querySelector('#baselineLabel').textContent=`Selected B04 · ${reference}`;document.querySelector('#actualLabel').textContent=`Qt R28 · ${label}`;}
+select.onchange=show;show();
+</script></html>

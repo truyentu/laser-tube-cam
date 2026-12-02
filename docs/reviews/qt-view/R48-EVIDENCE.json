@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-15T05:18:19.812809+00:00",
+  "status": "SUPPORTED_SCOPE_VERIFIED_DEPENDENCY_OPEN",
+  "fullViewComplete": false,
+  "designApproval": "TK-VIEW-012/VW-R01-P1 APPROVED/FROZEN; VW-01..06 unchanged",
+  "implementationAcceptance": "NOT_RECORDED; separate from design approval",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r48.exe",
+    "sha256": "6A9D670375E6C35680EC4EB315A864F51B653FB696814FBE5D38238ED5D26E4E",
+    "configuration": "windows-cam Debug / Machine OFF"
+  },
+  "baseline": {
+    "id": "TK-VIEW-012/VW-R01-P1",
+    "manifestSha256": "6F88A1B1DF4A6FA1911C66FFC13E35A9DEE1FC4D29FE663F26FDB9B53341C140"
+  },
+  "build": {
+    "exitCode": 0,
+    "log": "debug_output/view-r48-final-build-b03.log",
+    "scope": "all targets"
+  },
+  "tests": {
+    "ctest": {
+      "passed": 694,
+      "total": 694,
+      "failed": 0,
+      "serial": true,
+      "seconds": 268.33,
+      "log": "debug_output/view-r48-final-ctest-b03.log"
+    },
+    "helpers": {
+      "passed": 59,
+      "log": "debug_output/view-r48-final-helpers-b02.log",
+      "boundary": "Data-only guard tests; not live behavior proof"
+    },
+    "selectedBaselines": {
+      "passed": 14,
+      "report": "debug_output/view-r48-final-baselines-b03.json"
+    }
+  },
+  "sourceHashes": "docs/reviews/qt-view/R48-SOURCE-HASHES.json",
+  "visual": {
+    "status": "PASS_SCOPED_UI",
+    "manifest": "docs/reviews/qt-view/comparisons-r48b03/PAIRS.json",
+    "client": [
+      1366,
+      768
+    ],
+    "DPR": 1,
+    "states": 26,
+    "approvedPairs": 14,
+    "supplementaryActual": 12,
+    "equalOpenedA03Bytes": 21,
+    "freshlyOpenedFinalB03": [
+      "measure-result",
+      "result-paths",
+      "mixed",
+      "raw-mixed",
+      "rect-result"
+    ],
+    "geometryBoundary": "Actual OCCT assessed separately from schematic SVG; no full-workspace pixel/OEM parity",
+    "acceptedCosmetic": "Fonts/equivalent icons per user2026-11-12",
+    "blockingSupportedUiFindings": []
+  },
+  "desktop": {
+    "report": "docs/reviews/qt-view/R48-DESKTOP.json",
+    "imagesOpened": 19,
+    "successfulInputs": 14,
+    "guardRejectedBeforeInput": 1,
+    "client": [
+      1366,
+      705
+    ],
+    "ownedPids": [
+      15428,
+      10068
+    ],
+    "bothNormallyClosed": true,
+    "serializedProjectInvariant": true,
+    "diskRoundTrip": "NOT_REPEATED"
+  },
+  "reviewBrowser": {
+    "report": "debug_output/view-r48-review-qa-b02.json",
+    "checks": 27,
+    "status": "PASS",
+    "closed": true,
+    "namingNote": "b02-named script/report ran only after final b03 viewer was generated",
+    "images": [
+      {
+        "path": "debug_output/view-r48-review-workspace-b02.png",
+        "sha256": "D3C4EE6801D3B9DF0FAE882E679CF84A3842FBBBEDA51438B092A36AFDE72278",
+        "imageViewed": true
+      },
+      {
+        "path": "debug_output/view-r48-review-result-paths-b02.png",
+        "sha256": "E83D2DAB43E651CDD941A0B1D592EFADE194CA9B476A83B6DD8F786EC8379B70",
+        "imageViewed": true
+      }
+    ]
+  },
+  "inlineReview": "docs/reviews/qt-view/R48-CODE-REVIEW.md",
+  "remaining": [
+    "Pseudo Select and Advanced Type Pseudo require real Merge membership/internal-cutoff producer",
+    "MP-01..06 contract is PROPOSED / NOT APPROVED / NOT IMPLEMENTED; no new Merge authoring UI approved",
+    "English-only target exclusion; exact OEM Advanced metric/empty-group and Similar algorithm remain unverified",
+    "Arbitrary CAD/full-workspace/native/full-product/Machine/hardware and user implementation acceptance separate"
+  ],
+  "next": {
+    "track": "Remain in View; Part correction stays prepared/unreviewed",
+    "proposal": "docs/reviews/qt-view/PSEUDO-MERGE-CONTRACT.md",
+    "proposalSha256": "0FC3E0EF61EE683D87972DCFBF982773A0EFDAEC1B4F50FFE73BC0CA5DEA196F",
+    "approvalNeeded": "New authoring/persistence producer technical design; not routine existing View QA"
+  },
+  "nativeCapture": "docs/reviews/qt-view/R48-NATIVE-CAPTURE.json",
+  "processes": {
+    "ownedFinalClosed": [
+      15428,
+      10068
+    ],
+    "olderOwnedCandidateClosed": [
+      17924
+    ],
+    "userRetainedUntouched": [
+      16104,
+      19852
+    ],
+    "qaJobsRemaining": false
+  },
+  "preservation": {
+    "approvedPreparedBytesUnchanged": true,
+    "agents": false,
+    "securityProviderSkillChanges": false,
+    "deleteMove": false,
+    "gitCommitMerge": false,
+    "hardwareCommands": false
+  }
+}

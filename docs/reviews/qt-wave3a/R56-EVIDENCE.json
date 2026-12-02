@@ -1,0 +1,976 @@
+{
+  "schemaVersion": 1,
+  "waveId": "WAVE-3A",
+  "milestone": "W3A-M6",
+  "generatedAt": "2026-11-25T11:14:13.139830+00:00",
+  "executable": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r56.exe",
+    "bytes": 11060224,
+    "sha256": "596B26F719CC61DC4C62BEDE9AD89B4871262D9E4BDB7DAFD9824F0F124C2F5A",
+    "configuration": "Debug",
+    "outputName": "laser-tube-cam-ui-r56",
+    "buildMachineMode": "OFF",
+    "viewport": [
+      1366,
+      768
+    ],
+    "dpr": 1.0
+  },
+  "constraints": {
+    "head": "XYZA vertical 4-axis",
+    "normalLaw": "abs(normal.x) < 1e-9 everywhere",
+    "fiveAxisBevel": false,
+    "previewIsolation": "Pending green 3D cutter preview isolated from committedSpec; editor Undo invalidates solid caches",
+    "legacyLtcpByteParity": "authoredInSmartDraw, smartFeatures, and hasEndCutoffs omitted when false/empty"
+  },
+  "pinnedBinaries": {
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r51.exe": {
+      "expectedSha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "observedSha256": "C07C9F45B4C61289CFA91C4C0ABDD097DC7F047DA86586A4C61049113B169947",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-pc-r01.exe": {
+      "expectedSha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "observedSha256": "7B50B7E49A5A91BA81213C66B1A2990C3369AFF692FE8C824AA4337551BE2317",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r52.exe": {
+      "expectedSha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+      "observedSha256": "2B6B64A4F61CF371A8D36540400D35D89C28BC8E14851825C112CA82A5485ED5",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r53.exe": {
+      "expectedSha256": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+      "observedSha256": "A2D258801A11B65002D4581677797A5CE904AD7AB84F15C707EED41B7E8E77EC",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r54.exe": {
+      "expectedSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "observedSha256": "B30475ABA73021213AF69AA63A14F28DC2E5F1B52F986ABDF1D284B91FD3A1A8",
+      "unchanged": true
+    },
+    "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r55.exe": {
+      "expectedSha256": "856C18EBEFFB21E9980118F9653597ED9D596CE084446DFF78C779BE98025873",
+      "observedSha256": "856C18EBEFFB21E9980118F9653597ED9D596CE084446DFF78C779BE98025873",
+      "unchanged": true
+    }
+  },
+  "testSuites": {
+    "full_windows_cam_ctest": {
+      "passed": 863,
+      "total": 863,
+      "status": "PASS"
+    },
+    "full_windows_core_ctest": {
+      "passed": 479,
+      "total": 479,
+      "status": "PASS"
+    },
+    "python_tools_tests": {
+      "passed": 114,
+      "total": 114,
+      "status": "PASS"
+    },
+    "baseline_verify": {
+      "passed": 15,
+      "total": 15,
+      "status": "PASS"
+    }
+  },
+  "captureContext": {
+    "method": "App-owned QWidget::grab + actual OCCT framebuffer + nested dialog OCCT/menu compositing; guarded desktop capture separately",
+    "finalStates": [
+      {
+        "state": "wave3a-add-menu",
+        "attempt": "add-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/add-03/RUN.json",
+          "bytes": 1698,
+          "sha256": "1FFD5CC8C8D0C5595061C89EE593784E773CDF320DD9A2EDDCA6EB9BF5C44B26"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/add-03/layout.json",
+          "bytes": 84343,
+          "sha256": "0ACC1C8363FF04E15AE3EA3D32C532055FC4FE1F04DF708B39A05E7665D35119"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/add-03/wave3a.json",
+          "bytes": 768,
+          "sha256": "71839BCF70392238CB9658DC65CEB6E52BE7CA359C285180BC1268E441DC5A4D"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/add-03/addPartDialog.png",
+            "bytes": 3779,
+            "sha256": "69F18CD2157C5950160737F418496BC4B15B557F44784235C1A7A5C07C7F0B3C"
+          },
+          {
+            "path": "debug_output/wave3a-r56/add-03/client.png",
+            "bytes": 47699,
+            "sha256": "EB7A8430CD5214AA5760CAB7BC7C91527083B054899704406F7E25452CC872C3"
+          },
+          {
+            "path": "debug_output/wave3a-r56/add-03/occt-framebuffer.png",
+            "bytes": 2575,
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "addPartDialog (250x276) centered on MainWindow displaying all 6 authoring choices unclipped."
+      },
+      {
+        "state": "wave3a-draw-base-branch-preview",
+        "attempt": "branch-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/branch-03/RUN.json",
+          "bytes": 1795,
+          "sha256": "53BA988D722711EE472DED2343B74FEF18EB3F1DED841B69872FB22A9AD4F7AE"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/branch-03/layout.json",
+          "bytes": 340754,
+          "sha256": "F8E12BDCDBDCE1C0BB8A04A5C775343218EBF29CA0D4C67E1F2D4023C2B38E5F"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/branch-03/wave3a.json",
+          "bytes": 849,
+          "sha256": "1C8F9F2E3343B662CF767ADA01658F9596F83F56C557731E487BC3F3C3C9953B"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/branch-03/client.png",
+            "bytes": 106438,
+            "sha256": "F9383E76C75FC5F0835224FFF74673711C8D3C1308D9D080ADCF3569BE5FB92F"
+          },
+          {
+            "path": "debug_output/wave3a-r56/branch-03/drawPartDialog-drawPreviewViewer-occt.png",
+            "bytes": 49533,
+            "sha256": "8E82F58F392FF98C77DE3618D82BA9A2B1A1BCAC57CA5E420A95DFDE4844D42C"
+          },
+          {
+            "path": "debug_output/wave3a-r56/branch-03/drawPartDialog.png",
+            "bytes": 88753,
+            "sha256": "CD651C3B229CE35D85AD4F1B8357A11AF0A6F175384BEEBC19FBB4DBBB241076"
+          },
+          {
+            "path": "debug_output/wave3a-r56/branch-03/occt-framebuffer.png",
+            "bytes": 2575,
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "DrawPartDialog (1180x700) with committed Rectangle 60x40 R3 t2 L140 base, translucent green tilted Circle branch cutter preview, and crisp 2D schematic diagram."
+      },
+      {
+        "state": "wave3a-draw-vgroove-preview",
+        "attempt": "vgroove-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/vgroove-03/RUN.json",
+          "bytes": 1801,
+          "sha256": "A731D915E7CED5FA4D08958E767AABAA37F820B79DA456851B321BA0CF452F2A"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/vgroove-03/layout.json",
+          "bytes": 340763,
+          "sha256": "CA7DF86E4DE9D719CE76CAB295A8AB9A8535EEE4D27D8010883E41B61CFEA619"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/vgroove-03/wave3a.json",
+          "bytes": 860,
+          "sha256": "0716AC7E94721AA110B561D7DC7CE911B69472F9F8E77099191648002738E48B"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/vgroove-03/client.png",
+            "bytes": 64255,
+            "sha256": "66D7D3F71DA7CC6B1D4C3AB6EA99324397F022CBF43A1865493FF69A69F8A982"
+          },
+          {
+            "path": "debug_output/wave3a-r56/vgroove-03/drawPartDialog-drawPreviewViewer-occt.png",
+            "bytes": 19968,
+            "sha256": "E418F4A5320DF043501152D029ABF259626A6DE3D2984F70EFD4786B7F2273F8"
+          },
+          {
+            "path": "debug_output/wave3a-r56/vgroove-03/drawPartDialog.png",
+            "bytes": 48371,
+            "sha256": "8CA94D9F2E873B36DA8BAF5237000A79F8AF8317CC20BD82071918170036DCD8"
+          },
+          {
+            "path": "debug_output/wave3a-r56/vgroove-03/occt-framebuffer.png",
+            "bytes": 2575,
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "DrawPartDialog with committed Circle branch hole + pending translucent green 90deg Sharp V-groove prism cutter (Z=1 mm) and unclipped parameter/schematic cards."
+      },
+      {
+        "state": "wave3a-draw-arc-end-preview",
+        "attempt": "arc-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/arc-03/RUN.json",
+          "bytes": 1805,
+          "sha256": "10D0EA6FCED326CD9B627F8623C2118FF1C939EF2A4FB6DA3D83223601C95C8D"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/arc-03/layout.json",
+          "bytes": 340752,
+          "sha256": "88041B3666D01A181F5BCCF6B616C9CBFBFC5F01B2EA3239C504A4C77CC4E091"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/arc-03/wave3a.json",
+          "bytes": 864,
+          "sha256": "956190D8C1B665A9ADDC2886F3EA3C0D5836F6026208BD378B8C2D7CB9D7470C"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/arc-03/client.png",
+            "bytes": 93560,
+            "sha256": "362E337F907676659C4223CCC805A735D5778CA7C759ACDFE1151AAE99D9E542"
+          },
+          {
+            "path": "debug_output/wave3a-r56/arc-03/drawPartDialog-drawPreviewViewer-occt.png",
+            "bytes": 39608,
+            "sha256": "AF6E4AEF6D5A405B0AC6D9892E22318FD2698FA749AF100842D8CDBAC3592C11"
+          },
+          {
+            "path": "debug_output/wave3a-r56/arc-03/drawPartDialog.png",
+            "bytes": 75097,
+            "sha256": "231A684F4E6C96B78534007B1B72BA1E4F8138F59D72682DC60CA4D486ECB388"
+          },
+          {
+            "path": "debug_output/wave3a-r56/arc-03/occt-framebuffer.png",
+            "bytes": 2575,
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "DrawPartDialog with committed hole + Sharp V-groove + pending translucent green right-end Arc tube top (Pipe cope) cylinder cutter and crisp schematic."
+      },
+      {
+        "state": "wave3a-draw-confirmed-workspace",
+        "attempt": "draw-ws-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/draw-ws-03/RUN.json",
+          "bytes": 1834,
+          "sha256": "C20E36EAFCA55FC10CE99D007BAA12730174E08022107AFB7FFD313E65D4577C"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/draw-ws-03/layout.json",
+          "bytes": 81196,
+          "sha256": "21BAF25255C1961F43E9300C2CB61A8EF61D1649AF6D820B60FB8CEEB3A42889"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/draw-ws-03/wave3a.json",
+          "bytes": 890,
+          "sha256": "B171FE76B617C448A693066F9FB67003200DE67911D947543977B83ED6183CF3"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/draw-ws-03/client.png",
+            "bytes": 77571,
+            "sha256": "98A51DEC48BA1DB34B644F0B41897862EE61CF16BA8B91080217A881C4D45607"
+          },
+          {
+            "path": "debug_output/wave3a-r56/draw-ws-03/occt-framebuffer.png",
+            "bytes": 20715,
+            "sha256": "CC1F8D3C77A52F81F4BAC2315A9C8314FB8CF486A20954DDE4952C34959F5C2B"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "Confirmed Smart Draw workspace showing Rectangle 60x40 part card with pen button (editDrawnPart-part-1), 6 contours (Layer 1 Cut + Layer 8 Mark), and 4-axis CAM paths."
+      },
+      {
+        "state": "wave3a-draw-reedit-tree",
+        "attempt": "reedit-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/reedit-03/RUN.json",
+          "bytes": 1781,
+          "sha256": "5D9BA47857F97A3F51C7CF3848812121279ADE5B1116D0790DE9B4A55F7C3200"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/reedit-03/layout.json",
+          "bytes": 348377,
+          "sha256": "593CF535C232AEFBC0D4868E1CBA54788ABAA160DFF6CE4BFFB738754F4B110C"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/reedit-03/wave3a.json",
+          "bytes": 843,
+          "sha256": "BBF3C7FE720C984CC8F35C6186953EB54522CAA7078F479089EEDA97AC549F68"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/reedit-03/client.png",
+            "bytes": 114764,
+            "sha256": "073834122354A3FFAD5F965FAB41389E8C56DE7506FBB84C8B129B7AD486AFE9"
+          },
+          {
+            "path": "debug_output/wave3a-r56/reedit-03/drawPartDialog-drawPreviewViewer-occt.png",
+            "bytes": 46400,
+            "sha256": "54786E3362BF21E68F1EDFC9340C58D0CDA7311355AC31F6FEE2104B0A78A721"
+          },
+          {
+            "path": "debug_output/wave3a-r56/reedit-03/drawPartDialog.png",
+            "bytes": 90144,
+            "sha256": "307DB2A432A3D03771E31A528C7412A266FEE28B5BD3C38C06E1D2D04150C172"
+          },
+          {
+            "path": "debug_output/wave3a-r56/reedit-03/drawTreeContextMenu.png",
+            "bytes": 1200,
+            "sha256": "8E9F59ACBE9EB434BF266B95023275DE23E497B1ED5405FB1542132BBA4F60BC"
+          },
+          {
+            "path": "debug_output/wave3a-r56/reedit-03/occt-framebuffer.png",
+            "bytes": 20715,
+            "sha256": "CC1F8D3C77A52F81F4BAC2315A9C8314FB8CF486A20954DDE4952C34959F5C2B"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "DrawPartDialog reopened in Edit Re-Entry mode displaying restored Resource tree (4 features) and live drawTreeContextMenu (Copy / Delete / Hide feature)."
+      },
+      {
+        "state": "wave3a-wrap-dialog-loaded",
+        "attempt": "wrap-dlg-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/wrap-dlg-03/RUN.json",
+          "bytes": 1754,
+          "sha256": "4B382D64C92044B105644D6C12004B96FC2D235DD572010630EE4014B2D62373"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/wrap-dlg-03/layout.json",
+          "bytes": 128746,
+          "sha256": "BEE9389E603967100E08B233985EC461A7038BB4038BAABC7ADFBD3AF315E00A"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/wrap-dlg-03/wave3a.json",
+          "bytes": 814,
+          "sha256": "A3EFEE0B6ADE274BDE3E3C0A62444652518FE74A5E6101FA98EC5FD8E9CD4CC3"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/wrap-dlg-03/client.png",
+            "bytes": 54704,
+            "sha256": "F5AAB83CC134B6CF0EF3AFD6CD9B712AA39D789209AE0249329B9D913686EFCA"
+          },
+          {
+            "path": "debug_output/wave3a-r56/wrap-dlg-03/occt-framebuffer.png",
+            "bytes": 2575,
+            "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+          },
+          {
+            "path": "debug_output/wave3a-r56/wrap-dlg-03/wrappingPartDialog.png",
+            "bytes": 13711,
+            "sha256": "F9D600F4206EC803DF565CBA6A42CB1E35519E0843468F18F9EC7F831B987F88"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "WrappingPartDialog page 2 (520x396) with Rectangle 90x50 R5 t2, loaded triangle-cut.dxf showing live DXF size: 10 x 8 mm, and double-outline Section preview."
+      },
+      {
+        "state": "wave3a-wrap-confirmed-workspace",
+        "attempt": "wrap-ws-03",
+        "run": {
+          "path": "debug_output/wave3a-r56/wrap-ws-03/RUN.json",
+          "bytes": 1791,
+          "sha256": "B5CFA6103A6D10E5CB96017B7127C9C368AD83A80F246C4C2181B7A264E84DC7"
+        },
+        "layout": {
+          "path": "debug_output/wave3a-r56/wrap-ws-03/layout.json",
+          "bytes": 78499,
+          "sha256": "843F3319BD8994FBFC0026E33C762319198BD874E1D6B97630A480541934B3DE"
+        },
+        "receipt": {
+          "path": "debug_output/wave3a-r56/wrap-ws-03/wave3a.json",
+          "bytes": 846,
+          "sha256": "30F97DCCFA1F6321F1607175EEB498D1558A0834078EA882613943AD3DFDBBB4"
+        },
+        "pngs": [
+          {
+            "path": "debug_output/wave3a-r56/wrap-ws-03/client.png",
+            "bytes": 67682,
+            "sha256": "823ACE949AACDA82628B6F58F63FBB0E56B1D367ED82A5D88DF75475A5F629AD"
+          },
+          {
+            "path": "debug_output/wave3a-r56/wrap-ws-03/occt-framebuffer.png",
+            "bytes": 13643,
+            "sha256": "23F78F8EEFA77030CF8453AF15FF83863250B65F8324EF27188693566677165B"
+          }
+        ],
+        "visualInspection": "PASS",
+        "boundsCheck": "PASS for visible widgets at 1366x768 DPR1.0",
+        "findings": "Confirmed wrapped part workspace showing triangle-cut (Rectangle W90 x H50 t2 L30 mm), hollow 3D tube body, 2 straight end cutoffs, and wrapped 3D triangle contour."
+      }
+    ],
+    "desktop": {
+      "png": {
+        "path": "debug_output/wave3a-r56/desktop-02.png",
+        "bytes": 79014,
+        "sha256": "5D1BB0EFBBDFDF760F2DF309AA452A2B2E440B23D194EDCF340C3C2B73218488"
+      },
+      "sidecar": {
+        "path": "debug_output/wave3a-r56/desktop-02.png.json",
+        "bytes": 815,
+        "sha256": "C37914069CE63A7584425EB370A64890A3BC98C7413A32FC96EA5D55850CC0A8"
+      },
+      "pid": 6432,
+      "visualInspection": "PASS",
+      "foregroundGuard": "WaitFor(active_window=laser_asking) + brand-windows-desktop.Screenshot (dxcam); polite WM_CLOSE exit verified; TubeKit.exe PID 13132 untouched; 0 QA processes remaining"
+    }
+  },
+  "visualQA": {
+    "clientPngs": "PASS",
+    "dialogAndMenuPngs": "PASS",
+    "visibleWidgetBounds": "PASS",
+    "cosmetic": "font/raster/icon differences accepted per 2026-11-12 decision",
+    "context": "Actual Qt production controls and DocumentController routes"
+  },
+  "allCapturedPngAndJson": [
+    {
+      "path": "debug_output/wave3a-r56/add-01/RUN.json",
+      "bytes": 1698,
+      "sha256": "644EA5B8D58E6E9D40F94187E1FBEB90390B8A4C2B7017804AE614A00AF49D23"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-01/wave3a.json",
+      "bytes": 768,
+      "sha256": "71839BCF70392238CB9658DC65CEB6E52BE7CA359C285180BC1268E441DC5A4D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-02/addPartDialog.png",
+      "bytes": 3779,
+      "sha256": "69F18CD2157C5950160737F418496BC4B15B557F44784235C1A7A5C07C7F0B3C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-02/client.png",
+      "bytes": 47699,
+      "sha256": "EB7A8430CD5214AA5760CAB7BC7C91527083B054899704406F7E25452CC872C3"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-02/layout.json",
+      "bytes": 84343,
+      "sha256": "108DB98FFD067FDDB4261742C7BCCEEAF723AC3028D9D2071BEA8944390B3148"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-02/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-02/RUN.json",
+      "bytes": 1698,
+      "sha256": "74F71A39488C21DC3D9EAEE04EBC7433BE6F71F8A9937C9F0F205C184F7A8D97"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-02/wave3a.json",
+      "bytes": 768,
+      "sha256": "71839BCF70392238CB9658DC65CEB6E52BE7CA359C285180BC1268E441DC5A4D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-03/addPartDialog.png",
+      "bytes": 3779,
+      "sha256": "69F18CD2157C5950160737F418496BC4B15B557F44784235C1A7A5C07C7F0B3C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-03/client.png",
+      "bytes": 47699,
+      "sha256": "EB7A8430CD5214AA5760CAB7BC7C91527083B054899704406F7E25452CC872C3"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-03/layout.json",
+      "bytes": 84343,
+      "sha256": "0ACC1C8363FF04E15AE3EA3D32C532055FC4FE1F04DF708B39A05E7665D35119"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-03/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-03/RUN.json",
+      "bytes": 1698,
+      "sha256": "1FFD5CC8C8D0C5595061C89EE593784E773CDF320DD9A2EDDCA6EB9BF5C44B26"
+    },
+    {
+      "path": "debug_output/wave3a-r56/add-03/wave3a.json",
+      "bytes": 768,
+      "sha256": "71839BCF70392238CB9658DC65CEB6E52BE7CA359C285180BC1268E441DC5A4D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/client.png",
+      "bytes": 64647,
+      "sha256": "C4E009DD341CEA8133574CF50A0D29783127D5F9CFB3212ADBD25C166FE31EE2"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 20462,
+      "sha256": "AF1F9640B80ED5A2A78EB7E3067EAA887F83331648AE4FCE0877132E82FEF830"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/drawPartDialog.png",
+      "bytes": 48459,
+      "sha256": "37DC4F2401D61D68A3274F2F4E4D1CF071C8F0EB1CE5FE27E13D50F11F181603"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/layout.json",
+      "bytes": 340753,
+      "sha256": "9B66F0A40C23CE7055D46D6F342B3B9423BDA4E37301B7A5EDCF275575CA957D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/RUN.json",
+      "bytes": 1806,
+      "sha256": "B5FA0E75EEEE5E109722E75E80C4824B38E3CB0BCA151B2E7D3E2621BF9A4D40"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-02/wave3a.json",
+      "bytes": 864,
+      "sha256": "956190D8C1B665A9ADDC2886F3EA3C0D5836F6026208BD378B8C2D7CB9D7470C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/client.png",
+      "bytes": 93560,
+      "sha256": "362E337F907676659C4223CCC805A735D5778CA7C759ACDFE1151AAE99D9E542"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 39608,
+      "sha256": "AF6E4AEF6D5A405B0AC6D9892E22318FD2698FA749AF100842D8CDBAC3592C11"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/drawPartDialog.png",
+      "bytes": 75097,
+      "sha256": "231A684F4E6C96B78534007B1B72BA1E4F8138F59D72682DC60CA4D486ECB388"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/layout.json",
+      "bytes": 340752,
+      "sha256": "88041B3666D01A181F5BCCF6B616C9CBFBFC5F01B2EA3239C504A4C77CC4E091"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/RUN.json",
+      "bytes": 1805,
+      "sha256": "10D0EA6FCED326CD9B627F8623C2118FF1C939EF2A4FB6DA3D83223601C95C8D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/arc-03/wave3a.json",
+      "bytes": 864,
+      "sha256": "956190D8C1B665A9ADDC2886F3EA3C0D5836F6026208BD378B8C2D7CB9D7470C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/client.png",
+      "bytes": 106440,
+      "sha256": "86435F1BAB0537481ED85B50184BDE9EAF44C9DA07985BA2F22E8C53CC987914"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 49533,
+      "sha256": "8E82F58F392FF98C77DE3618D82BA9A2B1A1BCAC57CA5E420A95DFDE4844D42C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/drawPartDialog.png",
+      "bytes": 88761,
+      "sha256": "5E9BC7D88158E83B1017CC1CF8B6C90C10A78CE8610DA1A8D94CD8B52615269B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/layout.json",
+      "bytes": 340754,
+      "sha256": "D527C0537EA8F1BAB811A02F480CF4F989ED3A36E5E629703687252AE8E65535"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/RUN.json",
+      "bytes": 1795,
+      "sha256": "0C85FB1D9EA3C760D0FCB94D6DF81B6DDBA71B0CF5DCB6B74F40F975F8C381D0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-02/wave3a.json",
+      "bytes": 849,
+      "sha256": "1C8F9F2E3343B662CF767ADA01658F9596F83F56C557731E487BC3F3C3C9953B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/client.png",
+      "bytes": 106438,
+      "sha256": "F9383E76C75FC5F0835224FFF74673711C8D3C1308D9D080ADCF3569BE5FB92F"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 49533,
+      "sha256": "8E82F58F392FF98C77DE3618D82BA9A2B1A1BCAC57CA5E420A95DFDE4844D42C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/drawPartDialog.png",
+      "bytes": 88753,
+      "sha256": "CD651C3B229CE35D85AD4F1B8357A11AF0A6F175384BEEBC19FBB4DBBB241076"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/layout.json",
+      "bytes": 340754,
+      "sha256": "F8E12BDCDBDCE1C0BB8A04A5C775343218EBF29CA0D4C67E1F2D4023C2B38E5F"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/RUN.json",
+      "bytes": 1795,
+      "sha256": "53BA988D722711EE472DED2343B74FEF18EB3F1DED841B69872FB22A9AD4F7AE"
+    },
+    {
+      "path": "debug_output/wave3a-r56/branch-03/wave3a.json",
+      "bytes": 849,
+      "sha256": "1C8F9F2E3343B662CF767ADA01658F9596F83F56C557731E487BC3F3C3C9953B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/desktop-01.png",
+      "bytes": 79015,
+      "sha256": "8BD6BBD0F631A75C0D0C24D15939489C5147622564BF66E12619C6CFEDFCDEDD"
+    },
+    {
+      "path": "debug_output/wave3a-r56/desktop-01.png.json",
+      "bytes": 817,
+      "sha256": "0DCE8DB55AFA0908D0BCE45CF9ABAC5C42116EB02CE0B6BF3CB8CF04D4EC179D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/desktop-02.png",
+      "bytes": 79014,
+      "sha256": "5D1BB0EFBBDFDF760F2DF309AA452A2B2E440B23D194EDCF340C3C2B73218488"
+    },
+    {
+      "path": "debug_output/wave3a-r56/desktop-02.png.json",
+      "bytes": 815,
+      "sha256": "C37914069CE63A7584425EB370A64890A3BC98C7413A32FC96EA5D55850CC0A8"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-02/client.png",
+      "bytes": 77571,
+      "sha256": "98A51DEC48BA1DB34B644F0B41897862EE61CF16BA8B91080217A881C4D45607"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-02/layout.json",
+      "bytes": 81197,
+      "sha256": "E474AAFB6D64FE92F847C748F8F35BE39CE353C14EF598E906383E6027CAA8E6"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-02/occt-framebuffer.png",
+      "bytes": 20715,
+      "sha256": "CC1F8D3C77A52F81F4BAC2315A9C8314FB8CF486A20954DDE4952C34959F5C2B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-02/RUN.json",
+      "bytes": 1835,
+      "sha256": "8859181FEC9EA0CF2B68E448F793CC7CD66423AB5DCD85B38D1558AEE517C00A"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-02/wave3a.json",
+      "bytes": 890,
+      "sha256": "B171FE76B617C448A693066F9FB67003200DE67911D947543977B83ED6183CF3"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-03/client.png",
+      "bytes": 77571,
+      "sha256": "98A51DEC48BA1DB34B644F0B41897862EE61CF16BA8B91080217A881C4D45607"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-03/layout.json",
+      "bytes": 81196,
+      "sha256": "21BAF25255C1961F43E9300C2CB61A8EF61D1649AF6D820B60FB8CEEB3A42889"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-03/occt-framebuffer.png",
+      "bytes": 20715,
+      "sha256": "CC1F8D3C77A52F81F4BAC2315A9C8314FB8CF486A20954DDE4952C34959F5C2B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-03/RUN.json",
+      "bytes": 1834,
+      "sha256": "C20E36EAFCA55FC10CE99D007BAA12730174E08022107AFB7FFD313E65D4577C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/draw-ws-03/wave3a.json",
+      "bytes": 890,
+      "sha256": "B171FE76B617C448A693066F9FB67003200DE67911D947543977B83ED6183CF3"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/client.png",
+      "bytes": 114723,
+      "sha256": "C90B5C751365F99EEE5EA27BA5FFBFF77994B0F887EB862EF9230B6ED2E0E711"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 46400,
+      "sha256": "54786E3362BF21E68F1EDFC9340C58D0CDA7311355AC31F6FEE2104B0A78A721"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/drawPartDialog.png",
+      "bytes": 90185,
+      "sha256": "0FC6312E73FA6F2041103E2C760C2861DA4F78ED72C4A3CE4906602999517E36"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/drawTreeContextMenu.png",
+      "bytes": 1200,
+      "sha256": "8E9F59ACBE9EB434BF266B95023275DE23E497B1ED5405FB1542132BBA4F60BC"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/layout.json",
+      "bytes": 348377,
+      "sha256": "4DBD5818643259678BAD610FF1EF3C51FE461C8DDAF2C9C73EEC8AFB6B73CDF6"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/occt-framebuffer.png",
+      "bytes": 20715,
+      "sha256": "CC1F8D3C77A52F81F4BAC2315A9C8314FB8CF486A20954DDE4952C34959F5C2B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/RUN.json",
+      "bytes": 1781,
+      "sha256": "5A870172FCB914BEEC0D54F287A607D6D1931512CF2A767AEDF31CEC895C6DDF"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-02/wave3a.json",
+      "bytes": 843,
+      "sha256": "BBF3C7FE720C984CC8F35C6186953EB54522CAA7078F479089EEDA97AC549F68"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/client.png",
+      "bytes": 114764,
+      "sha256": "073834122354A3FFAD5F965FAB41389E8C56DE7506FBB84C8B129B7AD486AFE9"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 46400,
+      "sha256": "54786E3362BF21E68F1EDFC9340C58D0CDA7311355AC31F6FEE2104B0A78A721"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/drawPartDialog.png",
+      "bytes": 90144,
+      "sha256": "307DB2A432A3D03771E31A528C7412A266FEE28B5BD3C38C06E1D2D04150C172"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/drawTreeContextMenu.png",
+      "bytes": 1200,
+      "sha256": "8E9F59ACBE9EB434BF266B95023275DE23E497B1ED5405FB1542132BBA4F60BC"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/layout.json",
+      "bytes": 348377,
+      "sha256": "593CF535C232AEFBC0D4868E1CBA54788ABAA160DFF6CE4BFFB738754F4B110C"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/occt-framebuffer.png",
+      "bytes": 20715,
+      "sha256": "CC1F8D3C77A52F81F4BAC2315A9C8314FB8CF486A20954DDE4952C34959F5C2B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/RUN.json",
+      "bytes": 1781,
+      "sha256": "5D9BA47857F97A3F51C7CF3848812121279ADE5B1116D0790DE9B4A55F7C3200"
+    },
+    {
+      "path": "debug_output/wave3a-r56/reedit-03/wave3a.json",
+      "bytes": 843,
+      "sha256": "BBF3C7FE720C984CC8F35C6186953EB54522CAA7078F479089EEDA97AC549F68"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/client.png",
+      "bytes": 64522,
+      "sha256": "72567443AE0AF8CF6C34C435DB3B1230C4ECAB93245FF81224DD80E14A25D008"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 19968,
+      "sha256": "E418F4A5320DF043501152D029ABF259626A6DE3D2984F70EFD4786B7F2273F8"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/drawPartDialog.png",
+      "bytes": 47914,
+      "sha256": "F14BC8BC757E2471CFED0CBFDE03D1A98A2EF1BA9C5FF81D47009A3610C5DCC8"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/layout.json",
+      "bytes": 340763,
+      "sha256": "E6490631181E6D5D26ED9E7E7C764DE051D42F7EE8F4F568653DF662988315A5"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/RUN.json",
+      "bytes": 1801,
+      "sha256": "7733A1BF5F434EEB499A5B877B614C82AE30D22FFD9150EA62EDEF4CFD5A76C4"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-02/wave3a.json",
+      "bytes": 860,
+      "sha256": "0716AC7E94721AA110B561D7DC7CE911B69472F9F8E77099191648002738E48B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/client.png",
+      "bytes": 64255,
+      "sha256": "66D7D3F71DA7CC6B1D4C3AB6EA99324397F022CBF43A1865493FF69A69F8A982"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/drawPartDialog-drawPreviewViewer-occt.png",
+      "bytes": 19968,
+      "sha256": "E418F4A5320DF043501152D029ABF259626A6DE3D2984F70EFD4786B7F2273F8"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/drawPartDialog.png",
+      "bytes": 48371,
+      "sha256": "8CA94D9F2E873B36DA8BAF5237000A79F8AF8317CC20BD82071918170036DCD8"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/layout.json",
+      "bytes": 340763,
+      "sha256": "CA7DF86E4DE9D719CE76CAB295A8AB9A8535EEE4D27D8010883E41B61CFEA619"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/RUN.json",
+      "bytes": 1801,
+      "sha256": "A731D915E7CED5FA4D08958E767AABAA37F820B79DA456851B321BA0CF452F2A"
+    },
+    {
+      "path": "debug_output/wave3a-r56/vgroove-03/wave3a.json",
+      "bytes": 860,
+      "sha256": "0716AC7E94721AA110B561D7DC7CE911B69472F9F8E77099191648002738E48B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-02/client.png",
+      "bytes": 54704,
+      "sha256": "F5AAB83CC134B6CF0EF3AFD6CD9B712AA39D789209AE0249329B9D913686EFCA"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-02/layout.json",
+      "bytes": 128746,
+      "sha256": "CD06BF4480A3A2D8EFDA9EAFAE689D34254657193E87CED32130169987182A1D"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-02/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-02/RUN.json",
+      "bytes": 1754,
+      "sha256": "7CDC84906F1BF44AF262E1526C5BC36E7C22F38D0090CEEFB4446B34E227A6E5"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-02/wave3a.json",
+      "bytes": 814,
+      "sha256": "A3EFEE0B6ADE274BDE3E3C0A62444652518FE74A5E6101FA98EC5FD8E9CD4CC3"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-02/wrappingPartDialog.png",
+      "bytes": 13711,
+      "sha256": "F9D600F4206EC803DF565CBA6A42CB1E35519E0843468F18F9EC7F831B987F88"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-03/client.png",
+      "bytes": 54704,
+      "sha256": "F5AAB83CC134B6CF0EF3AFD6CD9B712AA39D789209AE0249329B9D913686EFCA"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-03/layout.json",
+      "bytes": 128746,
+      "sha256": "BEE9389E603967100E08B233985EC461A7038BB4038BAABC7ADFBD3AF315E00A"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-03/occt-framebuffer.png",
+      "bytes": 2575,
+      "sha256": "81479B495BFC4B680150A93E0EFCB881859CDF8CF5EC53A5551D488775B186A0"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-03/RUN.json",
+      "bytes": 1754,
+      "sha256": "4B382D64C92044B105644D6C12004B96FC2D235DD572010630EE4014B2D62373"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-03/wave3a.json",
+      "bytes": 814,
+      "sha256": "A3EFEE0B6ADE274BDE3E3C0A62444652518FE74A5E6101FA98EC5FD8E9CD4CC3"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-dlg-03/wrappingPartDialog.png",
+      "bytes": 13711,
+      "sha256": "F9D600F4206EC803DF565CBA6A42CB1E35519E0843468F18F9EC7F831B987F88"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-02/client.png",
+      "bytes": 67682,
+      "sha256": "823ACE949AACDA82628B6F58F63FBB0E56B1D367ED82A5D88DF75475A5F629AD"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-02/layout.json",
+      "bytes": 78499,
+      "sha256": "C2C9C41DF9380458A2804B242FAAC2069C2221EDE02E3A5CD750ECBF8431D09F"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-02/occt-framebuffer.png",
+      "bytes": 13643,
+      "sha256": "23F78F8EEFA77030CF8453AF15FF83863250B65F8324EF27188693566677165B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-02/RUN.json",
+      "bytes": 1791,
+      "sha256": "AA1FF234278E59F235E18959D6235F605101ADF1E0644D08809285FDFFB7D034"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-02/wave3a.json",
+      "bytes": 846,
+      "sha256": "30F97DCCFA1F6321F1607175EEB498D1558A0834078EA882613943AD3DFDBBB4"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-03/client.png",
+      "bytes": 67682,
+      "sha256": "823ACE949AACDA82628B6F58F63FBB0E56B1D367ED82A5D88DF75475A5F629AD"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-03/layout.json",
+      "bytes": 78499,
+      "sha256": "843F3319BD8994FBFC0026E33C762319198BD874E1D6B97630A480541934B3DE"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-03/occt-framebuffer.png",
+      "bytes": 13643,
+      "sha256": "23F78F8EEFA77030CF8453AF15FF83863250B65F8324EF27188693566677165B"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-03/RUN.json",
+      "bytes": 1791,
+      "sha256": "B5CFA6103A6D10E5CB96017B7127C9C368AD83A80F246C4C2181B7A264E84DC7"
+    },
+    {
+      "path": "debug_output/wave3a-r56/wrap-ws-03/wave3a.json",
+      "bytes": 846,
+      "sha256": "30F97DCCFA1F6321F1607175EEB498D1558A0834078EA882613943AD3DFDBBB4"
+    }
+  ]
+}

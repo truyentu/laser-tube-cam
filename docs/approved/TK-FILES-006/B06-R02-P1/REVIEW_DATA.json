@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-FILES-006",
+  "title": "B06 Files / Export · R02 actual-app study",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "functions": [
+    {
+      "id": "TK-E01",
+      "title": "New/Open dirty boundary",
+      "trigger": "Files → New or Open",
+      "input": "Unsaved local demand/results/order",
+      "condition": "Stopped",
+      "result": "Offer Save snapshot / Discard / Cancel; New creates empty tab state; Open offers fixture/retained snapshot",
+      "cancel": "Cancel either dirty or save dialog preserves document and clears pending destination",
+      "data_effect": "Page-local document only; no native project parser",
+      "evidence": "PROPOSED dirty transition; native project New/Open/Save not located on inspected surfaces. No absence/parity claim.",
+      "source": "02-file-ribbon.png context ONLY;46-final-ready.png;ADR-003"
+    },
+    {
+      "id": "TK-E02",
+      "title": "Retain/open review snapshot",
+      "trigger": "Files → Save; Retain snapshot; Open retained",
+      "input": "Filename *.review.json, no path",
+      "condition": "Valid demo name",
+      "result": "Retain demand/stock/order snapshot in same tab; clear dirty indicator; Open restores it",
+      "cancel": "Invalid filename keeps dialog; Cancel preserves state; reload loses snapshot",
+      "data_effect": "Deep copy of demand/results/stock/order/config/stale/current; clears transient checks/selection/playback on Open; excludes Craft/CAD/file bytes. Reload loses snapshot.",
+      "evidence": "PROPOSED tab-only deep copy; no native project Save or .review.json format claim.",
+      "source": "42-all-package-save-as.png context ONLY is export;ADR-003"
+    },
+    {
+      "id": "TK-E03",
+      "title": "Export current/checked/all results",
+      "trigger": "Export → choose scope/name → Build review preview",
+      "input": "*.ltcp name; current, checked or all result IDs",
+      "condition": "Stopped; fresh; at least one chosen nonempty result",
+      "result": "Show scope/count/placement repeats/order summary for selected result set",
+      "cancel": "Empty/no checked result/stale/invalid extension stays open, no commit; Cancel preserves document",
+      "data_effect": "Read-only review summary; no LTCP serialization or disk write",
+      "evidence": "OBSERVED current/selected/all menus, current EPF write, checked task-package Save As/Cancel and all task-package write; payload membership OPEN. Unified target scope/.ltcp/explicit unchecked error PROPOSED.",
+      "source": "09-result-export-scopes.png;18–20 current save;32-no-checked-export.png;34-current-vs-checked.png;36–44 package scopes;PDF73-75;ADR-002/003"
+    },
+    {
+      "id": "TK-E04",
+      "title": "Review export boundary and format meaning",
+      "trigger": "Inspect export preview; Done/Cancel",
+      "input": "Human-readable preview summary",
+      "condition": "Valid scoped result set",
+      "result": "Display requested .ltcp intent, exact scoped result counts/repeats/stock/spacing/tail/span/remnant/order; distinguish source .epf/.eedf",
+      "cancel": "Done/Cancel closes preview; no file or document mutation",
+      "data_effect": "No motion toolpaths/layers/normals output; downstream validation remains OPEN",
+      "evidence": "MANUAL formats; OBSERVED EPF files/log/hash only. Payload and round-trip OPEN; target summary PROPOSED.",
+      "source": "20-keyboard-save-result.png;44-all-package-saved.png;OBSERVATIONS.json;PDF73-75"
+    },
+    {
+      "id": "TK-E05",
+      "title": "Dialog Apply/Cancel and filename validation",
+      "trigger": "Confirm, Cancel, close, Escape",
+      "input": "Current staged form and pending New/Open intent",
+      "condition": "Dialog open",
+      "result": "Only explicit confirmation changes local demo state",
+      "cancel": "Cancel/close/Escape discards staging; failed validation keeps form and prior results; cancel save clears pending action",
+      "data_effect": "No incidental data commit, no external messages or machine operation",
+      "evidence": "OBSERVED native Save As/Select folder Cancel and dropdown Escape; target filename/errors/staging proposed. Physical Escape in HTML remains untested.",
+      "source": "07-task-cancel.png;28-folder-dropdown-closed.png;29-parts-export-cancel.png;39-selected-package-cancel.png"
+    }
+  ],
+  "data": [
+    {
+      "key": "parts[].demand",
+      "origin": "Review fixture / explicit user edits",
+      "unit": "pieces",
+      "ownership": "Part library; distinct from placements and result repeats"
+    },
+    {
+      "key": "results[].placements / repeats",
+      "origin": "Explicit fixture Nest / manual place",
+      "unit": "part IDs / stock count",
+      "ownership": "Local result; no geometric nesting solver"
+    },
+    {
+      "key": "results[].tail / remnant",
+      "origin": "User reserved tail / length-only arithmetic",
+      "unit": "mm",
+      "ownership": "Remnant includes reserved tail; not interchangeable with reserved tail"
+    },
+    {
+      "key": "results[].order",
+      "origin": "Explicit Sort or fixed initial fixture order",
+      "unit": "contour IDs",
+      "ownership": "Current result; never inferred from geometry"
+    },
+    {
+      "key": "saved / dirty / stale",
+      "origin": "Explicit local actions",
+      "unit": "flags / tab-only snapshot",
+      "ownership": "No storage, serialization, file parser or machine I/O"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Part library → explicit Nest",
+      "to": "B04 Auto/manual stock and result context",
+      "status": "B04 R02 APPROVED separately; immutable"
+    },
+    {
+      "from": "Selected result → explicit Sort / Simulate",
+      "to": "B05 ordering/playback only",
+      "status": "B05 R02 APPROVED separately; immutable"
+    },
+    {
+      "from": "Files → explicit New/Open/Save/Export",
+      "to": "B06 tab-only fixtures / summary",
+      "status": "B06 separate pending scope; no file written"
+    }
+  ],
+  "open_items": [
+    "Manual edition/build match UNKNOWN. The retained app session was identified earlier as2.0.0.53437; About was not rechecked.",
+    "Project New/Open/Save and dirty prompts were not found on inspected native surfaces. This is not proof of global absence. Target project actions, tab-only .review.json retention and filename validation remain PROPOSED.",
+    "Native current-result and all-results task-package exports created new EPF files. File length/hash/log are verified; proprietary payload, result membership, units, layers, normals, toolpaths, repetitions and downstream/round-trip acceptance remain OPEN. No decryption attempted.",
+    "Checked result task-package scope reached Save As and was canceled. Native export-selected with none checked silently closed the menu. Target explicit error is a deliberate PROPOSED adaptation. Target checkbox changes do not change current result; native checkbox click did.",
+    "Parts export folder dialog offers .epf/.eedf, then canceled. Actual part EEDF generation/reimport remains OPEN. Part drawing and task/nesting package are separate source concepts.",
+    "Target .ltcp follows ADR-002/003, is a human-readable summary in this HTML only. No LTCP specification, serializer, parser, disk write, CAD/Craft geometry, layers/normals/toolpath output or machine-ready file is implemented.",
+    "Snapshot is a page-local deep copy of demand/results/stock/order/stale/config/current context, excludes selection/checks/playback/CAD/Craft. Reload loses it. Open fixture intentionally offers a separate static three-profile fixture.",
+    "Native input uses authorized TubeKit-only Win32/Pillow fallback. Modern Save As initially ignored WM_SETTEXT binding and created one new Documents EPF; preserved unchanged. Guarded Unicode typing fixed subsequent scratch saves. Native Computer Use capture is still NOT_FIXED.",
+    "No Qt/CAM implementation, machine connection/operation, production solver or toolpath/time/collision acceptance. Seven selected baselines remain immutable; B06 UI/functions NOT_REVIEWED."
+  ],
+  "variants": [
+    {
+      "id": "files-menu",
+      "page": "Files",
+      "state": "files-menu",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/02-file-ribbon.png",
+        "page": "source/02-file-ribbon.png",
+        "label": "OBSERVED · File ribbon",
+        "note": "Target adds proposed New/Open/Save; inspected source popup shows export/report only."
+      },
+      "draft": {
+        "html": "prototype.html?state=files-menu",
+        "image": "screens/files-menu.png"
+      },
+      "function_ids": [
+        "TK-E01",
+        "TK-E02",
+        "TK-E03"
+      ],
+      "note": "Target adds proposed New/Open/Save; inspected source popup shows export/report only."
+    },
+    {
+      "id": "save",
+      "page": "Project",
+      "state": "save",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/42-all-package-save-as.png",
+        "page": "source/42-all-package-save-as.png",
+        "label": "CONTEXT ONLY · export Save As",
+        "note": "Target tab-only project snapshot is proposed. Source image is task-package export, not project Save."
+      },
+      "draft": {
+        "html": "prototype.html?state=save",
+        "image": "screens/save.png"
+      },
+      "function_ids": [
+        "TK-E02",
+        "TK-E05"
+      ],
+      "note": "Target tab-only project snapshot is proposed. Source image is task-package export, not project Save."
+    },
+    {
+      "id": "open",
+      "page": "Project",
+      "state": "open",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/02-file-ribbon.png",
+        "page": "source/02-file-ribbon.png",
+        "label": "CONTEXT ONLY · File ribbon",
+        "note": "Proposed fixture/tab-retained choice; no source project Open/parser claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=open",
+        "image": "screens/open.png"
+      },
+      "function_ids": [
+        "TK-E01",
+        "TK-E02"
+      ],
+      "note": "Proposed fixture/tab-retained choice; no source project Open/parser claim."
+    },
+    {
+      "id": "dirty",
+      "page": "Project",
+      "state": "dirty",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/46-final-ready.png",
+        "page": "source/46-final-ready.png",
+        "label": "CONTEXT ONLY · loaded workspace",
+        "note": "Proposed Save/Discard/Cancel prompt. No matching native dirty prompt observed."
+      },
+      "draft": {
+        "html": "prototype.html?state=dirty",
+        "image": "screens/dirty.png"
+      },
+      "function_ids": [
+        "TK-E01",
+        "TK-E05"
+      ],
+      "note": "Proposed Save/Discard/Cancel prompt. No matching native dirty prompt observed."
+    },
+    {
+      "id": "dirty-save",
+      "page": "Project",
+      "state": "dirty-save",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/46-final-ready.png",
+        "page": "source/46-final-ready.png",
+        "label": "CONTEXT ONLY · loaded workspace",
+        "note": "Proposed pending New destination shown during Save; Cancel must clear it."
+      },
+      "draft": {
+        "html": "prototype.html?state=dirty-save",
+        "image": "screens/dirty-save.png"
+      },
+      "function_ids": [
+        "TK-E01",
+        "TK-E02",
+        "TK-E05"
+      ],
+      "note": "Proposed pending New destination shown during Save; Cancel must clear it."
+    },
+    {
+      "id": "save-invalid",
+      "page": "Project",
+      "state": "save-invalid",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/42-all-package-save-as.png",
+        "page": "source/42-all-package-save-as.png",
+        "label": "CONTEXT ONLY · normal export Save As",
+        "note": "Proposed .review.json basename validation; no native project error claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=save-invalid",
+        "image": "screens/save-invalid.png"
+      },
+      "function_ids": [
+        "TK-E02",
+        "TK-E05"
+      ],
+      "note": "Proposed .review.json basename validation; no native project error claim."
+    },
+    {
+      "id": "open-retained",
+      "page": "Project",
+      "state": "open-retained",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/46-final-ready.png",
+        "page": "source/46-final-ready.png",
+        "label": "CONTEXT ONLY · source fixture",
+        "note": "Proposed retained snapshot choice includes two results/order; no file parsing."
+      },
+      "draft": {
+        "html": "prototype.html?state=open-retained",
+        "image": "screens/open-retained.png"
+      },
+      "function_ids": [
+        "TK-E02"
+      ],
+      "note": "Proposed retained snapshot choice includes two results/order; no file parsing."
+    },
+    {
+      "id": "new-empty",
+      "page": "Project",
+      "state": "new-empty",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/46-final-ready.png",
+        "page": "source/46-final-ready.png",
+        "label": "CONTEXT ONLY · loaded workspace",
+        "note": "Proposed empty target document, exact native empty state not captured in B06."
+      },
+      "draft": {
+        "html": "prototype.html?state=new-empty",
+        "image": "screens/new-empty.png"
+      },
+      "function_ids": [
+        "TK-E01"
+      ],
+      "note": "Proposed empty target document, exact native empty state not captured in B06."
+    },
+    {
+      "id": "export-current",
+      "page": "Export",
+      "state": "export-current",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/18-current-focus-before-typing.png",
+        "page": "source/18-current-focus-before-typing.png",
+        "label": "OBSERVED · current result Save As",
+        "note": "Current EPF generated after guarded physical filename typing (19–20). Target .ltcp summary is adaptation."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-current",
+        "image": "screens/export-current.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E04"
+      ],
+      "note": "Current EPF generated after guarded physical filename typing (19–20). Target .ltcp summary is adaptation."
+    },
+    {
+      "id": "export-selected",
+      "page": "Export",
+      "state": "export-selected",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/37-selected-package-save-as.png",
+        "page": "source/37-selected-package-save-as.png",
+        "label": "OBSERVED · selected task-package Save As",
+        "note": "Native checked row0/current row1 reached dialog; canceled. Target checked scope remains distinct from current."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-selected",
+        "image": "screens/export-selected.png"
+      },
+      "function_ids": [
+        "TK-E03"
+      ],
+      "note": "Native checked row0/current row1 reached dialog; canceled. Target checked scope remains distinct from current."
+    },
+    {
+      "id": "export-all",
+      "page": "Export",
+      "state": "export-all",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/42-all-package-save-as.png",
+        "page": "source/42-all-package-save-as.png",
+        "label": "OBSERVED · all task-package Save As",
+        "note": "All EPF generated at scratch path (43–44); membership/payload unverified. Target unified scope picker proposed."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-all",
+        "image": "screens/export-all.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E04"
+      ],
+      "note": "All EPF generated at scratch path (43–44); membership/payload unverified. Target unified scope picker proposed."
+    },
+    {
+      "id": "export-unchecked",
+      "page": "Export",
+      "state": "export-unchecked",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/32-no-checked-export.png",
+        "page": "source/32-no-checked-export.png",
+        "label": "OBSERVED CONTEXT · no checked result",
+        "note": "Native silent no-op; target shows an explicit error as a deliberate adaptation."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-unchecked",
+        "image": "screens/export-unchecked.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E05"
+      ],
+      "note": "Native silent no-op; target shows an explicit error as a deliberate adaptation."
+    },
+    {
+      "id": "export-invalid",
+      "page": "Export",
+      "state": "export-invalid",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/42-all-package-save-as.png",
+        "page": "source/42-all-package-save-as.png",
+        "label": "CONTEXT ONLY · normal Save As",
+        "note": "Proposed target .ltcp basename rejection; source extension/error policy not established."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-invalid",
+        "image": "screens/export-invalid.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E05"
+      ],
+      "note": "Proposed target .ltcp basename rejection; source extension/error policy not established."
+    },
+    {
+      "id": "export-empty",
+      "page": "Export",
+      "state": "export-empty",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/09-result-export-scopes.png",
+        "page": "source/09-result-export-scopes.png",
+        "label": "CONTEXT ONLY · result scopes",
+        "note": "Proposed empty-result guard, not a native empty-session error."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-empty",
+        "image": "screens/export-empty.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E05"
+      ],
+      "note": "Proposed empty-result guard, not a native empty-session error."
+    },
+    {
+      "id": "export-stale",
+      "page": "Export",
+      "state": "export-stale",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/46-final-ready.png",
+        "page": "source/46-final-ready.png",
+        "label": "CONTEXT ONLY · fresh results",
+        "note": "Proposed stale guard after demand edit; no native stale-file policy claim."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-stale",
+        "image": "screens/export-stale.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E05"
+      ],
+      "note": "Proposed stale guard after demand edit; no native stale-file policy claim."
+    },
+    {
+      "id": "export-preview",
+      "page": "Export",
+      "state": "export-preview",
+      "language": "en-US",
+      "profile": "Circle D100 · source-derived fixture",
+      "source": {
+        "image": "source/44-all-package-saved.png",
+        "page": "source/44-all-package-saved.png",
+        "label": "OBSERVED CONTEXT · native save log",
+        "note": "Target shows summary only and writes no file; native screenshot confirms EPF write only."
+      },
+      "draft": {
+        "html": "prototype.html?state=export-preview",
+        "image": "screens/export-preview.png"
+      },
+      "function_ids": [
+        "TK-E03",
+        "TK-E04"
+      ],
+      "note": "Target shows summary only and writes no file; native screenshot confirms EPF write only."
+    }
+  ]
+}

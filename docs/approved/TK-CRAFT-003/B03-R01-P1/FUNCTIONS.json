@@ -1,0 +1,124 @@
+{
+  "functions": [
+    {
+      "id": "TK-C01",
+      "title": "Contour selection and current-part scope",
+      "trigger": "Click contour; Select all / Clear selection",
+      "input": "Contour IDs, current part",
+      "condition": "Loaded fixture",
+      "result": "Toggle selected set without changing demand, parts or Results",
+      "cancel": "Background clears selection; no craft removal",
+      "data_effect": "Selection only; library selection vs contour selection distinct",
+      "evidence": "OBSERVED click contour1 dotted/purple; target toggle/all/clear and button hit area PROPOSED",
+      "source": "17-selected.png; R02 selection context"
+    },
+    {
+      "id": "TK-C02",
+      "title": "Place starting point",
+      "trigger": "Starting point → Place on contour; click contour",
+      "input": "Contour ID / eventual geometric point",
+      "condition": "Placement mode active",
+      "result": "Fixed illustrative start marker; subsequent clicks continue mode",
+      "cancel": "Exit / Escape / right-click ends mode, prior placed edits retained",
+      "data_effect": "Local per-contour start metadata",
+      "evidence": "MANUAL direct positioning/exits; source live manual mode NOT executed. HTML click maps to fixed schematic point, not actual coordinate picking; persistence on exit PROPOSED",
+      "source": "PDF34"
+    },
+    {
+      "id": "TK-C03",
+      "title": "Batch starting points",
+      "trigger": "Starting point → Batch; Apply",
+      "input": "Selected/all current part, accuracy mm, cutoff angle degrees, near/far/long-side/max-Z priority, avoidance flags",
+      "condition": "Matching graphics; proposed finite positive accuracy and angle0..360; enabled priority",
+      "result": "Commit metadata to matching contours; fixed near/far marker illustration",
+      "cancel": "Invalid/no selection/no match stays open, no commit; Cancel discards staged",
+      "data_effect": "Per-contour start intent only; no geometric solver",
+      "evidence": "OBSERVED dialog fields/Cancel; MANUAL near/far Y=0. Shared cutoff/hole priority list, target selected validation, Apply results, last-applied retention PROPOSED",
+      "source": "03-start-batch.png; PDF34"
+    },
+    {
+      "id": "TK-C04",
+      "title": "Lead-in and lead-out",
+      "trigger": "Lead; set type/angle/length/radius; Apply",
+      "input": "Independent None/Straight/Straight+Arc; mm/degrees",
+      "condition": "Active fields finite; length≥0, radius>0 for arc, angle0..360 proposed",
+      "result": "Commit lead metadata; fixed solid/dashed red illustrative lead markers",
+      "cancel": "Invalid keeps staged dialog, no change; Cancel preserves prior commit",
+      "data_effect": "Per-contour lead settings; zero length omits that illustrated lead",
+      "evidence": "OBSERVED Line/Line+arc/N/A,90°/3mm,conditional radius3mm,Cancel and later Confirm/log Set lead. Exact OEM trajectory OPEN; target validation and schematic effects PROPOSED",
+      "source": "05-lead.png / 06-lead-types.png / 07-lead-arc.png / 18-lead-selected.png / 19-lead-applied.png; PDF35/36"
+    },
+    {
+      "id": "TK-C05",
+      "title": "Lead position and application filters",
+      "trigger": "Toggle optional cutoff/hole position, choose scope/types",
+      "input": "Cutoff clockwise-from-Z angle; hole near/far/long-side/vertex; selected/all, cutoff/hole",
+      "condition": "Loaded current part, matching contour type",
+      "result": "Stage and commit intent only to matching contours",
+      "cancel": "No matching type or selected empty: explanatory proposed error, no commit",
+      "data_effect": "No hole/position solver; other current-part contours untouched",
+      "evidence": "OBSERVED control layout; MANUAL angle orientation and scope. Target current-part boundary, errors, preview behavior PROPOSED; outside-sheet/check-lead deferred",
+      "source": "05-lead.png; PDF36/37"
+    },
+    {
+      "id": "TK-C06",
+      "title": "Kerf compensation",
+      "trigger": "Compensation → distance/style/scope → Apply",
+      "input": "mm nonnegative finite; Automatic/Inward/Outward; cutoff/hole filters",
+      "condition": "Matching selected/all current-part contours",
+      "result": "Record inward for hole / outward for cutoff on Automatic; fixed white-original/green-offset illustration",
+      "cancel": "Invalid/no selection/no match commits nothing; Cancel preserves original",
+      "data_effect": "Per-contour offset intent only; no real offset/overlap calculation",
+      "evidence": "OBSERVED value0mm,Auto/Shrink/Expand,scope,extended/corner options and Cancel. MANUAL semantics; no source Apply. Extended/max/min/corner deferred. Half-kerf guidance is not target default",
+      "source": "09-comp.png; PDF37/38"
+    },
+    {
+      "id": "TK-C07",
+      "title": "Place microjoint",
+      "trigger": "Microjoints → Place on contour; click contour",
+      "input": "Contour ID; review-only width1mm",
+      "condition": "Placement mode active",
+      "result": "Store one illustrative joint per click; inspector counts clicks",
+      "cancel": "Exit / Escape / right-click stops mode; placed edits retained",
+      "data_effect": "Local microjoint metadata; single marker illustrates presence, not count/position",
+      "evidence": "MANUAL tool/exits; source manual mode not executed. Click mapping, width, counting and retaining edits on exit PROPOSED",
+      "source": "PDF40"
+    },
+    {
+      "id": "TK-C08",
+      "title": "Batch microjoint count or interval",
+      "trigger": "Microjoints → Batch; method, parameters; Apply",
+      "input": "Count positive integer or interval>0mm; uncut width>0mm; move-start flag",
+      "condition": "Matching contours; target finite checks",
+      "result": "Commit intent to matching contours; one orange presence marker, fixed start illustration",
+      "cancel": "Invalid stays open and commits nothing; Cancel discards staging",
+      "data_effect": "No interval-count/distribution/topology calculation",
+      "evidence": "OBSERVED count5,width1,interval10,auto-modify flag and Cancel. No source Apply; target envelope checks/effects PROPOSED",
+      "source": "13-micro-count.png / 15-micro-interval.png; PDF40/41"
+    },
+    {
+      "id": "TK-C09",
+      "title": "Microjoint type and path-length filters",
+      "trigger": "Set selected/all, cutoff/pseudo/hole, range min/max",
+      "input": "Contour trajectory length mm; below/above/between/any",
+      "condition": "Ordered nonnegative range when enabled; matching type/scope",
+      "result": "Apply only matching local contour records; optional review-only hole exercises filtering",
+      "cancel": "No match remains in dialog, no commit; Cancel leaves all records",
+      "data_effect": "Fixture lengths157.08/125.66mm; between includes endpoints as target proposal",
+      "evidence": "OBSERVED fields; MANUAL path length definition. Fixture numbers/range inclusivity PROPOSED; pseudo-cutoff absent; source hole effect OPEN",
+      "source": "13-micro-count.png / 15-micro-interval.png; PDF42"
+    },
+    {
+      "id": "TK-C10",
+      "title": "Apply / Cancel / tool exit boundaries",
+      "trigger": "Apply; Cancel; close; Escape; explicit Exit; right-click viewport",
+      "input": "Staged vs committed data; current selection",
+      "condition": "Form dialog or placement mode",
+      "result": "Apply explicitly commits scope; successful dialog closes; placement remains until exit",
+      "cancel": "Cancel/close/Escape discards current form only; placement exit keeps placed edits",
+      "data_effect": "Page-local state only; no disk, Nest or machine commands",
+      "evidence": "Source Cancel observed across all four dialogs, Lead Confirm. Target Escape/close equivalence, last-applied settings and placement exit retention PROPOSED. Button Cancel/Exit tested; physical Escape/right-click not exercised by DOM harness",
+      "source": "03/04,07/08,09/10,15/16,18/19; manual34/40"
+    }
+  ]
+}

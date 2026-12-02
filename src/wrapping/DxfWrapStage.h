@@ -4,6 +4,7 @@
 #include <core/tube_profile.h>
 #include <core/imported_geometry.h>
 #include <geometry/api/ISurfaceMapper.h>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -25,7 +26,8 @@ public:
 private:
     CutFeature wrapContour(const Contour2D& contour, ISurfaceMapper& mapper,
                            const WrapAlignment& align, int id,
-                           FeatureType type, bool isThrough);
+                           FeatureType type, bool isThrough,
+                           std::optional<double> reflectSMm = std::nullopt);
     void validateBounds(const CutFeature& feature, const TubeProfile& profile,
                         std::vector<std::string>& warnings);
     int nextId_ = 1;

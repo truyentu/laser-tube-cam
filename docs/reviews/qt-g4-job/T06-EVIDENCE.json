@@ -1,0 +1,1683 @@
+{
+  "generatedAt": "2026-11-14T15:28:51.332249+07:00",
+  "status": "T06_GREEN_M2_G4_PARTIAL_OPEN",
+  "scope": "T02 Craft prerequisite + T06 detached producer; T02 UI delta remains",
+  "preflight": "docs/reviews/qt-g4-job/T06-INPUTS.json",
+  "approvedContract": {
+    "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+    "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+    "bytes": 16573
+  },
+  "decision": {
+    "path": "docs/decisions/2026-11-14-qt-g4-job.md",
+    "sha256": "79badcbbe7781bc442bdd6bd5c1e47cafa50f49c88f301c018365d2fd6aa7742",
+    "bytes": 4559
+  },
+  "code": [
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "sha256": "f210977fcff73d8d28ca901b4851e092525b75e9c0c93cca4bf71180b51632b3",
+      "bytes": 1848
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.h",
+      "sha256": "c09b72226bb852f99414c158781fdbdf2b7216c411791e2619ceba0cbe5b1c1c",
+      "bytes": 257
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "sha256": "155fcb5dd7dc049792125d8ae5e7138c34e348b7a063e1e6670e5d0159646fae",
+      "bytes": 4060
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "sha256": "98e1fd7c3b6ad14c990f8122a578e11e11fe6da4d79ee1565b0fa49bc06b0402",
+      "bytes": 3516
+    },
+    {
+      "path": "src/compensation/CamCraftJoints.cpp",
+      "sha256": "b9272b42d6787813ae4034b5ea29d318b32234d98b755e75cfbdb6c8a8579a34",
+      "bytes": 3690
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "sha256": "b9cb87be932de47bd68689299bcaeb0319b72dd513cff9a599f6bfd6825668c7",
+      "bytes": 4752
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "sha256": "da094a3072d3a5a89d883f4219c679310f88a8834773fa28e2272cad39ac2a39",
+      "bytes": 4237
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "sha256": "7a064ac1b85e45fbbe7b775489308f881db1de1a24b5a6070447d5623ccdcf57",
+      "bytes": 5783
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "sha256": "8d78cff8c0318dd7164d0ba8b7a3f7ccb129858e938e2b9f61d20eee2f42ad38",
+      "bytes": 6257
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "sha256": "f5f96b4cec059a14518b2a2f9f022fd6dd1f3f4800abae0a5015a3931f8a62ad",
+      "bytes": 7861
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "sha256": "4cf6afc5704e42d40f20f6a3c882146162ea19c1e330d85e7fd4609efc52c8c7",
+      "bytes": 2031
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "sha256": "9917467efe39bab187417fa75834ad59ca8d2bbcd5815a5600f3dcd2e099891b",
+      "bytes": 6557
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "sha256": "8115718db0cd7ca40284aeacb1d9d65bdeffc1d666db946c48544312d841f3d1",
+      "bytes": 6365
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "sha256": "6614b720d4c870b190a4d963bb6779546366c836b8bb1319dc76ec9dcf8a3b57",
+      "bytes": 5848
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "sha256": "68b6ecf19360e1f09787ab3c4622458d5e17557341773ded3e444fd881cbdb53",
+      "bytes": 4780
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "sha256": "e1f5b13d53f38ad800384edbb5a7933d10ec2c4b5513b732c62372685a383363",
+      "bytes": 3349
+    },
+    {
+      "path": "src/compensation/CMakeLists.txt",
+      "sha256": "a219e207ad7ed300a07d92f2d8470c3ed49714279cc7fc05b9b93911ab76be77",
+      "bytes": 604
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "1d75534ec5026ce6c8d5ee285174de39babd225bcd0a8de47ec03b3193ac9bbf",
+      "bytes": 11994
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/reviews/qt-g4-job/CRAFT-CONTRACT.md",
+      "sha256": "97b7406ec83379024057e61960050eb0ec2bd3b6f4dc3ef73ab00395304542b8",
+      "bytes": 7803
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/T06-RESULTS.md",
+      "sha256": "e74d7059c3e33f0c8f74bb5b251360af2b8a33a15dcabb7097b507e313490313",
+      "bytes": 7680
+    },
+    {
+      "path": "docs/plans/qt-cam/27-g4-job-production.md",
+      "sha256": "8c552812d40d41418cfc959c34e611e8a6724c5a0f4de879bf8f6265451c7643",
+      "bytes": 43935
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "sha256": "20631f8eacdf78c39fc5c62b0056ecd32713948d680a35c40a7b641707a85263",
+      "bytes": 204439
+    },
+    {
+      "path": "docs/QT_CAPABILITY_STATUS.md",
+      "sha256": "5234a038c671e74bc569fce088e813624fd08e81f1435090cba900e729fa793f",
+      "bytes": 26769
+    },
+    {
+      "path": "docs/ui-inspire/CURRENT.md",
+      "sha256": "6102c1c7afe0e61c21f3f165968401fccf4649edcb04bd523021877e1d6442ef",
+      "bytes": 4620
+    }
+  ],
+  "manual": {
+    "pdf": {
+      "path": "docs/raytools/TubeKit.pdf",
+      "sha256": "25c583815b1fcc7bff2d60958c7f692840798890147762f30df7a6c9ca606ef8",
+      "bytes": 4484394
+    },
+    "textAndPngViewedPages": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42
+    ],
+    "physicalEqualsPrinted": true,
+    "editionBuildMatch": "UNKNOWN",
+    "pins": [
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-034.txt",
+        "sha256": "6830077ac0a0d686ed427e10b1d6752156374f7a9887be42c4baad2ec376407d",
+        "bytes": 978
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-034.png",
+        "sha256": "667d96acc87da8501176db4d8424fe8111fc3a260353fbca31cb009a8add145c",
+        "bytes": 288459
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-035.txt",
+        "sha256": "d2a7cae1523c063bdbf4163aaf94a1375eb40a911b9e7c15f549ba79df36791b",
+        "bytes": 366
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-035.png",
+        "sha256": "6988d4eb26353d3cdd46c54dc6d980a1ecf3d9a023e0c34f71a60239e9631f2d",
+        "bytes": 188485
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-036.txt",
+        "sha256": "c07a718aaab8b1e26eccd4da6387763d1c84050532870445cfabae6d4df60879",
+        "bytes": 472
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-036.png",
+        "sha256": "410d72f99a313d59efc4ccd1ee0673862bb51177b869335c3bb16bee9b3c877b",
+        "bytes": 311324
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-037.txt",
+        "sha256": "374e58e879be8218423a82cf0ed546c5e16cfac75cf097f1e55043eacb10ef9b",
+        "bytes": 1299
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-037.png",
+        "sha256": "5c1b1ded70926dc05d41673bd7fe4e472fa0fe562068b37d5e3808ec241cd8c1",
+        "bytes": 237914
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-038.txt",
+        "sha256": "ca0d482bb8c5de5c6ad8f593051b9abc7176e867944078da82ee566b2dbdab91",
+        "bytes": 765
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-038.png",
+        "sha256": "83e538afe8b6264f2b895609c48fde2ed8ff597d64af7a346cfd97d830411202",
+        "bytes": 283178
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-040.txt",
+        "sha256": "58d11630db6ce76b7630ce9101533003ada5440425c49721fc3ce8cecffa1631",
+        "bytes": 554
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-040.png",
+        "sha256": "4fc1325fed3067a2317236739d2c9e137ed1b1880159202ce48078a22ff49e05",
+        "bytes": 306134
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-041.txt",
+        "sha256": "2b5cac2fd1c954d535c335a352e25726adeeadbaa1fd9e2ba4d0f87a8f377232",
+        "bytes": 44
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-041.png",
+        "sha256": "70e4d9630294d4ece5a0f58354d625b4147a3e5618d28f355b00497aab344110",
+        "bytes": 293874
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-042.txt",
+        "sha256": "17e4ae97615112fe7586db384a5c3a4edfa8125d2f7bbf59353f5f55b5e2625d",
+        "bytes": 526
+      },
+      {
+        "path": "docs/ui-reference/tubekit/B03-manual/TK-MANUAL-pdf-042.png",
+        "sha256": "260635afbc05a1359ad3c7b9204345a955157a7c7df577aad450f69fa5d71de7",
+        "bytes": 208712
+      }
+    ]
+  },
+  "preserved": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "bytes": 6262272,
+      "unchanged": true
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "bytes": 6215168,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "bytes": 17274,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "bytes": 18768,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "bytes": 29507,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "bytes": 30414,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "bytes": 25665,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "bytes": 35927,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "bytes": 31723,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "bytes": 29372,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "bytes": 30752,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "bytes": 20415,
+      "unchanged": true
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "bytes": 24054,
+      "unchanged": true
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "bytes": 1432,
+      "unchanged": true
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "bytes": 2507,
+      "unchanged": true
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.cpp",
+      "sha256": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd",
+      "bytes": 7292,
+      "unchanged": true
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "bytes": 16573,
+      "unchanged": true
+    }
+  ],
+  "newFileLimits": [
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "lines": 35,
+      "limitExclusive": 100,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.h",
+      "lines": 7,
+      "limitExclusive": 100,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "lines": 78,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "lines": 59,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftJoints.cpp",
+      "lines": 66,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "lines": 64,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "lines": 70,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "lines": 91,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "lines": 83,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "lines": 128,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "lines": 38,
+      "limitExclusive": 300,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "lines": 87,
+      "limitExclusive": 400,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "lines": 80,
+      "limitExclusive": 400,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "lines": 81,
+      "limitExclusive": 400,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "lines": 64,
+      "limitExclusive": 400,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "lines": 63,
+      "limitExclusive": 100,
+      "passed": true
+    }
+  ],
+  "newFunctionLineChecks": [
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "line": 10,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "line": 11,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "line": 12,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.h",
+      "line": 13,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 8,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 9,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 10,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 16,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 17,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 24,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 28,
+      "lines": 11,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 39,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 40,
+      "lines": 11,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 51,
+      "lines": 3,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 55,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftGeometry.cpp",
+      "line": 62,
+      "lines": 16,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "line": 8,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "line": 14,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "line": 22,
+      "lines": 8,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "line": 30,
+      "lines": 13,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftIntersections.cpp",
+      "line": 43,
+      "lines": 16,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftJoints.cpp",
+      "line": 8,
+      "lines": 9,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftJoints.cpp",
+      "line": 17,
+      "lines": 26,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftJoints.cpp",
+      "line": 44,
+      "lines": 22,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "line": 7,
+      "lines": 13,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "line": 20,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "line": 26,
+      "lines": 22,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeads.cpp",
+      "line": 49,
+      "lines": 15,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "line": 9,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "line": 13,
+      "lines": 19,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "line": 32,
+      "lines": 8,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "line": 40,
+      "lines": 10,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftLeadValidation.cpp",
+      "line": 51,
+      "lines": 19,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "line": 10,
+      "lines": 17,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "line": 27,
+      "lines": 8,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "line": 35,
+      "lines": 13,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "line": 48,
+      "lines": 12,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "line": 60,
+      "lines": 23,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftOffset.cpp",
+      "line": 84,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "line": 11,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "line": 12,
+      "lines": 21,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "line": 33,
+      "lines": 19,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "line": 52,
+      "lines": 15,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftProducer.cpp",
+      "line": 68,
+      "lines": 15,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 13,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 18,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 24,
+      "lines": 10,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 34,
+      "lines": 20,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 54,
+      "lines": 12,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 66,
+      "lines": 12,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 78,
+      "lines": 11,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 89,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 94,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 101,
+      "lines": 3,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftStart.cpp",
+      "line": 104,
+      "lines": 24,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 8,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 9,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 10,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 16,
+      "lines": 8,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 24,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 25,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "src/compensation/CamCraftValidation.cpp",
+      "line": 32,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 6,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 10,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 14,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 20,
+      "lines": 9,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 29,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 33,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 39,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 46,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 52,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 57,
+      "lines": 8,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 65,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 70,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 77,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_edges.cpp",
+      "line": 82,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 5,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 11,
+      "lines": 9,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 20,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 25,
+      "lines": 10,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 35,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 41,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 47,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 51,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 58,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 65,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 72,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_geometry.cpp",
+      "line": 76,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "line": 9,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "line": 14,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "line": 20,
+      "lines": 28,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "line": 48,
+      "lines": 18,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "line": 66,
+      "lines": 10,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_sources.cpp",
+      "line": 76,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 6,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 13,
+      "lines": 9,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 22,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 28,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 34,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 38,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 44,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 49,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 54,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/test_cam_craft_start.cpp",
+      "line": 60,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 24,
+      "lines": 7,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 31,
+      "lines": 3,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 34,
+      "lines": 4,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 38,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 39,
+      "lines": 6,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 45,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 46,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 47,
+      "lines": 3,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 50,
+      "lines": 1,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 51,
+      "lines": 5,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 56,
+      "lines": 3,
+      "passed": true
+    },
+    {
+      "path": "tests/g4_craft_fixtures.h",
+      "line": 59,
+      "lines": 4,
+      "passed": true
+    }
+  ],
+  "functionCheckMethod": "column-zero C++ function/TEST signatures plus brace count; inline review also performed",
+  "builds": [
+    {
+      "log": "debug_output/g4-t06-final-build-a02.log",
+      "targets": 10,
+      "exitCode": 0
+    },
+    {
+      "log": "debug_output/g4-t06-final-fixture-build-a01.log",
+      "targets": [
+        "g4_geometry_tests"
+      ],
+      "exitCode": 0,
+      "reason": "Final cross-face hole fixture"
+    }
+  ],
+  "direct": [
+    {
+      "target": "g4_geometry_tests",
+      "exitCode": 0,
+      "tests": 86,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-g4_geometry_tests-a01.log",
+      "json": "debug_output/g4-t06-final-g4_geometry_tests-a01.json"
+    },
+    {
+      "target": "core_tests",
+      "exitCode": 0,
+      "tests": 271,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-core_tests-a01.log",
+      "json": "debug_output/g4-t06-final-core_tests-a01.json"
+    },
+    {
+      "target": "geometry_tests",
+      "exitCode": 0,
+      "tests": 28,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-geometry_tests-a01.log",
+      "json": "debug_output/g4-t06-final-geometry_tests-a01.json"
+    },
+    {
+      "target": "recognition_tests",
+      "exitCode": 0,
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-recognition_tests-a01.log",
+      "json": "debug_output/g4-t06-final-recognition_tests-a01.json"
+    },
+    {
+      "target": "toolpath_tests",
+      "exitCode": 0,
+      "tests": 7,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-toolpath_tests-a01.log",
+      "json": "debug_output/g4-t06-final-toolpath_tests-a01.json"
+    },
+    {
+      "target": "import_tests",
+      "exitCode": 0,
+      "tests": 9,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-import_tests-a01.log",
+      "json": "debug_output/g4-t06-final-import_tests-a01.json"
+    },
+    {
+      "target": "unwrap_tests",
+      "exitCode": 0,
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-unwrap_tests-a01.log",
+      "json": "debug_output/g4-t06-final-unwrap_tests-a01.json"
+    },
+    {
+      "target": "persistence_ui_tests",
+      "exitCode": 0,
+      "tests": 38,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-persistence_ui_tests-a01.log",
+      "json": "debug_output/g4-t06-final-persistence_ui_tests-a01.json"
+    },
+    {
+      "target": "pipeline_tests",
+      "exitCode": 0,
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-pipeline_tests-a01.log",
+      "json": "debug_output/g4-t06-final-pipeline_tests-a01.json"
+    },
+    {
+      "target": "compensation_tests",
+      "exitCode": 0,
+      "tests": 9,
+      "failures": 0,
+      "disabled": 0,
+      "log": "debug_output/g4-t06-final-compensation_tests-a01.log",
+      "json": "debug_output/g4-t06-final-compensation_tests-a01.json"
+    }
+  ],
+  "directTestsTotal": 460,
+  "focusedCtest": {
+    "log": "debug_output/g4-t06-final-ctest-a01.log",
+    "filter": "^CamCraft\\.",
+    "tests": 40,
+    "failed": 0,
+    "exitCode": 0,
+    "overlapsDirect": true
+  },
+  "receipts": [
+    {
+      "path": "debug_output/g4-t06-avoid-red-a01.log",
+      "sha256": "e261660f06814ef09051ba66907d5b0a07c9b22892bed5659ad249c0708b80a3",
+      "bytes": 1832
+    },
+    {
+      "path": "debug_output/g4-t06-avoid-red-build-a01.log",
+      "sha256": "ef21c8e6dbe9c776f65da67e145ebb5fc5c13fd88e84e594a52727d38fe388ab",
+      "bytes": 5220
+    },
+    {
+      "path": "debug_output/g4-t06-final-build-a01.log",
+      "sha256": "45092f467ef837d0a91a2bb8767479be61e4a2d0ed1c8c195a3d0b4c0dcafad5",
+      "bytes": 26730
+    },
+    {
+      "path": "debug_output/g4-t06-final-build-a02.log",
+      "sha256": "5f989d4888895e2a0571dc985b80801a2acba3b3720ee150f398e17f3bb4a956",
+      "bytes": 26718
+    },
+    {
+      "path": "debug_output/g4-t06-final-compensation_tests-a01.log",
+      "sha256": "7a27a66e9f7f37026134e65098eb0ee69cf23c4bef16d2bf3430ca879c7ead5f",
+      "bytes": 3088
+    },
+    {
+      "path": "debug_output/g4-t06-final-core_tests-a01.log",
+      "sha256": "97703dc70e5958ec58767377335af420c927ab320461ca31475e322addf54c8a",
+      "bytes": 75296
+    },
+    {
+      "path": "debug_output/g4-t06-final-ctest-a01.log",
+      "sha256": "41cc2c2aa531dc33effaf7e15725633646f5965219668760e6018eeef40e98f2",
+      "bytes": 14224
+    },
+    {
+      "path": "debug_output/g4-t06-final-fixture-build-a01.log",
+      "sha256": "ef21c8e6dbe9c776f65da67e145ebb5fc5c13fd88e84e594a52727d38fe388ab",
+      "bytes": 5220
+    },
+    {
+      "path": "debug_output/g4-t06-final-g4_geometry_tests-a01.log",
+      "sha256": "904a656728404e892ce438d2d36773216f0e383834029c9ecd0857c1a91244cb",
+      "bytes": 23474
+    },
+    {
+      "path": "debug_output/g4-t06-final-geometry_tests-a01.log",
+      "sha256": "e23fb0519600c4f1c4361523b4c5d0c405c59526c9f520f3b17ef7ffda5a6436",
+      "bytes": 7100
+    },
+    {
+      "path": "debug_output/g4-t06-final-import_tests-a01.log",
+      "sha256": "19552fcc25511439d30057e3ffb2e38ebb43c863c07203903bc674aebf416901",
+      "bytes": 3210
+    },
+    {
+      "path": "debug_output/g4-t06-final-persistence_ui_tests-a01.log",
+      "sha256": "42e616fd9d40398351c5d39e2bbf71a94a33e107bc2f1ff992de8193dd7321ca",
+      "bytes": 22320
+    },
+    {
+      "path": "debug_output/g4-t06-final-pipeline_tests-a01.log",
+      "sha256": "8b8bd5d1a5f24276038cb0460a58f2fee641acfd764af715412e89216c1eb4ed",
+      "bytes": 1504
+    },
+    {
+      "path": "debug_output/g4-t06-final-recognition_tests-a01.log",
+      "sha256": "5c30b519190e864d715b845f88f25ec8d0ce19e02973da7ec30a9beb4513eb10",
+      "bytes": 2036
+    },
+    {
+      "path": "debug_output/g4-t06-final-toolpath_tests-a01.log",
+      "sha256": "1ffadd177610ab9e02f6cac236a23d4fa012a17082a42128f7eac70ffdc21a44",
+      "bytes": 2868
+    },
+    {
+      "path": "debug_output/g4-t06-final-unwrap_tests-a01.log",
+      "sha256": "e817b65ff0eca88a62c0f32f13a25fd8366113ac615e87e9a1bac04f20056946",
+      "bytes": 2208
+    },
+    {
+      "path": "debug_output/g4-t06-green-a01.log",
+      "sha256": "616924450e5c88bc7cb75d0aa05a2e24d03d1e9af3a46e520d2de07e275941b1",
+      "bytes": 5412
+    },
+    {
+      "path": "debug_output/g4-t06-green-build-a01.log",
+      "sha256": "2a9be992f16d6209b55bbee107978520f4006b66c748e8f57bbdb45462d9a1e6",
+      "bytes": 8092
+    },
+    {
+      "path": "debug_output/g4-t06-lead-diagnostic-a01.log",
+      "sha256": "3476732da7279c5eba76c7c663def4021a8228819fc555f391d19fdd5ff4f8b2",
+      "bytes": 3138
+    },
+    {
+      "path": "debug_output/g4-t06-lead-diagnostic-build-a01.log",
+      "sha256": "49c3772f88fc26d9cd5ada7ea96f1aeb96287d1beeecace781ed6ecd9b945cae",
+      "bytes": 5224
+    },
+    {
+      "path": "debug_output/g4-t06-lead-green-a01.log",
+      "sha256": "fd6e083d586c1ca319a7903e93ab8332bc82f78a8cfdfe86ca672f52fcb3e744",
+      "bytes": 11374
+    },
+    {
+      "path": "debug_output/g4-t06-lead-green-build-a01.log",
+      "sha256": "190cddc43744166c6612d491e4da7aa106948b91b567d25d97a8573f35bafbc5",
+      "bytes": 7788
+    },
+    {
+      "path": "debug_output/g4-t06-lead-red-a01.log",
+      "sha256": "cafae66bf2d169d8b2ea78fa41885f690a7c113b22380d63d8765fbe1d60f8b3",
+      "bytes": 2406
+    },
+    {
+      "path": "debug_output/g4-t06-lead-red-build-a01.log",
+      "sha256": "ca94004f43b2c5c205853b0d1d8026fc6a84aa5afaf4fcc89d465279681c7ae8",
+      "bytes": 5264
+    },
+    {
+      "path": "debug_output/g4-t06-limit-red-a01.log",
+      "sha256": "0930f1377c389ec2be511fb374fc5d4fb6161992cf388fa42150670666dafcd4",
+      "bytes": 1520
+    },
+    {
+      "path": "debug_output/g4-t06-limit-red-build-a01.log",
+      "sha256": "ef21c8e6dbe9c776f65da67e145ebb5fc5c13fd88e84e594a52727d38fe388ab",
+      "bytes": 5220
+    },
+    {
+      "path": "debug_output/g4-t06-red-a01.log",
+      "sha256": "d07054827dec910b8f1ec08704deffd0e8240bc9a3d3d86ca192a91f2f61fb8f",
+      "bytes": 31382
+    },
+    {
+      "path": "debug_output/g4-t06-red-bootstrap-a01.log",
+      "sha256": "7cf442fef37e120e5fdc122b5924622d58f3ac39645424574d175483873c3594",
+      "bytes": 7874
+    },
+    {
+      "path": "debug_output/g4-t06-red-build-a01.log",
+      "sha256": "6b3eeff23bf420f94a06d0b6e4379afd47982c9d1de7955cf076a77d3fedfb68",
+      "bytes": 85406
+    },
+    {
+      "path": "debug_output/g4-t06-red-build-a02.log",
+      "sha256": "8e81ec4bd591b4ec0818bd69a600130647c1a554651f50c4a955bb2926ffeb05",
+      "bytes": 5326
+    },
+    {
+      "path": "debug_output/g4-t06-review-green-a01.log",
+      "sha256": "8502a798c3bd5bf99c2b3b5dde587b165c3ca233111e03d61d752f379bf8d354",
+      "bytes": 9088
+    },
+    {
+      "path": "debug_output/g4-t06-review-green-build-a01.log",
+      "sha256": "a5662244c08f005a4c5ed547d681a4fc2f8442dd10318eebe0fe1cb3af421cd3",
+      "bytes": 5586
+    },
+    {
+      "path": "debug_output/g4-t06-review-red-a01.log",
+      "sha256": "9fd29ac50a8f22ff236c05dc4b91e85ce5ad8e90912fbb3e3aaa39e509325701",
+      "bytes": 11278
+    },
+    {
+      "path": "debug_output/g4-t06-review-red-build-a01.log",
+      "sha256": "814d623632dbc0b933407722b0a4d86e3e861a0f9a43aa3925b315ce9a7d7160",
+      "bytes": 7018
+    },
+    {
+      "path": "debug_output/g4-t06-sources-a01.log",
+      "sha256": "825bcfb10e059af39a47ed36f848170e355adc8b2372a8381f3a91d7542efba4",
+      "bytes": 10294
+    },
+    {
+      "path": "debug_output/g4-t06-sources-build-a01.log",
+      "sha256": "80857a7885abf443b379df1960440c2ff29e204678d35786374cfcef6ac9bfb5",
+      "bytes": 7024
+    },
+    {
+      "path": "debug_output/g4-t06-tangent-green-a01.log",
+      "sha256": "3fd6dea84724448c97b672eefc73e56a3f2fa0871fe1ebe856c29cf5c99b443e",
+      "bytes": 9996
+    },
+    {
+      "path": "debug_output/g4-t06-tangent-green-build-a01.log",
+      "sha256": "49c3772f88fc26d9cd5ada7ea96f1aeb96287d1beeecace781ed6ecd9b945cae",
+      "bytes": 5224
+    },
+    {
+      "path": "debug_output/g4-t06-valid-lead-a01.log",
+      "sha256": "9a5f3fb8abbb1e3105d087510870db7562f5b2f4aa29bc80ea648f0b782654e4",
+      "bytes": 10860
+    },
+    {
+      "path": "debug_output/g4-t06-valid-lead-build-a01.log",
+      "sha256": "049dd28198de9abc9d1ca89948be95dafab205e097ca37cb5ee1c0174758b992",
+      "bytes": 5224
+    },
+    {
+      "path": "debug_output/g4-t06-final-compensation_tests-a01.json",
+      "sha256": "ee6070b405fcc2af5e1ce15c6d7368ab82db838b3152f463fd911be4166824be",
+      "bytes": 3993
+    },
+    {
+      "path": "debug_output/g4-t06-final-core_tests-a01.json",
+      "sha256": "a325ff37891cbeb882c01df137cf17489fbb707a68668292824480cfc014cdfa",
+      "bytes": 116616
+    },
+    {
+      "path": "debug_output/g4-t06-final-direct-summary-a01.json",
+      "sha256": "3e32e3421c195426987aeb9b57eeb5b612f6323f6cc3f3c91a2f27b54c5aa858",
+      "bytes": 2927
+    },
+    {
+      "path": "debug_output/g4-t06-final-g4_geometry_tests-a01.json",
+      "sha256": "d0b5bb66545f2b5f85dbbfb46c1331c9fdd555c53588c4775a637e41cc816ae0",
+      "bytes": 36180
+    },
+    {
+      "path": "debug_output/g4-t06-final-geometry_tests-a01.json",
+      "sha256": "41caaa8f9c35501dfaefe8faa03cdce10bd1181ba87b210c4fff9c658ddf4901",
+      "bytes": 12017
+    },
+    {
+      "path": "debug_output/g4-t06-final-import_tests-a01.json",
+      "sha256": "5c9f9f8e5fe997d7835ef70b3962b2d9bc93b3211cf0bf037d2db75248873e66",
+      "bytes": 4389
+    },
+    {
+      "path": "debug_output/g4-t06-final-persistence_ui_tests-a01.json",
+      "sha256": "6c34a3ee5e026382720c5e572fb76a5b29d31f2163dabd299b13bada08b506cc",
+      "bytes": 18935
+    },
+    {
+      "path": "debug_output/g4-t06-final-pipeline_tests-a01.json",
+      "sha256": "91a0e49b1df8cf1114be0cf5532109fadd5aa8da355bfef10a717c0add7277e9",
+      "bytes": 1562
+    },
+    {
+      "path": "debug_output/g4-t06-final-recognition_tests-a01.json",
+      "sha256": "96aeb2f4b22a24d1e359270779093ba664eb94da60cc9d26e996920bbd5d68f4",
+      "bytes": 2045
+    },
+    {
+      "path": "debug_output/g4-t06-final-toolpath_tests-a01.json",
+      "sha256": "2ccce3bf13e567b78b39de1d04d997f13605b75f1cc38fbb99d96a9df850b2b3",
+      "bytes": 3581
+    },
+    {
+      "path": "debug_output/g4-t06-final-unwrap_tests-a01.json",
+      "sha256": "f89f021ea01f3c18bf71a5e9b1111ba945c9bc3ca7753271247c5ee306c9a51c",
+      "bytes": 2900
+    },
+    {
+      "path": "debug_output/g4-t06-green-a01.json",
+      "sha256": "ba36387225079106f982db4523e4033e654f0b87f625591252415c51c7d8339b",
+      "bytes": 9149
+    },
+    {
+      "path": "debug_output/g4-t06-lead-green-a01.json",
+      "sha256": "aa27f0d39cb1354a7dd4ea7ce3113a18c9e71c1c8f9891eb052b925cc4dfa526",
+      "bytes": 16883
+    },
+    {
+      "path": "debug_output/g4-t06-preserved-a01.json",
+      "sha256": "e5817c70a54b21c64744b15693c03e1df15a24494bd52e94ee6b985f256e60df",
+      "bytes": 1905
+    },
+    {
+      "path": "debug_output/g4-t06-red-a01.json",
+      "sha256": "09464ea61add0633ec122ccba8b108637e777455f2c4a3fb745fcea200c717b8",
+      "bytes": 25267
+    },
+    {
+      "path": "debug_output/g4-t06-review-green-a01.json",
+      "sha256": "d86e39b771c0afbe13741dcfe4cc4b104c95566dbb98651750928e3179e9a533",
+      "bytes": 14325
+    },
+    {
+      "path": "debug_output/g4-t06-review-red-a01.json",
+      "sha256": "c76b13ee69e6aefed9028c66ea9a9c2919fb572d445020c6cf541590fd285072",
+      "bytes": 15417
+    },
+    {
+      "path": "debug_output/g4-t06-sources-a01.json",
+      "sha256": "25a000746a942c212def558bbd17223453c610c7961bbc7a4bb9334788876495",
+      "bytes": 16012
+    },
+    {
+      "path": "debug_output/g4-t06-tangent-green-a01.json",
+      "sha256": "082d0e3e1bcd172132fb6ba06cdff43f0c54ac7a1bf696a0e69807ea88f4b9a4",
+      "bytes": 16161
+    },
+    {
+      "path": "debug_output/g4-t06-valid-lead-a01.json",
+      "sha256": "422b2bcae092461ad5bf18d1f004e2f7198e8300804acde5ad17ed1ff67e5dcc",
+      "bytes": 16560
+    },
+    {
+      "path": "debug_output/g4-t06-final-checks-a01.json",
+      "sha256": "d89f109d4058623814688f6ad420bcadf6161609310943ceb0dec6d54bf33999",
+      "bytes": 6901
+    },
+    {
+      "path": "debug_output/g4-t06-final-checks-a02.json",
+      "sha256": "63b80e2213c763a8337c3abd94e41e41131d882d929633e80c7758cc56ec81b8",
+      "bytes": 445
+    }
+  ],
+  "inlineReview": {
+    "independentReviewer": false,
+    "report": "docs/reviews/qt-g4-job/T06-RESULTS.md",
+    "agentsUsed": false
+  },
+  "processLifecycle": {
+    "userTubeKit": "untouched; no launch/input/close",
+    "createdShownGuiProcesses": [],
+    "finalMatchingProcesses": [
+      {
+        "ProcessId": 19852,
+        "Name": "TubeKit.exe",
+        "ExecutablePath": "C:\\RayToolSoftWare\\TubeKit\\TubeKit.exe"
+      }
+    ],
+    "pendingBuildTestInput": [],
+    "tests": "All final direct and focused CTest processes exited0",
+    "retainedReason": "Only pre-existing user TubeKit PID19852 is retained, unchanged; no agent-created QA/build/test process remains; UI state not inspected"
+  },
+  "disk": {
+    "finalFreeBytes": 945950720,
+    "preflightFreeBytes": 1023811584,
+    "cleanup": false,
+    "newTree": false
+  },
+  "notClaimed": [
+    "Qt Apply/cache integration (T07)",
+    "T08 result consumer",
+    "T09-T10 job codec/output",
+    "T11-T12 final Qt QA",
+    "R44/product build/whole-CTest",
+    "OEM numerical solver parity",
+    "Native/visual/Machine/hardware acceptance",
+    "Certified approximation to continuous original-BREP offset at miters"
+  ],
+  "nextTask": "T07 immutable CAM operations/cache/atomic Apply Craft binding",
+  "testExecutables": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/g4_geometry_tests.exe",
+      "sha256": "402662ab5179440a7e32593871448ef3649c9ac5b1594da2426c5b8447548c11",
+      "bytes": 5664768
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/core_tests.exe",
+      "sha256": "865d5f723a3181472cfe40141405df58af10350d4bb0beabdee9c30bb8810823",
+      "bytes": 6721536
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/geometry_tests.exe",
+      "sha256": "96d1aa4311876e78f22e5da22f671947b7a899c27272d125aefaf8de0d2b3eef",
+      "bytes": 2395136
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/recognition_tests.exe",
+      "sha256": "7e821a8214e47e7b5dd35e6996f342eeba6329c8316875a50dbdfb5fef5fcd90",
+      "bytes": 2247680
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/toolpath_tests.exe",
+      "sha256": "a21b4a91124acaa181443adece03f86584ac205dbd89db4ced227993900edf2d",
+      "bytes": 1712128
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/import_tests.exe",
+      "sha256": "24c876dbf70d43797a6864a2223cae402a7482c26033bfc145f8765fcea958bc",
+      "bytes": 2379776
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/unwrap_tests.exe",
+      "sha256": "d9908e72f75e78080bf0be32a5f9be76d958a871c19d05cf3e51e5c27505ebf2",
+      "bytes": 2263552
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/persistence_ui_tests.exe",
+      "sha256": "3d91b5ed06dbbde93f9da96d410442c6ccad918b3a072845c099343db5da743d",
+      "bytes": 5388800
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/pipeline_tests.exe",
+      "sha256": "f2ecbf0e2067de84e60e18c05c013f8e0364e785ab67b997988eae8c2fd2d44d",
+      "bytes": 2928640
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/compensation_tests.exe",
+      "sha256": "18b9aafe36092853bd8f8cebd7178e19e98ae2efdc708fcf815a183b3938ae75",
+      "bytes": 2301952
+    }
+  ],
+  "sourceAuthority": [
+    {
+      "path": "docs/reviews/qt-g4-job/T06-INPUTS.json",
+      "sha256": "3aebf6011607126676e413a43d56160ab1a85740554bf35fc12d48992e9cd956",
+      "bytes": 2691
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/SPEC.md",
+      "sha256": "17c824e8175a17953131b3bb06495bb3b88a838933990628f0b17e00b36b0f6f",
+      "bytes": 3782
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/FUNCTIONS.json",
+      "sha256": "9824bcbb2f09cbcde7af48ea35075805327f02f8edda8c284c9eaa32bf146bca",
+      "bytes": 7956
+    },
+    {
+      "path": "docs/ui-reference/tubekit/B03-source/SOURCE-STUDY.md",
+      "sha256": "5eb4c54c1807b988f892bbaed1f299d02af55e046ec2d7f49ba64cafc0e05f66",
+      "bytes": 6477
+    }
+  ],
+  "verificationNotes": [
+    "Initial final-check a01 exposed PowerShell value/Count wrapping of the direct-run array during evidence serialization. Canonical JSON normalization fixes the evidence shape; sources and test results did not change. Failed check receipt is preserved; final a02 is authoritative."
+  ]
+}

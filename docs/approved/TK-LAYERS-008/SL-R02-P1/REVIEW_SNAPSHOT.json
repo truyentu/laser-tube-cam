@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "screen_id": "TK-LAYERS-008",
+  "baseline_id": "TK-LAYERS-008-SL-R02-P1",
+  "name": "Settings / Layers V1 · SL-R02-P1",
+  "created_at": "2026-11-10T17:02:54.072Z",
+  "approval": "NOT_REVIEWED",
+  "review_data": "REVIEW_DATA.json",
+  "functions": [
+    {
+      "id": "SL-01",
+      "title": "Edit project layers",
+      "trigger": "Titlebar Project layers",
+      "input": "Catalogue row name/color/intent and SL-03 suggestions",
+      "units": "See SL-03",
+      "precondition": "Stopped/not busy; captured generation/content token matches. No current part required.",
+      "result": "Atomic Apply all changed rows and close; content revision once; deduplicated affected-part Craft revision for process edits.",
+      "cancel": "Cancel/close/Escape discards complete draft including edits on other rows.",
+      "error": "Invalid/protected field or context token mismatch keeps dialog open and commits nothing. No-op disabled.",
+      "data_effect": "CamProject catalogue; name/color metadata separated from process edits.",
+      "evidence": "PROPOSED target adaptation; native source09-15 is mapping context only.",
+      "condition": "Stopped/not busy; captured generation/content token matches. No current part required.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "SL-02",
+      "title": "Assign contour layer",
+      "trigger": "Process → Assign layer…",
+      "input": "Captured current PartId/epoch/selection; Selected or All current-part contours; geometry filter All/Cutoff/Hole/Mark; target LayerId (initial L1)",
+      "units": "Counts are unique contour references, not placements/repeats",
+      "precondition": "Stopped/not busy; current Part context; current inventory; full references and captured selection/context/document token valid.",
+      "result": "Preview matched/changed counts, Mixed before state and affected results; Apply changes only differing target refs atomically and closes.",
+      "cancel": "Cancel/close/Escape preserves bindings, selection and revisions.",
+      "error": "No targets/already assigned disables Apply; cross-part/unknown layer/epoch or context change rejects whole request. Result/no-part context disabled.",
+      "data_effect": "Part ContourRef->LayerId; geometry/kind/demand/order/locks preserved; affected results stale.",
+      "evidence": "PROPOSED whole-contour simplification; manual55-56 describes segment layers; B07 identity and per-part Craft boundaries preserved.",
+      "condition": "Stopped/not busy; current Part context; current inventory; full references and captured selection/context/document token valid.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "SL-03",
+      "title": "Optional preview suggestions",
+      "trigger": "Suggestions section in SL-01",
+      "input": "Optional feedrate, power, pierceTime; intent change clears staged values",
+      "units": {
+        "feedrate": "mm/min",
+        "power": "W",
+        "pierceTime": "ms"
+      },
+      "precondition": "Same draft/Apply/token as SL-01; valid incomplete suggestions may persist.",
+      "result": "Assigned-layer-only resolution; Cut requires3fields; Engrave feedrate/power and no piercing. Missing fields/capability means unavailable preview.",
+      "cancel": "Shared editor Cancel discards all changes.",
+      "error": "Nonfinite/partial/invalid unit numeric or nonpositive feed/power/negative time rejects commit; Engrave pierceTime must be unset.",
+      "data_effect": "Optional project suggestions, no real recipe or implicit CAM execution; conservative affected-part Craft revision.",
+      "evidence": "PROPOSED ADR-002/003 adaptation; recipe editor not observed in surveyed native states.",
+      "condition": "Same draft/Apply/token as SL-01; valid incomplete suggestions may persist.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    },
+    {
+      "id": "SL-04",
+      "title": "Settings ownership and view-only swatch",
+      "trigger": "Settings summary / Single-click swatch",
+      "input": "View LayerId only; fixed unit/language summary",
+      "units": {
+        "length": "mm",
+        "angle": "deg",
+        "language": "en-US"
+      },
+      "precondition": "Swatch stopped per existing workspace guards; editor guards via SL-01.",
+      "result": "Swatch changes WorkspaceState only; no assignment/default/dirty/stale. Summary read-only.",
+      "cancel": "Editor Cancel returns prior context; no pending destination or draft survives New/Open.",
+      "error": "Invalid LayerId/busy rejects input; dirty New/Open follows B06/B07 Save/Discard/Cancel.",
+      "data_effect": "View state versus project process data kept separate.",
+      "evidence": "APPROVED B07 TK-F10 view-only behavior; new settings entry/summary PROPOSED.",
+      "condition": "Swatch stopped per existing workspace guards; editor guards via SL-01.",
+      "source": "SOURCE-NOTES.md; preserved CONTRACT.md; native imagery contextual only",
+      "review_status": "NOT_REVIEWED"
+    }
+  ],
+  "sources": [
+    {
+      "id": "TK-MANUAL",
+      "path": "raytools/TubeKit.pdf",
+      "revision": "UNKNOWN edition/build match",
+      "sha256": "25C583815B1FCC7BFF2D60958C7F692840798890147762F30DF7A6C9CA606EF8"
+    },
+    {
+      "id": "SL-CONTRACT-SPEC",
+      "path": "spec-tubekit-settings-layers-v1.md",
+      "revision": "Working contract, cardinality chosen8; other rules PROPOSED",
+      "sha256": "F4FA3CD7EE09ECAA1C1AA95460E47DD08216FA387915174C8D6125249A3A71F2"
+    },
+    {
+      "id": "SL-CONTRACT-JSON",
+      "path": "contracts/tubekit-settings-layers-v1.json",
+      "revision": "Original bytes preserved; historical user quote has encoding loss, exact quote in SPEC/status",
+      "sha256": "B0C98279550E074D9168781BC2D7463B7D8F4332BCF8E3A35C3707AEA1689972"
+    },
+    {
+      "id": "SL-SOURCE-OBSERVATIONS",
+      "path": "ui-reference/tubekit/settings-layers-v1-source/OBSERVATIONS.json",
+      "revision": "Historical bounded native/manual survey",
+      "sha256": "D227C3096A6A61785CC2057A7838B9AF7B18F99229F82D4459E369F315D9532F"
+    },
+    {
+      "id": "B07-TARGET",
+      "path": "approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "revision": "Selected approved target reference; no native parity",
+      "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4"
+    },
+    {
+      "id": "ADR",
+      "path": "DECISIONS.md",
+      "revision": "ADR-002/003 CAM/Machine boundaries",
+      "sha256": "A2C16480DE724460773C1BFD66DDADFB3AB41987C90238F83DF25760FD7C4629"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "app.js",
+      "sha256": "1CB1C6C71CE07DC77E8D7B612AE9B00932380D4ACCB928A6067F7A2BB9AFE6B3"
+    },
+    {
+      "path": "AUTHORING-PLAN.md",
+      "sha256": "12BC866027B5C0F56CFFFBC9EB59253FD2C29EC1C5B5333B15431FA0DFEE9BF4"
+    },
+    {
+      "path": "CONTRACT.md",
+      "sha256": "C910FE0B1BCB630FE5CC513839472A2DAD1ECE920F3701346AA343CE734802BE"
+    },
+    {
+      "path": "FIDELITY.html",
+      "sha256": "AF975B35B82C4CEB99D5499FD8E98DFA136B756596C71A3EA3E0B95E2A557489"
+    },
+    {
+      "path": "FIDELITY.json",
+      "sha256": "807014D43147754309AC7F1407BF8664A10705888B7B9CDCD55FB32A34F82933"
+    },
+    {
+      "path": "FIDELITY.md",
+      "sha256": "5DF6E17D1A6A2565C8DF26DD82CF1E3BC121F5D40DD31C65C4D0C22D1191159E"
+    },
+    {
+      "path": "FINAL-QA.md",
+      "sha256": "2497BF679EDCB57B9D1DB1C8EE0A83D4EA677EA2073B6A284722F0A01D04766E"
+    },
+    {
+      "path": "flow.css",
+      "sha256": "C666592EB123576CDF5B0BF6A782AC5833DFEC16E74FC317B952482B7B0E53EA"
+    },
+    {
+      "path": "FUNCTIONS.json",
+      "sha256": "1BC8F0D40D2FB008D3C9F067A1A2D08929686F915DE9814365E522A49E5F7253"
+    },
+    {
+      "path": "layers.css",
+      "sha256": "5011A1AE643949E63C01635D34C12077F2125496A0CB5635B8B5D4CFDAD78886"
+    },
+    {
+      "path": "MODEL-TESTS.txt",
+      "sha256": "D9D74938E945AD17C50CAEAD90EE8A72FC56B32769A2DD74BD306DE7294338F5"
+    },
+    {
+      "path": "model.js",
+      "sha256": "AD0CC62BC66E73729611D2057474D457E1A872D22FEC39B87608AA54251C857C"
+    },
+    {
+      "path": "model.test.cjs",
+      "sha256": "30002B2519ED8C1AB42A99609245AD236B171603E9779AA849A23E1C7D39095E"
+    },
+    {
+      "path": "prototype.css",
+      "sha256": "C61F148717D77571195106054B21FA6A48472FF1DB7E66587431EFCF5C574ABD"
+    },
+    {
+      "path": "prototype.html",
+      "sha256": "3024DEF80485D664943FD9C1E6993474B91A7BC24DF32B305A15CAF6802E9C59"
+    },
+    {
+      "path": "qa/all-r01/pointer-keyboard.png",
+      "sha256": "314594BE8A179D38B93C666859A6B5694BA555B742B43729A53A65358676205C"
+    },
+    {
+      "path": "qa/all-r01/REPORT.json",
+      "sha256": "A22408049C4C8ABABC3A96EA52DE041C3307115CD113A4651ACD1C72B850F3DE"
+    },
+    {
+      "path": "qa/all-r01/SL-A01.png",
+      "sha256": "F4CBF5A72D5860EDE2824D4714D04DC22BCA957F3BD1AEA2F4938159AA913BB8"
+    },
+    {
+      "path": "qa/all-r01/SL-A02.png",
+      "sha256": "C7EA52F1114525B411491C3471A62F98B5A6B3107C07E9EE56D92DA763167FB0"
+    },
+    {
+      "path": "qa/all-r01/SL-A03.png",
+      "sha256": "21C41F5B2B7B2EC2770DFF11EA9EE6F4BA11AF4AD18A01C435661759A209B613"
+    },
+    {
+      "path": "qa/all-r01/SL-A04.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "qa/all-r01/SL-A05.png",
+      "sha256": "1E54B2D6D6F4B1F4A5015938FF6DA02FBB6A9EE1C9A5111FE8D41CD04E95A1B3"
+    },
+    {
+      "path": "qa/all-r01/SL-A06.png",
+      "sha256": "CF2C3043FBE93A6A219BD5C3F760D569508479BDACE66C8847622F3F4A885243"
+    },
+    {
+      "path": "qa/all-r01/SL-A07.png",
+      "sha256": "02F1D6A07BCF0278E2C3E29A649F27D8F70970E49E6475ADABE0B2F065391561"
+    },
+    {
+      "path": "qa/all-r01/SL-A08.png",
+      "sha256": "91523065E95C15C48861A9DCC7BFCF5C41437BB1229771E06D5892098691075C"
+    },
+    {
+      "path": "qa/all-r01/SL-A09.png",
+      "sha256": "966AA6F890687F1EB4D925812CB03BC52236939487E5E44235FF2DB1E735797C"
+    },
+    {
+      "path": "qa/all-r01/SL-A10.png",
+      "sha256": "1B272EAC3A6A68F6E018C17E74C9600B9B1B20801B71094A25FADD5B401898C9"
+    },
+    {
+      "path": "qa/all-r01/SL-A11.png",
+      "sha256": "A118DD5CE4FF0DCB278F8FD39F4AEC2362140670F253A8FD363EAF8D58DCC736"
+    },
+    {
+      "path": "qa/all-r01/SL-A12.png",
+      "sha256": "2F2D5BB34B83DD234611C139CC142B27662D55F44CCC0A62003E2E9224A6FF88"
+    },
+    {
+      "path": "qa/all-r01/SL-A13.png",
+      "sha256": "3AED0CDC1229280A7358897423A1252A4679D16CF142CF1C2250A77EDD4092E4"
+    },
+    {
+      "path": "qa/all-r01/SL-A14.png",
+      "sha256": "7A4E0CE7C36C16B766109C0305D08A8FD2BD7C9CBD638E9B916AD683C7D15ABD"
+    },
+    {
+      "path": "qa/all-r01/SL-A15.png",
+      "sha256": "2F2D5BB34B83DD234611C139CC142B27662D55F44CCC0A62003E2E9224A6FF88"
+    },
+    {
+      "path": "qa/all-r01/SL-A16.png",
+      "sha256": "D533D4108DD346DE1E374DF33144AE421236AB9322D4149F102E048E3573B03F"
+    },
+    {
+      "path": "qa/all-r01/SL-A17.png",
+      "sha256": "2F2D5BB34B83DD234611C139CC142B27662D55F44CCC0A62003E2E9224A6FF88"
+    },
+    {
+      "path": "qa/all-r01/SL-A18.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "qa/all-r01/SL-A19.png",
+      "sha256": "5CDD25AC2841E805C4454C28B107AEC2782F28489EA35F3EEC0725981DA8F226"
+    },
+    {
+      "path": "qa/all-r01/SL-A20.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "qa/all-r01/SL-A21.png",
+      "sha256": "F39B089C80C01F942C78FEE73848874BA7F9FE130EB99C0390387B3271381958"
+    },
+    {
+      "path": "qa/all-r01/SL-A22.png",
+      "sha256": "407514789B53A0A941CC5F6475AFE42E8BB32B84575FFEA38F635DA3815180CD"
+    },
+    {
+      "path": "qa/all-r01/SL-A23.png",
+      "sha256": "F3033B23958B3A99CBE563568EAB95F05BD65509F80DF564282807BEF1773663"
+    },
+    {
+      "path": "qa/all-r01/SL-A24.png",
+      "sha256": "7A295E877F7079CDA67037D383042E9CADA1AA98C271107CE25E886932523ECE"
+    },
+    {
+      "path": "qa/extra-r02/empty.png",
+      "sha256": "A8CBBD757CF5C0262F06B950002D0048B21EFD3A357E838C83C83E46D8F37DFB"
+    },
+    {
+      "path": "qa/extra-r02/REPORT.json",
+      "sha256": "372E482C92BED26C5C95484379BDF76CDE782002F578E0C0A0E2809A3096D915"
+    },
+    {
+      "path": "qa/extra-r02/result-menu.png",
+      "sha256": "0AD35C833698CCC87C3EEAC9340C469F483E192835A467270D1A5ECD35F98B38"
+    },
+    {
+      "path": "qa/extra-r02/review-wrapper.png",
+      "sha256": "A92A6117A5A44A8420DFFFCC7B8320E253B61C0E82AE2FFD32953123C756B870"
+    },
+    {
+      "path": "qa/screens-r02/all.png",
+      "sha256": "815FDC7A486C7E7BB0EB9CBD400690EBE2B8F8A3C4387BEC34EC0CCB10DE2DAC"
+    },
+    {
+      "path": "qa/screens-r02/assign.png",
+      "sha256": "0ACF3E91A368AB74606B63D86B48BB27C1EB7C8D7A9D8BB8A3FCC726C8521601"
+    },
+    {
+      "path": "qa/screens-r02/dirty.png",
+      "sha256": "68134DFE0D8DE907AD0B8180A28C3972CCD38FDA12363122AFAE8B5D1CEB7A11"
+    },
+    {
+      "path": "qa/screens-r02/editor.png",
+      "sha256": "3112687E5A74FA9BB7D3CEAB4D8578B4D32C7631B30CDD707BF22008156475A1"
+    },
+    {
+      "path": "qa/screens-r02/engrave.png",
+      "sha256": "06D851A87467DD22732B2DB3FB27723FA095D91175C229A4BDF669B81893E6ED"
+    },
+    {
+      "path": "qa/screens-r02/import-blocked.png",
+      "sha256": "CF7AA3134C0FFD09F93C3FB5A9291B5C613FC038CD3071D757BE78DE289D0FC6"
+    },
+    {
+      "path": "qa/screens-r02/import.png",
+      "sha256": "DE9704E9D0D107BA0F0A516F124935A86E8E29C460117D0707D0E8A6D051077F"
+    },
+    {
+      "path": "qa/screens-r02/intent.png",
+      "sha256": "A573E907B52AA6F64C75154D8B5035D01D93332B105F9077C1D660257A3EE3EA"
+    },
+    {
+      "path": "qa/screens-r02/invalid.png",
+      "sha256": "5CB8FF62C73615B967EF99F50FF2205D9BD728FE129A6D045FC5FB02AFA633A3"
+    },
+    {
+      "path": "qa/screens-r02/metadata.png",
+      "sha256": "59E5EC93727BC49C7D2835E09966E8A257DA70FA32A305EE5D149F76A6125A24"
+    },
+    {
+      "path": "qa/screens-r02/mixed.png",
+      "sha256": "673A2E9F4F9AB836921FC855846B455483350292F8453E87532A19EF1A251B01"
+    },
+    {
+      "path": "qa/screens-r02/no-selection.png",
+      "sha256": "0AFD9956C5FDBF3E9E23F6BBC252C53EB7D0199806B6CE02BDB7F5AC33B86BB6"
+    },
+    {
+      "path": "qa/screens-r02/result.png",
+      "sha256": "58146A83EAF4C494706CEEDC98D0A8EB878CF2864C31D7FE1BD3FB43F3E37543"
+    },
+    {
+      "path": "qa/screens-r02/stale.png",
+      "sha256": "FB4B7FD9B04FBCB9F71EB54A4F6214682C30B00150006F8F7AA562C4112F641A"
+    },
+    {
+      "path": "qa/screens-r02/suggestions.png",
+      "sha256": "3B8E68B7D7A355C24D2145D81C4FE921CAB1DDC16C2A00A30882D6A4B31C7DCE"
+    },
+    {
+      "path": "qa/screens-r02/workspace.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "qa/shell-r03/b07.png",
+      "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950"
+    },
+    {
+      "path": "qa/shell-r03/r02.png",
+      "sha256": "CE0A8195DFF3A2119996700C76C065182963574F5EF486EF55745ECD98D54997"
+    },
+    {
+      "path": "qa/shell-r03/REPORT.json",
+      "sha256": "9F101D830BF4C93769D998D416CEE675CB8DBD49B6B1134C9692DB0197EC45B6"
+    },
+    {
+      "path": "QA-SUMMARY.json",
+      "sha256": "9AB25E0FF20DCD44F2F6801D6FBCD0801C54A8E04E0E4616A3EF3397CBD117CE"
+    },
+    {
+      "path": "QT-FIDELITY-MAP.md",
+      "sha256": "FA6B8F8F189166736E35882908B1F23182D0ACA5BF509BD8952FDF25DD1897D0"
+    },
+    {
+      "path": "review-tools.html",
+      "sha256": "7D151C6EE3DBAFA9C0F808D4DE4413EC45B06434124EC87E9E6C498A66B4CF72"
+    },
+    {
+      "path": "REVIEW.html",
+      "sha256": "62C9B809EA0CDF22B51D63EB9FF96C97F05CFA4533937EE77389921602BA2570"
+    },
+    {
+      "path": "REVIEW_DATA.json",
+      "sha256": "658716965F7BB6C137826FBF11BFFCEB0DC16B336A21E610BD68CA76C97AD4D7"
+    },
+    {
+      "path": "ribbon.js",
+      "sha256": "6C314889FAC70C03DF43ECA6FDA28021844F46B8743B7CD3F5E53DB933232760"
+    },
+    {
+      "path": "source/B07-BASELINE.json",
+      "sha256": "AF5BE421E7949E0DB157AAD694A544551743A7B045EFC3DC4169FDB44E6E59F4"
+    },
+    {
+      "path": "source/b07-part-context.png",
+      "sha256": "D63AA0D91FCDBE58B60EBABA2BA5CBF25DAA68C07C4EEFEC0D2EF2F7BFFB6950"
+    },
+    {
+      "path": "source/b07-view-layer.png",
+      "sha256": "2B4F5986219F93430FF13D93A3B0D7DD9F983BC4AC3DD0287F241B272192EB44"
+    },
+    {
+      "path": "source/manual-013.png",
+      "sha256": "6355B600D0E67DD34829EE1A88F8781A4DA177A79EADCCDABD21E759CEE1D55F"
+    },
+    {
+      "path": "source/manual-013.txt",
+      "sha256": "02E3751D150CFC78C28D55184FD75F554629081D8492C1514EF1D6D407810377"
+    },
+    {
+      "path": "source/manual-055.png",
+      "sha256": "ED9F3520B39F5957FB24B6381AACC624191A2AB95A5156F2FDA917863BEC38CF"
+    },
+    {
+      "path": "source/manual-055.txt",
+      "sha256": "C1ED37225F223976FE377803D443AD9400CC83E36CB59DE24EA76F4EBE020DA6"
+    },
+    {
+      "path": "source/manual-056.png",
+      "sha256": "E57875ED7F4D004503D6E23E4C8F4EB9E005D04D44C737E51A272DE6B19C63A9"
+    },
+    {
+      "path": "source/manual-056.txt",
+      "sha256": "6ABFE031B31CB99A394D23B1A6F51BB4CC1891DF230AE12DFB0467F63921EB28"
+    },
+    {
+      "path": "source/native-layers-09.png",
+      "sha256": "1DF5D8A4D21CC86AB7764BF33395225FA9999D320FF4BE82C0899EEA24F1027B"
+    },
+    {
+      "path": "source/native-layers-09.png.json",
+      "sha256": "5D13B8A30363590003A2DBFBAA5FB0DF3574100489304FDA286F2C322219AF56"
+    },
+    {
+      "path": "source/native-settings-04.png",
+      "sha256": "AA4D104B9A0C6209756FD2DD345F2675BE3BB2DEE95F7B0EA5DD74667F45717D"
+    },
+    {
+      "path": "source/native-settings-04.png.json",
+      "sha256": "EE11F20AE6F0482C51D0363C94861AD641428A48247B814862515B29FFF8C133"
+    },
+    {
+      "path": "SOURCE-NOTES.md",
+      "sha256": "7733AD8A6D75B293AC7407F4D74DC9DA555001B93C46449F043E91063818035E"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "6DD945213C1514C631D24226FFD4D4BC17DAA067EA36EDD2224F39890C8C797C"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "track": "R5",
+  "task": "T01",
+  "status": "PREFLIGHT_COMPLETE",
+  "binary": {
+    "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r41.exe",
+    "sha256": "E1AB2436013776140B2BD6C751B37C383DEC64F7E52C661CC7A48F43F6D654BF"
+  },
+  "baseline_integrity": {"selected": 11, "passed": 11, "errors": []},
+  "native_transport": "UNVERIFIED",
+  "fallback": "Pillow/GDI exact-app scope only",
+  "user_processes_preserved": [{"pid": 19852, "executable": "C:/RayToolSoftWare/TubeKit/TubeKit.exe"}],
+  "agent_processes_retained": [],
+  "dependency": {"nlohmann_json": "NOT_FOUND_OFFLINE", "rapidjson": "PRESENT_BUT_NOT_SUBSTITUTABLE"},
+  "dependency_resolution": {
+    "nlohmann_json": "PINNED_OFFLINE_3.12.0",
+    "path": "third_party/nlohmann/include/nlohmann/json.hpp",
+    "sha256": "AAF127C04CB31C406E5B04A63F1AE89369FCCDE6D8FA7CDDA1ED4F32DFC5DE63",
+    "context": "Dependency installation discussed with user during approved Plan25 execution; pinned project-local release, no global installation"
+  },
+  "gates": {
+    "G0": "OPEN",
+    "G3_persistence": "OPEN",
+    "G4_production_job": "OPEN_REQUIRED_NORMAL_ARC_PRODUCERS",
+    "full_workspace_fidelity": "OPEN_CONTEXT_MISMATCH"
+  },
+  "next": "T02 G0 contract draft and decision review"
+}

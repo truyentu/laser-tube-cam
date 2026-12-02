@@ -1,0 +1,343 @@
+[
+  {
+    "state": "workspace",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-workspace\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\workspace.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/workspace.png",
+    "actualSha256": "2578791EFBBCF31388F2B350E75FE9DED22F993EFE4BA65267087765FE1FD982",
+    "targetSha256": "44F6E17C65892659C75F1BB57214C9527A275F17C85D097D2BCC931925B7809A",
+    "pairSha256": "BA22FCE5DB94F0C14F50CFE3B3D3FBB35B5CB683C693906E2590395A754511AA",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "merge-menu",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-merge-menu\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\merge-menu.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/merge-menu.png",
+    "actualSha256": "2B02FD7EACD34B290E92223BEE46103CED7CED0959AA73AB624CA0B43A722110",
+    "targetSha256": "6B627EF958F39E54F951F3C2A6EA27E034537ADC9F56C87AAC204E3B2814FA85",
+    "pairSha256": "D2FC1C8B1703511C79B1255D71BFA3FCC6B4D362C061D322FC0DD0627942791F",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "mode-empty",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-mode-empty\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\mode-empty.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/mode-empty.png",
+    "actualSha256": "7064263444D0344B7896FE2E78615699A9FD052C8ED9860C343806AB142E3FD9",
+    "targetSha256": "6B57BA5E899B2B7E57BC1050728168C49DBBD6AD31F4012CF2D77EDEF0595FCF",
+    "pairSha256": "5BEC0D511E710A4EC4856348624A9A74B5008A4876F3B7B8FEE72DC4E36BD691",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "first-selected",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-first-selected\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\first-selected.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/first-selected.png",
+    "actualSha256": "2C3C19C114B439E3FF30A5351BC148C8B36DD17E54E2AF2E76EDAF67B6BBC06D",
+    "targetSha256": "F51E95F6248D7FAE1A8E851A6060E0C9348C5C03388F30B86E2A6108A1A2A3DE",
+    "pairSha256": "1969EC1AA24F98B409799D439FCE6754F6F40C70B33B758E96FC2673A04ABD08",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "range-selected",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-range-selected\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\range-selected.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/range-selected.png",
+    "actualSha256": "8B079C01FC20FFE0616DF14F013EA409F1B70F26E59DDC7E0F468D87CDE046A8",
+    "targetSha256": "687C9BB440993C8C48D08F933270D28064775EFCCF1A34A2953C8758417D9703",
+    "pairSha256": "FD3E9962951001D232FDBDD783032E3F8AECAF6FAA56AEB57782D761AE9F7F45",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "context-menu",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-context-menu\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\context-menu.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/context-menu.png",
+    "actualSha256": "D5D1FC7F542001613E8B01802FD798A9506B1DA78D2EBD25DE60EDC56F95EDA1",
+    "targetSha256": "CA4EAA495881108B066E78D7737891F9589A6575369D6F41EFC887BDF2FF5598",
+    "pairSha256": "8B0A0A9FBD2AFEA770932ECD4778CF1D12CD446F7C35386291C8B72C19FD18D9",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "invalid-range",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-invalid-range\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\invalid-range.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/invalid-range.png",
+    "actualSha256": "CCC1B2264F44B24165674B0A37FD20FE62F41CFC4AC28FE5F847C78CF13B4A99",
+    "targetSha256": "91FAD720FE81212054D262F0571E73F0DFA7582CE50A72A382F555A830E9DED7",
+    "pairSha256": "B5ABDF26B6272911080553C63F489735DD5B98EA9051804EAB8FC97476E0C585",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "locked",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-locked\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\locked.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/locked.png",
+    "actualSha256": "39F983D0ADF2F1902D16B23B4527D9944042B927EA5B6FCE0853089FB3BF523B",
+    "targetSha256": "A42CEBCE385AC8BDCDC83D782596AA57E5557DD8A593DDFD307BAB32A9C44AA6",
+    "pairSha256": "77F2E6BBE9E2D945767B543CA40BBC86738E779B08FAED035C0C2B635E698098",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "stale",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-stale\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\stale.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/stale.png",
+    "actualSha256": "F31A86034916F4B2190650DD801F739D19D1C991D9C6BD6D9A8A3A3AA12C80E8",
+    "targetSha256": "FD59D160479F9EF0296EA6C91912FFB303831228B2B48EFB34AE34AA5DA810B4",
+    "pairSha256": "369F58445495F5DC07602D3A0D8A883D7F185289103F0097A911B70361AE426A",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "empty-result",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-empty-result\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\empty-result.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/empty-result.png",
+    "actualSha256": "B188A527BF47746300808EB9B8161BF35ACB2F54DBAD438AD7243A4FB1226A09",
+    "targetSha256": "B6EA7C91883019AEA1221800D557716F146BF6C269FFA6C0F6B3CCB20059F0E2",
+    "pairSha256": "C8D4630B87A1C4EFAD8B0CA6F0F28187A4708D065FA90984A25EB60B22EA9E90",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "part-context",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-part-context\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\part-context.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/part-context.png",
+    "actualSha256": "E102C4468FE7D0EB57E44932A289E90D0B5B2DD29912C411D6F44963B4F6EA1A",
+    "targetSha256": "E16FC5C131447516946A673F75951C6E01F633CFB607B46D9C2C0B99EE1AB217",
+    "pairSha256": "844E79FD77AE646C076295954679249005343DCAA441F2A3DC19AC2E9471A0F1",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "late-token",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-late-token\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\late-token.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/late-token.png",
+    "actualSha256": "79F41A758B063D32D863B7560FB9DD1719195132ABD37921D332A0FA75B38366",
+    "targetSha256": "3728C8BDCA4AF4D1B9FF8BA7BEB48BAE9AB973943D147D6FA912193EA171822F",
+    "pairSha256": "99A477432E0CD27288A64336C36B368079C83FE5FD9C602B17ED2BC2457323E3",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "cancel",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-cancel\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\cancel.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/cancel.png",
+    "actualSha256": "3D40AA88A8269978B0DF932EBDAA26477B0846256DBE89C041E824CC4F401441",
+    "targetSha256": "1552386B56ED21D014521F23539C23A7441922394BFE2FC811ECA3B4038690A3",
+    "pairSha256": "E2949317FA789EEF3C142D253494650C35ED1549E73340692906831C305885DF",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "merged",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-merged\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\merged.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/merged.png",
+    "actualSha256": "E9BDC4298CBE43FFD9BFFCAFD7F6C520C040BAD4F3B8CE6A4EE1A7DB49ED93C1",
+    "targetSha256": "EA5051A866BDB93704B567B9E90B8D1C23AEA2914278145DAC8C80B93F7DE125",
+    "pairSha256": "E25E1E395340D815A7508784406994B101FBA077DD9EDEB1F81DEF2E2EA87E4C",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "pseudo-selected",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-pseudo-selected\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\pseudo-selected.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/pseudo-selected.png",
+    "actualSha256": "F1E6EA9CB3EF3EE5B17AAFC288FD1EDEE61F974C60F34C9AEBF2D68BFA501151",
+    "targetSha256": "55F0C275CC97F7C155A0EDB7F30FFA55F2A4C67B144F6545A661911F1159F20A",
+    "pairSha256": "F603432419CD388303BAB5DD559E11494F26DD0FF59570B6B68F71E10C22E21D",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "advanced-pseudo",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-advanced-pseudo\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\advanced-pseudo.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/advanced-pseudo.png",
+    "actualSha256": "80A0BE197738BD27AC0D0B467380DAE720F86D2291A9760E912F8BC42C5FA9DE",
+    "targetSha256": "1BCDB18135DC1097ABE5AA2BAC8C4D8130600DC28425B751E85365B0A15F7249",
+    "pairSha256": "C4A346FF6F9B1CCEB0ED0660693D230B530CAC7FD7816CE2413EFD1545CCE2B1",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "already-merged",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-already-merged\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\already-merged.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/already-merged.png",
+    "actualSha256": "CBF50A2704E2EF8DA29F79F20584595042C5E27D6093DE0AAF20E78EDE99EDAF",
+    "targetSha256": "45A5CFD73E024300EE06C0079918696603CA63E54440F6F228CDA10C505AF612",
+    "pairSha256": "A41943A80F2336272A1A80B811F9DF6455B4AEF054D800FDE238C97689661F1E",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "undo",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-undo\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\undo.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/undo.png",
+    "actualSha256": "D79CD6F4757A58E3A4CB945E3B62641B0219C2161E1792C02E331BD9F13C844E",
+    "targetSha256": "51FF2BF793F38A01A0FA695048A1A11E1C1B15D2B160BF77F6F27755C0B2DD1B",
+    "pairSha256": "B91AA924EC9C3BFA98E2A45125FD711DAC901687AA84D8F313E5CACAF2E58B65",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "redo",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-redo\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\redo.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/redo.png",
+    "actualSha256": "4629982B016B9152CC035AB0B75424073768A629B34E00923D5328E8801A1544",
+    "targetSha256": "30E175878EB0D22F35C4DAE35E9AB0784C087AF1BF1BBF0E3D9CAD0F477F0424",
+    "pairSha256": "1AC5DBB65354C59FC5F79CD9049D565B89669835E5E8C85D1FDF3E3D67A12A4C",
+    "visual": "SCOPED_CONTROLS_REVIEWED; full-state CONTEXT_MISMATCH",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH."
+    ]
+  },
+  {
+    "state": "export-blocked",
+    "actual": "debug_output\\qt-workspace-r02\\mm-r50-a06-export-blocked\\client.png",
+    "target": "docs\\approved\\TK-MERGE-014\\MM-R02-P2\\qa-a03\\export-blocked.png",
+    "pair": "docs/reviews/qt-manual-merge/comparisons-r50-a06/export-blocked.png",
+    "actualSha256": "4DBA427E8956F63B7DCA3C84CC5180C6544806958061D8DA0B11A113CBE2CEF8",
+    "targetSha256": "4D18E3EC7BBE82AE8C0C830D0E6DA39257EDB123A2F0181603724AA7B3BC429D",
+    "pairSha256": "DBEE28637A690BFEFAB96824475E4681FFBB3C5637C96C98813F2EEEC304CBCE",
+    "visual": "INTEGRATION_DELTA_OPEN; rejection behavior VERIFIED",
+    "fixture": "Actual OCCT vs schematic SVG; full scene CONTEXT_MISMATCH",
+    "cosmetic": "Font and equivalent icons ACCEPTED_COSMETIC per 2026-11-12 decision",
+    "reviewedBy": "Codex image review: a06 contact sheet + representative full PNGs, 2026-11-15",
+    "findings": [
+      "Ribbon/group order, panel hierarchy, Results columns, playback and scoped controls retained.",
+      "Actual OCCT/controller fixture differs from approved schematic SVG; full raster/scene parity is CONTEXT_MISMATCH.",
+      "Inline viewport warning now matches the approved workflow text; existing File Export scope/dialog remains available for other Results. User implementation acceptance remains open."
+    ]
+  }
+]

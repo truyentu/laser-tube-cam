@@ -1,0 +1,138 @@
+{
+  "recordedAt": "2026-11-14T17:42:53.305736+07:00",
+  "preserved": [
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r43.exe",
+      "sha256": "c1e1f865bd8f7cbed82d6654ac689aa9b251d8a5a7c653a1d9efe7ca0acad320",
+      "matchesT09": true
+    },
+    {
+      "path": "out/build/windows-cam/bin/Debug/laser-tube-cam-ui-r42.exe",
+      "sha256": "9777cf581df55f68e8a0c24b68eb6f06c8ccfa8dc0e5c33e500ac9a8ba65b9be",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-IMPORT-001/B02-R01-P1/BASELINE.json",
+      "sha256": "7e073eddfc7cd83f17711e42a5849872e17032c333f1a20da4eecfd46bc6bff8",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-PROFILES-002/B02-R01-P1/BASELINE.json",
+      "sha256": "eedf910f5999b68dd2a569a44901afcb516dd1e108e9ab0e9e32d4088688a4b0",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-CRAFT-003/B03-R01-P1/BASELINE.json",
+      "sha256": "1119f184563c663fbfc566efc971889743625faf026849bd8b3adb305c0f0957",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-NEST-004/B04-R02-P1/BASELINE.json",
+      "sha256": "74c220f4c9876a5f86a7d2df4a70370df3df22b91d34092e766d3c5c0d19cb77",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-SORT-005/B05-R02-P1/BASELINE.json",
+      "sha256": "da25513895aca9560b3eb18e6aa3915e3605498c27d5b1a418d43c5af28a9b27",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-FILES-006/B06-R02-P1/BASELINE.json",
+      "sha256": "fd79874b950f5f11096d21eb416d91b4fa06d05f496777e7a65228877216f539",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-MAIN-001/B07-R01-P1/BASELINE.json",
+      "sha256": "af5be421e7949e0db157aad694a544551743a7b045efc3dc4169fdb44e6e59f4",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-PART-001/B07-R01-P1/BASELINE.json",
+      "sha256": "a06bbb02b0099910036560a5f6d7413b547771999dcadec125553dc752095b37",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-FLOW-007/B07-R01-P1/BASELINE.json",
+      "sha256": "744bf74c2b8664aa2d768d6410d65458ff53a9591d357334bbd271dcbdf5a10b",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-LAYERS-008/SL-R02-P1/BASELINE.json",
+      "sha256": "2266db5fa5d11f031c61ae48f4723055c0325ec06c31e42077c1bf1220c0f010",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/approved/TK-REPORTS-009/RP-R01-P1/BASELINE.json",
+      "sha256": "fae1520bd4f3dbdd25cb3a2b0939f9649e47d1cecdf87f340fdac7b8a01952fb",
+      "matchesT09": true
+    },
+    {
+      "path": "src/core/job_preview.h",
+      "sha256": "1167a8ba9c087ec1ae69aa5e5877b2c280da3aa268b8e2af51b5be91451c608c",
+      "matchesT09": true
+    },
+    {
+      "path": "src/core/job_preview.cpp",
+      "sha256": "43a6e555f5e49c409d0928461dde21e29335513ba039b973257ed40474c418bc",
+      "matchesT09": true
+    },
+    {
+      "path": "src/ui/dialogs/ResultExportDialog.cpp",
+      "sha256": "66979e9a38f6c050c0851393181d44304a345e9876b6deb490cbf49275b5c1bd",
+      "matchesT09": true
+    },
+    {
+      "path": "docs/reviews/qt-g4-job/G4-DRAFT.md",
+      "sha256": "331a30d05ac25bf85b6438a188f43111432b4d598395e177fada8ba2c1a6a911",
+      "matchesT09": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "src/io/IAtomicFileStore.h",
+      "sha256": "b3edbe29248b7607c0017377dd74b558ce4787fe56b3da873d78ddba6e7e0134"
+    },
+    {
+      "path": "src/io/AtomicFileStore.cpp",
+      "sha256": "02ae4a0104e184a48cd053b4cd0a7321ae2db54a18b427f54a9f4cf580ed38ac"
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.h",
+      "sha256": "986ba90ab86c10666ccdd5abf53842fca374dcc6301f7ea090c044adf0087706"
+    },
+    {
+      "path": "src/io/QtAtomicFileStore.cpp",
+      "sha256": "4feff62d490f398a3933d7634dbff72e272af8393acf7d3de343caae429bed67"
+    },
+    {
+      "path": "src/io/ProjectFile.h",
+      "sha256": "e2f464074c334b392fdeba8f3419cc10bfbb56cbfdd11c92b4e50b1b8a2d9790"
+    },
+    {
+      "path": "src/io/ProjectFile.cpp",
+      "sha256": "1d17f0abcdb63c003aa59ce8ff33f5a8928cb26a05278bb258a688e1ffe00d6e"
+    },
+    {
+      "path": "src/io/CamJobCodec.h",
+      "sha256": "e244304ab4fb6424db257107204ddc1dfff06a5cbda2f3940b9fd0127e05f720"
+    },
+    {
+      "path": "src/io/CamJobCodec.cpp",
+      "sha256": "22fc342690c18099d53df9a1143f6a69495fce8cd496af37300c65400adfbafa"
+    },
+    {
+      "path": "src/io/CamJobValidation.cpp",
+      "sha256": "516dd78d0917a64efe537c7fbb12fa4600fcd23ab508297cee7f71e9dd389186"
+    },
+    {
+      "path": "src/io/CMakeLists.txt",
+      "sha256": "6ebb6fa92249567f47be52392023c762b0c74e39a9184091bff2776a23a2ce01"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "44d47a44cd8402ae04f608086aa04712a64b45797f58ea3092daf4fff010b51a"
+    }
+  ],
+  "freeBytes": 1426755584,
+  "note": "T10 pre-edit; existing dirty workspace preserved; no product launch or desktop input"
+}

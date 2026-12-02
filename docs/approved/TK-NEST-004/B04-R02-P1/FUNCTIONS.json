@@ -1,0 +1,76 @@
+{
+  "functions": [
+    {
+      "id": "TK-N01",
+      "title": "Part demand and Nest scope",
+      "trigger": "Edit Requested; check library parts; open Nest",
+      "input": "Demand integer0..9999; All/Checked parts",
+      "condition": "Parts loaded; editing stopped",
+      "result": "Update local demand; mark existing Nest stale; checked scope is library IDs",
+      "cancel": "Invalid quantity restores prior value; Cancel Nest preserves demand/results",
+      "data_effect": "Part demand and check set, separate from result repeats",
+      "evidence": "OBSERVED checkbox scope and quantity1→3; MANUAL PDF63. Native general bounds, invalid restore and target stale blocking remain PROPOSED.",
+      "source": "10-auto-part-only.png;12-part-checked.png;14-part-only-checked.png;18-quantity-popup.png;20-quantity-committed.png;PDF63"
+    },
+    {
+      "id": "TK-N02",
+      "title": "Stock length, availability, gap and reserved tail",
+      "trigger": "Edit Nest dialog",
+      "input": "Stock length mm>0, availability integer0..9999, gap/tail mm>=0, tail<stock",
+      "condition": "Nonempty scope and each requested part fits usable stock",
+      "result": "Stage explicit stock parameters and rotation/utilization intent",
+      "cancel": "Invalid/empty scope does not commit; Cancel discards fields",
+      "data_effect": "Staged configuration only",
+      "evidence": "OBSERVED Auto6000/999/gap2/tail0; manual stock6000/count1. Target ranges and direct numeric entry PROPOSED.",
+      "source": "09-auto-all.png;16-manual-stock.png;PDF63-64"
+    },
+    {
+      "id": "TK-N03",
+      "title": "Confirm Auto Nest fixture",
+      "trigger": "Confirm valid Auto nest",
+      "input": "Scope, demand, stock parameters",
+      "condition": "Enough fixture capacity after retained locked placements",
+      "result": "Replace all unlocked results, retain locked rows; create per-section fixture rows; no automatic Sort",
+      "cancel": "Insufficient availability/fit: dialog stays, no results changed; Cancel keeps rows",
+      "data_effect": "Length-only capacity; repeated fixture patterns; remnant=stock-used span; utilization=used span/stock, including inter-part gaps.",
+      "evidence": "OBSERVED simple Confirm and locked same-profile rebuild. General replacement outside checked scope, capacity/errors and geometric optimization remain PROPOSED/OPEN.",
+      "source": "15-auto-result.png;35-auto-result-locked.png;39-lock-rebuild-result.png"
+    },
+    {
+      "id": "TK-N04",
+      "title": "Create manual stock",
+      "trigger": "Orange stock button; section and parameters; Confirm",
+      "input": "Section and stock/gap/tail; target creates one repeat",
+      "condition": "Parts loaded, positive available stock, valid fields",
+      "result": "Append empty current stock; insertion is a separate action",
+      "cancel": "Cancel leaves all results; invalid form stays open",
+      "data_effect": "One empty local stock record; Available is capacity, not repeats",
+      "evidence": "OBSERVED Confirm appends an empty manual stock and retains prior Auto result. Tube count1 observed; general count/repeats and target Available rule remain PROPOSED/OPEN.",
+      "source": "16-manual-stock.png;17-manual-empty.png;PDF64"
+    },
+    {
+      "id": "TK-N05",
+      "title": "Place and adjust a fixture placement",
+      "trigger": "Check one part; Place; click Pn → move/remove",
+      "input": "One checked same-profile part; current stock",
+      "condition": "Stopped, fresh results, unplaced demand and usable length",
+      "result": "Insert one local placement; move earlier/later or remove; demand remains unchanged",
+      "cancel": "Mismatch/excess demand/no space/stale: notice, no mutation; close menu cancels",
+      "data_effect": "Placement list and derived fixed order; rotation/common-line deferred",
+      "evidence": "OBSERVED native insertion and solid-body six-button menu. Native Remove mutation/move/rotation not established; target move/remove checks PROPOSED.",
+      "source": "21-part-active.png;22-manual-inserted.png;29-solid-body-click.png;31-placement-window.png;33-placement-settled.png;PDF64-65"
+    },
+    {
+      "id": "TK-N06",
+      "title": "Result selection, repeats and rebuild locks",
+      "trigger": "Click result; checkbox Lock; reopen Nest",
+      "input": "Current result ID, checked result IDs, rebuild lock",
+      "condition": "Results exist; stopped",
+      "result": "Show current stock, placement count, repeats, remnant and utilization; locked rows survive rebuild",
+      "cancel": "Cancel Nest preserves rows and order; checks do not select contours",
+      "data_effect": "Result selection vs library checks vs contour selection remain separate",
+      "evidence": "OBSERVED one locked-result retention/rebuild and metrics span202/remnant5798/util3.367%. Multi-profile/outside-scope policy and arbitrary CAD accounting OPEN.",
+      "source": "35-auto-result-locked.png;39-lock-rebuild-result.png;40-resumed-main.png"
+    }
+  ]
+}

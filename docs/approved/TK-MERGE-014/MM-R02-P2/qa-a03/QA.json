@@ -1,0 +1,871 @@
+{
+  "status": "PASS",
+  "failed": null,
+  "checks": [
+    {
+      "name": "ready workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact inherited shell groups/regions/columns geometry",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready merge-menu",
+      "status": "PASS"
+    },
+    {
+      "name": "merge-menu viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "merge-menu no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "merge-menu menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready mode-empty",
+      "status": "PASS"
+    },
+    {
+      "name": "mode-empty viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "mode-empty no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "mode-empty menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready first-selected",
+      "status": "PASS"
+    },
+    {
+      "name": "first-selected viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "first-selected no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "first-selected menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready range-selected",
+      "status": "PASS"
+    },
+    {
+      "name": "range-selected viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "range-selected no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "range-selected menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready context-menu",
+      "status": "PASS"
+    },
+    {
+      "name": "context-menu viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "context-menu no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "context-menu menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready invalid-range",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid-range viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid-range no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid-range menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready locked",
+      "status": "PASS"
+    },
+    {
+      "name": "locked viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "locked no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "locked menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready stale",
+      "status": "PASS"
+    },
+    {
+      "name": "stale viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "stale no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "stale menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready empty-result",
+      "status": "PASS"
+    },
+    {
+      "name": "empty-result viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "empty-result no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "empty-result menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready part-context",
+      "status": "PASS"
+    },
+    {
+      "name": "part-context viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "part-context no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "part-context menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready late-token",
+      "status": "PASS"
+    },
+    {
+      "name": "late-token viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "late-token no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "late-token menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready merged",
+      "status": "PASS"
+    },
+    {
+      "name": "merged viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "merged no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "merged menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready pseudo-selected",
+      "status": "PASS"
+    },
+    {
+      "name": "pseudo-selected viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "pseudo-selected no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "pseudo-selected menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready advanced-pseudo",
+      "status": "PASS"
+    },
+    {
+      "name": "advanced-pseudo viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "advanced-pseudo no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "advanced-pseudo menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready already-merged",
+      "status": "PASS"
+    },
+    {
+      "name": "already-merged viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "already-merged no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "already-merged menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready undo",
+      "status": "PASS"
+    },
+    {
+      "name": "undo viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "undo no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "undo menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready redo",
+      "status": "PASS"
+    },
+    {
+      "name": "redo viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "redo no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "redo menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready export-blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "export-blocked viewport/no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "export-blocked no broken images",
+      "status": "PASS"
+    },
+    {
+      "name": "export-blocked menus/banner contained",
+      "status": "PASS"
+    },
+    {
+      "name": "ready workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Entry locks authoring and starts empty range",
+      "status": "PASS"
+    },
+    {
+      "name": "Two endpoint clicks stage contiguous range without document write",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape restores complete model and prior contour selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Third unmodified click restarts anchor",
+      "status": "PASS"
+    },
+    {
+      "name": "Context contains guarded Merge, Exit and unavailable optional layer",
+      "status": "PASS"
+    },
+    {
+      "name": "Commit produces exact qualified refs once without source/Craft mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate confirm is a no-op",
+      "status": "PASS"
+    },
+    {
+      "name": "View Pseudo excludes third occurrence and preserves document",
+      "status": "PASS"
+    },
+    {
+      "name": "Ordinary cutting lines exclude Pseudo",
+      "status": "PASS"
+    },
+    {
+      "name": "Advanced Pseudo confirm selects two",
+      "status": "PASS"
+    },
+    {
+      "name": "Advanced staged no-match Cancel retains two",
+      "status": "PASS"
+    },
+    {
+      "name": "Grouped export rejects visibly",
+      "status": "PASS"
+    },
+    {
+      "name": "Undo removes whole group",
+      "status": "PASS"
+    },
+    {
+      "name": "Redo restores complete refs",
+      "status": "PASS"
+    },
+    {
+      "name": "ready late-token",
+      "status": "PASS"
+    },
+    {
+      "name": "Late-token preserves groups/selection and reports stale",
+      "status": "PASS"
+    },
+    {
+      "name": "ready invalid-range",
+      "status": "PASS"
+    },
+    {
+      "name": "Ambiguous ends rejected without authoring",
+      "status": "PASS"
+    },
+    {
+      "name": "ready already-merged",
+      "status": "PASS"
+    },
+    {
+      "name": "Already merged rejection retains group",
+      "status": "PASS"
+    },
+    {
+      "name": "ready locked",
+      "status": "PASS"
+    },
+    {
+      "name": "locked unavailable with visible reason",
+      "status": "PASS"
+    },
+    {
+      "name": "ready stale",
+      "status": "PASS"
+    },
+    {
+      "name": "stale unavailable with visible reason",
+      "status": "PASS"
+    },
+    {
+      "name": "ready empty-result",
+      "status": "PASS"
+    },
+    {
+      "name": "empty-result unavailable with visible reason",
+      "status": "PASS"
+    },
+    {
+      "name": "ready part-context",
+      "status": "PASS"
+    },
+    {
+      "name": "part-context unavailable with visible reason",
+      "status": "PASS"
+    },
+    {
+      "name": "ready workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Ctrl extends existing anchor through third placement",
+      "status": "PASS"
+    },
+    {
+      "name": "Single placement cannot commit",
+      "status": "PASS"
+    },
+    {
+      "name": "First Escape only closes popup",
+      "status": "PASS"
+    },
+    {
+      "name": "Second Escape exits cleanly",
+      "status": "PASS"
+    },
+    {
+      "name": "Reverse endpoints normalize to stock order with four Pseudo refs",
+      "status": "PASS"
+    }
+  ],
+  "captures": [
+    {
+      "state": "workspace",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/workspace.png",
+      "sha256": "44F6E17C65892659C75F1BB57214C9527A275F17C85D097D2BCC931925B7809A"
+    },
+    {
+      "state": "merge-menu",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/merge-menu.png",
+      "sha256": "6B627EF958F39E54F951F3C2A6EA27E034537ADC9F56C87AAC204E3B2814FA85"
+    },
+    {
+      "state": "mode-empty",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/mode-empty.png",
+      "sha256": "6B57BA5E899B2B7E57BC1050728168C49DBBD6AD31F4012CF2D77EDEF0595FCF"
+    },
+    {
+      "state": "first-selected",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/first-selected.png",
+      "sha256": "F51E95F6248D7FAE1A8E851A6060E0C9348C5C03388F30B86E2A6108A1A2A3DE"
+    },
+    {
+      "state": "range-selected",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/range-selected.png",
+      "sha256": "687C9BB440993C8C48D08F933270D28064775EFCCF1A34A2953C8758417D9703"
+    },
+    {
+      "state": "context-menu",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/context-menu.png",
+      "sha256": "CA4EAA495881108B066E78D7737891F9589A6575369D6F41EFC887BDF2FF5598"
+    },
+    {
+      "state": "invalid-range",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/invalid-range.png",
+      "sha256": "91FAD720FE81212054D262F0571E73F0DFA7582CE50A72A382F555A830E9DED7"
+    },
+    {
+      "state": "locked",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/locked.png",
+      "sha256": "A42CEBCE385AC8BDCDC83D782596AA57E5557DD8A593DDFD307BAB32A9C44AA6"
+    },
+    {
+      "state": "stale",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/stale.png",
+      "sha256": "FD59D160479F9EF0296EA6C91912FFB303831228B2B48EFB34AE34AA5DA810B4"
+    },
+    {
+      "state": "empty-result",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/empty-result.png",
+      "sha256": "B6EA7C91883019AEA1221800D557716F146BF6C269FFA6C0F6B3CCB20059F0E2"
+    },
+    {
+      "state": "part-context",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/part-context.png",
+      "sha256": "E16FC5C131447516946A673F75951C6E01F633CFB607B46D9C2C0B99EE1AB217"
+    },
+    {
+      "state": "late-token",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/late-token.png",
+      "sha256": "3728C8BDCA4AF4D1B9FF8BA7BEB48BAE9AB973943D147D6FA912193EA171822F"
+    },
+    {
+      "state": "cancel",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/cancel.png",
+      "sha256": "1552386B56ED21D014521F23539C23A7441922394BFE2FC811ECA3B4038690A3"
+    },
+    {
+      "state": "merged",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/merged.png",
+      "sha256": "EA5051A866BDB93704B567B9E90B8D1C23AEA2914278145DAC8C80B93F7DE125"
+    },
+    {
+      "state": "pseudo-selected",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/pseudo-selected.png",
+      "sha256": "55F0C275CC97F7C155A0EDB7F30FFA55F2A4C67B144F6545A661911F1159F20A"
+    },
+    {
+      "state": "advanced-pseudo",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/advanced-pseudo.png",
+      "sha256": "1BCDB18135DC1097ABE5AA2BAC8C4D8130600DC28425B751E85365B0A15F7249"
+    },
+    {
+      "state": "already-merged",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/already-merged.png",
+      "sha256": "45A5CFD73E024300EE06C0079918696603CA63E54440F6F228CDA10C505AF612"
+    },
+    {
+      "state": "undo",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/undo.png",
+      "sha256": "51FF2BF793F38A01A0FA695048A1A11E1C1B15D2B160BF77F6F27755C0B2DD1B"
+    },
+    {
+      "state": "redo",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/redo.png",
+      "sha256": "30E175878EB0D22F35C4DAE35E9AB0784C087AF1BF1BBF0E3D9CAD0F477F0424"
+    },
+    {
+      "state": "export-blocked",
+      "path": "docs/drafts/tubekit-manual-merge/R02/qa-a03/export-blocked.png",
+      "sha256": "4D18E3EC7BBE82AE8C0C830D0E6DA39257EDB123A2F0181603724AA7B3BC429D"
+    }
+  ],
+  "geometry": {
+    "selected": {
+      "groups": [
+        {
+          "title": "View",
+          "rect": [
+            3,
+            30,
+            199,
+            101
+          ]
+        },
+        {
+          "title": "Part correction",
+          "rect": [
+            204,
+            30,
+            185,
+            101
+          ]
+        },
+        {
+          "title": "Graphic process",
+          "rect": [
+            391,
+            30,
+            402,
+            101
+          ]
+        },
+        {
+          "title": "Nest",
+          "rect": [
+            795,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Sort",
+          "rect": [
+            853,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Process",
+          "rect": [
+            911,
+            30,
+            87,
+            101
+          ]
+        },
+        {
+          "title": "File",
+          "rect": [
+            1000,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Help",
+          "rect": [
+            1058,
+            30,
+            56,
+            101
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "selector": ".parts-pane",
+          "rect": [
+            0,
+            132,
+            296,
+            613
+          ]
+        },
+        {
+          "selector": ".layers-pane",
+          "rect": [
+            1339,
+            132,
+            27,
+            613
+          ]
+        },
+        {
+          "selector": ".flow-bottom",
+          "rect": [
+            299,
+            600,
+            1037,
+            145
+          ]
+        },
+        {
+          "selector": ".sim-controls",
+          "rect": [
+            310,
+            545,
+            1015,
+            43
+          ]
+        }
+      ],
+      "columns": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ]
+    },
+    "target": {
+      "groups": [
+        {
+          "title": "View",
+          "rect": [
+            3,
+            30,
+            199,
+            101
+          ]
+        },
+        {
+          "title": "Part correction",
+          "rect": [
+            204,
+            30,
+            185,
+            101
+          ]
+        },
+        {
+          "title": "Graphic process",
+          "rect": [
+            391,
+            30,
+            402,
+            101
+          ]
+        },
+        {
+          "title": "Nest",
+          "rect": [
+            795,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Sort",
+          "rect": [
+            853,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Process",
+          "rect": [
+            911,
+            30,
+            87,
+            101
+          ]
+        },
+        {
+          "title": "File",
+          "rect": [
+            1000,
+            30,
+            56,
+            101
+          ]
+        },
+        {
+          "title": "Help",
+          "rect": [
+            1058,
+            30,
+            56,
+            101
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "selector": ".parts-pane",
+          "rect": [
+            0,
+            132,
+            296,
+            613
+          ]
+        },
+        {
+          "selector": ".layers-pane",
+          "rect": [
+            1339,
+            132,
+            27,
+            613
+          ]
+        },
+        {
+          "selector": ".flow-bottom",
+          "rect": [
+            299,
+            600,
+            1037,
+            145
+          ]
+        },
+        {
+          "selector": ".sim-controls",
+          "rect": [
+            310,
+            545,
+            1015,
+            43
+          ]
+        }
+      ],
+      "columns": [
+        "Name",
+        "Repeats",
+        "Parts / stock",
+        "Stock mm",
+        "Remnant mm",
+        "Utilization",
+        "Lock"
+      ]
+    },
+    "controls": [
+      {
+        "selector": "#tool-nest",
+        "rect": [
+          799.859375,
+          34,
+          45,
+          71.09375
+        ]
+      },
+      {
+        "selector": "#tool-merge",
+        "rect": [
+          798.859375,
+          89,
+          47,
+          20
+        ]
+      },
+      {
+        "selector": "#placement-strip",
+        "rect": [
+          318,
+          509,
+          999,
+          29
+        ]
+      },
+      {
+        "selector": "#viewport",
+        "rect": [
+          299,
+          132,
+          1037,
+          464
+        ]
+      },
+      {
+        "selector": "#results",
+        "rect": [
+          300.5,
+          626.5,
+          671.046875,
+          27
+        ]
+      }
+    ]
+  },
+  "browserErrors": [],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\17130d63-f143-4e2a-88a5-0a0309600f28",
+  "base": "docs/drafts/tubekit-manual-merge/R02",
+  "claim": "HTML fixture checks only; Qt implementation/native positive Merge not verified"
+}

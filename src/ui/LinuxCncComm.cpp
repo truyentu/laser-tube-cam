@@ -98,7 +98,9 @@ QString LinuxCncComm::sendCommand(const QString& cmd) {
     socket_->waitForReadyRead(1000);
     readBuffer_ += socket_->readAll();
 
-    return QString::fromUtf8(readBuffer_).trimmed();
+    QString reply = QString::fromUtf8(readBuffer_).trimmed();
+    qDebug() << "[LinuxCNC]" << cmd << "→" << reply;
+    return reply;
 }
 
 void LinuxCncComm::pollStatus() {
@@ -174,12 +176,21 @@ void LinuxCncComm::sendMdi(const QString& gcode) {
 // --- Motion ---
 void LinuxCncComm::jog(int axis, double speed) {
     ensureMode("manual");
-    sendCommand(QString("set jog %1 %2").arg(axis).arg(speed));
+    // Enable teleop mode (axis-letter jog, required after homing)
+    sendCommand("set teleop_enable on");
+    // linuxcncrsh expects units/second; UI sends mm/min (or deg/min for rotary)
+    double speedPerSec = speed / 60.0;
+    // Map axis index to letter for teleop mode
+    static const char* axisLetters[] = {"x", "y", "z", "a", "b", "c", "u", "v", "w"};
+    const char* letter = (axis >= 0 && axis < 9) ? axisLetters[axis] : "x";
+    sendCommand(QString("set jog %1 %2").arg(letter).arg(speedPerSec, 0, 'f', 4));
 }
 
 void LinuxCncComm::jogStop(int axis) {
     ensureMode("manual");
-    sendCommand(QString("set jog_stop %1").arg(axis));
+    static const char* axisLetters[] = {"x", "y", "z", "a", "b", "c", "u", "v", "w"};
+    const char* letter = (axis >= 0 && axis < 9) ? axisLetters[axis] : "x";
+    sendCommand(QString("set jog_stop %1").arg(letter));
 }
 
 void LinuxCncComm::home(int joint) {

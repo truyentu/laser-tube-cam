@@ -1,0 +1,528 @@
+{
+  "checked_at": "2026-11-10T16:55:48.012Z",
+  "status": "PASS",
+  "phase": "all",
+  "scenarios": [
+    {
+      "id": "SL-A01",
+      "state": "empty",
+      "status": "PASS",
+      "actions": 10
+    },
+    {
+      "id": "SL-A02",
+      "state": "workspace",
+      "status": "PASS",
+      "actions": 14
+    },
+    {
+      "id": "SL-A03",
+      "state": "invalid",
+      "status": "PASS",
+      "actions": 9
+    },
+    {
+      "id": "SL-A04",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 21
+    },
+    {
+      "id": "SL-A05",
+      "state": "workspace",
+      "status": "PASS",
+      "actions": 11
+    },
+    {
+      "id": "SL-A06",
+      "state": "assign",
+      "status": "PASS",
+      "actions": 12
+    },
+    {
+      "id": "SL-A07",
+      "state": "all",
+      "status": "PASS",
+      "actions": 7
+    },
+    {
+      "id": "SL-A08",
+      "state": "no-selection",
+      "status": "PASS",
+      "actions": 15
+    },
+    {
+      "id": "SL-A09",
+      "state": "workspace",
+      "status": "PASS",
+      "actions": 14
+    },
+    {
+      "id": "SL-A10",
+      "state": "mixed",
+      "status": "PASS",
+      "actions": 16
+    },
+    {
+      "id": "SL-A11",
+      "state": "assign",
+      "status": "PASS",
+      "actions": 11
+    },
+    {
+      "id": "SL-A12",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 15
+    },
+    {
+      "id": "SL-A13",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 10
+    },
+    {
+      "id": "SL-A14",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 10
+    },
+    {
+      "id": "SL-A15",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 17
+    },
+    {
+      "id": "SL-A16",
+      "state": "engrave",
+      "status": "PASS",
+      "actions": 9
+    },
+    {
+      "id": "SL-A17",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 9
+    },
+    {
+      "id": "SL-A18",
+      "state": "assign",
+      "status": "PASS",
+      "actions": 13
+    },
+    {
+      "id": "SL-A19",
+      "state": "import",
+      "status": "PASS",
+      "actions": 20
+    },
+    {
+      "id": "SL-A20",
+      "state": "import-blocked",
+      "status": "PASS",
+      "actions": 13
+    },
+    {
+      "id": "SL-A21",
+      "state": "stale",
+      "status": "PASS",
+      "actions": 14
+    },
+    {
+      "id": "SL-A22",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 11
+    },
+    {
+      "id": "SL-A23",
+      "state": "editor",
+      "status": "PASS",
+      "actions": 15
+    },
+    {
+      "id": "SL-A24",
+      "state": "workspace",
+      "status": "PASS",
+      "actions": 22
+    }
+  ],
+  "screens": [
+    {
+      "state": "workspace",
+      "file": "qa/all-r01/workspace.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": []
+      }
+    },
+    {
+      "state": "empty",
+      "file": "qa/all-r01/empty.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": []
+      }
+    },
+    {
+      "state": "editor",
+      "file": "qa/all-r01/editor.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "metadata",
+      "file": "qa/all-r01/metadata.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "invalid",
+      "file": "qa/all-r01/invalid.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "assign",
+      "file": "qa/all-r01/assign.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 129.328125,
+            "width": 646,
+            "height": 513.34375
+          }
+        ]
+      }
+    },
+    {
+      "state": "all",
+      "file": "qa/all-r01/all.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 129.328125,
+            "width": 646,
+            "height": 513.34375
+          }
+        ]
+      }
+    },
+    {
+      "state": "mixed",
+      "file": "qa/all-r01/mixed.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 129.328125,
+            "width": 646,
+            "height": 513.34375
+          }
+        ]
+      }
+    },
+    {
+      "state": "no-selection",
+      "file": "qa/all-r01/no-selection.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 360,
+            "y": 129.328125,
+            "width": 646,
+            "height": 513.34375
+          }
+        ]
+      }
+    },
+    {
+      "state": "suggestions",
+      "file": "qa/all-r01/suggestions.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "intent",
+      "file": "qa/all-r01/intent.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "engrave",
+      "file": "qa/all-r01/engrave.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "result",
+      "file": "qa/all-r01/result.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 191,
+            "y": 53.5,
+            "width": 984,
+            "height": 665
+          }
+        ]
+      }
+    },
+    {
+      "state": "stale",
+      "file": "qa/all-r01/stale.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": []
+      }
+    },
+    {
+      "state": "import",
+      "file": "qa/all-r01/import.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 350.5,
+            "y": 197.96875,
+            "width": 665,
+            "height": 376.046875
+          }
+        ]
+      }
+    },
+    {
+      "state": "import-blocked",
+      "file": "qa/all-r01/import-blocked.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 350.5,
+            "y": 197.96875,
+            "width": 665,
+            "height": 376.046875
+          }
+        ]
+      }
+    },
+    {
+      "state": "dirty",
+      "file": "qa/all-r01/dirty.png",
+      "status": "PASS",
+      "metrics": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "overflow": false,
+        "broken": 0,
+        "dialogs": [
+          {
+            "x": 405.5,
+            "y": 268.5,
+            "width": 555,
+            "height": 235
+          }
+        ]
+      }
+    }
+  ],
+  "input": [
+    {
+      "label": "Pointer deselects SVG",
+      "status": "PASS"
+    },
+    {
+      "label": "Pointer selects SVG",
+      "status": "PASS"
+    },
+    {
+      "label": "Editor focuses name",
+      "status": "PASS"
+    },
+    {
+      "label": "Shift Tab stays in modal",
+      "status": "PASS"
+    },
+    {
+      "label": "Escape discards/clean",
+      "status": "PASS"
+    },
+    {
+      "label": "Draft discarded",
+      "status": "PASS"
+    },
+    {
+      "label": "Invalid Apply focuses bad field",
+      "status": "PASS"
+    },
+    {
+      "label": "Escape Assign preserves selection",
+      "status": "PASS"
+    },
+    {
+      "label": "Escape Import preserves parts",
+      "status": "PASS"
+    },
+    {
+      "label": "Escape dirty keeps document",
+      "status": "PASS"
+    },
+    {
+      "label": "Repeated Tab cannot escape",
+      "status": "PASS"
+    },
+    {
+      "label": "Apply visible within client",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Local HTML fixture; no native/engine/disk/hardware acceptance",
+    "Behavior checks do not establish visual fidelity"
+  ],
+  "profile": "C:\\Users\\admin\\Documents\\coding_project\\general_asking\\laser_asking\\debug_output\\inspire-browser\\a8a50d64-af2c-4a10-b659-f8bead5ada2b"
+}

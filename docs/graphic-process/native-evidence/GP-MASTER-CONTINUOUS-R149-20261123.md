@@ -1,0 +1,13 @@
+# R149 — measured Corner + Long interaction
+
+23-Nov-2026. Master R02 EXECUTING, full GP PARTIAL, Qt UNCHANGED. Raw `debug_output/gp-master-continuous-r149-20261123/`; hypothesis before mutation. Manual34 text/full PNG reopened, original manual SHA256 unchanged. Reused existing TubeKit18940/main16779300; Pillow1364x726/window[23,-12,1387,714], native capture/client/DPI/monitor UNVERIFIED.
+
+Source C `gp06-corner-manual-r0-20261119` is already native R3,80x80/t2/L200, two holes/two ends, remaining1/demand1. Its radius is **preexisting protected history**, not an R149 support edit.002 only highlighted thumbnail; separate003 actually activates source. Display Adapt to window005 fits all geometry. Hole2 is the corner-crossing target, flat3 and both ends controls.
+
+009 baseline Batch memory: Selected/accuracy0.1/cutoffOFF with disabled Angle90; holeON/Sort, ordered Far/Near/Long/MaxZ with Near only checked; CornerON/Avoid verticesON.010–013 isolate Long only, CornerOFF/verticesOFF. Confirm014. Native Measure016 at the actual white start marker reports **(40,100,-25), U-axis90 degrees**, start=end/interval0. This is a planar point on x40, not an R3 corner point.
+
+Reselect target018, reopen020, change only CornerON021, Confirm022. Independent native Measure024 again reports **(40,100,-25), U-axis90 degrees**, start=end/interval0. Flat3 and ends appear retained. This is a measured no-displacement Long+CornerOFF/ON result; it does not establish the general avoidance construction because OFF already chooses a flat point. Previous Near resultR57 is not rerun. `GP-01-AVOID` remains OPEN for an actual rounded-corner preferred candidate versus alternate planar candidate under an active criterion.
+
+Neither trial visibly changes the inherited start marker. Current mainAX first read after runtime reset independently exposes UndoR corner adjust, but older mainAX caches are unreliable, so no blind Undo is issued. No R149 geometry unit is positively established/retained; preexisting R3/failed/lower history untouched. Restoration026–030 matches009; Confirm031 with no selected contour logs Cancel, retaining original geometry. No positive sentinel or history unit needed. Recipe memory verification is recorded in cumulative checkpoint.
+
+All actual PNGs individually opened.008 expected after-title differs from real **Batch set starting point**; input sent, fresh inventory/capture009 recovered without replay. No launch/close/kill/Save/Export/Delete/helper/product/algorithm/security changes or product tests. Two old locked Results402/600 unchanged. Continue independent asymmetric placement180 qualification; no equivalent Long/Near replay without a new candidate fixture.
