@@ -178,6 +178,17 @@ TEST(C187CompanionUi, CompanionSessionBridgeLoadsRealMachineParamsAndEmitsDualAt
     const auto &reHex = std::get<SmartBranchHole>(reSpec.smartFeatures[0].data);
     EXPECT_EQ(reHex.shape, BranchShapeKind::RegularPolygon);
     EXPECT_EQ(reHex.polygonSides, 6);
+
+    // Reopen the G3 project through CompanionSessionBridge with updated machine layer feed (4100 mm/min):
+    // openProject must NOT overwrite Mach3WPF's real machine layers with stale project layers (3200).
+    CompanionSession resync = session;
+    resync.openProjectLtcpPath = projPath;
+    resync.layers[0].feedMmMin = 4100.0;
+    DocumentController ctrl2;
+    CompanionSessionBridge bridge2(&ctrl2, resync);
+    ASSERT_TRUE(bridge2.applySession(&err)) << err.toStdString();
+    ASSERT_TRUE(ctrl2.layerProject().layers[0].suggested.feedMmMin.has_value());
+    EXPECT_DOUBLE_EQ(*ctrl2.layerProject().layers[0].suggested.feedMmMin, 4100.0);
 }
 
 TEST(C187CompanionUi, DrawPartDialogRegularPolygonHexagonControlsRoundTrip) {

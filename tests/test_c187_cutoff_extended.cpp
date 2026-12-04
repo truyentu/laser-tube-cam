@@ -86,3 +86,25 @@ TEST(C187CutoffExtended, EmptyInnerProjectionKeepsExistingFlatEndBoundsBehavior)
     ASSERT_TRUE(r.isOk()) << r.error().message;
     EXPECT_NEAR(start(r.value()).xMm, 0.0, 1e-4);
 }
+
+TEST(C187CutoffExtended, DuplicateSeamYValuesCollapseToExtremeDepth) {
+    CamProfile p; p.kind = CamProfileKind::Circle; p.diameterMm = 30.0; p.wallMm = 1.5; p.lengthMm = 300.0;
+    const double perim = 2.0 * std::numbers::pi * 15.0;
+    std::vector<SourceCurveGeometry> curves;
+    for (int i = 0; i < 36; ++i) curves.push_back(SourceLine2D{{0.0, perim * i / 36.0}, {0.0, perim * (i + 1) / 36.0}});
+    auto f = fixture(curves, ContourKind::Cutoff, p);
+    // Seam y=0 appears twice (x=1.0 and x=8.0) plus y=perim (x=2.0): MaxCutting must pick extreme x=8.0 at seam.
+    f.raw.paths[0].innerWallProjection = {{1.0, 0.0}, {8.0, 0.0}, {4.0, 0.5 * perim}, {2.0, perim}};
+    CompensationIntent comp; comp.distance = 0.0; comp.allowExtended = true; comp.extendedMode = ExtendedCompensationMode::MaxCutting;
+    intent(f).compensation = comp;
+    const auto r = applyCamCraft(f.part, f.raw);
+    ASSERT_TRUE(r.isOk()) << r.error().message;
+    double xAtSeam = -1e9;
+    for (const auto &seg : r.value().paths[0].segments) {
+        for (const auto &n : {first(seg.curve), last(seg.curve)}) {
+            double s = std::fmod(n.chart.sMm + perim, perim);
+            if (s < 0.2 || s > perim - 0.2) xAtSeam = std::max(xAtSeam, n.chart.xMm);
+        }
+    }
+    EXPECT_NEAR(xAtSeam, 8.0, 0.05);
+}

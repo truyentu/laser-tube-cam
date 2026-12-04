@@ -132,22 +132,6 @@ QStringList CompanionSessionBridge::targetsForMode() const {
 
 bool CompanionSessionBridge::applySession(QString *error) {
     if (!ctrl_) return fail(error, QStringLiteral("No DocumentController"));
-    try {
-        if (!session_.layers.empty()) {
-            LayersDraft draft = ctrl_->beginLayerEdit();
-            for (const auto &l : session_.layers) {
-                auto &row = draft.layers[static_cast<std::size_t>(l.id - 1)];
-                if (!l.name.isEmpty()) row.name = l.name.toStdString();
-                if (l.feedMmMin > 0.0) row.feed = fmt(l.feedMmMin).toStdString();
-                if (l.powerW > 0.0) row.power = fmt(l.powerW).toStdString();
-                if (row.intent == LayerIntent::Engrave) row.pierce.clear();
-                else if (l.pierceMs >= 0.0) row.pierce = fmt(l.pierceMs).toStdString();
-            }
-            ctrl_->commitLayers(draft);
-        }
-    } catch (const std::exception &e) {
-        return fail(error, QStringLiteral("Layer apply failed: ") + QString::fromUtf8(e.what()));
-    }
     const double tail = std::max(kCompanionMinTailDeadZoneMm, session_.tailDeadZoneMm);
     ctrl_->seedNestSessionSettings(session_.stockLengthMm, session_.partGapMm, tail);
     QString err;
@@ -170,6 +154,24 @@ bool CompanionSessionBridge::applySession(QString *error) {
         spec.profile.length = session_.tubeLengthMm;
         if (!ctrl_->createSmartDrawnPart(spec, &err)) return fail(error, err);
     }
+    // Apply Mach3WPF's real machine layers AFTER openProject so stale project layers never override them.
+    try {
+        if (!session_.layers.empty()) {
+            LayersDraft draft = ctrl_->beginLayerEdit();
+            for (const auto &l : session_.layers) {
+                auto &row = draft.layers[static_cast<std::size_t>(l.id - 1)];
+                if (!l.name.isEmpty()) row.name = l.name.toStdString();
+                if (l.feedMmMin > 0.0) row.feed = fmt(l.feedMmMin).toStdString();
+                if (l.powerW > 0.0) row.power = fmt(l.powerW).toStdString();
+                if (row.intent == LayerIntent::Engrave) row.pierce.clear();
+                else if (l.pierceMs >= 0.0) row.pierce = fmt(l.pierceMs).toStdString();
+            }
+            ctrl_->commitLayers(draft);
+        }
+    } catch (const std::exception &e) {
+        return fail(error, QStringLiteral("Layer apply failed: ") + QString::fromUtf8(e.what()));
+    }
+    ctrl_->seedNestSessionSettings(session_.stockLengthMm, session_.partGapMm, tail);
     QJsonObject datum{{QStringLiteral("schemaVersion"), QStringLiteral("1.0")}, {QStringLiteral("axisHint"), QStringLiteral("Z")},
                       {QStringLiteral("preserveRoll"), true}, {QStringLiteral("initialBendRollDeg"), session_.initialBendRollDeg},
                       {QStringLiteral("sourceYbcDigest"), session_.sourceYbcDigest}};

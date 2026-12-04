@@ -119,6 +119,15 @@ Check extended(const CamPart &part,CamContourPath &path,ContourKind kind,const C
     if(perimeter>tol::coincident) {
         for(auto &v:innerTrace)v.y=std::fmod(std::fmod(v.y,perimeter)+perimeter,perimeter);
         std::sort(innerTrace.begin(),innerTrace.end(),[](Vec2 a,Vec2 b){return a.y<b.y;});
+        Polygon dedup;
+        dedup.reserve(innerTrace.size());
+        for(const auto &v:innerTrace) {
+            if(!dedup.empty()&&std::abs(v.y-dedup.back().y)<=tol::coincident) {
+                const double best=maximum?std::max(-scrap*dedup.back().x,-scrap*v.x):std::min(-scrap*dedup.back().x,-scrap*v.x);
+                dedup.back().x=-scrap*best;
+            } else dedup.push_back(v);
+        }
+        innerTrace=std::move(dedup);
     }
     const auto innerXAt=[&](double y)->double {
         double w=std::fmod(std::fmod(y,perimeter)+perimeter,perimeter);
