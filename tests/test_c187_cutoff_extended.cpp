@@ -108,3 +108,34 @@ TEST(C187CutoffExtended, DuplicateSeamYValuesCollapseToExtremeDepth) {
     }
     EXPECT_NEAR(xAtSeam, 8.0, 0.05);
 }
+
+TEST(C187CutoffExtended, CircularSeamWraparoundNearZeroCollapsesToExtremeDepth) {
+    CamProfile p; p.kind = CamProfileKind::Circle; p.diameterMm = 30.0; p.wallMm = 1.5; p.lengthMm = 300.0;
+    const double perim = 2.0 * std::numbers::pi * 15.0;
+    std::vector<SourceCurveGeometry> curves;
+    // Non-degenerate 36-segment closed loop shifted so vertex 0 sits at y = -0.0005 (wraps to perim - 0.0005).
+    for (int i = 0; i < 36; ++i) {
+        curves.push_back(SourceLine2D{{0.0, -0.0005 + perim * i / 36.0}, {0.0, -0.0005 + perim * (i + 1) / 36.0}});
+    }
+    auto f = fixture(curves, ContourKind::Cutoff, p);
+    // {8.0, 0.0} wraps to dedup.front() (y=0.0) while {2.0, -0.0005} wraps to dedup.back() (y=perim-0.0005);
+    // circular distance 0.0005 <= tol::coincident (0.001) MUST merge both into extreme x=8.0 across the seam.
+    f.raw.paths[0].innerWallProjection = {{8.0, 0.0}, {8.0, 0.25 * perim}, {4.0, 0.5 * perim}, {8.0, 0.75 * perim}, {2.0, -0.0005}};
+    CompensationIntent comp; comp.distance = 0.0; comp.allowExtended = true; comp.extendedMode = ExtendedCompensationMode::MaxCutting;
+    intent(f).compensation = comp;
+    const auto r = applyCamCraft(f.part, f.raw);
+    ASSERT_TRUE(r.isOk()) << r.error().message;
+    double minXAtSeam = 1e9;
+    int seamHits = 0;
+    for (const auto &seg : r.value().paths[0].segments) {
+        for (const auto &n : {first(seg.curve), last(seg.curve)}) {
+            double s = std::fmod(std::fmod(n.chart.sMm, perim) + perim, perim);
+            if (s < 0.05 || s > perim - 0.05) {
+                minXAtSeam = std::min(minXAtSeam, n.chart.xMm);
+                ++seamHits;
+            }
+        }
+    }
+    ASSERT_GT(seamHits, 0);
+    EXPECT_NEAR(minXAtSeam, 8.0, 0.05) << "Wraparound seam point {2.0, -0.0005} must collapse with {8.0, 0.0} to 8.0";
+}

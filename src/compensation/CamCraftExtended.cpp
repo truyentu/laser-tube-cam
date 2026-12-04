@@ -127,6 +127,11 @@ Check extended(const CamPart &part,CamContourPath &path,ContourKind kind,const C
                 dedup.back().x=-scrap*best;
             } else dedup.push_back(v);
         }
+        while(dedup.size()>1&&(dedup.front().y+perimeter-dedup.back().y)<=tol::coincident) {
+            const double best=maximum?std::max(-scrap*dedup.front().x,-scrap*dedup.back().x):std::min(-scrap*dedup.front().x,-scrap*dedup.back().x);
+            dedup.front().x=-scrap*best;
+            dedup.pop_back();
+        }
         innerTrace=std::move(dedup);
     }
     const auto innerXAt=[&](double y)->double {
