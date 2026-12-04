@@ -140,7 +140,15 @@ Result<std::string, QString> DocumentController::compileG4Gcode(
     }
     const CamJob job = assembled.takeValue();
     io::validateCamJob(job);
-    auto postRes = CustomPostProcessor::generateFromCamJob(job, opts, outAudit);
+    PostProcessorOptions effectiveOpts = opts;
+    if (effectiveOpts.hBeamProcessLabels == ProcessLabelsConfig{}) {
+      effectiveOpts.hBeamProcessLabels = doc_.processLabels;
+    }
+    if (!effectiveOpts.hBeamRootLayer2) {
+      const auto &l2 = doc_.layerProject.layers[1];
+      effectiveOpts.hBeamRootLayer2 = CamLayer{l2.id, l2.name, l2.intent, l2.color, l2.suggested};
+    }
+    auto postRes = CustomPostProcessor::generateFromCamJob(job, effectiveOpts, outAudit);
     if (postRes.isErr()) {
       return Result<std::string, QString>::err(QString::fromStdString(postRes.error()));
     }

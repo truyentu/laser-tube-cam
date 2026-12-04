@@ -6,6 +6,8 @@
 #include <core/part_correction.h>
 #include <core/project_layers.h>
 #include <core/system_config.h>
+#include <cstddef>
+#include <cstdint>
 #include <set>
 #include <string>
 #include <vector>
@@ -46,6 +48,11 @@ struct SimPolylineChain {
     std::string contourKey;
 };
 
+struct SimTrailSegment {
+    Vec3 a{0.0, 0.0, 0.0};
+    Vec3 b{0.0, 0.0, 0.0};
+};
+
 struct SimTrajectory4Axis {
     bool valid = false;
     bool resultContext = false;
@@ -62,11 +69,21 @@ struct SimTrajectory4Axis {
     std::string firstCollisionSummary;
     std::vector<SimSample4Axis> samples;
     std::vector<SimPolylineChain> travelLinks;
+    // Precomputed flat kerf segments & O(1) prefix indices for zero-copy 2-VBO live trail rendering
+    std::vector<SimTrailSegment> precomputedKerfSegments;
+    std::vector<std::size_t> samplePrefixSegCount;
+    std::vector<std::size_t> sampleCompletedContourSegCount; // Segs belonging to strictly completed prior contours
+    std::vector<int> samplePrefixChainCount;
+    std::vector<Vec3> sampleLastKerfPos;
+    std::vector<int> sampleActiveKerfContour;
+    std::vector<std::uint8_t> sampleActiveChainHasEdge;
 };
 
 struct SimPose4Axis {
     bool valid = false;
     double pct = 0.0;
+    std::size_t sampleIndex = 0;
+    double sampleAlpha = 0.0;
     Vec3 surfacePos{0.0, 0.0, 0.0};
     Vec3 localNormal{0.0, 1.0, 0.0};
     double chuckRotationDeg = 0.0;
@@ -78,7 +95,10 @@ struct SimPose4Axis {
     bool headCollision = false;
     bool exceedsRotaryLimit = false;
     std::string collisionDetail;
-    std::vector<std::vector<Vec3>> completedCutTrails; // All cut/mark local polylines up to pct
+    int completedTrailCount = 0;
+    bool hasPartialTrailSegment = false;
+    Vec3 partialTrailStart{0.0, 0.0, 0.0};
+    std::vector<std::vector<Vec3>> completedCutTrails; // Populated when includeCompletedTrails=true
 };
 
 // Evaluates 3D multi-tier cutting head envelope at surfacePos + localNormal * (followHeight + lift)
@@ -107,6 +127,7 @@ SimTrajectory4Axis buildResultSimTrajectory(const DocumentController &controller
                                             const std::string &resultId,
                                             const std::set<std::string> &selectedSubset = {});
 
-SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct);
+SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct,
+                             bool includeCompletedTrails = true);
 
 } // namespace ltc

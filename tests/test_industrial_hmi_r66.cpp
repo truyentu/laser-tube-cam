@@ -15,6 +15,8 @@
 
 #include <QApplication>
 #include <QComboBox>
+#include <QElapsedTimer>
+#include <QEventLoop>
 #include <QFrame>
 #include <QJsonArray>
 #include <QLabel>
@@ -23,10 +25,15 @@
 #include <QMenu>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
+#include <QShortcut>
+#include <QSlider>
 #include <QTableWidget>
 #include <QTemporaryDir>
+#include <QTimer>
 #include <QToolButton>
+#include <iostream>
 #include <postprocessor/PostProcessorRegistry.h>
 #include <postprocessor/custom/CustomPostProcessor.h>
 
@@ -401,6 +408,360 @@ TEST(IndustrialHmiR66, IceSteelLightDefaultPresetFourPresetsAndSmartWireContrast
     EXPECT_TRUE(viewer->isLightViewport());
     EXPECT_TRUE(viewer->isViewportGradientEnabled());
     EXPECT_EQ(ctrl->captureProject().project, projectBefore);
+}
+
+TEST(IndustrialHmiR66, QuickStartsToggleAndFastGpuSimulationParityR68) {
+    MainWindow win;
+    win.resize(1366, 768);
+    win.show();
+    QApplication::processEvents();
+
+    auto *ctrl = win.findChild<DocumentController *>();
+    auto *viewer = win.findChild<TubeViewerWidget *>();
+    auto *ribbon = win.findChild<RibbonToolbar *>();
+    ASSERT_NE(ctrl, nullptr);
+    ASSERT_NE(viewer, nullptr);
+    ASSERT_NE(ribbon, nullptr);
+
+    auto *floatingBar = viewer->findChild<QFrame *>(QStringLiteral("floatingViewBar"));
+    ASSERT_NE(floatingBar, nullptr);
+    auto *quickStartsBtn = floatingBar->findChild<QToolButton *>(QStringLiteral("quickViewStarts"));
+    auto *startsAct = ribbon->action(QStringLiteral("display-starts"));
+    ASSERT_NE(quickStartsBtn, nullptr);
+    ASSERT_NE(startsAct, nullptr);
+    EXPECT_TRUE(quickStartsBtn->isCheckable());
+    EXPECT_TRUE(quickStartsBtn->isChecked());
+    EXPECT_TRUE(startsAct->isChecked());
+    EXPECT_TRUE(viewer->showPathStarts());
+
+    // Build H-beam 120x120 part with flange/web holes and nest 9 placements on a 6000 mm bar
+    PartDrawSpec hSpec;
+    hSpec.authoredInSmartDraw = true;
+    hSpec.profile.type = ProfileType::HBeam;
+    hSpec.profile.height = 120.0;
+    hSpec.profile.width = 120.0;
+    hSpec.profile.wallThickness = 8.0;
+    hSpec.profile.webThickness = 6.0;
+    hSpec.profile.length = 580.0;
+    // 2 end cutoffs + 3 flange through-holes (top & bottom = 6) + 2 web holes = 10 contours/part -> 90 contours across 9 placements!
+    for (int i = 0; i < 3; ++i) {
+        SmartDrawFeature hole;
+        hole.id = "r68-flange-" + std::to_string(i);
+        hole.name = "FlangeHole " + std::to_string(i + 1);
+        SmartBranchHole bh;
+        bh.shape = BranchShapeKind::Circle;
+        bh.diameterMm = 14.0;
+        bh.throughAll = true;
+        bh.extrudeFromCenter = true;
+        bh.extrusionLengthMm = 140.0;
+        bh.xMm = 100.0 + i * 180.0;
+        bh.yMm = 0.0;
+        bh.zMm = (i % 2 == 0) ? 32.0 : -32.0;
+        bh.rxDeg = 0.0;
+        hole.data = bh;
+        hSpec.smartFeatures.push_back(hole);
+    }
+    for (int i = 0; i < 2; ++i) {
+        SmartDrawFeature hole;
+        hole.id = "r68-web-" + std::to_string(i);
+        hole.name = "WebHole " + std::to_string(i + 1);
+        SmartBranchHole bh;
+        bh.shape = BranchShapeKind::Circle;
+        bh.diameterMm = 16.0;
+        bh.throughAll = true;
+        bh.extrudeFromCenter = true;
+        bh.extrusionLengthMm = 40.0;
+        bh.xMm = 190.0 + i * 180.0;
+        bh.yMm = 0.0;
+        bh.zMm = 0.0;
+        bh.rxDeg = 90.0;
+        hole.data = bh;
+        hSpec.smartFeatures.push_back(hole);
+    }
+
+    QString err;
+    ASSERT_TRUE(ctrl->createSmartDrawnPart(hSpec, &err)) << err.toStdString();
+    const std::string partId = ctrl->layerWorkspace().partId;
+    ASSERT_TRUE(ctrl->setPartDemand(partId, 9));
+    ASSERT_TRUE(ctrl->compileCamPaths(partId, &err)) << err.toStdString();
+
+    NestRequest nReq;
+    nReq.scope = NestScope::All;
+    nReq.stockRows = {{ctrl->layerProject().parts.front().sectionKey, 6000.0, 10}};
+    nReq.gapMm = 2.0;
+    nReq.reservedTailMm = 120.0;
+    ASSERT_TRUE(ctrl->autoNest(nReq, &err)) << err.toStdString();
+    ASSERT_FALSE(ctrl->layerProject().results.empty());
+    const std::string resId = ctrl->layerProject().results.front().id;
+    ctrl->setLayerResultContext(resId);
+    QApplication::processEvents();
+
+    const auto startLabels = viewer->findChildren<QLabel *>(
+        QRegularExpression(QStringLiteral("(placedPathStart|boundaryPathStart|camPathStart)-.*")));
+    ASSERT_GT(startLabels.size(), 10);
+
+    // Clicking quickViewStarts hides all white start dots & syncs Ribbon Display -> Path starting
+    quickStartsBtn->click();
+    QApplication::processEvents();
+    EXPECT_FALSE(quickStartsBtn->isChecked());
+    EXPECT_FALSE(startsAct->isChecked());
+    EXPECT_FALSE(viewer->showPathStarts());
+    for (QLabel *m : startLabels) {
+        EXPECT_TRUE(m->isHidden());
+    }
+
+    // Toggling Ribbon action back on syncs quickViewStarts & restores visibility
+    startsAct->trigger();
+    QApplication::processEvents();
+    EXPECT_TRUE(quickStartsBtn->isChecked());
+    EXPECT_TRUE(startsAct->isChecked());
+    EXPECT_TRUE(viewer->showPathStarts());
+
+    // Verify fast O(log N) evaluateSimPose(includeCompletedTrails=false) exact parity against full build
+    const auto traj = buildResultSimTrajectory(*ctrl, resId);
+    ASSERT_TRUE(traj.valid);
+    ASSERT_GT(traj.samples.size(), 100u);
+    ASSERT_EQ(traj.samplePrefixSegCount.size(), traj.samples.size());
+    ASSERT_EQ(traj.sampleCompletedContourSegCount.size(), traj.samples.size());
+    ASSERT_GT(traj.precomputedKerfSegments.size(), 50u);
+    // R69: verify 2-VBO completed-contour prefix monotonicity & smooth rotary transition steps
+    for (std::size_t i = 0; i < traj.samples.size(); ++i) {
+        EXPECT_LE(traj.sampleCompletedContourSegCount[i], traj.samplePrefixSegCount[i]);
+        if (i > 0) {
+            EXPECT_GE(traj.sampleCompletedContourSegCount[i], traj.sampleCompletedContourSegCount[i - 1]);
+            // Rotary chuck transitions must be finely interpolated (never jumping > 25 deg in one sample)
+            if (traj.samples[i].role == SimMotionRole::Travel) {
+                const double dTheta = std::abs(traj.samples[i].chuckRotationDeg - traj.samples[i - 1].chuckRotationDeg);
+                EXPECT_LE(dTheta, 25.0) << "Coarse rotary jump at sample " << i;
+            }
+        }
+    }
+    EXPECT_GT(traj.totalWeightedDistMm, 5000.0);
+
+    for (double pct : {0.0, 17.5, 46.3, 78.9, 100.0}) {
+        const auto fastPose = evaluateSimPose(traj, pct, false);
+        const auto fullPose = evaluateSimPose(traj, pct, true);
+        EXPECT_TRUE(fastPose.valid);
+        EXPECT_TRUE(fastPose.completedCutTrails.empty());
+        EXPECT_NEAR(fastPose.chuckRotationDeg, fullPose.chuckRotationDeg, 1e-9);
+        EXPECT_NEAR(fastPose.surfacePos.x, fullPose.surfacePos.x, 1e-9);
+        EXPECT_NEAR(fastPose.surfacePos.y, fullPose.surfacePos.y, 1e-9);
+        EXPECT_NEAR(fastPose.surfacePos.z, fullPose.surfacePos.z, 1e-9);
+        EXPECT_EQ(fastPose.completedTrailCount, static_cast<int>(fullPose.completedCutTrails.size()))
+            << "Mismatch at pct=" << pct;
+        std::size_t expectedSegs = 0;
+        for (const auto &ch : fullPose.completedCutTrails) {
+            if (ch.size() >= 2) expectedSegs += ch.size() - 1;
+        }
+        const std::size_t fastSegs =
+            traj.samplePrefixSegCount[fastPose.sampleIndex] + (fastPose.hasPartialTrailSegment ? 1u : 0u);
+        EXPECT_EQ(fastSegs, expectedSegs) << "Segment count mismatch at pct=" << pct;
+    }
+
+    // Benchmark 100 live GPU simulation ticks across the full 9-placement H-beam trajectory
+    viewer->clearDynamicSimulationPose();
+    viewer->setSimulationPlaying(true);
+    QElapsedTimer bench;
+    bench.start();
+    for (int i = 0; i <= 100; ++i) {
+        const double pct = static_cast<double>(i);
+        const auto pose = evaluateSimPose(traj, pct, false);
+        viewer->applyDynamicSimulationPose(traj, pose, QString::fromStdString(traj.headModel));
+    }
+    const qint64 elapsedMs = bench.elapsed();
+    std::cout << "[R68 BENCH] 101 H-beam Result sim pose updates ("
+              << traj.totalContours << " contours, "
+              << traj.precomputedKerfSegments.size() << " kerf segs): "
+              << elapsedMs << " ms (" << (elapsedMs / 101.0) << " ms/frame)\n";
+
+    const auto diagEnd = viewer->simulationDiagnostics();
+    std::cout << "[R68 PROF] frames=" << diagEnd.value("profFrames").toInt()
+              << " chuckChanges=" << diagEnd.value("profChuckChanges").toInt()
+              << " headMs=" << diagEnd.value("profHeadMs").toDouble()
+              << " chuckMs=" << diagEnd.value("profChuckMs").toDouble()
+              << " trailMs=" << diagEnd.value("profTrailMs").toDouble()
+              << " travelMs=" << diagEnd.value("profTravelMs").toDouble()
+              << " overlaysMs=" << diagEnd.value("profOverlaysMs").toDouble() << "\n";
+
+    // Also measure 30 real end-to-end frames including Qt paintEvent + OpenGL SwapBuffers!
+    QElapsedTimer renderBench;
+    renderBench.start();
+    for (int i = 0; i < 30; ++i) {
+        const double pct = (100.0 * static_cast<double>(i)) / 29.0;
+        const auto pose = evaluateSimPose(traj, pct, false);
+        viewer->applyDynamicSimulationPose(traj, pose, QString::fromStdString(traj.headModel));
+        QApplication::processEvents();
+    }
+    const qint64 renderMs = renderBench.elapsed();
+    const auto diagAfterRender = viewer->simulationDiagnostics();
+    std::cout << "[R68 RENDER BENCH] 30 end-to-end frames: "
+              << renderMs << " ms (" << (renderMs / 30.0) << " ms/frame, ~"
+              << (renderMs > 0 ? (30000.0 / renderMs) : 999.0) << " FPS) | "
+              << "redrawCalls=" << diagAfterRender.value("profRedrawCalls").toInt()
+              << " redrawMs=" << diagAfterRender.value("profRedrawMs").toDouble()
+              << " bodiesMs=" << diagAfterRender.value("profChuckBodiesMs").toDouble()
+              << " wiresMs=" << diagAfterRender.value("profChuckWiresMs").toDouble()
+              << " bodies=" << diagAfterRender.value("resultBodyCount").toInt()
+              << " wires=" << diagAfterRender.value("toolpathShapeCount").toInt() << "\n";
+
+    // Expect dramatic speedup: 101 pose updates must finish in well under 3 seconds even in Debug!
+    EXPECT_LT(elapsedMs, 3000);
+    EXPECT_TRUE(diagEnd.value(QStringLiteral("active")).toBool());
+    EXPECT_TRUE(diagEnd.value(QStringLiteral("hasHeadShape")).toBool());
+    EXPECT_TRUE(diagEnd.value(QStringLiteral("hasWhiteTrailShape")).toBool());
+    EXPECT_GE(diagEnd.value(QStringLiteral("whiteTrailCount")).toInt(), 1);
+    const int allocs = diagEnd.value(QStringLiteral("simDynamicShapeAllocCount")).toInt(-1);
+    EXPECT_GE(allocs, 1);
+    EXPECT_LE(allocs, 4);
+
+    // Mid-simulation toggle of quickViewStarts must still work cleanly
+    quickStartsBtn->click();
+    QApplication::processEvents();
+    EXPECT_FALSE(viewer->showPathStarts());
+
+    viewer->setSimulationPlaying(false);
+    viewer->clearDynamicSimulationPose();
+    EXPECT_FALSE(viewer->simulationDiagnostics().value(QStringLiteral("active")).toBool());
+}
+
+TEST(IndustrialHmiR66, SlowMotionSpeedAndViewportFullscreenR70) {
+    MainWindow win;
+    win.resize(1280, 720);
+    win.show();
+    QApplication::processEvents();
+
+    auto *ctrl = win.findChild<DocumentController *>();
+    auto *viewer = win.findChild<TubeViewerWidget *>();
+    auto *speed = win.findChild<QComboBox *>(QStringLiteral("reviewSpeed"));
+    auto *playBtn = win.findChild<QPushButton *>(QStringLiteral("reviewPlay"));
+    auto *stopBtn = win.findChild<QPushButton *>(QStringLiteral("reviewStop"));
+    auto *earlierBtn = win.findChild<QPushButton *>(QStringLiteral("reviewMoveEarlier"));
+    auto *laterBtn = win.findChild<QPushButton *>(QStringLiteral("reviewMoveLater"));
+    auto *progress = win.findChild<QSlider *>(QStringLiteral("reviewProgress"));
+    auto *fullBtn = viewer ? viewer->findChild<QToolButton *>(QStringLiteral("quickViewFullscreen")) : nullptr;
+    auto *titleBar = win.findChild<QWidget *>(QStringLiteral("camTitleBar"));
+    auto *ribbon = win.findChild<RibbonToolbar *>();
+    auto *library = win.findChild<QWidget *>(QStringLiteral("camLibrary"));
+    auto *layers = win.findChild<LayerPanelWidget *>();
+    auto *bottomPanes = win.findChild<QWidget *>(QStringLiteral("camBottomPanes"));
+    auto *statusBar = win.findChild<QWidget *>(QStringLiteral("camStatus"));
+    auto *playbackBar = win.findChild<QWidget *>(QStringLiteral("camPlayback"));
+    auto *placementStrip = win.findChild<PlacementStripWidget *>();
+    auto *floatingBar = viewer ? viewer->findChild<QFrame *>(QStringLiteral("floatingViewBar")) : nullptr;
+    auto *f11Shortcut = win.findChild<QShortcut *>(QStringLiteral("viewportFullscreenShortcutF11"));
+
+    ASSERT_NE(ctrl, nullptr);
+    ASSERT_NE(viewer, nullptr);
+    ASSERT_NE(speed, nullptr);
+    ASSERT_NE(playBtn, nullptr);
+    ASSERT_NE(stopBtn, nullptr);
+    ASSERT_NE(earlierBtn, nullptr);
+    ASSERT_NE(laterBtn, nullptr);
+    ASSERT_NE(progress, nullptr);
+    ASSERT_NE(fullBtn, nullptr);
+    ASSERT_NE(titleBar, nullptr);
+    ASSERT_NE(ribbon, nullptr);
+    ASSERT_NE(library, nullptr);
+    ASSERT_NE(layers, nullptr);
+    ASSERT_NE(bottomPanes, nullptr);
+    ASSERT_NE(statusBar, nullptr);
+    ASSERT_NE(playbackBar, nullptr);
+    ASSERT_NE(placementStrip, nullptr);
+    ASSERT_NE(floatingBar, nullptr);
+    ASSERT_NE(f11Shortcut, nullptr);
+
+    // 1. Verify slow-motion presets: 0.1x, 0.25x, 0.5x, 1x (default), 2x, 4x
+    ASSERT_EQ(speed->count(), 6);
+    const std::array<double, 6> expectedMults{0.1, 0.25, 0.5, 1.0, 2.0, 4.0};
+    for (int i = 0; i < 6; ++i) {
+        EXPECT_DOUBLE_EQ(speed->itemData(i).toDouble(), expectedMults[i]) << "index=" << i;
+    }
+    EXPECT_EQ(speed->currentIndex(), 3);
+    EXPECT_DOUBLE_EQ(speed->currentData().toDouble(), 1.0);
+    EXPECT_FALSE(win.isViewportFullscreen());
+    EXPECT_FALSE(viewer->isViewportFullscreen());
+    EXPECT_FALSE(fullBtn->isChecked());
+
+    // Build a simple Result so simulation + placement strip are both active
+    QString err;
+    ASSERT_TRUE(ctrl->createCircle(80.0, 200.0, 2.0, &err)) << err.toStdString();
+    ASSERT_TRUE(ctrl->autoNest(NestScope::All, {}, 6000.0, 2.0, 0.0, &err)) << err.toStdString();
+    ASSERT_FALSE(ctrl->layerProject().results.empty());
+    ctrl->setLayerResultContext(ctrl->layerProject().results.front().id);
+    QApplication::processEvents();
+    const auto beforeProject = ctrl->layerProject();
+
+    const int normalViewerW = viewer->width();
+    const int normalViewerH = viewer->height();
+
+    // 2. Start simulation, step speed down below 1x via < button (1x -> 0.5x -> 0.25x), verify slow progression
+    playBtn->click();
+    QApplication::processEvents();
+    ASSERT_TRUE(ctrl->layerWorkspace().busy);
+    earlierBtn->click();
+    EXPECT_DOUBLE_EQ(speed->currentData().toDouble(), 0.5);
+    earlierBtn->click();
+    EXPECT_DOUBLE_EQ(speed->currentData().toDouble(), 0.25);
+
+    // Let 0.25x slow-motion run for ~450 ms: on 8s base duration, 0.25x advances ~1.4% (must be >0% and <10%)
+    QEventLoop slowLoop;
+    QTimer::singleShot(450, &slowLoop, &QEventLoop::quit);
+    slowLoop.exec();
+    const int slowPct = progress->value();
+    EXPECT_GE(slowPct, 1);
+    EXPECT_LT(slowPct, 10);
+    EXPECT_TRUE(ctrl->layerWorkspace().busy);
+
+    // 3. Toggle Fullscreen Viewport MID-SIMULATION via floatingViewBar button
+    fullBtn->click();
+    QApplication::processEvents();
+    EXPECT_TRUE(win.isViewportFullscreen());
+    EXPECT_TRUE(viewer->isViewportFullscreen());
+    EXPECT_TRUE(fullBtn->isChecked());
+    EXPECT_TRUE(fullBtn->text().contains(QStringLiteral("Exit Full")));
+    // Surrounding chrome hidden, while 3D viewport + floatingViewBar + placementStrip + playback remain visible!
+    EXPECT_TRUE(titleBar->isHidden());
+    EXPECT_TRUE(ribbon->isHidden());
+    EXPECT_TRUE(library->isHidden());
+    EXPECT_TRUE(layers->isHidden());
+    EXPECT_TRUE(bottomPanes->isHidden());
+    EXPECT_TRUE(statusBar->isHidden());
+    EXPECT_TRUE(viewer->isVisible());
+    EXPECT_TRUE(floatingBar->isVisible());
+    EXPECT_TRUE(playbackBar->isVisible());
+    EXPECT_TRUE(placementStrip->isVisible());
+    EXPECT_GT(viewer->width(), normalViewerW);
+    EXPECT_GT(viewer->height(), normalViewerH);
+    // Simulation must keep running seamlessly without mutating the project
+    EXPECT_TRUE(ctrl->layerWorkspace().busy);
+    EXPECT_EQ(ctrl->layerProject(), beforeProject);
+
+    // 4. Exit fullscreen via button click -> restores chrome cleanly while simulation still runs
+    fullBtn->click();
+    QApplication::processEvents();
+    EXPECT_FALSE(win.isViewportFullscreen());
+    EXPECT_FALSE(viewer->isViewportFullscreen());
+    EXPECT_FALSE(fullBtn->isChecked());
+    EXPECT_TRUE(fullBtn->text().contains(QStringLiteral("Full")));
+    EXPECT_FALSE(titleBar->isHidden());
+    EXPECT_FALSE(ribbon->isHidden());
+    EXPECT_FALSE(library->isHidden());
+    EXPECT_FALSE(layers->isHidden());
+    EXPECT_FALSE(bottomPanes->isHidden());
+    EXPECT_FALSE(statusBar->isHidden());
+
+    // 5. Verify F11 / setViewportFullscreen toggle & clean simulation stop
+    win.setViewportFullscreen(true);
+    QApplication::processEvents();
+    EXPECT_TRUE(win.isViewportFullscreen());
+    win.setViewportFullscreen(false);
+    QApplication::processEvents();
+    EXPECT_FALSE(win.isViewportFullscreen());
+
+    stopBtn->click();
+    QApplication::processEvents();
+    EXPECT_FALSE(ctrl->layerWorkspace().busy);
+    EXPECT_EQ(ctrl->layerProject(), beforeProject);
 }
 
 } // namespace

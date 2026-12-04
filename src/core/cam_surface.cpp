@@ -198,6 +198,73 @@ std::pair<double,double> camOpenFaceStockInterval(const CamProfile &p,CamFace fa
     }
     return {lo,hi};
 }
+double camOpenWebFilletRadiusMm(const CamProfile &p) {
+    if (p.kind != CamProfileKind::HBeam && p.kind != CamProfileKind::TSteel) return 0.0;
+    const double r = p.cornerRadiusMm;
+    if (!std::isfinite(r) || r <= tol::coincident / 100.0) return 0.0;
+    const double v = effectiveWebThicknessMm(p) * 0.5;
+    const double flangeLeg = p.widthMm * 0.5 - v;
+    const double webSpan = (p.kind == CamProfileKind::HBeam)
+        ? (p.heightMm - 2.0 * p.wallMm)
+        : (p.heightMm - p.wallMm);
+    const double maxR = 0.48 * std::min(flangeLeg, webSpan);
+    return (maxR > tol::coincident / 100.0 && r < maxR) ? r : 0.0;
+}
+double camOpenWebFilletClearanceMm(const CamProfile &p) {
+    const double r = camOpenWebFilletRadiusMm(p);
+    if (r <= 0.0) return 0.0;
+    // Climb up to 62 deg along the root fillet cylinder (88.3% of R transverse span,
+    // >53% of R elevation), eliminating the fillet gap while keeping bounded |d2z/dy2|
+    // and collision-free 4-axis nozzle clearance even for wide custom heads in narrow throats.
+    constexpr double kMaxClimbRad = 62.0 * std::numbers::pi / 180.0;
+    const double geoClearance = r * (1.0 - std::sin(kMaxClimbRad));
+    const double minSafeClearance = std::min(0.25 * r, 0.25);
+    return std::min(0.45 * r, std::max(geoClearance, minSafeClearance));
+}
+std::pair<double,double> camOpenWebActiveInterval(const CamProfile &p) {
+    const auto base = camOpenFaceInterval(p, CamFace::Web);
+    if (!base) return {1.0, 0.0};
+    auto [lo, hi] = *base;
+    const double clearance = camOpenWebFilletClearanceMm(p);
+    if (clearance > 0.0) {
+        if (p.kind == CamProfileKind::HBeam) lo += clearance;
+        hi -= clearance;
+    }
+    return {lo, hi};
+}
+double camOpenWebFilletZ(const CamProfile &p, double y) {
+    const double v = effectiveWebThicknessMm(p) * 0.5;
+    const double r = camOpenWebFilletRadiusMm(p);
+    if (r <= 0.0) return v;
+    const double hInner = p.heightMm * 0.5 - p.wallMm;
+    double dy = 0.0;
+    if (y > hInner - r) {
+        dy = std::clamp(y - (hInner - r), 0.0, r);
+    } else if (p.kind == CamProfileKind::HBeam && y < -hInner + r) {
+        dy = std::clamp((-hInner + r) - y, 0.0, r);
+    }
+    if (dy <= 0.0) return v;
+    return v + r - std::sqrt(std::max(0.0, r * r - dy * dy));
+}
+double camOpenWebFilletCurvatureAtS(const CamProfile &p, double sMm) {
+    const double r = camOpenWebFilletRadiusMm(p);
+    if (r <= 0.0) return 0.0;
+    const double hInner = p.heightMm * 0.5 - p.wallMm;
+    const double y = (p.kind == CamProfileKind::HBeam)
+        ? (-hInner + (sMm - 2.0 * p.widthMm))
+        : (-p.heightMm * 0.5 + (sMm - p.widthMm));
+    double dy = 0.0;
+    if (y > hInner - r) {
+        dy = y - (hInner - r);
+    } else if (p.kind == CamProfileKind::HBeam && y < -hInner + r) {
+        dy = (-hInner + r) - y;
+    }
+    if (dy <= tol::roundTrip) return 0.0;
+    const double maxDy = std::max(0.0, r - 0.5 * camOpenWebFilletClearanceMm(p));
+    dy = std::min(dy, maxDy);
+    const double rem = std::max(1e-6, r * r - dy * dy);
+    return (r * r) / (rem * std::sqrt(rem));
+}
 double camEllipseArcLength(double a,double b,double theta) {
     // Restrict the incomplete integral to [0,pi/2]: MSVC's implementation
     // can return NaN for an argument just across pi from atan2 round-off.
@@ -694,7 +761,7 @@ bool canCoEdgeJoin(const CamPart &a,const ResultPlacement &pa,const CamPart &b,c
     };
     const auto qualified=[&](const CamPart &p,const ResultPlacement &placement,CutoffEnd end){
         const bool openEnd = camIsOpenProfile(p.profile);
-        return static_cast<std::size_t>(std::count_if(p.contours.begin(),p.contours.end(),[&](const auto &c){
+        const std::size_t count = static_cast<std::size_t>(std::count_if(p.contours.begin(),p.contours.end(),[&](const auto &c){
             const auto craft=p.craft.contours.find(c.ref.localId);
             return c.enabled&&c.kind==ContourKind::Cutoff&&c.cutoffEnd==end&&(c.planar||openEnd)&&
                 (c.closed||camIsOpenProfile(p.profile))&&
@@ -703,7 +770,9 @@ bool canCoEdgeJoin(const CamPart &a,const ResultPlacement &pa,const CamPart &b,c
                  (!craft->second.move&&
                   (!craft->second.compensation||craft->second.compensation->distance<=tol::coincident)&&
                   (!craft->second.start||craft->second.start->closureMode==ClosureMode::Seal)));
-        }))==expectedEndCutoffs(p.profile.kind);
+        }));
+        const std::size_t expected = expectedEndCutoffs(p.profile.kind);
+        return count == expected || (openEnd && p.source.appliedProcessLabels.has_value() && count >= expected);
     };
     if (!qualified(a, pa, endA) || !qualified(b, pb, startB)) return false;
     // Verify 3D smart/imported-end coincidence when either part carries 3D end features
@@ -742,7 +811,7 @@ bool canIslandCoEdgeJoin(const CamPart &a, const ResultPlacement &pa, const CamP
         return 1u;
     };
     const auto hasQualifiedEnd = [&](const CamPart &p, const ResultPlacement &placement, CutoffEnd end) {
-        return static_cast<std::size_t>(std::count_if(p.contours.begin(), p.contours.end(), [&](const auto &c) {
+        const std::size_t count = static_cast<std::size_t>(std::count_if(p.contours.begin(), p.contours.end(), [&](const auto &c) {
             const auto craft = p.craft.contours.find(c.ref.localId);
             return c.enabled && c.kind == ContourKind::Cutoff && c.cutoffEnd == end &&
                    (c.closed || camIsOpenProfile(p.profile)) &&
@@ -750,7 +819,9 @@ bool canIslandCoEdgeJoin(const CamPart &a, const ResultPlacement &pa, const CamP
                    (craft == p.craft.contours.end() ||
                     (!craft->second.move && !craft->second.splicing.has_value() &&
                      (!craft->second.compensation || craft->second.compensation->distance <= tol::coincident)));
-        })) == expectedEndCutoffs(p.profile.kind);
+        }));
+        const std::size_t expected = expectedEndCutoffs(p.profile.kind);
+        return count == expected || (camIsOpenProfile(p.profile) && p.source.appliedProcessLabels.has_value() && count >= expected);
     };
     if (!hasQualifiedEnd(a, pa, endA) || !hasQualifiedEnd(b, pb, startB)) return false;
 
@@ -964,6 +1035,20 @@ double camTransverseCurvatureMax(const CamProfile &p) {
     if(p.kind==CamProfileKind::Stadium) return 2/p.heightMm;
     return p.cornerRadiusMm>0?1/p.cornerRadiusMm:0;
 }
+double camSegmentTransverseCurvatureMax(const CamProfile &p, const ChartCurve &curve) {
+    if (!camIsOpenProfile(p)) return camTransverseCurvatureMax(p);
+    if (camOpenWebFilletRadiusMm(p) <= 0.0) return 0.0;
+    return std::visit([&](const auto &c) -> double {
+        if (c.start.face != CamFace::Web) return 0.0;
+        double sLo = std::min(c.start.chart.sMm, c.end.chart.sMm);
+        double sHi = std::max(c.start.chart.sMm, c.end.chart.sMm);
+        if constexpr (requires { c.radiusMm; }) {
+            sLo = std::min(sLo, c.center.sMm - c.radiusMm);
+            sHi = std::max(sHi, c.center.sMm + c.radiusMm);
+        }
+        return std::max(camOpenWebFilletCurvatureAtS(p, sLo), camOpenWebFilletCurvatureAtS(p, sHi));
+    }, curve);
+}
 
 Result<SurfaceValue, CamPathError> evaluateCamStockSurface(
     const CamProfile &p, ChartPoint point, std::optional<CamFace> face) {
@@ -990,11 +1075,11 @@ Result<SurfaceValue, CamPathError> evaluateCamStockSurface(
             pos.y=h/2;pos.z=-w/2+s;n.y=1;
         } else if(p.kind==CamProfileKind::TSteel) {
             if(*face==CamFace::Top){pos.y=h/2;pos.z=-w/2+s;n.y=1;}
-            else {pos.y=-h/2+(s-w);pos.z=effectiveWebThicknessMm(p)/2;n.z=1;}
+            else {pos.y=-h/2+(s-w);pos.z=camOpenWebFilletZ(p,pos.y);n.z=1;}
         } else {
             if(*face==CamFace::Top){pos.y=h/2;pos.z=-w/2+s;n.y=1;}
             else if(*face==CamFace::Bottom){pos.y=-h/2;pos.z=w/2-(s-w);n.y=-1;}
-            else {pos.y=-(h-2*p.wallMm)/2+s-2*w;pos.z=effectiveWebThicknessMm(p)/2;n.z=1;}
+            else {pos.y=-(h-2*p.wallMm)/2+s-2*w;pos.z=camOpenWebFilletZ(p,pos.y);n.z=1;}
         }
         return Out::ok({pos,n,std::atan2(n.z,n.y)*180/std::numbers::pi});
     }
@@ -1110,7 +1195,7 @@ Vec3 evaluateOpenProfileVectorNormal(const CamProfile &profile,
         face = CamFace::Top;
         sMm = std::clamp(localPos.z + 0.5 * w, 0.0, w);
     } else if (profile.kind == CamProfileKind::TSteel) {
-        if (std::abs(fb.y) >= std::abs(fb.z) && localPos.y >= 0.5 * h - t - 0.5) {
+        if (std::abs(fb.y) >= std::abs(fb.z) && localPos.y >= 0.5 * h - 0.5 * t) {
             face = CamFace::Top;
             sMm = std::clamp(localPos.z + 0.5 * w, 0.0, w);
         } else {
@@ -1120,8 +1205,10 @@ Vec3 evaluateOpenProfileVectorNormal(const CamProfile &profile,
         }
     } else if (profile.kind == CamProfileKind::HBeam) {
         const double hInner = std::max(0.5, 0.5 * h - t);
+        const double rFillet = camOpenWebFilletRadiusMm(profile);
         const bool onWeb = (std::abs(fb.z) > std::abs(fb.y)) ||
-                           (std::abs(localPos.z) <= twHalf + 1.5 && std::abs(localPos.y) < hInner - 0.1);
+                           (std::abs(localPos.y) <= hInner + 0.25 &&
+                            std::abs(localPos.z) <= twHalf + rFillet + 1.5);
         if (onWeb) {
             face = CamFace::Web;
             sMm = 2.0 * w + std::clamp(localPos.y + hInner, 0.0, 2.0 * hInner);
@@ -1266,7 +1353,7 @@ std::vector<ObstacleSeg2D> buildObstacleSegments2D(const CamProfile &p) {
     const double w = p.widthMm * 0.5;
     const double t = std::max(0.5, p.wallMm);
     const double tw = std::max(0.5, effectiveWebThicknessMm(p));
-    const double rFillet = std::max(0.0, p.cornerRadiusMm);
+    const double rFillet = camOpenWebFilletRadiusMm(p);
     const double zInnerStart = std::min(w, tw * 0.5 + rFillet);
 
     switch (p.kind) {

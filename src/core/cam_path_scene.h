@@ -36,6 +36,7 @@ struct CamPathScene {
 // allocation; inputs and layer catalogue are never mutated.
 Result<CamPathScene, CamPathError> buildCamPathScene(
     const CamPart &, const std::vector<CamLayer> &, const CamSourcePaths &raw,
-    const CamSourcePaths &crafted, std::size_t maxSamples);
+    const CamSourcePaths &crafted, std::size_t maxSamples,
+    const ProcessLabelsConfig *processLabels = nullptr);
 
 } // namespace ltc

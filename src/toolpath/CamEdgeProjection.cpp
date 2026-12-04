@@ -82,13 +82,17 @@ Check validEdge(const SourceEdge3D &e,double quality) {
 double projectionBound(const CamProfile &p,const std::vector<CamPathSegment> &pieces,
                        Vec3 a,Vec3 b,ChartPoint from,ChartPoint to) {
     double maximum=0;const double dx=to.xMm-from.xMm,ds=to.sMm-from.sMm;
-    for(const auto &piece:pieces)for(const auto node:{first(piece.curve),last(piece.curve)}) {
-        const double t=std::abs(dx)>std::abs(ds)?(node.chart.xMm-from.xMm)/dx:(node.chart.sMm-from.sMm)/ds;
-        const auto position=evaluateCamSurface(p,node.chart,node.face).value().position;
-        maximum=std::max(maximum,(position-(a+(b-a)*t)).length());
+    double maxCurv = camTransverseCurvatureMax(p);
+    for(const auto &piece:pieces) {
+        maxCurv = std::max(maxCurv, camSegmentTransverseCurvatureMax(p, piece.curve));
+        for(const auto node:{first(piece.curve),last(piece.curve)}) {
+            const double t=std::abs(dx)>std::abs(ds)?(node.chart.xMm-from.xMm)/dx:(node.chart.sMm-from.sMm)/ds;
+            const auto position=evaluateCamSurface(p,node.chart,node.face).value().position;
+            maximum=std::max(maximum,(position-(a+(b-a)*t)).length());
+        }
     }
-    // Linear interpolation error <= sup|f''|/8 for the cylinder YZ law.
-    maximum+=ds*ds*camTransverseCurvatureMax(p)/8;
+    // Linear interpolation error <= sup|f''|/8 for the cylinder YZ law (and H/T Web R-fillet).
+    maximum+=ds*ds*maxCurv/8;
     return maximum;
 }
 Segments span(const CamProfile &p,const SourceCurve &source,CamPathRole role,

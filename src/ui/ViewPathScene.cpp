@@ -19,7 +19,7 @@ ViewPathScene inspectViewPaths(const DocumentController& controller,const ViewIn
                !cached->second->raw||cached->second->crafted!=paths)
                 throw LayerError("Current CAM geometry is unavailable for "+id+"; apply supported Craft first");
             const auto& cache=*cached->second;
-            auto scene=buildCamPathScene(cache.part,cache.layers,*cache.raw,*cache.crafted,maxNodes);
+            auto scene=buildCamPathScene(cache.part,cache.layers,*cache.raw,*cache.crafted,maxNodes,&controller.doc().processLabels);
             if(scene.isErr())throw LayerError(scene.error().path+": "+scene.error().message);
             if(!out.layers.empty()&&out.layers!=scene.value().layers)throw LayerError("CAM layer context changed");
             out.layers=scene.value().layers;out.provenance.push_back(cached->second);

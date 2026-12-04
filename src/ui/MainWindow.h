@@ -16,6 +16,7 @@
 #include "TubeViewerWidget.h"
 #include <QAction>
 #include <QDockWidget>
+#include <QElapsedTimer>
 #include <QLabel>
 #include <QMainWindow>
 #include <QPushButton>
@@ -55,6 +56,8 @@ class MainWindow : public QMainWindow {
     void applyUiLanguage(UiLanguage lang);
     UiLanguage uiLanguage() const { return uiLanguage_; }
     bool handleDroppedFilePaths(const QStringList &filePaths, QString *errorOut = nullptr);
+    void setViewportFullscreen(bool enabled);
+    bool isViewportFullscreen() const { return viewportFullscreen_; }
 
   public slots:
     void onCreateWrappingPart();
@@ -135,7 +138,7 @@ class MainWindow : public QMainWindow {
     void onPipelineComplete(bool success, const QStringList &warnings);
     void configureResultPlayback();
     void stopResultPlayback(bool resetPosition);
-    void updateResultReviewMarker();
+    void updateResultReviewMarker(bool redraw = true);
     void updateDynamicSimFrame(double exactPct);
     void triggerWorkspaceSimulation();
     void beginManualSort(const QString &resultId);
@@ -177,12 +180,17 @@ class MainWindow : public QMainWindow {
     QToolButton *qatSettingsButton_ = nullptr;
     TubeViewerWidget *viewer_ = nullptr;
     QWidget *shell_ = nullptr;
+    QWidget *titleBar_ = nullptr;
     QWidget *workspace_ = nullptr;
     QWidget *center_ = nullptr;
     QWidget *viewportRegion_ = nullptr;
     QWidget *bottomPanes_ = nullptr;
+    QWidget *statusBarWidget_ = nullptr;
     QWidget *libraryFooter_ = nullptr;
     QLabel *projectState_ = nullptr;
+    bool viewportFullscreen_ = false;
+    bool preFullscreenMaximized_ = false;
+    QRect preFullscreenGeometry_;
 
     // Task 2.3: Select dropdown in status bar
     QToolButton *selectButton_ = nullptr;
@@ -219,11 +227,13 @@ class MainWindow : public QMainWindow {
     QSlider *progressSlider_ = nullptr;
     QLabel *animStatus_ = nullptr;
     QTimer resultPlaybackTimer_;
-    QTimer simRenderTimer_;
+    QElapsedTimer simFrameClock_;
     SimTrajectory4Axis activeSimTrajectory_{};
     double simExactPct_ = 0.0;
+    double simSliderSyncAccumSec_ = 0.0;
+    bool simInternalSliderUpdate_ = false;
+    int lastSimStatusPct_ = -1;
     bool partSimMode_ = false;
-    bool simUpdatingSlider_ = false;
     bool lastLoggedSimCollision_ = false;
     QString simTrajectoryKey_;
     bool resultPlaybackMode_ = false;

@@ -7,6 +7,7 @@
 
 #ifdef LTC_HAS_OCCT
 #include <AIS_InteractiveContext.hxx>
+#include <AIS_InteractiveObject.hxx>
 #include <AIS_Shape.hxx>
 #include <AIS_Trihedron.hxx>
 #include <Geom_Axis2Placement.hxx>
@@ -21,14 +22,24 @@
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <BRepPrimAPI_MakeCone.hxx>
 #include <BRepPrimAPI_MakePrism.hxx>
+#include <Graphic3d_ArrayOfPoints.hxx>
+#include <Graphic3d_ArrayOfSegments.hxx>
+#include <Graphic3d_AspectLine3d.hxx>
+#include <Graphic3d_AspectMarker3d.hxx>
+#include <Graphic3d_Group.hxx>
 #include <Graphic3d_MaterialAspect.hxx>
+#include <Image_Color.hxx>
+#include <Image_PixMap.hxx>
 #include <OpenGl_GraphicDriver.hxx>
 #include <OpenGl_Caps.hxx>
 #include <OpenGl_Context.hxx>
 #include <IGESControl_Reader.hxx>
 #include <Prs3d_Drawer.hxx>
 #include <Prs3d_LineAspect.hxx>
+#include <Prs3d_Presentation.hxx>
 #include <Quantity_Color.hxx>
+#include <TColStd_ListOfInteger.hxx>
+#include <TopLoc_Datum3D.hxx>
 #include <STEPControl_Reader.hxx>
 #include <SelectMgr_EntityOwner.hxx>
 #include <SelectMgr_ViewerSelector.hxx>
@@ -56,6 +67,7 @@
 
 #include <core/tolerances.h>
 #include <core/cam_surface.h>
+#include <core/process_differentiation.h>
 #include <algorithm>
 #include <geometry/api/GeometryFactory.h>
 #include <geometry/api/ISurfaceMapper.h>
@@ -84,8 +96,10 @@
 #include <QActionGroup>
 #include <QLocale>
 #include <QSurfaceFormat>
+#include <QElapsedTimer>
 #include <QPointer>
 #include <cmath>
+#include <limits>
 #include <tuple>
 
 #ifndef M_PI
@@ -141,6 +155,107 @@ bool isIntelLegacyIgpuDriver(const Handle(OpenGl_GraphicDriver) &driver) {
     }
     return false;
 }
+
+// Lightweight zero-B-Rep GPU segment batch for progressive simulation trails & rapid links.
+// Avoids O(K^2) BRepBuilderAPI_MakeWire/MakeEdge allocations and renders all segments in 1 VBO draw call.
+class SimPolylineArrayObject final : public AIS_InteractiveObject {
+    DEFINE_STANDARD_RTTI_INLINE(SimPolylineArrayObject, AIS_InteractiveObject)
+public:
+    SimPolylineArrayObject(const Quantity_Color &color, Aspect_TypeOfLine lineType, double width)
+        : aspect_(new Graphic3d_AspectLine3d(color, lineType, static_cast<Standard_ShortReal>(width))) {}
+
+    void setAspect(const Quantity_Color &color, Aspect_TypeOfLine lineType, double width) {
+        aspect_ = new Graphic3d_AspectLine3d(color, lineType, static_cast<Standard_ShortReal>(width));
+        SetToUpdate();
+    }
+
+    void setSegments(const Handle(Graphic3d_ArrayOfSegments) &segs) {
+        segments_ = segs;
+        SetToUpdate();
+    }
+
+    Standard_Boolean AcceptDisplayMode(const Standard_Integer theMode) const override {
+        return theMode == 0;
+    }
+
+protected:
+    void Compute(const Handle(PrsMgr_PresentationManager) &,
+                 const Handle(Prs3d_Presentation) &prs,
+                 const Standard_Integer) override {
+        if (segments_.IsNull() || segments_->VertexNumber() < 2) return;
+        Handle(Graphic3d_Group) grp = prs->NewGroup();
+        grp->SetPrimitivesAspect(aspect_);
+        grp->AddPrimitiveArray(segments_);
+    }
+
+    void ComputeSelection(const Handle(SelectMgr_Selection) &,
+                          const Standard_Integer) override {}
+
+private:
+    Handle(Graphic3d_AspectLine3d) aspect_;
+    Handle(Graphic3d_ArrayOfSegments) segments_;
+};
+
+// Single-draw-call GPU 6x6 white-with-dark-border square markers for pathStarts during 30 FPS simulation.
+// Eliminates O(N) Win32 HWND SetWindowPos calls (740 ms/frame -> <0.05 ms/frame) while preserving QLabel parity outside sim.
+class SimPathStartsGpuObject final : public AIS_InteractiveObject {
+    DEFINE_STANDARD_RTTI_INLINE(SimPathStartsGpuObject, AIS_InteractiveObject)
+public:
+    SimPathStartsGpuObject() {
+        Handle(Image_PixMap) px = new Image_PixMap();
+        px->InitTrash(Image_Format_RGBA, 6, 6);
+        for (Standard_Size r = 0; r < 6; ++r) {
+            for (Standard_Size c = 0; c < 6; ++c) {
+                const bool border = (r == 0 || r == 5 || c == 0 || c == 5);
+                auto &rgba = px->ChangeValue<Image_ColorRGBA>(r, c);
+                if (border) {
+                    rgba.v[0] = 15; rgba.v[1] = 23; rgba.v[2] = 42; rgba.v[3] = 255; // #0F172A
+                } else {
+                    rgba.v[0] = 255; rgba.v[1] = 255; rgba.v[2] = 255; rgba.v[3] = 255; // #FFFFFF
+                }
+            }
+        }
+        aspect_ = new Graphic3d_AspectMarker3d(px);
+    }
+
+    void setPoints(const Handle(Graphic3d_ArrayOfPoints) &pts) {
+        points_ = pts;
+        SetToUpdate();
+    }
+
+    Standard_Boolean AcceptDisplayMode(const Standard_Integer theMode) const override {
+        return theMode == 0;
+    }
+
+protected:
+    void Compute(const Handle(PrsMgr_PresentationManager) &,
+                 const Handle(Prs3d_Presentation) &prs,
+                 const Standard_Integer) override {
+        if (points_.IsNull() || points_->VertexNumber() < 1) return;
+        Handle(Graphic3d_Group) grp = prs->NewGroup();
+        grp->SetPrimitivesAspect(aspect_);
+        grp->AddPrimitiveArray(points_);
+    }
+
+    void ComputeSelection(const Handle(SelectMgr_Selection) &,
+                          const Standard_Integer) override {}
+
+private:
+    Handle(Graphic3d_AspectMarker3d) aspect_;
+    Handle(Graphic3d_ArrayOfPoints) points_;
+};
+
+// Updates ONLY the OpenGL Graphic3d_Structure 4x4 matrix pointer, bypassing SelectMgr_SelectableObject::UpdateTransformation()
+// triangulation/BVH walks (47 ms/frame -> <0.1 ms/frame on 10 boolean H-beam solids + 400 contour wires).
+inline void setVisualTransformOnly(const Handle(AIS_InteractiveObject) &obj,
+                                   const Handle(TopLoc_Datum3D) &trsf) {
+    if (obj.IsNull()) return;
+    for (const auto &prs : obj->Presentations()) {
+        if (!prs.IsNull()) {
+            prs->SetTransformation(trsf);
+        }
+    }
+}
 } // namespace
 #endif
 
@@ -152,10 +267,55 @@ public:
     bool pendingFitAll = false;
     bool pendingSmartFit = false;
     int simDynamicShapeAllocCount = 0;
-    std::tuple<std::size_t, std::size_t, double, double, double> lastTrailGeomKey{0, 0, 0.0, 0.0, 0.0};
-    std::tuple<std::size_t, std::size_t, double, double, double> lastTravelGeomKey{0, 0, 0.0, 0.0, 0.0};
+    std::tuple<quintptr, std::size_t, std::size_t, double, double, double> lastTrailGeomKey{0, 0, 0, 0.0, 0.0, 0.0};
+    std::tuple<quintptr, std::size_t, std::size_t> lastCompletedTrailKey{0, 0, 0};
+    std::tuple<quintptr, std::size_t, std::size_t, std::size_t, double, double, double> lastActiveTrailKey{0, 0, 0, 0, 0.0, 0.0, 0.0};
+    std::tuple<quintptr, int, int, std::size_t, std::size_t, double, double, double> lastTravelGeomKey{0, 0, 0, 0, 0, 0.0, 0.0, 0.0};
+    bool simWhiteTrailDisplayed = false;
+    bool simActiveTrailDisplayed = false;
     bool simTravelDisplayed = false;
     bool simCollisionRingDisplayed = false;
+    bool simPlaybackRunning = false;
+    int lastSimHeadColorState = -1;
+    bool hasAppliedSimChuckDeg = false;
+    double lastAppliedSimChuckDeg = 0.0;
+    bool simSelectionSuspended = false;
+    double simProfHeadMs = 0.0;
+    double simProfChuckMs = 0.0;
+    double simProfChuckBodiesMs = 0.0;
+    double simProfChuckWiresMs = 0.0;
+    double simProfTrailMs = 0.0;
+    double simProfTravelMs = 0.0;
+    double simProfOverlaysMs = 0.0;
+    double simProfRedrawMs = 0.0;
+    int simProfFrames = 0;
+    int simProfRedrawCalls = 0;
+    int simProfChuckChanges = 0;
+
+    // Delta cache for showResultContourState() to avoid 90x full Redisplay during playback
+    bool hasResultContourStateCache = false;
+    std::vector<std::string> lastResultOrder;
+    std::set<std::string> lastResultSelection;
+    QString lastResultActive;
+    bool lastResultManual = false;
+    bool lastResultSimActive = false;
+
+    // Projection cache for updateSerialLabelPositions() so static camera + unchanged chuck is O(1)
+    bool overlayProjCacheValid = false;
+    double lastOverlayEye[3]{0.0, 0.0, 0.0};
+    double lastOverlayCenter[3]{0.0, 0.0, 0.0};
+    double lastOverlayUp[3]{0.0, 1.0, 0.0};
+    double lastOverlayScale = 0.0;
+    bool lastOverlaySimActive = false;
+    double lastOverlaySimChuckDeg = 0.0;
+    bool lastOverlayShowStarts = true;
+    bool lastOverlayShowLabels = true;
+    std::size_t lastOverlayPathStartCount = 0;
+    std::size_t lastOverlaySerialLabelCount = 0;
+    QSize lastOverlayWidgetSize;
+
+    void invalidateOverlayProjCache() { overlayProjCacheValid = false; }
+    void invalidateResultContourStateCache() { hasResultContourStateCache = false; }
 
     bool canRenderWindowSurface() const {
         if (!owner || !owner->isVisible()) return false;
@@ -210,7 +370,13 @@ public:
             camera->SetScale(camera->Scale() * owner->height() / usableHeight);
             view->Pan(0, (bottomInset - topInset) / 2);
         }
+        QElapsedTimer redrawTimer;
+        if (simActive) redrawTimer.start();
         view->Redraw();
+        if (simActive) {
+            simProfRedrawMs += redrawTimer.nsecsElapsed() / 1e6;
+            ++simProfRedrawCalls;
+        }
     }
 
     void applyViewportBackground() {
@@ -368,6 +534,10 @@ public:
     // vì khi chọn ta sơn wire thành xanh dương, sau đó không còn đường nào lấy lại
     // được green (cut) / cyan (lead-in) / vàng (lead-out) từ chính shape.
     std::vector<Quantity_Color> toolpathBaseColors;
+    std::set<int> hBeamRootSplitShapeIndices;
+    double hBeamRootSplitHalfZ = -1.0;
+    QColor hBeamRootSplitColor;
+    std::set<int> hBeamRootSplitFeatureIds;
     // Serial number vẽ bằng QLabel overlay thay vì AIS_TextLabel.
     //
     // Lý do: số là thông tin ĐỌC, ba yêu cầu của nó đều thuộc không gian màn hình —
@@ -411,9 +581,15 @@ public:
     std::set<int> highlightedFeatureIds;     // Task 2.2: Multi-select highlight
     Handle(AIS_Shape) laserMarker;
     Handle(AIS_Shape) simHeadShape;
-    Handle(AIS_Shape) simWhiteTrailShape;
-    Handle(AIS_Shape) simTravelShape;
+    Handle(SimPolylineArrayObject) simWhiteTrailObj;
+    Handle(SimPolylineArrayObject) simActiveTrailObj;
+    Handle(SimPolylineArrayObject) simTravelObj;
+    Handle(SimPathStartsGpuObject) simPathStartsObj;
     Handle(AIS_Shape) simCollisionRingShape;
+    Handle(TopLoc_Datum3D) currentSimChuckDatum;
+    bool simPathStartsDisplayed = false;
+    std::size_t simPathStartsBuiltCount = 0;
+    std::vector<Handle(AIS_InteractiveObject)> suspendedSelectableShapes;
     Handle(AIS_Trihedron) originAxes;
     Handle(AIS_Shape) chuckShape;
     Handle(AIS_Shape) deadZoneShape;
@@ -460,10 +636,14 @@ public:
     QFrame* floatingViewBar = nullptr;
     QFrame* floatingViewSep1 = nullptr;
     QFrame* floatingViewSep2 = nullptr;
+    QFrame* floatingViewSep3 = nullptr;
     QToolButton* quickRapidBtn = nullptr;
     QToolButton* quickChuckBtn = nullptr;
+    QToolButton* quickStartsBtn = nullptr;
     QToolButton* quickViewBgBtn = nullptr;
+    QToolButton* quickFullscreenBtn = nullptr;
     QAction* bgPresetActions[4]{nullptr, nullptr, nullptr, nullptr};
+    bool viewportFullscreen = false;
     bool showTubeInfo = true;
 
     // Rendering mode: shaded tube body overlay. Mặc định BẬT như TubeKit — phải
@@ -544,6 +724,7 @@ public:
                                      : QStringLiteral("background:#334155;border:0;");
         if (floatingViewSep1) floatingViewSep1->setStyleSheet(sepCss);
         if (floatingViewSep2) floatingViewSep2->setStyleSheet(sepCss);
+        if (floatingViewSep3) floatingViewSep3->setStyleSheet(sepCss);
 
         if (tubeInfoLabel) {
             tubeInfoLabel->setStyleSheet(light
@@ -609,11 +790,94 @@ public:
     void clearSerialLabels() {
         for (auto& sl : serialLabels) delete sl.widget;
         serialLabels.clear();
+        invalidateOverlayProjCache();
     }
     void clearPathStarts() {
         for(auto &start:pathStarts)delete start.widget;
         pathStarts.clear();
+#ifdef LTC_HAS_OCCT
+        if (!context.IsNull() && !simPathStartsObj.IsNull()) {
+            context->Remove(simPathStartsObj, Standard_False);
+        }
+        simPathStartsObj.Nullify();
+        simPathStartsDisplayed = false;
+        simPathStartsBuiltCount = 0;
+#endif
+        invalidateOverlayProjCache();
     }
+#ifdef LTC_HAS_OCCT
+    void suspendSelectionForPlayback() {
+        if (simSelectionSuspended || context.IsNull()) return;
+        suspendedSelectableShapes.clear();
+        auto suspendIfPickable = [&](const Handle(AIS_InteractiveObject) &obj) {
+            if (obj.IsNull() || !context->IsDisplayed(obj)) return;
+            TColStd_ListOfInteger modes;
+            context->ActivatedModes(obj, modes);
+            if (!modes.IsEmpty()) {
+                context->Deactivate(obj);
+                suspendedSelectableShapes.push_back(obj);
+            }
+        };
+        suspendIfPickable(tubeShape);
+        for (const auto &body : resultBodies) suspendIfPickable(body.shape);
+        for (const auto &wire : toolpathShapes) suspendIfPickable(wire);
+        simSelectionSuspended = true;
+    }
+
+    void restoreSelectionAfterPlayback() {
+        if (!simSelectionSuspended) return;
+        simSelectionSuspended = false;
+        if (!context.IsNull()) {
+            for (const auto &obj : suspendedSelectableShapes) {
+                if (!obj.IsNull() && context->IsDisplayed(obj)) {
+                    context->Activate(obj, 0, Standard_False);
+                }
+            }
+        }
+        suspendedSelectableShapes.clear();
+    }
+    void syncSimPathStartsGpu() {
+        if (context.IsNull()) return;
+        const bool wantGpu = simActive && showPathStarts && !pathStarts.empty();
+        if (!wantGpu) {
+            if (!simPathStartsObj.IsNull() && simPathStartsDisplayed) {
+                context->Erase(simPathStartsObj, Standard_False);
+                simPathStartsDisplayed = false;
+            }
+            return;
+        }
+        if (simPathStartsObj.IsNull() || simPathStartsBuiltCount != pathStarts.size()) {
+            Handle(Graphic3d_ArrayOfPoints) pts =
+                new Graphic3d_ArrayOfPoints(static_cast<Standard_Integer>(pathStarts.size()));
+            for (const auto &st : pathStarts) {
+                pts->AddVertex(static_cast<Standard_ShortReal>(st.anchor.X()),
+                               static_cast<Standard_ShortReal>(st.anchor.Y()),
+                               static_cast<Standard_ShortReal>(st.anchor.Z()));
+            }
+            if (simPathStartsObj.IsNull()) {
+                simPathStartsObj = new SimPathStartsGpuObject();
+                simPathStartsObj->setPoints(pts);
+                context->Display(simPathStartsObj, 0, -1, Standard_False);
+                simPathStartsDisplayed = true;
+            } else {
+                simPathStartsObj->setPoints(pts);
+                if (!simPathStartsDisplayed) {
+                    context->Display(simPathStartsObj, 0, -1, Standard_False);
+                    simPathStartsDisplayed = true;
+                } else {
+                    context->Redisplay(simPathStartsObj, Standard_False);
+                }
+            }
+            simPathStartsBuiltCount = pathStarts.size();
+        } else if (!simPathStartsDisplayed) {
+            context->Display(simPathStartsObj, 0, -1, Standard_False);
+            simPathStartsDisplayed = true;
+        }
+        if (!simPathStartsObj.IsNull() && !currentSimChuckDatum.IsNull()) {
+            setVisualTransformOnly(simPathStartsObj, currentSimChuckDatum);
+        }
+    }
+#endif
     void clearSmartPreview() {
         smartDrawMode = false;
         smartHasBaseSolid = false;
@@ -639,8 +903,68 @@ public:
     void updateSerialLabelPositions() {
 #ifdef LTC_HAS_OCCT
         if (view.IsNull()) return;
+        if (simActive) {
+            // While dynamic simulation is active, hide QLabel child HWNDs once (0 SetWindowPos/frame!)
+            // and render pathStarts directly on GPU via SimPathStartsGpuObject.
+            if (!overlayProjCacheValid || !lastOverlaySimActive) {
+                for (auto &start : pathStarts) {
+                    if (start.widget && !start.widget->isHidden()) start.widget->hide();
+                }
+                for (auto &sl : serialLabels) {
+                    if (sl.widget && !sl.widget->isHidden()) sl.widget->hide();
+                }
+                overlayProjCacheValid = true;
+                lastOverlaySimActive = true;
+                lastOverlayShowStarts = showPathStarts;
+                lastOverlayShowLabels = showFeatureLabels;
+                lastOverlayPathStartCount = pathStarts.size();
+                lastOverlaySerialLabelCount = serialLabels.size();
+            }
+            return;
+        }
         const bool schematic=!qEnvironmentVariable("LTC_UI_CAPTURE_DIR").isEmpty()&&qEnvironmentVariable("LTC_UI_REVIEW_SCENE")=="schematic";
-        const gp_Dir viewDir = view->Camera()->Direction();  // từ camera hướng vào scene
+        const Handle(Graphic3d_Camera) cam = view->Camera();
+        const gp_Pnt camEye = cam->Eye();
+        const gp_Pnt camCenter = cam->Center();
+        const gp_Dir camUp = cam->Up();
+        const double camScale = cam->Scale();
+        const QSize curSize = owner ? owner->size() : QSize();
+
+        if (overlayProjCacheValid &&
+            lastOverlaySimActive == simActive &&
+            std::abs(lastOverlaySimChuckDeg - simChuckDeg) <= 1e-6 &&
+            lastOverlayShowStarts == showPathStarts &&
+            lastOverlayShowLabels == showFeatureLabels &&
+            lastOverlayPathStartCount == pathStarts.size() &&
+            lastOverlaySerialLabelCount == serialLabels.size() &&
+            lastOverlayWidgetSize == curSize &&
+            std::abs(lastOverlayScale - camScale) <= 1e-9 &&
+            std::abs(lastOverlayEye[0] - camEye.X()) <= 1e-7 &&
+            std::abs(lastOverlayEye[1] - camEye.Y()) <= 1e-7 &&
+            std::abs(lastOverlayEye[2] - camEye.Z()) <= 1e-7 &&
+            std::abs(lastOverlayCenter[0] - camCenter.X()) <= 1e-7 &&
+            std::abs(lastOverlayCenter[1] - camCenter.Y()) <= 1e-7 &&
+            std::abs(lastOverlayCenter[2] - camCenter.Z()) <= 1e-7 &&
+            std::abs(lastOverlayUp[0] - camUp.X()) <= 1e-7 &&
+            std::abs(lastOverlayUp[1] - camUp.Y()) <= 1e-7 &&
+            std::abs(lastOverlayUp[2] - camUp.Z()) <= 1e-7) {
+            return;
+        }
+
+        overlayProjCacheValid = true;
+        lastOverlayEye[0] = camEye.X(); lastOverlayEye[1] = camEye.Y(); lastOverlayEye[2] = camEye.Z();
+        lastOverlayCenter[0] = camCenter.X(); lastOverlayCenter[1] = camCenter.Y(); lastOverlayCenter[2] = camCenter.Z();
+        lastOverlayUp[0] = camUp.X(); lastOverlayUp[1] = camUp.Y(); lastOverlayUp[2] = camUp.Z();
+        lastOverlayScale = camScale;
+        lastOverlaySimActive = simActive;
+        lastOverlaySimChuckDeg = simChuckDeg;
+        lastOverlayShowStarts = showPathStarts;
+        lastOverlayShowLabels = showFeatureLabels;
+        lastOverlayPathStartCount = pathStarts.size();
+        lastOverlaySerialLabelCount = serialLabels.size();
+        lastOverlayWidgetSize = curSize;
+
+        const gp_Dir viewDir = cam->Direction();  // từ camera hướng vào scene
         const double simRad = simActive ? (simChuckDeg * M_PI / 180.0) : 0.0;
         const double simC = std::cos(simRad), simS = std::sin(simRad);
         const auto rotPnt = [&](const gp_Pnt &p) {
@@ -651,18 +975,34 @@ public:
             if (!simActive) return d;
             return gp_Dir(d.X(), d.Y() * simC - d.Z() * simS, d.Y() * simS + d.Z() * simC);
         };
+
+        bool anyOverlayRaised = false;
         for(auto &start:pathStarts) {
-            if(schematic){start.widget->hide();continue;}
+            if (!start.widget) continue;
+            if (schematic || !showPathStarts) {
+                if (!start.widget->isHidden()) start.widget->hide();
+                continue;
+            }
             const gp_Pnt rp = rotPnt(start.anchor);
-            Standard_Integer x=0,y=0;view->Convert(rp.X(),rp.Y(),rp.Z(),x,y);
-            start.widget->move(x-start.widget->width()/2,y-start.widget->height()/2);start.widget->setVisible(showPathStarts);
-            if(showPathStarts)start.widget->raise();
+            Standard_Integer x=0,y=0;
+            view->Convert(rp.X(),rp.Y(),rp.Z(),x,y);
+            const QPoint nextPos(x - start.widget->width() / 2, y - start.widget->height() / 2);
+            if (start.widget->pos() != nextPos) {
+                start.widget->move(nextPos);
+            }
+            if (start.widget->isHidden()) {
+                start.widget->show();
+                start.widget->raise();
+                anyOverlayRaised = true;
+            }
         }
 
         for (auto& sl : serialLabels) {
             if (!sl.widget) continue;
-            if(schematic){sl.widget->hide();continue;}
-            if (!showFeatureLabels) { sl.widget->hide(); continue; }
+            if (schematic || !showFeatureLabels) {
+                if (!sl.widget->isHidden()) sl.widget->hide();
+                continue;
+            }
 
             // A closed contour can start on the far side and still be visible.
             // Choose a real cut/engrave sample for the current camera; this is
@@ -684,31 +1024,40 @@ public:
             const gp_Dir projOutward = rotDir(sl.outward);
             const double facing=projOutward.Dot(viewDir);
             const bool backFacing=sl.contour ? facing > -0.15 : facing < 0.15;
-            if (!sl.resultLabel && backFacing) { sl.widget->hide(); continue; }
+            if (!sl.resultLabel && backFacing) {
+                if (!sl.widget->isHidden()) sl.widget->hide();
+                continue;
+            }
 
             Standard_Integer xp = 0, yp = 0;
             view->Convert(projAnchor.X(), projAnchor.Y(), projAnchor.Z(), xp, yp);
 
-            sl.widget->adjustSize();
             const QSize sz = sl.widget->size();
-            sl.widget->move(xp - sz.width() / 2, yp - sz.height() - kLabelPixelOffset);
-            sl.widget->show();
-            sl.widget->raise();
+            const QPoint nextPos(xp - sz.width() / 2, yp - sz.height() - kLabelPixelOffset);
+            if (sl.widget->pos() != nextPos) {
+                sl.widget->move(nextPos);
+            }
+            if (sl.widget->isHidden()) {
+                sl.widget->show();
+                sl.widget->raise();
+                anyOverlayRaised = true;
+            }
         }
-        if (simCollisionBanner && simCollisionBanner->isVisible()) {
-            simCollisionBanner->raise();
+        if (anyOverlayRaised) {
+            if (simCollisionBanner && simCollisionBanner->isVisible()) {
+                simCollisionBanner->raise();
+            }
+            if (floatingViewBar && floatingViewBar->isVisible()) {
+                floatingViewBar->raise();
+            }
+            if (staleNestBtn && staleNestBtn->isVisible()) {
+                staleNestBtn->raise();
+            }
+            // Scene labels are reprojected and raised on show. Keep the
+            // measurement instructions and values above them.
+            for(auto* surface:{measureNote,measureTip})
+                if(surface&&surface->isVisible())surface->raise();
         }
-        if (floatingViewBar && floatingViewBar->isVisible()) {
-            floatingViewBar->raise();
-        }
-        if (staleNestBtn && staleNestBtn->isVisible()) {
-            staleNestBtn->raise();
-        }
-        // Scene labels are reprojected and raised on every repaint. Keep the
-        // measurement instructions and values above them, including after picks
-        // and camera repaint; raising only when the tooltip opens is insufficient.
-        for(auto* surface:{measureNote,measureTip})
-            if(surface&&surface->isVisible())surface->raise();
 #endif
     }
 
@@ -833,6 +1182,7 @@ public:
             context->Redisplay(shape, Standard_False);
         }
         if (!resultId.isEmpty() && resultId != QStringLiteral("unavailable") && owner) {
+            invalidateResultContourStateCache();
             std::vector<std::string> order;
             std::set<std::string> selected;
             for (const auto &id : owner->property("resultReviewOrder").toStringList())
@@ -858,21 +1208,32 @@ public:
                 context->Redisplay(body.shape, Standard_False);
             }
         }
-        if (!simWhiteTrailShape.IsNull()) {
+        if (!simWhiteTrailObj.IsNull()) {
             const Quantity_Color trailCol = isLightViewport()
                 ? Quantity_Color(0.06, 0.09, 0.16, Quantity_TOC_sRGB)
                 : Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB);
-            simWhiteTrailShape->Attributes()->SetWireAspect(
-                new Prs3d_LineAspect(trailCol, Aspect_TOL_SOLID, 3.6));
-            context->Redisplay(simWhiteTrailShape, Standard_False);
+            simWhiteTrailObj->setAspect(trailCol, Aspect_TOL_SOLID, 3.6);
+            if (simWhiteTrailDisplayed) {
+                context->Redisplay(simWhiteTrailObj, Standard_False);
+            }
         }
-        if (!simTravelShape.IsNull()) {
+        if (!simActiveTrailObj.IsNull()) {
+            const Quantity_Color trailCol = isLightViewport()
+                ? Quantity_Color(0.06, 0.09, 0.16, Quantity_TOC_sRGB)
+                : Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB);
+            simActiveTrailObj->setAspect(trailCol, Aspect_TOL_SOLID, 3.6);
+            if (simActiveTrailDisplayed) {
+                context->Redisplay(simActiveTrailObj, Standard_False);
+            }
+        }
+        if (!simTravelObj.IsNull()) {
             const Quantity_Color travCol = isLightViewport()
                 ? Quantity_Color(0.706, 0.325, 0.035, Quantity_TOC_sRGB)
                 : Quantity_Color(1.0, 0.85, 0.15, Quantity_TOC_RGB);
-            simTravelShape->Attributes()->SetWireAspect(
-                new Prs3d_LineAspect(travCol, Aspect_TOL_DASH, 1.5));
-            context->Redisplay(simTravelShape, Standard_False);
+            simTravelObj->setAspect(travCol, Aspect_TOL_DASH, 1.5);
+            if (simTravelDisplayed) {
+                context->Redisplay(simTravelObj, Standard_False);
+            }
         }
         if (owner) {
             owner->refreshViewOverlays();
@@ -1017,6 +1378,13 @@ TubeViewerWidget::TubeViewerWidget(QWidget* parent)
         emit chuckDisplayToggled(on);
     });
     fvLay->addWidget(impl_->quickChuckBtn);
+    impl_->quickStartsBtn = makeQuickBtn("quickViewStarts", "Starts", "Toggle path starting markers (white dots)", true);
+    impl_->quickStartsBtn->setChecked(impl_->showPathStarts);
+    connect(impl_->quickStartsBtn, &QToolButton::toggled, this, [this](bool on) {
+        setShowPathStarts(on);
+        emit pathStartsToggled(on);
+    });
+    fvLay->addWidget(impl_->quickStartsBtn);
     impl_->floatingViewSep2 = new QFrame(impl_->floatingViewBar);
     impl_->floatingViewSep2->setFixedSize(1, 16);
     fvLay->addWidget(impl_->floatingViewSep2);
@@ -1049,6 +1417,15 @@ TubeViewerWidget::TubeViewerWidget(QWidget* parent)
     }
     impl_->quickViewBgBtn->setMenu(bgMenu);
     fvLay->addWidget(impl_->quickViewBgBtn);
+    impl_->floatingViewSep3 = new QFrame(impl_->floatingViewBar);
+    impl_->floatingViewSep3->setFixedSize(1, 16);
+    fvLay->addWidget(impl_->floatingViewSep3);
+    impl_->quickFullscreenBtn = makeQuickBtn("quickViewFullscreen", QString::fromUtf8("⛶ Full"),
+                                             "Fullscreen 3D viewport (F11)", true);
+    connect(impl_->quickFullscreenBtn, &QToolButton::toggled, this, [this](bool on) {
+        emit fullscreenToggleRequested(on);
+    });
+    fvLay->addWidget(impl_->quickFullscreenBtn);
     impl_->applyHudThemeStyles();
     impl_->floatingViewBar->adjustSize();
     impl_->floatingViewBar->show();
@@ -1298,8 +1675,31 @@ bool TubeViewerWidget::showChuckDeadZone() const {
     return impl_->showChuckDeadZone;
 }
 
+void TubeViewerWidget::setViewportFullscreenState(bool active) {
+    impl_->viewportFullscreen = active;
+    if (impl_->quickFullscreenBtn) {
+        const QSignalBlocker blk(impl_->quickFullscreenBtn);
+        impl_->quickFullscreenBtn->setChecked(active);
+        impl_->quickFullscreenBtn->setText(active ? QString::fromUtf8("✕ Exit Full")
+                                                  : QString::fromUtf8("⛶ Full"));
+        impl_->quickFullscreenBtn->setToolTip(active
+            ? QStringLiteral("Exit fullscreen 3D viewport (F11 / Esc)")
+            : QStringLiteral("Fullscreen 3D viewport (F11)"));
+    }
+    if (impl_->floatingViewBar) {
+        impl_->floatingViewBar->adjustSize();
+        impl_->floatingViewBar->move(qMax(12, width() - impl_->floatingViewBar->width() - 12), 10);
+        impl_->floatingViewBar->raise();
+    }
+}
+
+bool TubeViewerWidget::isViewportFullscreen() const {
+    return impl_->viewportFullscreen;
+}
+
 void TubeViewerWidget::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
+    impl_->invalidateOverlayProjCache();
     if (impl_->floatingViewBar) {
         impl_->floatingViewBar->adjustSize();
         impl_->floatingViewBar->move(qMax(12, width() - impl_->floatingViewBar->width() - 12), 10);
@@ -2133,7 +2533,9 @@ bool TubeViewerWidget::displayCamPathScene(const CamPathScene& scene) {
 void TubeViewerWidget::clearPathOverlay() {
     showCamSceneStatus(QString(), false);
     impl_->placedPathCount=0;impl_->placedSceneKey.clear();
+    impl_->invalidateResultContourStateCache();
 #ifdef LTC_HAS_OCCT
+    impl_->restoreSelectionAfterPlayback();
     impl_->camPartId.clear();
     impl_->camWires.clear();
     if (impl_->context.IsNull()) return;
@@ -2141,6 +2543,10 @@ void TubeViewerWidget::clearPathOverlay() {
         if (!shape.IsNull()) impl_->context->Remove(shape, Standard_False);
     impl_->toolpathShapes.clear();
     impl_->toolpathBaseColors.clear();
+    impl_->hBeamRootSplitShapeIndices.clear();
+    impl_->hBeamRootSplitHalfZ = -1.0;
+    impl_->hBeamRootSplitColor = QColor();
+    impl_->hBeamRootSplitFeatureIds.clear();
     impl_->featureIdToShapeIdx.clear();
     impl_->camContourToShapeIdx.clear();
     impl_->highlightedFeatureIds.clear();
@@ -2320,12 +2726,168 @@ void TubeViewerWidget::setSourceLayerColors(const std::map<int,QColor>& colors) 
         const auto found=impl_->featureIdToShapeIdx.find(id);
         if(found==impl_->featureIdToShapeIdx.end())continue;
         const Quantity_Color native(color.redF(),color.greenF(),color.blueF(),Quantity_TOC_RGB);
-        for(int index:found->second)if(index>=0 && index<static_cast<int>(impl_->toolpathBaseColors.size()))impl_->toolpathBaseColors[index]=native;
+        for(int index:found->second) {
+            if(impl_->hBeamRootSplitShapeIndices.contains(index)) continue;
+            if(index>=0 && index<static_cast<int>(impl_->toolpathBaseColors.size()))impl_->toolpathBaseColors[index]=native;
+        }
         impl_->setFeatureSelected(id,impl_->highlightedFeatureIds.contains(id));
     }
     impl_->safeRedraw();update();
 #else
     (void)colors;
+#endif
+}
+
+void TubeViewerWidget::applyHBeamRootLayer2VisualSplit(const TubeProfile& profile,
+                                                       const FeatureList& features,
+                                                       const std::map<int, QColor>& colors,
+                                                       const ProcessLabelsConfig& processLabels,
+                                                       const std::set<int>& layer1FeatureIds,
+                                                       const QColor& layer2CutColor) {
+#ifdef LTC_HAS_OCCT
+    if (!impl_->initialized || impl_->context.IsNull()) return;
+    const CamProfile cp = camProfileFor(profile, 0.0);
+    if ((cp.kind != CamProfileKind::HBeam && cp.kind != CamProfileKind::TSteel) ||
+        camOpenWebFilletRadiusMm(cp) <= 0.0) {
+        return;
+    }
+    const double halfRootZ = 0.5 * hBeamRootZoneWidthMm(cp, processLabels, true);
+    if (halfRootZ <= 1e-4) return;
+    const QColor rootCol = layer2CutColor.isValid() ? layer2CutColor : QColor("#FFFF00");
+    if (!impl_->hBeamRootSplitFeatureIds.empty() &&
+        std::abs(impl_->hBeamRootSplitHalfZ - halfRootZ) <= 1e-6 &&
+        impl_->hBeamRootSplitFeatureIds == layer1FeatureIds) {
+        if (impl_->hBeamRootSplitColor == rootCol) {
+            return;
+        }
+        const Quantity_Color rawRoot(rootCol.redF(), rootCol.greenF(), rootCol.blueF(), Quantity_TOC_RGB);
+        for (int idx : impl_->hBeamRootSplitShapeIndices) {
+            if (idx >= 0 && idx < static_cast<int>(impl_->toolpathBaseColors.size())) {
+                impl_->toolpathBaseColors[idx] = rawRoot;
+            }
+        }
+        for (int fid : impl_->hBeamRootSplitFeatureIds) {
+            impl_->setFeatureSelected(fid, impl_->highlightedFeatureIds.contains(fid));
+        }
+        impl_->hBeamRootSplitColor = rootCol;
+        impl_->safeRedraw();
+        update();
+        return;
+    }
+
+    const double halfH = 0.5 * profile.height;
+    bool anySplit = false;
+    impl_->hBeamRootSplitShapeIndices.clear();
+    for (const auto& f : features.features) {
+        if (!f.isEndCut() || f.boundary3D.isClosed || f.boundary3D.points.size() < 2) continue;
+        const auto colIt = colors.find(f.id);
+        if (colIt == colors.end()) continue;
+        if (!layer1FeatureIds.empty()) {
+            if (!layer1FeatureIds.contains(f.id)) continue;
+        } else if (colIt->second.name().compare(QStringLiteral("#00ff00"), Qt::CaseInsensitive) != 0) {
+            continue;
+        }
+        bool onFlange = true;
+        double minZ = 1e9, maxZ = -1e9;
+        for (const auto& pt : f.boundary3D.points) {
+            if (std::abs(std::abs(pt.y) - halfH) > 1.0) { onFlange = false; break; }
+            minZ = std::min(minZ, pt.z);
+            maxZ = std::max(maxZ, pt.z);
+        }
+        if (!onFlange || minZ >= halfRootZ - 1e-3 || maxZ <= -halfRootZ + 1e-3) continue;
+        std::vector<std::pair<std::vector<Vec3>, bool>> pieces;
+        auto appendPiece = [&](const Vec3& pA, const Vec3& pB, bool inRoot) {
+            if ((pB - pA).length() < 1e-6) return;
+            if (!pieces.empty() && pieces.back().second == inRoot &&
+                (pieces.back().first.back() - pA).length() <= 1e-5) {
+                pieces.back().first.push_back(pB);
+            } else {
+                pieces.push_back({{pA, pB}, inRoot});
+            }
+        };
+        const auto& pts = f.boundary3D.points;
+        for (std::size_t k = 1; k < pts.size(); ++k) {
+            const Vec3& wa = pts[k - 1];
+            const Vec3& wb = pts[k];
+            const double dz = wb.z - wa.z;
+            std::vector<double> ts{0.0, 1.0};
+            if (std::abs(dz) > 1e-9) {
+                for (double bd : {-halfRootZ, halfRootZ}) {
+                    const double t = (bd - wa.z) / dz;
+                    if (t > 1e-7 && t < 1.0 - 1e-7) ts.push_back(t);
+                }
+            }
+            std::sort(ts.begin(), ts.end());
+            for (std::size_t ti = 1; ti < ts.size(); ++ti) {
+                const double t0 = ts[ti - 1], t1 = ts[ti];
+                if (t1 - t0 <= 1e-8) continue;
+                const double zMid = wa.z + dz * (0.5 * (t0 + t1));
+                appendPiece(wa + (wb - wa) * t0, wa + (wb - wa) * t1, std::abs(zMid) <= halfRootZ + 1e-6);
+            }
+        }
+        if (pieces.size() <= 1) continue;
+        auto idxIt = impl_->featureIdToShapeIdx.find(f.id);
+        if (idxIt == impl_->featureIdToShapeIdx.end()) continue;
+        std::vector<int> reusableSlots;
+        for (int oldIdx : idxIt->second) {
+            if (oldIdx >= 0 && oldIdx < static_cast<int>(impl_->toolpathShapes.size())) {
+                if (!impl_->toolpathShapes[oldIdx].IsNull()) {
+                    impl_->context->Remove(impl_->toolpathShapes[oldIdx], Standard_False);
+                    impl_->toolpathShapes[oldIdx].Nullify();
+                }
+                reusableSlots.push_back(oldIdx);
+            }
+        }
+        idxIt->second.clear();
+        std::size_t reuseCursor = 0;
+        for (const auto& [subPts, inRoot] : pieces) {
+            if (subPts.size() < 2) continue;
+            BRepBuilderAPI_MakeWire wb;
+            bool ok = true;
+            for (std::size_t pi = 1; pi < subPts.size() && ok; ++pi) {
+                gp_Pnt p1(subPts[pi - 1].x, subPts[pi - 1].y, subPts[pi - 1].z);
+                gp_Pnt p2(subPts[pi].x, subPts[pi].y, subPts[pi].z);
+                if (p1.Distance(p2) < 1e-6) continue;
+                wb.Add(BRepBuilderAPI_MakeEdge(p1, p2));
+                if (!wb.IsDone()) ok = false;
+            }
+            if (!ok || !wb.IsDone()) continue;
+            const QColor& qc = inRoot ? rootCol : colIt->second;
+            const Quantity_Color rawCol(qc.redF(), qc.greenF(), qc.blueF(), Quantity_TOC_RGB);
+            const Quantity_Color dispCol = impl_->adaptWireColor(rawCol, false);
+            Handle(AIS_Shape) wire = new AIS_Shape(wb.Wire());
+            const Standard_Real width = inRoot ? 3.0 : 2.5;
+            wire->SetColor(dispCol);
+            wire->SetWidth(width);
+            wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispCol, Aspect_TOL_SOLID, width));
+            impl_->context->Display(wire, AIS_WireFrame, 0, Standard_False);
+            int slotIdx = -1;
+            if (reuseCursor < reusableSlots.size()) {
+                slotIdx = reusableSlots[reuseCursor++];
+                impl_->toolpathShapes[slotIdx] = wire;
+                if (slotIdx < static_cast<int>(impl_->toolpathBaseColors.size())) {
+                    impl_->toolpathBaseColors[slotIdx] = rawCol;
+                }
+            } else {
+                slotIdx = static_cast<int>(impl_->toolpathShapes.size());
+                impl_->toolpathShapes.push_back(wire);
+                impl_->toolpathBaseColors.push_back(rawCol);
+            }
+            idxIt->second.push_back(slotIdx);
+            if (inRoot) impl_->hBeamRootSplitShapeIndices.insert(slotIdx);
+            anySplit = true;
+        }
+        impl_->setFeatureSelected(f.id, impl_->highlightedFeatureIds.contains(f.id));
+    }
+    if (anySplit) {
+        impl_->hBeamRootSplitHalfZ = halfRootZ;
+        impl_->hBeamRootSplitColor = rootCol;
+        impl_->hBeamRootSplitFeatureIds = layer1FeatureIds;
+        impl_->safeRedraw();
+        update();
+    }
+#else
+    (void)profile; (void)features; (void)colors; (void)processLabels; (void)layer1FeatureIds; (void)layer2CutColor;
 #endif
 }
 
@@ -2341,40 +2903,159 @@ bool TubeViewerWidget::displayResultScene(const ResultScene& scene) {
         std::map<int,QColor> colors;
         struct LabelInfo {int id,ordinal;gp_Pnt point;QString customText;bool yellowSub=false;};
         std::vector<LabelInfo> labels;
+        struct ResultFlangeSplit {
+            int fid = -1;
+            std::vector<std::pair<std::vector<Vec3>, bool>> pieces; // (worldPts, isRootLayer2)
+        };
+        std::vector<ResultFlangeSplit> flangeSplits;
         int fid=0;
-        for(const auto &placement:scene.placements)for(const auto &contour:placement.contours) {
-            if(contour.suppressedByCoEdge)continue;
-            const QColor cColor(QString::fromStdString(contour.color));
-            const double radius=placement.profile.isRound()?placement.profile.outerRadius:placement.profile.height/2;
-            if(!contour.islandSubs.empty()) {
-                for(const auto &sub:contour.islandSubs) {
-                    if(sub.boundary.points.size()<2)continue;
-                    CutFeature feature;feature.id=fid;feature.boundary3D=sub.boundary;
-                    placementByFeature[fid]=QString::fromStdString(placement.id);
-                    contourByFeature[fid]=QString::fromStdString(contour.id);
-                    colors[fid]=cColor;
-                    const Vec3 subAnchor=sub.boundary.points[sub.boundary.points.size()/2];
-                    Vec3 radial{0.0,subAnchor.y,subAnchor.z};
-                    const double rLen=radial.length();
-                    radial = rLen > 1e-6 ? (radial * (1.0 / rLen)) : Vec3{0.0, 1.0, 0.0};
-                    const double pushMm = (radial.y < -0.15) ? 9.0 : 4.5;
-                    const Vec3 lifted = subAnchor + radial * pushMm;
-                    labels.push_back({fid,contour.ordinal,gp_Pnt(lifted.x,lifted.y,lifted.z),
-                                      QString::fromStdString(sub.subLabel),true});
-                    features.features.push_back(std::move(feature));++fid;
+        for(const auto &placement:scene.placements) {
+            const CamProfile plCp = camProfileFor(placement.profile, 0.0);
+            const bool canAutoL2 = scene.layer2CutColor.has_value() &&
+                !placement.hasAppliedProcessLabels &&
+                (plCp.kind == CamProfileKind::HBeam || plCp.kind == CamProfileKind::TSteel) &&
+                camOpenWebFilletRadiusMm(plCp) > 0.0;
+            const double halfRootZ = canAutoL2
+                ? 0.5 * hBeamRootZoneWidthMm(plCp, scene.processLabels, true)
+                : 0.0;
+            const double rad = -placement.rotationDeg * M_PI / 180.0;
+            const double cR = std::cos(rad), sR = std::sin(rad);
+            const auto toLocalPt = [&](Vec3 p) -> Vec3 {
+                p.x -= placement.offsetMm;
+                Vec3 r{p.x, cR * p.y - sR * p.z, sR * p.y + cR * p.z};
+                if (placement.flipZ) r = {placement.profile.length - r.x, -r.y, r.z};
+                return r;
+            };
+            for(const auto &contour:placement.contours) {
+                if(contour.suppressedByCoEdge)continue;
+                const QColor cColor(QString::fromStdString(contour.color));
+                const double radius=placement.profile.isRound()?placement.profile.outerRadius:placement.profile.height/2;
+                if(!contour.islandSubs.empty()) {
+                    for(const auto &sub:contour.islandSubs) {
+                        if(sub.boundary.points.size()<2)continue;
+                        CutFeature feature;feature.id=fid;feature.boundary3D=sub.boundary;
+                        placementByFeature[fid]=QString::fromStdString(placement.id);
+                        contourByFeature[fid]=QString::fromStdString(contour.id);
+                        colors[fid]=cColor;
+                        const Vec3 subAnchor=sub.boundary.points[sub.boundary.points.size()/2];
+                        Vec3 radial{0.0,subAnchor.y,subAnchor.z};
+                        const double rLen=radial.length();
+                        radial = rLen > 1e-6 ? (radial * (1.0 / rLen)) : Vec3{0.0, 1.0, 0.0};
+                        const double pushMm = (radial.y < -0.15) ? 9.0 : 4.5;
+                        const Vec3 lifted = subAnchor + radial * pushMm;
+                        labels.push_back({fid,contour.ordinal,gp_Pnt(lifted.x,lifted.y,lifted.z),
+                                          QString::fromStdString(sub.subLabel),true});
+                        features.features.push_back(std::move(feature));++fid;
+                    }
+                    continue;
                 }
-                continue;
+                CutFeature feature;feature.id=fid;feature.boundary3D=contour.boundary;
+                placementByFeature[fid]=QString::fromStdString(placement.id);
+                contourByFeature[fid]=QString::fromStdString(contour.id);
+                colors[fid]=cColor;
+                if (canAutoL2 && halfRootZ > 1e-4 && contour.kind == ContourKind::Cutoff &&
+                    !contour.boundary.isClosed && contour.boundary.points.size() >= 2 &&
+                    (contour.layerId.empty()
+                         ? (QString::fromStdString(contour.color).compare(QStringLiteral("#00FF00"), Qt::CaseInsensitive) == 0)
+                         : (contour.layerId == layerId(1)))) {
+                    const double halfH = 0.5 * placement.profile.height;
+                    bool onFlange = true;
+                    double minZ = 1e9, maxZ = -1e9;
+                    for (const auto &wp : contour.boundary.points) {
+                        const Vec3 lp = toLocalPt(wp);
+                        if (std::abs(std::abs(lp.y) - halfH) > 1.0) { onFlange = false; break; }
+                        minZ = std::min(minZ, lp.z);
+                        maxZ = std::max(maxZ, lp.z);
+                    }
+                    if (onFlange && minZ < halfRootZ - 1e-3 && maxZ > -halfRootZ + 1e-3) {
+                        ResultFlangeSplit split;
+                        split.fid = fid;
+                        auto appendPiece = [&](const Vec3 &pA, const Vec3 &pB, bool inRoot) {
+                            if ((pB - pA).length() < 1e-6) return;
+                            if (!split.pieces.empty() && split.pieces.back().second == inRoot &&
+                                (split.pieces.back().first.back() - pA).length() <= 1e-5) {
+                                split.pieces.back().first.push_back(pB);
+                            } else {
+                                split.pieces.push_back({{pA, pB}, inRoot});
+                            }
+                        };
+                        const auto &pts = contour.boundary.points;
+                        for (std::size_t k = 1; k < pts.size(); ++k) {
+                            const Vec3 &wa = pts[k - 1];
+                            const Vec3 &wb = pts[k];
+                            const double za = toLocalPt(wa).z;
+                            const double zb = toLocalPt(wb).z;
+                            const double dz = zb - za;
+                            std::vector<double> ts{0.0, 1.0};
+                            if (std::abs(dz) > 1e-9) {
+                                for (double bd : {-halfRootZ, halfRootZ}) {
+                                    const double t = (bd - za) / dz;
+                                    if (t > 1e-7 && t < 1.0 - 1e-7) ts.push_back(t);
+                                }
+                            }
+                            std::sort(ts.begin(), ts.end());
+                            for (std::size_t ti = 1; ti < ts.size(); ++ti) {
+                                const double t0 = ts[ti - 1], t1 = ts[ti];
+                                if (t1 - t0 <= 1e-8) continue;
+                                const double zMid = za + dz * (0.5 * (t0 + t1));
+                                const bool inRoot = std::abs(zMid) <= halfRootZ + 1e-6;
+                                appendPiece(wa + (wb - wa) * t0, wa + (wb - wa) * t1, inRoot);
+                            }
+                        }
+                        if (split.pieces.size() > 1) {
+                            flangeSplits.push_back(std::move(split));
+                        }
+                    }
+                }
+                Vec3 center;for(const auto &point:contour.boundary.points)center=center+point;
+                center=center/static_cast<double>(contour.boundary.points.size());
+                labels.push_back({fid,contour.ordinal,gp_Pnt(center.x,center.y+radius,center.z),QString(),false});
+                features.features.push_back(std::move(feature));++fid;
             }
-            CutFeature feature;feature.id=fid;feature.boundary3D=contour.boundary;
-            placementByFeature[fid]=QString::fromStdString(placement.id);
-            contourByFeature[fid]=QString::fromStdString(contour.id);
-            colors[fid]=cColor;
-            Vec3 center;for(const auto &point:contour.boundary.points)center=center+point;
-            center=center/static_cast<double>(contour.boundary.points.size());
-            labels.push_back({fid,contour.ordinal,gp_Pnt(center.x,center.y+radius,center.z),QString(),false});
-            features.features.push_back(std::move(feature));++fid;
         }
         displayFeatureBoundaries(features);setSourceLayerColors(colors);
+        // Replace unsplit H-beam / T-steel flange cutoff wires with non-overlapping L1 / L2 (root zone) / L1 wires.
+        for (const auto &sp : flangeSplits) {
+            auto idxIt = impl_->featureIdToShapeIdx.find(sp.fid);
+            if (idxIt == impl_->featureIdToShapeIdx.end()) continue;
+            for (int oldIdx : idxIt->second) {
+                if (oldIdx >= 0 && oldIdx < static_cast<int>(impl_->toolpathShapes.size()) &&
+                    !impl_->toolpathShapes[oldIdx].IsNull()) {
+                    impl_->context->Remove(impl_->toolpathShapes[oldIdx], Standard_False);
+                    impl_->toolpathShapes[oldIdx].Nullify();
+                }
+            }
+            idxIt->second.clear();
+            const QColor baseCol = colors.contains(sp.fid) ? colors.at(sp.fid) : QColor("#00FF00");
+            const QColor rootCol = scene.layer2CutColor
+                ? QColor(QString::fromStdString(*scene.layer2CutColor))
+                : QColor("#FFFF00");
+            for (const auto &[pts, inRoot] : sp.pieces) {
+                if (pts.size() < 2) continue;
+                BRepBuilderAPI_MakeWire wb;
+                bool ok = true;
+                for (std::size_t pi = 1; pi < pts.size() && ok; ++pi) {
+                    gp_Pnt p1(pts[pi - 1].x, pts[pi - 1].y, pts[pi - 1].z);
+                    gp_Pnt p2(pts[pi].x, pts[pi].y, pts[pi].z);
+                    if (p1.Distance(p2) < 1e-6) continue;
+                    wb.Add(BRepBuilderAPI_MakeEdge(p1, p2));
+                    if (!wb.IsDone()) ok = false;
+                }
+                if (!ok || !wb.IsDone()) continue;
+                const QColor &qc = inRoot ? rootCol : baseCol;
+                const Quantity_Color rawCol(qc.redF(), qc.greenF(), qc.blueF(), Quantity_TOC_RGB);
+                const Quantity_Color dispCol = impl_->adaptWireColor(rawCol, false);
+                Handle(AIS_Shape) wire = new AIS_Shape(wb.Wire());
+                const Standard_Real width = inRoot ? 3.0 : 2.5;
+                wire->SetColor(dispCol);
+                wire->SetWidth(width);
+                wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispCol, Aspect_TOL_SOLID, width));
+                impl_->context->Display(wire, AIS_WireFrame, 0, Standard_False);
+                idxIt->second.push_back(static_cast<int>(impl_->toolpathShapes.size()));
+                impl_->toolpathShapes.push_back(wire);
+                impl_->toolpathBaseColors.push_back(rawCol);
+            }
+        }
         // Replace source traversal ordinals with result-owned contour ordinals.
         impl_->clearSerialLabels();
         impl_->resultFeaturePlacement=std::move(placementByFeature);
@@ -2568,42 +3249,73 @@ void TubeViewerWidget::setMergePlacementRange(bool active,const std::vector<std:
 }
 
 void TubeViewerWidget::showResultContourState(const std::vector<std::string>& order,
-    const std::set<std::string>& selected,const QString& active,bool manual) {
+    const std::set<std::string>& selected,const QString& active,bool manual,bool redraw) {
     impl_->resultManual=manual;
-    QStringList displayOrder,displaySelection;
-    for(const auto &id:order)displayOrder<<QString::fromStdString(id);
-    for(const auto &id:selected)displaySelection<<QString::fromStdString(id);
-    setProperty("resultReviewOrder",displayOrder);setProperty("resultReviewSelection",displaySelection);
-    setProperty("resultReviewActive",active);setProperty("resultReviewManual",manual);
-    if(auto *scene=findChild<QWidget*>("layerReviewScene"))scene->update();
+    const bool onlyActiveChanged =
+        impl_->hasResultContourStateCache &&
+        impl_->lastResultOrder == order &&
+        impl_->lastResultSelection == selected &&
+        impl_->lastResultManual == manual &&
+        impl_->lastResultSimActive == impl_->simActive;
+
+    if (onlyActiveChanged && impl_->lastResultActive == active) {
+        return;
+    }
+
+    if (onlyActiveChanged) {
+        setProperty("resultReviewActive", active);
+    } else {
+        QStringList displayOrder, displaySelection;
+        displayOrder.reserve(static_cast<int>(order.size()));
+        for (const auto &id : order) displayOrder << QString::fromStdString(id);
+        displaySelection.reserve(static_cast<int>(selected.size()));
+        for (const auto &id : selected) displaySelection << QString::fromStdString(id);
+        setProperty("resultReviewOrder", displayOrder);
+        setProperty("resultReviewSelection", displaySelection);
+        setProperty("resultReviewActive", active);
+        setProperty("resultReviewManual", manual);
+    }
+    if (auto *scene = findChild<QWidget*>("layerReviewScene")) scene->update();
 #ifdef LTC_HAS_OCCT
-    if(impl_->context.IsNull() || impl_->view.IsNull())return;
-    impl_->applyTubeVisibility();
-    for(const auto &[fid,id]:impl_->resultFeatureContour) {
-        const auto position=std::find(order.begin(),order.end(),id.toStdString());
-        const bool picked=position!=order.end();
-        const bool marked=selected.contains(id.toStdString());
-        const bool current=id==active;
-        const auto shapes=impl_->featureIdToShapeIdx.find(fid);
-        if(shapes!=impl_->featureIdToShapeIdx.end())for(int index:shapes->second) {
-            auto &shape=impl_->toolpathShapes[index];
-            const auto rawColor=manual?Quantity_Color(picked?Quantity_NOC_GREEN:Quantity_NOC_GRAY50):
-                marked?Quantity_Color(Quantity_NOC_YELLOW):impl_->toolpathBaseColors[index];
-            const auto cwIt=impl_->camWires.find(index);
-            const bool isRaw=(cwIt!=impl_->camWires.end()&&cwIt->second.rawReference);
-            const auto color=impl_->adaptWireColor(rawColor,isRaw);
-            shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(color,
-                marked||current?Aspect_TOL_DASH:Aspect_TOL_SOLID,shape->Width()));
-            impl_->context->Redisplay(shape,Standard_False);
+    if (impl_->context.IsNull() || impl_->view.IsNull()) return;
+    const QString prevActive = impl_->lastResultActive;
+    auto updateContourVisual = [&](int fid, const QString &id) {
+        const std::string idStr = id.toStdString();
+        const auto position = std::find(order.begin(), order.end(), idStr);
+        const bool picked = position != order.end();
+        const bool marked = selected.contains(idStr);
+        const bool current = (id == active);
+        const auto shapes = impl_->featureIdToShapeIdx.find(fid);
+        if (shapes != impl_->featureIdToShapeIdx.end()) {
+            for (int index : shapes->second) {
+                auto &shape = impl_->toolpathShapes[index];
+                const auto rawColor = manual ? Quantity_Color(picked ? Quantity_NOC_GREEN : Quantity_NOC_GRAY50)
+                    : marked ? Quantity_Color(Quantity_NOC_YELLOW) : impl_->toolpathBaseColors[index];
+                const auto cwIt = impl_->camWires.find(index);
+                const bool isRaw = (cwIt != impl_->camWires.end() && cwIt->second.rawReference);
+                const auto color = impl_->adaptWireColor(rawColor, isRaw);
+                shape->Attributes()->SetWireAspect(new Prs3d_LineAspect(color,
+                    (marked || current) ? Aspect_TOL_DASH : Aspect_TOL_SOLID, shape->Width()));
+                impl_->context->Redisplay(shape, Standard_False);
+                if (impl_->simActive && !impl_->currentSimChuckDatum.IsNull()) {
+                    setVisualTransformOnly(shape, impl_->currentSimChuckDatum);
+                }
+            }
         }
-        for(auto &label:impl_->serialLabels)if(label.featureId==fid) {
+        if (onlyActiveChanged && impl_->simActive) {
+            // While dynamic simulation is active, legacyArrow is always false so label text/CSS never changes.
+            return;
+        }
+        for (auto &label : impl_->serialLabels) {
+            if (label.featureId != fid || !label.widget) continue;
             label.selected = marked;
-            const int ordNum = manual ? label.resultOrdinal : static_cast<int>(std::distance(order.begin(),position))+1;
+            const int ordNum = manual ? label.resultOrdinal : static_cast<int>(std::distance(order.begin(), position)) + 1;
             if (label.yellowSublabel) {
                 const int us = label.customResultText.indexOf('_');
                 const QString suffix = us >= 0 ? label.customResultText.mid(us) : QString();
                 label.widget->setText(picked ? QString("%1%2").arg(ordNum).arg(suffix) : QString());
                 label.widget->setStyleSheet(impl_->serialStyle(marked, true));
+                label.widget->adjustSize();
             } else {
                 const bool legacyArrow = current && !impl_->simActive;
                 label.widget->setText(picked ? QString(legacyArrow ? "▼ %1" : "%1").arg(ordNum) : QString());
@@ -2612,17 +3324,49 @@ void TubeViewerWidget::showResultContourState(const std::vector<std::string>& or
                         ? QStringLiteral("QLabel {color:#DC2626;background:#FEE2E2;border:1px solid #DC2626;padding:0px 3px;border-radius:2px;font-weight:bold;}")
                         : QStringLiteral("QLabel {color:#ff3b30;background:black;}"))
                     : impl_->serialStyle(marked, false));
+                label.widget->adjustSize();
             }
         }
+    };
+
+    if (onlyActiveChanged) {
+        for (const auto &[fid, id] : impl_->resultFeatureContour) {
+            if (id == prevActive || id == active) {
+                updateContourVisual(fid, id);
+            }
+        }
+        impl_->lastResultActive = active;
+        if (redraw) {
+            if (!impl_->simActive) impl_->invalidateOverlayProjCache();
+            impl_->updateSerialLabelPositions();
+            update();
+        }
+        return;
     }
-    impl_->updateSerialLabelPositions();impl_->safeRedraw();update();
-    if(auto *scene=findChild<QWidget*>("layerReviewScene")) {
+
+    impl_->applyTubeVisibility();
+    for (const auto &[fid, id] : impl_->resultFeatureContour) {
+        updateContourVisual(fid, id);
+    }
+    impl_->hasResultContourStateCache = true;
+    impl_->lastResultOrder = order;
+    impl_->lastResultSelection = selected;
+    impl_->lastResultActive = active;
+    impl_->lastResultManual = manual;
+    impl_->lastResultSimActive = impl_->simActive;
+    impl_->invalidateOverlayProjCache();
+    impl_->updateSerialLabelPositions();
+    if (redraw) {
+        impl_->safeRedraw();
+        update();
+    }
+    if (auto *scene = findChild<QWidget*>("layerReviewScene")) {
         scene->raise();
-        for(const auto &name:{"placementStrip","camPlayback","manualSortBar"})
-            if(auto *control=findChild<QWidget*>(name);control&&!control->isHidden())control->raise();
+        for (const auto &name : {"placementStrip", "camPlayback", "manualSortBar"})
+            if (auto *control = findChild<QWidget*>(name); control && !control->isHidden()) control->raise();
     }
 #else
-    (void)order;(void)selected;(void)active;
+    (void)order; (void)selected; (void)active; (void)redraw;
 #endif
 }
 
@@ -2773,14 +3517,28 @@ void TubeViewerWidget::setShowOriginAxes(bool visible) {
 
 void TubeViewerWidget::setShowFeatureLabels(bool visible) {
     impl_->showFeatureLabels = visible;
+    impl_->invalidateOverlayProjCache();
     impl_->applyFeatureLabelsVisibility();
     update();
 }
 
 void TubeViewerWidget::setShowPathStarts(bool visible) {
-    impl_->showPathStarts=visible;
+    impl_->showPathStarts = visible;
+    if (impl_->quickStartsBtn && impl_->quickStartsBtn->isChecked() != visible) {
+        impl_->quickStartsBtn->blockSignals(true);
+        impl_->quickStartsBtn->setChecked(visible);
+        impl_->quickStartsBtn->blockSignals(false);
+    }
+    impl_->invalidateOverlayProjCache();
+#ifdef LTC_HAS_OCCT
+    impl_->syncSimPathStartsGpu();
+#endif
     impl_->updateSerialLabelPositions();
     update();
+}
+
+bool TubeViewerWidget::showPathStarts() const {
+    return impl_->showPathStarts;
 }
 
 void TubeViewerWidget::setViewPreset(const QString& preset) {
@@ -2987,6 +3745,7 @@ void TubeViewerWidget::setActiveCuttingHeadPreset(const CuttingHeadPreset &prese
 #endif
     impl_->builtSimHeadPreset = {};
     impl_->simHeadUsing3DFile = false;
+    impl_->lastSimHeadColorState = -1;
 }
 
 void TubeViewerWidget::setSystemDisplayPrefs(CircleExpressionMode circleMode, SystemUnitMode unitMode) {
@@ -3002,429 +3761,807 @@ void TubeViewerWidget::setSystemDisplayPrefs(CircleExpressionMode circleMode, Sy
 void TubeViewerWidget::applyDynamicSimulationPose(const SimPose4Axis &pose,
                                                   const std::vector<SimPolylineChain> &travelLinks,
                                                   const QString &headModel) {
+    applyDynamicSimulationPoseImpl(nullptr, pose, travelLinks, headModel);
+}
+
+void TubeViewerWidget::applyDynamicSimulationPose(const SimTrajectory4Axis &traj,
+                                                  const SimPose4Axis &pose,
+                                                  const QString &headModel) {
+    if (!traj.valid) {
+        clearDynamicSimulationPose();
+        return;
+    }
+    applyDynamicSimulationPoseImpl(&traj, pose, traj.travelLinks, headModel);
+}
+
+void TubeViewerWidget::applyDynamicSimulationPoseImpl(const SimTrajectory4Axis *trajOrNull,
+                                                      const SimPose4Axis &pose,
+                                                      const std::vector<SimPolylineChain> &travelLinks,
+                                                      const QString &headModel) {
     if (!pose.valid) {
         clearDynamicSimulationPose();
         return;
     }
-    impl_->simActive = true;
-    impl_->simChuckDeg = pose.chuckRotationDeg;
-    impl_->simHeadModel = headModel.isEmpty()
-                              ? (impl_->activeHeadPreset.name.empty()
-                                     ? QStringLiteral("BC.BM03E.1002")
-                                     : QString::fromStdString(impl_->activeHeadPreset.name))
-                              : headModel;
-    impl_->lastSimPose = pose;
-    impl_->simWhiteTrailCount = static_cast<int>(pose.completedCutTrails.size());
-    impl_->simTravelWireCount = static_cast<int>(travelLinks.size());
+        impl_->simActive = true;
+        impl_->simChuckDeg = pose.chuckRotationDeg;
+        impl_->simHeadModel = headModel.isEmpty()
+                                  ? (impl_->activeHeadPreset.name.empty()
+                                         ? QStringLiteral("BC.BM03E.1002")
+                                         : QString::fromStdString(impl_->activeHeadPreset.name))
+                                  : headModel;
+        impl_->lastSimPose = pose;
+        impl_->simWhiteTrailCount = (trajOrNull != nullptr)
+            ? pose.completedTrailCount
+            : (pose.completedTrailCount > 0 ? pose.completedTrailCount
+                                            : static_cast<int>(pose.completedCutTrails.size()));
+        impl_->simTravelWireCount = static_cast<int>(travelLinks.size());
 
-    if (impl_->simCollisionBanner) {
-        if (pose.headCollision) {
-            const QString reason = pose.collisionDetail.empty()
-                                       ? QStringLiteral("Head-section clearance violation")
-                                       : QString::fromStdString(pose.collisionDetail);
-            impl_->simCollisionBanner->setText(
-                QStringLiteral("⚠ Head collision (%1): %2").arg(impl_->simHeadModel, reason));
-            impl_->simCollisionBanner->adjustSize();
-            const int bannerY = (impl_->floatingViewBar && impl_->floatingViewBar->isVisible()) ? 44 : 10;
-            impl_->simCollisionBanner->move(qMax(12, width() - impl_->simCollisionBanner->width() - 14), bannerY);
-            impl_->simCollisionBanner->show();
-            impl_->simCollisionBanner->raise();
-        } else {
-            impl_->simCollisionBanner->hide();
+        if (impl_->simCollisionBanner) {
+            if (pose.headCollision) {
+                const QString reason = pose.collisionDetail.empty()
+                                           ? QStringLiteral("Head-section clearance violation")
+                                           : QString::fromStdString(pose.collisionDetail);
+                const QString bannerText = QStringLiteral("⚠ Head collision (%1): %2").arg(impl_->simHeadModel, reason);
+                if (impl_->simCollisionBanner->text() != bannerText || impl_->simCollisionBanner->isHidden()) {
+                    impl_->simCollisionBanner->setText(bannerText);
+                    impl_->simCollisionBanner->adjustSize();
+                    const int bannerY = (impl_->floatingViewBar && impl_->floatingViewBar->isVisible()) ? 44 : 10;
+                    impl_->simCollisionBanner->move(qMax(12, width() - impl_->simCollisionBanner->width() - 14), bannerY);
+                    impl_->simCollisionBanner->show();
+                    impl_->simCollisionBanner->raise();
+                }
+            } else if (!impl_->simCollisionBanner->isHidden()) {
+                impl_->simCollisionBanner->hide();
+            }
         }
-    }
 
 #ifdef LTC_HAS_OCCT
-    if (!impl_->initialized || impl_->context.IsNull() || impl_->view.IsNull()) return;
+        if (!impl_->initialized || impl_->context.IsNull() || impl_->view.IsNull()) return;
+        QElapsedTimer profTimer;
+        profTimer.start();
+        auto markMs = [&]() {
+            const double ms = profTimer.nsecsElapsed() / 1e6;
+            profTimer.restart();
+            return ms;
+        };
 
-    // 1. Lazily create or rebuild 3D cutting head along +Y_cam from activeHeadPreset (associated 3D file or multi-tier revolution)
-    if (!impl_->simHeadShape.IsNull() && !(impl_->builtSimHeadPreset == impl_->activeHeadPreset)) {
-        impl_->context->Remove(impl_->simHeadShape, Standard_False);
-        impl_->simHeadShape.Nullify();
-    }
-    if (impl_->simHeadShape.IsNull()) {
-        TopoDS_Shape loaded3D;
-        impl_->simHeadUsing3DFile = false;
-        if (!impl_->activeHeadPreset.associated3DFile.empty()) {
-            try {
-                const auto p = std::filesystem::u8path(impl_->activeHeadPreset.associated3DFile);
-                if (std::filesystem::exists(p) && std::filesystem::is_regular_file(p)) {
-                    QString ext = QString::fromStdWString(p.extension().wstring()).toLower();
-                    const QByteArray utf8Path = QString::fromStdWString(p.wstring()).toUtf8();
-                    if (ext == QStringLiteral(".step") || ext == QStringLiteral(".stp")) {
-                        STEPControl_Reader reader;
-                        if (reader.ReadFile(utf8Path.constData()) == IFSelect_RetDone) {
-                            reader.TransferRoots();
-                            loaded3D = reader.OneShape();
-                        }
-                    } else if (ext == QStringLiteral(".igs") || ext == QStringLiteral(".iges")) {
-                        IGESControl_Reader reader;
-                        if (reader.ReadFile(utf8Path.constData()) == IFSelect_RetDone) {
-                            reader.TransferRoots();
-                            loaded3D = reader.OneShape();
-                        }
-                    } else if (ext == QStringLiteral(".brep") || ext == QStringLiteral(".brp")) {
-                        BRep_Builder bb;
-                        BRepTools::Read(loaded3D, utf8Path.constData(), bb);
-                    } else if (ext == QStringLiteral(".stl")) {
-                        QFile stlFile(QString::fromStdWString(p.wstring()));
-                        if (stlFile.open(QIODevice::ReadOnly)) {
-                            const QByteArray bytes = stlFile.readAll();
-                            BRep_Builder bb;
-                            TopoDS_Compound stlComp;
-                            bb.MakeCompound(stlComp);
-                            int triCount = 0;
-                            if (bytes.size() >= 84) {
-                                quint32 nTri = 0;
-                                std::memcpy(&nTri, bytes.constData() + 80, sizeof(quint32));
-                                if (static_cast<qint64>(84) + static_cast<qint64>(nTri) * 50 == bytes.size() && nTri > 0 && nTri <= 50000) {
-                                    for (quint32 t = 0; t < nTri; ++t) {
-                                        float v[9]{};
-                                        std::memcpy(v, bytes.constData() + 84 + t * 50 + 12, sizeof(v));
-                                        gp_Pnt a(v[0], v[1], v[2]), b(v[3], v[4], v[5]), c(v[6], v[7], v[8]);
-                                        if (a.Distance(b) > 1e-4 && b.Distance(c) > 1e-4 && c.Distance(a) > 1e-4) {
-                                            BRepBuilderAPI_MakePolygon poly(a, b, c, Standard_True);
-                                            if (poly.IsDone()) {
-                                                BRepBuilderAPI_MakeFace mf(poly.Wire(), Standard_True);
-                                                if (mf.IsDone()) {
-                                                    bb.Add(stlComp, mf.Face());
-                                                    ++triCount;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+        // 1. Lazily create or rebuild 3D cutting head along +Y_cam from activeHeadPreset (associated 3D file or multi-tier revolution)
+        if (!impl_->simHeadShape.IsNull() && !(impl_->builtSimHeadPreset == impl_->activeHeadPreset)) {
+            impl_->context->Remove(impl_->simHeadShape, Standard_False);
+            impl_->simHeadShape.Nullify();
+            impl_->lastSimHeadColorState = -1;
+        }
+        if (impl_->simHeadShape.IsNull()) {
+            TopoDS_Shape loaded3D;
+            impl_->simHeadUsing3DFile = false;
+            if (!impl_->activeHeadPreset.associated3DFile.empty()) {
+                try {
+                    const auto p = std::filesystem::u8path(impl_->activeHeadPreset.associated3DFile);
+                    if (std::filesystem::exists(p) && std::filesystem::is_regular_file(p)) {
+                        QString ext = QString::fromStdWString(p.extension().wstring()).toLower();
+                        const QByteArray utf8Path = QString::fromStdWString(p.wstring()).toUtf8();
+                        if (ext == QStringLiteral(".step") || ext == QStringLiteral(".stp")) {
+                            STEPControl_Reader reader;
+                            if (reader.ReadFile(utf8Path.constData()) == IFSelect_RetDone) {
+                                reader.TransferRoots();
+                                loaded3D = reader.OneShape();
                             }
-                            if (triCount == 0) {
-                                const QString text = QString::fromUtf8(bytes);
-                                const QStringList lines = text.split('\n');
-                                std::vector<gp_Pnt> cur;
-                                for (const QString &rawLine : lines) {
-                                    const QString trimmed = rawLine.trimmed();
-                                    if (trimmed.startsWith(QStringLiteral("vertex"), Qt::CaseInsensitive)) {
-                                        const QStringList parts = trimmed.split(' ', Qt::SkipEmptyParts);
-                                        if (parts.size() >= 4) {
-                                            cur.emplace_back(parts[1].toDouble(), parts[2].toDouble(), parts[3].toDouble());
-                                            if (cur.size() == 3) {
-                                                if (cur[0].Distance(cur[1]) > 1e-4 && cur[1].Distance(cur[2]) > 1e-4 &&
-                                                    cur[2].Distance(cur[0]) > 1e-4) {
-                                                    BRepBuilderAPI_MakePolygon poly(cur[0], cur[1], cur[2], Standard_True);
-                                                    if (poly.IsDone()) {
-                                                        BRepBuilderAPI_MakeFace mf(poly.Wire(), Standard_True);
-                                                        if (mf.IsDone()) {
-                                                            bb.Add(stlComp, mf.Face());
-                                                            ++triCount;
-                                                        }
+                        } else if (ext == QStringLiteral(".igs") || ext == QStringLiteral(".iges")) {
+                            IGESControl_Reader reader;
+                            if (reader.ReadFile(utf8Path.constData()) == IFSelect_RetDone) {
+                                reader.TransferRoots();
+                                loaded3D = reader.OneShape();
+                            }
+                        } else if (ext == QStringLiteral(".brep") || ext == QStringLiteral(".brp")) {
+                            BRep_Builder bb;
+                            BRepTools::Read(loaded3D, utf8Path.constData(), bb);
+                        } else if (ext == QStringLiteral(".stl")) {
+                            QFile stlFile(QString::fromStdWString(p.wstring()));
+                            if (stlFile.open(QIODevice::ReadOnly)) {
+                                const QByteArray bytes = stlFile.readAll();
+                                BRep_Builder bb;
+                                TopoDS_Compound stlComp;
+                                bb.MakeCompound(stlComp);
+                                int triCount = 0;
+                                if (bytes.size() >= 84) {
+                                    quint32 nTri = 0;
+                                    std::memcpy(&nTri, bytes.constData() + 80, sizeof(quint32));
+                                    if (static_cast<qint64>(84) + static_cast<qint64>(nTri) * 50 == bytes.size() && nTri > 0 && nTri <= 50000) {
+                                        for (quint32 t = 0; t < nTri; ++t) {
+                                            float v[9]{};
+                                            std::memcpy(v, bytes.constData() + 84 + t * 50 + 12, sizeof(v));
+                                            gp_Pnt a(v[0], v[1], v[2]), b(v[3], v[4], v[5]), c(v[6], v[7], v[8]);
+                                            if (a.Distance(b) > 1e-4 && b.Distance(c) > 1e-4 && c.Distance(a) > 1e-4) {
+                                                BRepBuilderAPI_MakePolygon poly(a, b, c, Standard_True);
+                                                if (poly.IsDone()) {
+                                                    BRepBuilderAPI_MakeFace mf(poly.Wire(), Standard_True);
+                                                    if (mf.IsDone()) {
+                                                        bb.Add(stlComp, mf.Face());
+                                                        ++triCount;
                                                     }
                                                 }
-                                                cur.clear();
                                             }
                                         }
                                     }
                                 }
+                                if (triCount == 0) {
+                                    const QString text = QString::fromUtf8(bytes);
+                                    const QStringList lines = text.split('\n');
+                                    std::vector<gp_Pnt> cur;
+                                    for (const QString &rawLine : lines) {
+                                        const QString trimmed = rawLine.trimmed();
+                                        if (trimmed.startsWith(QStringLiteral("vertex"), Qt::CaseInsensitive)) {
+                                            const QStringList parts = trimmed.split(' ', Qt::SkipEmptyParts);
+                                            if (parts.size() >= 4) {
+                                                cur.emplace_back(parts[1].toDouble(), parts[2].toDouble(), parts[3].toDouble());
+                                                if (cur.size() == 3) {
+                                                    if (cur[0].Distance(cur[1]) > 1e-4 && cur[1].Distance(cur[2]) > 1e-4 &&
+                                                        cur[2].Distance(cur[0]) > 1e-4) {
+                                                        BRepBuilderAPI_MakePolygon poly(cur[0], cur[1], cur[2], Standard_True);
+                                                        if (poly.IsDone()) {
+                                                            BRepBuilderAPI_MakeFace mf(poly.Wire(), Standard_True);
+                                                            if (mf.IsDone()) {
+                                                                bb.Add(stlComp, mf.Face());
+                                                                ++triCount;
+                                                            }
+                                                        }
+                                                    }
+                                                    cur.clear();
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if (triCount > 0) loaded3D = stlComp;
                             }
-                            if (triCount > 0) loaded3D = stlComp;
+                        }
+                        if (!loaded3D.IsNull()) {
+                            Bnd_Box bbox;
+                            BRepBndLib::Add(loaded3D, bbox);
+                            if (!bbox.IsVoid()) {
+                                Standard_Real xmin = 0, ymin = 0, zmin = 0, xmax = 0, ymax = 0, zmax = 0;
+                                bbox.Get(xmin, ymin, zmin, xmax, ymax, zmax);
+                                gp_Trsf alignTip;
+                                alignTip.SetTranslation(gp_Vec(-0.5 * (xmin + xmax), -ymin, -0.5 * (zmin + zmax)));
+                                loaded3D = BRepBuilderAPI_Transform(loaded3D, alignTip, Standard_True).Shape();
+                                impl_->simHeadUsing3DFile = true;
+                            } else {
+                                loaded3D.Nullify();
+                            }
                         }
                     }
-                    if (!loaded3D.IsNull()) {
-                        Bnd_Box bbox;
-                        BRepBndLib::Add(loaded3D, bbox);
-                        if (!bbox.IsVoid()) {
-                            Standard_Real xmin = 0, ymin = 0, zmin = 0, xmax = 0, ymax = 0, zmax = 0;
-                            bbox.Get(xmin, ymin, zmin, xmax, ymax, zmax);
-                            gp_Trsf alignTip;
-                            alignTip.SetTranslation(gp_Vec(-0.5 * (xmin + xmax), -ymin, -0.5 * (zmin + zmax)));
-                            loaded3D = BRepBuilderAPI_Transform(loaded3D, alignTip, Standard_True).Shape();
-                            impl_->simHeadUsing3DFile = true;
-                        } else {
-                            loaded3D.Nullify();
-                        }
+                } catch (...) {
+                    loaded3D.Nullify();
+                }
+            }
+
+            TopoDS_Shape finalHeadShape = loaded3D;
+            if (finalHeadShape.IsNull()) {
+                BRep_Builder builder;
+                TopoDS_Compound headComp;
+                builder.MakeCompound(headComp);
+                // Focal laser beam tip (-1.2 .. 0.0)
+                builder.Add(headComp, BRepPrimAPI_MakeCylinder(
+                    gp_Ax2(gp_Pnt(0.0, -1.2, 0.0), gp_Dir(0.0, 1.0, 0.0)), 0.85, 1.2).Shape());
+
+                const auto &tiers = impl_->activeHeadPreset.tiers.empty()
+                                        ? builtinCuttingHeadPresets().front().tiers
+                                        : impl_->activeHeadPreset.tiers;
+                double cumY = 0.0;
+                for (std::size_t rev = 0; rev < tiers.size(); ++rev) {
+                    const auto &tier = tiers[tiers.size() - 1 - rev];
+                    const double rBot = std::max(0.4, 0.5 * tier.bottomDiaMm);
+                    const double rTop = std::max(0.4, 0.5 * tier.topDiaMm);
+                    const double h = std::max(0.2, tier.heightMm);
+                    if (std::abs(rTop - rBot) <= 1e-4) {
+                        builder.Add(headComp, BRepPrimAPI_MakeCylinder(
+                            gp_Ax2(gp_Pnt(0.0, cumY, 0.0), gp_Dir(0.0, 1.0, 0.0)), rBot, h).Shape());
+                    } else {
+                        builder.Add(headComp, BRepPrimAPI_MakeCone(
+                            gp_Ax2(gp_Pnt(0.0, cumY, 0.0), gp_Dir(0.0, 1.0, 0.0)), rBot, rTop, h).Shape());
                     }
+                    cumY += h;
                 }
-            } catch (...) {
-                loaded3D.Nullify();
+                finalHeadShape = headComp;
             }
-        }
 
-        TopoDS_Shape finalHeadShape = loaded3D;
-        if (finalHeadShape.IsNull()) {
-            BRep_Builder builder;
-            TopoDS_Compound headComp;
-            builder.MakeCompound(headComp);
-            // Focal laser beam tip (-1.2 .. 0.0)
-            builder.Add(headComp, BRepPrimAPI_MakeCylinder(
-                gp_Ax2(gp_Pnt(0.0, -1.2, 0.0), gp_Dir(0.0, 1.0, 0.0)), 0.85, 1.2).Shape());
-
-            const auto &tiers = impl_->activeHeadPreset.tiers.empty()
-                                    ? builtinCuttingHeadPresets().front().tiers
-                                    : impl_->activeHeadPreset.tiers;
-            double cumY = 0.0;
-            for (std::size_t rev = 0; rev < tiers.size(); ++rev) {
-                const auto &tier = tiers[tiers.size() - 1 - rev];
-                const double rBot = std::max(0.4, 0.5 * tier.bottomDiaMm);
-                const double rTop = std::max(0.4, 0.5 * tier.topDiaMm);
-                const double h = std::max(0.2, tier.heightMm);
-                if (std::abs(rTop - rBot) <= 1e-4) {
-                    builder.Add(headComp, BRepPrimAPI_MakeCylinder(
-                        gp_Ax2(gp_Pnt(0.0, cumY, 0.0), gp_Dir(0.0, 1.0, 0.0)), rBot, h).Shape());
-                } else {
-                    builder.Add(headComp, BRepPrimAPI_MakeCone(
-                        gp_Ax2(gp_Pnt(0.0, cumY, 0.0), gp_Dir(0.0, 1.0, 0.0)), rBot, rTop, h).Shape());
-                }
-                cumY += h;
-            }
-            finalHeadShape = headComp;
-        }
-
-        impl_->builtSimHeadPreset = impl_->activeHeadPreset;
-        impl_->simHeadShape = new AIS_Shape(finalHeadShape);
-        ++impl_->simDynamicShapeAllocCount;
-        impl_->simHeadShape->SetZLayer(Graphic3d_ZLayerId_Top);
-        impl_->simHeadShape->Attributes()->SetFaceBoundaryDraw(Standard_True);
-        impl_->simHeadShape->Attributes()->SetFaceBoundaryAspect(
-            new Prs3d_LineAspect(Quantity_Color(0.08, 0.02, 0.02, Quantity_TOC_RGB), Aspect_TOL_SOLID, 1.2));
-        impl_->context->Display(impl_->simHeadShape, AIS_Shaded, -1, Standard_False);
-    }
-
-    Quantity_Color headCol(0.92, 0.02, 0.02, Quantity_TOC_RGB); // TubeKit bright red Cut/Lead
-    double headTransp = 0.0;
-    if (pose.headCollision) {
-        headCol = Quantity_Color(1.0, 0.06, 0.35, Quantity_TOC_RGB);
-    } else if (pose.role == SimMotionRole::Mark) {
-        headCol = Quantity_Color(1.0, 0.62, 0.0, Quantity_TOC_RGB);
-    } else if (pose.role == SimMotionRole::Travel || pose.role == SimMotionRole::MicrojointGap) {
-        headCol = Quantity_Color(0.75, 0.25, 0.20, Quantity_TOC_RGB);
-        headTransp = 0.18;
-    }
-    impl_->simHeadShape->SetColor(headCol);
-    impl_->simHeadShape->SetTransparency(headTransp);
-    gp_Trsf headTrsf;
-    headTrsf.SetTranslation(gp_Vec(pose.worldHeadTip.x, pose.worldHeadTip.y, pose.worldHeadTip.z));
-    impl_->context->SetLocation(impl_->simHeadShape, TopLoc_Location(headTrsf));
-    impl_->context->Redisplay(impl_->simHeadShape, Standard_False);
-
-    // 2. Rotate tube, nested placement bodies, and contour wires by rotary chuck A around X_cam
-    gp_Trsf chuckRot;
-    chuckRot.SetRotation(gp_Ax1(gp_Pnt(0.0, 0.0, 0.0), gp_Dir(1.0, 0.0, 0.0)),
-                         pose.chuckRotationDeg * M_PI / 180.0);
-    const TopLoc_Location chuckLoc(chuckRot);
-    if (!impl_->tubeShape.IsNull()) impl_->context->SetLocation(impl_->tubeShape, chuckLoc);
-    for (const auto &body : impl_->resultBodies) {
-        if (!body.shape.IsNull()) impl_->context->SetLocation(body.shape, chuckLoc);
-    }
-    for (const auto &wire : impl_->toolpathShapes) {
-        if (!wire.IsNull()) impl_->context->SetLocation(wire, chuckLoc);
-    }
-    for (const auto &ov : impl_->viewOverlays) {
-        if (!ov.IsNull()) impl_->context->SetLocation(ov, chuckLoc);
-    }
-    if (!impl_->originAxes.IsNull()) {
-        impl_->context->SetLocation(impl_->originAxes, chuckLoc);
-    }
-    if (!impl_->chuckShape.IsNull()) {
-        impl_->context->SetLocation(impl_->chuckShape, chuckLoc);
-    }
-    if (!impl_->deadZoneShape.IsNull()) {
-        impl_->context->SetLocation(impl_->deadZoneShape, chuckLoc);
-    }
-
-    // 3. Render progressive bright white (#ffffff) completed cut/mark trail (reusing AIS_Shape & VBOs)
-    std::size_t totalTrailPts = 0;
-    Vec3 trailTip{0.0, 0.0, 0.0};
-    for (const auto &ch : pose.completedCutTrails) {
-        if (ch.size() >= 2) {
-            totalTrailPts += ch.size();
-            trailTip = ch.back();
-        }
-    }
-    const auto trailKey = std::make_tuple(pose.completedCutTrails.size(), totalTrailPts,
-                                          std::round(trailTip.x * 1e4), std::round(trailTip.y * 1e4),
-                                          std::round(trailTip.z * 1e4));
-    if (totalTrailPts == 0) {
-        if (!impl_->simWhiteTrailShape.IsNull()) {
-            impl_->context->Erase(impl_->simWhiteTrailShape, Standard_False);
-        }
-        impl_->lastTrailGeomKey = {0, 0, 0.0, 0.0, 0.0};
-    } else {
-        if (impl_->simWhiteTrailShape.IsNull() || trailKey != impl_->lastTrailGeomKey) {
-            BRep_Builder builder;
-            TopoDS_Compound trailComp;
-            builder.MakeCompound(trailComp);
-            int edgeAdded = 0;
-            for (const auto &chain : pose.completedCutTrails) {
-                if (chain.size() < 2) continue;
-                BRepBuilderAPI_MakeWire mw;
-                for (std::size_t i = 0; i + 1 < chain.size(); ++i) {
-                    const gp_Pnt p0(chain[i].x, chain[i].y, chain[i].z);
-                    const gp_Pnt p1(chain[i + 1].x, chain[i + 1].y, chain[i + 1].z);
-                    if (p0.Distance(p1) <= 1e-5) continue;
-                    mw.Add(BRepBuilderAPI_MakeEdge(p0, p1));
-                    ++edgeAdded;
-                }
-                if (mw.IsDone()) builder.Add(trailComp, mw.Wire());
-            }
-            if (edgeAdded > 0) {
-                if (impl_->simWhiteTrailShape.IsNull()) {
-                    impl_->simWhiteTrailShape = new AIS_Shape(trailComp);
-                    ++impl_->simDynamicShapeAllocCount;
-                    impl_->simWhiteTrailShape->SetZLayer(Graphic3d_ZLayerId_Top);
-                    const Quantity_Color trailCol = impl_->isLightViewport()
-                        ? Quantity_Color(0.06, 0.09, 0.16, Quantity_TOC_sRGB)
-                        : Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB);
-                    impl_->simWhiteTrailShape->Attributes()->SetWireAspect(
-                        new Prs3d_LineAspect(trailCol, Aspect_TOL_SOLID, 3.6));
-                    impl_->context->Display(impl_->simWhiteTrailShape, AIS_WireFrame, -1, Standard_False);
-                } else {
-                    impl_->simWhiteTrailShape->SetShape(trailComp);
-                    impl_->context->Display(impl_->simWhiteTrailShape, AIS_WireFrame, -1, Standard_False);
-                    impl_->context->Redisplay(impl_->simWhiteTrailShape, Standard_False);
-                }
-                impl_->lastTrailGeomKey = trailKey;
-            }
-        }
-        if (!impl_->simWhiteTrailShape.IsNull()) {
-            impl_->context->SetLocation(impl_->simWhiteTrailShape, chuckLoc);
-        }
-    }
-
-    // 4. Render dashed lifted rapid Travel air-links (reusing cached AIS_Shape across trajectory ticks)
-    const bool showTravelLinks = !travelLinks.empty() &&
-        (pose.role == SimMotionRole::Travel || pose.role == SimMotionRole::MicrojointGap ||
-         (impl_->viewFlags.contains("travel") && impl_->viewFlags.at("travel")));
-    if (!showTravelLinks) {
-        if (!impl_->simTravelShape.IsNull() && impl_->simTravelDisplayed) {
-            impl_->context->Erase(impl_->simTravelShape, Standard_False);
-            impl_->simTravelDisplayed = false;
-        }
-    } else {
-        std::size_t totalTravelPts = 0;
-        Vec3 travelEnd{0.0, 0.0, 0.0};
-        for (const auto &tl : travelLinks) {
-            if (tl.points.size() >= 2) {
-                totalTravelPts += tl.points.size();
-                travelEnd = tl.points.back();
-            }
-        }
-        const auto travelKey = std::make_tuple(travelLinks.size(), totalTravelPts,
-                                               std::round(travelEnd.x * 1e3), std::round(travelEnd.y * 1e3),
-                                               std::round(travelEnd.z * 1e3));
-        if (impl_->simTravelShape.IsNull() || travelKey != impl_->lastTravelGeomKey) {
-            BRep_Builder builder;
-            TopoDS_Compound travelComp;
-            builder.MakeCompound(travelComp);
-            int tEdges = 0;
-            for (const auto &tl : travelLinks) {
-                if (tl.points.size() < 2) continue;
-                BRepBuilderAPI_MakeWire mw;
-                for (std::size_t i = 0; i + 1 < tl.points.size(); ++i) {
-                    const gp_Pnt p0(tl.points[i].x, tl.points[i].y, tl.points[i].z);
-                    const gp_Pnt p1(tl.points[i + 1].x, tl.points[i + 1].y, tl.points[i + 1].z);
-                    if (p0.Distance(p1) <= 1e-5) continue;
-                    mw.Add(BRepBuilderAPI_MakeEdge(p0, p1));
-                    ++tEdges;
-                }
-                if (mw.IsDone()) builder.Add(travelComp, mw.Wire());
-            }
-            if (tEdges > 0) {
-                if (impl_->simTravelShape.IsNull()) {
-                    impl_->simTravelShape = new AIS_Shape(travelComp);
-                    ++impl_->simDynamicShapeAllocCount;
-                    impl_->simTravelShape->SetZLayer(Graphic3d_ZLayerId_Top);
-                    const Quantity_Color travCol = impl_->isLightViewport()
-                        ? Quantity_Color(0.706, 0.325, 0.035, Quantity_TOC_sRGB)
-                        : Quantity_Color(1.0, 0.85, 0.15, Quantity_TOC_RGB);
-                    impl_->simTravelShape->Attributes()->SetWireAspect(
-                        new Prs3d_LineAspect(travCol, Aspect_TOL_DASH, 1.5));
-                } else {
-                    impl_->simTravelShape->SetShape(travelComp);
-                    impl_->context->Redisplay(impl_->simTravelShape, Standard_False);
-                }
-                impl_->lastTravelGeomKey = travelKey;
-            }
-        }
-        if (!impl_->simTravelShape.IsNull()) {
-            if (!impl_->simTravelDisplayed) {
-                impl_->context->Display(impl_->simTravelShape, AIS_WireFrame, -1, Standard_False);
-                impl_->simTravelDisplayed = true;
-            }
-            impl_->context->SetLocation(impl_->simTravelShape, chuckLoc);
-        }
-    }
-
-    // 5. Render 3D collision warning ring at nozzle zone (reusing canonical cylinder via SetLocation)
-    if (!pose.headCollision) {
-        if (!impl_->simCollisionRingShape.IsNull() && impl_->simCollisionRingDisplayed) {
-            impl_->context->Erase(impl_->simCollisionRingShape, Standard_False);
-            impl_->simCollisionRingDisplayed = false;
-        }
-    } else {
-        if (impl_->simCollisionRingShape.IsNull()) {
-            TopoDS_Shape ring = BRepPrimAPI_MakeCylinder(
-                gp_Ax2(gp_Pnt(0.0, 12.0, 0.0), gp_Dir(0.0, 1.0, 0.0)),
-                16.0, 3.0).Shape();
-            impl_->simCollisionRingShape = new AIS_Shape(ring);
+            impl_->builtSimHeadPreset = impl_->activeHeadPreset;
+            impl_->simHeadShape = new AIS_Shape(finalHeadShape);
             ++impl_->simDynamicShapeAllocCount;
-            impl_->simCollisionRingShape->SetZLayer(Graphic3d_ZLayerId_Top);
-            impl_->simCollisionRingShape->SetColor(Quantity_Color(1.0, 0.08, 0.08, Quantity_TOC_RGB));
-            impl_->simCollisionRingShape->SetTransparency(0.35);
+            impl_->simHeadShape->SetZLayer(Graphic3d_ZLayerId_Top);
+            impl_->simHeadShape->Attributes()->SetFaceBoundaryDraw(Standard_True);
+            impl_->simHeadShape->Attributes()->SetFaceBoundaryAspect(
+                new Prs3d_LineAspect(Quantity_Color(0.08, 0.02, 0.02, Quantity_TOC_RGB), Aspect_TOL_SOLID, 1.2));
+            impl_->context->Display(impl_->simHeadShape, AIS_Shaded, -1, Standard_False);
+            impl_->lastSimHeadColorState = -1;
         }
-        gp_Trsf ringTrsf;
-        ringTrsf.SetTranslation(gp_Vec(pose.worldHeadTip.x, pose.worldHeadTip.y, pose.worldHeadTip.z));
-        if (!impl_->simCollisionRingDisplayed) {
-            impl_->context->Display(impl_->simCollisionRingShape, AIS_Shaded, -1, Standard_False);
-            impl_->simCollisionRingDisplayed = true;
-        }
-        impl_->context->SetLocation(impl_->simCollisionRingShape, TopLoc_Location(ringTrsf));
-    }
 
-    impl_->updateSerialLabelPositions();
-    impl_->safeRedraw();
-    update();
+        int headColorState = 0;
+        Quantity_Color headCol(0.92, 0.02, 0.02, Quantity_TOC_RGB); // TubeKit bright red Cut/Lead
+        double headTransp = 0.0;
+        if (pose.headCollision) {
+            headColorState = 3;
+            headCol = Quantity_Color(1.0, 0.06, 0.35, Quantity_TOC_RGB);
+        } else if (pose.role == SimMotionRole::Mark) {
+            headColorState = 1;
+            headCol = Quantity_Color(1.0, 0.62, 0.0, Quantity_TOC_RGB);
+        } else if (pose.role == SimMotionRole::Travel || pose.role == SimMotionRole::MicrojointGap) {
+            headColorState = 2;
+            headCol = Quantity_Color(0.75, 0.25, 0.20, Quantity_TOC_RGB);
+            headTransp = 0.18;
+        }
+        if (headColorState != impl_->lastSimHeadColorState) {
+            impl_->simHeadShape->SetColor(headCol);
+            impl_->simHeadShape->SetTransparency(headTransp);
+            impl_->context->Redisplay(impl_->simHeadShape, Standard_False);
+            impl_->lastSimHeadColorState = headColorState;
+        }
+        gp_Trsf headTrsf;
+        headTrsf.SetTranslation(gp_Vec(pose.worldHeadTip.x, pose.worldHeadTip.y, pose.worldHeadTip.z));
+        setVisualTransformOnly(impl_->simHeadShape, new TopLoc_Datum3D(headTrsf));
+        impl_->simProfHeadMs += markMs();
+
+        // 2. Rotate tube, nested placement bodies, and contour wires by rotary chuck A around X_cam
+        //    Uses direct Graphic3d_Structure transform (bypassing SelectMgr BVH walks) & skips unchanged angles.
+        const bool chuckChanged = !impl_->hasAppliedSimChuckDeg ||
+                                  impl_->currentSimChuckDatum.IsNull() ||
+                                  std::abs(pose.chuckRotationDeg - impl_->lastAppliedSimChuckDeg) > 1e-4;
+        if (chuckChanged) {
+            ++impl_->simProfChuckChanges;
+            gp_Trsf chuckRot;
+            chuckRot.SetRotation(gp_Ax1(gp_Pnt(0.0, 0.0, 0.0), gp_Dir(1.0, 0.0, 0.0)),
+                                 pose.chuckRotationDeg * M_PI / 180.0);
+            impl_->currentSimChuckDatum = new TopLoc_Datum3D(chuckRot);
+            const Handle(TopLoc_Datum3D) &chuckDatum = impl_->currentSimChuckDatum;
+            QElapsedTimer subT;
+            subT.start();
+            setVisualTransformOnly(impl_->tubeShape, chuckDatum);
+            for (const auto &body : impl_->resultBodies) {
+                setVisualTransformOnly(body.shape, chuckDatum);
+            }
+            impl_->simProfChuckBodiesMs += subT.nsecsElapsed() / 1e6;
+            subT.restart();
+            for (const auto &wire : impl_->toolpathShapes) {
+                setVisualTransformOnly(wire, chuckDatum);
+            }
+            impl_->simProfChuckWiresMs += subT.nsecsElapsed() / 1e6;
+            for (const auto &ov : impl_->viewOverlays) {
+                setVisualTransformOnly(ov, chuckDatum);
+            }
+            setVisualTransformOnly(impl_->originAxes, chuckDatum);
+            setVisualTransformOnly(impl_->chuckShape, chuckDatum);
+            setVisualTransformOnly(impl_->deadZoneShape, chuckDatum);
+            setVisualTransformOnly(impl_->simPathStartsObj, chuckDatum);
+            impl_->hasAppliedSimChuckDeg = true;
+            impl_->lastAppliedSimChuckDeg = pose.chuckRotationDeg;
+        }
+        const Handle(TopLoc_Datum3D) &chuckDatum = impl_->currentSimChuckDatum;
+        impl_->syncSimPathStartsGpu();
+        impl_->simProfChuckMs += markMs();
+
+        // 3. Render progressive completed cut/mark trail via 2-VBO zero-B-Rep split:
+        //    - simWhiteTrailObj: static VBO of strictly completed prior contours (rebuilt only 1x per contour!)
+        //    - simActiveTrailObj: tiny dynamic VBO of current active contour only (~10-150 segments = ~0.02 ms/frame)
+        const bool usePrecomputed =
+            trajOrNull != nullptr &&
+            pose.sampleIndex < trajOrNull->samplePrefixSegCount.size();
+        const bool useSplitVbo =
+            usePrecomputed &&
+            pose.sampleIndex < trajOrNull->sampleCompletedContourSegCount.size();
+        const Quantity_Color trailCol = impl_->isLightViewport()
+            ? Quantity_Color(0.06, 0.09, 0.16, Quantity_TOC_sRGB)
+            : Quantity_Color(1.0, 1.0, 1.0, Quantity_TOC_RGB);
+
+        if (useSplitVbo) {
+            const auto &segs = trajOrNull->precomputedKerfSegments;
+            const std::size_t preSegs = std::min(trajOrNull->samplePrefixSegCount[pose.sampleIndex], segs.size());
+            const std::size_t completedSegs =
+                std::min(trajOrNull->sampleCompletedContourSegCount[pose.sampleIndex], preSegs);
+            const std::size_t activeFullSegs = preSegs - completedSegs;
+            const std::size_t activeSegs = activeFullSegs + (pose.hasPartialTrailSegment ? 1u : 0u);
+
+            // 3a. Static completed-contours VBO (simWhiteTrailObj) — rebuilt ONLY when contour completes
+            if (completedSegs == 0) {
+                if (!impl_->simWhiteTrailObj.IsNull() && impl_->simWhiteTrailDisplayed) {
+                    impl_->context->Erase(impl_->simWhiteTrailObj, Standard_False);
+                    impl_->simWhiteTrailDisplayed = false;
+                }
+                impl_->lastCompletedTrailKey = {0, 0, 0};
+            } else {
+                bool staticNeedsLoc = chuckChanged;
+                const auto completedKey = std::make_tuple(
+                    reinterpret_cast<quintptr>(trajOrNull),
+                    trajOrNull->samples.size(),
+                    completedSegs);
+                if (impl_->simWhiteTrailObj.IsNull() || completedKey != impl_->lastCompletedTrailKey) {
+                    Handle(Graphic3d_ArrayOfSegments) segArr =
+                        new Graphic3d_ArrayOfSegments(static_cast<Standard_Integer>(completedSegs * 2));
+                    for (std::size_t i = 0; i < completedSegs; ++i) {
+                        const auto &s = segs[i];
+                        segArr->AddVertex(static_cast<Standard_ShortReal>(s.a.x),
+                                          static_cast<Standard_ShortReal>(s.a.y),
+                                          static_cast<Standard_ShortReal>(s.a.z));
+                        segArr->AddVertex(static_cast<Standard_ShortReal>(s.b.x),
+                                          static_cast<Standard_ShortReal>(s.b.y),
+                                          static_cast<Standard_ShortReal>(s.b.z));
+                    }
+                    if (segArr->VertexNumber() >= 2) {
+                        if (impl_->simWhiteTrailObj.IsNull()) {
+                            impl_->simWhiteTrailObj = new SimPolylineArrayObject(trailCol, Aspect_TOL_SOLID, 3.6);
+                            ++impl_->simDynamicShapeAllocCount;
+                            impl_->simWhiteTrailObj->SetZLayer(Graphic3d_ZLayerId_Top);
+                            impl_->simWhiteTrailObj->setSegments(segArr);
+                            impl_->context->Display(impl_->simWhiteTrailObj, 0, -1, Standard_False);
+                            impl_->simWhiteTrailDisplayed = true;
+                        } else {
+                            impl_->simWhiteTrailObj->setSegments(segArr);
+                            if (!impl_->simWhiteTrailDisplayed) {
+                                impl_->context->Display(impl_->simWhiteTrailObj, 0, -1, Standard_False);
+                                impl_->simWhiteTrailDisplayed = true;
+                            } else {
+                                impl_->context->Redisplay(impl_->simWhiteTrailObj, Standard_False);
+                            }
+                        }
+                        impl_->lastCompletedTrailKey = completedKey;
+                        staticNeedsLoc = true;
+                    }
+                } else if (!impl_->simWhiteTrailObj.IsNull() && !impl_->simWhiteTrailDisplayed) {
+                    impl_->context->Display(impl_->simWhiteTrailObj, 0, -1, Standard_False);
+                    impl_->simWhiteTrailDisplayed = true;
+                    staticNeedsLoc = true;
+                }
+                if (!impl_->simWhiteTrailObj.IsNull() && staticNeedsLoc) {
+                    setVisualTransformOnly(impl_->simWhiteTrailObj, chuckDatum);
+                }
+            }
+
+            // 3b. Active-contour dynamic VBO (simActiveTrailObj) — tiny slice [completedSegs .. preSegs) + partial
+            if (activeSegs == 0) {
+                if (!impl_->simActiveTrailObj.IsNull() && impl_->simActiveTrailDisplayed) {
+                    impl_->context->Erase(impl_->simActiveTrailObj, Standard_False);
+                    impl_->simActiveTrailDisplayed = false;
+                }
+                impl_->lastActiveTrailKey = {0, 0, 0, 0, 0.0, 0.0, 0.0};
+            } else {
+                bool activeNeedsLoc = chuckChanged;
+                const auto activeKey = std::make_tuple(
+                    reinterpret_cast<quintptr>(trajOrNull),
+                    completedSegs,
+                    preSegs,
+                    static_cast<std::size_t>(pose.hasPartialTrailSegment ? 1u : 0u),
+                    std::round(pose.surfacePos.x * 1e4),
+                    std::round(pose.surfacePos.y * 1e4),
+                    std::round(pose.surfacePos.z * 1e4));
+                if (impl_->simActiveTrailObj.IsNull() || activeKey != impl_->lastActiveTrailKey) {
+                    Handle(Graphic3d_ArrayOfSegments) segArr =
+                        new Graphic3d_ArrayOfSegments(static_cast<Standard_Integer>(activeSegs * 2));
+                    for (std::size_t i = completedSegs; i < preSegs; ++i) {
+                        const auto &s = segs[i];
+                        segArr->AddVertex(static_cast<Standard_ShortReal>(s.a.x),
+                                          static_cast<Standard_ShortReal>(s.a.y),
+                                          static_cast<Standard_ShortReal>(s.a.z));
+                        segArr->AddVertex(static_cast<Standard_ShortReal>(s.b.x),
+                                          static_cast<Standard_ShortReal>(s.b.y),
+                                          static_cast<Standard_ShortReal>(s.b.z));
+                    }
+                    if (pose.hasPartialTrailSegment) {
+                        segArr->AddVertex(static_cast<Standard_ShortReal>(pose.partialTrailStart.x),
+                                          static_cast<Standard_ShortReal>(pose.partialTrailStart.y),
+                                          static_cast<Standard_ShortReal>(pose.partialTrailStart.z));
+                        segArr->AddVertex(static_cast<Standard_ShortReal>(pose.surfacePos.x),
+                                          static_cast<Standard_ShortReal>(pose.surfacePos.y),
+                                          static_cast<Standard_ShortReal>(pose.surfacePos.z));
+                    }
+                    if (segArr->VertexNumber() >= 2) {
+                        if (impl_->simActiveTrailObj.IsNull()) {
+                            impl_->simActiveTrailObj = new SimPolylineArrayObject(trailCol, Aspect_TOL_SOLID, 3.6);
+                            // Logical single trail layer split across 2 VBOs (do not double-count allocs)
+                            impl_->simActiveTrailObj->SetZLayer(Graphic3d_ZLayerId_Top);
+                            impl_->simActiveTrailObj->setSegments(segArr);
+                            impl_->context->Display(impl_->simActiveTrailObj, 0, -1, Standard_False);
+                            impl_->simActiveTrailDisplayed = true;
+                        } else {
+                            impl_->simActiveTrailObj->setSegments(segArr);
+                            if (!impl_->simActiveTrailDisplayed) {
+                                impl_->context->Display(impl_->simActiveTrailObj, 0, -1, Standard_False);
+                                impl_->simActiveTrailDisplayed = true;
+                            } else {
+                                impl_->context->Redisplay(impl_->simActiveTrailObj, Standard_False);
+                            }
+                        }
+                        impl_->lastActiveTrailKey = activeKey;
+                        activeNeedsLoc = true;
+                    }
+                } else if (!impl_->simActiveTrailObj.IsNull() && !impl_->simActiveTrailDisplayed) {
+                    impl_->context->Display(impl_->simActiveTrailObj, 0, -1, Standard_False);
+                    impl_->simActiveTrailDisplayed = true;
+                    activeNeedsLoc = true;
+                }
+                if (!impl_->simActiveTrailObj.IsNull() && activeNeedsLoc) {
+                    setVisualTransformOnly(impl_->simActiveTrailObj, chuckDatum);
+                }
+            }
+        } else {
+            if (!impl_->simActiveTrailObj.IsNull() && impl_->simActiveTrailDisplayed) {
+                impl_->context->Erase(impl_->simActiveTrailObj, Standard_False);
+                impl_->simActiveTrailDisplayed = false;
+            }
+            impl_->lastActiveTrailKey = {0, 0, 0, 0, 0.0, 0.0, 0.0};
+
+            std::size_t totalTrailSegs = 0;
+            std::tuple<quintptr, std::size_t, std::size_t, double, double, double> trailKey{0, 0, 0, 0.0, 0.0, 0.0};
+            if (usePrecomputed) {
+                const std::size_t preSegs = trajOrNull->samplePrefixSegCount[pose.sampleIndex];
+                totalTrailSegs = preSegs + (pose.hasPartialTrailSegment ? 1u : 0u);
+                trailKey = std::make_tuple(
+                    reinterpret_cast<quintptr>(trajOrNull),
+                    trajOrNull->samples.size(),
+                    preSegs,
+                    std::round(pose.surfacePos.x * 1e4),
+                    std::round(pose.surfacePos.y * 1e4),
+                    std::round(pose.surfacePos.z * 1e4));
+            } else {
+                Vec3 trailTip{0.0, 0.0, 0.0};
+                for (const auto &ch : pose.completedCutTrails) {
+                    if (ch.size() >= 2) {
+                        totalTrailSegs += ch.size() - 1;
+                        trailTip = ch.back();
+                    }
+                }
+                trailKey = std::make_tuple(
+                    static_cast<quintptr>(0),
+                    pose.completedCutTrails.size(),
+                    totalTrailSegs,
+                    std::round(trailTip.x * 1e4),
+                    std::round(trailTip.y * 1e4),
+                    std::round(trailTip.z * 1e4));
+            }
+
+            if (totalTrailSegs == 0) {
+                if (!impl_->simWhiteTrailObj.IsNull() && impl_->simWhiteTrailDisplayed) {
+                    impl_->context->Erase(impl_->simWhiteTrailObj, Standard_False);
+                    impl_->simWhiteTrailDisplayed = false;
+                }
+                impl_->lastTrailGeomKey = {0, 0, 0, 0.0, 0.0, 0.0};
+            } else {
+                bool trailNeedsLoc = chuckChanged;
+                if (impl_->simWhiteTrailObj.IsNull() || trailKey != impl_->lastTrailGeomKey) {
+                    Handle(Graphic3d_ArrayOfSegments) segArr =
+                        new Graphic3d_ArrayOfSegments(static_cast<Standard_Integer>(totalTrailSegs * 2));
+                    if (usePrecomputed) {
+                        const std::size_t preSegs = trajOrNull->samplePrefixSegCount[pose.sampleIndex];
+                        const auto &segs = trajOrNull->precomputedKerfSegments;
+                        const std::size_t limit = std::min(preSegs, segs.size());
+                        for (std::size_t i = 0; i < limit; ++i) {
+                            const auto &s = segs[i];
+                            segArr->AddVertex(static_cast<Standard_ShortReal>(s.a.x),
+                                              static_cast<Standard_ShortReal>(s.a.y),
+                                              static_cast<Standard_ShortReal>(s.a.z));
+                            segArr->AddVertex(static_cast<Standard_ShortReal>(s.b.x),
+                                              static_cast<Standard_ShortReal>(s.b.y),
+                                              static_cast<Standard_ShortReal>(s.b.z));
+                        }
+                        if (pose.hasPartialTrailSegment) {
+                            segArr->AddVertex(static_cast<Standard_ShortReal>(pose.partialTrailStart.x),
+                                              static_cast<Standard_ShortReal>(pose.partialTrailStart.y),
+                                              static_cast<Standard_ShortReal>(pose.partialTrailStart.z));
+                            segArr->AddVertex(static_cast<Standard_ShortReal>(pose.surfacePos.x),
+                                              static_cast<Standard_ShortReal>(pose.surfacePos.y),
+                                              static_cast<Standard_ShortReal>(pose.surfacePos.z));
+                        }
+                    } else {
+                        for (const auto &chain : pose.completedCutTrails) {
+                            if (chain.size() < 2) continue;
+                            for (std::size_t i = 0; i + 1 < chain.size(); ++i) {
+                                const auto &a = chain[i];
+                                const auto &b = chain[i + 1];
+                                const double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+                                if (dx * dx + dy * dy + dz * dz <= 1e-10) continue;
+                                segArr->AddVertex(static_cast<Standard_ShortReal>(a.x),
+                                                  static_cast<Standard_ShortReal>(a.y),
+                                                  static_cast<Standard_ShortReal>(a.z));
+                                segArr->AddVertex(static_cast<Standard_ShortReal>(b.x),
+                                                  static_cast<Standard_ShortReal>(b.y),
+                                                  static_cast<Standard_ShortReal>(b.z));
+                            }
+                        }
+                    }
+
+                    if (segArr->VertexNumber() >= 2) {
+                        if (impl_->simWhiteTrailObj.IsNull()) {
+                            impl_->simWhiteTrailObj = new SimPolylineArrayObject(trailCol, Aspect_TOL_SOLID, 3.6);
+                            ++impl_->simDynamicShapeAllocCount;
+                            impl_->simWhiteTrailObj->SetZLayer(Graphic3d_ZLayerId_Top);
+                            impl_->simWhiteTrailObj->setSegments(segArr);
+                            impl_->context->Display(impl_->simWhiteTrailObj, 0, -1, Standard_False);
+                            impl_->simWhiteTrailDisplayed = true;
+                        } else {
+                            impl_->simWhiteTrailObj->setSegments(segArr);
+                            if (!impl_->simWhiteTrailDisplayed) {
+                                impl_->context->Display(impl_->simWhiteTrailObj, 0, -1, Standard_False);
+                                impl_->simWhiteTrailDisplayed = true;
+                            } else {
+                                impl_->context->Redisplay(impl_->simWhiteTrailObj, Standard_False);
+                            }
+                        }
+                        impl_->lastTrailGeomKey = trailKey;
+                        trailNeedsLoc = true;
+                    }
+                } else if (!impl_->simWhiteTrailObj.IsNull() && !impl_->simWhiteTrailDisplayed) {
+                    impl_->context->Display(impl_->simWhiteTrailObj, 0, -1, Standard_False);
+                    impl_->simWhiteTrailDisplayed = true;
+                    trailNeedsLoc = true;
+                }
+                if (!impl_->simWhiteTrailObj.IsNull() && trailNeedsLoc) {
+                    setVisualTransformOnly(impl_->simWhiteTrailObj, chuckDatum);
+                }
+            }
+        }
+        impl_->simProfTrailMs += markMs();
+
+        // 4. Render dashed lifted rapid Travel air-links via cached Graphic3d_ArrayOfSegments VBO.
+        //    When G0 toggle is ON -> show all rapid links steadily.
+        //    When G0 toggle is OFF -> show ONLY the single currently active transition arc (no 89-link strobing!).
+        const bool showAllTravel = impl_->viewFlags.contains("travel") && impl_->viewFlags.at("travel");
+        const bool showSingleActiveTravel =
+            !showAllTravel &&
+            (pose.role == SimMotionRole::Travel || pose.role == SimMotionRole::MicrojointGap);
+        const int travelMode = showAllTravel ? 1 : (showSingleActiveTravel ? 2 : 0);
+
+        if (travelLinks.empty() || travelMode == 0) {
+            if (!impl_->simTravelObj.IsNull() && impl_->simTravelDisplayed) {
+                impl_->context->Erase(impl_->simTravelObj, Standard_False);
+                impl_->simTravelDisplayed = false;
+            }
+        } else {
+            bool travelNeedsLoc = chuckChanged;
+            std::size_t totalTravelSegs = 0;
+            Vec3 travelEnd{0.0, 0.0, 0.0};
+            const SimPolylineChain *activeSingleLink = nullptr;
+            int activeSingleIdx = -1;
+            if (travelMode == 1) {
+                for (const auto &tl : travelLinks) {
+                    if (tl.points.size() >= 2) {
+                        totalTravelSegs += tl.points.size() - 1;
+                        travelEnd = tl.points.back();
+                    }
+                }
+            } else {
+                double bestDistSq = std::numeric_limits<double>::infinity();
+                for (std::size_t idx = 0; idx < travelLinks.size(); ++idx) {
+                    const auto &tl = travelLinks[idx];
+                    if (tl.points.size() < 2) continue;
+                    if (tl.contourIndex != pose.contourIndex || tl.role != pose.role) continue;
+                    const auto &mid = tl.points[tl.points.size() / 2];
+                    const double dx = mid.x - pose.surfacePos.x;
+                    const double dy = mid.y - pose.surfacePos.y;
+                    const double dz = mid.z - pose.surfacePos.z;
+                    const double d2 = dx * dx + dy * dy + dz * dz;
+                    if (d2 < bestDistSq) {
+                        bestDistSq = d2;
+                        activeSingleLink = &tl;
+                        activeSingleIdx = static_cast<int>(idx);
+                    }
+                }
+                if (activeSingleLink != nullptr) {
+                    totalTravelSegs = activeSingleLink->points.size() - 1;
+                    travelEnd = activeSingleLink->points.back();
+                }
+            }
+
+            if (totalTravelSegs == 0) {
+                if (!impl_->simTravelObj.IsNull() && impl_->simTravelDisplayed) {
+                    impl_->context->Erase(impl_->simTravelObj, Standard_False);
+                    impl_->simTravelDisplayed = false;
+                }
+            } else {
+                const auto travelKey = std::make_tuple(
+                    reinterpret_cast<quintptr>(travelLinks.data()),
+                    travelMode,
+                    activeSingleIdx,
+                    travelLinks.size(),
+                    totalTravelSegs,
+                    std::round(travelEnd.x * 1e3),
+                    std::round(travelEnd.y * 1e3),
+                    std::round(travelEnd.z * 1e3));
+                if (impl_->simTravelObj.IsNull() || travelKey != impl_->lastTravelGeomKey) {
+                    Handle(Graphic3d_ArrayOfSegments) segArr =
+                        new Graphic3d_ArrayOfSegments(static_cast<Standard_Integer>(totalTravelSegs * 2));
+                    auto appendChain = [&](const SimPolylineChain &tl) {
+                        if (tl.points.size() < 2) return;
+                        for (std::size_t i = 0; i + 1 < tl.points.size(); ++i) {
+                            const auto &a = tl.points[i];
+                            const auto &b = tl.points[i + 1];
+                            const double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+                            if (dx * dx + dy * dy + dz * dz <= 1e-10) continue;
+                            segArr->AddVertex(static_cast<Standard_ShortReal>(a.x),
+                                              static_cast<Standard_ShortReal>(a.y),
+                                              static_cast<Standard_ShortReal>(a.z));
+                            segArr->AddVertex(static_cast<Standard_ShortReal>(b.x),
+                                              static_cast<Standard_ShortReal>(b.y),
+                                              static_cast<Standard_ShortReal>(b.z));
+                        }
+                    };
+                    if (travelMode == 1) {
+                        for (const auto &tl : travelLinks) appendChain(tl);
+                    } else if (activeSingleLink != nullptr) {
+                        appendChain(*activeSingleLink);
+                    }
+                    if (segArr->VertexNumber() >= 2) {
+                        if (impl_->simTravelObj.IsNull()) {
+                            const Quantity_Color travCol = impl_->isLightViewport()
+                                ? Quantity_Color(0.706, 0.325, 0.035, Quantity_TOC_sRGB)
+                                : Quantity_Color(1.0, 0.85, 0.15, Quantity_TOC_RGB);
+                            impl_->simTravelObj = new SimPolylineArrayObject(travCol, Aspect_TOL_DASH, 1.5);
+                            ++impl_->simDynamicShapeAllocCount;
+                            impl_->simTravelObj->SetZLayer(Graphic3d_ZLayerId_Top);
+                            impl_->simTravelObj->setSegments(segArr);
+                        } else {
+                            impl_->simTravelObj->setSegments(segArr);
+                            if (impl_->simTravelDisplayed) {
+                                impl_->context->Redisplay(impl_->simTravelObj, Standard_False);
+                            }
+                        }
+                        impl_->lastTravelGeomKey = travelKey;
+                        travelNeedsLoc = true;
+                    }
+                }
+                if (!impl_->simTravelObj.IsNull()) {
+                    if (!impl_->simTravelDisplayed) {
+                        impl_->context->Display(impl_->simTravelObj, 0, -1, Standard_False);
+                        impl_->simTravelDisplayed = true;
+                        travelNeedsLoc = true;
+                    }
+                    if (travelNeedsLoc) {
+                        setVisualTransformOnly(impl_->simTravelObj, chuckDatum);
+                    }
+                }
+            }
+        }
+
+        // 5. Render 3D collision warning ring at nozzle zone (reusing canonical cylinder via GPU transform)
+        if (!pose.headCollision) {
+            if (!impl_->simCollisionRingShape.IsNull() && impl_->simCollisionRingDisplayed) {
+                impl_->context->Erase(impl_->simCollisionRingShape, Standard_False);
+                impl_->simCollisionRingDisplayed = false;
+            }
+        } else {
+            if (impl_->simCollisionRingShape.IsNull()) {
+                TopoDS_Shape ring = BRepPrimAPI_MakeCylinder(
+                    gp_Ax2(gp_Pnt(0.0, 12.0, 0.0), gp_Dir(0.0, 1.0, 0.0)),
+                    16.0, 3.0).Shape();
+                impl_->simCollisionRingShape = new AIS_Shape(ring);
+                ++impl_->simDynamicShapeAllocCount;
+                impl_->simCollisionRingShape->SetZLayer(Graphic3d_ZLayerId_Top);
+                impl_->simCollisionRingShape->SetColor(Quantity_Color(1.0, 0.08, 0.08, Quantity_TOC_RGB));
+                impl_->simCollisionRingShape->SetTransparency(0.35);
+            }
+            gp_Trsf ringTrsf;
+            ringTrsf.SetTranslation(gp_Vec(pose.worldHeadTip.x, pose.worldHeadTip.y, pose.worldHeadTip.z));
+            if (!impl_->simCollisionRingDisplayed) {
+                impl_->context->Display(impl_->simCollisionRingShape, AIS_Shaded, -1, Standard_False);
+                impl_->simCollisionRingDisplayed = true;
+            }
+            setVisualTransformOnly(impl_->simCollisionRingShape, new TopLoc_Datum3D(ringTrsf));
+        }
+
+        impl_->simProfTravelMs += markMs();
+        impl_->updateSerialLabelPositions();
+        impl_->simProfOverlaysMs += markMs();
+        ++impl_->simProfFrames;
+        // Direct immediate SwapBuffers during active 60 FPS playback (eliminates Windows WM_PAINT
+        // coalescing/jitter); fall back to Qt update() when paused/scrubbing.
+        if (!impl_->canRenderWindowSurface()) {
+            impl_->pendingResize = true;
+        } else if (impl_->simPlaybackRunning) {
+            impl_->safeRedraw();
+        } else {
+            update();
+        }
 #else
-    (void)travelLinks;
+        (void)trajOrNull;
+        (void)travelLinks;
+#endif
+}
+
+void TubeViewerWidget::setSimulationPlaying(bool playing) {
+    impl_->simPlaybackRunning = playing;
+#ifdef LTC_HAS_OCCT
+    if (playing) {
+        impl_->suspendSelectionForPlayback();
+    } else {
+        impl_->restoreSelectionAfterPlayback();
+    }
 #endif
 }
 
 void TubeViewerWidget::clearDynamicSimulationPose() {
     const bool wasActive = impl_->simActive;
     impl_->simActive = false;
+    impl_->simPlaybackRunning = false;
     impl_->simChuckDeg = 0.0;
     impl_->simWhiteTrailCount = 0;
     impl_->simTravelWireCount = 0;
     impl_->simDynamicShapeAllocCount = 0;
-    impl_->lastTrailGeomKey = {0, 0, 0.0, 0.0, 0.0};
-    impl_->lastTravelGeomKey = {0, 0, 0.0, 0.0, 0.0};
+    impl_->lastTrailGeomKey = {0, 0, 0, 0.0, 0.0, 0.0};
+    impl_->lastCompletedTrailKey = {0, 0, 0};
+    impl_->lastActiveTrailKey = {0, 0, 0, 0, 0.0, 0.0, 0.0};
+    impl_->lastTravelGeomKey = {0, 0, 0, 0, 0, 0.0, 0.0, 0.0};
+    impl_->simWhiteTrailDisplayed = false;
+    impl_->simActiveTrailDisplayed = false;
     impl_->simTravelDisplayed = false;
     impl_->simCollisionRingDisplayed = false;
+    impl_->lastSimHeadColorState = -1;
+    impl_->hasAppliedSimChuckDeg = false;
+    impl_->lastAppliedSimChuckDeg = 0.0;
+    impl_->simProfHeadMs = 0.0;
+    impl_->simProfChuckMs = 0.0;
+    impl_->simProfChuckBodiesMs = 0.0;
+    impl_->simProfChuckWiresMs = 0.0;
+    impl_->simProfTrailMs = 0.0;
+    impl_->simProfTravelMs = 0.0;
+    impl_->simProfOverlaysMs = 0.0;
+    impl_->simProfRedrawMs = 0.0;
+    impl_->simProfFrames = 0;
+    impl_->simProfRedrawCalls = 0;
+    impl_->simProfChuckChanges = 0;
     impl_->lastSimPose = {};
+    impl_->invalidateOverlayProjCache();
+    impl_->invalidateResultContourStateCache();
     if (impl_->simCollisionBanner) impl_->simCollisionBanner->hide();
 #ifdef LTC_HAS_OCCT
     if (!impl_->context.IsNull()) {
-        for (Handle(AIS_Shape) *ptr : {&impl_->simHeadShape, &impl_->simWhiteTrailShape,
-                                       &impl_->simTravelShape, &impl_->simCollisionRingShape}) {
-            if (!ptr->IsNull()) {
-                impl_->context->Remove(*ptr, Standard_False);
-                ptr->Nullify();
-            }
+        if (!impl_->simHeadShape.IsNull()) {
+            impl_->context->Remove(impl_->simHeadShape, Standard_False);
+            impl_->simHeadShape.Nullify();
+        }
+        if (!impl_->simWhiteTrailObj.IsNull()) {
+            impl_->context->Remove(impl_->simWhiteTrailObj, Standard_False);
+            impl_->simWhiteTrailObj.Nullify();
+        }
+        if (!impl_->simActiveTrailObj.IsNull()) {
+            impl_->context->Remove(impl_->simActiveTrailObj, Standard_False);
+            impl_->simActiveTrailObj.Nullify();
+        }
+        if (!impl_->simTravelObj.IsNull()) {
+            impl_->context->Remove(impl_->simTravelObj, Standard_False);
+            impl_->simTravelObj.Nullify();
+        }
+        if (!impl_->simPathStartsObj.IsNull()) {
+            impl_->context->Remove(impl_->simPathStartsObj, Standard_False);
+            impl_->simPathStartsObj.Nullify();
+        }
+        impl_->simPathStartsDisplayed = false;
+        impl_->simPathStartsBuiltCount = 0;
+        impl_->currentSimChuckDatum.Nullify();
+        if (!impl_->simCollisionRingShape.IsNull()) {
+            impl_->context->Remove(impl_->simCollisionRingShape, Standard_False);
+            impl_->simCollisionRingShape.Nullify();
         }
         if (wasActive) {
-            const TopLoc_Location home;
-            if (!impl_->tubeShape.IsNull()) impl_->context->SetLocation(impl_->tubeShape, home);
+            const Handle(TopLoc_Datum3D) identity;
+            setVisualTransformOnly(impl_->tubeShape, identity);
             for (const auto &body : impl_->resultBodies) {
-                if (!body.shape.IsNull()) impl_->context->SetLocation(body.shape, home);
+                setVisualTransformOnly(body.shape, identity);
             }
             for (const auto &wire : impl_->toolpathShapes) {
-                if (!wire.IsNull()) impl_->context->SetLocation(wire, home);
+                setVisualTransformOnly(wire, identity);
             }
             for (const auto &ov : impl_->viewOverlays) {
-                if (!ov.IsNull()) impl_->context->SetLocation(ov, home);
+                setVisualTransformOnly(ov, identity);
             }
-            if (!impl_->originAxes.IsNull()) impl_->context->SetLocation(impl_->originAxes, home);
-            if (!impl_->chuckShape.IsNull()) impl_->context->SetLocation(impl_->chuckShape, home);
-            if (!impl_->deadZoneShape.IsNull()) impl_->context->SetLocation(impl_->deadZoneShape, home);
+            setVisualTransformOnly(impl_->originAxes, identity);
+            setVisualTransformOnly(impl_->chuckShape, identity);
+            setVisualTransformOnly(impl_->deadZoneShape, identity);
+        }
+        impl_->restoreSelectionAfterPlayback();
+        if (wasActive) {
             impl_->updateSerialLabelPositions();
-            impl_->safeRedraw();
-            update();
+            if (!impl_->canRenderWindowSurface()) {
+                impl_->pendingResize = true;
+            } else {
+                update();
+            }
         }
     }
 #else
@@ -3447,6 +4584,21 @@ QJsonObject TubeViewerWidget::simulationDiagnostics() const {
     obj.insert("whiteTrailCount", impl_->simWhiteTrailCount);
     obj.insert("travelWireCount", impl_->simTravelWireCount);
     obj.insert("simDynamicShapeAllocCount", impl_->simDynamicShapeAllocCount);
+    obj.insert("profFrames", impl_->simProfFrames);
+    obj.insert("profRedrawCalls", impl_->simProfRedrawCalls);
+    obj.insert("profChuckChanges", impl_->simProfChuckChanges);
+    obj.insert("profHeadMs", impl_->simProfHeadMs);
+    obj.insert("profChuckMs", impl_->simProfChuckMs);
+    obj.insert("profChuckBodiesMs", impl_->simProfChuckBodiesMs);
+    obj.insert("profChuckWiresMs", impl_->simProfChuckWiresMs);
+    obj.insert("profTrailMs", impl_->simProfTrailMs);
+    obj.insert("profTravelMs", impl_->simProfTravelMs);
+    obj.insert("profOverlaysMs", impl_->simProfOverlaysMs);
+    obj.insert("profRedrawMs", impl_->simProfRedrawMs);
+#ifdef LTC_HAS_OCCT
+    obj.insert("toolpathShapeCount", static_cast<int>(impl_->toolpathShapes.size()));
+    obj.insert("resultBodyCount", static_cast<int>(impl_->resultBodies.size()));
+#endif
     obj.insert("pendingResize", impl_->pendingResize || !impl_->canRenderWindowSurface());
     obj.insert("role", static_cast<int>(impl_->lastSimPose.role));
     obj.insert("localNormalX", impl_->lastSimPose.localNormal.x);
@@ -3457,7 +4609,7 @@ QJsonObject TubeViewerWidget::simulationDiagnostics() const {
     obj.insert("worldTipZ", impl_->lastSimPose.worldHeadTip.z);
 #ifdef LTC_HAS_OCCT
     obj.insert("hasHeadShape", !impl_->simHeadShape.IsNull());
-    obj.insert("hasWhiteTrailShape", !impl_->simWhiteTrailShape.IsNull());
+    obj.insert("hasWhiteTrailShape", !impl_->simWhiteTrailObj.IsNull() || !impl_->simActiveTrailObj.IsNull());
     obj.insert("sharedGraphicDriverId",
                QString::number(reinterpret_cast<quintptr>(impl_->graphicDriver.get())));
 #else
@@ -3472,6 +4624,7 @@ void TubeViewerWidget::clearAll() {
     clearDynamicSimulationPose();
     setViewContext(QString(),false);
     impl_->placedPathCount=0;impl_->placedSceneKey.clear();
+    impl_->invalidateResultContourStateCache();
     impl_->viewInventory={};impl_->viewScene.reset();refreshViewOverlays();
     impl_->resultId.clear();
     impl_->resultManual=false;
@@ -3479,6 +4632,8 @@ void TubeViewerWidget::clearAll() {
     impl_->clearWrapPreview();
     showCamSceneStatus(QString(), false);
 #ifdef LTC_HAS_OCCT
+    impl_->suspendedSelectableShapes.clear();
+    impl_->simSelectionSuspended = false;
     impl_->camPartId.clear();
     impl_->camWires.clear();
     if (impl_->context.IsNull()) return;
@@ -3493,6 +4648,10 @@ void TubeViewerWidget::clearAll() {
         }
         impl_->toolpathShapes.clear();
         impl_->toolpathBaseColors.clear();
+        impl_->hBeamRootSplitShapeIndices.clear();
+        impl_->hBeamRootSplitHalfZ = -1.0;
+        impl_->hBeamRootSplitColor = QColor();
+        impl_->hBeamRootSplitFeatureIds.clear();
         for(const auto &body:impl_->resultBodies)impl_->context->Remove(body.shape,Standard_False);
         impl_->resultBodies.clear();impl_->resultFeaturePlacement.clear();impl_->resultFeatureContour.clear();impl_->resultBounds.SetVoid();
 
@@ -3839,6 +4998,9 @@ void TubeViewerWidget::setMeasureMode(bool active) {
 #endif
     emit measureModeChanged(active);update();
 }
+bool TubeViewerWidget::isMeasureMode() const {
+    return impl_->measuring;
+}
 std::optional<Vec3> TubeViewerWidget::pickViewPoint(const QPoint& pixel) {
 #ifdef LTC_HAS_OCCT
     if(impl_->view.IsNull()||impl_->context.IsNull())return std::nullopt;
@@ -4071,20 +5233,36 @@ void TubeViewerWidget::refreshPlacedViewPaths() {
         std::map<std::string,std::vector<SurfaceValue>> anchors;
         for(const auto& path:scene->paths) {
             if(!ids.contains(path.key))return;
+            // Batch Cut/Engrave segments of the same contour + visual style into 1 TopoDS_Compound AIS_Shape
+            // (collapses 9,900+ per-edge AIS_Shapes on multi-placement H-beams down to ~126, ~78x fewer draw calls),
+            // while keeping LeadIn / LeadOut / MicrojointGap segments individual for role diagnostics & highlighting.
+            struct CutBatchKey {
+                int role = 0;
+                bool rawReference = false;
+                bool pickable = false;
+                int style = 0;
+                int widthTenths = 0;
+                int r = 0, g = 0, b = 0;
+                auto operator<=>(const CutBatchKey&) const = default;
+            };
+            struct CutBatch {
+                TopoDS_Compound compound;
+                bool initialized = false;
+                bool edgeAdded = false;
+                Quantity_Color color;
+                Aspect_TypeOfLine style = Aspect_TOL_SOLID;
+                double width = 2.5;
+                Impl::CamWire info;
+                int featureId = 0;
+            };
+            std::map<CutBatchKey, CutBatch> cutBatches;
+            BRep_Builder compBuilder;
             for(const auto& segment:path.segments) {
                 if(segment.nodes.size()<2||!colors.contains(segment.layerId)||
                    (segment.segmentLayerOverride&&!colors.contains(*segment.segmentLayerOverride)))return;
                 const bool cut=segment.role==CamPathRole::Cut||segment.role==CamPathRole::Engrave;
                 if(!segment.rawReference&&(cut||segment.role==CamPathRole::LeadIn)&&!entries.contains(path.key))entries.emplace(path.key,segment.nodes.front());
                 if(!segment.rawReference&&cut)anchors[path.key].insert(anchors[path.key].end(),segment.nodes.begin(),segment.nodes.end());
-                BRepBuilderAPI_MakeWire builder;bool edgeAdded=false;
-                for(std::size_t i=1;i<segment.nodes.size();++i) {
-                    const auto& a=segment.nodes[i-1].position;const auto& b=segment.nodes[i].position;
-                    const gp_Pnt p(a.x,a.y,a.z),q(b.x,b.y,b.z);if(p.Distance(q)<1e-7)continue;
-                    BRepBuilderAPI_MakeEdge edge(p,q);if(!edge.IsDone())return;
-                    builder.Add(edge.Edge());if(!builder.IsDone())return;edgeAdded=true;
-                }
-                if(!edgeAdded||!builder.IsDone())return;
                 auto color=colors.at(segment.segmentLayerOverride.value_or(segment.layerId));auto style=Aspect_TOL_SOLID;double width=2.5;
                 if(segment.rawReference){color=Quantity_Color(Quantity_NOC_WHITE);width=1.;}
                 else if(segment.role==CamPathRole::LeadIn||segment.role==CamPathRole::LeadOut) {
@@ -4093,12 +5271,72 @@ void TubeViewerWidget::refreshPlacedViewPaths() {
                 }else if(segment.cyanLink){color=Quantity_Color(0.,.898,1.,Quantity_TOC_RGB);width=1.9;style=Aspect_TOL_DASH;}
                 else if(segment.role==CamPathRole::MicrojointGap){color=Quantity_Color(1.,.612,.212,Quantity_TOC_RGB);width=3.2;style=Aspect_TOL_DOT;}
                 else if(segment.cyanProcess){color=Quantity_Color(0.,.898,1.,Quantity_TOC_RGB);width=2.6;style=Aspect_TOL_SOLID;}
+
+                if (cut) {
+                    Standard_Real cr = 0.0, cg = 0.0, cb = 0.0;
+                    color.Values(cr, cg, cb, Quantity_TOC_RGB);
+                    const CutBatchKey bKey{
+                        static_cast<int>(segment.role),
+                        segment.rawReference,
+                        !segment.rawReference && cut,
+                        static_cast<int>(style),
+                        static_cast<int>(std::lround(width * 10.0)),
+                        static_cast<int>(std::lround(cr * 1000.0)),
+                        static_cast<int>(std::lround(cg * 1000.0)),
+                        static_cast<int>(std::lround(cb * 1000.0))};
+                    auto &batch = cutBatches[bKey];
+                    if (!batch.initialized) {
+                        compBuilder.MakeCompound(batch.compound);
+                        batch.initialized = true;
+                        batch.color = color;
+                        batch.style = style;
+                        batch.width = width;
+                        batch.info = {segment.contour, segment.role, segment.rawReference,
+                                      !segment.rawReference && cut, style,
+                                      segment.nodes.front().position, segment.nodes.back().position, path.key};
+                        batch.featureId = ids.at(path.key);
+                    }
+                    bool segEdgeAdded = false;
+                    for (std::size_t i = 1; i < segment.nodes.size(); ++i) {
+                        const auto& a = segment.nodes[i - 1].position;
+                        const auto& b = segment.nodes[i].position;
+                        const gp_Pnt p(a.x, a.y, a.z), q(b.x, b.y, b.z);
+                        if (p.Distance(q) < 1e-7) continue;
+                        BRepBuilderAPI_MakeEdge edge(p, q);
+                        if (!edge.IsDone()) return;
+                        compBuilder.Add(batch.compound, edge.Edge());
+                        segEdgeAdded = true;
+                    }
+                    if (!segEdgeAdded) return;
+                    batch.edgeAdded = true;
+                    batch.info.last = segment.nodes.back().position;
+                    continue;
+                }
+
+                BRepBuilderAPI_MakeWire builder;bool edgeAdded=false;
+                for(std::size_t i=1;i<segment.nodes.size();++i) {
+                    const auto& a=segment.nodes[i-1].position;const auto& b=segment.nodes[i].position;
+                    const gp_Pnt p(a.x,a.y,a.z),q(b.x,b.y,b.z);if(p.Distance(q)<1e-7)continue;
+                    BRepBuilderAPI_MakeEdge edge(p,q);if(!edge.IsDone())return;
+                    builder.Add(edge.Edge());if(!builder.IsDone())return;edgeAdded=true;
+                }
+                if(!edgeAdded||!builder.IsDone())return;
                 Handle(AIS_Shape) wire=new AIS_Shape(builder.Wire());
                 const Quantity_Color dispColor=impl_->adaptWireColor(color,segment.rawReference);
                 wire->SetColor(dispColor);wire->SetWidth(width);
                 wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispColor,style,width));
                 pending.push_back({wire,color,{segment.contour,segment.role,segment.rawReference,!segment.rawReference&&cut,
                     style,segment.nodes.front().position,segment.nodes.back().position,path.key},ids.at(path.key)});
+            }
+            for (auto &[bKey, batch] : cutBatches) {
+                (void)bKey;
+                if (!batch.edgeAdded) continue;
+                Handle(AIS_Shape) wire = new AIS_Shape(batch.compound);
+                const Quantity_Color dispColor = impl_->adaptWireColor(batch.color, batch.info.rawReference);
+                wire->SetColor(dispColor);
+                wire->SetWidth(batch.width);
+                wire->Attributes()->SetWireAspect(new Prs3d_LineAspect(dispColor, batch.style, batch.width));
+                pending.push_back({wire, batch.color, std::move(batch.info), batch.featureId});
             }
             if(!entries.contains(path.key)||anchors[path.key].empty())return;
         }

@@ -57,9 +57,51 @@ bool DocumentController::openProject(const QString &path,io::IAtomicFileStore &s
     auto candidate=reconstructPortableProject(file);
     if(doc_.layerProject.generation!=token.generation||doc_.layerProject.contentRevision!=token.contentRevision||generating_||playbackBusy_)
       return fail("Context changed - reopen the project");
+
+    // Option A2: Auto-repair legacy projects with physically unsafe cutting order
+    // (e.g. chuck-end cutoff before interior holes, H-beam/T-steel flange before web,
+    // or child contour after parent) and emit a clear user-visible log notice.
+    int repairedResults = 0;
+    int totalPlacements = 0;
+    int totalChuckBeforeInterior = 0;
+    int totalFlangeBeforeWeb = 0;
+    int totalChildAfterParent = 0;
+    for (auto &res : candidate.layerProject.results) {
+      if (!res.stale.empty() || res.locked || res.placementItems.empty()) continue;
+      const auto audit = inspectResultCuttingOrderSafety(candidate, res.id);
+      if (audit.isSafe) continue;
+      if (auto safe = ::ltc::sortResultPhysicallySafe(candidate, res.id); safe && safe->changed) {
+        res.order = std::move(safe->order);
+        ++repairedResults;
+        totalPlacements += audit.placementsAffected;
+        totalChuckBeforeInterior += audit.chuckEndBeforeInteriorCount;
+        totalFlangeBeforeWeb += audit.flangeBeforeWebCount;
+        totalChildAfterParent += audit.childAfterParentCount;
+      }
+    }
+    QString notice;
+    if (repairedResults > 0) {
+      QStringList reasons;
+      if (totalChuckBeforeInterior > 0)
+        reasons << QStringLiteral("%1 chuck-end-before-hole").arg(totalChuckBeforeInterior);
+      if (totalFlangeBeforeWeb > 0)
+        reasons << QStringLiteral("%1 flange-before-web").arg(totalFlangeBeforeWeb);
+      if (totalChildAfterParent > 0)
+        reasons << QStringLiteral("%1 child-after-parent").arg(totalChildAfterParent);
+      notice = QString::fromUtf8(
+                   "Auto-repaired unsafe cutting order (A2) in %1 result(s) (%2 placement(s): %3) — "
+                   "Phase 1 Free-end (Web→Flange) → Phase 2 Holes (x_max) → Phase 3 Chuck-end (Web→Flange).")
+                   .arg(repairedResults)
+                   .arg(totalPlacements)
+                   .arg(reasons.join(QStringLiteral(", ")));
+    }
+
     const auto current=file.resumeContext?file.resumeContext->partId:std::string();
     replaceValidatedDocument({std::move(candidate),current,false});projectFilename_=path;
-    emit documentChanged();return true;
+    lastProjectNotice_ = notice;
+    emit documentChanged();
+    if (!notice.isEmpty()) emit projectNotice(notice);
+    return true;
   }catch(const std::exception &e){return fail(QString::fromUtf8(e.what()));}
 }
 }

@@ -129,17 +129,46 @@ LibraryPart buildParametricSource(const PartDrawSpec &spec,double seam,const Alg
         f.origin=FeatureOrigin::Drawn;f.axialPosition=end?source.profile.length:0;f.isClosed=false;f.boundary2D.isClosed=false;f.boundary3D.isClosed=false;};
       initialize();
       for(auto face:faces) {
-        auto interval=camOpenFaceInterval(cp,face).value();
-        if(face==CamFace::Web){
-          if(cp.kind==CamProfileKind::HBeam)interval.first+=cp.cornerRadiusMm;
-          interval.second-=cp.cornerRadiusMm;
-        }
+        const auto baseIv = camOpenFaceInterval(cp, face).value();
+        auto interval = (face == CamFace::Web) ? camOpenWebActiveInterval(cp) : baseIv;
         const auto at=[&](double s){auto v=evaluateCamSurface(cp,{0,s},face).value().position;const auto bounds=camEndBounds(cp,v.y,v.z);v.x=end?bounds.second:bounds.first;return v;};
-        const auto a=at(interval.first),b=at(interval.second);
-        SourceCurve curve{"parametric:end:"+std::to_string(end)+":face:"+std::to_string(static_cast<int>(face)),"",SourceLine2D{{a.x,interval.first},{b.x,interval.second}},face};
-        f.sourceCurves.curves.push_back(curve);
-        if(f.boundary2D.points.empty()){f.boundary2D.points.push_back({a.x,interval.first});f.boundary3D.points.push_back(a);}
-        f.boundary2D.points.push_back({b.x,interval.second});f.boundary3D.points.push_back(b);
+        const double rFillet = (face == CamFace::Web) ? camOpenWebFilletRadiusMm(cp) : 0.0;
+        if (rFillet > 0.0) {
+          const double flatLo = (cp.kind == CamProfileKind::HBeam) ? (baseIv.first + rFillet) : baseIv.first;
+          const double flatHi = baseIv.second - rFillet;
+          std::vector<double> stations;
+          auto appendFilletSpan = [&](double sA, double sB) {
+            if (sB <= sA + tol::coincident) return;
+            const double maxCurv = std::max(camOpenWebFilletCurvatureAtS(cp, sA), camOpenWebFilletCurvatureAtS(cp, sB));
+            const double stepMax = maxCurv > 1e-6 ? std::sqrt(4.0 * (tol::chordCut * 0.25) / maxCurv) : (sB - sA);
+            const int divs = std::clamp(static_cast<int>(std::ceil((sB - sA) / std::max(0.05, stepMax))), 6, 48);
+            for (int k = 0; k <= divs; ++k) {
+              const double sVal = sA + (sB - sA) * (static_cast<double>(k) / divs);
+              if (stations.empty() || sVal - stations.back() > tol::coincident * 1.5) stations.push_back(sVal);
+            }
+            if (std::abs(stations.back() - sB) > 1e-9) stations.back() = sB;
+          };
+          if (interval.first < flatLo - tol::coincident) appendFilletSpan(interval.first, std::min(flatLo, interval.second));
+          if (stations.empty()) stations.push_back(interval.first);
+          const double midEnd = std::min(flatHi, interval.second);
+          if (midEnd - stations.back() > tol::coincident * 1.5) stations.push_back(midEnd);
+          if (interval.second > flatHi + tol::coincident) appendFilletSpan(std::max(flatHi, interval.first), interval.second);
+          if (stations.size() < 2) { stations = {interval.first, interval.second}; }
+          for (std::size_t si = 1; si < stations.size(); ++si) {
+            const auto a = at(stations[si - 1]);
+            const auto b = at(stations[si]);
+            SourceCurve curve{"parametric:end:"+std::to_string(end)+":face:"+std::to_string(static_cast<int>(face))+":seg:"+std::to_string(si-1),"",SourceLine2D{{a.x,stations[si-1]},{b.x,stations[si]}},face};
+            f.sourceCurves.curves.push_back(curve);
+            if(f.boundary2D.points.empty()){f.boundary2D.points.push_back({a.x,stations[si-1]});f.boundary3D.points.push_back(a);}
+            f.boundary2D.points.push_back({b.x,stations[si]});f.boundary3D.points.push_back(b);
+          }
+        } else {
+          const auto a=at(interval.first),b=at(interval.second);
+          SourceCurve curve{"parametric:end:"+std::to_string(end)+":face:"+std::to_string(static_cast<int>(face)),"",SourceLine2D{{a.x,interval.first},{b.x,interval.second}},face};
+          f.sourceCurves.curves.push_back(curve);
+          if(f.boundary2D.points.empty()){f.boundary2D.points.push_back({a.x,interval.first});f.boundary3D.points.push_back(a);}
+          f.boundary2D.points.push_back({b.x,interval.second});f.boundary3D.points.push_back(b);
+        }
         if(splitDisjoint){source.features.features.push_back(f);initialize();}
       }
       if(!splitDisjoint)source.features.features.push_back(std::move(f));

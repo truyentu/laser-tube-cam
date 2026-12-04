@@ -31,7 +31,7 @@ JobPreview buildJobPreview(const CamProject &project,JobPreviewScope scope,const
   for(const auto &id:sourceIds) {
     const auto part=std::find_if(project.parts.begin(),project.parts.end(),[&](const auto &p){return p.id==id;});
     if(part==project.parts.end())throw JobPreviewError(JobPreviewIssue::MissingSource,"Selected result source is missing");
-    preview.sources.push_back({part->id,part->topologyEpoch,part->geometryRevision,part->craftRevision,part->profile,part->craft,part->contours,part->source.contourVectors,part->source.smartFeatures,part->source.authoredLengthMm,part->source.originPartId,part->source.preCorrectionProfile,part->source.partCorrections});
+    preview.sources.push_back({part->id,part->topologyEpoch,part->geometryRevision,part->craftRevision,part->profile,part->craft,part->contours,part->source.contourVectors,part->source.smartFeatures,part->source.authoredLengthMm,part->source.originPartId,part->source.preCorrectionProfile,part->source.partCorrections,part->source.appliedProcessLabels.has_value()});
   }
   auto candidate=project;candidate.results=preview.results;
   try {validateCamProject(candidate);}

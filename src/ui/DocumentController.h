@@ -101,6 +101,7 @@ public:
   bool saveProject(const QString &,io::IAtomicFileStore &,QString *error=nullptr);
   bool openProject(const QString &,io::IAtomicFileStore &,QString *error=nullptr);
   QString projectFilename() const {return projectFilename_;}
+  QString lastProjectNotice() const {return lastProjectNotice_;}
   bool restoreSnapshot(const DocumentSnapshot &, QString *error=nullptr);
   bool newProject(bool discardChanges, QString *error=nullptr);
   // Session-local deep copy only; never serializes or reads a project file.
@@ -315,6 +316,7 @@ signals:
   void stageProgress(int stageIndex, const QString &stageName);
   void generateComplete(bool success, const QStringList &warnings);
   void exportComplete(bool success, const QString &message);
+  void projectNotice(const QString &message);
 
   // --- Selection ---
   void selectionChanged(); // Emitted when selection changes (replaces
@@ -350,12 +352,15 @@ private:
   std::optional<DocumentSnapshot> retainedSnapshot_;
   QString retainedName_;
   QString projectFilename_;
+  QString lastProjectNotice_;
   std::uint64_t savedRevision_ = 0;
   std::uint64_t camOperationId_ = 0;
   std::optional<CamGenerationRequest> pendingCam_;
   std::shared_ptr<const PreparedJobExport> pendingJobExport_;
   mutable std::weak_ptr<const CamPathCache> presentationCache_;
   mutable std::shared_ptr<const CamPathScene> presentationScene_;
+  mutable ProcessLabelsConfig presentationProcessLabels_;
+  mutable std::vector<CamLayer> presentationLayers_;
   std::uint64_t jobExportCamOperation_ = 0;
   bool jobWriteBusy_ = false;
   struct HistoryEntry {

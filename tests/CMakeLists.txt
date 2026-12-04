@@ -148,6 +148,7 @@ if(BUILD_UI)
         test_full_product_rc_burnin_r64.cpp
         test_rea_upgrade_r65.cpp
         test_industrial_hmi_r66.cpp
+        test_hbeam_fillet_and_safe_order_r71.cpp
         test_smart_draw_ui.cpp
         test_addpart_7of7_ui.cpp
         test_special_craft_closure_ui.cpp

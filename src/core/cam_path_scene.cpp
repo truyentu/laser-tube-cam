@@ -3,6 +3,7 @@
 #include "cam_path_sampling.h"
 #include "cam_path_validation.h"
 #include "cam_surface.h"
+#include "process_differentiation.h"
 #include "tolerances.h"
 #include <algorithm>
 #include <cmath>
@@ -155,7 +156,8 @@ Result<std::size_t, CamPathError> countPaths(const CamSourcePaths &paths,
 Result<CamPathScene, CamPathError> buildCamPathScene(
     const CamPart &part, const std::vector<CamLayer> &layers,
     const CamSourcePaths &raw, const CamSourcePaths &crafted,
-    std::size_t maxSamples) {
+    std::size_t maxSamples,
+    const ProcessLabelsConfig *processLabels) {
     using Out = Result<CamPathScene, CamPathError>;
     const auto layerCheck = checkLayers(part, layers, raw, crafted);
     if (layerCheck.isErr()) return Out::err(layerCheck.error());
@@ -223,8 +225,86 @@ Result<CamPathScene, CamPathError> buildCamPathScene(
         }
         intersectDisplayNormals[path.contour] = dir;
     }
+    const auto hasCutLayer2 = std::any_of(layers.begin(), layers.end(), [](const CamLayer &l) {
+        return l.id == layerId(2) && l.intent == LayerIntent::Cut;
+    });
+    const bool autoHBeamRootLayer2 =
+        hasCutLayer2 &&
+        (part.profile.kind == CamProfileKind::HBeam || part.profile.kind == CamProfileKind::TSteel) &&
+        camOpenWebFilletRadiusMm(part.profile) > 0.0 &&
+        !part.source.appliedProcessLabels.has_value();
+    const double hBeamRootHalfZ = autoHBeamRootLayer2
+        ? 0.5 * hBeamRootZoneWidthMm(part.profile, processLabels ? *processLabels : ProcessLabelsConfig{}, true)
+        : 0.0;
+    const auto splitSegmentByFlangeRoot = [&](const std::vector<SurfaceValue> &nodes,
+                                              const std::vector<Vec3> &perNodeNormals,
+                                              double halfZ)
+        -> std::vector<std::tuple<std::vector<SurfaceValue>, std::vector<Vec3>, bool>> {
+        using Piece = std::tuple<std::vector<SurfaceValue>, std::vector<Vec3>, bool>;
+        std::vector<Piece> out;
+        if (nodes.size() < 2 || halfZ <= 1e-4) return out;
+        const bool hasPN = perNodeNormals.size() == nodes.size();
+        const auto normVec = [](Vec3 v) -> Vec3 {
+            v.x = 0.0;
+            const double len = std::hypot(v.y, v.z);
+            return len > 1e-12 ? Vec3{0.0, v.y / len, v.z / len} : Vec3{0.0, 1.0, 0.0};
+        };
+        const auto lerpNode = [&](const SurfaceValue &a, const SurfaceValue &b, double t) -> SurfaceValue {
+            SurfaceValue v;
+            v.position = a.position + (b.position - a.position) * t;
+            v.normal = normVec(a.normal + (b.normal - a.normal) * t);
+            v.aDeg = std::lerp(a.aDeg, b.aDeg, t);
+            return v;
+        };
+        const auto appendSub = [&](const SurfaceValue &pA, const SurfaceValue &pB,
+                                   const Vec3 &nA, const Vec3 &nB, bool inRoot) {
+            if ((pB.position - pA.position).length() < 1e-6) return;
+            if (!out.empty() && std::get<2>(out.back()) == inRoot &&
+                (std::get<0>(out.back()).back().position - pA.position).length() <= 1e-5) {
+                std::get<0>(out.back()).push_back(pB);
+                if (hasPN) std::get<1>(out.back()).push_back(nB);
+            } else {
+                std::vector<SurfaceValue> ns{pA, pB};
+                std::vector<Vec3> pns;
+                if (hasPN) pns = {nA, nB};
+                out.emplace_back(std::move(ns), std::move(pns), inRoot);
+            }
+        };
+        for (std::size_t i = 1; i < nodes.size(); ++i) {
+            const SurfaceValue &a = nodes[i - 1];
+            const SurfaceValue &b = nodes[i];
+            const Vec3 na = hasPN ? perNodeNormals[i - 1] : Vec3{0.0, 1.0, 0.0};
+            const Vec3 nb = hasPN ? perNodeNormals[i] : Vec3{0.0, 1.0, 0.0};
+            const double za = a.position.z;
+            const double zb = b.position.z;
+            const double dz = zb - za;
+            std::vector<double> cuts{0.0, 1.0};
+            if (std::abs(dz) > 1e-9) {
+                for (double bound : {-halfZ, halfZ}) {
+                    const double t = (bound - za) / dz;
+                    if (t > 1e-7 && t < 1.0 - 1e-7) cuts.push_back(t);
+                }
+            }
+            std::sort(cuts.begin(), cuts.end());
+            for (std::size_t k = 1; k < cuts.size(); ++k) {
+                const double t0 = cuts[k - 1], t1 = cuts[k];
+                if (t1 - t0 <= 1e-8) continue;
+                const double zMid = za + dz * (0.5 * (t0 + t1));
+                const bool inRoot = std::abs(zMid) <= halfZ + 1e-6;
+                const SurfaceValue pA = (t0 <= 1e-9) ? a : lerpNode(a, b, t0);
+                const SurfaceValue pB = (t1 >= 1.0 - 1e-9) ? b : lerpNode(a, b, t1);
+                const Vec3 pNa = hasPN ? ((t0 <= 1e-9) ? na : normVec(na + (nb - na) * t0)) : Vec3{};
+                const Vec3 pNb = hasPN ? ((t1 >= 1.0 - 1e-9) ? nb : normVec(na + (nb - na) * t1)) : Vec3{};
+                appendSub(pA, pB, pNa, pNb, inRoot);
+            }
+        }
+        return out;
+    };
     const auto append = [&](const CamSourcePaths &paths, bool rawReference) -> Check {
         for (const auto &path : paths.paths) {
+            const auto contourIt = std::find_if(part.contours.begin(), part.contours.end(),
+                [&](const auto &c) { return c.ref == path.contour; });
+            const bool isCutoffContour = (contourIt != part.contours.end() && contourIt->kind == ContourKind::Cutoff);
             const auto normIt = intersectDisplayNormals.find(path.contour);
             const std::optional<Vec3> overrideNormal =
                 (!rawReference && normIt != intersectDisplayNormals.end())
@@ -313,6 +393,25 @@ Result<CamPathScene, CamPathError> buildCamPathScene(
                         }
                         const double rad = interpDeg * std::numbers::pi / 180.0;
                         perNodeNormals.push_back(Vec3{0.0, std::cos(rad), std::sin(rad)});
+                    }
+                }
+                const auto segFace = std::visit([](const auto &c) { return c.start.face; }, segment.curve);
+                const bool splitForHBeamRoot = autoHBeamRootLayer2 && !rawReference &&
+                    isCutoffContour && path.layerId == layerId(1) &&
+                    segment.role == CamPathRole::Cut && !segLayerOv.has_value() &&
+                    !cyanProc && !cyanLnk &&
+                    (segFace == CamFace::Top || segFace == CamFace::Bottom);
+                if (splitForHBeamRoot) {
+                    auto pieces = splitSegmentByFlangeRoot(sampled.value().nodes, perNodeNormals, hBeamRootHalfZ);
+                    if (!pieces.empty()) {
+                        for (auto &[subNodes, subPerNodeN, inRoot] : pieces) {
+                            scene.segments.push_back({path.contour, path.layerId, segment.role,
+                                                      rawReference, cyanProc, cyanLnk,
+                                                      effOverrideNormal, std::move(subNodes),
+                                                      inRoot ? std::optional<LayerId>{layerId(2)} : segLayerOv,
+                                                      std::move(subPerNodeN)});
+                        }
+                        continue;
                     }
                 }
                 scene.segments.push_back({path.contour, path.layerId, segment.role,

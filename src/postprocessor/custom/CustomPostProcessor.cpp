@@ -3,6 +3,7 @@
 #include <core/cam_job_checks.h>
 #include <core/cam_path_sampling.h>
 #include <core/cam_surface.h>
+#include <core/process_differentiation.h>
 #include <core/tolerances.h>
 #include <algorithm>
 #include <cmath>
@@ -1265,29 +1266,139 @@ Result<std::string, std::string> CustomPostProcessor::generateFromCamJob(
                     roleTag = "INNER_HOLE";
                 }
 
-                const double feedMmMin = std::max(
+                const double baseFeedMmMin = std::max(
                     1.0, (layer && layer->suggested.feedMmMin) ? *layer->suggested.feedMmMin
                                                                : (isMark ? 4500.0 : 3000.0));
-                const double powerW = std::max(
+                const double basePowerW = std::max(
                     1.0, (layer && layer->suggested.powerW) ? *layer->suggested.powerW
                                                             : (isMark ? 300.0 : 2000.0));
-                const double pierceMs = isMark
+                const double basePierceMs = isMark
                     ? 0.0
                     : std::max(0.0, (layer && layer->suggested.pierceMs) ? *layer->suggested.pierceMs : 150.0);
-                const double powerPct = std::clamp(powerW / 30.0, 1.0, 100.0);
+
+                // Synchronize thick flange root zone L_root = t_w + N*R + 2*x to Layer 2 for unsplit H-beam/T-steel with R > 0
+                struct LayeredSubChain {
+                    std::vector<PostSample> samples;
+                    std::string layerId;
+                };
+                std::vector<LayeredSubChain> layeredChains;
+                const CamLayer *rootLayer2Ptr =
+                    layerById.contains(layerId(2))
+                        ? layerById.at(layerId(2))
+                        : (opts.hBeamRootLayer2 ? &*opts.hBeamRootLayer2 : nullptr);
+                bool splitHBeamFlangeRoot = false;
+                if (!internalMergeGroup && !isMark && roleTag == "OUTER_CUTOFF" &&
+                    effectiveLayerId == layerId(1) &&
+                    (profile.kind == CamProfileKind::HBeam || profile.kind == CamProfileKind::TSteel) &&
+                    camOpenWebFilletRadiusMm(profile) > 0.0 &&
+                    (!rootLayer2Ptr || rootLayer2Ptr->intent == LayerIntent::Cut) &&
+                    !currPath.segments.empty()) {
+                    const auto firstFace = std::visit([](const auto &c) { return c.start.face; },
+                                                      currPath.segments.front().curve);
+                    const bool isFlange = (firstFace == CamFace::Top || firstFace == CamFace::Bottom);
+                    const bool alreadyDifferentiated = (currProv && currProv->hasAppliedProcessLabels);
+                    splitHBeamFlangeRoot = isFlange && !alreadyDifferentiated;
+                }
+
+                if (splitHBeamFlangeRoot) {
+                    const double rootHalfZ = 0.5 * hBeamRootZoneWidthMm(profile, opts.hBeamProcessLabels, true);
+                    const auto sampleLocalZ = [&](const Vec3 &stockPt) -> double {
+                        const Vec3 unshifted{stockPt.x - pl.offsetMm, stockPt.y, stockPt.z};
+                        return rotateXDeg(unshifted, -pl.rotationDeg).z;
+                    };
+                    const auto lerpSample = [&](const PostSample &a, const PostSample &b, double t) -> PostSample {
+                        PostSample s;
+                        s.role = a.role;
+                        s.stockPos = a.stockPos + (b.stockPos - a.stockPos) * t;
+                        Vec3 n = a.stockNormal + (b.stockNormal - a.stockNormal) * t;
+                        const double len = std::hypot(n.y, n.z);
+                        s.stockNormal = len > 1e-12 ? Vec3{0.0, n.y / len, n.z / len} : a.stockNormal;
+                        s.localNormalAbsX = std::max(a.localNormalAbsX, b.localNormalAbsX);
+                        return s;
+                    };
+                    for (const auto &sc : subChains) {
+                        if (sc.size() < 2 || rootHalfZ <= 1e-4) {
+                            layeredChains.push_back({sc, effectiveLayerId});
+                            continue;
+                        }
+                        auto appendSeg = [&](const PostSample &pA, const PostSample &pB, const std::string &lid) {
+                            if ((pB.stockPos - pA.stockPos).length() < 1e-6) return;
+                            if (!layeredChains.empty() && layeredChains.back().layerId == lid &&
+                                !layeredChains.back().samples.empty() &&
+                                (layeredChains.back().samples.back().stockPos - pA.stockPos).length() <= 1e-5) {
+                                layeredChains.back().samples.push_back(pB);
+                            } else {
+                                layeredChains.push_back({{pA, pB}, lid});
+                            }
+                        };
+                        for (std::size_t k = 1; k < sc.size(); ++k) {
+                            const PostSample &a = sc[k - 1];
+                            const PostSample &b = sc[k];
+                            if (a.role != CamPathRole::Cut || b.role != CamPathRole::Cut) {
+                                appendSeg(a, b, effectiveLayerId);
+                                continue;
+                            }
+                            const double za = sampleLocalZ(a.stockPos);
+                            const double zb = sampleLocalZ(b.stockPos);
+                            const double dz = zb - za;
+                            std::vector<double> cuts{0.0, 1.0};
+                            if (std::abs(dz) > 1e-9) {
+                                for (double bound : {-rootHalfZ, rootHalfZ}) {
+                                    const double t = (bound - za) / dz;
+                                    if (t > 1e-7 && t < 1.0 - 1e-7) cuts.push_back(t);
+                                }
+                            }
+                            std::sort(cuts.begin(), cuts.end());
+                            for (std::size_t ci = 1; ci < cuts.size(); ++ci) {
+                                const double t0 = cuts[ci - 1], t1 = cuts[ci];
+                                if (t1 - t0 <= 1e-8) continue;
+                                const double zMid = za + dz * (0.5 * (t0 + t1));
+                                const std::string lid = (std::abs(zMid) <= rootHalfZ + 1e-6)
+                                    ? layerId(2)
+                                    : effectiveLayerId;
+                                const PostSample pA = (t0 <= 1e-9) ? a : lerpSample(a, b, t0);
+                                const PostSample pB = (t1 >= 1.0 - 1e-9) ? b : lerpSample(a, b, t1);
+                                appendSeg(pA, pB, lid);
+                            }
+                        }
+                    }
+                } else {
+                    for (auto &sc : subChains) {
+                        layeredChains.push_back({std::move(sc), effectiveLayerId});
+                    }
+                }
 
                 std::size_t contourSamples = 0;
-                for (std::size_t subIdx = 0; subIdx < subChains.size(); ++subIdx) {
-                    const auto &chain = subChains[subIdx];
+                for (std::size_t subIdx = 0; subIdx < layeredChains.size(); ++subIdx) {
+                    const auto &chain = layeredChains[subIdx].samples;
+                    const std::string &subLayerId = layeredChains[subIdx].layerId;
                     if (chain.empty()) continue;
+                    const CamLayer *subLayer =
+                        (subLayerId == layerId(2) && rootLayer2Ptr)
+                            ? rootLayer2Ptr
+                            : (layerById.contains(subLayerId) ? layerById.at(subLayerId) : layer);
+                    const double feedMmMin = std::max(
+                        1.0, (subLayer && subLayer->suggested.feedMmMin)
+                                 ? *subLayer->suggested.feedMmMin
+                                 : (subLayerId == layerId(2) ? std::max(1.0, baseFeedMmMin * 0.65) : baseFeedMmMin));
+                    const double powerW = std::max(
+                        1.0, (subLayer && subLayer->suggested.powerW)
+                                 ? *subLayer->suggested.powerW
+                                 : basePowerW);
+                    const double pierceMs = isMark
+                        ? 0.0
+                        : std::max(0.0, (subLayer && subLayer->suggested.pierceMs)
+                                            ? *subLayer->suggested.pierceMs
+                                            : basePierceMs);
+                    const double powerPct = std::clamp(powerW / 30.0, 1.0, 100.0);
 
                     if (internalMergeGroup) {
                         emitComment("MERGE GROUP INTERNAL CUTOFF: group=" + internalMergeGroup->id);
                     }
                     emitComment("CONTOUR result=" + r.id + " rep=" + std::to_string(repeat) +
                                 " pl=" + pl.id + " id=" + entry.contour.localId +
-                                (subChains.size() > 1 ? (" sub=" + std::to_string(subIdx + 1)) : "") +
-                                " ROLE=" + roleTag + " LAYER=" + effectiveLayerId +
+                                (layeredChains.size() > 1 ? (" sub=" + std::to_string(subIdx + 1)) : "") +
+                                " ROLE=" + roleTag + " LAYER=" + subLayerId +
                                 " INTENT=" + (isMark ? "ENGRAVE" : "CUT") +
                                 " FEED=" + fmtNum(feedMmMin, 1) +
                                 " POWER_W=" + fmtNum(powerW, 1) +
@@ -1613,19 +1724,50 @@ Result<std::string, std::string> CustomPostProcessor::generateFromCamJob(
                 }
 
                 ++audit.emittedContours;
-                audit.contourRecords.push_back({
-                    r.id,
-                    repeat,
-                    pl.id,
-                    entry.contour.localId,
-                    effectiveLayerId,
-                    roleTag,
-                    isMark ? LayerIntent::Engrave : LayerIntent::Cut,
-                    feedMmMin,
-                    powerW,
-                    pierceMs,
-                    contourSamples
-                });
+                if (splitHBeamFlangeRoot) {
+                    for (const auto &lc : layeredChains) {
+                        const CamLayer *subLayer =
+                            (lc.layerId == layerId(2) && rootLayer2Ptr)
+                                ? rootLayer2Ptr
+                                : (layerById.contains(lc.layerId) ? layerById.at(lc.layerId) : layer);
+                        const double subFeed = std::max(
+                            1.0, (subLayer && subLayer->suggested.feedMmMin)
+                                     ? *subLayer->suggested.feedMmMin
+                                     : (lc.layerId == layerId(2) ? std::max(1.0, baseFeedMmMin * 0.65) : baseFeedMmMin));
+                        const double subPower = std::max(
+                            1.0, (subLayer && subLayer->suggested.powerW) ? *subLayer->suggested.powerW : basePowerW);
+                        const double subPierce = isMark
+                            ? 0.0
+                            : std::max(0.0, (subLayer && subLayer->suggested.pierceMs) ? *subLayer->suggested.pierceMs : basePierceMs);
+                        audit.contourRecords.push_back({
+                            r.id,
+                            repeat,
+                            pl.id,
+                            entry.contour.localId,
+                            lc.layerId,
+                            roleTag,
+                            isMark ? LayerIntent::Engrave : LayerIntent::Cut,
+                            subFeed,
+                            subPower,
+                            subPierce,
+                            lc.samples.size()
+                        });
+                    }
+                } else {
+                    audit.contourRecords.push_back({
+                        r.id,
+                        repeat,
+                        pl.id,
+                        entry.contour.localId,
+                        effectiveLayerId,
+                        roleTag,
+                        isMark ? LayerIntent::Engrave : LayerIntent::Cut,
+                        baseFeedMmMin,
+                        basePowerW,
+                        basePierceMs,
+                        contourSamples
+                    });
+                }
             }
         }
     }

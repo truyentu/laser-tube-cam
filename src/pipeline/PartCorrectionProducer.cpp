@@ -980,46 +980,81 @@ bool solveAutoAntiCollision4Axis(
     if (const auto webIv = camOpenFaceInterval(cp, CamFace::Web); webIv && webIv->second - webIv->first > 6.0) {
       const double span = webIv->second - webIv->first;
       const double defaultPad = std::min(0.15 * span, 2.0);
-      const double filletPad = std::min(0.35 * span, std::max(defaultPad, profile.cornerRadius));
+      const double rFillet = camOpenWebFilletRadiusMm(cp);
       const double oldRLo = std::clamp((webIv->first + defaultPad) / perim, 0.0, 0.9999);
       const double oldRHi = std::clamp((webIv->second - defaultPad) / perim, 0.0, 0.9999);
-      const double targetRLo = (profile.type == ProfileType::HBeam)
-                                   ? std::clamp((webIv->first + filletPad) / perim, 0.0, 0.9999)
-                                   : oldRLo;
-      const double targetRHi = std::clamp((webIv->second - filletPad) / perim, 0.0, 0.9999);
       const double baseWebTiltDeg = std::clamp(25.0 + (collarRadiusMm - 14.9) * 0.8, 20.0, 33.0);
-      const double twHalf = std::max(0.5, effectiveWebThicknessMm(cp) * 0.5);
       const double hHalf = 0.5 * profile.height;
+      const double webClearance = camOpenWebFilletClearanceMm(cp);
       const double yLo = (profile.type == ProfileType::HBeam)
-                             ? -(hHalf - profile.wallThickness)
+                             ? (-(hHalf - profile.wallThickness) + webClearance)
                              : (-hHalf + 0.5);
-      const double yHi = (hHalf - profile.wallThickness);
+      const double yHi = (hHalf - profile.wallThickness) - webClearance;
+
+      std::vector<double> padCandidates{defaultPad};
+      if (rFillet > defaultPad + 0.5) {
+        const double halfFilletPad = std::min(0.30 * span, 0.5 * rFillet);
+        if (halfFilletPad > defaultPad + 0.25) padCandidates.push_back(halfFilletPad);
+        const double fullFilletPad = std::min(0.35 * span, rFillet);
+        if (fullFilletPad > padCandidates.back() + 0.25) padCandidates.push_back(fullFilletPad);
+      }
+
+      // Build dense probe stations covering the full web span plus extra stations inside each R-fillet zone.
+      std::vector<double> probeYs;
+      if (yHi > yLo + 1e-3) {
+        constexpr int kWebStations = 40;
+        probeYs.reserve(kWebStations + 24);
+        for (int si = 0; si <= kWebStations; ++si) {
+          probeYs.push_back(yLo + (yHi - yLo) * (static_cast<double>(si) / kWebStations));
+        }
+        if (rFillet > 1e-3) {
+          const double hInner = hHalf - profile.wallThickness;
+          const double topStart = std::max(yLo, hInner - rFillet);
+          if (yHi > topStart + 1e-3) {
+            for (int fi = 0; fi <= 8; ++fi) {
+              probeYs.push_back(topStart + (yHi - topStart) * (static_cast<double>(fi) / 8.0));
+            }
+          }
+          if (profile.type == ProfileType::HBeam) {
+            const double botEnd = std::min(yHi, -hInner + rFillet);
+            if (botEnd > yLo + 1e-3) {
+              for (int fi = 0; fi <= 8; ++fi) {
+                probeYs.push_back(yLo + (botEnd - yLo) * (static_cast<double>(fi) / 8.0));
+              }
+            }
+          }
+        }
+      }
 
       const double smoothCapDeg = std::clamp(repaired.smoothMaxAngleDeg, 15.0, 43.5);
       double bestTiltDeg = std::min(baseWebTiltDeg, smoothCapDeg);
+      double bestPad = defaultPad;
       int bestCollisions = 1000000;
       for (int pass = 0; pass < 2; ++pass) {
         const double passLimitDeg = (pass == 0) ? smoothCapDeg : 43.5;
         for (int stepIdx = 0; stepIdx <= 56; ++stepIdx) {
           const double candTilt = std::min(baseWebTiltDeg, smoothCapDeg) + 0.5 * static_cast<double>(stepIdx);
           if (candTilt > passLimitDeg + 1e-9) break;
-          ContourVectorProfile candProf = repaired;
-          for (auto &nd : candProf.nodes) {
-            if (std::abs(nd.sRatio - oldRLo) <= 1e-4) {
-              nd.sRatio = targetRLo;
-              if (profile.type == ProfileType::HBeam) nd.angleDeg = 90.0 - candTilt;
-            } else if (std::abs(nd.sRatio - oldRHi) <= 1e-4) {
-              nd.sRatio = targetRHi;
-              nd.angleDeg = 90.0 + candTilt;
+          for (double candPad : padCandidates) {
+            const double targetRLo = (profile.type == ProfileType::HBeam)
+                                         ? std::clamp((webIv->first + candPad) / perim, 0.0, 0.9999)
+                                         : oldRLo;
+            const double targetRHi = std::clamp((webIv->second - candPad) / perim, 0.0, 0.9999);
+            ContourVectorProfile candProf = repaired;
+            for (auto &nd : candProf.nodes) {
+              if (std::abs(nd.sRatio - oldRLo) <= 1e-4) {
+                nd.sRatio = targetRLo;
+                if (profile.type == ProfileType::HBeam) nd.angleDeg = 90.0 - candTilt;
+              } else if (std::abs(nd.sRatio - oldRHi) <= 1e-4) {
+                nd.sRatio = targetRHi;
+                nd.angleDeg = 90.0 + candTilt;
+              }
             }
-          }
-          int colCount = 0;
-          if (yHi > yLo + 1e-3) {
-            constexpr int kWebStations = 24;
-            for (int si = 0; si <= kWebStations; ++si) {
-              const double y = yLo + (yHi - yLo) * (static_cast<double>(si) / kWebStations);
+            int colCount = 0;
+            for (double y : probeYs) {
+              const double zFillet = camOpenWebFilletZ(cp, y);
               for (double zSign : {1.0, -1.0}) {
-                const Vec3 surfPos{0.0, y, zSign * twHalf};
+                const Vec3 surfPos{0.0, y, zSign * zFillet};
                 const Vec3 fbNorm{0.0, 0.0, zSign};
                 const Vec3 n = evaluateOpenProfileVectorNormal(cp, candProf, surfPos, fbNorm);
                 if (checkCuttingHeadObstacleCollision(cp, resolvedPreset, surfPos, n,
@@ -1028,22 +1063,28 @@ bool solveAutoAntiCollision4Axis(
                 }
               }
             }
+            if (colCount < bestCollisions) {
+              bestCollisions = colCount;
+              bestTiltDeg = candTilt;
+              bestPad = candPad;
+              if (colCount == 0) break;
+            }
           }
-          if (colCount < bestCollisions) {
-            bestCollisions = colCount;
-            bestTiltDeg = candTilt;
-            if (colCount == 0) break;
-          }
+          if (bestCollisions == 0) break;
         }
         if (bestCollisions == 0) break;
       }
 
+      const double finalRLo = (profile.type == ProfileType::HBeam)
+                                  ? std::clamp((webIv->first + bestPad) / perim, 0.0, 0.9999)
+                                  : oldRLo;
+      const double finalRHi = std::clamp((webIv->second - bestPad) / perim, 0.0, 0.9999);
       for (auto &nd : repaired.nodes) {
         if (std::abs(nd.sRatio - oldRLo) <= 1e-4) {
-          nd.sRatio = targetRLo;
+          nd.sRatio = finalRLo;
           if (profile.type == ProfileType::HBeam) nd.angleDeg = 90.0 - bestTiltDeg;
         } else if (std::abs(nd.sRatio - oldRHi) <= 1e-4) {
-          nd.sRatio = targetRHi;
+          nd.sRatio = finalRHi;
           nd.angleDeg = 90.0 + bestTiltDeg;
         }
       }
@@ -2333,6 +2374,9 @@ PartCorrectionApplyResult applyPartCorrectionStep(
       }
     }
     step.vectorProfile = vp;
+    if (source.geometry.contourVectors.has_value() && *source.geometry.contourVectors == vp) {
+      return {true, false, "Contour vectors unchanged"};
+    }
     ensurePreCorrectionCaptured(source);
     source.geometry.contourVectors = vp;
     qualifySourceCurves(source, binding, digest);
@@ -2352,6 +2396,10 @@ PartCorrectionApplyResult applyPartCorrectionStep(
     evaluateContourVectorInterference(source.profile, vp, &axialErr, &resolvedHead);
     if (!axialErr.empty()) {
       return {false, false, axialErr};
+    }
+    step.vectorProfile = vp;
+    if (source.geometry.contourVectors.has_value() && *source.geometry.contourVectors == vp) {
+      return {true, false, "Contour vectors unchanged"};
     }
     ensurePreCorrectionCaptured(source);
     source.geometry.contourVectors = vp;
