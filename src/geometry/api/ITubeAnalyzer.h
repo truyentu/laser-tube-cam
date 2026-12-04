@@ -76,6 +76,8 @@ public:
     virtual void setManualAxisIndex(int) {}
     virtual void setProfileSteelMode(bool) {}
     virtual void setOnlyOuterWall(bool) {}
+    virtual void setPreserveRoll(bool) {}
+    virtual double lastAxialShiftX0Mm() const { return 0.0; }
     virtual std::string recognitionError() const { return {}; }
     virtual Result<OpenSourceGeometry,std::string> openProfileGeometry(const TubeProfile &) {return Result<OpenSourceGeometry,std::string>::err("Open CAD extraction unavailable");}
 

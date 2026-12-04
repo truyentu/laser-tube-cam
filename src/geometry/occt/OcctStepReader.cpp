@@ -23,14 +23,16 @@ StepImportResult OcctStepReader::import(const std::filesystem::path& path) {
     StepImportResult result;
 
 #ifdef LTC_HAS_OCCT
+    const auto u8 = path.u8string();
+    const std::string utf8Path(reinterpret_cast<const char*>(u8.data()), u8.size());
     if (!std::filesystem::exists(path)) {
         result.success = false;
-        result.errorMessage = "File not found: " + path.string();
+        result.errorMessage = "File not found: " + utf8Path;
         return result;
     }
 
     STEPControl_Reader reader;
-    auto status = reader.ReadFile(path.string().c_str());
+    auto status = reader.ReadFile(utf8Path.c_str());
 
     if (status != IFSelect_RetDone) {
         result.success = false;

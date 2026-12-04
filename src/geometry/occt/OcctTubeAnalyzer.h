@@ -51,12 +51,16 @@ public:
     void setManualAxisIndex(int) override;
     void setProfileSteelMode(bool) override;
     void setOnlyOuterWall(bool) override;
+    void setPreserveRoll(bool) override;
+    double lastAxialShiftX0Mm() const override { return lastAxialShiftX0Mm_; }
     std::string recognitionError() const override { return recognitionError_; }
     Result<OpenSourceGeometry,std::string> openProfileGeometry(const TubeProfile &) override;
 
 private:
     bool profileSteelMode_=false;
     bool onlyOuterWall_=false;
+    bool preserveRoll_=false;
+    double lastAxialShiftX0Mm_=0.0;
     std::string recognitionError_;
 
 public:

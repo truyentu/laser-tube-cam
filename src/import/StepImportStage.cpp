@@ -4,7 +4,7 @@
 namespace ltc {
 
 StepImportOutput StepImportStage::execute(const std::filesystem::path &path,IStepReader &reader,ITubeAnalyzer &analyzer,const ImportOptions &options) {
-    if(options.extensionDirection!=ImportOptions::ExtensionDirection::Manual && !options.isProfileSteel && !options.onlyOuterWall && !options.nestedHoleRecognition) {
+    if(options.extensionDirection!=ImportOptions::ExtensionDirection::Manual && !options.isProfileSteel && !options.onlyOuterWall && !options.nestedHoleRecognition && !options.preserveRoll) {
         const char axis=options.extensionDirection==ImportOptions::ExtensionDirection::X?'X':
             options.extensionDirection==ImportOptions::ExtensionDirection::Y?'Y':options.extensionDirection==ImportOptions::ExtensionDirection::Z?'Z':0;
         return execute(path,reader,analyzer,axis);
@@ -17,12 +17,13 @@ StepImportOutput StepImportStage::execute(const std::filesystem::path &path,ISte
     else reader.transferToAnalyzer(analyzer,index);
     analyzer.setProfileSteelMode(options.isProfileSteel);
     analyzer.setOnlyOuterWall(options.onlyOuterWall);
+    analyzer.setPreserveRoll(options.preserveRoll);
     if(options.extensionDirection==ImportOptions::ExtensionDirection::Manual)analyzer.setManualAxisIndex(options.manualAxisIndex);
     else analyzer.setAxisHint(options.extensionDirection==ImportOptions::ExtensionDirection::X?'X':
         options.extensionDirection==ImportOptions::ExtensionDirection::Y?'Y':options.extensionDirection==ImportOptions::ExtensionDirection::Z?'Z':0);
     analyzer.healTopology(tol::healing);const auto info=analyzer.analyzeTube();
     if(!info){out.errorMessage=analyzer.recognitionError();if(out.errorMessage.empty())out.errorMessage="Cannot identify verified stock on the selected axis";return out;}
-    out.profile=extractProfile(*info);out.shapeHandle=index;out.success=!stockSectionKey(out.profile).empty();return out;
+    out.profile=extractProfile(*info);out.shapeHandle=index;out.axialShiftX0Mm=analyzer.lastAxialShiftX0Mm();out.success=!stockSectionKey(out.profile).empty();return out;
 }
 
 StepImportOutput StepImportStage::execute(const std::filesystem::path& stepFile,
@@ -47,6 +48,7 @@ StepImportOutput StepImportStage::execute(const std::filesystem::path& stepFile,
     reader.transferToAnalyzer(analyzer, tubeIdx);
     analyzer.setProfileSteelMode(false);
     analyzer.setOnlyOuterWall(false);
+    analyzer.setPreserveRoll(false);
     analyzer.setAxisHint(axisHint); // transfer resets analyzer state
 
     if (importResult.numSolids > 1) {
@@ -69,6 +71,7 @@ StepImportOutput StepImportStage::execute(const std::filesystem::path& stepFile,
         output.errorMessage="Closed tube wall thickness could not be verified";return output;
     }
     output.shapeHandle = tubeIdx;
+    output.axialShiftX0Mm = analyzer.lastAxialShiftX0Mm();
     output.success = true;
     return output;
 }
