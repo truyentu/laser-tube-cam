@@ -1,4 +1,5 @@
-﻿#include "RibbonToolbar.h"
+#include "RibbonToolbar.h"
+#include "IndustrialHmiTheme.h"
 #include <QGuiApplication>
 #include <QMenu>
 #include <QMouseEvent>
@@ -103,7 +104,7 @@ class WorkspaceMenu : public QMenu {
 };
 
 QIcon approvedIcon(const QString &name, bool small = false) {
-    return QIcon(QString(":/approved-icons/%1-%2.png").arg(name, small ? "small" : "large"));
+    return makeIndustrialRibbonIcon(name, small);
 }
 
 // Qt owns input, accessibility, action availability and popup behavior. Only the
@@ -155,32 +156,35 @@ class ApprovedToolButton : public QToolButton {
     }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing, true);
         const bool dark=window()->property("viewTheme").toString()=="dark";
         if (isEnabled() && (underMouse() || isDown())) {
-            p.fillRect(rect().adjusted(1, 1, -1, -1), QColor(dark?"#475567":"#edf3fa"));
-            p.setPen(QColor("#89a8c8"));
-            p.drawRect(rect().adjusted(0, 0, -1, -1));
+            p.setPen(QColor(dark ? "#60A5FA" : "#60A5FA"));
+            p.setBrush(QColor(dark ? "#334155" : "#DBEAFE"));
+            p.drawRoundedRect(rect().adjusted(1, 1, -1, -1), 4, 4);
             if (small_ && defaultAction() && defaultAction()->menu() &&
                 defaultAction()->property("directProcess").toBool()) {
-                p.drawLine(width() - 22, 2, width() - 22, height() - 3);
+                p.drawLine(width() - 22, 3, width() - 22, height() - 4);
             }
         }
-        const int size = small_ ? 16 : 27;
-        p.setOpacity(isEnabled() ? 1.0 : .36);
-        p.drawPixmap(small_ ? 5 : (width() - size) / 2, small_ ? 3 : 2, icon().pixmap(size, size));
-        p.setOpacity(1.0);
+        p.setRenderHint(QPainter::Antialiasing, false);
+        const int size = small_ ? 16 : 28;
+        const QPixmap pm = icon().pixmap(QSize(size, size), isEnabled() ? QIcon::Normal : QIcon::Disabled);
+        p.drawPixmap(small_ ? 5 : (width() - size) / 2, small_ ? 3 : 3, size, size, pm);
         QFont font("Segoe UI");
         font.setPixelSize(11);
+        if (isEnabled() && !small_) font.setWeight(QFont::Medium);
         p.setFont(font);
-        p.setPen(QColor(isEnabled() ? (dark?"#e5e9ef":"#222222") : (dark?"#a3a9b0":"#929292")));
+        p.setPen(QColor(isEnabled() ? (dark?"#F1F5F9":"#0F172A") : (dark?"#94A3B8":"#5B6472")));
         if (small_)
             p.drawText(QRect(25, 0, width() - 26, 23), Qt::AlignVCenter | Qt::AlignLeft, text());
         else
-            p.drawText(QRect(1, 34, width() - 2, 28), Qt::AlignHCenter | Qt::AlignTop, text());
+            p.drawText(QRect(1, 35, width() - 2, 28), Qt::AlignHCenter | Qt::AlignTop, text());
         if (caret_ && !small_) {
             font.setPixelSize(9);
+            font.setWeight(QFont::Normal);
             p.setFont(font);
-            p.setPen(QColor(dark?"#b8c5d2":"#737373"));
+            p.setPen(QColor(isEnabled() ? (dark?"#CBD5E1":"#475569") : (dark?"#64748B":"#7C8594")));
             p.drawText(QRect(0, 58, width(), 9), Qt::AlignCenter, QString::fromUtf8("⌄"));
         }
     }
@@ -205,7 +209,7 @@ RibbonToolbar::RibbonToolbar(QWidget *parent) : QWidget(parent) {
     setObjectName("camRibbon");
     setFixedHeight(105);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    setStyleSheet("RibbonToolbar { background:#dedede; border-bottom:1px solid #aaa; }");
+    setStyleSheet("RibbonToolbar { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #EAEFF5,stop:1 #DCE3EC); border-bottom:1px solid #94A3B8; }");
     auto *outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
     outer->setSpacing(0);
@@ -215,7 +219,7 @@ RibbonToolbar::RibbonToolbar(QWidget *parent) : QWidget(parent) {
     ribbonScroll_->setWidgetResizable(true);
     ribbonScroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     ribbonScroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ribbonScroll_->setStyleSheet("QScrollArea,QScrollArea>QWidget>QWidget {background:#dedede;border:0;}");
+    ribbonScroll_->setStyleSheet("QScrollArea,QScrollArea>QWidget>QWidget {background:transparent;border:0;}");
     ribbonContent_ = new QWidget;
     ribbonContent_->setFixedHeight(105);
     mainLayout_ = new QHBoxLayout(ribbonContent_);
@@ -246,10 +250,11 @@ QWidget *RibbonToolbar::createLargeGroup(const QString &label, const QList<QActi
     auto *group = new QWidget(ribbonContent_);
     group->setObjectName("ribbonGroup-" + label);
     group->setFixedSize(widths.value(label), 102);
-    group->setStyleSheet("QWidget#ribbonGroup-" + label + " {border-right:1px solid #bbb;}");
+    group->setStyleSheet("QWidget#ribbonGroup-" + label + " {border-right:1px solid #CBD5E1;}");
     auto *line = new QFrame(group);
-    line->setGeometry(group->width() - 1, 0, 1, 102);
-    line->setStyleSheet("background:#bbb");
+    line->setGeometry(group->width() - 1, 6, 1, 90);
+    line->setStyleSheet("background:#CBD5E1");
+    const bool singleCenteredColumn = (label == "Sort" || label == "File" || label == "Help");
     const int defaultWidth = (group->width() - 11 - qMax(0, static_cast<int>(actions.size()) - 1)) /
                              qMax(1, static_cast<int>(actions.size()));
     const QVector<int> pcWidths{58, 46, 75};
@@ -261,14 +266,17 @@ QWidget *RibbonToolbar::createLargeGroup(const QString &label, const QList<QActi
                                     : defaultWidth;
         auto *button =
             new ApprovedToolButton(action, false, action->property("caret").toBool(), buttonWidth, group);
-        button->move(x, 4);
+        button->move(x, singleCenteredColumn ? 15 : 4);
         x += buttonWidth + 1;
     }
     auto *caption = new QLabel(label, group);
     caption->setObjectName("ribbonCaption-" + label);
     caption->setAlignment(Qt::AlignCenter);
     caption->setGeometry(0, 81, group->width() - 1, 17);
-    caption->setStyleSheet("font:11px 'Segoe UI';color:#222;border:0;background:transparent;");
+    caption->setStyleSheet("font:10px 'Segoe UI';color:#475569;border:0;background:transparent;");
+    if (singleCenteredColumn) {
+        caption->hide();
+    }
     mainLayout_->addWidget(group);
     return group;
 }
@@ -297,11 +305,43 @@ void RibbonToolbar::setupViewGroup() {
         choice->setObjectName(displayIds[i]);choice->setCheckable(i<11);choice->setChecked(i<3||i==7);
         actions_.insert(displayIds[i],choice);
     }
-    auto* themes=new QMenu(displayMenu);themes->setObjectName("viewThemeMenu");themes->setFixedWidth(132);auto* group=new QActionGroup(themes);
+    auto* themes=new QMenu(displayMenu);themes->setObjectName("viewThemeMenu");themes->setFixedWidth(258);auto* group=new QActionGroup(themes);
     for(const auto& name:{QString("Light"),QString("Dark")}){auto* a=themes->addAction(name+" color");a->setObjectName("theme-"+name.toLower());a->setCheckable(true);a->setChecked(name=="Light");group->addAction(a);actions_.insert(a->objectName(),a);}
+    themes->addSeparator();
+    auto* vpIce=themes->addAction(QString::fromUtf8("Ice-Steel Light (#B8C7D9 → #E2E8F0)"));
+    vpIce->setObjectName("vp-bg-ice-steel");
+    vpIce->setCheckable(true);
+    vpIce->setChecked(true);
+    actions_.insert(vpIce->objectName(),vpIce);
+    auto* vpHorizon=themes->addAction(QString::fromUtf8("CAD Steel Horizon (#2B3D54 → #4B627E)"));
+    vpHorizon->setObjectName("vp-bg-horizon");
+    vpHorizon->setCheckable(true);
+    vpHorizon->setChecked(false);
+    actions_.insert(vpHorizon->objectName(),vpHorizon);
+    auto* vpSlate=themes->addAction(QString::fromUtf8("Soft Slate (#334155 → #52637A)"));
+    vpSlate->setObjectName("vp-bg-slate");
+    vpSlate->setCheckable(true);
+    vpSlate->setChecked(false);
+    actions_.insert(vpSlate->objectName(),vpSlate);
+    auto* classicBlack=themes->addAction("Classic black viewport (#000000)");
+    classicBlack->setObjectName("viewport-classic-black");
+    classicBlack->setCheckable(true);
+    classicBlack->setChecked(false);
+    actions_.insert(classicBlack->objectName(),classicBlack);
+    themes->addSeparator();
+    auto* chuckToggle=themes->addAction("Show 3D chuck && dead-zone");
+    chuckToggle->setObjectName("display-chuck");
+    chuckToggle->setCheckable(true);
+    chuckToggle->setChecked(true);
+    actions_.insert(chuckToggle->objectName(),chuckToggle);
     actions_["display-theme"]->setMenu(themes);
-    auto* languages=new QMenu(displayMenu);languages->setObjectName("viewLanguageMenu");languages->setFixedWidth(195);auto* english=languages->addAction("English (en-US)");english->setCheckable(true);english->setChecked(true);english->setObjectName("language-en");
-    auto* other=languages->addAction("Other languages unavailable");other->setEnabled(false);other->setToolTip("English en-US only in this version");
+    actions_["display-adapt"]->setToolTip("Adapt to the window (F)");
+    auto* languages=new QMenu(displayMenu);languages->setObjectName("viewLanguageMenu");languages->setFixedWidth(198);
+    auto* langGroup=new QActionGroup(languages);langGroup->setExclusive(true);
+    auto* english=languages->addAction("English (en-US)");english->setCheckable(true);english->setChecked(true);english->setObjectName("language-en");
+    langGroup->addAction(english);actions_.insert(english->objectName(),english);
+    auto* vietnamese=languages->addAction(QString::fromUtf8("Tiếng Việt (vi-VN)"));vietnamese->setCheckable(true);vietnamese->setChecked(false);vietnamese->setObjectName("language-vi");
+    langGroup->addAction(vietnamese);actions_.insert(vietnamese->objectName(),vietnamese);
     actions_["display-language"]->setMenu(languages);
     displayAction_->setProperty("caret", true);
     auto *view = makeAction(this, "tool-view", "View", "view", false);
@@ -612,5 +652,20 @@ void RibbonToolbar::setPartAvailable(bool available) {
                            "pc-manual-vector"})
         actions_.value(id)->setEnabled(available);
     generateAction_->setEnabled(available);
+}
+
+void RibbonToolbar::applyLanguage(UiLanguage lang) {
+    const QList<QPair<QString, const char *>> map{
+        {QStringLiteral("ribbonCaption-View"), "grp_view"},
+        {QStringLiteral("ribbonCaption-Part correction"), "grp_pc"},
+        {QStringLiteral("ribbonCaption-Graphic process"), "grp_gp"},
+        {QStringLiteral("ribbonCaption-Nest"), "grp_nest"},
+        {QStringLiteral("ribbonCaption-Process"), "grp_process"},
+    };
+    for (const auto &entry : map) {
+        if (auto *lbl = findChild<QLabel *>(entry.first)) {
+            lbl->setText(trHmi(lang, entry.second));
+        }
+    }
 }
 } // namespace ltc

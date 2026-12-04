@@ -38,21 +38,33 @@ public:
             paintLibraryCheck(*painter,QRectF(option.rect.x()+6,option.rect.y()+5,12,13),
                               Qt::CheckState(state.toInt()),option.state&QStyle::State_Enabled,2.5);
         const bool selected=option.state&QStyle::State_Selected;
-        QFont font("Segoe UI");font.setPixelSize(10);
+        if (selected && index.column() == 0) {
+            painter->fillRect(QRect(option.rect.x(), option.rect.y() + 2, 3, option.rect.height() - 4),
+                              QColor("#2563EB"));
+        }
+        QFont font("Segoe UI");font.setPixelSize(11);
+        if (selected) font.setWeight(QFont::DemiBold);
         font.setHintingPreference(QFont::PreferVerticalHinting);
         const QFontMetricsF metrics(font);
         const qreal baseline=option.rect.y()+7+(14-metrics.height())/2+metrics.ascent()-.25;
-        const qreal x=option.rect.x()+(index.column()==0?26:5)+.25;
         painter->setFont(font);
-        painter->setPen(selected?Qt::white:QColor("#222"));
+        painter->setPen(selected ? QColor("#0F172A") : QColor("#1E293B"));
         const QString full=index.data(Qt::DisplayRole).toString();
         const QString name=index.column()==0?index.data(Qt::UserRole+1).toString():QString();
-        painter->drawText(QPointF(x,baseline),name.isEmpty()?full:name);
-        if(!name.isEmpty()) {
-            QFont tagFont=font;tagFont.setPixelSize(9);painter->setFont(tagFont);
-            const bool stale=full.endsWith(QStringLiteral(" · Stale"));
-            painter->setPen(QColor(stale?(selected?"#ffe0a1":"#a95f19"):(selected?"#fff":"#222")));
-            painter->drawText(QPointF(x+metrics.horizontalAdvance(name)+6,baseline),full.mid(name.size()));
+        const bool rightNumeric = (index.column() >= 1 && index.column() <= 5);
+        if (rightNumeric) {
+            const qreal textW = metrics.horizontalAdvance(full);
+            const qreal rx = std::max<qreal>(option.rect.x() + 4.0, option.rect.right() - 8.0 - textW);
+            painter->drawText(QPointF(rx, baseline), full);
+        } else {
+            const qreal x=option.rect.x()+(index.column()==0?26:5)+.25;
+            painter->drawText(QPointF(x,baseline),name.isEmpty()?full:name);
+            if(!name.isEmpty()) {
+                QFont tagFont=font;tagFont.setPixelSize(10);painter->setFont(tagFont);
+                const bool stale=full.endsWith(QStringLiteral(" · Stale"));
+                painter->setPen(QColor(stale ? "#B45309" : "#059669"));
+                painter->drawText(QPointF(x+metrics.horizontalAdvance(name)+6,baseline),full.mid(name.size()));
+            }
         }
         painter->restore();
     }
@@ -65,7 +77,7 @@ NestingResultsWidget::NestingResultsWidget(LogWidget *logWidget, QWidget *parent
     auto *layout = new QVBoxLayout(resultsPane_);
     layout->setContentsMargins(1, 1, 1, 1);
     layout->setSpacing(0);
-    resultsPane_->setStyleSheet("QWidget#camResults {background:white;border:1px solid #aaa;}");
+    resultsPane_->setStyleSheet("QWidget#camResults {background:#FFFFFF;border:1px solid #CBD5E1;border-radius:3px;}");
     table_ = new QTableWidget(resultsPane_);
     table_->setObjectName("nestingTable");
     table_->viewport()->installEventFilter(this);
@@ -85,11 +97,11 @@ NestingResultsWidget::NestingResultsWidget(LogWidget *logWidget, QWidget *parent
     table_->horizontalHeader()->setSectionResizeMode(QHeaderView::Fixed);
     table_->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     table_->setStyleSheet(
-        "QTableWidget {background:white;color:#222;border:0;font:10px 'Segoe "
-        "UI';selection-background-color:#834949;selection-color:white;} QTableWidget::item "
-        "{border-bottom:1px solid #eee;padding:4px;} QHeaderView::section "
-        "{background:#eee;color:#777;border:0;border-left:1px solid #aaa;border-bottom:1px solid "
-        "#aaa;text-align:left;font:10px 'Segoe UI';padding:5px;}");
+        "QTableWidget {background:#FFFFFF;color:#1E293B;border:0;font:11px 'Segoe "
+        "UI';selection-background-color:#DBEAFE;selection-color:#0F172A;} QTableWidget::item "
+        "{border-bottom:1px solid #E2E8F0;padding:4px;} QHeaderView::section "
+        "{background:#F1F5F9;color:#475569;border:0;border-left:1px solid #CBD5E1;border-bottom:1px solid "
+        "#CBD5E1;text-align:left;font:600 10px 'Segoe UI';padding:5px;}");
     layout->addWidget(table_);
     empty_ = new QLabel("No nesting results", resultsPane_);
     empty_->setObjectName("resultsEmpty");

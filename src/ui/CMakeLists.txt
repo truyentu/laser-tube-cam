@@ -6,6 +6,7 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Network PrintSupport)
 
 add_executable(laser-tube-cam-ui
     main.cpp
+    IndustrialHmiTheme.cpp
     LayoutDiagnostics.cpp
     PersistenceDiagnostics.cpp
     Wave1ADiagnostics.cpp

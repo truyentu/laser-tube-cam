@@ -10,10 +10,13 @@ public:
   explicit PlacementStripWidget(QWidget *parent=nullptr);
   void setContext(const LayerProject &,const LayerWorkspace &);
   void setMergeRange(bool active,const std::vector<std::string>&);
+  void setLightMode(bool light);
 signals:
   void placementRequested(const QString &resultId,const QString &placementId);
   void mergePlacementRequested(const QString &resultId,const QString &placementId,int modifiers);
 private:
+  void applyBaseStyle();
   bool mergeActive_=false;
+  bool lightMode_=true;
 };
 }

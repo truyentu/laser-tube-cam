@@ -1,4 +1,5 @@
 #include "MainWindow.h"
+#include "IndustrialHmiTheme.h"
 #include "TubeViewerWidget.h"
 #include "DocumentController.h"
 #include "LayoutDiagnostics.h"
@@ -26,7 +27,10 @@ int main(int argc, char* argv[]) {
     ltc::configureSafeViewportSurfaceFormat();
     QApplication app(argc, argv);
     app.setApplicationName("Laser Tube CAM");
-    app.setApplicationVersion("0.1.0");
+    app.setApplicationVersion("1.0.0");
+    app.setWindowIcon(ltc::makeLaserTubeAppIcon());
+    app.setStyleSheet(app.styleSheet() + ltc::globalIndustrialScrollbarAndTooltipQss());
+    ltc::installShopFloorSelectOnFocus(&app);
     ltc::installManualMergeCrashTrace();
 
     // Register post-processors

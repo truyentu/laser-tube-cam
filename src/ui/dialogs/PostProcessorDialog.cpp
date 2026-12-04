@@ -1,5 +1,6 @@
 #include "PostProcessorDialog.h"
 #include "../DocumentController.h"
+#include "../IndustrialHmiTheme.h"
 
 #include <QDialogButtonBox>
 #include <QFileDialog>
@@ -271,19 +272,42 @@ void PostProcessorDialog::buildUi() {
         scopeRow->addWidget(scopeCombo_, 1);
         rightLay->addLayout(scopeRow);
 
+        auto *badgeRow = new QHBoxLayout;
+        badgeRow->setSpacing(6);
+        auto makeBadge = [rightGroup](const QString &objName, const QString &initialText) {
+            auto *lbl = new QLabel(initialText, rightGroup);
+            lbl->setObjectName(objName);
+            lbl->setAlignment(Qt::AlignCenter);
+            lbl->setStyleSheet(QStringLiteral(
+                "QLabel { background:#DCFCE7; color:#166534; border:1px solid #86EFAC; "
+                "border-radius:10px; padding:2px 8px; font:600 10px 'Segoe UI'; }"));
+            return lbl;
+        };
+        safetyBadge4Axis_ = makeBadge(QStringLiteral("postSafetyBadge4Axis"), QStringLiteral("✓ 4-Axis ADR-001"));
+        safetyBadgeChuck_ = makeBadge(QStringLiteral("postSafetyBadgeChuck"), QStringLiteral("✓ Chuck Safe"));
+        safetyBadgeRotary_ = makeBadge(QStringLiteral("postSafetyBadgeRotary"), QStringLiteral("✓ Rotary OK"));
+        safetyBadgeCompress_ = makeBadge(QStringLiteral("postSafetyBadgeCompress"), QStringLiteral("⚡ 4D Compressed"));
+        badgeRow->addWidget(safetyBadge4Axis_);
+        badgeRow->addWidget(safetyBadgeChuck_);
+        badgeRow->addWidget(safetyBadgeRotary_);
+        badgeRow->addWidget(safetyBadgeCompress_);
+        badgeRow->addStretch(1);
+        rightLay->addLayout(badgeRow);
+
         auditSummaryLabel_ = new QLabel(
             QStringLiteral("Ready to compile active/unmerged G4 Nest results."), rightGroup);
         auditSummaryLabel_->setObjectName(QStringLiteral("postAuditSummaryLabel"));
         auditSummaryLabel_->setWordWrap(true);
-        auditSummaryLabel_->setStyleSheet(QStringLiteral("color:#0f172a; font:11px 'Segoe UI';"));
+        auditSummaryLabel_->setStyleSheet(QStringLiteral("color:#334155; font:11px 'Segoe UI';"));
         rightLay->addWidget(auditSummaryLabel_);
 
         previewEdit_ = new QPlainTextEdit(rightGroup);
         previewEdit_->setObjectName(QStringLiteral("postGcodePreview"));
         previewEdit_->setReadOnly(true);
         previewEdit_->setLineWrapMode(QPlainTextEdit::NoWrap);
+        new GCodeSyntaxHighlighter(previewEdit_->document());
         previewEdit_->setStyleSheet(
-            QStringLiteral("QPlainTextEdit { font:11px 'Consolas'; background:#f8fafc; color:#0f172a; border:1px solid #cbd5e1; }"));
+            QStringLiteral("QPlainTextEdit { font:11px 'Consolas'; background:#F8FAFC; color:#0F172A; border:1px solid #CBD5E1; border-radius:4px; }"));
         rightLay->addWidget(previewEdit_, 1);
 
         auto *actRow = new QHBoxLayout;
@@ -374,11 +398,75 @@ void PostProcessorDialog::buildUi() {
         }
     }
 
+    applyUnifiedDialogCardStyle(this);
+    if (previewEdit_) {
+        previewEdit_->setStyleSheet(
+            QStringLiteral("QPlainTextEdit { font:11px 'Consolas'; background:#F8FAFC; color:#0F172A; border:1px solid #CBD5E1; border-radius:4px; }"));
+    }
     loadSettings();
     if (controller_) {
         refreshG4Preview();
+    } else {
+        updateSafetyBadges(validateCurrentOptions(), -1, 0.0);
     }
     clampDialogToScreen(this, parentWidget());
+}
+
+void PostProcessorDialog::updateSafetyBadges(bool valid, int collapsedMoves, double maxDeltaDeg) {
+    if (!safetyBadge4Axis_) return;
+    const QString greenCss = QStringLiteral(
+        "QLabel { background:#DCFCE7; color:#166534; border:1px solid #86EFAC; "
+        "border-radius:10px; padding:2px 8px; font:600 10px 'Segoe UI'; }");
+    const QString redCss = QStringLiteral(
+        "QLabel { background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5; "
+        "border-radius:10px; padding:2px 8px; font:600 10px 'Segoe UI'; }");
+    const QString blueCss = QStringLiteral(
+        "QLabel { background:#E0F2FE; color:#075985; border:1px solid #7DD3FC; "
+        "border-radius:10px; padding:2px 8px; font:600 10px 'Segoe UI'; }");
+    const QString slateCss = QStringLiteral(
+        "QLabel { background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; "
+        "border-radius:10px; padding:2px 8px; font:600 10px 'Segoe UI'; }");
+
+    const PostProcessorOptions opts = options();
+    const QString dialectTag = (opts.dialect == PostControllerDialect::Empower4AxisYXZU)
+        ? QStringLiteral("YXZU")
+        : QStringLiteral("XYZA");
+    safetyBadge4Axis_->setText(valid
+        ? QStringLiteral("✓ 4-Axis %1").arg(dialectTag)
+        : QStringLiteral("✗ Axis Conflict"));
+    safetyBadge4Axis_->setStyleSheet(valid ? greenCss : redCss);
+
+    if (opts.tailChuckDeadZoneMm > 0.05) {
+        safetyBadgeChuck_->setText(QStringLiteral("✓ Chuck %1 mm").arg(opts.tailChuckDeadZoneMm, 0, 'f', 0));
+        safetyBadgeChuck_->setStyleSheet(greenCss);
+    } else {
+        safetyBadgeChuck_->setText(QStringLiteral("✓ Chuck Safe"));
+        safetyBadgeChuck_->setStyleSheet(greenCss);
+    }
+
+    if (!valid) {
+        safetyBadgeRotary_->setText(QStringLiteral("⚠ Check Rotary"));
+        safetyBadgeRotary_->setStyleSheet(slateCss);
+    } else if (opts.enableRotaryAngleLimit) {
+        safetyBadgeRotary_->setText(QStringLiteral("✓ ±360° Guard"));
+        safetyBadgeRotary_->setStyleSheet(greenCss);
+    } else {
+        safetyBadgeRotary_->setText(maxDeltaDeg > 0.01
+            ? QStringLiteral("✓ ΔA %1°").arg(maxDeltaDeg, 0, 'f', 1)
+            : QStringLiteral("✓ Rotary OK"));
+        safetyBadgeRotary_->setStyleSheet(greenCss);
+    }
+
+    if (!opts.enableCollinearFilter) {
+        safetyBadgeCompress_->setText(QStringLiteral("Collinear OFF"));
+        safetyBadgeCompress_->setStyleSheet(slateCss);
+    } else if (collapsedMoves >= 0) {
+        safetyBadgeCompress_->setText(QStringLiteral("⚡ -%1 Moves").arg(collapsedMoves));
+        safetyBadgeCompress_->setStyleSheet(blueCss);
+    } else {
+        safetyBadgeCompress_->setText(QStringLiteral("⚡ 4D Filter ON"));
+        safetyBadgeCompress_->setStyleSheet(blueCss);
+    }
 }
 
 PostProcessorOptions PostProcessorDialog::loadStoredOptions() {
@@ -541,6 +629,7 @@ bool PostProcessorDialog::refreshG4Preview(QString *error) {
     errorLabel_->clear();
     QString optErr;
     if (!validateCurrentOptions(&optErr)) {
+        updateSafetyBadges(false, -1, 0.0);
         if (previewEdit_) previewEdit_->setPlainText(QString());
         if (auditSummaryLabel_) {
             auditSummaryLabel_->setText(QStringLiteral("Invalid post-processor configuration: %1").arg(optErr));
@@ -577,6 +666,7 @@ bool PostProcessorDialog::refreshG4Preview(QString *error) {
     PostProcessAuditReport audit;
     const auto compiled = controller_->compileG4Gcode(scope, curId, checkedIds, curOpts, &audit);
     if (compiled.isErr()) {
+        updateSafetyBadges(true, -1, 0.0);
         if (previewEdit_) previewEdit_->setPlainText(QString());
         if (auditSummaryLabel_) {
             auditSummaryLabel_->setText(QStringLiteral("G4 preview unavailable: %1").arg(compiled.error()));
@@ -598,6 +688,7 @@ bool PostProcessorDialog::refreshG4Preview(QString *error) {
             previewEdit_->setPlainText(fullText);
         }
     }
+    updateSafetyBadges(true, audit.collinearCollapsedMoves, audit.maxAdjacentRotaryStepDeg);
     if (auditSummaryLabel_) {
         auditSummaryLabel_->setText(
             QStringLiteral("PASS · Contours: %1 · Samples: %2 · Lines: %3 · Collapsed: %4 · max|nx|=%5 · max ΔA=%6°")

@@ -1,5 +1,6 @@
 #include "SystemConfigDialogs.h"
 #include "../DocumentController.h"
+#include "../IndustrialHmiTheme.h"
 #include <io/LtcpAuthoring.h>
 
 #include <QAbstractItemView>
@@ -203,18 +204,8 @@ CuttingHeadParaDialog::CuttingHeadParaDialog(const SystemConfig &initialConfig, 
     setObjectName(QStringLiteral("cuttingHeadParaDialog"));
     setWindowTitle(QStringLiteral("Cutting head para"));
     setModal(true);
-    setFixedSize(728, 616);
-    setStyleSheet(QStringLiteral(
-        "QDialog { background:#f3f4f6; } "
-        "QLabel, QCheckBox, QGroupBox { font:11px 'Segoe UI'; color:#111827; } "
-        "QGroupBox { border:1px solid #cbd5e1; margin-top:7px; padding-top:7px; } "
-        "QGroupBox::title { subcontrol-origin:margin; left:8px; padding:0 4px; } "
-        "QLineEdit { background:#ffffff; border:1px solid #9ca3af; padding:2px 6px; font:11px 'Segoe UI'; } "
-        "QLineEdit:disabled { background:#e5e7eb; color:#6b7280; } "
-        "QPushButton { background:#ffffff; border:1px solid #9ca3af; border-radius:2px; padding:3px 8px; font:11px 'Segoe UI'; color:#111827; } "
-        "QPushButton:hover { background:#e0f2fe; border-color:#0284c7; } "
-        "QPushButton:disabled { background:#e5e7eb; color:#9ca3af; } "
-        "QListWidget, QTableWidget { background:#ffffff; border:1px solid #cbd5e1; font:11px 'Segoe UI'; }"));
+    setFixedSize(824, 616);
+    applyUnifiedDialogCardStyle(this);
 
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(10, 8, 10, 10);
@@ -253,16 +244,19 @@ CuttingHeadParaDialog::CuttingHeadParaDialog(const SystemConfig &initialConfig, 
     addPresetBtn_ = new QPushButton(QStringLiteral("+"), this);
     addPresetBtn_->setObjectName(QStringLiteral("headPresetAddBtn"));
     addPresetBtn_->setFixedSize(28, 24);
+    addPresetBtn_->setStyleSheet(QStringLiteral("padding:0; font:bold 13px 'Segoe UI';"));
     addPresetBtn_->setToolTip(QStringLiteral("Add custom cutting head preset"));
 
     delPresetBtn_ = new QPushButton(QStringLiteral("−"), this);
     delPresetBtn_->setObjectName(QStringLiteral("headPresetDeleteBtn"));
     delPresetBtn_->setFixedSize(28, 24);
+    delPresetBtn_->setStyleSheet(QStringLiteral("padding:0; font:bold 13px 'Segoe UI';"));
     delPresetBtn_->setToolTip(QStringLiteral("Delete custom cutting head preset"));
 
     copyPresetBtn_ = new QPushButton(QStringLiteral("Copy"), this);
     copyPresetBtn_->setObjectName(QStringLiteral("headPresetCopyBtn"));
-    copyPresetBtn_->setFixedSize(48, 24);
+    copyPresetBtn_->setFixedSize(56, 24);
+    copyPresetBtn_->setStyleSheet(QStringLiteral("padding:0 6px;"));
     copyPresetBtn_->setToolTip(QStringLiteral("Duplicate selected preset as custom preset"));
 
     listTools->addWidget(addPresetBtn_);
@@ -272,7 +266,7 @@ CuttingHeadParaDialog::CuttingHeadParaDialog(const SystemConfig &initialConfig, 
 
     presetList_ = new QListWidget(this);
     presetList_->setObjectName(QStringLiteral("headPresetList"));
-    presetList_->setFixedWidth(196);
+    presetList_->setFixedWidth(288);
     leftCol->addWidget(presetList_, 1);
 
     auto *ioRow = new QHBoxLayout;
@@ -348,7 +342,7 @@ CuttingHeadParaDialog::CuttingHeadParaDialog(const SystemConfig &initialConfig, 
     assocPathEdit_ = new QLineEdit(assocGroup);
     assocPathEdit_->setObjectName(QStringLiteral("headAssoc3DPathEdit"));
     assocPathEdit_->setReadOnly(true);
-    assocPathEdit_->setPlaceholderText(QStringLiteral("None (.step/.stp/.stl/.brep)"));
+    assocPathEdit_->setPlaceholderText(QStringLiteral("None (.step/.stp/.igs/.iges/.stl/.brep)"));
     assocRow->addWidget(assocSelectBtn_);
     assocRow->addWidget(assocClearBtn_);
     assocRow->addWidget(assocPathEdit_, 1);
@@ -472,6 +466,7 @@ CuttingHeadParaDialog::CuttingHeadParaDialog(const SystemConfig &initialConfig, 
     });
     connect(cancelBtn_, &QPushButton::clicked, this, &QDialog::reject);
 
+    applyUnifiedDialogCardStyle(this);
     centerDialogOnScreen(this, parent);
 }
 
@@ -583,10 +578,12 @@ void CuttingHeadParaDialog::rebuildTierTable(const CuttingHeadPreset &preset) {
         auto *plusBtn = new QPushButton(QStringLiteral("+"), opCell);
         plusBtn->setObjectName(QStringLiteral("headTierAdd_%1").arg(r));
         plusBtn->setFixedSize(26, 20);
+        plusBtn->setStyleSheet(QStringLiteral("padding:0; font:bold 12px 'Segoe UI';"));
         plusBtn->setEnabled(!preset.builtIn);
         auto *minusBtn = new QPushButton(QStringLiteral("−"), opCell);
         minusBtn->setObjectName(QStringLiteral("headTierDel_%1").arg(r));
         minusBtn->setFixedSize(26, 20);
+        minusBtn->setStyleSheet(QStringLiteral("padding:0; font:bold 12px 'Segoe UI';"));
         minusBtn->setEnabled(!preset.builtIn && preset.tiers.size() > 1);
         opLay->addStretch(1);
         opLay->addWidget(plusBtn);
@@ -868,16 +865,7 @@ UserParaConfigDialog::UserParaConfigDialog(DocumentController &controller, QWidg
     setObjectName(QStringLiteral("userParaConfigDialog"));
     setWindowTitle(QStringLiteral("User para config"));
     setModal(true);
-    setFixedSize(628, 456);
-    setStyleSheet(QStringLiteral(
-        "QDialog { background:#f3f4f6; } "
-        "QLabel, QCheckBox, QRadioButton, QGroupBox { font:11px 'Segoe UI'; color:#111827; } "
-        "QSpinBox, QDoubleSpinBox { background:#ffffff; border:1px solid #9ca3af; padding:2px 6px; font:11px 'Segoe UI'; } "
-        "QPushButton { background:#ffffff; border:1px solid #9ca3af; border-radius:2px; padding:4px 10px; font:11px 'Segoe UI'; color:#111827; } "
-        "QPushButton:hover { background:#e0f2fe; border-color:#0284c7; } "
-        "QTabWidget::pane { border:1px solid #cbd5e1; background:#ffffff; } "
-        "QTabBar::tab { background:#e5e7eb; border:1px solid #cbd5e1; padding:6px 14px; font:11px 'Segoe UI'; color:#1e293b; } "
-        "QTabBar::tab:selected { background:#ffffff; border-bottom-color:#ffffff; font-weight:bold; }"));
+    setFixedSize(640, 464);
 
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(12, 10, 12, 10);
@@ -885,6 +873,11 @@ UserParaConfigDialog::UserParaConfigDialog(DocumentController &controller, QWidg
 
     tabs_ = new QTabWidget(this);
     tabs_->setObjectName(QStringLiteral("userParaTabs"));
+    tabs_->setStyleSheet(QStringLiteral(
+        "QTabWidget::pane { border:1px solid #CBD5E1; border-radius:4px; background:#FFFFFF; }"
+        "QTabBar::tab { background:#E2E8F0; border:1px solid #CBD5E1; border-top-left-radius:4px; border-top-right-radius:4px; "
+        "padding:6px 14px; margin-right:2px; font:11px 'Segoe UI'; color:#334155; }"
+        "QTabBar::tab:selected { background:#FFFFFF; border-top:2px solid #2563EB; border-bottom-color:#FFFFFF; font-weight:600; color:#0F172A; }"));
 
     // --- Tab 0: User preference ---
     auto *prefPage = new QWidget(tabs_);
@@ -1057,6 +1050,7 @@ UserParaConfigDialog::UserParaConfigDialog(DocumentController &controller, QWidg
     });
     connect(cancelBtn_, &QPushButton::clicked, this, &QDialog::reject);
 
+    applyUnifiedDialogCardStyle(this);
     centerDialogOnScreen(this, parent);
 }
 

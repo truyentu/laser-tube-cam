@@ -26,6 +26,11 @@
 #include "dialogs/PartCorrectionDialogs.h"
 #include "LayerContextWidget.h"
 #include "PlacementStripWidget.h"
+#include <io/QtAtomicFileStore.h>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QMimeData>
+#include <QUrl>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QAbstractSpinBox>
@@ -83,7 +88,9 @@ protected:
 }
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
-    setWindowTitle("laser_asking");
+    setWindowIcon(makeLaserTubeAppIcon());
+    setWindowTitle(formatProductWindowTitle(QString(), false, uiLanguage_));
+    setAcceptDrops(true);
 
     controller_ = new DocumentController(this);
     partCorrectionFlow_ = new PartCorrectionFlow(*controller_, this);
@@ -133,15 +140,20 @@ void MainWindow::setupUi() {
     root->setSpacing(0);
     auto *title = new QWidget(shell_);
     title->setObjectName("camTitleBar");
-    title->setFixedHeight(27);
-    title->setStyleSheet("background:#516f97;color:white;");
+    title->setFixedHeight(30);
+    title->setStyleSheet(
+        "QWidget#camTitleBar { background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #3B5B8A,stop:1 #2E4A73); "
+        "color:#FFFFFF; border-bottom:1px solid #1E3A5F; }"
+        "QLabel { color:#FFFFFF; background:transparent; }");
     auto *titleLayout = new QHBoxLayout(title);
-    titleLayout->setContentsMargins(9, 0, 9, 0);
-    titleLayout->setSpacing(9);
+    titleLayout->setContentsMargins(10, 0, 10, 0);
+    titleLayout->setSpacing(8);
     auto *mark = new QLabel(QString::fromUtf8("◈"), title);
-    mark->setStyleSheet("color:#ff6b32;font-size:21px;");
+    mark->setStyleSheet("color:#FF6B32;font-size:19px;font-weight:bold;");
     titleLayout->addWidget(mark);
-    titleLayout->addWidget(new QLabel("Laser Tube CAM", title));
+    auto *brandLbl = new QLabel("Laser Tube CAM", title);
+    brandLbl->setStyleSheet("color:#F8FAFC;font:600 12px 'Segoe UI';");
+    titleLayout->addWidget(brandLbl);
     titleLayout->addSpacing(6);
 
     const QString qatBtnStyle = QStringLiteral(
@@ -195,20 +207,12 @@ void MainWindow::setupUi() {
     layers->setEnabled(true);
     layers->setToolTip("Project layers");
     connect(layers,&QToolButton::clicked,this,&MainWindow::openProjectLayers);
-    layers->setStyleSheet("QToolButton {border:0;background:transparent;color:white;padding:3px 9px;}");
+    layers->setStyleSheet(
+        "QToolButton {border:1px solid rgba(255,255,255,48);border-radius:4px;background:rgba(255,255,255,18);"
+        "color:white;padding:2px 9px;font:600 11px 'Segoe UI';}"
+        "QToolButton:hover {background:rgba(255,255,255,42);}");
     titleLayout->addWidget(layers);
-    auto control = [&](const QString &text) {
-        auto *b = new QToolButton(title);
-        b->setText(text);
-        b->setFixedSize(20, 23);
-        b->setStyleSheet("border:0;color:white;background:transparent;");
-        titleLayout->addWidget(b);
-        return b;
-    };
-    connect(control(QString::fromUtf8("−")), &QToolButton::clicked, this, &QWidget::showMinimized);
-    connect(control(QString::fromUtf8("□")), &QToolButton::clicked, this,
-            [this] { isMaximized() ? showNormal() : showMaximized(); });
-    connect(control(QString::fromUtf8("×")), &QToolButton::clicked, this, &QWidget::close);
+    // Native OS window frame owns minimize/maximize/close; no duplicate client-side −/□/× buttons.
     root->addWidget(title);
     setupCenterPanel();
     setupRibbonToolbar();
@@ -227,10 +231,13 @@ void MainWindow::setupUi() {
     setupAnimationPanel();
     auto *status = new QWidget(shell_);
     status->setObjectName("camStatus");
-    status->setFixedHeight(23);
-    status->setStyleSheet("background:#eee;border-top:1px solid #bcbcbc;font-size:10px;color:#222;");
+    status->setFixedHeight(24);
+    status->setStyleSheet(
+        "QWidget#camStatus {background:#E2E8F0;border-top:1px solid #CBD5E1;}"
+        "QLabel {font:10px 'Segoe UI';color:#1E293B;background:transparent;}");
     auto *statusLayout = new QHBoxLayout(status);
-    statusLayout->setContentsMargins(9, 0, 9, 0);
+    statusLayout->setContentsMargins(10, 0, 10, 0);
+    statusLayout->setSpacing(6);
     statusLabel_ = new QLabel("Ready · CAM", status);
     projectState_ = new QLabel("No project loaded", status);
     projectState_->setAlignment(Qt::AlignCenter);
@@ -240,6 +247,35 @@ void MainWindow::setupUi() {
     statusUnitsLabel_->setObjectName("camStatusUnits");
     statusUnitsLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     statusLayout->addWidget(statusUnitsLabel_, 1);
+
+    const QString statusPillCss = QStringLiteral(
+        "QToolButton { background:#FFFFFF; color:#1E3A8A; border:1px solid #94A3B8; border-radius:3px; "
+        "padding:0px 6px; font:600 10px 'Segoe UI'; min-height:16px; max-height:17px; }"
+        "QToolButton:hover { background:#DBEAFE; border-color:#2563EB; }");
+    statusLangToggleBtn_ = new QToolButton(status);
+    statusLangToggleBtn_->setObjectName("statusLangToggleBtn");
+    statusLangToggleBtn_->setText("EN");
+    statusLangToggleBtn_->setToolTip("Toggle UI language (English / Tiếng Việt)");
+    statusLangToggleBtn_->setCursor(Qt::PointingHandCursor);
+    statusLangToggleBtn_->setStyleSheet(statusPillCss);
+    connect(statusLangToggleBtn_, &QToolButton::clicked, this, [this] {
+        applyUiLanguage(uiLanguage_ == UiLanguage::English ? UiLanguage::Vietnamese : UiLanguage::English);
+    });
+    statusLayout->addWidget(statusLangToggleBtn_);
+
+    statusUnitToggleBtn_ = new QToolButton(status);
+    statusUnitToggleBtn_->setObjectName("statusUnitToggleBtn");
+    statusUnitToggleBtn_->setText("mm");
+    statusUnitToggleBtn_->setToolTip("Toggle system display unit (Metric mm / Imperial inch)");
+    statusUnitToggleBtn_->setCursor(Qt::PointingHandCursor);
+    statusUnitToggleBtn_->setStyleSheet(statusPillCss);
+    connect(statusUnitToggleBtn_, &QToolButton::clicked, this, [this] {
+        if (controller_->layerWorkspace().busy) return;
+        SystemConfig cfg = controller_->systemConfig();
+        cfg.systemUnit = (cfg.systemUnit == SystemUnitMode::Metric) ? SystemUnitMode::Imperial : SystemUnitMode::Metric;
+        controller_->setSystemConfig(cfg);
+    });
+    statusLayout->addWidget(statusUnitToggleBtn_);
     root->addWidget(status);
     setCentralWidget(shell_);
     statusBar()->hide();
@@ -295,6 +331,28 @@ void MainWindow::setupUi() {
     bindAddShortcut("V", "addPartShortcutV", &MainWindow::onCreateStandardPart);
     bindAddShortcut("W", "addPartShortcutW", &MainWindow::onCreateWrappingPart);
     bindAddShortcut("X", "addPartShortcutX", &MainWindow::onCreateDrawPart);
+
+    auto *fitSc = new QShortcut(QKeySequence(Qt::Key_F), this);
+    fitSc->setObjectName("viewportFitShortcutF");
+    fitSc->setContext(Qt::WindowShortcut);
+    connect(fitSc, &QShortcut::activated, this, [this] {
+        QWidget *fw = QApplication::focusWidget();
+        if (qobject_cast<QLineEdit *>(fw) || qobject_cast<QPlainTextEdit *>(fw) || qobject_cast<QAbstractSpinBox *>(fw))
+            return;
+        if (viewer_) viewer_->fitAll();
+    });
+    auto *nestSc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+N")), this);
+    nestSc->setObjectName("autoNestShortcutCtrlN");
+    connect(nestSc, &QShortcut::activated, this, [this] {
+        if (auto *act = ribbonToolbar_->action("tool-nest"); act && act->isEnabled()) act->trigger();
+    });
+    auto *gcodeSc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+G")), this);
+    gcodeSc->setObjectName("postExportShortcutCtrlG");
+    connect(gcodeSc, &QShortcut::activated, this, [this] {
+        PostProcessorDialog dlg(controller_, this,
+                                nestingResults_ ? nestingResults_->checkedResultIds() : QStringList{});
+        dlg.exec();
+    });
 }
 
 void MainWindow::setupMenuBar() {
@@ -871,13 +929,16 @@ void MainWindow::setupCenterPanel() {
     centerLayout->setSpacing(4);
     viewportRegion_ = new QWidget(center_);
     viewportRegion_->setObjectName("camViewportRegion");
-    viewportRegion_->setStyleSheet("QWidget#camViewportRegion {background:#000;border:1px solid #888;}");
+    viewportRegion_->setStyleSheet("QWidget#camViewportRegion {background:#CBD5E1;border:1px solid #94A3B8;}");
     auto *viewportLayout = new QVBoxLayout(viewportRegion_);
     viewportLayout->setContentsMargins(1, 1, 1, 1);
     viewportLayout->setSpacing(0);
     viewer_ = new TubeViewerWidget(viewportRegion_);
     viewer_->setObjectName("camViewer");
     viewer_->installEventFilter(this);
+    connect(viewer_, &TubeViewerWidget::autoNestRequested, this, [this] {
+        if (auto *act = ribbonToolbar_->action("tool-nest"); act && act->isEnabled()) act->trigger();
+    });
     viewportLayout->addWidget(viewer_);
     centerLayout->addWidget(viewportRegion_, 1);
     logWidget_ = new LogWidget();
@@ -1069,20 +1130,58 @@ void MainWindow::toggleMachineMode() {
 }
 #endif // LTC_ENABLE_MACHINE_MODE
 
+void MainWindow::applyViewportChromeStyle(bool lightViewport) {
+    if (viewportRegion_) {
+        viewportRegion_->setStyleSheet(lightViewport
+            ? QStringLiteral("QWidget#camViewportRegion {background:#CBD5E1;border:1px solid #94A3B8;}")
+            : QStringLiteral("QWidget#camViewportRegion {background:#0F172A;border:1px solid #334155;}"));
+    }
+    if (animToolbar_) {
+        animToolbar_->setStyleSheet(lightViewport
+            ? QStringLiteral(
+                "QWidget#camPlayback {background:#F8FAFC;border:1px solid #94A3B8;border-radius:0px;} "
+                "QPushButton {font:600 11px 'Segoe UI';padding:4px 10px;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:4px;color:#0F172A;} "
+                "QPushButton:hover {background:#E2E8F0;border-color:#94A3B8;} "
+                "QPushButton:disabled {background:#F1F5F9;color:#94A3B8;border-color:#CBD5E1;} "
+                "QPushButton#reviewPlay {background:#2563EB;border-color:#1D4ED8;color:#FFFFFF;} "
+                "QPushButton#reviewPlay:hover {background:#1D4ED8;} "
+                "QPushButton#reviewPlay:disabled {background:#E2E8F0;color:#64748B;border-color:#CBD5E1;} "
+                "QComboBox {background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;border-radius:4px;padding:1px 4px;font:600 10px 'Segoe UI';} "
+                "QComboBox:disabled {background:#F1F5F9;color:#94A3B8;border-color:#CBD5E1;} "
+                "QLabel {font:600 10px 'Segoe UI';color:#334155;background:transparent;} "
+                "QSlider::groove:horizontal {height:4px;background:#CBD5E1;border:0;border-radius:2px;} "
+                "QSlider::sub-page:horizontal {background:#0284C7;border-radius:2px;} "
+                "QSlider::handle:horizontal {width:12px;margin:-4px 0;background:#2563EB;border:1px solid #FFFFFF;border-radius:6px;} "
+                "QSlider::handle:horizontal:disabled {background:#94A3B8;border-color:#F8FAFC;}")
+            : QStringLiteral(
+                "QWidget#camPlayback {background:#0F172A;border:1px solid #334155;border-radius:0px;} "
+                "QPushButton {font:600 11px 'Segoe UI';padding:4px 10px;background:#1E293B;border:1px solid #475569;border-radius:4px;color:#F8FAFC;} "
+                "QPushButton:hover {background:#334155;border-color:#64748B;} "
+                "QPushButton:disabled {background:#1E293B;color:#64748B;border-color:#334155;} "
+                "QPushButton#reviewPlay {background:#2563EB;border-color:#3B82F6;color:#FFFFFF;} "
+                "QPushButton#reviewPlay:hover {background:#1D4ED8;} "
+                "QPushButton#reviewPlay:disabled {background:#1E293B;color:#64748B;border-color:#334155;} "
+                "QComboBox {background:#1E293B;color:#F8FAFC;border:1px solid #475569;border-radius:4px;padding:1px 4px;font:10px 'Segoe UI';} "
+                "QComboBox:disabled {color:#64748B;border-color:#334155;} "
+                "QLabel {font:10px 'Segoe UI';color:#CBD5E1;background:transparent;} "
+                "QSlider::groove:horizontal {height:4px;background:#334155;border:0;border-radius:2px;} "
+                "QSlider::sub-page:horizontal {background:#38BDF8;border-radius:2px;} "
+                "QSlider::handle:horizontal {width:12px;margin:-4px 0;background:#38BDF8;border:1px solid #FFFFFF;border-radius:6px;} "
+                "QSlider::handle:horizontal:disabled {background:#475569;border-color:#64748B;}"));
+    }
+    if (placementStrip_) {
+        placementStrip_->setLightMode(lightViewport);
+    }
+}
+
 void MainWindow::setupAnimationPanel() {
     animController_ = new AnimationController(this);
 
     auto *animBar = new QWidget(viewer_);
     animToolbar_ = animBar;
     animBar->setObjectName("camPlayback");
-    animBar->setFixedHeight(43);
-    animBar->setStyleSheet(
-        "QWidget#camPlayback {background:#ededed;border:1px solid #aaa;} QPushButton {font:11px 'Segoe "
-        "UI';padding:5px 8px;background:white;border:1px solid #aaa;color:#12385e;} QPushButton:disabled "
-        "{color:#929292;} QLabel {font:10px 'Segoe UI';color:#12385e;} QSlider::groove:horizontal "
-        "{height:4px;background:#ddd;border:1px solid #aaa;border-radius:2px;} QSlider::handle:horizontal "
-        "{width:14px;margin:-5px 0;background:#0783ff;border-radius:7px;} "
-        "QSlider::handle:horizontal:disabled {background:#aaa;}");
+    animBar->setFixedHeight(42);
+    applyViewportChromeStyle(viewer_ ? viewer_->isLightViewport() : true);
     auto *controls = new QHBoxLayout(animBar);
     controls->setContentsMargins(8, 7, 8, 7);
     controls->setSpacing(8);
@@ -1761,6 +1860,7 @@ void MainWindow::setupControllerConnections() {
     connect(viewer_,&TubeViewerWidget::resultContourClicked,this,&MainWindow::pickResultContour);
     placementStrip_=new PlacementStripWidget(viewer_);
     placementStrip_->setGeometry(18,viewer_->height()-87,qMax(1,viewer_->width()-36),29);
+    applyViewportChromeStyle(viewer_->isLightViewport());
     connect(placementStrip_,&PlacementStripWidget::placementRequested,this,[this](const QString &resultId,const QString &placementId){
         if(manualMergeActive_){pickManualMerge(resultId,placementId,QApplication::keyboardModifiers());return;}
         if(controller_->layerWorkspace().busy)return;
@@ -1979,8 +2079,9 @@ void MainWindow::setupControllerConnections() {
         updateStatus();
     });
 
-    connect(controller_, &DocumentController::dirtyStateChanged, this,
-            [this](bool dirty) { setWindowTitle(QString("laser_asking%1").arg(dirty ? " *" : "")); });
+    connect(controller_, &DocumentController::dirtyStateChanged, this, [this](bool dirty) {
+        setWindowTitle(formatProductWindowTitle(controller_->projectFilename(), dirty, uiLanguage_));
+    });
 
     // Dirty tracking: ParamsPanel changes mark document dirty
     connect(paramsPanel_, &ParamsPanel::paramChanged, this, [this]() { controller_->markDirty(); });
@@ -2078,7 +2179,8 @@ void MainWindow::onLegacyExport() {
 void MainWindow::updateStatus() {
 
     const auto &doc = controller_->doc();
-    statusLabel_->setText("Ready · CAM");
+    setWindowTitle(formatProductWindowTitle(controller_->projectFilename(), controller_->isDirty(), uiLanguage_));
+    statusLabel_->setText(trHmi(uiLanguage_, "ready_cam"));
     if (qatUndoButton_) qatUndoButton_->setEnabled(controller_->canUndo() && !controller_->layerWorkspace().busy);
     if (qatRedoButton_) qatRedoButton_->setEnabled(controller_->canRedo() && !controller_->layerWorkspace().busy);
     if (qatSettingsButton_) qatSettingsButton_->setEnabled(!controller_->layerWorkspace().busy);
@@ -2089,12 +2191,28 @@ void MainWindow::updateStatus() {
         ribbonToolbar_->exportAction()->setEnabled(
             !controller_->layerWorkspace().busy && (!doc.gcode.isEmpty() || hasFreshUnmergedResult));
     }
+    const QString unitSuffix = QString::fromLatin1(systemUnitSuffix(doc.systemConfig.systemUnit));
+    const QString langName = (uiLanguage_ == UiLanguage::Vietnamese)
+        ? QStringLiteral("Tiếng Việt")
+        : QStringLiteral("English");
     if (statusUnitsLabel_) {
-        statusUnitsLabel_->setText(QStringLiteral("English | %1 | Offline preview")
-                                       .arg(QString::fromLatin1(systemUnitSuffix(doc.systemConfig.systemUnit))));
+        statusUnitsLabel_->setText(QStringLiteral("%1 | %2 | Offline preview").arg(langName, unitSuffix));
     }
-    projectState_->setText(controller_->isDirty()?"Project modified / unsaved":!controller_->projectFilename().isEmpty()?"Project saved":layerReviewCapture_?"Review fixture / clean":!doc.library.empty()?"Project clean · session only":doc.importedGeom.hasGeometry() ? "Legacy document · offline preview"
-                                                          : "No project loaded");
+    if (statusLangToggleBtn_) {
+        statusLangToggleBtn_->setText(uiLanguage_ == UiLanguage::Vietnamese ? QStringLiteral("VI") : QStringLiteral("EN"));
+    }
+    if (statusUnitToggleBtn_) {
+        statusUnitToggleBtn_->setText(unitSuffix);
+    }
+    if (uiLanguage_ == UiLanguage::Vietnamese) {
+        projectState_->setText(controller_->isDirty() ? trHmi(uiLanguage_, "project_modified")
+                               : !controller_->projectFilename().isEmpty() ? QStringLiteral("Đã lưu dự án")
+                               : !doc.library.empty() ? QStringLiteral("Phiên hiện tại · chưa lưu file")
+                               : trHmi(uiLanguage_, "no_project"));
+    } else {
+        projectState_->setText(controller_->isDirty()?"Project modified / unsaved":!controller_->projectFilename().isEmpty()?"Project saved":layerReviewCapture_?"Review fixture / clean":!doc.library.empty()?"Project clean · session only":doc.importedGeom.hasGeometry() ? "Legacy document · offline preview"
+                                                              : "No project loaded");
+    }
 }
 
 void MainWindow::openProjectLayers() {
@@ -3079,6 +3197,123 @@ void MainWindow::prepareReviewCapture(const QString &state) {
             if(state=="layers-intent")d->findChild<QComboBox*>("layerIntent")->setCurrentIndex(1);
         }
     }
+}
+
+void MainWindow::applyUiLanguage(UiLanguage lang) {
+    if (uiLanguage_ == lang) return;
+    uiLanguage_ = lang;
+    if (ribbonToolbar_) {
+        ribbonToolbar_->applyLanguage(lang);
+        if (auto *enAct = ribbonToolbar_->action("language-en")) {
+            const QSignalBlocker b(enAct);
+            enAct->setChecked(lang == UiLanguage::English);
+        }
+        if (auto *viAct = ribbonToolbar_->action("language-vi")) {
+            const QSignalBlocker b(viAct);
+            viAct->setChecked(lang == UiLanguage::Vietnamese);
+        }
+    }
+    if (partsListWidget_) {
+        partsListWidget_->applyLanguage(lang);
+    }
+    updateStatus();
+}
+
+namespace {
+bool isSupportedDropExtension(const QString &path) {
+    const QString lower = path.trimmed().toLower();
+    return lower.endsWith(QStringLiteral(".ltcp")) ||
+           lower.endsWith(QStringLiteral(".step")) ||
+           lower.endsWith(QStringLiteral(".stp")) ||
+           lower.endsWith(QStringLiteral(".dxf")) ||
+           lower.endsWith(QStringLiteral(".eedf")) ||
+           lower.endsWith(QStringLiteral(".modelpart"));
+}
+} // namespace
+
+void MainWindow::dragEnterEvent(QDragEnterEvent *event) {
+    if (!event || !event->mimeData() || !event->mimeData()->hasUrls()) return;
+    if (controller_ && (controller_->isGenerating() || controller_->layerWorkspace().busy)) return;
+    for (const QUrl &url : event->mimeData()->urls()) {
+        if (url.isLocalFile() && isSupportedDropExtension(url.toLocalFile())) {
+            event->acceptProposedAction();
+            return;
+        }
+    }
+}
+
+void MainWindow::dropEvent(QDropEvent *event) {
+    if (!event || !event->mimeData() || !event->mimeData()->hasUrls()) return;
+    QStringList localPaths;
+    for (const QUrl &url : event->mimeData()->urls()) {
+        if (url.isLocalFile() && isSupportedDropExtension(url.toLocalFile())) {
+            localPaths << url.toLocalFile();
+        }
+    }
+    if (localPaths.isEmpty()) return;
+    QString err;
+    if (handleDroppedFilePaths(localPaths, &err)) {
+        event->acceptProposedAction();
+    } else if (!err.isEmpty()) {
+        appendLog(err);
+    }
+}
+
+bool MainWindow::handleDroppedFilePaths(const QStringList &filePaths, QString *errorOut) {
+    if (!controller_ || controller_->isGenerating() || controller_->layerWorkspace().busy) {
+        if (errorOut) *errorOut = QStringLiteral("Workspace is busy");
+        return false;
+    }
+    bool anyHandled = false;
+    for (const QString &rawPath : filePaths) {
+        const QString path = rawPath.trimmed();
+        const QString lower = path.toLower();
+        if (lower.endsWith(QStringLiteral(".ltcp"))) {
+            io::QtAtomicFileStore store;
+            QString err;
+            if (!controller_->openProject(path, store, &err)) {
+                if (errorOut) *errorOut = err;
+                return false;
+            }
+            appendLog(QStringLiteral("✓ Opened project via Drag & Drop: ") + path);
+            anyHandled = true;
+        } else if (lower.endsWith(QStringLiteral(".step")) || lower.endsWith(QStringLiteral(".stp"))) {
+            bool okImport = false;
+            QString importMsg;
+            auto conn = connect(controller_, &DocumentController::importComplete, this,
+                                [&](bool ok, const QString &msg) { okImport = ok; importMsg = msg; });
+            ImportOptions opts;
+            controller_->importStep(path, opts);
+            disconnect(conn);
+            if (!okImport) {
+                if (errorOut) *errorOut = importMsg;
+                return false;
+            }
+            controller_->compileCamPaths(controller_->layerWorkspace().partId);
+            anyHandled = true;
+        } else if (lower.endsWith(QStringLiteral(".eedf")) || lower.endsWith(QStringLiteral(".modelpart"))) {
+            QString err;
+            if (!controller_->importProjectEedf(path, &err)) {
+                if (errorOut) *errorOut = err;
+                return false;
+            }
+            controller_->compileCamPaths(controller_->layerWorkspace().partId);
+            appendLog(QStringLiteral("✓ Imported model part via Drag & Drop: ") + path);
+            anyHandled = true;
+        } else if (lower.endsWith(QStringLiteral(".dxf"))) {
+            ImportLayerDialog dialog(*controller_, controller_->prepareDxf(path), this);
+            if (dialog.exec() == QDialog::Accepted) {
+                controller_->compileCamPaths(controller_->layerWorkspace().partId);
+                anyHandled = true;
+            }
+        }
+    }
+    if (anyHandled) {
+        refreshViewport(false);
+        refreshLayerBindings();
+        updateStatus();
+    }
+    return anyHandled;
 }
 
 } // namespace ltc

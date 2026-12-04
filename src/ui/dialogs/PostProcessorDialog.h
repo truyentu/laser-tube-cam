@@ -37,6 +37,7 @@ public:
 private:
     void buildUi();
     bool validateCurrentOptions(QString *error = nullptr) const;
+    void updateSafetyBadges(bool valid, int collapsedMoves = -1, double maxDeltaDeg = 0.0);
 
     DocumentController *controller_ = nullptr;
     QStringList checkedResultIds_;
@@ -80,6 +81,10 @@ private:
     // Validation + G4 preview/export controls
     QComboBox *scopeCombo_ = nullptr;
     QLabel *errorLabel_ = nullptr;
+    QLabel *safetyBadge4Axis_ = nullptr;
+    QLabel *safetyBadgeChuck_ = nullptr;
+    QLabel *safetyBadgeRotary_ = nullptr;
+    QLabel *safetyBadgeCompress_ = nullptr;
     QLabel *auditSummaryLabel_ = nullptr;
     QPlainTextEdit *previewEdit_ = nullptr;
     QPushButton *refreshPreviewBtn_ = nullptr;
