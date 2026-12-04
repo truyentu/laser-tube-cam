@@ -214,6 +214,8 @@ private:
     QWidget *branchSectionHeader_ = nullptr;
     QVBoxLayout *branchSectionLayout_ = nullptr;
     ParaRow branchDiameterRow_{};
+    ParaRow branchPolySidesRow_{};
+    ParaRow branchPolyRotRow_{};
     ParaRow branchWidthRow_{};
     ParaRow branchHeightRow_{};
     ParaRow branchRadiusRow_{};
@@ -250,6 +252,8 @@ private:
     QSpinBox *branchRotaryCountSpin_ = nullptr;
     QLineEdit *branchRotaryStepEdit_ = nullptr;
     QLineEdit *branchDiameterEdit_ = nullptr;
+    QSpinBox *branchPolySidesSpin_ = nullptr;
+    QLineEdit *branchPolyRotEdit_ = nullptr;
     QLineEdit *branchRadiusEdit_ = nullptr;
     QLineEdit *branchWidthEdit_ = nullptr;
     QLineEdit *branchHeightEdit_ = nullptr;

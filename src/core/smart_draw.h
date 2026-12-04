@@ -21,7 +21,8 @@ enum class BranchShapeKind {
     Rectangle,
     Waist,
     Ellipse,
-    NestedHole
+    NestedHole,
+    RegularPolygon
 };
 
 enum class NestedHoleShapeKind {
@@ -84,6 +85,8 @@ struct SmartBranchHole {
     std::vector<SmartNestedHoleItem> nestedHoles; // Populated when shape == NestedHole
     bool extrudeFromCenter = false; // TubeKit center-origin extrusion [0, ±extrusionLengthMm] & X_tk/Y_tk section basis
     bool globalXYArray = false;     // TubeKit global X/Y array when !arrangeByXY
+    int polygonSides = 6;           // Used when shape == RegularPolygon: [3..12] (C187, default hexagon)
+    double polygonRotationDeg = 0.0;// Used when shape == RegularPolygon: in-plane rotation [-360, 360]
     bool operator==(const SmartBranchHole &) const = default;
 };
 

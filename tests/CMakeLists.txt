@@ -44,6 +44,7 @@ add_executable(core_tests
     test_project_file.cpp
     test_job_export.cpp
     test_preserve_roll_and_worker.cpp
+    test_c187_polygon_core.cpp
 )
 
 target_link_libraries(core_tests PRIVATE
@@ -159,11 +160,13 @@ if(BUILD_UI)
         test_smart_draw_ui.cpp
         test_addpart_7of7_ui.cpp
         test_special_craft_closure_ui.cpp
+        test_c187_companion_ui.cpp
         test_layer_ui.cpp
         ../src/ui/CamGenerationFlow.cpp
         ../src/ui/CraftPickFlow.cpp
         ../src/ui/PartCorrectionFlow.cpp
         ../src/ui/JobExportFlow.cpp
+        ../src/ui/CompanionSessionBridge.cpp
         ../src/ui/DocumentController.cpp
         ../src/ui/PortableProjectCapture.cpp
         ../src/ui/AcceptedSourceFile.cpp
@@ -283,7 +286,7 @@ add_executable(geometry_tests
 
 # Building real solids requires OCCT; the no-SDK build only has a stub builder.
 if(USE_OCCT)
-    target_sources(geometry_tests PRIVATE test_part_builder.cpp)
+    target_sources(geometry_tests PRIVATE test_part_builder.cpp test_c187_polygon_occt.cpp)
     target_include_directories(geometry_tests PRIVATE ${OpenCASCADE_INCLUDE_DIR})
 endif()
 
@@ -348,6 +351,7 @@ gtest_discover_tests(toolpath_tests)
 # Compensation tests
 add_executable(compensation_tests
     test_compensation.cpp
+    test_c187_cutoff_extended.cpp
 )
 
 target_link_libraries(compensation_tests PRIVATE

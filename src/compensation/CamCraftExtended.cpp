@@ -109,12 +109,37 @@ Check extended(const CamPart &part,CamContourPath &path,ContourKind kind,const C
     }
     if(kind!=ContourKind::Cutoff)return Check::err(error(CamPathIssue::InvalidGeometry,"Extended compensation requires a cut contour"));
     const double scrap=cutoffScrapSign(part,path);auto out=path;out.segments.clear();
+    // C187: saddle/branch cutoffs carry the true inner-wall trace (OCCT innerWallBoundary3D -> chart). Use it as
+    // the envelope instead of the flat end bounds so a 2-axis (Y-C) radial cut clears the inner wall too
+    // (OD30x1.5 into OD30 at 90 deg: inner trace 6.538 mm deeper than the outer generator at beta = 90 deg).
+    // Flat miters / PlaneCut (empty innerWallProjection) keep the exact camEndBounds law below.
+    Polygon innerTrace=path.innerWallProjection.empty()?Polygon{}:clean(path.innerWallProjection);
+    double perimeter=0.0;
+    if(innerTrace.size()>=2){auto per=camProfilePerimeter(part.profile);if(per.isOk())perimeter=per.value();}
+    if(perimeter>tol::coincident) {
+        for(auto &v:innerTrace)v.y=std::fmod(std::fmod(v.y,perimeter)+perimeter,perimeter);
+        std::sort(innerTrace.begin(),innerTrace.end(),[](Vec2 a,Vec2 b){return a.y<b.y;});
+    }
+    const auto innerXAt=[&](double y)->double {
+        double w=std::fmod(std::fmod(y,perimeter)+perimeter,perimeter);
+        const auto hi=std::lower_bound(innerTrace.begin(),innerTrace.end(),w,[](Vec2 a,double v){return a.y<v;});
+        const Vec2 b=hi==innerTrace.end()?Vec2{innerTrace.front().x,innerTrace.front().y+perimeter}:*hi;
+        const Vec2 a=hi==innerTrace.begin()?Vec2{innerTrace.back().x,innerTrace.back().y-perimeter}:*(hi-1);
+        const double span=b.y-a.y;
+        return span>tol::coincident?a.x+(b.x-a.x)*(w-a.y)/span:a.x;
+    };
+    const bool useTrace=perimeter>tol::coincident&&innerTrace.size()>=2;
     const auto ext=[&](const CamPathSegment &seg,double t)->Vec2 {
-        const auto p=point(seg.curve,t);const auto face=camdetail::first(seg.curve).face;
-        const auto surface=evaluateCamSurface(part.profile,chart(p),face).value();
-        const auto inner=surface.position-surface.normal*part.profile.wallMm;
-        const auto bounds=camEndBounds(part.profile,inner.y,inner.z);
-        const double xi=scrap<0?bounds.first:bounds.second;
+        const auto p=point(seg.curve,t);
+        double xi=0.0;
+        if(useTrace) xi=innerXAt(p.y);
+        else {
+            const auto face=camdetail::first(seg.curve).face;
+            const auto surface=evaluateCamSurface(part.profile,chart(p),face).value();
+            const auto inner=surface.position-surface.normal*part.profile.wallMm;
+            const auto bounds=camEndBounds(part.profile,inner.y,inner.z);
+            xi=scrap<0?bounds.first:bounds.second;
+        }
         const double value=maximum?std::max(-scrap*p.x,-scrap*xi):std::min(-scrap*p.x,-scrap*xi);
         return {-scrap*value,p.y};
     };

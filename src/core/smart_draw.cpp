@@ -27,6 +27,7 @@ bool validBranchShape(BranchShapeKind kind) {
     case BranchShapeKind::Waist:
     case BranchShapeKind::Ellipse:
     case BranchShapeKind::NestedHole:
+    case BranchShapeKind::RegularPolygon:
         return true;
     }
     return false;
@@ -371,6 +372,7 @@ std::string defaultSmartFeatureName(const SmartFeaturePayload &payload) {
         case BranchShapeKind::Waist: return "Extrusion cut--Waist";
         case BranchShapeKind::Ellipse: return "Extrusion cut--Ellipse";
         case BranchShapeKind::NestedHole: return "Extrusion cut--Nested hole";
+    case BranchShapeKind::RegularPolygon: return "Extrusion cut--Regular polygon";
         }
         return "Extrusion cut";
     }
@@ -413,6 +415,16 @@ bool validateSmartDrawFeature(const SmartDrawFeature &feature,
         if (b->shape == BranchShapeKind::Circle) {
             if (b->diameterMm <= 0.0) {
                 return failFeature(error, "Circle branch hole diameter must be positive");
+            }
+        } else if (b->shape == BranchShapeKind::RegularPolygon) {
+            if (b->diameterMm <= 0.0) {
+                return failFeature(error, "Regular polygon circumscribed diameter must be positive");
+            }
+            if (b->polygonSides < 3 || b->polygonSides > 12) {
+                return failFeature(error, "Regular polygon sides must be in [3, 12]");
+            }
+            if (!std::isfinite(b->polygonRotationDeg) || std::abs(b->polygonRotationDeg) > 360.0) {
+                return failFeature(error, "Regular polygon rotation must be within [-360, 360] deg");
             }
         } else if (b->shape == BranchShapeKind::NestedHole) {
             if (b->nestedHoles.empty() || b->nestedHoles.size() > 64) {
@@ -614,8 +626,17 @@ bool validateSmartDrawFeature(const SmartDrawFeature &feature,
             if (a.penetrationMm <= tol::coincident) {
                 return failFeature(error, "Arc tube top interval L must be positive");
             }
-        } else if (a.penetrationMm <= -a.radiusMm + 0.5) {
-            return failFeature(error, "Arc tube top penetration must exceed -radius + 0.5 mm");
+        } else {
+            // C187: an oblique mating cylinder (tilt off perpendicular) legitimately reaches deeper than -R:
+            // its trace on the tube spans R / cos(tilt) axially, so the minimum interval is -R / cos(tilt) + 0.5 mm.
+            const double cosTilt = std::cos(std::abs(a.tiltDeg) * std::numbers::pi / 180.0);
+            const double reachMm = a.radiusMm / std::max(0.2588, cosTilt);
+            if (a.penetrationMm <= -reachMm + 0.5) {
+                return failFeature(error, "Arc tube top penetration must exceed -radius / cos(tilt) + 0.5 mm");
+            }
+            if (a.penetrationMm - reachMm >= baseProfile.length) {
+                return failFeature(error, "Arc tube top cut would consume the whole tube length");
+            }
         }
     }
     if (std::abs(a.rotateXDeg) > 360.0) {

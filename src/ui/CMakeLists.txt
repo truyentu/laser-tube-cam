@@ -29,6 +29,7 @@ add_executable(laser-tube-cam-ui
     MainWindowCraft.cpp
     PartCorrectionFlow.cpp
     JobExportFlow.cpp
+    CompanionSessionBridge.cpp
     DocumentController.cpp
     PortableProjectCapture.cpp
     AcceptedSourceFile.cpp

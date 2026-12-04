@@ -417,6 +417,7 @@ public:
     Handle(AIS_Trihedron) originAxes;
     Handle(AIS_Shape) chuckShape;
     Handle(AIS_Shape) deadZoneShape;
+    std::vector<Handle(AIS_Shape)> bendExclusionShapes;
     Handle(AIS_Shape) smartPreviewCutter;
     std::vector<Handle(AIS_Shape)> smartMarkWires;
     Bnd_Box smartFitBounds;
@@ -443,7 +444,46 @@ public:
     std::optional<SmartDrawFeature> pendingSmartCutterSpec;
     bool pendingSmartHasSolid = false;
     bool smartCameraInitialized = false;
+    std::vector<std::pair<double, double>> bendExclusionZones;
+    double bendExclusionRadiusMm = 0.0;
     bool initialized = false;
+
+    void clearBendExclusionShapes() {
+#ifdef LTC_HAS_OCCT
+        if (!context.IsNull()) {
+            for (auto &s : bendExclusionShapes) {
+                if (!s.IsNull()) context->Remove(s, Standard_False);
+            }
+        }
+        bendExclusionShapes.clear();
+#endif
+    }
+
+    void rebuildBendExclusionShapes(bool smartTkAxis) {
+        clearBendExclusionShapes();
+#ifdef LTC_HAS_OCCT
+        if (!initialized || context.IsNull() || bendExclusionZones.empty() || bendExclusionRadiusMm <= 0.5) return;
+        const double rBand = bendExclusionRadiusMm * 1.14;
+        for (const auto &[s0, s1] : bendExclusionZones) {
+            const double len = s1 - s0;
+            if (len <= 1e-3) continue;
+            const gp_Ax2 ax = smartTkAxis
+                ? gp_Ax2(gp_Pnt(0.0, s0, 0.0), gp_Dir(0.0, 1.0, 0.0))
+                : gp_Ax2(gp_Pnt(s0, 0.0, 0.0), gp_Dir(1.0, 0.0, 0.0));
+            TopoDS_Shape cyl = BRepPrimAPI_MakeCylinder(ax, rBand, len).Shape();
+            Handle(AIS_Shape) ais = new AIS_Shape(cyl);
+            ais->SetColor(Quantity_Color(0.92, 0.16, 0.20, Quantity_TOC_sRGB));
+            ais->SetTransparency(0.62);
+            ais->Attributes()->SetFaceBoundaryDraw(Standard_True);
+            ais->Attributes()->SetFaceBoundaryAspect(
+                new Prs3d_LineAspect(Quantity_Color(0.98, 0.35, 0.35, Quantity_TOC_sRGB), Aspect_TOL_DASH, 1.4));
+            context->Display(ais, AIS_Shaded, -1, Standard_False);
+            bendExclusionShapes.push_back(ais);
+        }
+#else
+        (void)smartTkAxis;
+#endif
+    }
     QString resultId;
     bool resultManual = false;
     QPoint lastMousePos;
@@ -1298,6 +1338,24 @@ bool TubeViewerWidget::showChuckDeadZone() const {
     return impl_->showChuckDeadZone;
 }
 
+void TubeViewerWidget::setBendExclusionZones(const std::vector<std::pair<double, double>> &zones, double tubeRadiusMm) {
+    impl_->bendExclusionZones = zones;
+    impl_->bendExclusionRadiusMm = tubeRadiusMm;
+    impl_->rebuildBendExclusionShapes(impl_->smartDrawMode);
+#ifdef LTC_HAS_OCCT
+    if (isVisible() && !impl_->view.IsNull()) impl_->safeRedraw();
+#endif
+    update();
+}
+
+const std::vector<std::pair<double, double>> &TubeViewerWidget::bendExclusionZones() const {
+    return impl_->bendExclusionZones;
+}
+
+double TubeViewerWidget::bendExclusionRadiusMm() const {
+    return impl_->bendExclusionRadiusMm;
+}
+
 void TubeViewerWidget::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
     if (impl_->floatingViewBar) {
@@ -1603,6 +1661,7 @@ void TubeViewerWidget::displayTube(const TubeProfile& profile) {
 
     // Fit while the tube is still displayed so framing uses its extents, then
     // honour the current rendering mode.
+    impl_->rebuildBendExclusionShapes(false);
     fitAll();
     impl_->applyTubeVisibility();
 #else
@@ -1636,6 +1695,7 @@ void TubeViewerWidget::displayStepShape(const std::filesystem::path& stepFile) {
     impl_->applyCadFaceEdges(impl_->tubeShape);
     impl_->context->Display(impl_->tubeShape, AIS_Shaded, -1, Standard_False);
 
+    impl_->rebuildBendExclusionShapes(false);
     fitAll();
     impl_->applyTubeVisibility();
 #else
@@ -1667,6 +1727,7 @@ void TubeViewerWidget::displayAnalyzerShape(ITubeAnalyzer& analyzer) {
     impl_->applyCadFaceEdges(impl_->tubeShape);
     impl_->context->Display(impl_->tubeShape, AIS_Shaded, -1, Standard_False);
 
+    impl_->rebuildBendExclusionShapes(false);
     fitAll();
     impl_->applyTubeVisibility();
 #else
@@ -2508,6 +2569,7 @@ bool TubeViewerWidget::displayResultScene(const ResultScene& scene) {
 
         impl_->resultBounds.Add(gp_Pnt(0,-chuckOuterR,-chuckOuterR));
         impl_->resultBounds.Add(gp_Pnt(std::max(scene.displayLengthMm, tailX + chuckBodyLen),chuckOuterR,chuckOuterR));
+        impl_->rebuildBendExclusionShapes(false);
         setOriginAxes(scene.profile);impl_->applyTubeVisibility();
         impl_->view->SetProj(-1.0, 1.0, 1.0);
         impl_->view->SetUp(0.0, 1.0, 0.0);
@@ -3511,6 +3573,7 @@ void TubeViewerWidget::clearAll() {
             impl_->context->Remove(impl_->deadZoneShape, Standard_False);
             impl_->deadZoneShape.Nullify();
         }
+        impl_->clearBendExclusionShapes();
         impl_->activeDeadZoneMm = 0.0;
 
         impl_->featureIdToShapeIdx.clear();
@@ -4456,6 +4519,7 @@ bool TubeViewerWidget::displaySmartDrawPreview(const PartDrawSpec &committed,
 
             setOriginAxes(committed.profile);
             setTubeInfo(committed.profile);
+            impl_->rebuildBendExclusionShapes(true);
         } else {
             TubeProfile defaultOriginProfile;
             defaultOriginProfile.outerRadius = 30.0;

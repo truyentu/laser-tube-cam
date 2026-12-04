@@ -13,6 +13,8 @@
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_MakeWire.hxx>
+#include <BRepBuilderAPI_MakePolygon.hxx>
+#include <numbers>
 #include <BRepBuilderAPI_Transform.hxx>
 #include <BRepCheck_Analyzer.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
@@ -100,6 +102,19 @@ TopoDS_Wire buildBranchWire(const SmartBranchHole& b, double yPlane) {
     const gp_Ax2 circleAx(gp_Pnt(0.0, yPlane, 0.0), gp_Dir(0.0, -1.0, 0.0), gp_Dir(1.0, 0.0, 0.0));
     if (b.shape == BranchShapeKind::Circle) {
         return BRepBuilderAPI_MakeWire(BRepBuilderAPI_MakeEdge(gp_Circ(circleAx, b.diameterMm * 0.5))).Wire();
+    }
+    if (b.shape == BranchShapeKind::RegularPolygon) {
+        // C187: regular N-gon (3..12) inscribed in the circumscribed diameter, in the same cutter plane as Circle.
+        const int sides = std::clamp(b.polygonSides, 3, 12);
+        const double r = 0.5 * b.diameterMm;
+        const double rot = b.polygonRotationDeg * (std::numbers::pi / 180.0);
+        BRepBuilderAPI_MakePolygon poly;
+        for (int i = 0; i < sides; ++i) {
+            const double a = rot + (2.0 * std::numbers::pi * i) / static_cast<double>(sides);
+            poly.Add(gp_Pnt(r * std::cos(a), yPlane, r * std::sin(a)));
+        }
+        poly.Close();
+        return poly.Wire();
     }
     const double dimX = b.extrudeFromCenter ? b.heightMm : b.widthMm;
     const double dimZ = b.extrudeFromCenter ? b.widthMm : b.heightMm;

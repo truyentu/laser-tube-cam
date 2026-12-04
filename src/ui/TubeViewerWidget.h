@@ -115,6 +115,10 @@ public:
     bool isViewportGradientEnabled() const;
     void setShowChuckDeadZone(bool visible);
     bool showChuckDeadZone() const;
+    // C187: read-only semi-transparent red bands for Mach3WPF Flow 2B bend exclusion zones (no-op when empty).
+    void setBendExclusionZones(const std::vector<std::pair<double, double>> &zones, double tubeRadiusMm);
+    const std::vector<std::pair<double, double>> &bendExclusionZones() const;
+    double bendExclusionRadiusMm() const;
     void setShowBoundaries(bool visible);
     void setShowToolpath(bool visible);
     void setShowLaserCone(bool visible);

@@ -176,6 +176,13 @@ const std::optional<NestRequest> &DocumentController::nestSessionSettings() cons
   const auto found=nestSessions.find(this);
   return found==nestSessions.end()?empty:found->second;
 }
+void DocumentController::seedNestSessionSettings(double stockLengthMm, double gapMm, double reservedTailMm) {
+  NestRequest req = nestSessions[this].value_or(NestRequest{});
+  req.stockLengthMm = std::max(500.0, stockLengthMm);
+  req.gapMm = std::max(0.0, gapMm);
+  req.reservedTailMm = std::max(0.0, reservedTailMm);
+  nestSessions[this] = std::move(req);
+}
 
 const TubeDocument &DocumentController::doc() const { return doc_; }
 TubeDocument &DocumentController::docMutable() { return doc_; }

@@ -101,6 +101,9 @@ public:
   bool saveProject(const QString &,io::IAtomicFileStore &,QString *error=nullptr);
   bool openProject(const QString &,io::IAtomicFileStore &,QString *error=nullptr);
   QString projectFilename() const {return projectFilename_;}
+  // C187: opaque vendor extension JSON (e.g. mach3wpfDatumSync) carried into G3 saves and G4 job exports.
+  const std::map<std::string,std::string> &extensionFields() const {return doc_.extensionFields;}
+  void setExtensionField(const std::string &key,const std::string &json) {doc_.extensionFields[key]=json;}
   bool restoreSnapshot(const DocumentSnapshot &, QString *error=nullptr);
   bool newProject(bool discardChanges, QString *error=nullptr);
   // Session-local deep copy only; never serializes or reads a project file.
@@ -267,6 +270,8 @@ public:
                 QString *error = nullptr);
   bool autoNest(NestRequest,QString *error=nullptr);
   const std::optional<NestRequest> &nestSessionSettings() const;
+  // C187: pre-seed Nest dialog defaults (6 m stock, gap, >= 530 mm chuck dead zone) in Companion sessions.
+  void seedNestSessionSettings(double stockLengthMm, double gapMm, double reservedTailMm);
   // Dialog section rows expand policy to member IDs. Selected sources in one
   // section must agree; availability is shared, including retained lock repeats.
   bool autoNest(NestScope scope, const std::vector<std::string>& checkedPartIds,

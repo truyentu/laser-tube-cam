@@ -13,6 +13,8 @@
 #include "CraftViewportDiagnostics.h"
 #include "ViewDiagnostics.h"
 #include "ManualMergeDiagnostics.h"
+#include "CompanionSessionBridge.h"
+#include "TubeViewerWidget.h"
 #include <io/LtcpAuthoring.h>
 #include <io/QtAtomicFileStore.h>
 #include <QApplication>
@@ -20,6 +22,7 @@
 #include <QSettings>
 #include <QStringList>
 #include <QTimer>
+#include <QToolBar>
 #include <postprocessor/PostProcessorRegistry.h>
 #include <postprocessor/custom/CustomPostProcessor.h>
 
@@ -38,7 +41,16 @@ int main(int argc, char* argv[]) {
         []{ return std::make_unique<ltc::CustomPostProcessor>(); });
 
     ltc::MainWindow window;
-    if (qEnvironmentVariable("LTC_UI_CAPTURE_DIR").isEmpty() &&
+    // C187: --companion-session <session.json> (Mach3WPF Companion Studio). Parsed before any QSettings use so the
+    // user's global workspace preferences are neither read into nor written from a companion session.
+    QString companionSessionPath;
+    {
+        const QStringList early = app.arguments();
+        const int idx = early.indexOf(QStringLiteral("--companion-session"));
+        if (idx > 0 && idx + 1 < early.size()) companionSessionPath = early[idx + 1];
+    }
+    if (companionSessionPath.isEmpty() &&
+        qEnvironmentVariable("LTC_UI_CAPTURE_DIR").isEmpty() &&
         qEnvironmentVariable("LTC_DISABLE_WORKSPACE_SETTINGS").isEmpty()) {
         if (auto *ctrl = window.findChild<ltc::DocumentController *>()) {
             QSettings wsSettings(QStringLiteral("laser_asking"), QStringLiteral("workspace_r63"));
@@ -112,6 +124,36 @@ int main(int argc, char* argv[]) {
         else if (arg == QStringLiteral("--axis") && i + 1 < args.size()) cliAxis = args[++i];
         else if (arg == QStringLiteral("--export-ltcp-on-save") && i + 1 < args.size()) cliExportLtcpOnSave = args[++i];
         else if (arg == QStringLiteral("--preserve-roll")) cliPreserveRoll = true;
+    }
+
+    if (!companionSessionPath.isEmpty()) {
+        QTimer::singleShot(200, &window, [&window, companionSessionPath]() {
+            auto *ctrl = window.findChild<ltc::DocumentController *>();
+            ltc::CompanionSession session;
+            QString err;
+            if (!ctrl || !ltc::readCompanionSessionFile(companionSessionPath, &session, &err)) {
+                window.setWindowTitle(QStringLiteral("Laser Tube CAM - Companion session error: ") + err);
+                return;
+            }
+            auto *bridge = new ltc::CompanionSessionBridge(ctrl, session, &window);
+            if (!bridge->applySession(&err)) window.setWindowTitle(QStringLiteral("Laser Tube CAM - Companion: ") + err);
+            else window.setWindowTitle(QStringLiteral("Laser Tube CAM - Mach3WPF Companion (") + session.mode + QStringLiteral(")"));
+            if (auto *viewer = window.findChild<ltc::TubeViewerWidget *>()) {
+                if (!session.bendExclusionZones.empty() && session.tubeDiameterMm > 1.0) {
+                    std::vector<std::pair<double, double>> zones;
+                    zones.reserve(session.bendExclusionZones.size());
+                    for (const auto &z : session.bendExclusionZones) zones.emplace_back(z.sStartMm, z.sEndMm);
+                    viewer->setBendExclusionZones(zones, session.tubeDiameterMm * 0.5);
+                }
+            }
+            if (!session.isHybridEnrich() && !ctrl->layerProject().results.empty()) {
+                ctrl->setLayerResultContext(ctrl->layerProject().results.back().id);
+            }
+            QToolBar *tb = window.addToolBar(QStringLiteral("Mach3WPF Companion"));
+            tb->setObjectName(QStringLiteral("companionToolBar"));
+            tb->setMovable(false);
+            tb->addWidget(bridge->createActionBar(tb));
+        });
     }
 
     if (!cliOpenStep.isEmpty() || !cliOpenLtcp.isEmpty()) {

@@ -52,7 +52,9 @@ std::shared_ptr<const PreparedJobExport> DocumentController::prepareJobExport(
        context!=layerToken(layerProject(),layerWorkspace()))throw LayerError("Context changed - reopen this dialog");
     auto assembled=assembleCamJob(project,static_cast<JobPreviewScope>(scope),current.toStdString(),strings(checked),paths);
     if(assembled.isErr())throw LayerError(assembled.error().path+": "+assembled.error().message);
-    io::CamJobDocument document{assembled.takeValue(),{}};
+    // C187: carry vendor extensions (e.g. mach3wpfDatumSync, companionMeta) from the open project into the
+    // exported G4 cam-job instead of wiping them to {} - Mach3WPF needs initialBendRollDeg/sourceYbcDigest.
+    io::CamJobDocument document{assembled.takeValue(),doc_.extensionFields};
     io::validateCamJob(document.job); // Typed per-job producer/geometry/codec/resource report.
     pendingJobExport_=std::make_shared<const PreparedJobExport>(PreparedJobExport{std::move(document),token,context});
     jobExportCamOperation_=camOperationId_;return pendingJobExport_;

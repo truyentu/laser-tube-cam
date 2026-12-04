@@ -109,6 +109,7 @@ QString branchDisplayName(BranchShapeKind kind) {
     case BranchShapeKind::Waist: return "Waist shape";
     case BranchShapeKind::Ellipse: return "Ellipse";
     case BranchShapeKind::NestedHole: return "Nested hole";
+    case BranchShapeKind::RegularPolygon: return "Regular polygon";
     }
     return "Circle";
 }
@@ -593,6 +594,19 @@ protected:
                 p.drawLine(QPointF(99, 57), QPointF(161, 119));
                 p.setPen(txtColor);
                 p.drawText(QRectF(122, 78, 18, 16), Qt::AlignCenter, "D");
+            } else if (branchShape_ == BranchShapeKind::RegularPolygon) {
+                QPolygonF hex;
+                for (int i = 0; i < 6; ++i) {
+                    const double a = (2.0 * M_PI * i) / 6.0;
+                    hex << QPointF(130.0 + 44.0 * std::cos(a), 88.0 + 44.0 * std::sin(a));
+                }
+                p.drawPolygon(hex);
+                p.setPen(QPen(QColor("#94a3b8"), 1.0, Qt::DashLine));
+                p.drawEllipse(QPointF(130, 88), 44, 44);
+                p.setPen(dimPen);
+                p.drawLine(QPointF(86, 88), QPointF(174, 88));
+                p.setPen(txtColor);
+                p.drawText(QRectF(112, 74, 36, 16), Qt::AlignCenter, "D (N)");
             } else if (branchShape_ == BranchShapeKind::NestedHole) {
                 if (nestedItems_.empty()) {
                     p.drawRoundedRect(QRectF(74, 48, 112, 78), 10, 10);
@@ -1409,6 +1423,7 @@ void DrawPartDialog::initUi() {
         branchTypeCombo_->addItem("Rectangle", static_cast<int>(BranchShapeKind::Rectangle));
         branchTypeCombo_->addItem("Oblate", static_cast<int>(BranchShapeKind::Waist));
         branchTypeCombo_->addItem("Ellipse", static_cast<int>(BranchShapeKind::Ellipse));
+        branchTypeCombo_->addItem("Regular polygon", static_cast<int>(BranchShapeKind::RegularPolygon));
         branchTypeCombo_->addItem("Nested hole", static_cast<int>(BranchShapeKind::NestedHole));
         connect(branchTypeCombo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
             if (suppressLivePreview_ || idx < 0) return;
@@ -1485,6 +1500,8 @@ void DrawPartDialog::initUi() {
         branchSectionLayout_->setSpacing(0);
         lay->addLayout(branchSectionLayout_);
         branchDiameterEdit_ = addLineRow(branchSectionLayout_, page, "branchDiameterEdit", "Dia", "10", &branchDiameterRow_);
+        branchPolySidesSpin_ = addSpinRow(branchSectionLayout_, page, "branchPolySidesSpin", "Sides (3..12)", 3, 12, 6, &branchPolySidesRow_);
+        branchPolyRotEdit_ = addLineRow(branchSectionLayout_, page, "branchPolyRotEdit", "Angle (deg)", "0", &branchPolyRotRow_);
         branchRadiusEdit_ = addLineRow(branchSectionLayout_, page, "branchRadiusEdit", "Chamfer(r)", "2", &branchRadiusRow_);
         branchWidthEdit_ = addLineRow(branchSectionLayout_, page, "branchWidthEdit", "Width(w)", "20", &branchWidthRow_);
         branchHeightEdit_ = addLineRow(branchSectionLayout_, page, "branchHeightEdit", "Height(h)", "20", &branchHeightRow_);
@@ -1889,6 +1906,7 @@ void DrawPartDialog::updateBranchArrayRowVisibility() {
 
 void DrawPartDialog::updateBranchRowVisibility(BranchShapeKind shape) {
     const bool isCircle = (shape == BranchShapeKind::Circle);
+    const bool isPoly = (shape == BranchShapeKind::RegularPolygon);
     const bool isRect = (shape == BranchShapeKind::Rectangle);
     const bool isEllipse = (shape == BranchShapeKind::Ellipse);
     const bool isNested = (shape == BranchShapeKind::NestedHole);
@@ -1900,20 +1918,26 @@ void DrawPartDialog::updateBranchRowVisibility(BranchShapeKind shape) {
     branchSectionHeader_->setVisible(true);
     branchNestedBar_->setVisible(isNested);
     branchDiameterRow_.label->setText(isRadiusExpression() ? "Radius" : "Dia");
-    branchDiameterRow_.editor->setVisible(!isNested && isCircle);
+    branchDiameterRow_.editor->setVisible(!isNested && (isCircle || isPoly));
+    if (branchPolySidesRow_.editor) branchPolySidesRow_.editor->setVisible(!isNested && isPoly);
+    if (branchPolyRotRow_.editor) branchPolyRotRow_.editor->setVisible(!isNested && isPoly);
     branchRadiusRow_.editor->setVisible(!isNested && isRect);
-    branchWidthRow_.editor->setVisible(!isNested && !isCircle);
-    branchHeightRow_.editor->setVisible(!isNested && !isCircle);
+    branchWidthRow_.editor->setVisible(!isNested && !isCircle && !isPoly);
+    branchHeightRow_.editor->setVisible(!isNested && !isCircle && !isPoly);
 
     if (branchSectionLayout_) {
         const std::vector<QWidget *> orderedRows = isEllipse
             ? std::vector<QWidget *>{
                   branchDiameterRow_.editor,
+                  branchPolySidesRow_.editor,
+                  branchPolyRotRow_.editor,
                   branchRadiusRow_.editor,
                   branchHeightRow_.editor,
                   branchWidthRow_.editor}
             : std::vector<QWidget *>{
                   branchDiameterRow_.editor,
+                  branchPolySidesRow_.editor,
+                  branchPolyRotRow_.editor,
                   branchRadiusRow_.editor,
                   branchWidthRow_.editor,
                   branchHeightRow_.editor};
@@ -2138,6 +2162,8 @@ void DrawPartDialog::populateFeatureFields(const SmartDrawFeature &feature) {
         activeNestedHoles_ = b->nestedHoles;
         branchMarkCheck_->setChecked(b->isMark);
         branchDiameterEdit_->setText(fmtLinear(isRadiusExpression() ? b->diameterMm * 0.5 : b->diameterMm));
+        if (branchPolySidesSpin_) branchPolySidesSpin_->setValue(std::clamp(b->polygonSides, 3, 12));
+        if (branchPolyRotEdit_) branchPolyRotEdit_->setText(fmtNum(b->polygonRotationDeg));
         branchWidthEdit_->setText(fmtLinear(b->widthMm));
         branchHeightEdit_->setText(fmtLinear(b->heightMm));
         branchRadiusEdit_->setText(fmtLinear(b->cornerRadiusMm));
@@ -2339,6 +2365,10 @@ void DrawPartDialog::beginBranchHole(BranchShapeKind shape) {
     defaults.xMm = std::max(10.0, committedSpec_.profile.length * 0.5);
     if (shape == BranchShapeKind::Circle) {
         defaults.diameterMm = 10.0;
+    } else if (shape == BranchShapeKind::RegularPolygon) {
+        defaults.diameterMm = 18.0;
+        defaults.polygonSides = 6;
+        defaults.polygonRotationDeg = 0.0;
     } else if (shape == BranchShapeKind::Rectangle) {
         defaults.cornerRadiusMm = 2.0;
         defaults.widthMm = 20.0;
@@ -2713,7 +2743,7 @@ bool DrawPartDialog::parseActiveFeature(SmartDrawFeature &outFeature, QString *e
                 return false;
             }
             b.nestedHoles = activeNestedHoles_;
-        } else if (b.shape == BranchShapeKind::Circle) {
+        } else if (b.shape == BranchShapeKind::Circle || b.shape == BranchShapeKind::RegularPolygon) {
             double dVal = 0.0;
             if (!parseLinearMm(branchDiameterEdit_, dVal)) {
                 if (error) *error = isRadiusExpression()
@@ -2722,6 +2752,13 @@ bool DrawPartDialog::parseActiveFeature(SmartDrawFeature &outFeature, QString *e
                 return false;
             }
             b.diameterMm = isRadiusExpression() ? (dVal * 2.0) : dVal;
+            if (b.shape == BranchShapeKind::RegularPolygon) {
+                b.polygonSides = branchPolySidesSpin_ ? branchPolySidesSpin_->value() : 6;
+                if (branchPolyRotEdit_ && !parseDoubleField(branchPolyRotEdit_, b.polygonRotationDeg)) {
+                    if (error) *error = "Regular polygon rotation angle must be a finite number.";
+                    return false;
+                }
+            }
         } else {
             if (!parseLinearMm(branchWidthEdit_, b.widthMm) ||
                 !parseLinearMm(branchHeightEdit_, b.heightMm)) {

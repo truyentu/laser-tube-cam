@@ -1590,6 +1590,9 @@ void MainWindow::onEditDrawnPart(const QString &partId) {
             ?*doc.importedGeom.drawSpec
             :*srcIt->geometry.drawSpec;
     DrawPartDialog dialog(*controller_,id,existingSpec,this);
+    if (viewer_ && !viewer_->bendExclusionZones().empty() && dialog.previewViewer()) {
+        dialog.previewViewer()->setBendExclusionZones(viewer_->bendExclusionZones(), viewer_->bendExclusionRadiusMm());
+    }
     dialog.move(mapToGlobal(QPoint((width()-dialog.width())/2,(height()-dialog.height())/2)));
     if(dialog.exec()==QDialog::Accepted) {
         controller_->compileCamPaths(controller_->layerWorkspace().partId);

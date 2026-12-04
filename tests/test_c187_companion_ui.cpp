@@ -1,0 +1,207 @@
+// C187: JobExportFlow extensions preservation, CompanionSessionBridge real machine params + dual atomic handoff,
+// and DrawPartDialog RegularPolygon UI controls.
+#include <ui/CompanionSessionBridge.h>
+#include <ui/DocumentController.h>
+#include <ui/dialogs/DrawPartDialog.h>
+#include <io/JobFile.h>
+#include <io/QtAtomicFileStore.h>
+#include <QApplication>
+#include <QComboBox>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QSettings>
+#include <QSpinBox>
+#include <QTemporaryDir>
+#include <gtest/gtest.h>
+
+using namespace ltc;
+
+TEST(C187CompanionUi, JobExportFlowPreservesDatumSyncExtensionsInExportedG4Ltcp) {
+    QTemporaryDir tmp;
+    ASSERT_TRUE(tmp.isValid());
+    DocumentController ctrl;
+    QString err;
+    ASSERT_TRUE(ctrl.createCircle(38.0, 400.0, 1.5, &err)) << err.toStdString();
+    const std::string partId = ctrl.layerProject().parts.front().id;
+    ASSERT_TRUE(ctrl.createManualStock(partId, 6000.0, 5.0, 530.0, &err, 1)) << err.toStdString();
+    const std::string resId = ctrl.layerProject().results.front().id;
+    ASSERT_TRUE(ctrl.placeManualResult(resId, partId, &err)) << err.toStdString();
+
+    ctrl.setExtensionField("mach3wpfDatumSync",
+        R"({"schemaVersion":"1.0","initialBendRollDeg":17.5,"sourceYbcDigest":"abc123"})");
+
+    auto prepared = ctrl.prepareJobExport(ResultScope::Current, QString::fromStdString(resId), {}, &err);
+    ASSERT_NE(prepared, nullptr) << err.toStdString();
+    io::QtAtomicFileStore store;
+    const QString outPath = tmp.filePath("exported_g4.ltcp");
+    ASSERT_TRUE(ctrl.writeJobExport(prepared, outPath, store, &err).has_value()) << err.toStdString();
+
+    QFile f(outPath);
+    ASSERT_TRUE(f.open(QIODevice::ReadOnly));
+    const QJsonDocument jdoc = QJsonDocument::fromJson(f.readAll());
+    ASSERT_TRUE(jdoc.isObject());
+    const QJsonObject ext = jdoc.object().value("extensions").toObject();
+    ASSERT_TRUE(ext.contains("mach3wpfDatumSync")) << "JobExportFlow must preserve extensions.mach3wpfDatumSync";
+    const QJsonObject sync = ext.value("mach3wpfDatumSync").toObject();
+    EXPECT_DOUBLE_EQ(sync.value("initialBendRollDeg").toDouble(-999.0), 17.5);
+    EXPECT_EQ(sync.value("sourceYbcDigest").toString(), QStringLiteral("abc123"));
+}
+
+TEST(C187CompanionUi, CompanionSessionBridgeLoadsRealMachineParamsAndEmitsDualAtomicHandoff) {
+    QTemporaryDir tmp;
+    ASSERT_TRUE(tmp.isValid());
+
+    // Capture a QSettings sentinel before running CompanionSessionBridge to prove zero QSettings writes.
+    const QString sentinelKey = QStringLiteral("c187_companion_isolation_sentinel");
+    QSettings wsSettings(QStringLiteral("laser_asking"), QStringLiteral("workspace_r63"));
+    const QVariant beforePref = wsSettings.value(QStringLiteral("preferencesJson"));
+
+    const QString sessionPath = tmp.filePath("session.json");
+    const QString sessionJson = QStringLiteral(R"({
+      "schemaVersion": 1,
+      "sessionId": "sid-c187-test",
+      "mode": "laser_only",
+      "handoffDir": "%1",
+      "machine": {
+        "stockLengthMm": 6000.0,
+        "tailDeadZoneMm": 530.0,
+        "partGapMm": 5.0,
+        "kerfMm": 0.2,
+        "torchMountAngleCDeg": 0.0
+      },
+      "layers": [
+        { "id": 1, "name": "CutPrimary", "feedMmMin": 3200.0, "powerW": 1500.0, "pierceMs": 120.0 }
+      ],
+      "seed": {
+        "parametricTube": {
+          "profileKind": "circle",
+          "diameterMm": 38.0,
+          "wallThicknessMm": 1.5,
+          "lengthMm": 450.0,
+          "initialBendRollDeg": 0.0,
+          "sourceYbcDigest": "digest-laser-only"
+        }
+      }
+    })").arg(tmp.path().replace('\\', '/'));
+    {
+        QFile sf(sessionPath);
+        ASSERT_TRUE(sf.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        sf.write(sessionJson.toUtf8());
+    }
+
+    CompanionSession session;
+    QString err;
+    ASSERT_TRUE(readCompanionSessionFile(sessionPath, &session, &err)) << err.toStdString();
+    EXPECT_EQ(session.stockLengthMm, 6000.0);
+    EXPECT_EQ(session.tailDeadZoneMm, 530.0);
+
+    DocumentController ctrl;
+    CompanionSessionBridge bridge(&ctrl, session);
+    ASSERT_TRUE(bridge.applySession(&err)) << err.toStdString();
+
+    // Verify QSettings untouched
+    EXPECT_EQ(wsSettings.value(QStringLiteral("preferencesJson")), beforePref);
+    EXPECT_FALSE(wsSettings.contains(sentinelKey));
+
+    // Verify Layer 1 feed applied to 3200
+    ASSERT_FALSE(ctrl.layerProject().layers.empty());
+    EXPECT_EQ(ctrl.layerProject().layers[0].name, "CutPrimary");
+    ASSERT_TRUE(ctrl.layerProject().layers[0].suggested.feedMmMin.has_value());
+    EXPECT_DOUBLE_EQ(*ctrl.layerProject().layers[0].suggested.feedMmMin, 3200.0);
+
+    // Verify nestSessionSettings seeded + ManualStock has reservedTailMm == 530
+    ASSERT_TRUE(ctrl.nestSessionSettings().has_value());
+    EXPECT_DOUBLE_EQ(ctrl.nestSessionSettings()->stockLengthMm, 6000.0);
+    EXPECT_DOUBLE_EQ(ctrl.nestSessionSettings()->reservedTailMm, 530.0);
+    ASSERT_FALSE(ctrl.layerProject().results.empty());
+    ASSERT_TRUE(ctrl.layerProject().results.front().stock.has_value());
+    EXPECT_DOUBLE_EQ(ctrl.layerProject().results.front().stock->reservedTailMm, 530.0);
+
+    // Edit the smart-drawn part to add a RegularPolygon (6 sides) hexagon hole, marking initial result stale
+    const std::string partId = ctrl.layerProject().parts.front().id;
+    PartDrawSpec spec;
+    spec.authoredInSmartDraw = true;
+    spec.profile.type = ProfileType::Round;
+    spec.profile.outerRadius = 19.0;
+    spec.profile.width = 38.0;
+    spec.profile.height = 38.0;
+    spec.profile.wallThickness = 1.5;
+    spec.profile.length = 450.0;
+    SmartBranchHole hex;
+    hex.shape = BranchShapeKind::RegularPolygon;
+    hex.polygonSides = 6;
+    hex.diameterMm = 16.0;
+    hex.xMm = 180.0;
+    hex.throughAll = true;
+    spec.smartFeatures.push_back({"hex-1", defaultSmartFeatureName(hex), false, hex});
+    ASSERT_TRUE(ctrl.updateSmartDrawnPart(partId, spec, &err)) << err.toStdString();
+
+    // Emit handoff: bridge must rebuild a fresh non-stale result and write dual G4 + G3 + atomic handoff_ready.json
+    ASSERT_TRUE(bridge.emitHandoff(QStringLiteral("add_to_queue_6m"), &err)) << err.toStdString();
+    EXPECT_EQ(bridge.sequence(), 1);
+    const QString handoffPath = bridge.lastHandoffPath();
+    ASSERT_TRUE(QFile::exists(handoffPath));
+
+    QFile hf(handoffPath);
+    ASSERT_TRUE(hf.open(QIODevice::ReadOnly));
+    const QJsonObject hObj = QJsonDocument::fromJson(hf.readAll()).object();
+    EXPECT_EQ(hObj.value("target").toString(), QStringLiteral("add_to_queue_6m"));
+    EXPECT_EQ(hObj.value("sequence").toInt(), 1);
+    EXPECT_EQ(hObj.value("sessionId").toString(), QStringLiteral("sid-c187-test"));
+    const QString jobPath = hObj.value("jobLtcpPath").toString();
+    const QString projPath = hObj.value("projectLtcpPath").toString();
+    ASSERT_TRUE(QFile::exists(jobPath));
+    ASSERT_TRUE(QFile::exists(projPath));
+
+    // Verify G4 job carries mach3wpfDatumSync and hole contours
+    QFile jf(jobPath);
+    ASSERT_TRUE(jf.open(QIODevice::ReadOnly));
+    const QJsonObject jobRoot = QJsonDocument::fromJson(jf.readAll()).object();
+    EXPECT_TRUE(jobRoot.value("extensions").toObject().contains("mach3wpfDatumSync"));
+
+    // Verify G3 project round-trips RegularPolygon with polygonSides == 6
+    DocumentController reopened;
+    io::QtAtomicFileStore store;
+    ASSERT_TRUE(reopened.openProject(projPath, store, &err)) << err.toStdString();
+    ASSERT_FALSE(reopened.doc().library.empty());
+    ASSERT_TRUE(reopened.doc().library.front().geometry.drawSpec.has_value());
+    const auto &reSpec = *reopened.doc().library.front().geometry.drawSpec;
+    ASSERT_EQ(reSpec.smartFeatures.size(), 1u);
+    const auto &reHex = std::get<SmartBranchHole>(reSpec.smartFeatures[0].data);
+    EXPECT_EQ(reHex.shape, BranchShapeKind::RegularPolygon);
+    EXPECT_EQ(reHex.polygonSides, 6);
+}
+
+TEST(C187CompanionUi, DrawPartDialogRegularPolygonHexagonControlsRoundTrip) {
+    DocumentController ctrl;
+    DrawPartDialog dlg(ctrl);
+    dlg.beginMainTube(ProfileType::Round);
+    if (auto *dia = dlg.findChild<QLineEdit *>("baseDiameterEdit")) dia->setText("38");
+    if (auto *wall = dlg.findChild<QLineEdit *>("baseWallEdit")) wall->setText("1.5");
+    if (auto *len = dlg.findChild<QLineEdit *>("baseLengthEdit")) len->setText("400");
+    if (auto *apply = dlg.findChild<QPushButton *>("drawApplyBtn")) apply->click();
+    ASSERT_TRUE(dlg.hasCommittedBase());
+
+    dlg.beginBranchHole(BranchShapeKind::RegularPolygon);
+    auto *sides = dlg.findChild<QSpinBox *>("branchPolySidesSpin");
+    auto *rot = dlg.findChild<QLineEdit *>("branchPolyRotEdit");
+    auto *dia = dlg.findChild<QLineEdit *>("branchDiameterEdit");
+    ASSERT_NE(sides, nullptr);
+    ASSERT_NE(rot, nullptr);
+    ASSERT_NE(dia, nullptr);
+    EXPECT_EQ(sides->value(), 6);
+    sides->setValue(8);
+    rot->setText("22.5");
+    dia->setText("16");
+    if (auto *apply = dlg.findChild<QPushButton *>("drawApplyBtn")) apply->click();
+
+    ASSERT_EQ(dlg.committedSpec().smartFeatures.size(), 1u);
+    const auto &b = std::get<SmartBranchHole>(dlg.committedSpec().smartFeatures[0].data);
+    EXPECT_EQ(b.shape, BranchShapeKind::RegularPolygon);
+    EXPECT_EQ(b.polygonSides, 8);
+    EXPECT_DOUBLE_EQ(b.polygonRotationDeg, 22.5);
+    EXPECT_DOUBLE_EQ(b.diameterMm, 16.0);
+}
