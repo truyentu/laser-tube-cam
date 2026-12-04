@@ -140,7 +140,8 @@ bool CompanionSessionBridge::applySession(QString *error) {
                 if (!l.name.isEmpty()) row.name = l.name.toStdString();
                 if (l.feedMmMin > 0.0) row.feed = fmt(l.feedMmMin).toStdString();
                 if (l.powerW > 0.0) row.power = fmt(l.powerW).toStdString();
-                if (l.pierceMs >= 0.0) row.pierce = fmt(l.pierceMs).toStdString();
+                if (row.intent == LayerIntent::Engrave) row.pierce.clear();
+                else if (l.pierceMs >= 0.0) row.pierce = fmt(l.pierceMs).toStdString();
             }
             ctrl_->commitLayers(draft);
         }

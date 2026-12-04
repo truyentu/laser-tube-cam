@@ -73,7 +73,8 @@ TEST(C187CompanionUi, CompanionSessionBridgeLoadsRealMachineParamsAndEmitsDualAt
         "torchMountAngleCDeg": 0.0
       },
       "layers": [
-        { "id": 1, "name": "CutPrimary", "feedMmMin": 3200.0, "powerW": 1500.0, "pierceMs": 120.0 }
+        { "id": 1, "name": "CutPrimary", "feedMmMin": 3200.0, "powerW": 1500.0, "pierceMs": 120.0 },
+        { "id": 8, "name": "Mark", "feedMmMin": 3600.0, "powerW": 270.0, "pierceMs": 0.0 }
       ],
       "seed": {
         "parametricTube": {
@@ -106,11 +107,15 @@ TEST(C187CompanionUi, CompanionSessionBridgeLoadsRealMachineParamsAndEmitsDualAt
     EXPECT_EQ(wsSettings.value(QStringLiteral("preferencesJson")), beforePref);
     EXPECT_FALSE(wsSettings.contains(sentinelKey));
 
-    // Verify Layer 1 feed applied to 3200
-    ASSERT_FALSE(ctrl.layerProject().layers.empty());
+    // Verify Layer 1 feed applied to 3200 and Layer 8 Engrave ignores pierceMs (no LayerError)
+    ASSERT_GE(ctrl.layerProject().layers.size(), 8u);
     EXPECT_EQ(ctrl.layerProject().layers[0].name, "CutPrimary");
     ASSERT_TRUE(ctrl.layerProject().layers[0].suggested.feedMmMin.has_value());
     EXPECT_DOUBLE_EQ(*ctrl.layerProject().layers[0].suggested.feedMmMin, 3200.0);
+    EXPECT_EQ(ctrl.layerProject().layers[7].name, "Mark");
+    ASSERT_TRUE(ctrl.layerProject().layers[7].suggested.feedMmMin.has_value());
+    EXPECT_DOUBLE_EQ(*ctrl.layerProject().layers[7].suggested.feedMmMin, 3600.0);
+    EXPECT_FALSE(ctrl.layerProject().layers[7].suggested.pierceMs.has_value());
 
     // Verify nestSessionSettings seeded + ManualStock has reservedTailMm == 530
     ASSERT_TRUE(ctrl.nestSessionSettings().has_value());
