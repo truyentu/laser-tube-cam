@@ -3344,6 +3344,11 @@ void MainWindow::setViewportFullscreen(bool enabled) {
             preFullscreenGeometry_ = geometry();
         }
         viewportFullscreen_ = true;
+        preFullscreenCompanionToolBarVisible_ = false;
+        if (auto *companionTb = findChild<QToolBar *>(QStringLiteral("companionToolBar"))) {
+            preFullscreenCompanionToolBarVisible_ = !companionTb->isHidden();
+            companionTb->hide();
+        }
         if (titleBar_) titleBar_->hide();
         if (ribbonToolbar_) ribbonToolbar_->hide();
         if (partsListWidget_) partsListWidget_->hide();
@@ -3367,6 +3372,10 @@ void MainWindow::setViewportFullscreen(bool enabled) {
         if (viewportRegion_ && viewportRegion_->layout()) {
             viewportRegion_->layout()->setContentsMargins(1, 1, 1, 1);
         }
+        if (auto *companionTb = findChild<QToolBar *>(QStringLiteral("companionToolBar"))) {
+            if (preFullscreenCompanionToolBarVisible_) companionTb->show();
+        }
+        preFullscreenCompanionToolBarVisible_ = false;
         if (titleBar_) titleBar_->show();
         if (ribbonToolbar_) ribbonToolbar_->show();
         if (partsListWidget_) partsListWidget_->show();

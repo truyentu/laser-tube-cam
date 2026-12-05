@@ -190,6 +190,7 @@ class MainWindow : public QMainWindow {
     QLabel *projectState_ = nullptr;
     bool viewportFullscreen_ = false;
     bool preFullscreenMaximized_ = false;
+    bool preFullscreenCompanionToolBarVisible_ = false;
     QRect preFullscreenGeometry_;
 
     // Task 2.3: Select dropdown in status bar

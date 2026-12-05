@@ -654,6 +654,9 @@ public:
             ais->Attributes()->SetFaceBoundaryAspect(
                 new Prs3d_LineAspect(Quantity_Color(0.98, 0.35, 0.35, Quantity_TOC_sRGB), Aspect_TOL_DASH, 1.4));
             context->Display(ais, AIS_Shaded, -1, Standard_False);
+            if (!smartTkAxis && simActive && !currentSimChuckDatum.IsNull()) {
+                setVisualTransformOnly(ais, currentSimChuckDatum);
+            }
             bendExclusionShapes.push_back(ais);
         }
 #else
@@ -1568,6 +1571,8 @@ void TubeViewerWidget::showEvent(QShowEvent* event) {
                 const auto cutterCopy = impl_->pendingSmartCutterSpec;
                 const bool hasSolidCopy = impl_->pendingSmartHasSolid;
                 displaySmartDrawPreview(specCopy, cutterCopy, hasSolidCopy);
+            } else if (!impl_->bendExclusionZones.empty()) {
+                impl_->rebuildBendExclusionShapes(impl_->smartDrawMode);
             }
         } catch (const Standard_Failure&) {
             impl_->initialized = false;
@@ -2670,6 +2675,33 @@ QJsonObject TubeViewerWidget::camSceneDiagnostics() const {
     out["deadZoneDisplayed"] = impl_->showChuckDeadZone && !impl_->deadZoneShape.IsNull() &&
                                !impl_->context.IsNull() && impl_->context->IsDisplayed(impl_->deadZoneShape);
     out["deadZoneLengthMm"] = impl_->activeDeadZoneMm;
+    int bendExclusionDisplayed = 0;
+    bool bendExclusionSyncedToSimChuck = true;
+    for (const auto &s : impl_->bendExclusionShapes) {
+        if (!s.IsNull() && !impl_->context.IsNull() && impl_->context->IsDisplayed(s)) {
+            ++bendExclusionDisplayed;
+            if (impl_->simActive && !impl_->currentSimChuckDatum.IsNull()) {
+                bool matched = false;
+                for (const auto &prs : s->Presentations()) {
+                    if (!prs.IsNull() && prs->Transformation() == impl_->currentSimChuckDatum) {
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) bendExclusionSyncedToSimChuck = false;
+            } else if (!impl_->simActive) {
+                for (const auto &prs : s->Presentations()) {
+                    if (!prs.IsNull() && !prs->Transformation().IsNull() &&
+                        prs->Transformation()->Transformation().Form() != gp_Identity) {
+                        bendExclusionSyncedToSimChuck = false;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    out["bendExclusionDisplayedCount"] = bendExclusionDisplayed;
+    out["bendExclusionSyncedToSimChuck"] = bendExclusionSyncedToSimChuck;
     out["viewportGradientEnabled"] = impl_->viewportGradientEnabled;
     out["viewportPreset"] = static_cast<int>(impl_->bgPreset);
     out["viewportLightMode"] = impl_->isLightViewport();
@@ -3744,6 +3776,11 @@ void TubeViewerWidget::updateFrame(double x, double a, bool laserOn) {
     if (!impl_->originAxes.IsNull()) {
         impl_->context->SetLocation(impl_->originAxes, TopLoc_Location(combined));
     }
+    for (auto &band : impl_->bendExclusionShapes) {
+        if (!band.IsNull()) {
+            impl_->context->SetLocation(band, TopLoc_Location(combined));
+        }
+    }
 
     // Update laser marker color
     if (!impl_->laserMarker.IsNull()) {
@@ -4093,6 +4130,9 @@ void TubeViewerWidget::applyDynamicSimulationPoseImpl(const SimTrajectory4Axis *
             setVisualTransformOnly(impl_->originAxes, chuckDatum);
             setVisualTransformOnly(impl_->chuckShape, chuckDatum);
             setVisualTransformOnly(impl_->deadZoneShape, chuckDatum);
+            for (const auto &band : impl_->bendExclusionShapes) {
+                setVisualTransformOnly(band, chuckDatum);
+            }
             setVisualTransformOnly(impl_->simPathStartsObj, chuckDatum);
             impl_->hasAppliedSimChuckDeg = true;
             impl_->lastAppliedSimChuckDeg = pose.chuckRotationDeg;
@@ -4615,6 +4655,9 @@ void TubeViewerWidget::clearDynamicSimulationPose() {
             setVisualTransformOnly(impl_->originAxes, identity);
             setVisualTransformOnly(impl_->chuckShape, identity);
             setVisualTransformOnly(impl_->deadZoneShape, identity);
+            for (const auto &band : impl_->bendExclusionShapes) {
+                setVisualTransformOnly(band, identity);
+            }
         }
         impl_->restoreSelectionAfterPlayback();
         if (wasActive) {

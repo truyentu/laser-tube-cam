@@ -172,10 +172,12 @@ bool CompanionSessionBridge::applySession(QString *error) {
         return fail(error, QStringLiteral("Layer apply failed: ") + QString::fromUtf8(e.what()));
     }
     ctrl_->seedNestSessionSettings(session_.stockLengthMm, session_.partGapMm, tail);
-    QJsonObject datum{{QStringLiteral("schemaVersion"), QStringLiteral("1.0")}, {QStringLiteral("axisHint"), QStringLiteral("Z")},
-                      {QStringLiteral("preserveRoll"), true}, {QStringLiteral("initialBendRollDeg"), session_.initialBendRollDeg},
-                      {QStringLiteral("sourceYbcDigest"), session_.sourceYbcDigest}};
-    ctrl_->setExtensionField("mach3wpfDatumSync", QJsonDocument(datum).toJson(QJsonDocument::Compact).toStdString());
+    if (session_.hasParametricTube || !ctrl_->extensionFields().contains("mach3wpfDatumSync")) {
+        QJsonObject datum{{QStringLiteral("schemaVersion"), QStringLiteral("1.0")}, {QStringLiteral("axisHint"), QStringLiteral("Z")},
+                          {QStringLiteral("preserveRoll"), true}, {QStringLiteral("initialBendRollDeg"), session_.initialBendRollDeg},
+                          {QStringLiteral("sourceYbcDigest"), session_.sourceYbcDigest}};
+        ctrl_->setExtensionField("mach3wpfDatumSync", QJsonDocument(datum).toJson(QJsonDocument::Compact).toStdString());
+    }
     QJsonObject meta{{QStringLiteral("sessionId"), session_.sessionId}, {QStringLiteral("mode"), session_.mode}};
     ctrl_->setExtensionField("companionMeta", QJsonDocument(meta).toJson(QJsonDocument::Compact).toStdString());
     if (ctrl_->layerProject().parts.empty()) return true;

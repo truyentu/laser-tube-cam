@@ -325,6 +325,7 @@ void DocumentController::replaceValidatedDocument(DocumentSnapshot snapshot) {
   doc_ = std::move(restored);
   savedRevision_=snapshot.dirty?doc_.layerProject.contentRevision-1:doc_.layerProject.contentRevision;
   projectFilename_.clear();
+  lastProjectNotice_.clear();
   layerWorkspace_={};
   layerWorkspace_.activeLayerId=layerId(1);
   const auto current=std::find_if(doc_.layerProject.parts.begin(),doc_.layerProject.parts.end(),
@@ -358,7 +359,7 @@ bool DocumentController::newProject(bool discardChanges, QString *error) {
   doc_.systemConfig = retainedSys;
   doc_.reportUserTemplates = retainedTemplates;
   doc_.reportQuotation = retainedQuoteMeta;
-  savedRevision_=0;projectFilename_.clear();
+  savedRevision_=0;projectFilename_.clear();lastProjectNotice_.clear();
   layerWorkspace_={}; layerWorkspace_.activeLayerId=layerId(1);
   selection_.clear(); doc_.nextStableId=1; layerPreviewBlocked_=false; nestSessions.erase(this); setDirty(false);
   emit systemConfigChanged(); emit reportQuotationChanged();
