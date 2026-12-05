@@ -31,11 +31,27 @@ New-Item -ItemType Directory -Path $qtDir -Force | Out-Null
 & $sevenZip x $qtArchive "-o$qtDir" -y -bso0 -bsp0
 if ($LASTEXITCODE -ne 0) { throw 'Qt SDK extraction failed.' }
 
-$occtBaseUrl = 'https://github.com/Open-Cascade-SAS/OCCT/releases/download/V7_9_0'
-foreach ($archiveName in @('occt-vc144-64.zip', '3rdparty-vc14-64.zip')) {
-    $archive = Get-SdkArchive "$occtBaseUrl/$archiveName" $archiveName
-    Write-Host "Extracting $archiveName"
-    Expand-Archive -LiteralPath $archive -DestinationPath $sdkDir -Force
+$occtBaseUrl = 'https://github.com/Open-Cascade-SAS/OCCT/releases/download/V7_9_3'
+$occtArchive = Get-SdkArchive "$occtBaseUrl/opencascade-7.9.3-vc14-64.zip" 'opencascade-7.9.3-vc14-64.zip'
+$occtTargetDir = Join-Path $sdkDir 'occt-7.9.3-vc14-64'
+if (-not (Test-Path -LiteralPath (Join-Path $occtTargetDir 'cmake\OpenCASCADEConfig.cmake'))) {
+    Write-Host 'Extracting opencascade-7.9.3-vc14-64.zip'
+    $tmpExtract = Join-Path $sdkDir ('_extract_occt_793_' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+    New-Item -ItemType Directory -Path $tmpExtract -Force | Out-Null
+    Expand-Archive -LiteralPath $occtArchive -DestinationPath $tmpExtract -Force
+    $cfg = Get-ChildItem -Path $tmpExtract -Recurse -Filter 'OpenCASCADEConfig.cmake' | Select-Object -First 1
+    if (-not $cfg) { throw 'OpenCASCADEConfig.cmake not found inside opencascade-7.9.3-vc14-64.zip' }
+    $extractedRoot = Split-Path -Parent (Split-Path -Parent $cfg.FullName)
+    Move-Item -LiteralPath $extractedRoot -Destination $occtTargetDir
+    if ((Test-Path -LiteralPath $tmpExtract) -and ((Get-ChildItem -Path $tmpExtract -Force).Count -eq 0)) {
+        [IO.Directory]::Delete($tmpExtract)
+    }
+}
+
+$thirdPartyArchive = Get-SdkArchive "$occtBaseUrl/3rdparty-vc14-64.zip" '3rdparty-vc14-64.zip'
+if (-not (Test-Path -LiteralPath (Join-Path $sdkDir '3rdparty-vc14-64'))) {
+    Write-Host 'Extracting 3rdparty-vc14-64.zip'
+    Expand-Archive -LiteralPath $thirdPartyArchive -DestinationPath $sdkDir -Force
 }
 
 Write-Host "SDKs installed in $sdkDir"

@@ -135,7 +135,7 @@ def build_runtime_env(project_root: pathlib.Path, build_dir: str, config: str) -
     candidates = [
         project_root / build_dir / "bin" / config,
         project_root / "out" / "sdk" / "qt" / "bin",
-        project_root / "out" / "sdk" / "occt-vc144-64" / "win64" / "vc14" / "bin",
+        project_root / "out" / "sdk" / "occt-7.9.3-vc14-64" / "win64" / "vc14" / "bin",
     ]
     sdk_root = project_root / "out" / "sdk"
     if sdk_root.exists():

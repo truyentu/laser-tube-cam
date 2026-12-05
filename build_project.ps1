@@ -22,7 +22,7 @@ if ($Preset -eq 'windows-cam') {
 }
 if ($Preset -eq 'windows-cam' -or $Preset -eq 'windows-worker') {
     if (-not $OcctDir) {
-        $localOcct = Join-Path $PSScriptRoot 'out\sdk\occt-vc144-64\cmake'
+        $localOcct = Join-Path $PSScriptRoot 'out\sdk\occt-7.9.3-vc14-64\cmake'
         if (Test-Path -LiteralPath "$localOcct\OpenCASCADEConfig.cmake") { $OcctDir = $localOcct }
     }
 }

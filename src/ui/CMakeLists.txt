@@ -156,43 +156,46 @@ if(WIN32)
         VERBATIM
     )
 
-    # OCCT + 3rdparty DLLs
+    # OCCT + 3rdparty DLLs (serialized via laser-cam-worker when BUILD_WORKER=ON to avoid parallel copy_if_different races)
     if(USE_OCCT)
-        get_filename_component(OCCT_ROOT "${OpenCASCADE_DIR}/.." ABSOLUTE)
-        set(OCCT_BIN "${OCCT_ROOT}/win64/vc14/bin")
-        set(OCCT_3RD "${OCCT_ROOT}/../3rdparty-vc14-64" CACHE PATH
-            "OpenCASCADE third-party runtime libraries")
+        if(TARGET laser-cam-worker)
+            add_dependencies(laser-tube-cam-ui laser-cam-worker)
+        else()
+            get_filename_component(OCCT_ROOT "${OpenCASCADE_DIR}/.." ABSOLUTE)
+            set(OCCT_BIN "${OCCT_ROOT}/win64/vc14/bin")
+            get_filename_component(OCCT_3RD "${OCCT_ROOT}/../3rdparty-vc14-64" ABSOLUTE)
 
-        # Copy ALL OCCT + 3rdparty DLLs (avoid selective copy issues)
-        file(GLOB OCCT_ALL_DLLS "${OCCT_BIN}/*.dll")
-        foreach(dll ${OCCT_ALL_DLLS})
-            add_custom_command(TARGET laser-tube-cam-ui POST_BUILD
-                COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                    "${dll}"
-                    $<TARGET_FILE_DIR:laser-tube-cam-ui>
-            )
-        endforeach()
-
-        # All 3rdparty runtime DLLs OCCT needs
-        file(GLOB OCCT_3RD_BINS LIST_DIRECTORIES true
-            "${OCCT_3RD}/tbb-*/bin"
-            "${OCCT_3RD}/freetype-*/bin"
-            "${OCCT_3RD}/freeimage-*/bin"
-            "${OCCT_3RD}/jemalloc-*/bin"
-            "${OCCT_3RD}/openvr-*/bin"
-            "${OCCT_3RD}/openvr-*/bin/win64"
-            "${OCCT_3RD}/ffmpeg-*/bin"
-        )
-        foreach(bindir ${OCCT_3RD_BINS})
-            file(GLOB _3RD_DLLS "${bindir}/*.dll")
-            foreach(dll ${_3RD_DLLS})
+            # Copy ALL OCCT + 3rdparty DLLs (avoid selective copy issues)
+            file(GLOB OCCT_ALL_DLLS "${OCCT_BIN}/*.dll")
+            foreach(dll ${OCCT_ALL_DLLS})
                 add_custom_command(TARGET laser-tube-cam-ui POST_BUILD
                     COMMAND ${CMAKE_COMMAND} -E copy_if_different
                         "${dll}"
                         $<TARGET_FILE_DIR:laser-tube-cam-ui>
                 )
             endforeach()
-        endforeach()
 
+            # All 3rdparty runtime DLLs OCCT needs (Release only)
+            file(GLOB OCCT_3RD_BINS LIST_DIRECTORIES true
+                "${OCCT_3RD}/tbb-*/bin"
+                "${OCCT_3RD}/freetype-*/bin"
+                "${OCCT_3RD}/freeimage-*/bin"
+                "${OCCT_3RD}/jemalloc-*/bin"
+                "${OCCT_3RD}/openvr-*/bin"
+                "${OCCT_3RD}/openvr-*/bin/win64"
+                "${OCCT_3RD}/ffmpeg-*/bin"
+            )
+            foreach(bindir ${OCCT_3RD_BINS})
+                file(GLOB _3RD_DLLS "${bindir}/*.dll")
+                list(FILTER _3RD_DLLS EXCLUDE REGEX "_debug\\.dll$")
+                foreach(dll ${_3RD_DLLS})
+                    add_custom_command(TARGET laser-tube-cam-ui POST_BUILD
+                        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                            "${dll}"
+                            $<TARGET_FILE_DIR:laser-tube-cam-ui>
+                    )
+                endforeach()
+            endforeach()
+        endif()
     endif()
 endif()

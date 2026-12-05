@@ -19,13 +19,13 @@
     },
     {
       "name": "windows-worker",
-      "displayName": "Windows headless CAM worker with OpenCASCADE 7.9.0 (zero Qt6)",
+      "displayName": "Windows headless CAM worker with OpenCASCADE 7.9.3 (zero Qt6)",
       "inherits": "windows-base",
       "cacheVariables": {
         "BUILD_UI": "OFF",
         "BUILD_WORKER": "ON",
         "USE_OCCT": "ON",
-        "OpenCASCADE_DIR": "${sourceDir}/out/sdk/occt-vc144-64/cmake"
+        "OpenCASCADE_DIR": "${sourceDir}/out/sdk/occt-7.9.3-vc14-64/cmake"
       }
     },
     {
