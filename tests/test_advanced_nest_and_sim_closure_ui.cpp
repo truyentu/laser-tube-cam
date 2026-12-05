@@ -1106,9 +1106,10 @@ TEST(AdvancedNestAndSimR62, AdversarialViewportHudBoundsOpaqueSerialAndSmoothNor
     int yellowIslandLabels = 0;
     for (auto *lbl : viewer->findChildren<QLabel *>()) {
         if (lbl == hud || lbl->objectName() == "simCollisionWarning" || lbl->text().isEmpty()) continue;
-        if (lbl->styleSheet().contains("#ffd800")) {
+        const QString css = lbl->styleSheet();
+        if (css.contains("#B45309", Qt::CaseInsensitive) || css.contains("#ffd800", Qt::CaseInsensitive)) {
             ++yellowIslandLabels;
-            EXPECT_FALSE(lbl->styleSheet().contains("transparent"))
+            EXPECT_FALSE(css.contains("transparent", Qt::CaseInsensitive))
                 << "WGL OpenGL serial labels must use opaque background to prevent 30 FPS alpha smearing!";
         }
     }

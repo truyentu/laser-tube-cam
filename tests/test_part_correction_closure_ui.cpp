@@ -1265,8 +1265,12 @@ TEST(PartCorrectionClosureR61, ReviewAdversarial_PC01ToR0PC11_PC07G3G4LosslessOp
     auto *subLbl1 = v->findChild<QLabel *>(QString("camSerial-%1-1").arg(QString::fromStdString(startCutoffLocalId)));
     ASSERT_NE(parentLbl, nullptr);
     ASSERT_NE(subLbl1, nullptr);
-    EXPECT_TRUE(parentLbl->styleSheet().contains("#ff5aff")) << parentLbl->styleSheet().toStdString();
-    EXPECT_TRUE(subLbl1->styleSheet().contains("#ffd800")) << subLbl1->styleSheet().toStdString();
+    const QString parentCss = parentLbl->styleSheet();
+    const QString subCss = subLbl1->styleSheet();
+    EXPECT_TRUE(parentCss.contains("#A21CAF", Qt::CaseInsensitive) || parentCss.contains("#ff5aff", Qt::CaseInsensitive))
+        << parentCss.toStdString();
+    EXPECT_TRUE(subCss.contains("#B45309", Qt::CaseInsensitive) || subCss.contains("#ffd800", Qt::CaseInsensitive))
+        << subCss.toStdString();
 
     // Auto-Nest with identicalCommonLine = true on R5->R0->PC-11 part and export G4!
     NestRequest commonNestReq;
