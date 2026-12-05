@@ -3,6 +3,7 @@
 #include <core/cam_surface.h>
 #include <core/result_scene.h>
 #include <core/tolerances.h>
+#include <ordering/ResultOrderOptimizer.h>
 #include <pipeline/SourceGeometry.h>
 #include <algorithm>
 #include <cmath>
@@ -191,8 +192,9 @@ Vec3 estimateOutwardNormalAt(const CamProfile &profile, const Vec3 &localPt) {
     }
     if (profile.kind == CamProfileKind::HBeam) {
         const double hInner = std::max(1.0, profile.heightMm * 0.5 - profile.wallMm);
-        const double twHalf = std::max(0.5, (profile.webThicknessMm > 0.0 ? profile.webThicknessMm : profile.wallMm) * 0.5);
-        if (std::abs(localPt.z) <= twHalf + 1.5 && std::abs(localPt.y) < hInner - 0.2) {
+        const double twHalf = std::max(0.5, effectiveWebThicknessMm(profile) * 0.5);
+        const double rFillet = camOpenWebFilletRadiusMm(profile);
+        if (std::abs(localPt.y) <= hInner + 0.25 && std::abs(localPt.z) <= twHalf + rFillet + 1.5) {
             return {0.0, 0.0, localPt.z >= 0.0 ? 1.0 : -1.0};
         }
         return {0.0, localPt.y >= 0.0 ? 1.0 : -1.0, 0.0};
@@ -200,7 +202,7 @@ Vec3 estimateOutwardNormalAt(const CamProfile &profile, const Vec3 &localPt) {
     if (profile.kind == CamProfileKind::TSteel) {
         const double hHalf = profile.heightMm * 0.5;
         const double tFlange = std::max(0.5, profile.wallMm);
-        if (localPt.y >= hHalf - tFlange - 0.5) {
+        if (localPt.y >= hHalf - 0.5 * tFlange) {
             return {0.0, 1.0, 0.0};
         }
         return {0.0, 0.0, localPt.z >= -1e-6 ? 1.0 : -1.0};
@@ -308,10 +310,12 @@ void appendSample(SimTrajectory4Axis &traj,
     if (!traj.samples.empty()) {
         const auto &prev = traj.samples.back();
         const double linearStep = (surfPos - prev.surfacePos).length();
-        const double rotArcStep = std::abs(theta - prev.chuckRotationDeg) * (std::numbers::pi / 180.0) *
-                                  std::max(10.0, std::hypot(surfPos.y, surfPos.z));
-        const double weight = (role == SimMotionRole::Travel || role == SimMotionRole::MicrojointGap) ? 0.35 : 1.0;
-        stepDist = std::max(linearStep, rotArcStep * 0.45) * weight;
+        const double dThetaDeg = std::abs(theta - prev.chuckRotationDeg);
+        // Give rotary chuck rotation true angular timeline weight (~1.15 mm/deg) independent of
+        // linear rapid discount so 90°/180° H-beam flips animate smoothly across ~25-50 frames at 60 FPS.
+        const double rotEquivStep = dThetaDeg * 1.15;
+        const double linearWeight = (role == SimMotionRole::Travel || role == SimMotionRole::MicrojointGap) ? 0.55 : 1.0;
+        stepDist = std::max(linearStep * linearWeight, rotEquivStep);
     }
 
     SimSample4Axis s;
@@ -362,21 +366,25 @@ void appendTravelTransition(SimTrajectory4Axis &traj,
     if (chord <= 0.15 && dTheta <= 1.5) return;
 
     const double peakLift = (linkRole == SimMotionRole::MicrojointGap || chord <= 4.0) ? 3.0 : 18.0;
-    constexpr int kSteps = 10;
+    const int kSteps = std::clamp(
+        static_cast<int>(std::ceil(std::max(dTheta / 6.0, chord / 15.0))),
+        12, 32);
     SimPolylineChain linkChain;
     linkChain.role = linkRole;
     linkChain.contourIndex = nextContourIndex;
     linkChain.contourKey = nextContourKey;
-    linkChain.points.reserve(kSteps + 1);
+    linkChain.points.reserve(static_cast<std::size_t>(kSteps) + 1);
 
     for (int i = 0; i <= kSteps; ++i) {
         const double t = static_cast<double>(i) / kSteps;
+        // Smooth S-curve ease-in/ease-out for heavy chuck rotation & linear travel transition
+        const double tSmooth = t * t * (3.0 - 2.0 * t);
         const double lift = peakLift * std::sin(std::numbers::pi * t);
-        const double theta = startTheta + (endTheta - startTheta) * t;
+        const double theta = startTheta + (endTheta - startTheta) * tSmooth;
         // Reconstruct transverse normal from interpolated chuck angle so head sweeps around exterior cleanly!
         const double rad = -theta * std::numbers::pi / 180.0;
         const Vec3 interpNorm{0.0, std::cos(rad), std::sin(rad)};
-        const Vec3 interpSurf = startSurf + (targetSurf - startSurf) * t;
+        const Vec3 interpSurf = startSurf + (targetSurf - startSurf) * tSmooth;
         linkChain.points.push_back(interpSurf + interpNorm * (traj.followHeightMm + lift));
         if (i > 0) {
             appendSample(traj, profile, interpSurf, interpNorm, lift, linkRole, nextContourIndex, nextContourKey);
@@ -385,6 +393,10 @@ void appendTravelTransition(SimTrajectory4Axis &traj,
     if (linkChain.points.size() >= 2) {
         traj.travelLinks.push_back(std::move(linkChain));
     }
+}
+
+bool isKerfMotionRole(SimMotionRole r) {
+    return r == SimMotionRole::Cut || r == SimMotionRole::Mark || r == SimMotionRole::Lead;
 }
 
 void finalizeTrajectoryPercentages(SimTrajectory4Axis &traj) {
@@ -405,6 +417,60 @@ void finalizeTrajectoryPercentages(SimTrajectory4Axis &traj) {
         traj.samples.front().pct = 0.0;
         traj.samples.back().pct = 100.0;
     }
+
+    // Precompute flat kerf segments & O(1) prefix counts for live zero-copy 2-VBO simulation rendering
+    const std::size_t n = traj.samples.size();
+    traj.precomputedKerfSegments.clear();
+    traj.precomputedKerfSegments.reserve(n);
+    traj.samplePrefixSegCount.assign(n, 0);
+    traj.sampleCompletedContourSegCount.assign(n, 0);
+    traj.samplePrefixChainCount.assign(n, 0);
+    traj.sampleLastKerfPos.assign(n, Vec3{0.0, 0.0, 0.0});
+    traj.sampleActiveKerfContour.assign(n, -1);
+    traj.sampleActiveChainHasEdge.assign(n, 0);
+
+    bool hasActivePoint = false;
+    bool activeChainCounted = false;
+    Vec3 activeBack{0.0, 0.0, 0.0};
+    int activeContourIdx = -1;
+    int chainCount = 0;
+    std::size_t completedContourSegBase = 0;
+
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto &smp = traj.samples[i];
+        if (!isKerfMotionRole(smp.role)) {
+            hasActivePoint = false;
+            activeChainCounted = false;
+            activeContourIdx = -1;
+            completedContourSegBase = traj.precomputedKerfSegments.size();
+        } else {
+            if (hasActivePoint && smp.contourIndex != activeContourIdx) {
+                hasActivePoint = false;
+                activeChainCounted = false;
+                completedContourSegBase = traj.precomputedKerfSegments.size();
+            }
+            activeContourIdx = smp.contourIndex;
+            if (!hasActivePoint) {
+                activeBack = smp.surfacePos;
+                hasActivePoint = true;
+                activeChainCounted = false;
+            } else if ((smp.surfacePos - activeBack).length() > 1e-4) {
+                traj.precomputedKerfSegments.push_back({activeBack, smp.surfacePos});
+                activeBack = smp.surfacePos;
+                if (!activeChainCounted) {
+                    ++chainCount;
+                    activeChainCounted = true;
+                }
+            }
+        }
+        traj.samplePrefixSegCount[i] = traj.precomputedKerfSegments.size();
+        traj.sampleCompletedContourSegCount[i] = completedContourSegBase;
+        traj.samplePrefixChainCount[i] = chainCount;
+        traj.sampleLastKerfPos[i] = hasActivePoint ? activeBack : smp.surfacePos;
+        traj.sampleActiveKerfContour[i] = hasActivePoint ? activeContourIdx : -1;
+        traj.sampleActiveChainHasEdge[i] = activeChainCounted ? 1 : 0;
+    }
+
     traj.valid = true;
 }
 
@@ -465,12 +531,29 @@ SimTrajectory4Axis buildPartSimTrajectory(const DocumentController &controller,
             camProf = req.part.profile;
             const auto gen = generateCam(req);
             if (gen.isOk() && gen.value().cache && gen.value().cache->raw && gen.value().cache->crafted) {
-                auto built = buildCamPathScene(req.part, req.layers, *gen.value().cache->raw, *gen.value().cache->crafted, 500000);
+                auto built = buildCamPathScene(req.part, req.layers, *gen.value().cache->raw, *gen.value().cache->crafted, 500000, &controller.doc().processLabels);
                 if (built.isOk()) {
                     scenePtr = std::make_shared<const CamPathScene>(built.takeValue());
                 }
             }
         } catch (...) {
+        }
+    }
+
+    const auto partBindIt = std::find_if(controller.layerProject().parts.begin(),
+                                         controller.layerProject().parts.end(),
+                                         [&](const auto &lp) { return lp.id == ws.partId; });
+    std::map<std::string, std::size_t> safeRankByLocalId;
+    std::vector<int> safeFeatureIds;
+    if (partBindIt != controller.layerProject().parts.end()) {
+        LibraryPart effectiveSource = *srcIt;
+        if (ws.partId == controller.layerWorkspace().partId && !controller.doc().features.features.empty()) {
+            effectiveSource.features = controller.doc().features;
+        }
+        safeFeatureIds = sortPartFeaturesPhysicallySafe(
+            effectiveSource, *partBindIt, &controller.layerProject().layers);
+        for (std::size_t i = 0; i < safeFeatureIds.size(); ++i) {
+            safeRankByLocalId.emplace(std::to_string(safeFeatureIds[i]), i);
         }
     }
 
@@ -483,6 +566,15 @@ SimTrajectory4Axis buildPartSimTrajectory(const DocumentController &controller,
             if (std::find(contourOrder.begin(), contourOrder.end(), seg.contour) == contourOrder.end()) {
                 contourOrder.push_back(seg.contour);
             }
+        }
+        if (!safeRankByLocalId.empty()) {
+            std::stable_sort(contourOrder.begin(), contourOrder.end(), [&](const ContourRef &a, const ContourRef &b) {
+                const auto ia = safeRankByLocalId.find(a.localId);
+                const auto ib = safeRankByLocalId.find(b.localId);
+                const std::size_t ra = ia != safeRankByLocalId.end() ? ia->second : std::numeric_limits<std::size_t>::max();
+                const std::size_t rb = ib != safeRankByLocalId.end() ? ib->second : std::numeric_limits<std::size_t>::max();
+                return ra < rb;
+            });
         }
         traj.totalContours = static_cast<int>(contourOrder.size());
         for (std::size_t cIdx = 0; cIdx < contourOrder.size(); ++cIdx) {
@@ -532,8 +624,21 @@ SimTrajectory4Axis buildPartSimTrajectory(const DocumentController &controller,
     // Fallback to raw feature 3D boundaries if CAM path compilation is unavailable
     if (traj.samples.empty()) {
         const auto &feats = controller.doc().features.features;
+        std::vector<const CutFeature *> orderedFeats;
+        orderedFeats.reserve(feats.size());
+        for (const auto &f : feats) orderedFeats.push_back(&f);
+        if (!safeRankByLocalId.empty()) {
+            std::stable_sort(orderedFeats.begin(), orderedFeats.end(), [&](const CutFeature *a, const CutFeature *b) {
+                const auto ia = safeRankByLocalId.find(std::to_string(a->id));
+                const auto ib = safeRankByLocalId.find(std::to_string(b->id));
+                const std::size_t ra = ia != safeRankByLocalId.end() ? ia->second : std::numeric_limits<std::size_t>::max();
+                const std::size_t rb = ib != safeRankByLocalId.end() ? ib->second : std::numeric_limits<std::size_t>::max();
+                return ra < rb;
+            });
+        }
         int cIdx = 0;
-        for (const auto &f : feats) {
+        for (const CutFeature *fp : orderedFeats) {
+            const auto &f = *fp;
             if (!f.enabled || f.boundary3D.points.size() < 2) continue;
             const std::string lid = std::to_string(f.id);
             if (!filterSet.empty() &&
@@ -619,7 +724,7 @@ SimTrajectory4Axis buildResultSimTrajectory(const DocumentController &controller
             const auto req = controller.snapshotCam(pl.partId);
             const auto gen = generateCam(req);
             if (gen.isOk() && gen.value().cache && gen.value().cache->raw && gen.value().cache->crafted) {
-                auto built = buildCamPathScene(req.part, req.layers, *gen.value().cache->raw, *gen.value().cache->crafted, 500000);
+                auto built = buildCamPathScene(req.part, req.layers, *gen.value().cache->raw, *gen.value().cache->crafted, 500000, &controller.doc().processLabels);
                 if (built.isOk()) {
                     data.scene = std::make_shared<const CamPathScene>(built.takeValue());
                 }
@@ -826,7 +931,8 @@ SimTrajectory4Axis buildResultSimTrajectory(const DocumentController &controller
     return traj;
 }
 
-SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct) {
+SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct,
+                             bool includeCompletedTrails) {
     SimPose4Axis pose;
     if (!traj.valid || traj.samples.empty()) return pose;
     pose.valid = true;
@@ -867,6 +973,8 @@ SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct)
     const auto &s0 = traj.samples[idx];
     const auto &s1 = (idx + 1 < traj.samples.size() && alpha > 0.0) ? traj.samples[idx + 1] : s0;
 
+    pose.sampleIndex = idx;
+    pose.sampleAlpha = alpha;
     pose.surfacePos = s0.surfacePos + (s1.surfacePos - s0.surfacePos) * alpha;
     pose.localNormal = normalizeTransverse(s0.localNormal + (s1.localNormal - s0.localNormal) * alpha);
     pose.chuckRotationDeg = s0.chuckRotationDeg + (s1.chuckRotationDeg - s0.chuckRotationDeg) * alpha;
@@ -880,14 +988,40 @@ SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct)
     pose.exceedsRotaryLimit = std::abs(pose.chuckRotationDeg) > 360.0 + 1e-6;
     pose.collisionDetail = s0.headCollision ? s0.collisionDetail : s1.collisionDetail;
 
+    const bool hasPrecomputed =
+        traj.samplePrefixSegCount.size() == traj.samples.size() &&
+        traj.samplePrefixChainCount.size() == traj.samples.size() &&
+        traj.sampleLastKerfPos.size() == traj.samples.size() &&
+        traj.sampleActiveKerfContour.size() == traj.samples.size() &&
+        traj.sampleActiveChainHasEdge.size() == traj.samples.size();
+
+    if (hasPrecomputed) {
+        pose.completedTrailCount = traj.samplePrefixChainCount[idx];
+        if (alpha > 1e-5 && isKerfMotionRole(s1.role)) {
+            const bool continueChain =
+                traj.sampleActiveKerfContour[idx] >= 0 &&
+                traj.sampleActiveKerfContour[idx] == s1.contourIndex;
+            const Vec3 tipStart = continueChain ? traj.sampleLastKerfPos[idx] : s0.surfacePos;
+            if ((pose.surfacePos - tipStart).length() > 1e-5) {
+                pose.hasPartialTrailSegment = true;
+                pose.partialTrailStart = tipStart;
+            }
+            if (!continueChain || traj.sampleActiveChainHasEdge[idx] == 0) {
+                ++pose.completedTrailCount;
+            }
+        }
+    }
+
+    if (!includeCompletedTrails && hasPrecomputed) {
+        return pose;
+    }
+
     // Collect completed Cut / Mark / Lead trails up to (idx, alpha) in local coordinates
     std::vector<Vec3> activeChain;
     int activeContourIdx = -1;
     for (std::size_t i = 0; i <= idx; ++i) {
         const auto &smp = traj.samples[i];
-        const bool isKerf = (smp.role == SimMotionRole::Cut ||
-                             smp.role == SimMotionRole::Mark ||
-                             smp.role == SimMotionRole::Lead);
+        const bool isKerf = isKerfMotionRole(smp.role);
         if (!isKerf) {
             if (activeChain.size() >= 2) pose.completedCutTrails.push_back(std::move(activeChain));
             activeChain.clear();
@@ -903,7 +1037,7 @@ SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct)
             activeChain.push_back(smp.surfacePos);
         }
     }
-    if (alpha > 1e-5 && (s1.role == SimMotionRole::Cut || s1.role == SimMotionRole::Mark || s1.role == SimMotionRole::Lead)) {
+    if (alpha > 1e-5 && isKerfMotionRole(s1.role)) {
         if (activeChain.empty() || s1.contourIndex != activeContourIdx) {
             if (activeChain.size() >= 2) pose.completedCutTrails.push_back(std::move(activeChain));
             activeChain.clear();
@@ -914,6 +1048,7 @@ SimPose4Axis evaluateSimPose(const SimTrajectory4Axis &traj, double progressPct)
     if (activeChain.size() >= 2) {
         pose.completedCutTrails.push_back(std::move(activeChain));
     }
+    pose.completedTrailCount = static_cast<int>(pose.completedCutTrails.size());
 
     return pose;
 }

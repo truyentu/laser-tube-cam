@@ -3,6 +3,7 @@
 #include <core/cam_surface.h>
 #include <algorithm>
 #include <array>
+#include <functional>
 #include <limits>
 #include <cmath>
 #include <utility>
@@ -21,6 +22,7 @@
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepTools.hxx>
 #include <TopTools_ListIteratorOfListOfShape.hxx>
+#include <gp_Cylinder.hxx>
 #endif
 
 namespace ltc {
@@ -127,45 +129,190 @@ Result<OpenSourceGeometry,std::string> OcctTubeAnalyzer::openProfileGeometry(con
         if(out.profile.kind==CamProfileKind::FlatSteel)return v.z+w/2;
         if(out.profile.kind==CamProfileKind::TSteel)return face==CamFace::Top?v.z+w/2:w+v.y+h/2;
         return face==CamFace::Top?v.z+w/2:face==CamFace::Bottom?1.5*w-v.z:2*w+v.y+(h-2*tube.wallThickness)/2;};
+    const auto isPositiveZFillet = [&](const BRepAdaptor_Surface &surface) -> bool {
+        if (surface.GetType() != GeomAbs_Cylinder) return false;
+        const double rFillet = camOpenWebFilletRadiusMm(out.profile);
+        if (rFillet <= 0.0) return false;
+        const gp_Cylinder cyl = surface.Cylinder();
+        if (std::abs(cyl.Axis().Direction().X()) < 1.0 - tol::parallel) return false;
+        if (std::abs(cyl.Radius() - rFillet) > tol::roundTrip) return false;
+        const gp_Pnt loc = cyl.Axis().Location();
+        const double v = effectiveWebThicknessMm(out.profile) * 0.5;
+        const double hInner = out.profile.heightMm * 0.5 - out.profile.wallMm;
+        if (std::abs(loc.Z() - (v + rFillet)) > tol::roundTrip) return false;
+        if (std::abs(loc.Y() - (hInner - rFillet)) <= tol::roundTrip) return true;
+        if (out.profile.kind == CamProfileKind::HBeam &&
+            std::abs(loc.Y() - (-hInner + rFillet)) <= tol::roundTrip) return true;
+        return false;
+    };
+    const auto trimFilletEdge = [&](const TopoDS_Edge &edge, const SourceEdge3D &base) -> std::vector<SourceEdge3D> {
+        const double rFillet = camOpenWebFilletRadiusMm(out.profile);
+        if (rFillet <= 0.0) return {base};
+        const auto [activeLo, activeHi] = camOpenWebActiveInterval(out.profile);
+        bool touchesFillet = false, needsClip = false;
+        for (const auto &pt : base.samples) {
+            const double s = coordinate(pt, CamFace::Web);
+            if (camOpenWebFilletCurvatureAtS(out.profile, s) > 0.0) touchesFillet = true;
+            if (s < activeLo - tol::coincident * 0.25 || s > activeHi + tol::coincident * 0.25) needsClip = true;
+        }
+        if (!touchesFillet && !needsClip) return {base};
+
+        BRepAdaptor_Curve curve(edge);
+        const auto evalPt = [&](double u) -> Vec3 {
+            const gp_Pnt p = curve.Value(u);
+            return {p.X(), p.Y(), p.Z()};
+        };
+        const auto evalS = [&](double u) -> double { return coordinate(evalPt(u), CamFace::Web); };
+        const auto bisectS = [&](double uA, double uB, double target) -> double {
+            double lo = uA, hi = uB, fLo = evalS(lo) - target;
+            for (int iter = 0; iter < 52; ++iter) {
+                const double mid = 0.5 * (lo + hi);
+                const double fMid = evalS(mid) - target;
+                if (std::abs(fMid) <= 1e-12) return mid;
+                if ((fLo <= 0.0 && fMid <= 0.0) || (fLo >= 0.0 && fMid >= 0.0)) { lo = mid; fLo = fMid; }
+                else hi = mid;
+            }
+            return 0.5 * (lo + hi);
+        };
+        std::vector<std::pair<double, double>> spans;
+        for (std::size_t i = 1; i < base.parameters.size(); ++i) {
+            double u0 = base.parameters[i - 1], u1 = base.parameters[i];
+            double s0 = coordinate(base.samples[i - 1], CamFace::Web), s1 = coordinate(base.samples[i], CamFace::Web);
+            if ((s0 < activeLo && s1 < activeLo) || (s0 > activeHi && s1 > activeHi)) continue;
+            if (s0 < activeLo && s1 >= activeLo) { u0 = bisectS(u0, u1, activeLo); s0 = evalS(u0); }
+            else if (s0 > activeHi && s1 <= activeHi) { u0 = bisectS(u0, u1, activeHi); s0 = evalS(u0); }
+            if (s1 < activeLo && s0 >= activeLo) { u1 = bisectS(u0, u1, activeLo); s1 = evalS(u1); }
+            else if (s1 > activeHi && s0 <= activeHi) { u1 = bisectS(u0, u1, activeHi); s1 = evalS(u1); }
+            if (std::abs(u1 - u0) <= 1e-12) continue;
+            if (!spans.empty() && std::abs(spans.back().second - u0) <= 1e-11) spans.back().second = u1;
+            else spans.emplace_back(u0, u1);
+        }
+        if (spans.empty()) return {};
+
+        std::vector<SourceEdge3D> piecesOut;
+        const double dirSign = (base.parameters.back() >= base.parameters.front()) ? 1.0 : -1.0;
+        const double chordBound = tol::chordCut * 0.25;
+        for (const auto &[uStart, uEnd] : spans) {
+            SourceEdge3D res;
+            res.approximationBoundMm = base.approximationBoundMm;
+            res.curveKind = base.curveKind;
+            std::function<void(double, const Vec3 &, double, double, const Vec3 &, double, int)> emitSub =
+                [&](double uA, const Vec3 &pA, double sA, double uB, const Vec3 &pB, double sB, int depth) {
+                    const double chartSpan = std::hypot(pB.x - pA.x, sB - sA);
+                    const double dist3D = (pB - pA).length();
+                    const double uMid = 0.5 * (uA + uB);
+                    const Vec3 pMid = evalPt(uMid);
+                    const double sMid = coordinate(pMid, CamFace::Web);
+                    const double chord3D = (pMid - (pA + pB) * 0.5).length();
+                    const double maxCurv = std::max({
+                        camOpenWebFilletCurvatureAtS(out.profile, sA),
+                        camOpenWebFilletCurvatureAtS(out.profile, sMid),
+                        camOpenWebFilletCurvatureAtS(out.profile, sB)
+                    });
+                    const double ds = sB - sA;
+                    const double projErr = ds * ds * maxCurv * 0.125;
+                    const bool overMaxSeg = dist3D > tol::maxSegment && dist3D > tol::coincident * 4.0;
+                    const bool overCurv = chartSpan > tol::coincident * 4.0 &&
+                        (chord3D > chordBound * 0.5 || projErr > chordBound * 0.5);
+                    if (depth < 14 && (overMaxSeg || overCurv)) {
+                        emitSub(uA, pA, sA, uMid, pMid, sMid, depth + 1);
+                        emitSub(uMid, pMid, sMid, uB, pB, sB, depth + 1);
+                        return;
+                    }
+                    if (res.samples.empty()) { res.samples.push_back(pA); res.parameters.push_back(uA); }
+                    if (dirSign * (uB - res.parameters.back()) > 1e-12) { res.samples.push_back(pB); res.parameters.push_back(uB); }
+                };
+            const Vec3 pA = evalPt(uStart), pB = evalPt(uEnd);
+            emitSub(uStart, pA, coordinate(pA, CamFace::Web), uEnd, pB, coordinate(pB, CamFace::Web), 0);
+            if (res.samples.size() < 2) continue;
+            if (res.samples.size() > 2) {
+                std::vector<Vec3> cleanS; std::vector<double> cleanP;
+                cleanS.push_back(res.samples.front()); cleanP.push_back(res.parameters.front());
+                const auto cDist = [&](const Vec3 &a, const Vec3 &b) {
+                    return std::hypot(b.x - a.x, coordinate(b, CamFace::Web) - coordinate(a, CamFace::Web));
+                };
+                for (std::size_t i = 1; i + 1 < res.samples.size(); ++i) {
+                    if (cDist(cleanS.back(), res.samples[i]) > tol::coincident * 2.0 &&
+                        cDist(res.samples[i], res.samples.back()) > tol::coincident * 2.0) {
+                        cleanS.push_back(res.samples[i]); cleanP.push_back(res.parameters[i]);
+                    }
+                }
+                cleanS.push_back(res.samples.back()); cleanP.push_back(res.parameters.back());
+                res.samples = std::move(cleanS); res.parameters = std::move(cleanP);
+            }
+            const double totalChart = std::hypot(
+                res.samples.back().x - res.samples.front().x,
+                coordinate(res.samples.back(), CamFace::Web) - coordinate(res.samples.front(), CamFace::Web));
+            if (res.samples.size() >= 2 && totalChart > tol::coincident * 1.5) {
+                piecesOut.push_back(std::move(res));
+            }
+        }
+        return piecesOut;
+    };
     for(int fi=1;fi<=faceMap_.Extent();++fi) {
         const auto face=TopoDS::Face(faceMap_(fi));BRepAdaptor_Surface surface(face);
-        if(surface.GetType()!=GeomAbs_Plane)continue;
-        const auto plane=surface.Plane();const auto normal=plane.Axis().Direction();if(std::abs(normal.X())>tol::parallel)continue;
         std::optional<CamFace> mold;
-        for(auto f:{CamFace::Left,CamFace::Top,CamFace::Right,CamFace::Bottom,CamFace::Web}) {
-            const auto interval=camOpenFaceInterval(out.profile,f);if(!interval)continue;
-            const auto sample=evaluateCamSurface(out.profile,{0,(interval.value().first+interval.value().second)/2},f).value();
-            if(plane.Distance(gp_Pnt(sample.position.x,sample.position.y,sample.position.z))<tol::roundTrip &&
-               std::abs(normal.Y()*sample.normal.y+normal.Z()*sample.normal.z)>1-tol::parallel){mold=f;break;}
+        if (surface.GetType() == GeomAbs_Cylinder) {
+            if (isPositiveZFillet(surface)) mold = CamFace::Web;
+            else continue;
+        } else if (surface.GetType() == GeomAbs_Plane) {
+            const auto plane=surface.Plane();const auto normal=plane.Axis().Direction();if(std::abs(normal.X())>tol::parallel)continue;
+            for(auto f:{CamFace::Left,CamFace::Top,CamFace::Right,CamFace::Bottom,CamFace::Web}) {
+                const auto interval=camOpenFaceInterval(out.profile,f);if(!interval)continue;
+                const auto sample=evaluateCamSurface(out.profile,{0,(interval.value().first+interval.value().second)/2},f).value();
+                if(plane.Distance(gp_Pnt(sample.position.x,sample.position.y,sample.position.z))<tol::roundTrip &&
+                   std::abs(normal.Y()*sample.normal.y+normal.Z()*sample.normal.z)>1-tol::parallel){mold=f;break;}
+            }
+        } else {
+            continue;
         }
         if(!mold)continue;
         const auto outer=BRepTools::OuterWire(face);
         for(TopExp_Explorer wi(face,TopAbs_WIRE);wi.More();wi.Next()) {
             const auto wire=TopoDS::Wire(wi.Current());const bool isOuter=wire.IsSame(outer);
+            // Vertical flange-drilled holes can graze or break through the root fillet cylinder;
+            // they are already cut from the flange face and must not spawn sideways Web hole fragments.
+            if (surface.GetType() == GeomAbs_Cylinder && !isOuter) continue;
             CutFeature hole;hole.type=FeatureType::FreeformCutout;hole.isClosed=true;hole.boundary2D.isClosed=hole.boundary3D.isClosed=true;
             for(BRepTools_WireExplorer walker(wire);walker.More();walker.Next()) {
                 const auto edge=walker.Current();if(BRep_Tool::Degenerated(edge))continue;
                 const auto sampled=sampleEdge(edge,tol::chordCut/4,tol::maxSegment);if(sampled.isErr())return Out::err(sampled.error().message);
-                SourceCurve c{"occt:edge:"+std::to_string(edgeFaceMap_.FindIndex(edge)),"",sampled.value(),mold};
-                auto &e=std::get<SourceEdge3D>(c.geometry);
-                const double a=coordinate(e.samples.front(),*mold),b=coordinate(e.samples.back(),*mold);
-                if(isOuter) {
-                    // Longitudinal material boundaries are not end cuts.
-                    if(std::abs(a-b)<=tol::coincident)continue;
-                    std::optional<int> capEnd;
-                    for(TopTools_ListIteratorOfListOfShape adjacent(edgeFaceMap_.FindFromKey(edge));adjacent.More();adjacent.Next()) {
-                        const auto cap=TopoDS::Face(adjacent.Value());BRepAdaptor_Surface capSurface(cap);
-                        if(capSurface.GetType()!=GeomAbs_Plane)continue;
-                        double nx=capSurface.Plane().Axis().Direction().X();if(cap.Orientation()==TopAbs_REVERSED)nx=-nx;
-                        if(std::abs(nx)>tol::parallel)capEnd=nx<0?0:1;
-                    }
-                    if(!capEnd)return Out::err("Open transverse edge has no adjacent end cap");
-                    const int end=*capEnd;
-                    if(a>b){std::reverse(e.samples.begin(),e.samples.end());std::reverse(e.parameters.begin(),e.parameters.end());}
-                    pieces.push_back({std::move(c),std::min(a,b),std::max(a,b),end});
+                std::vector<SourceEdge3D> finalEdges;
+                if (*mold == CamFace::Web && camOpenWebFilletRadiusMm(out.profile) > 0.0) {
+                    finalEdges = trimFilletEdge(edge, sampled.value());
+                    if (finalEdges.empty()) continue;
                 } else {
-                    for(const auto &v:e.samples)if(hole.boundary3D.points.empty()||(v-hole.boundary3D.points.back()).length()>tol::parallel){hole.boundary3D.points.push_back(v);hole.boundary2D.points.push_back({v.x,coordinate(v,*mold)});}
-                    hole.sourceCurves.curves.push_back(std::move(c));
+                    finalEdges.push_back(sampled.value());
+                }
+                const std::string baseKey = "occt:edge:" + std::to_string(edgeFaceMap_.FindIndex(edge));
+                for (std::size_t subIdx = 0; subIdx < finalEdges.size(); ++subIdx) {
+                    const std::string key = finalEdges.size() == 1 ? baseKey : (baseKey + ":s" + std::to_string(subIdx));
+                    SourceCurve c{key, "", std::move(finalEdges[subIdx]), mold};
+                    auto &e=std::get<SourceEdge3D>(c.geometry);
+                    const double a=coordinate(e.samples.front(),*mold),b=coordinate(e.samples.back(),*mold);
+                    if(isOuter) {
+                        // Longitudinal material boundaries are not end cuts.
+                        if(std::abs(a-b)<=tol::coincident)continue;
+                        std::optional<int> capEnd;
+                        for(TopTools_ListIteratorOfListOfShape adjacent(edgeFaceMap_.FindFromKey(edge));adjacent.More();adjacent.Next()) {
+                            const auto cap=TopoDS::Face(adjacent.Value());BRepAdaptor_Surface capSurface(cap);
+                            if(capSurface.GetType()!=GeomAbs_Plane)continue;
+                            double nx=capSurface.Plane().Axis().Direction().X();if(cap.Orientation()==TopAbs_REVERSED)nx=-nx;
+                            if(std::abs(nx)>tol::parallel)capEnd=nx<0?0:1;
+                        }
+                        if(!capEnd) {
+                            // Vertical flange holes grazing the root fillet cylinder break its outer wire
+                            // along a cylindrical bore face (no adjacent end cap); skip them cleanly.
+                            if (surface.GetType() == GeomAbs_Cylinder) continue;
+                            return Out::err("Open transverse edge has no adjacent end cap");
+                        }
+                        const int end=*capEnd;
+                        if(a>b){std::reverse(e.samples.begin(),e.samples.end());std::reverse(e.parameters.begin(),e.parameters.end());}
+                        pieces.push_back({std::move(c),std::min(a,b),std::max(a,b),end});
+                    } else {
+                        for(const auto &v:e.samples)if(hole.boundary3D.points.empty()||(v-hole.boundary3D.points.back()).length()>tol::parallel){hole.boundary3D.points.push_back(v);hole.boundary2D.points.push_back({v.x,coordinate(v,*mold)});}
+                        hole.sourceCurves.curves.push_back(std::move(c));
+                    }
                 }
             }
             if(!isOuter&&!hole.sourceCurves.curves.empty()) {
@@ -194,13 +341,21 @@ Result<OpenSourceGeometry,std::string> OcctTubeAnalyzer::openProfileGeometry(con
     out.profile.endMiterDeg=std::atan(planes[1][1])*180/M_PI;out.profile.endBevelDeg=std::atan(planes[1][2])*180/M_PI;
     if(camProfilePerimeter(out.profile).isErr())return Out::err("Invalid recovered open end-plane recipe");
     std::sort(pieces.begin(),pieces.end(),[](const auto &a,const auto &b){return a.end!=b.end?a.end<b.end:a.s0<b.s0;});
-    for(const auto &piece:pieces) {
+    for(auto &piece:pieces) {
         if(out.features.features.empty() || out.features.features.back().axialPosition!=(piece.end?tube.length:0) ||
            (camIsDisjointOpenProfile(out.profile.kind)&&out.features.features.back().sourceCurves.curves.back().face!=piece.curve.face)) {
             CutFeature f;const auto &cp=out.profile;const bool tilted=std::abs(piece.end?cp.endMiterDeg:cp.beginMiterDeg)>tol::angleDeg||std::abs(piece.end?cp.endBevelDeg:cp.beginBevelDeg)>tol::angleDeg;
             f.type=tilted?FeatureType::AngledEndCut:FeatureType::StraightEndCut;f.axialPosition=piece.end?tube.length:0;f.isClosed=false;f.boundary2D.isClosed=f.boundary3D.isClosed=false;out.features.features.push_back(std::move(f));
         }
-        auto &f=out.features.features.back();f.sourceCurves.curves.push_back(piece.curve);
+        auto &f=out.features.features.back();
+        if(!f.sourceCurves.curves.empty()) {
+            const auto &prevEdge=std::get<SourceEdge3D>(f.sourceCurves.curves.back().geometry);
+            auto &currEdge=std::get<SourceEdge3D>(piece.curve.geometry);
+            if((currEdge.samples.front()-prevEdge.samples.back()).length()<=tol::gapClose) {
+                currEdge.samples.front()=prevEdge.samples.back();
+            }
+        }
+        f.sourceCurves.curves.push_back(piece.curve);
         for(auto v:std::get<SourceEdge3D>(piece.curve.geometry).samples)if(f.boundary3D.points.empty()||(v-f.boundary3D.points.back()).length()>tol::parallel){f.boundary3D.points.push_back(v);f.boundary2D.points.push_back({v.x,coordinate(v,*piece.curve.face)});}
     }
     for(auto &h:holes)out.features.features.push_back(std::move(h));

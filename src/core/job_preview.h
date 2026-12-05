@@ -21,6 +21,7 @@ struct JobSourceProvenance {
   std::string originPartId{};
   std::optional<CamProfile> preCorrectionProfile{};
   std::vector<PartCorrectionStep> partCorrections{};
+  bool hasAppliedProcessLabels = false;
 };
 // Detached review data, deliberately not an executable/serializable cam-job.
 // No path producer is accepted yet. Offsets remain placement metadata, never

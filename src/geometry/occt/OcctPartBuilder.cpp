@@ -47,6 +47,7 @@
 #include <gp_Ax1.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
+#include <gp_Cylinder.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Elips.hxx>
 #include <gp_Pln.hxx>
@@ -720,6 +721,171 @@ double openFaceChartS(const TubeProfile& tube, const Vec3& v, CamFace face) {
                                    : (2.0 * w + v.y + (h - 2.0 * tube.wallThickness) * 0.5);
 }
 
+bool isPositiveZWebFilletCylinder(const CamProfile& cp, const BRepAdaptor_Surface& surf) {
+    if (surf.GetType() != GeomAbs_Cylinder) return false;
+    const double rFillet = camOpenWebFilletRadiusMm(cp);
+    if (rFillet <= 0.0) return false;
+    const gp_Cylinder cyl = surf.Cylinder();
+    if (std::abs(cyl.Axis().Direction().X()) < 1.0 - tol::parallel) return false;
+    if (std::abs(cyl.Radius() - rFillet) > tol::roundTrip) return false;
+    const gp_Pnt loc = cyl.Axis().Location();
+    const double v = effectiveWebThicknessMm(cp) * 0.5;
+    const double hInner = cp.heightMm * 0.5 - cp.wallMm;
+    const double czTarget = v + rFillet;
+    if (std::abs(loc.Z() - czTarget) > tol::roundTrip) return false;
+    const double cyTop = hInner - rFillet;
+    if (std::abs(loc.Y() - cyTop) <= tol::roundTrip) return true;
+    if (cp.kind == CamProfileKind::HBeam) {
+        const double cyBot = -hInner + rFillet;
+        if (std::abs(loc.Y() - cyBot) <= tol::roundTrip) return true;
+    }
+    return false;
+}
+
+std::vector<SourceEdge3D> sampleWebFilletTrimmedEdge(const TopoDS_Edge& edge,
+                                                     const CamProfile& cp,
+                                                     const TubeProfile& prof,
+                                                     double chordError,
+                                                     double maxSegment) {
+    auto base = sampleEdgeControlled(edge, chordError, maxSegment);
+    if (!base) return {};
+    const double rFillet = camOpenWebFilletRadiusMm(cp);
+    if (rFillet <= 0.0) return {*base};
+
+    const auto [activeLo, activeHi] = camOpenWebActiveInterval(cp);
+    bool touchesFillet = false;
+    bool needsClip = false;
+    for (const auto& pt : base->samples) {
+        const double s = openFaceChartS(prof, pt, CamFace::Web);
+        if (camOpenWebFilletCurvatureAtS(cp, s) > 0.0) touchesFillet = true;
+        if (s < activeLo - tol::coincident * 0.25 || s > activeHi + tol::coincident * 0.25) needsClip = true;
+    }
+    if (!touchesFillet && !needsClip) return {*base};
+
+    BRepAdaptor_Curve curve(edge);
+    const auto evalPt = [&](double u) -> Vec3 {
+        const gp_Pnt p = curve.Value(u);
+        return {p.X(), p.Y(), p.Z()};
+    };
+    const auto evalS = [&](double u) -> double {
+        return openFaceChartS(prof, evalPt(u), CamFace::Web);
+    };
+    const auto bisectS = [&](double uA, double uB, double target) -> double {
+        double lo = uA, hi = uB;
+        double fLo = evalS(lo) - target;
+        for (int iter = 0; iter < 52; ++iter) {
+            const double mid = 0.5 * (lo + hi);
+            const double fMid = evalS(mid) - target;
+            if (std::abs(fMid) <= 1e-12) return mid;
+            if ((fLo <= 0.0 && fMid <= 0.0) || (fLo >= 0.0 && fMid >= 0.0)) {
+                lo = mid;
+                fLo = fMid;
+            } else {
+                hi = mid;
+            }
+        }
+        return 0.5 * (lo + hi);
+    };
+
+    // Clip ordered parameter spans against [activeLo, activeHi]
+    std::vector<std::pair<double, double>> activeSpans;
+    for (std::size_t i = 1; i < base->parameters.size(); ++i) {
+        double u0 = base->parameters[i - 1];
+        double u1 = base->parameters[i];
+        double s0 = openFaceChartS(prof, base->samples[i - 1], CamFace::Web);
+        double s1 = openFaceChartS(prof, base->samples[i], CamFace::Web);
+        if ((s0 < activeLo && s1 < activeLo) || (s0 > activeHi && s1 > activeHi)) continue;
+        if (s0 < activeLo && s1 >= activeLo) { u0 = bisectS(u0, u1, activeLo); s0 = evalS(u0); }
+        else if (s0 > activeHi && s1 <= activeHi) { u0 = bisectS(u0, u1, activeHi); s0 = evalS(u0); }
+        if (s1 < activeLo && s0 >= activeLo) { u1 = bisectS(u0, u1, activeLo); s1 = evalS(u1); }
+        else if (s1 > activeHi && s0 <= activeHi) { u1 = bisectS(u0, u1, activeHi); s1 = evalS(u1); }
+        if (std::abs(u1 - u0) <= 1e-12) continue;
+        if (!activeSpans.empty() && std::abs(activeSpans.back().second - u0) <= 1e-11) {
+            activeSpans.back().second = u1;
+        } else {
+            activeSpans.emplace_back(u0, u1);
+        }
+    }
+    if (activeSpans.empty()) return {};
+
+    std::vector<SourceEdge3D> piecesOut;
+    const double dirSign = (base->parameters.back() >= base->parameters.front()) ? 1.0 : -1.0;
+
+    for (const auto& [uStart, uEnd] : activeSpans) {
+        SourceEdge3D out;
+        out.approximationBoundMm = chordError;
+        out.curveKind = base->curveKind;
+        std::function<void(double, const Vec3&, double, double, const Vec3&, double, int)> emitSub =
+            [&](double uA, const Vec3& pA, double sA, double uB, const Vec3& pB, double sB, int depth) {
+                const double chartSpan = std::hypot(pB.x - pA.x, sB - sA);
+                const double dist3D = (pB - pA).length();
+                const double uMid = 0.5 * (uA + uB);
+                const Vec3 pMid = evalPt(uMid);
+                const double sMid = openFaceChartS(prof, pMid, CamFace::Web);
+                const double chord3D = (pMid - (pA + pB) * 0.5).length();
+                const double maxCurv = std::max({
+                    camOpenWebFilletCurvatureAtS(cp, sA),
+                    camOpenWebFilletCurvatureAtS(cp, sMid),
+                    camOpenWebFilletCurvatureAtS(cp, sB)
+                });
+                const double ds = sB - sA;
+                const double projErr = ds * ds * maxCurv * 0.125;
+                const bool overMaxSeg = dist3D > maxSegment && dist3D > tol::coincident * 4.0;
+                const bool overCurv = chartSpan > tol::coincident * 4.0 &&
+                    (chord3D > chordError * 0.5 || projErr > chordError * 0.5);
+                if (depth < 14 && (overMaxSeg || overCurv)) {
+                    emitSub(uA, pA, sA, uMid, pMid, sMid, depth + 1);
+                    emitSub(uMid, pMid, sMid, uB, pB, sB, depth + 1);
+                    return;
+                }
+                if (out.samples.empty()) {
+                    out.samples.push_back(pA);
+                    out.parameters.push_back(uA);
+                }
+                if (dirSign * (uB - out.parameters.back()) > 1e-12) {
+                    out.samples.push_back(pB);
+                    out.parameters.push_back(uB);
+                }
+            };
+
+        const Vec3 pA = evalPt(uStart);
+        const Vec3 pB = evalPt(uEnd);
+        emitSub(uStart, pA, openFaceChartS(prof, pA, CamFace::Web),
+                uEnd, pB, openFaceChartS(prof, pB, CamFace::Web), 0);
+        if (out.samples.size() < 2) continue;
+
+        // Filter interior micro-steps <= 2 * tol::coincident in chart space
+        if (out.samples.size() > 2) {
+            std::vector<Vec3> cleanSamples;
+            std::vector<double> cleanParams;
+            cleanSamples.push_back(out.samples.front());
+            cleanParams.push_back(out.parameters.front());
+            const double minChart = tol::coincident * 2.0;
+            const auto chartDist = [&](const Vec3& a, const Vec3& b) {
+                return std::hypot(b.x - a.x, openFaceChartS(prof, b, CamFace::Web) - openFaceChartS(prof, a, CamFace::Web));
+            };
+            for (std::size_t i = 1; i + 1 < out.samples.size(); ++i) {
+                if (chartDist(cleanSamples.back(), out.samples[i]) > minChart &&
+                    chartDist(out.samples[i], out.samples.back()) > minChart) {
+                    cleanSamples.push_back(out.samples[i]);
+                    cleanParams.push_back(out.parameters[i]);
+                }
+            }
+            cleanSamples.push_back(out.samples.back());
+            cleanParams.push_back(out.parameters.back());
+            out.samples = std::move(cleanSamples);
+            out.parameters = std::move(cleanParams);
+        }
+        const double totalChart = std::hypot(
+            out.samples.back().x - out.samples.front().x,
+            openFaceChartS(prof, out.samples.back(), CamFace::Web) - openFaceChartS(prof, out.samples.front(), CamFace::Web));
+        if (out.samples.size() >= 2 && totalChart > tol::coincident * 1.5) {
+            piecesOut.push_back(std::move(out));
+        }
+    }
+    return piecesOut;
+}
+
 struct RawBoundaryEdge {
     TopoDS_Edge edge;
     std::string key;
@@ -1095,9 +1261,17 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
     TopExp::MapShapesAndAncestors(shape, TopAbs_EDGE, TopAbs_FACE, edgeFaceMap);
 
     std::vector<std::optional<CamFace>> moldFaces(static_cast<std::size_t>(faceMap.Extent()) + 1);
+    std::vector<bool> isFilletCylinderFace(static_cast<std::size_t>(faceMap.Extent()) + 1, false);
     for (int fi = 1; fi <= faceMap.Extent(); ++fi) {
         const TopoDS_Face face = TopoDS::Face(faceMap(fi));
         BRepAdaptor_Surface surf(face);
+        if (surf.GetType() == GeomAbs_Cylinder) {
+            if (isPositiveZWebFilletCylinder(cp, surf)) {
+                moldFaces[static_cast<std::size_t>(fi)] = CamFace::Web;
+                isFilletCylinderFace[static_cast<std::size_t>(fi)] = true;
+            }
+            continue;
+        }
         if (surf.GetType() != GeomAbs_Plane) continue;
         const gp_Pln plane = surf.Plane();
         gp_Vec n(plane.Axis().Direction().XYZ());
@@ -1125,10 +1299,12 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
         const TopTools_ListOfShape& adj = edgeFaceMap.FindFromIndex(ei);
 
         std::vector<CamFace> adjMoldFaces;
+        bool onFilletCyl = false;
         for (TopTools_ListIteratorOfListOfShape it(adj); it.More(); it.Next()) {
             const int fid = faceMap.FindIndex(it.Value());
             if (fid > 0 && moldFaces[static_cast<std::size_t>(fid)].has_value()) {
                 adjMoldFaces.push_back(*moldFaces[static_cast<std::size_t>(fid)]);
+                if (isFilletCylinderFace[static_cast<std::size_t>(fid)]) onFilletCyl = true;
             }
         }
         // Must belong to exactly 1 mold face (edges shared between 2 mold faces are uncut outer corners)
@@ -1139,10 +1315,6 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
         if (!sampledCheck) continue;
 
         auto interval = camOpenFaceInterval(cp, mold).value();
-        if (mold == CamFace::Web) {
-            if (cp.kind == CamProfileKind::HBeam) interval.first += cp.cornerRadiusMm;
-            interval.second -= cp.cornerRadiusMm;
-        }
         bool allOnFirst = true;
         bool allOnSecond = true;
         for (const auto& v : sampledCheck->samples) {
@@ -1150,7 +1322,7 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
             if (std::abs(s - interval.first) > tol::gapClose) allOnFirst = false;
             if (std::abs(s - interval.second) > tol::gapClose) allOnSecond = false;
         }
-        // Longitudinal stock flange tips / web fillet boundaries are not cut edges
+        // Longitudinal stock flange tips / web-to-flange inner tangent lines are not cut edges
         if (allOnFirst || allOnSecond) continue;
 
         TopoDS_Vertex vFirst, vLast;
@@ -1160,7 +1332,7 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
             edge,
             keyPrefix + std::to_string(edgeKeyId > 0 ? edgeKeyId : ei),
             mold,
-            0,
+            onFilletCyl ? 1 : 0,
             BRep_Tool::Pnt(vFirst),
             BRep_Tool::Pnt(vLast)
         });
@@ -1173,6 +1345,13 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
         const gp_Pnt headPt = chain.front().pStart;
         const gp_Pnt tailPt = chain.back().pEnd;
         const bool isClosed = headPt.Distance(tailPt) < tol::gapClose;
+
+        // Skip flange-hole breakthroughs (both closed loops and open arcs crossing the inner
+        // flange tangent) that lie purely on a root fillet cylinder face without touching the
+        // flat web; they are already cut from the flange face and must not spawn fake Web cuts.
+        if (std::all_of(chain.begin(), chain.end(), [](const RawBoundaryEdge& e) { return e.cutFaceIdx == 1; })) {
+            continue;
+        }
 
         // Orient open chains in increasing chart coordinate s
         if (!isClosed) {
@@ -1202,22 +1381,45 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
                 }
                 continue;
             }
-            auto sampled = sampleEdgeControlled(item.edge, chordTol, maxSeg);
-            if (!sampled) {
-                err = "Failed to sample open profile cut edge";
-                return false;
-            }
-            if (!out.curves.empty()) {
-                auto& prevEdge = std::get<SourceEdge3D>(out.curves.back().geometry);
-                if ((sampled->samples.front() - prevEdge.samples.back()).length() <= tol::gapClose) {
-                    sampled->samples.front() = prevEdge.samples.back();
+            std::vector<SourceEdge3D> sampledPieces;
+            if (item.face == CamFace::Web && camOpenWebFilletRadiusMm(cp) > 0.0) {
+                sampledPieces = sampleWebFilletTrimmedEdge(item.edge, cp, prof, chordTol, maxSeg);
+                if (sampledPieces.empty()) {
+                    continue; // Clipped cleanly outside active fillet clearance zone
                 }
+            } else {
+                auto sampled = sampleEdgeControlled(item.edge, chordTol, maxSeg);
+                if (!sampled) {
+                    err = "Failed to sample open profile cut edge";
+                    return false;
+                }
+                sampledPieces.push_back(std::move(*sampled));
             }
-            out.curves.push_back({item.key, "", std::move(*sampled), item.face});
+            for (std::size_t subIdx = 0; subIdx < sampledPieces.size(); ++subIdx) {
+                auto& piece = sampledPieces[subIdx];
+                if (!out.curves.empty()) {
+                    auto& prevEdge = std::get<SourceEdge3D>(out.curves.back().geometry);
+                    if ((piece.samples.front() - prevEdge.samples.back()).length() <= tol::gapClose) {
+                        piece.samples.front() = prevEdge.samples.back();
+                    }
+                }
+                const std::string key = sampledPieces.size() == 1 ? item.key : (item.key + ":s" + std::to_string(subIdx));
+                out.curves.push_back({key, "", std::move(piece), item.face});
+            }
         }
         if (out.curves.empty()) continue;
 
         if (isClosed) {
+            if (out.curves.front().face == CamFace::Web && camOpenWebFilletRadiusMm(cp) > 0.0) {
+                for (std::size_t ci = 1; ci < out.curves.size(); ++ci) {
+                    const auto& prevE = std::get<SourceEdge3D>(out.curves[ci - 1].geometry);
+                    const auto& currE = std::get<SourceEdge3D>(out.curves[ci].geometry);
+                    if ((currE.samples.front() - prevE.samples.back()).length() > tol::gapClose) {
+                        err = "Web cutout encroaches on flange root clearance zone";
+                        return false;
+                    }
+                }
+            }
             auto& firstEdge = std::get<SourceEdge3D>(out.curves.front().geometry);
             auto& lastEdge = std::get<SourceEdge3D>(out.curves.back().geometry);
             const double closeDist = (lastEdge.samples.back() - firstEdge.samples.front()).length();
@@ -1230,6 +1432,9 @@ bool extractOpenOuterChains(const TopoDS_Shape& shape,
                 } else {
                     lastEdge.samples.back() = firstEdge.samples.front();
                 }
+            } else if (out.curves.front().face == CamFace::Web && camOpenWebFilletRadiusMm(cp) > 0.0) {
+                err = "Web cutout encroaches on flange root clearance zone";
+                return false;
             }
         }
 

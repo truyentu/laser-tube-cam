@@ -1,6 +1,7 @@
 #pragma once
 
 #include <core/cam_job.h>
+#include <core/process_labels.h>
 #include <postprocessor/api/IPostProcessor.h>
 #include <cstddef>
 #include <string>
@@ -63,6 +64,8 @@ struct PostProcessorOptions {
     bool emitNoRetraceM311 = false;
     std::string perBarProbingMacro{};
     bool enableMergedResultExport = false;
+    ProcessLabelsConfig hBeamProcessLabels{};
+    std::optional<CamLayer> hBeamRootLayer2{};
 
     bool operator==(const PostProcessorOptions &) const = default;
 };

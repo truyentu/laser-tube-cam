@@ -59,12 +59,15 @@ Check continuity(const CamProfile &p,const CamContour &contour,CamContourPath &p
         return Check::err(error(CamPathIssue::InvalidGeometry,"Source closure differs from contour topology"));
     return Check::ok(true);
 }
-void coalesceCollinearSamples(CamContourPath &path) {
+void coalesceCollinearSamples(const CamProfile &p, CamContourPath &path) {
     std::vector<CamPathSegment> out;
     for(auto &segment:path.segments) {
         auto *line=std::get_if<ChartLine>(&segment.curve);
         auto *previous=out.empty()?nullptr:std::get_if<ChartLine>(&out.back().curve);
-        if(line && previous && segment.sourceKey==out.back().sourceKey && segment.role==out.back().role &&
+        const bool curvedFillet = camIsOpenProfile(p) && previous && line &&
+            (camSegmentTransverseCurvatureMax(p, segment.curve) > 0.0 ||
+             camSegmentTransverseCurvatureMax(p, out.back().curve) > 0.0);
+        if(line && previous && !curvedFillet && segment.sourceKey==out.back().sourceKey && segment.role==out.back().role &&
            previous->end.face==line->start.face && previous->start.face==line->end.face &&
            segment.approximationBoundMm.has_value()==out.back().approximationBoundMm.has_value()) {
             const Vec2 a{previous->start.chart.xMm,previous->start.chart.sMm},
@@ -102,7 +105,7 @@ Result<CamContourPath,CamPathError> buildPath(const CamPart &part,const CamConto
         if(built.value().size()>segmentBudget-out.segments.size())return Out::err(error(CamPathIssue::LimitExceeded,"Contour segment capacity exceeded"));
         auto pieces=built.takeValue();out.segments.insert(out.segments.end(),std::make_move_iterator(pieces.begin()),std::make_move_iterator(pieces.end()));
     }
-    coalesceCollinearSamples(out);
+    coalesceCollinearSamples(part.profile, out);
     const auto valid=continuity(part.profile,contour,out);if(valid.isErr())return Out::err(valid.error());
     if(camIsOpenProfile(part.profile)&&out.closed!=contour.closed)return Out::err(error(CamPathIssue::InvalidGeometry,"Source closure differs from contour topology"));
     return Out::ok(std::move(out));

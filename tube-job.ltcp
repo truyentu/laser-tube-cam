@@ -1,0 +1,3020 @@
+{
+  "assets": [],
+  "formatVersion": "2.0",
+  "generator": {
+    "engineSignature": "ltc-authoring-circle-dxf-step-v1",
+    "name": "laser_asking-cam",
+    "version": "0.1.0"
+  },
+  "kind": "cam-project",
+  "layers": [
+    {
+      "color": "#00FF00",
+      "id": "layer-01",
+      "intent": "cut",
+      "name": "Default Cut",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#FFFF00",
+      "id": "layer-02",
+      "intent": "cut",
+      "name": "Layer 2",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#0000FF",
+      "id": "layer-03",
+      "intent": "cut",
+      "name": "Layer 3",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#8383FF",
+      "id": "layer-04",
+      "intent": "cut",
+      "name": "Layer 4",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#00FFFF",
+      "id": "layer-05",
+      "intent": "cut",
+      "name": "Layer 5",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#FF00FF",
+      "id": "layer-06",
+      "intent": "cut",
+      "name": "Layer 6",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#FF0000",
+      "id": "layer-07",
+      "intent": "cut",
+      "name": "Layer 7",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    },
+    {
+      "color": "#FF7F38",
+      "id": "layer-08",
+      "intent": "engrave",
+      "name": "Mark / Engrave",
+      "suggested": {
+        "feedMmMin": null,
+        "pierceMs": null,
+        "powerW": null
+      }
+    }
+  ],
+  "parts": [
+    {
+      "contours": [
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "1",
+          "partId": "part-1",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "2",
+          "partId": "part-1",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "3",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "4",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "5",
+          "partId": "part-1",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "6",
+          "partId": "part-1",
+          "planar": false
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "7",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "8",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "9",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "10",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "11",
+          "partId": "part-1",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "12",
+          "partId": "part-1",
+          "planar": true
+        }
+      ],
+      "craft": {
+        "contours": {},
+        "epoch": 5,
+        "lastApplied": {}
+      },
+      "craftRevision": 0,
+      "demand": 3,
+      "geometryRevision": 4,
+      "id": "part-1",
+      "name": "H-beam 120x120",
+      "profile": {
+        "beginBevelDeg": 0.0,
+        "beginMiterDeg": 0.0,
+        "cornerRadiusMm": 6.0,
+        "diameterMm": 0.0,
+        "endBevelDeg": 0.0,
+        "endMiterDeg": 0.0,
+        "heightMm": 120.0,
+        "kind": "h-beam",
+        "lengthMm": 812.6194756406776,
+        "seamAngleDeg": 0.0,
+        "wallMm": 8.0,
+        "webThicknessMm": 6.0,
+        "widthMm": 120.0
+      },
+      "sectionKey": "hbeam/120/120/6/8/6",
+      "source": {
+        "assetId": "",
+        "authoredInSmartDraw": true,
+        "authoredLengthMm": 860.0,
+        "contourVectors": {
+          "allowanceMm": 2.5,
+          "followHeightMm": 1.5,
+          "headName": "BC.BM03E.1002",
+          "nodes": [
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.005813953488372093
+            },
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.3430232558139535
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.3546511627906977
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.6918604651162791
+            },
+            {
+              "angleDeg": 51.5,
+              "sRatio": 0.7151162790697675
+            },
+            {
+              "angleDeg": 128.5,
+              "sRatio": 0.9825581395348837
+            }
+          ]
+        },
+        "holes": [],
+        "importOptions": {
+          "extensionDirection": "auto",
+          "identifyMarkingLayer": false,
+          "isProfileSteel": false,
+          "leadInLength": 0.0,
+          "leadOutLength": 0.0,
+          "manualAxisIndex": 0,
+          "nestedHoleRecognition": false,
+          "onlyOuterWall": false,
+          "previewEnabled": true
+        },
+        "kind": "parametric",
+        "partCorrections": [
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          }
+        ],
+        "preCorrectionProfile": {
+          "beginBevelDeg": 0.0,
+          "beginMiterDeg": 0.0,
+          "cornerRadiusMm": 6.0,
+          "diameterMm": 0.0,
+          "endBevelDeg": 0.0,
+          "endMiterDeg": 0.0,
+          "heightMm": 120.0,
+          "kind": "h-beam",
+          "lengthMm": 812.6194756406776,
+          "seamAngleDeg": 0.0,
+          "wallMm": 8.0,
+          "webThicknessMm": 6.0,
+          "widthMm": 120.0
+        },
+        "repeatCount": 0,
+        "repeatSpacingMm": 0.0,
+        "smartFeatures": [
+          {
+            "hidden": false,
+            "id": "feat-1",
+            "name": "Extrusion cut--Circle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 0.0,
+              "diameterMm": 24.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 12.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 90.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "circle",
+              "throughAll": true,
+              "widthMm": 20.0,
+              "xMm": 250.0,
+              "yMm": 34.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-2",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 3.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 26.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 90.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 38.0,
+              "xMm": 460.0,
+              "yMm": -20.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-3",
+            "name": "Extrusion cut--Circle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 0.0,
+              "diameterMm": 22.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 12.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 0.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "circle",
+              "throughAll": true,
+              "widthMm": 20.0,
+              "xMm": 350.0,
+              "yMm": 0.0,
+              "zMm": 34.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-4",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 3.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 24.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 0.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 24.0,
+              "xMm": 600.0,
+              "yMm": 0.0,
+              "zMm": -34.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-5",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": true,
+              "rxDeg": 0.0,
+              "ryDeg": 30.0,
+              "rzDeg": 0.0,
+              "xMm": 55.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-6",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": false,
+              "rxDeg": 0.0,
+              "ryDeg": -25.0,
+              "rzDeg": 0.0,
+              "xMm": 805.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          }
+        ],
+        "tilingEnabled": false,
+        "wrapRotationDeg": 0.0,
+        "wrapScale": 1.0,
+        "wrapXOffsetMm": 0.0,
+        "wrapYOffsetMm": 0.0
+      },
+      "topologyEpoch": 5
+    },
+    {
+      "contours": [
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "1",
+          "partId": "part-2",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "2",
+          "partId": "part-2",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "3",
+          "partId": "part-2",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "4",
+          "partId": "part-2",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "5",
+          "partId": "part-2",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "6",
+          "partId": "part-2",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "7",
+          "partId": "part-2",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "8",
+          "partId": "part-2",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 5,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "9",
+          "partId": "part-2",
+          "planar": true
+        }
+      ],
+      "craft": {
+        "contours": {},
+        "epoch": 5,
+        "lastApplied": {}
+      },
+      "craftRevision": 0,
+      "demand": 3,
+      "geometryRevision": 4,
+      "id": "part-2",
+      "name": "H-beam 120x120 (2)",
+      "profile": {
+        "beginBevelDeg": 0.0,
+        "beginMiterDeg": 0.0,
+        "cornerRadiusMm": 6.0,
+        "diameterMm": 0.0,
+        "endBevelDeg": 0.0,
+        "endMiterDeg": 0.0,
+        "heightMm": 120.0,
+        "kind": "h-beam",
+        "lengthMm": 559.2820323027552,
+        "seamAngleDeg": 0.0,
+        "wallMm": 8.0,
+        "webThicknessMm": 6.0,
+        "widthMm": 120.0
+      },
+      "sectionKey": "hbeam/120/120/6/8/6",
+      "source": {
+        "assetId": "",
+        "authoredInSmartDraw": true,
+        "authoredLengthMm": 580.0,
+        "contourVectors": {
+          "allowanceMm": 2.5,
+          "followHeightMm": 1.5,
+          "headName": "BC.BM03E.1002",
+          "nodes": [
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.005813953488372093
+            },
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.3430232558139535
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.3546511627906977
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.6918604651162791
+            },
+            {
+              "angleDeg": 51.5,
+              "sRatio": 0.7151162790697675
+            },
+            {
+              "angleDeg": 128.5,
+              "sRatio": 0.9825581395348837
+            }
+          ]
+        },
+        "holes": [],
+        "importOptions": {
+          "extensionDirection": "auto",
+          "identifyMarkingLayer": false,
+          "isProfileSteel": false,
+          "leadInLength": 0.0,
+          "leadOutLength": 0.0,
+          "manualAxisIndex": 0,
+          "nestedHoleRecognition": false,
+          "onlyOuterWall": false,
+          "previewEnabled": true
+        },
+        "kind": "parametric",
+        "partCorrections": [
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          }
+        ],
+        "preCorrectionProfile": {
+          "beginBevelDeg": 0.0,
+          "beginMiterDeg": 0.0,
+          "cornerRadiusMm": 6.0,
+          "diameterMm": 0.0,
+          "endBevelDeg": 0.0,
+          "endMiterDeg": 0.0,
+          "heightMm": 120.0,
+          "kind": "h-beam",
+          "lengthMm": 559.2820323027552,
+          "seamAngleDeg": 0.0,
+          "wallMm": 8.0,
+          "webThicknessMm": 6.0,
+          "widthMm": 120.0
+        },
+        "repeatCount": 0,
+        "repeatSpacingMm": 0.0,
+        "smartFeatures": [
+          {
+            "hidden": false,
+            "id": "feat-1",
+            "name": "Extrusion cut--Circle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 0.0,
+              "diameterMm": 24.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 12.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 90.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "circle",
+              "throughAll": true,
+              "widthMm": 20.0,
+              "xMm": 190.0,
+              "yMm": 34.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-2",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 3.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 24.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 0.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 24.0,
+              "xMm": 370.0,
+              "yMm": 0.0,
+              "zMm": 34.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-3",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": true,
+              "rxDeg": 0.0,
+              "ryDeg": -30.0,
+              "rzDeg": 0.0,
+              "xMm": 45.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-4",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": false,
+              "rxDeg": 0.0,
+              "ryDeg": 30.0,
+              "rzDeg": 0.0,
+              "xMm": 535.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          }
+        ],
+        "tilingEnabled": false,
+        "wrapRotationDeg": 0.0,
+        "wrapScale": 1.0,
+        "wrapXOffsetMm": 0.0,
+        "wrapYOffsetMm": 0.0
+      },
+      "topologyEpoch": 5
+    },
+    {
+      "contours": [
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "1",
+          "partId": "part-3",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "2",
+          "partId": "part-3",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "3",
+          "partId": "part-3",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "4",
+          "partId": "part-3",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "5",
+          "partId": "part-3",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "6",
+          "partId": "part-3",
+          "planar": false
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "7",
+          "partId": "part-3",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "8",
+          "partId": "part-3",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 4,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "9",
+          "partId": "part-3",
+          "planar": true
+        }
+      ],
+      "craft": {
+        "contours": {},
+        "epoch": 4,
+        "lastApplied": {}
+      },
+      "craftRevision": 0,
+      "demand": 1,
+      "geometryRevision": 3,
+      "id": "part-3",
+      "name": "H-beam 120x120 (3)",
+      "profile": {
+        "beginBevelDeg": 0.0,
+        "beginMiterDeg": 0.0,
+        "cornerRadiusMm": 6.0,
+        "diameterMm": 0.0,
+        "endBevelDeg": 0.0,
+        "endMiterDeg": 0.0,
+        "heightMm": 120.0,
+        "kind": "h-beam",
+        "lengthMm": 683.8051317993776,
+        "seamAngleDeg": 0.0,
+        "wallMm": 8.0,
+        "webThicknessMm": 6.0,
+        "widthMm": 120.0
+      },
+      "sectionKey": "hbeam/120/120/6/8/6",
+      "source": {
+        "assetId": "",
+        "authoredInSmartDraw": true,
+        "authoredLengthMm": 720.0,
+        "contourVectors": {
+          "allowanceMm": 2.5,
+          "followHeightMm": 1.5,
+          "headName": "BC.BM03E.1002",
+          "nodes": [
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.005813953488372093
+            },
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.3430232558139535
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.3546511627906977
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.6918604651162791
+            },
+            {
+              "angleDeg": 51.5,
+              "sRatio": 0.7151162790697675
+            },
+            {
+              "angleDeg": 128.5,
+              "sRatio": 0.9825581395348837
+            }
+          ]
+        },
+        "holes": [],
+        "importOptions": {
+          "extensionDirection": "auto",
+          "identifyMarkingLayer": false,
+          "isProfileSteel": false,
+          "leadInLength": 0.0,
+          "leadOutLength": 0.0,
+          "manualAxisIndex": 0,
+          "nestedHoleRecognition": false,
+          "onlyOuterWall": false,
+          "previewEnabled": true
+        },
+        "kind": "parametric",
+        "partCorrections": [
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          }
+        ],
+        "preCorrectionProfile": {
+          "beginBevelDeg": 0.0,
+          "beginMiterDeg": 0.0,
+          "cornerRadiusMm": 6.0,
+          "diameterMm": 0.0,
+          "endBevelDeg": 0.0,
+          "endMiterDeg": 0.0,
+          "heightMm": 120.0,
+          "kind": "h-beam",
+          "lengthMm": 683.8051317993776,
+          "seamAngleDeg": 0.0,
+          "wallMm": 8.0,
+          "webThicknessMm": 6.0,
+          "widthMm": 120.0
+        },
+        "repeatCount": 0,
+        "repeatSpacingMm": 0.0,
+        "smartFeatures": [
+          {
+            "hidden": false,
+            "id": "feat-2",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 4.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 28.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 90.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 42.0,
+              "xMm": 460.0,
+              "yMm": -22.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-3",
+            "name": "Extrusion cut--Circle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 0.0,
+              "diameterMm": 22.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 12.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 0.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "circle",
+              "throughAll": true,
+              "widthMm": 20.0,
+              "xMm": 350.0,
+              "yMm": 0.0,
+              "zMm": -34.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-4",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": true,
+              "rxDeg": 0.0,
+              "ryDeg": 28.0,
+              "rzDeg": 0.0,
+              "xMm": 50.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-5",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": false,
+              "rxDeg": 0.0,
+              "ryDeg": -28.0,
+              "rzDeg": 0.0,
+              "xMm": 670.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          }
+        ],
+        "tilingEnabled": false,
+        "wrapRotationDeg": 0.0,
+        "wrapScale": 1.0,
+        "wrapXOffsetMm": 0.0,
+        "wrapYOffsetMm": 0.0
+      },
+      "topologyEpoch": 4
+    },
+    {
+      "contours": [
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "1",
+          "partId": "part-4",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "2",
+          "partId": "part-4",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "3",
+          "partId": "part-4",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "4",
+          "partId": "part-4",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "5",
+          "partId": "part-4",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "6",
+          "partId": "part-4",
+          "planar": false
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "7",
+          "partId": "part-4",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "8",
+          "partId": "part-4",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 3,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "9",
+          "partId": "part-4",
+          "planar": true
+        }
+      ],
+      "craft": {
+        "contours": {},
+        "epoch": 3,
+        "lastApplied": {}
+      },
+      "craftRevision": 0,
+      "demand": 1,
+      "geometryRevision": 2,
+      "id": "part-4",
+      "name": "H-beam 120x120 (4)",
+      "profile": {
+        "beginBevelDeg": 0.0,
+        "beginMiterDeg": 0.0,
+        "cornerRadiusMm": 6.0,
+        "diameterMm": 0.0,
+        "endBevelDeg": 0.0,
+        "endMiterDeg": 0.0,
+        "heightMm": 120.0,
+        "kind": "h-beam",
+        "lengthMm": 612.6194756406776,
+        "seamAngleDeg": 0.0,
+        "wallMm": 8.0,
+        "webThicknessMm": 6.0,
+        "widthMm": 120.0
+      },
+      "sectionKey": "hbeam/120/120/6/8/6",
+      "source": {
+        "assetId": "",
+        "authoredInSmartDraw": true,
+        "authoredLengthMm": 640.0,
+        "contourVectors": {
+          "allowanceMm": 2.5,
+          "followHeightMm": 1.5,
+          "headName": "BC.BM03E.1002",
+          "nodes": [
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.005813953488372093
+            },
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.3430232558139535
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.3546511627906977
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.6918604651162791
+            },
+            {
+              "angleDeg": 51.5,
+              "sRatio": 0.7151162790697675
+            },
+            {
+              "angleDeg": 128.5,
+              "sRatio": 0.9825581395348837
+            }
+          ]
+        },
+        "holes": [],
+        "importOptions": {
+          "extensionDirection": "auto",
+          "identifyMarkingLayer": false,
+          "isProfileSteel": false,
+          "leadInLength": 0.0,
+          "leadOutLength": 0.0,
+          "manualAxisIndex": 0,
+          "nestedHoleRecognition": false,
+          "onlyOuterWall": false,
+          "previewEnabled": true
+        },
+        "kind": "parametric",
+        "partCorrections": [
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          },
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          }
+        ],
+        "preCorrectionProfile": {
+          "beginBevelDeg": 0.0,
+          "beginMiterDeg": 0.0,
+          "cornerRadiusMm": 6.0,
+          "diameterMm": 0.0,
+          "endBevelDeg": 0.0,
+          "endMiterDeg": 0.0,
+          "heightMm": 120.0,
+          "kind": "h-beam",
+          "lengthMm": 612.6194756406776,
+          "seamAngleDeg": 0.0,
+          "wallMm": 8.0,
+          "webThicknessMm": 6.0,
+          "widthMm": 120.0
+        },
+        "repeatCount": 0,
+        "repeatSpacingMm": 0.0,
+        "smartFeatures": [
+          {
+            "hidden": false,
+            "id": "feat-1",
+            "name": "Extrusion cut--Circle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 0.0,
+              "diameterMm": 24.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 12.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 90.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "circle",
+              "throughAll": true,
+              "widthMm": 20.0,
+              "xMm": 210.0,
+              "yMm": 34.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-2",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 3.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 26.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 0.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 26.0,
+              "xMm": 410.0,
+              "yMm": 0.0,
+              "zMm": 34.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-3",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": true,
+              "rxDeg": 0.0,
+              "ryDeg": 30.0,
+              "rzDeg": 0.0,
+              "xMm": 45.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-4",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": false,
+              "rxDeg": 0.0,
+              "ryDeg": -25.0,
+              "rzDeg": 0.0,
+              "xMm": 595.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          }
+        ],
+        "tilingEnabled": false,
+        "wrapRotationDeg": 0.0,
+        "wrapScale": 1.0,
+        "wrapXOffsetMm": 0.0,
+        "wrapYOffsetMm": 0.0
+      },
+      "topologyEpoch": 3
+    },
+    {
+      "contours": [
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "1",
+          "partId": "part-5",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "2",
+          "partId": "part-5",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "start",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "3",
+          "partId": "part-5",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "4",
+          "partId": "part-5",
+          "planar": true
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "5",
+          "partId": "part-5",
+          "planar": false
+        },
+        {
+          "closed": false,
+          "cutoffEnd": "end",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "cutoff",
+          "layerId": "layer-01",
+          "localId": "6",
+          "partId": "part-5",
+          "planar": false
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "7",
+          "partId": "part-5",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "8",
+          "partId": "part-5",
+          "planar": true
+        },
+        {
+          "closed": true,
+          "cutoffEnd": "unknown",
+          "enabled": true,
+          "epoch": 2,
+          "kind": "hole",
+          "layerId": "layer-01",
+          "localId": "9",
+          "partId": "part-5",
+          "planar": true
+        }
+      ],
+      "craft": {
+        "contours": {},
+        "epoch": 2,
+        "lastApplied": {}
+      },
+      "craftRevision": 0,
+      "demand": 1,
+      "geometryRevision": 1,
+      "id": "part-5",
+      "name": "H-beam 120x120 (5)",
+      "profile": {
+        "beginBevelDeg": 0.0,
+        "beginMiterDeg": 0.0,
+        "cornerRadiusMm": 6.0,
+        "diameterMm": 0.0,
+        "endBevelDeg": 0.0,
+        "endMiterDeg": 0.0,
+        "heightMm": 120.0,
+        "kind": "h-beam",
+        "lengthMm": 596.5435820510664,
+        "seamAngleDeg": 0.0,
+        "wallMm": 8.0,
+        "webThicknessMm": 6.0,
+        "widthMm": 120.0
+      },
+      "sectionKey": "hbeam/120/120/6/8/6",
+      "source": {
+        "assetId": "",
+        "authoredInSmartDraw": true,
+        "authoredLengthMm": 620.0,
+        "contourVectors": {
+          "allowanceMm": 2.5,
+          "followHeightMm": 1.5,
+          "headName": "BC.BM03E.1002",
+          "nodes": [
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.005813953488372093
+            },
+            {
+              "angleDeg": 0.0,
+              "sRatio": 0.3430232558139535
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.3546511627906977
+            },
+            {
+              "angleDeg": 180.0,
+              "sRatio": 0.6918604651162791
+            },
+            {
+              "angleDeg": 51.5,
+              "sRatio": 0.7151162790697675
+            },
+            {
+              "angleDeg": 128.5,
+              "sRatio": 0.9825581395348837
+            }
+          ]
+        },
+        "holes": [],
+        "importOptions": {
+          "extensionDirection": "auto",
+          "identifyMarkingLayer": false,
+          "isProfileSteel": false,
+          "leadInLength": 0.0,
+          "leadOutLength": 0.0,
+          "manualAxisIndex": 0,
+          "nestedHoleRecognition": false,
+          "onlyOuterWall": false,
+          "previewEnabled": true
+        },
+        "kind": "parametric",
+        "partCorrections": [
+          {
+            "kind": "auto-anti-collision",
+            "vectorProfile": {
+              "allowanceMm": 2.5,
+              "followHeightMm": 1.5,
+              "headName": "BC.BM03E.1002",
+              "nodes": [
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.005813953488372093
+                },
+                {
+                  "angleDeg": 0.0,
+                  "sRatio": 0.3430232558139535
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.3546511627906977
+                },
+                {
+                  "angleDeg": 180.0,
+                  "sRatio": 0.6918604651162791
+                },
+                {
+                  "angleDeg": 51.5,
+                  "sRatio": 0.7151162790697675
+                },
+                {
+                  "angleDeg": 128.5,
+                  "sRatio": 0.9825581395348837
+                }
+              ]
+            }
+          }
+        ],
+        "preCorrectionProfile": {
+          "beginBevelDeg": 0.0,
+          "beginMiterDeg": 0.0,
+          "cornerRadiusMm": 6.0,
+          "diameterMm": 0.0,
+          "endBevelDeg": 0.0,
+          "endMiterDeg": 0.0,
+          "heightMm": 120.0,
+          "kind": "h-beam",
+          "lengthMm": 596.5435820510664,
+          "seamAngleDeg": 0.0,
+          "wallMm": 8.0,
+          "webThicknessMm": 6.0,
+          "widthMm": 120.0
+        },
+        "repeatCount": 0,
+        "repeatSpacingMm": 0.0,
+        "smartFeatures": [
+          {
+            "hidden": false,
+            "id": "feat-2",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 3.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 24.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 90.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 38.0,
+              "xMm": 330.0,
+              "yMm": -20.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-3",
+            "name": "Extrusion cut--Rectangle",
+            "type": "branch-hole",
+            "value": {
+              "arrayCountY": 2,
+              "arrayEnabled": false,
+              "axialCount": 1,
+              "axialPitchMm": 30.0,
+              "cornerRadiusMm": 3.0,
+              "diameterMm": 16.0,
+              "extrudeFromCenter": true,
+              "extrusionLengthMm": 50.0,
+              "globalXYArray": true,
+              "heightMm": 24.0,
+              "isMark": false,
+              "reverseDirection": false,
+              "rotaryCount": 1,
+              "rotaryStepDeg": 90.0,
+              "rxDeg": 0.0,
+              "ryDeg": 0.0,
+              "rzDeg": 0.0,
+              "shape": "rectangle",
+              "throughAll": true,
+              "widthMm": 24.0,
+              "xMm": 460.0,
+              "yMm": 0.0,
+              "zMm": -34.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-4",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": true,
+              "rxDeg": 0.0,
+              "ryDeg": 30.0,
+              "rzDeg": 0.0,
+              "xMm": 45.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          },
+          {
+            "hidden": false,
+            "id": "feat-5",
+            "name": "Extrusion cut--Cut",
+            "type": "plane-cut",
+            "value": {
+              "cutLeftSide": false,
+              "rxDeg": 0.0,
+              "ryDeg": -28.0,
+              "rzDeg": 0.0,
+              "xMm": 575.0,
+              "yMm": 0.0,
+              "zMm": 0.0
+            }
+          }
+        ],
+        "tilingEnabled": false,
+        "wrapRotationDeg": 0.0,
+        "wrapScale": 1.0,
+        "wrapXOffsetMm": 0.0,
+        "wrapYOffsetMm": 0.0
+      },
+      "topologyEpoch": 2
+    }
+  ],
+  "project": {
+    "createdDate": "",
+    "id": "project-1",
+    "layerRevision": 0,
+    "modifiedDate": "",
+    "name": "Tube job",
+    "nextStableId": 6,
+    "notes": "",
+    "reportQuotation": {
+      "customCurrencies": [
+        "EUR"
+      ],
+      "priceUnit": "USD"
+    }
+  },
+  "results": [
+    {
+      "engineSignature": "ltc-authoring-circle-dxf-step-v1",
+      "id": "nest-part-1-1",
+      "inputStamps": [
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "craftRevision": 0,
+          "demand": 3,
+          "geometryRevision": 4,
+          "partId": "part-1",
+          "topologyEpoch": 5
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "craftRevision": 0,
+          "demand": 3,
+          "geometryRevision": 4,
+          "partId": "part-2",
+          "topologyEpoch": 5
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "craftRevision": 0,
+          "demand": 1,
+          "geometryRevision": 3,
+          "partId": "part-3",
+          "topologyEpoch": 4
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "craftRevision": 0,
+          "demand": 1,
+          "geometryRevision": 2,
+          "partId": "part-4",
+          "topologyEpoch": 3
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "craftRevision": 0,
+          "demand": 1,
+          "geometryRevision": 1,
+          "partId": "part-5",
+          "topologyEpoch": 2
+        }
+      ],
+      "layerRevision": 0,
+      "locked": false,
+      "mergeGroups": [],
+      "order": [
+        {
+          "epoch": 5,
+          "localId": "1",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "2",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "3",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "4",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "5",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "6",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "7",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "8",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "9",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "10",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "11",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "12",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-1"
+        },
+        {
+          "epoch": 5,
+          "localId": "1",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "2",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "3",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "4",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "5",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "6",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "7",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "8",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "9",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "10",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "11",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "12",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-2"
+        },
+        {
+          "epoch": 5,
+          "localId": "1",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "2",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "3",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "4",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "5",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "6",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "7",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "8",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "9",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "10",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "11",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 5,
+          "localId": "12",
+          "partId": "part-1",
+          "placementId": "nest-part-1-1-placement-3"
+        },
+        {
+          "epoch": 4,
+          "localId": "1",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "2",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "3",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "4",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "5",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "6",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "7",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "8",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 4,
+          "localId": "9",
+          "partId": "part-3",
+          "placementId": "nest-part-1-1-placement-4"
+        },
+        {
+          "epoch": 3,
+          "localId": "1",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "2",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "3",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "4",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "5",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "6",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "7",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "8",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 3,
+          "localId": "9",
+          "partId": "part-4",
+          "placementId": "nest-part-1-1-placement-5"
+        },
+        {
+          "epoch": 2,
+          "localId": "1",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "2",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "3",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "4",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "5",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "6",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "7",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "8",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 2,
+          "localId": "9",
+          "partId": "part-5",
+          "placementId": "nest-part-1-1-placement-6"
+        },
+        {
+          "epoch": 5,
+          "localId": "1",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "2",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "3",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "4",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "5",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "6",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "7",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "8",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "9",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-7"
+        },
+        {
+          "epoch": 5,
+          "localId": "1",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "2",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "3",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "4",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "5",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "6",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "7",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "8",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "9",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-8"
+        },
+        {
+          "epoch": 5,
+          "localId": "1",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "2",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "3",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "4",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "5",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "6",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "7",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "8",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        },
+        {
+          "epoch": 5,
+          "localId": "9",
+          "partId": "part-2",
+          "placementId": "nest-part-1-1-placement-9"
+        }
+      ],
+      "partIds": [
+        "part-1",
+        "part-2",
+        "part-3",
+        "part-4",
+        "part-5"
+      ],
+      "placements": [
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "flipZ": true,
+          "id": "nest-part-1-1-placement-1",
+          "lengthMm": 812.6194756406776,
+          "offsetMm": 0.0,
+          "partId": "part-1",
+          "rotationDeg": 0.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "id": "nest-part-1-1-placement-2",
+          "lengthMm": 812.6194756406776,
+          "offsetMm": 745.3374433379225,
+          "partId": "part-1",
+          "rotationDeg": 180.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "id": "nest-part-1-1-placement-3",
+          "lengthMm": 812.6194756406776,
+          "offsetMm": 1504.0000000000002,
+          "partId": "part-1",
+          "rotationDeg": 0.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "id": "nest-part-1-1-placement-4",
+          "lengthMm": 683.8051317993776,
+          "offsetMm": 2262.662556662078,
+          "partId": "part-3",
+          "rotationDeg": 180.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "id": "nest-part-1-1-placement-5",
+          "lengthMm": 612.6194756406776,
+          "offsetMm": 2884.662556662078,
+          "partId": "part-4",
+          "rotationDeg": 0.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "id": "nest-part-1-1-placement-6",
+          "lengthMm": 596.5435820510664,
+          "offsetMm": 3443.3251133241556,
+          "partId": "part-5",
+          "rotationDeg": 180.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "id": "nest-part-1-1-placement-7",
+          "lengthMm": 559.2820323027552,
+          "offsetMm": 3978.0635635758445,
+          "partId": "part-2",
+          "rotationDeg": 180.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "id": "nest-part-1-1-placement-8",
+          "lengthMm": 559.2820323027552,
+          "offsetMm": 4470.0635635758445,
+          "partId": "part-2",
+          "rotationDeg": 0.0
+        },
+        {
+          "contourIds": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "id": "nest-part-1-1-placement-9",
+          "lengthMm": 559.2820323027552,
+          "offsetMm": 4962.0635635758445,
+          "partId": "part-2",
+          "rotationDeg": 180.0
+        }
+      ],
+      "sectionKey": "hbeam/120/120/6/8/6",
+      "sectionPartId": "part-1",
+      "staleReasons": [],
+      "stock": {
+        "gapMm": 2.0,
+        "lengthMm": 6000.0,
+        "name": "H-beam 120x120",
+        "repeats": 1,
+        "reservedTailMm": 180.0,
+        "usedSpanMm": 5521.3455958786
+      }
+    }
+  ],
+  "resumeContext": null,
+  "units": {
+    "angle": "deg",
+    "estimatedTime": "s",
+    "feedrate": "mm/min",
+    "length": "mm",
+    "pierceTime": "ms",
+    "power": "W"
+  }
+}

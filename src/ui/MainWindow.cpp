@@ -139,6 +139,7 @@ void MainWindow::setupUi() {
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
     auto *title = new QWidget(shell_);
+    titleBar_ = title;
     title->setObjectName("camTitleBar");
     title->setFixedHeight(30);
     title->setStyleSheet(
@@ -230,6 +231,7 @@ void MainWindow::setupUi() {
     root->addWidget(workspace_, 1);
     setupAnimationPanel();
     auto *status = new QWidget(shell_);
+    statusBarWidget_ = status;
     status->setObjectName("camStatus");
     status->setFixedHeight(24);
     status->setStyleSheet(
@@ -340,6 +342,12 @@ void MainWindow::setupUi() {
         if (qobject_cast<QLineEdit *>(fw) || qobject_cast<QPlainTextEdit *>(fw) || qobject_cast<QAbstractSpinBox *>(fw))
             return;
         if (viewer_) viewer_->fitAll();
+    });
+    auto *fullscreenSc = new QShortcut(QKeySequence(Qt::Key_F11), this);
+    fullscreenSc->setObjectName("viewportFullscreenShortcutF11");
+    fullscreenSc->setContext(Qt::WindowShortcut);
+    connect(fullscreenSc, &QShortcut::activated, this, [this] {
+        setViewportFullscreen(!viewportFullscreen_);
     });
     auto *nestSc = new QShortcut(QKeySequence(QStringLiteral("Ctrl+N")), this);
     nestSc->setObjectName("autoNestShortcutCtrlN");
@@ -468,6 +476,12 @@ void MainWindow::setupRibbonToolbar() {
     }
     connect(ribbonToolbar_->action("display-starts"),&QAction::toggled,
             viewer_,&TubeViewerWidget::setShowPathStarts);
+    connect(viewer_, &TubeViewerWidget::pathStartsToggled, this, [this](bool on) {
+        if (auto *act = ribbonToolbar_->action("display-starts")) {
+            const QSignalBlocker blk(act);
+            act->setChecked(on);
+        }
+    });
     const QStringList presets{"front","rear","left","right","top","bottom","full"};
     for(const auto &preset:presets)
         connect(ribbonToolbar_->action("view-"+preset),&QAction::triggered,
@@ -939,6 +953,7 @@ void MainWindow::setupCenterPanel() {
     connect(viewer_, &TubeViewerWidget::autoNestRequested, this, [this] {
         if (auto *act = ribbonToolbar_->action("tool-nest"); act && act->isEnabled()) act->trigger();
     });
+    connect(viewer_, &TubeViewerWidget::fullscreenToggleRequested, this, &MainWindow::setViewportFullscreen);
     viewportLayout->addWidget(viewer_);
     centerLayout->addWidget(viewportRegion_, 1);
     logWidget_ = new LogWidget();
@@ -1199,10 +1214,15 @@ void MainWindow::setupAnimationPanel() {
     speedSlider_->hide();
     auto *speed = new QComboBox(animBar);
     speed->setObjectName("reviewSpeed");
-    for(int multiplier:{1,2,4})speed->addItem(QString("%1×").arg(multiplier),multiplier);
-    speed->setFixedSize(42, 22);
-    connect(speed, &QComboBox::currentIndexChanged, this, [this](int i) {
-        const int values[]{10,20,40};speedSlider_->setValue(values[i]);
+    for (double multiplier : {0.1, 0.25, 0.5, 1.0, 2.0, 4.0}) {
+        speed->addItem(QString("%1×").arg(multiplier, 0, 'g', 4), multiplier);
+    }
+    speed->setCurrentIndex(3); // Default 1×
+    speed->setFixedSize(56, 22);
+    speed->setToolTip("Simulation speed multiplier (0.1× slow-motion to 4× fast)");
+    connect(speed, &QComboBox::currentIndexChanged, this, [this, speed](int) {
+        const double mult = std::max(0.05, speed->currentData().toDouble());
+        speedSlider_->setValue(qBound(1, qRound(mult * 10.0), 100));
     });
     progressSlider_ = new QSlider(Qt::Horizontal);
     progressSlider_->setObjectName("reviewProgress");
@@ -1228,8 +1248,8 @@ void MainWindow::setupAnimationPanel() {
         if(!button)continue;
         connect(button,&QPushButton::clicked,this,[this,step=entry.second,speed]{
             if(resultPlaybackTimer_.isActive()) {
-                if(step==StaticOrderStep::MoveFirst){simExactPct_=0.0;progressSlider_->setValue(0);}
-                else if(step==StaticOrderStep::MoveLast){simExactPct_=100.0;progressSlider_->setValue(100);}
+                if(step==StaticOrderStep::MoveFirst){simExactPct_=0.0;simSliderSyncAccumSec_=0.0;progressSlider_->setValue(0);}
+                else if(step==StaticOrderStep::MoveLast){simExactPct_=100.0;simSliderSyncAccumSec_=0.0;progressSlider_->setValue(100);}
                 else if(step==StaticOrderStep::MoveEarlier)speed->setCurrentIndex(qMax(0,speed->currentIndex()-1));
                 else if(step==StaticOrderStep::MoveLater)speed->setCurrentIndex(qMin(speed->count()-1,speed->currentIndex()+1));
                 return;
@@ -1267,35 +1287,100 @@ void MainWindow::setupAnimationPanel() {
         if(manualMergeActive_)exitManualMerge();
         else if(manualSortActive_)finishManualSort(false);
         else if(viewer_->craftPickMode()!=CraftPickMode::None)viewer_->cancelOrStepBackCraftPick();
-        else viewer_->setMeasureMode(false);
+        else if(viewer_->isMeasureMode())viewer_->setMeasureMode(false);
+        else if(viewportFullscreen_)setViewportFullscreen(false);
     });
 
     playBtn_->setEnabled(false);
     stopBtn_->setEnabled(false);
-    simRenderTimer_.setInterval(33);
-    connect(&simRenderTimer_, &QTimer::timeout, this, [this, speed] {
-        if ((!resultPlaybackMode_ && !partSimMode_) || !resultPlaybackTimer_.isActive()) {
-            simRenderTimer_.stop();
+    // Single unified 60 FPS animation timer using Qt::PreciseTimer (Windows multimedia 1ms resolution)
+    // with physical distance-based velocity so every hole & 90° chuck flip moves smoothly across 15–30 frames.
+    resultPlaybackTimer_.setTimerType(Qt::PreciseTimer);
+    resultPlaybackTimer_.setInterval(16);
+    connect(&resultPlaybackTimer_, &QTimer::timeout, this, [this, speed] {
+        if ((!resultPlaybackMode_ || resultPlaybackOrder_.empty()) && !partSimMode_) {
+            resultPlaybackTimer_.stop();
+            viewer_->setSimulationPlaying(false);
             return;
         }
-        const double stepPerFrame = (2.0 * speed->currentData().toInt()) * (33.0 / 160.0);
-        simExactPct_ = std::min(99.85, simExactPct_ + stepPerFrame);
-        updateDynamicSimFrame(simExactPct_);
-    });
-    resultPlaybackTimer_.setInterval(160);
-    connect(&resultPlaybackTimer_, &QTimer::timeout, this, [this,speed] {
-        if ((!resultPlaybackMode_ || resultPlaybackOrder_.empty()) && !partSimMode_) return;
-        const int nextVal = qMin(100, progressSlider_->value() + 2 * speed->currentData().toInt());
-        simExactPct_ = static_cast<double>(nextVal);
-        simUpdatingSlider_ = true;
-        progressSlider_->setValue(nextVal);
-        simUpdatingSlider_ = false;
-        updateDynamicSimFrame(simExactPct_);
-        if (progressSlider_->value()>=100) {
+        const double dtSec = simFrameClock_.isValid()
+            ? std::clamp(simFrameClock_.restart() / 1000.0, 0.004, 0.05)
+            : (1.0 / 60.0);
+        const double mult = std::max(0.05, speed->currentData().toDouble());
+        const double totalDist = activeSimTrajectory_.totalWeightedDistMm;
+        // Large multi-part/multi-contour bars (>1800 mm) advance at physical speed (~250 mm/s at 1x, cap 75s)
+        // so holes & rotary flips glide smoothly at 60 FPS; short single-part jobs keep 8s cadence.
+        const double baseDurationSec = (totalDist > 1800.0)
+            ? std::clamp(totalDist / 250.0, 8.0, 75.0)
+            : 8.0;
+        simExactPct_ = std::min(100.0, simExactPct_ + ((100.0 / baseDurationSec) * mult) * dtSec);
+        simSliderSyncAccumSec_ += dtSec;
+
+        int nextSliderVal = progressSlider_->value();
+        const bool reachedEnd = (simExactPct_ >= 100.0 - 1e-6);
+        if (reachedEnd) {
+            nextSliderVal = 100;
+        } else if (totalDist <= 1800.0 && mult >= 1.0 - 1e-6) {
+            if (simSliderSyncAccumSec_ >= 0.160) {
+                simSliderSyncAccumSec_ = std::fmod(simSliderSyncAccumSec_, 0.160);
+                nextSliderVal = qMin(100, progressSlider_->value() + qMax(1, qRound(2.0 * mult)));
+            }
+        } else {
+            nextSliderVal = qBound(0, static_cast<int>(std::floor(simExactPct_ + 1e-6)), 100);
+        }
+
+        if (reachedEnd) {
             resultPlaybackTimer_.stop();
-            simRenderTimer_.stop();
+            viewer_->setSimulationPlaying(false);
             controller_->setPlaybackBusy(false);
             playBtn_->setText(QString::fromUtf8("▶ Simulate"));
+        }
+        if (progressSlider_->value() != nextSliderVal) {
+            simInternalSliderUpdate_ = true;
+            progressSlider_->setValue(nextSliderVal);
+            simInternalSliderUpdate_ = false;
+        }
+
+        const int displayPct = qBound(0, static_cast<int>(std::floor(simExactPct_ + 1e-6)), 100);
+        if (resultPlaybackMode_) {
+            int newIdx = resultPlaybackOrder_.empty() ? 0 :
+                qBound(0, static_cast<int>(std::round(simExactPct_ * (resultPlaybackOrder_.size() - 1) / 100.0)),
+                       static_cast<int>(resultPlaybackOrder_.size()) - 1);
+            if (activeSimTrajectory_.valid && !activeSimTrajectory_.samples.empty()) {
+                const auto it = std::lower_bound(
+                    activeSimTrajectory_.samples.begin(), activeSimTrajectory_.samples.end(), simExactPct_,
+                    [](const SimSample4Axis &s, double target) { return s.pct < target; });
+                const auto &refSample = (it == activeSimTrajectory_.samples.end())
+                    ? activeSimTrajectory_.samples.back()
+                    : *it;
+                newIdx = qBound(0, refSample.contourIndex, static_cast<int>(resultPlaybackOrder_.size()) - 1);
+            }
+            if (newIdx != resultPlaybackIndex_ || displayPct != lastSimStatusPct_) {
+                resultPlaybackIndex_ = newIdx;
+                lastSimStatusPct_ = displayPct;
+                animStatus_->setText(QString("Review · %1% · %2/%3")
+                    .arg(displayPct)
+                    .arg(resultPlaybackIndex_ + 1)
+                    .arg(resultPlaybackOrder_.size()));
+                updateResultReviewMarker(/*redraw=*/false);
+            }
+        } else if (displayPct != lastSimStatusPct_) {
+            lastSimStatusPct_ = displayPct;
+            const int totalC = qMax(1, activeSimTrajectory_.totalContours);
+            int curC = qBound(1, static_cast<int>(std::round(simExactPct_ * (totalC - 1) / 100.0)) + 1, totalC);
+            if (activeSimTrajectory_.valid && !activeSimTrajectory_.samples.empty()) {
+                const auto it = std::lower_bound(
+                    activeSimTrajectory_.samples.begin(), activeSimTrajectory_.samples.end(), simExactPct_,
+                    [](const SimSample4Axis &s, double target) { return s.pct < target; });
+                const auto &refSample = (it == activeSimTrajectory_.samples.end())
+                    ? activeSimTrajectory_.samples.back()
+                    : *it;
+                curC = qBound(1, refSample.contourIndex + 1, totalC);
+            }
+            animStatus_->setText(QString("Part sim · %1% · %2/%3").arg(displayPct).arg(curC).arg(totalC));
+        }
+        updateDynamicSimFrame(simExactPct_);
+        if (reachedEnd) {
             animStatus_->setText("Complete · 100%");
             configureResultPlayback();
         }
@@ -1306,20 +1391,25 @@ void MainWindow::setupAnimationPanel() {
         if (resultPlaybackMode_ || partSimMode_) {
             if (resultPlaybackTimer_.isActive()) {
                 resultPlaybackTimer_.stop();
-                simRenderTimer_.stop();
+                viewer_->setSimulationPlaying(false);
                 controller_->setPlaybackBusy(false);
                 playBtn_->setText(QString::fromUtf8("▶ Simulate"));
                 configureResultPlayback();
             } else {
-                if (progressSlider_->value()>=100) {
+                if (progressSlider_->value() >= 100) {
                     simExactPct_ = 0.0;
+                    simInternalSliderUpdate_ = true;
                     progressSlider_->setValue(0);
+                    simInternalSliderUpdate_ = false;
                 } else {
                     simExactPct_ = static_cast<double>(progressSlider_->value());
                 }
+                simSliderSyncAccumSec_ = 0.0;
                 lastLoggedSimCollision_ = false;
+                lastSimStatusPct_ = -1;
+                simFrameClock_.start();
+                viewer_->setSimulationPlaying(true);
                 resultPlaybackTimer_.start();
-                simRenderTimer_.start();
                 controller_->setPlaybackBusy(true);
                 playBtn_->setText(QString::fromUtf8("⏸ Pause"));
                 updateDynamicSimFrame(simExactPct_);
@@ -1354,15 +1444,17 @@ void MainWindow::setupAnimationPanel() {
             [this](int val) { animController_->setSpeed(val / 10.0); });
 
     connect(progressSlider_, &QSlider::valueChanged, this, [this](int val) {
+        if (simInternalSliderUpdate_) return;
         if (resultPlaybackMode_ || partSimMode_) {
-            if (!simUpdatingSlider_) {
-                simExactPct_ = static_cast<double>(val);
-            }
+            simExactPct_ = static_cast<double>(val);
+            simSliderSyncAccumSec_ = 0.0;
+            lastSimStatusPct_ = val;
+            const bool renderDynamic = (val > 0 || resultPlaybackTimer_.isActive());
             if (resultPlaybackMode_) {
                 resultPlaybackIndex_ = resultPlaybackOrder_.empty() ? 0 :
                     static_cast<int>(std::round(val * (resultPlaybackOrder_.size() - 1) / 100.0));
                 animStatus_->setText(QString("Review · %1% · %2/%3").arg(val).arg(resultPlaybackOrder_.empty() ? 0 : resultPlaybackIndex_ + 1).arg(resultPlaybackOrder_.size()));
-                updateResultReviewMarker();
+                updateResultReviewMarker(/*redraw=*/!renderDynamic);
             } else {
                 const int totalC = qMax(1, activeSimTrajectory_.totalContours);
                 const int curC = qBound(1, static_cast<int>(std::round(val * (totalC - 1) / 100.0)) + 1, totalC);
@@ -1370,7 +1462,7 @@ void MainWindow::setupAnimationPanel() {
                     ? QStringLiteral("Idle · 0%")
                     : QString("Part sim · %1% · %2/%3").arg(val).arg(curC).arg(totalC));
             }
-            if (val > 0 || resultPlaybackTimer_.isActive()) {
+            if (renderDynamic) {
                 updateDynamicSimFrame(simExactPct_);
             } else {
                 viewer_->clearDynamicSimulationPose();
@@ -2082,6 +2174,12 @@ void MainWindow::setupControllerConnections() {
         updateStatus();
     });
 
+    connect(controller_, &DocumentController::projectNotice, this, [this](const QString &msg) {
+        if (!msg.isEmpty()) {
+            logWidget_->appendLog(msg, LogWidget::Warning);
+        }
+    });
+
     connect(controller_, &DocumentController::dirtyStateChanged, this, [this](bool dirty) {
         setWindowTitle(formatProductWindowTitle(controller_->projectFilename(), dirty, uiLanguage_));
     });
@@ -2308,15 +2406,26 @@ void MainWindow::refreshLayerBindings() {
     const auto active=std::find_if(parts.begin(),parts.end(),[&](const auto &part){return part.id==workspace.partId;});
     if(!workspace.resultContext && !displayedCamScene_ && active!=parts.end() && (!controller_->hasToolpaths() || controller_->layerPreviewBlocked())) {
         std::map<int,QColor> colors;
+        std::set<int> layer1FeatureIds;
         const auto& part=*active;
+        const auto& layers=controller_->layerProject().layers;
         for(const auto& f:controller_->doc().features.features) {
             const auto ref=std::find_if(part.contours.begin(),part.contours.end(),[&](const auto& c){return c.localId==std::to_string(f.id);});
             if(ref==part.contours.end())continue;
-            const auto& layers=controller_->layerProject().layers;
+            if(ref->layerId==layerId(1))layer1FeatureIds.insert(f.id);
             const auto layer=std::find_if(layers.begin(),layers.end(),[&](const auto& l){return l.id==ref->layerId;});
             if(layer!=layers.end())colors[f.id]=QColor(QString::fromStdString(layer->color));
         }
         viewer_->setSourceLayerColors(colors);
+        const auto libIt = std::find_if(controller_->doc().library.begin(), controller_->doc().library.end(),
+            [&](const auto &lp) { return lp.id == workspace.partId; });
+        if (layers[1].intent == LayerIntent::Cut &&
+            (libIt == controller_->doc().library.end() || !libIt->appliedProcessLabels.has_value())) {
+            viewer_->applyHBeamRootLayer2VisualSplit(
+                controller_->doc().profile, controller_->doc().features, colors,
+                controller_->doc().processLabels, layer1FeatureIds,
+                QColor(QString::fromStdString(layers[1].color)));
+        }
     }
     if (!workspace.resultContext && displayedCamScene_)
         viewer_->highlightContours(std::set<ContourRef>(workspace.selected.begin(), workspace.selected.end()));
@@ -2339,10 +2448,12 @@ void MainWindow::refreshLayerBindings() {
 
 void MainWindow::stopResultPlayback(bool resetPosition) {
     resultPlaybackTimer_.stop();
-    simRenderTimer_.stop();
+    viewer_->setSimulationPlaying(false);
+    lastSimStatusPct_ = -1;
     if (resetPosition) {
         resultPlaybackIndex_ = 0;
         simExactPct_ = 0.0;
+        simSliderSyncAccumSec_ = 0.0;
         progressSlider_->setValue(0);
         animStatus_->setText("Idle · 0%");
         viewer_->clearDynamicSimulationPose();
@@ -2370,11 +2481,11 @@ void MainWindow::configureResultPlayback() {
        currentOwner!=resultPlaybackResultId_) {
         const bool wasPlaying=resultPlaybackTimer_.isActive();
         resultPlaybackTimer_.stop();
-        simRenderTimer_.stop();
+        viewer_->setSimulationPlaying(false);
         viewer_->clearDynamicSimulationPose();
         resultPlaybackMode_=false;partSimMode_=false;
         resultPlaybackOrder_.clear();resultPlaybackAllOrder_.clear();
-        resultContourSelection_.clear();resultPlaybackIndex_=0;simExactPct_=0.0;
+        resultContourSelection_.clear();resultPlaybackIndex_=0;simExactPct_=0.0;simSliderSyncAccumSec_=0.0;lastSimStatusPct_=-1;
         simTrajectoryKey_.clear();activeSimTrajectory_={};
         resultPlaybackResultId_=currentOwner;
         resultPlaybackGeneration_=controller_->layerProject().generation;
@@ -2462,20 +2573,20 @@ void MainWindow::configureResultPlayback() {
     updateResultReviewMarker();
 }
 
-void MainWindow::updateResultReviewMarker() {
+void MainWindow::updateResultReviewMarker(bool redraw) {
     if(!resultPlaybackMode_||resultPlaybackOrder_.empty())return;
     const auto index=qBound(0,resultPlaybackIndex_,static_cast<int>(resultPlaybackOrder_.size())-1);
     viewer_->showResultContourState(resultPlaybackAllOrder_,resultContourSelection_,
-        progressSlider_->value()>0||resultPlaybackTimer_.isActive()?QString::fromStdString(resultPlaybackOrder_[index]):QString(),false);
+        progressSlider_->value()>0||resultPlaybackTimer_.isActive()?QString::fromStdString(resultPlaybackOrder_[index]):QString(),false,redraw);
 }
 
 void MainWindow::updateDynamicSimFrame(double exactPct) {
     if (!activeSimTrajectory_.valid) return;
-    const SimPose4Axis pose = evaluateSimPose(activeSimTrajectory_, exactPct);
+    const SimPose4Axis pose = evaluateSimPose(activeSimTrajectory_, exactPct, /*includeCompletedTrails=*/false);
     if (!pose.valid) return;
     viewer_->applyDynamicSimulationPose(
+        activeSimTrajectory_,
         pose,
-        activeSimTrajectory_.travelLinks,
         QString::fromStdString(activeSimTrajectory_.headModel));
     if (pose.headCollision) {
         animStatus_->setText(QStringLiteral("⚠ Collision · %1%").arg(static_cast<int>(std::round(exactPct))));
@@ -3220,6 +3331,65 @@ void MainWindow::applyUiLanguage(UiLanguage lang) {
         partsListWidget_->applyLanguage(lang);
     }
     updateStatus();
+}
+
+void MainWindow::setViewportFullscreen(bool enabled) {
+    if (viewportFullscreen_ == enabled) {
+        if (viewer_) viewer_->setViewportFullscreenState(enabled);
+        return;
+    }
+    if (enabled) {
+        preFullscreenMaximized_ = isMaximized();
+        if (!preFullscreenMaximized_) {
+            preFullscreenGeometry_ = geometry();
+        }
+        viewportFullscreen_ = true;
+        if (titleBar_) titleBar_->hide();
+        if (ribbonToolbar_) ribbonToolbar_->hide();
+        if (partsListWidget_) partsListWidget_->hide();
+        if (layerPanel_) layerPanel_->hide();
+        if (bottomPanes_) bottomPanes_->hide();
+        if (statusBarWidget_) statusBarWidget_->hide();
+        if (workspace_ && workspace_->layout()) workspace_->layout()->setSpacing(0);
+        if (center_ && center_->layout()) center_->layout()->setSpacing(0);
+        if (viewportRegion_ && viewportRegion_->layout()) {
+            viewportRegion_->layout()->setContentsMargins(0, 0, 0, 0);
+        }
+        if (isVisible()) {
+            showFullScreen();
+        } else {
+            setWindowState(windowState() | Qt::WindowFullScreen);
+        }
+    } else {
+        viewportFullscreen_ = false;
+        if (workspace_ && workspace_->layout()) workspace_->layout()->setSpacing(3);
+        if (center_ && center_->layout()) center_->layout()->setSpacing(4);
+        if (viewportRegion_ && viewportRegion_->layout()) {
+            viewportRegion_->layout()->setContentsMargins(1, 1, 1, 1);
+        }
+        if (titleBar_) titleBar_->show();
+        if (ribbonToolbar_) ribbonToolbar_->show();
+        if (partsListWidget_) partsListWidget_->show();
+        if (layerPanel_) layerPanel_->show();
+        if (bottomPanes_) bottomPanes_->show();
+        if (statusBarWidget_) statusBarWidget_->show();
+        if (isVisible()) {
+            if (preFullscreenMaximized_) {
+                showMaximized();
+            } else {
+                showNormal();
+                if (preFullscreenGeometry_.isValid()) setGeometry(preFullscreenGeometry_);
+            }
+        } else {
+            setWindowState(windowState() & ~Qt::WindowFullScreen);
+        }
+    }
+    if (viewer_) {
+        viewer_->setViewportFullscreenState(enabled);
+        if (placementStrip_ && placementStrip_->isVisible()) placementStrip_->raise();
+        if (animToolbar_) animToolbar_->raise();
+        viewer_->update();
+    }
 }
 
 namespace {

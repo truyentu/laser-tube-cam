@@ -54,8 +54,19 @@ inline constexpr double kOpenTipExtensionLimitMm=25.0;
 // Canonical non-periodic domain; no seam representatives on open profiles.
 std::optional<std::pair<double,double>> camOpenFaceInterval(const CamProfile &,CamFace);
 std::pair<double,double> camOpenFaceStockInterval(const CamProfile &,CamFace);
+// Effective +Z root fillet radius realized by OCCT open-section extrusion (0 when R=0 or clipped).
+double camOpenWebFilletRadiusMm(const CamProfile &);
+// Safe 4-axis anti-collision clearance from inner flange wall along HBeam/TSteel Web R-fillet.
+double camOpenWebFilletClearanceMm(const CamProfile &);
+// Active cuttable Web chart interval [sLo, sHi] climbing across root fillet R up to safe clearance.
+std::pair<double,double> camOpenWebActiveInterval(const CamProfile &);
+// Exact +Z surface coordinate z(y) on HBeam/TSteel Web (flat web + curved R-fillet cylinder).
+double camOpenWebFilletZ(const CamProfile &, double y);
+// Local transverse curvature |d²z/ds²| at chart coordinate s on HBeam/TSteel Web R-fillet (0 on flats).
+double camOpenWebFilletCurvatureAtS(const CamProfile &, double sMm);
 Result<double, CamPathError> camProfilePerimeter(const CamProfile &);
 double camTransverseCurvatureMax(const CamProfile &);
+double camSegmentTransverseCurvatureMax(const CamProfile &, const ChartCurve &);
 double camEllipseArcLength(double majorRadius, double minorRadius, double theta);
 // Support of the centered section in transverse direction (ky,kz).
 double camSectionSupport(const CamProfile &, double ky, double kz);

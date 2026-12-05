@@ -22,8 +22,7 @@ std::vector<Zone> zones(const CamProfile &p,const ProcessLabelsConfig &c) {
   if(camIsChannelLike(p.kind)){const bool hot=(p.kind==CamProfileKind::HotRolledChannel||p.cornerRadiusMm>0);const double b=std::min(hot?c.hotRolledUBoundaryMm:c.uBoundaryMm,.45*w),a=std::min(hot?c.hotRolledUWingMm:c.uWingMm,.45*h);
     return {{0,h-a,false},{h-a,h+b,true},{h+b,h+w-b,false},{h+w-b,h+w+a,true},{h+w+a,2*h+w,false}};}
   if(p.kind==CamProfileKind::FlatSteel)return {{0,w,false}};
-  const double d=effectiveWebThicknessMm(p),r=p.cornerRadiusMm;
-  const double root=std::min(.85*w,c.hBeamCustom?d+c.hBeamCoeffN*r+2*c.hBeamExtraXMm:r>=.5*d?2*d:d+r),half=root/2;
+  const double root=hBeamRootZoneWidthMm(p,c,false),half=root/2;
   if(p.kind==CamProfileKind::TSteel) {
     return {{0,w/2-half,false},{w/2-half,w/2+half,true},{w/2+half,w,false},{w,w+h-p.wallMm,false}};
   }
@@ -35,26 +34,58 @@ std::optional<SourceCurve> clip(const CamProfile &p,const SourceCurve &c,const Z
   auto out=c;
   if(auto line=std::get_if<SourceLine2D>(&out.geometry)) {
     const auto original=*line;const double ds=original.end.y-original.start.y;
+    if(c.face == CamFace::Web) {
+      const double sMin = std::min(original.start.y, original.end.y);
+      const double sMax = std::max(original.start.y, original.end.y);
+      if (sMin >= z.low - tol::roundTrip && sMax <= z.high + tol::roundTrip) return out;
+    }
     if(std::abs(ds)<=tol::parallel)return std::nullopt;
     double a=(z.low-original.start.y)/ds,b=(z.high-original.start.y)/ds;if(a>b)std::swap(a,b);
     a=std::max(0.,a);b=std::min(1.,b);if(b-a<=tol::parallel)return std::nullopt;
     line->start=original.start+(original.end-original.start)*a;line->end=original.start+(original.end-original.start)*b;
+    if((line->end - line->start).length() <= tol::coincident * 1.5) return std::nullopt;
   } else if(auto edge=std::get_if<SourceEdge3D>(&out.geometry)) {
     if(!c.face)throw LayerError("Open CAD cutoff is missing its mold face");
-    const auto original=*edge;edge->samples.clear();edge->parameters.clear();
+    const auto original=*edge;
+    if(*c.face == CamFace::Web && original.samples.size() >= 2) {
+      double sMin = std::numeric_limits<double>::infinity();
+      double sMax = -std::numeric_limits<double>::infinity();
+      for (const auto &pt : original.samples) {
+        const double sv = coordinate(p, pt, *c.face);
+        sMin = std::min(sMin, sv);
+        sMax = std::max(sMax, sv);
+      }
+      if (sMin >= z.low - tol::roundTrip && sMax <= z.high + tol::roundTrip) {
+        return out;
+      }
+    }
+    edge->samples.clear();edge->parameters.clear();
     for(std::size_t i=1;i<original.samples.size();++i) {
       const auto v=original.samples[i-1],d=original.samples[i]-v;
       const double s=coordinate(p,v,*c.face),ds=coordinate(p,original.samples[i],*c.face)-s;
       if(std::abs(ds)<=tol::parallel)continue;
       double a=(z.low-s)/ds,b=(z.high-s)/ds;if(a>b)std::swap(a,b);a=std::max(0.,a);b=std::min(1.,b);if(b-a<=tol::parallel)continue;
       const auto add=[&](double t){const auto xyz=v+d*t;const double param=original.parameters[i-1]+(original.parameters[i]-original.parameters[i-1])*t;
-        if(edge->samples.empty()||(edge->samples.back()-xyz).length()>tol::parallel){edge->samples.push_back(xyz);edge->parameters.push_back(param);}};
+        if(edge->samples.empty()||(edge->samples.back()-xyz).length()>tol::coincident*1.5){edge->samples.push_back(xyz);edge->parameters.push_back(param);}};
       add(a);add(b);
     }
     if(edge->samples.size()<2)return std::nullopt;
+    const double sSpan = std::abs(coordinate(p, edge->samples.back(), *c.face) - coordinate(p, edge->samples.front(), *c.face));
+    const double xSpan = std::abs(edge->samples.back().x - edge->samples.front().x);
+    if(std::hypot(xSpan, sSpan) <= tol::coincident * 1.5) return std::nullopt;
   } else throw LayerError("Unsupported canonical cutoff primitive for process differentiation");
   return out;
 }
+}
+double hBeamRootZoneWidthMm(const CamProfile &p, const ProcessLabelsConfig &config, bool forceCustomFormula) {
+  const double w = std::max(0.0, p.widthMm);
+  const double d = effectiveWebThicknessMm(p);
+  const double r = std::max(0.0, p.cornerRadiusMm);
+  const bool useCustom = forceCustomFormula || config.hBeamCustom;
+  const double raw = useCustom
+      ? (d + config.hBeamCoeffN * r + 2.0 * config.hBeamExtraXMm)
+      : (r >= 0.5 * d ? 2.0 * d : d + r);
+  return std::clamp(raw, 0.0, 0.85 * w);
 }
 bool applyProcessDifferentiation(LibraryPart &source,LayerPart &binding,const ProcessLabelsConfig &config) {
   if(!source.profile.isOpenProfile())return false;

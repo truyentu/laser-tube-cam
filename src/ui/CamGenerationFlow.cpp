@@ -78,13 +78,16 @@ CamPathPresentation DocumentController::camPathPresentation() const {
         }
         constexpr std::size_t kPresentationSampleBudget = 1000000;
         out.cache = found->second;
-        if (presentationCache_.lock() == out.cache && presentationScene_) {
+        if (presentationCache_.lock() == out.cache && presentationScene_ &&
+            presentationProcessLabels_ == doc_.processLabels &&
+            presentationLayers_ == request.layers) {
             out.scene = presentationScene_;
             return out;
         }
         auto scene = buildCamPathScene(request.part, request.layers,
                                              *cache.raw, *cache.crafted,
-                                             kPresentationSampleBudget);
+                                             kPresentationSampleBudget,
+                                             &doc_.processLabels);
         if (scene.isErr()) {
             out.unavailableReason = QString::fromStdString(scene.error().path + ": " + scene.error().message);
             return out;
@@ -92,6 +95,8 @@ CamPathPresentation DocumentController::camPathPresentation() const {
         out.scene = std::make_shared<const CamPathScene>(scene.takeValue());
         presentationCache_ = out.cache;
         presentationScene_ = out.scene;
+        presentationProcessLabels_ = doc_.processLabels;
+        presentationLayers_ = request.layers;
     } catch (const std::exception &error) {
         out.unavailableReason = QString::fromUtf8(error.what());
     }

@@ -135,7 +135,7 @@ FIELDS(ChartArc, F(start); F(end); F(center); F(radiusMm); F(sweepDeg))
 FIELDS(CamPathSegment, F(curve); F(role); F(sourceKey); F(approximationBoundMm))
 FIELDS(CamContourPath, F(contour); F(layerId); F(intent); F(closed); F(segments); F(innerWallProjection))
 FIELDS(CamSourcePaths, F(partId); F(stamp); F(layerRevision); F(producerSignature); F(profile); F(paths); F(sourceDigest))
-FIELDS(JobSourceProvenance, F(partId); F(topologyEpoch); F(geometryRevision); F(craftRevision); F(profile); F(craft); F(contours); OPT(contourVectors, std::optional<ContourVectorProfile>{}); OPT(smartFeatures, std::vector<SmartDrawFeature>{}); OPT(authoredLengthMm, 0.0); OPT(originPartId, std::string{}); OPT(preCorrectionProfile, std::optional<CamProfile>{}); OPT(partCorrections, std::vector<PartCorrectionStep>{}))
+FIELDS(JobSourceProvenance, F(partId); F(topologyEpoch); F(geometryRevision); F(craftRevision); F(profile); F(craft); F(contours); OPT(contourVectors, std::optional<ContourVectorProfile>{}); OPT(smartFeatures, std::vector<SmartDrawFeature>{}); OPT(authoredLengthMm, 0.0); OPT(originPartId, std::string{}); OPT(preCorrectionProfile, std::optional<CamProfile>{}); OPT(partCorrections, std::vector<PartCorrectionStep>{}); OPT(hasAppliedProcessLabels, false))
 FIELDS(CamJobSource, F(captured); F(kind); F(sourceDigest))
 FIELDS(CamJob, F(scope); F(projectId); F(layerRevision); F(producerSignature); F(layers); F(sources); F(paths); F(results))
 #undef FIELDS
@@ -147,7 +147,7 @@ template<class T> void read(const json &, T &, const std::string &);
 struct Writer {
   json value = json::object();
   template<class T> void operator()(const char *name, const T &field) {
-    if constexpr(std::is_same_v<T,bool>)if((std::string_view(name)=="flipZ"||std::string_view(name)=="coEdgeWithPrev"||std::string_view(name)=="authoredInSmartDraw"||std::string_view(name)=="hasEndCutoffs")&&!field)return;
+    if constexpr(std::is_same_v<T,bool>)if((std::string_view(name)=="flipZ"||std::string_view(name)=="coEdgeWithPrev"||std::string_view(name)=="authoredInSmartDraw"||std::string_view(name)=="hasEndCutoffs"||std::string_view(name)=="hasAppliedProcessLabels")&&!field)return;
     if constexpr(std::is_same_v<T,double>)if(std::string_view(name)=="authoredLengthMm"&&field<=0.0)return;
     if constexpr(std::is_same_v<T,std::optional<ProcessLabelsConfig>>)if(!field)return;
     if constexpr(std::is_same_v<T,std::vector<std::string>>)if(std::string_view(name)=="processBaseLayers"&&field.empty())return;

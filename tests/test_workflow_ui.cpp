@@ -152,8 +152,11 @@ TEST(WorkflowUi, SelectedReviewAndSpeedSeekStopAreReadOnly) {
       Q_ARG(QString,QString::fromStdString(id)),Q_ARG(QString,contour)));
   EXPECT_TRUE(window.findChild<QLabel*>("playbackScope")->text().contains("Selected 1"));
   auto *speed=window.findChild<QComboBox*>("reviewSpeed");ASSERT_NE(speed,nullptr);
-  ASSERT_EQ(speed->count(),3);EXPECT_EQ(speed->itemData(2).toInt(),4);
-  speed->setCurrentIndex(2);
+  ASSERT_EQ(speed->count(),6);
+  EXPECT_DOUBLE_EQ(speed->itemData(0).toDouble(),0.1);
+  EXPECT_DOUBLE_EQ(speed->itemData(3).toDouble(),1.0);
+  EXPECT_DOUBLE_EQ(speed->itemData(5).toDouble(),4.0);
+  speed->setCurrentIndex(speed->findData(4.0));
   auto *seek=window.findChild<QSlider*>("reviewProgress");ASSERT_NE(seek,nullptr);
   seek->setValue(67);EXPECT_EQ(seek->value(),67);
   auto *play=window.findChild<QPushButton*>("reviewPlay");ASSERT_NE(play,nullptr);
@@ -194,7 +197,8 @@ TEST(WorkflowUi, EmptyManualFinishAndDuplicateSelectionAreNoOps) {
 }
 TEST(WorkflowUi, ReviewTimerUsesSpeedAndCompletionRestartAndPauseRetainPosition) {
   MainWindow window;createResult(window);auto *c=window.findChild<DocumentController*>();
-  auto *speed=window.findChild<QComboBox*>("reviewSpeed");ASSERT_NE(speed,nullptr);speed->setCurrentIndex(2);
+  auto *speed=window.findChild<QComboBox*>("reviewSpeed");ASSERT_NE(speed,nullptr);
+  const int idx4x=speed->findData(4.0);ASSERT_GE(idx4x,0);speed->setCurrentIndex(idx4x);
   auto *seek=window.findChild<QSlider*>("reviewProgress");ASSERT_NE(seek,nullptr);
   auto *play=window.findChild<QPushButton*>("reviewPlay");ASSERT_NE(play,nullptr);
   const auto before=c->layerProject();seek->setValue(100);play->click();EXPECT_EQ(seek->value(),0);

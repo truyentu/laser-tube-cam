@@ -22,18 +22,23 @@ Result<std::size_t, CamPathError> checkedSubdivisions(
     const auto valid = validateChartCurve(profile, segment.curve);
     if (valid.isErr()) return Out::err(valid.error());
     double speed = 0.0, acceleration = 0.0;
+    double transverseSpeed = 0.0;
     std::visit([&](const auto &curve) {
         if constexpr (requires { curve.radiusMm; }) {
             const double omega = std::abs(curve.sweepDeg) * std::numbers::pi / 180.0;
             speed = curve.radiusMm * omega;
+            transverseSpeed = speed;
             acceleration = speed * omega;
             acceleration += speed * speed / (curve.radiusMm * curve.radiusMm);
         } else {
             speed = std::hypot(curve.end.chart.xMm - curve.start.chart.xMm,
                                curve.end.chart.sMm - curve.start.chart.sMm);
+            transverseSpeed = camIsOpenProfile(profile)
+                ? std::abs(curve.end.chart.sMm - curve.start.chart.sMm)
+                : speed;
         }
     }, segment.curve);
-    acceleration += speed * speed * camTransverseCurvatureMax(profile);
+    acceleration += transverseSpeed * transverseSpeed * camSegmentTransverseCurvatureMax(profile, segment.curve);
     const double chord = intent == LayerIntent::Cut ? tol::chordCut : tol::chordEngrave;
     const double subdivisions = std::ceil(std::max({1.0, speed / tol::maxSegment,
         std::sqrt(acceleration / (8.0 * chord))}));

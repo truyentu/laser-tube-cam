@@ -70,8 +70,15 @@ public:
     void highlightResultPlacement(const QString& placementId);
     void setMergePlacementRange(bool active,const std::vector<std::string>& ids);
     void showResultContourState(const std::vector<std::string>& order,
-        const std::set<std::string>& selected, const QString& active, bool manual);
+        const std::set<std::string>& selected, const QString& active, bool manual,
+        bool redraw = true);
     void setSourceLayerColors(const std::map<int,QColor>& colors);
+    void applyHBeamRootLayer2VisualSplit(const TubeProfile& profile,
+                                         const FeatureList& features,
+                                         const std::map<int, QColor>& colors,
+                                         const ProcessLabelsConfig& processLabels,
+                                         const std::set<int>& layer1FeatureIds = {},
+                                         const QColor& layer2CutColor = QColor("#FFFF00"));
 
     // Selection highlight (multi-select)
     void highlightFeatures(const std::set<int>& featureIds);
@@ -89,12 +96,14 @@ public:
     void setShowFeatureLabels(bool visible);
     // Boundary traversal starts only; independent of future authored Craft intent.
     void setShowPathStarts(bool visible);
+    bool showPathStarts() const;
     void setViewPreset(const QString& preset);
     void setTubeKitCamViewPreset(const QString& preset);
     void setViewContext(const QString& token,bool available);
     void setViewOverlayData(const ViewInventory&,std::shared_ptr<const CamPathScene>);
     void setViewOverlay(const QString& name,bool visible);
     void setMeasureMode(bool active);
+    bool isMeasureMode() const;
     bool acceptMeasurePoint(const Vec3& point);
     QJsonObject viewToolDiagnostics() const;
     void setCraftPickContext(const QString &,bool available);
@@ -115,6 +124,8 @@ public:
     bool isViewportGradientEnabled() const;
     void setShowChuckDeadZone(bool visible);
     bool showChuckDeadZone() const;
+    void setViewportFullscreenState(bool active);
+    bool isViewportFullscreen() const;
     // C187: read-only semi-transparent red bands for Mach3WPF Flow 2B bend exclusion zones (no-op when empty).
     void setBendExclusionZones(const std::vector<std::pair<double, double>> &zones, double tubeRadiusMm);
     const std::vector<std::pair<double, double>> &bendExclusionZones() const;
@@ -132,6 +143,10 @@ public:
     void applyDynamicSimulationPose(const SimPose4Axis &pose,
                                     const std::vector<SimPolylineChain> &travelLinks,
                                     const QString &headModel = QStringLiteral("BC.BM03E.1002"));
+    void applyDynamicSimulationPose(const SimTrajectory4Axis &traj,
+                                    const SimPose4Axis &pose,
+                                    const QString &headModel = QStringLiteral("BC.BM03E.1002"));
+    void setSimulationPlaying(bool playing);
     void clearDynamicSimulationPose();
     QJsonObject simulationDiagnostics() const;
 
@@ -171,6 +186,8 @@ signals:
     void autoNestRequested();
     void rapidOverlayToggled(bool enabled);
     void chuckDisplayToggled(bool enabled);
+    void pathStartsToggled(bool enabled);
+    void fullscreenToggleRequested(bool active);
     void viewportPresetChanged(ltc::ViewportBgPreset preset, bool isLight);
 
 protected:
@@ -194,6 +211,10 @@ private:
     void refreshPlacedViewPaths();
     void updateMeasurePreview(const Vec3&);
     void updateWrapPreview(const Vec3&, bool shiftAlternate);
+    void applyDynamicSimulationPoseImpl(const SimTrajectory4Axis *trajOrNull,
+                                        const SimPose4Axis &pose,
+                                        const std::vector<SimPolylineChain> &travelLinks,
+                                        const QString &headModel);
     class Impl;
     Impl* impl_;
 };

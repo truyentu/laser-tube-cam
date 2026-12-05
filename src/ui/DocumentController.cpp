@@ -319,6 +319,7 @@ bool DocumentController::restoreSnapshot(const DocumentSnapshot &snapshot, QStri
 void DocumentController::replaceValidatedDocument(DocumentSnapshot snapshot) {
   auto restored=std::move(snapshot.document);
   cancelCamGeneration();restored.camCache.clear();
+  presentationScene_.reset();presentationCache_.reset();
   restored.layerProject.generation = doc_.layerProject.generation + 1;
   if(snapshot.dirty&&restored.layerProject.contentRevision==0)restored.layerProject.contentRevision=1;
   doc_ = std::move(restored);
@@ -447,9 +448,15 @@ bool DocumentController::commitPartCorrection(
   if (doc_.layerProject.contentRevision == std::numeric_limits<std::uint64_t>::max())
     return fail(QStringLiteral("Project revision capacity reached"));
 
+  for (auto &result : candidate.layerProject.results) {
+    const bool affected = std::any_of(result.partIds.begin(), result.partIds.end(),
+        [&](const auto &partId) { return affectedParts.contains(partId); });
+    if (affected) result.stale.insert("PartCorrectionChanged");
+  }
+
   bool changed = false;
   try {
-    changed = capturePortableProject(candidate).project != capturePortableProject(doc_).project;
+    changed = capturePortableProject(candidate).project.parts != capturePortableProject(doc_).project.parts;
   } catch (const std::exception &exception) {
     return fail(QString::fromUtf8(exception.what()));
   }
@@ -460,11 +467,6 @@ bool DocumentController::commitPartCorrection(
 
   candidate.layerProject.generation = doc_.layerProject.generation;
   candidate.layerProject.contentRevision = doc_.layerProject.contentRevision + 1;
-  for (auto &result : candidate.layerProject.results) {
-    const bool affected = std::any_of(result.partIds.begin(), result.partIds.end(),
-        [&](const auto &partId) { return affectedParts.contains(partId); });
-    if (affected) result.stale.insert("PartCorrectionChanged");
-  }
   for (const auto &partId : affectedParts) candidate.camCache.erase(partId);
   candidate.pipelineState.invalidateFrom(PipelineStage::Toolpath);
   doc_ = std::move(candidate);
@@ -1086,10 +1088,25 @@ bool DocumentController::autoNest(NestRequest request,QString *error) {
     request.parts.push_back(std::move(part));
   }
   const auto before=doc_.layerProject.results;
+  auto candidateDoc = doc_;
   std::string message;
-  if (!buildAutoNest(doc_.layerProject,request,&message)) { if (error) *error=QString::fromStdString(message); return false; }
+  if (!buildAutoNest(candidateDoc.layerProject,request,&message)) { if (error) *error=QString::fromStdString(message); return false; }
+  for (auto &res : candidateDoc.layerProject.results) {
+    if (res.locked || !res.stale.empty() || res.placementItems.empty()) continue;
+    if (auto safe = ::ltc::sortResultPhysicallySafe(candidateDoc, res.id)) {
+      res.order = std::move(safe->order);
+    }
+  }
   nestSessions[this]=request;
-  if(beforeSnapshot.document.layerProject.contentRevision==doc_.layerProject.contentRevision)return true;
+  if (candidateDoc.layerProject.results == before) return true;
+  if (candidateDoc.layerProject.contentRevision == doc_.layerProject.contentRevision) {
+    if (candidateDoc.layerProject.contentRevision == std::numeric_limits<std::uint64_t>::max()) {
+      if (error) *error = "Project revision capacity reached";
+      return false;
+    }
+    ++candidateDoc.layerProject.contentRevision;
+  }
+  doc_.layerProject = std::move(candidateDoc.layerProject);
   storeActiveSource();
   for(const auto &result:doc_.layerProject.results) {
     const auto old=std::find_if(before.begin(),before.end(),[&](const auto &r){return r.id==result.id;});
@@ -1273,6 +1290,11 @@ bool DocumentController::placeManualResult(const std::string &resultId, const st
   if (!::ltc::placeManualResult(doc_.layerProject, resultKey, partKey, length, contours, &message,profiles,sources)) {
     if (error) *error = QString::fromStdString(message); return false;
   }
+  if (auto safe = ::ltc::sortResultPhysicallySafe(doc_, resultKey)) {
+    auto rIt = std::find_if(doc_.layerProject.results.begin(), doc_.layerProject.results.end(),
+                            [&](const auto &r) { return r.id == resultKey; });
+    if (rIt != doc_.layerProject.results.end()) rIt->order = std::move(safe->order);
+  }
   storeActiveSource(); captureResultInputs(doc_,resultKey);
   pushUndoSnapshot(beforeSnapshot,beforeWorkspace);
   setDirty(true); emit layersChanged(); emit documentChanged(); return true;
@@ -1287,6 +1309,11 @@ bool DocumentController::moveManualPlacement(const std::string &resultId,
   if (!::ltc::moveManualPlacement(doc_.layerProject, resultId, placementId, delta, &message,profiles,sources)) {
     if (error) *error = QString::fromStdString(message); return false;
   }
+  if (auto safe = ::ltc::sortResultPhysicallySafe(doc_, resultId)) {
+    auto rIt = std::find_if(doc_.layerProject.results.begin(), doc_.layerProject.results.end(),
+                            [&](const auto &r) { return r.id == resultId; });
+    if (rIt != doc_.layerProject.results.end()) rIt->order = std::move(safe->order);
+  }
   pushUndoSnapshot(beforeSnapshot,beforeWorkspace);
   setDirty(true); emit layersChanged(); emit documentChanged(); return true;
 }
@@ -1299,6 +1326,11 @@ bool DocumentController::removeManualPlacement(const std::string &resultId,
   const auto sources=resultSourceParts(doc_);const auto profiles=resultProfiles(sources);
   if (!::ltc::removeManualPlacement(doc_.layerProject, resultId, placementId, &message,profiles,sources)) {
     if (error) *error = QString::fromStdString(message); return false;
+  }
+  if (auto safe = ::ltc::sortResultPhysicallySafe(doc_, resultId)) {
+    auto rIt = std::find_if(doc_.layerProject.results.begin(), doc_.layerProject.results.end(),
+                            [&](const auto &r) { return r.id == resultId; });
+    if (rIt != doc_.layerProject.results.end()) rIt->order = std::move(safe->order);
   }
   storeActiveSource();captureResultInputs(doc_,resultId);
   pushUndoSnapshot(beforeSnapshot,beforeWorkspace);
@@ -1315,6 +1347,13 @@ bool DocumentController::rotateManualPlacement(const std::string &resultId,
   if (!::ltc::rotateManualPlacement(doc_.layerProject, resultId, placementId, deltaDeg, &message,profiles,sources)) {
     if (error) *error = QString::fromStdString(message); return false;
   }
+  if (revision != doc_.layerProject.contentRevision) {
+    if (auto safe = ::ltc::sortResultPhysicallySafe(doc_, resultId)) {
+      auto rIt = std::find_if(doc_.layerProject.results.begin(), doc_.layerProject.results.end(),
+                              [&](const auto &r) { return r.id == resultId; });
+      if (rIt != doc_.layerProject.results.end()) rIt->order = std::move(safe->order);
+    }
+  }
   pushUndoSnapshot(beforeSnapshot,beforeWorkspace);
   if(revision!=doc_.layerProject.contentRevision){setDirty(true); emit layersChanged(); emit documentChanged();} return true;
 }
@@ -1323,6 +1362,11 @@ bool DocumentController::flipManualPlacement(const std::string &id,const std::st
   const auto before=captureSnapshot();const auto workspace=layerWorkspace_;
   const auto sources=resultSourceParts(doc_);const auto profiles=resultProfiles(sources);std::string message;
   if(!::ltc::flipManualPlacement(doc_.layerProject,id,pid,profiles,&message,sources)){if(error)*error=QString::fromStdString(message);return false;}
+  if (auto safe = ::ltc::sortResultPhysicallySafe(doc_, id)) {
+    auto rIt = std::find_if(doc_.layerProject.results.begin(), doc_.layerProject.results.end(),
+                            [&](const auto &r) { return r.id == id; });
+    if (rIt != doc_.layerProject.results.end()) rIt->order = std::move(safe->order);
+  }
   captureResultInputs(doc_,id);pushUndoSnapshot(before,workspace);setDirty(true);emit layersChanged();emit documentChanged();return true;
 }
 std::optional<MergeDraft> DocumentController::prepareManualMerge(
@@ -1843,9 +1887,10 @@ bool DocumentController::setProcessLabels(const ProcessLabelsConfig &config,QStr
     if(!std::isfinite(v)||v<0)return fail("Use finite, nonnegative process label values");
   if(doc_.processLabels==config)return true;
   if(doc_.layerProject.contentRevision==std::numeric_limits<std::uint64_t>::max())return fail("Project revision capacity reached");
-  auto before=captureSnapshot();const auto workspace=layerWorkspace_;doc_.processLabels=config;++doc_.layerProject.contentRevision;
-  pushUndoSnapshot(before,workspace);
-  setDirty(true);emit documentChanged();return true;
+  auto before=captureSnapshot();const auto workspace=layerWorkspace_;const bool hadCam=!doc_.camCache.empty();doc_.processLabels=config;++doc_.layerProject.contentRevision;
+  presentationScene_.reset();
+  pushUndoSnapshot(before,workspace,hadCam);
+  setDirty(true);emit documentChanged();emit camPresentationChanged();return true;
 }
 bool DocumentController::applyProcessDifferentiation(QString *error) {
   const auto fail=[&](const QString &message){if(error)*error=message;return false;};
@@ -3322,10 +3367,18 @@ bool DocumentController::applySplitLongHoleScopes(
       const auto probeRes = applyPartCorrectionStep(probeSrc, probeBind, probeStep);
       if (!probeRes.success || !probeRes.changed) continue;
 
-      // Isolate all existing placements in all results that currently reference pid
+      // Isolate all existing placements in fresh results that currently reference pid.
+      // Already-stale results retain their original partId/resultInputs and simply
+      // record PartCorrectionChanged instead of replacing partId without a fresh stamp.
       std::string unsplitCloneId;
       int unsplitClonePlacements = 0;
       for (auto &res : candidate.layerProject.results) {
+        if (!res.stale.empty()) {
+          if (std::find(res.partIds.begin(), res.partIds.end(), pid) != res.partIds.end()) {
+            res.stale.insert("PartCorrectionChanged");
+          }
+          continue;
+        }
         bool resTouched = false;
         for (auto &pl : res.placementItems) {
           if (pl.partId != pid) continue;

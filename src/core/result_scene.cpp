@@ -39,6 +39,8 @@ std::optional<ResultScene> buildResultScene(const TubeDocument &doc,
     return fail("Result section profile is invalid");
   ResultScene scene;scene.resultId=resultId;scene.stock=*result->stock;
   scene.profile=anchor->profile;scene.profile.length=scene.stock.lengthMm;
+  scene.processLabels=doc.processLabels;
+  if(doc.layerProject.layers[1].intent==LayerIntent::Cut)scene.layer2CutColor=doc.layerProject.layers[1].color;
   std::set<std::string> contourKeys;
   for(const auto &placement:result->placementItems) {
     const auto *source=sourceFor(placement.partId);const auto *part=registryFor(placement.partId);
@@ -54,6 +56,7 @@ std::optional<ResultScene> buildResultScene(const TubeDocument &doc,
     item.flipZ=placement.flipZ;
     item.drawSpec=source->geometry.drawSpec;
     item.partCorrections=source->geometry.partCorrections;
+    item.hasAppliedProcessLabels=source->appliedProcessLabels.has_value();
     if(source->geometry.isSTEP())item.stepAsset=source->acceptedAsset;
     const double radians=placement.rotationDeg*M_PI/180.,cosine=std::cos(radians),sine=std::sin(radians);
     for(const auto &localId:placement.contourIds) {
@@ -73,7 +76,7 @@ std::optional<ResultScene> buildResultScene(const TubeDocument &doc,
       }
       const auto layer=std::find_if(doc.layerProject.layers.begin(),doc.layerProject.layers.end(),[&](const auto &l){return l.id==effectiveLayerId;});
       if(layer==doc.layerProject.layers.end())return fail("Placement contour layer is unavailable");
-      ResultSceneContour contour;contour.id=placement.id+"/"+localId;contour.color=layer->color;
+      ResultSceneContour contour;contour.id=placement.id+"/"+localId;contour.color=layer->color;contour.layerId=effectiveLayerId;
       contour.kind=binding->kind;contour.intent=layer->intent;
       if(!contourKeys.insert(contour.id).second)return fail("Duplicate placement contour identity");
       const auto order=std::find(result->order.begin(),result->order.end(),contour.id);
